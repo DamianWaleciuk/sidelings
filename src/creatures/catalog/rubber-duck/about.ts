@@ -15,7 +15,7 @@ export const ABOUT: Abouts = {
   },
   de: {
     name: 'Quietscheente',
-    character: 'Ruhig und wissbegierig. Antworten hat sie keine, sie fragt nur ganz unschuldig nach der einen Sache, die keiner hören will.',
+    character: 'Ruhig und wissbegierig. Antworten hat sie keine, sie fragt nur ganz unschuldig nach der einen Sache, über die keiner reden will.',
     hobby: 'Fragen sammeln, auf die keiner geantwortet hat',
     dishes: ['Seifenblase', 'Seife', 'Brot', 'Erbsensuppe'],
   },

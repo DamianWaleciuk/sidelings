@@ -4,7 +4,7 @@ export const LINES: Lines = {
   en: {
     hello: ['Shall we start with the code, or with the truth?', "I'm hollow inside, so will you tell me everything?", 'Was that meant for me, or for the monitor?'],
     done: ['And what does it do on Tuesdays?', 'Could you say it once more, as if I were made of rubber?', "If it's finished, why is that finger still hovering?"],
-    error: ['What did the first line say, the one that flew past?', 'Was that squeak me, or the code?', "'Should work', and what is that in centimetres?"],
+    error: ['What did the first line say, the one that flew past?', 'Was that squeak me, or the code?', "How many centimetres is 'should work'?"],
     pet: ['Was that affection, or a squeak test?', 'Did you find the seam where my two halves meet?', 'Do I squeak higher on the other side?'],
     sleep: ["Who pulls the plug once we're both asleep?", 'Does floating face down still count as sleeping?'],
     idle: [

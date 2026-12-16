@@ -66,7 +66,7 @@ export const LINES: Lines = {
   },
   es: {
     hello: ['¡O kurwa, qué teclado! ¡Cien tronquitos en fila!', '¡Un humano en su hábitat! Chis, que se asusta.', 'En pie desde las cuatro. Tu pasillo ya es un lago.'],
-    done: ['¡Kurwa, qué montón! Si aguanta el agua, ya se verá.', '¿Ya está? Antes le doy dos coletazos, por si acaso.', 'Último palo. Ahora miramos la obra como dos jubilados.'],
+    done: ['¡Kurwa, qué montón! Si aguanta el agua, ya se verá.', '¿Ya está? Antes le doy dos coletazos, por si acaso.', 'Último palo. Ahora, a mirar la obra como jubilados.'],
     error: ['¡Una fuga! ¡Mira qué chorro más bonito!', '¡No toques nada! Quiero oír por dónde gotea.', 'Grieta hasta el barro. ¿Quién te hizo esta chapuza?'],
     pet: ['¡O kurwa, ahí, justo encima de la cola!', 'Ojo con los dientes. El roble también quería mimos.', 'Rasca sin miedo, que en este pelo cabe medio río.'],
     sleep: ['Casa cerrada, puerta bajo el agua. Buenas noches.', 'Chis. Si esta noche gotea algo, me levanto.'],
@@ -77,7 +77,7 @@ export const LINES: Lines = {
       'Hay una presa detrás de tu monitor. Tú, como si nada.',
     ],
     hungry: [
-      'Me crecen los dientes y no hay leña. /sidelings feed.',
+      'Me crecen los dientes y no hay madera. /sidelings feed.',
       'Me comí el tabique. Sabía a yeso. /sidelings feed.',
       'Tu lápiz era de cedro. Era. /sidelings feed.',
       'Cuenco seco. ¡El de un castor! /sidelings feed.',
@@ -86,7 +86,7 @@ export const LINES: Lines = {
     ],
   },
   fr: {
-    hello: ['O kurwa, ce clavier ! Cent petites bûches bien rangées !', 'Un humain dans sa hutte ! Chut, il va filer.', 'Debout depuis quatre heures. Ton couloir est un étang.'],
+    hello: ['O kurwa, ce clavier ! Cent petites bûches bien rangées !', 'Un humain dans sa hutte ! Chut, il va filer.', 'Debout depuis 4 h du matin. Ton couloir est un étang.'],
     done: ["Kurwa, quel tas ! C'est étanche ? Aucune idée !", 'Fini ? Attends, je saute dessus. Deux fois.', 'Dernière branche posée. Et maintenant, on regarde couler.'],
     error: ['Une fuite ! Regarde-moi ce joli jet !', "Touche à rien ! J'écoute d'où ça goutte.", "Fendu jusqu'à la vase. Qui t'a bâclé ce chantier ?"],
     pet: ['O kurwa, oui, là, en bas du dos !', 'Gare aux dents. Le chêne aussi voulait un câlin.', "Gratte fort, j'ai un demi-ruisseau dans les poils."],

@@ -26,10 +26,10 @@ export const LINES: Lines = {
     hello: ['Był tu kiedyś taki plik. Dobrze nam się razem milczało.', 'Znałem to stukanie. Zawsze zaczynało się od literówki.', 'Byłem w zestawie z repozytorium. Nikt nie czytał umowy.'],
     done: ['I tyle tego było. Na wszelki wypadek przyszedłem w czerni.', 'Miałem gotową mowę. Połowa była zakomentowana.', 'Starą wersję trzymałem pod łóżkiem. Nocami wzdychała.'],
     error: ['To nie byłem ja. Ja robiłem tylko w drzwiach i schodach.', 'Latami jęczałem w tych logach. Nikt nie zajrzał.', 'Coś tam umarło. Znałem to uczucie.'],
-    pet: ['Ręka przeszła na wylot. Ale liczyły się chęci.', 'Ostatnia osoba, która mnie głaskała, odeszła w marcu.', 'Miło było. Aż wyszedłem z siebie, i to drugi raz.'],
+    pet: ['Ręka przeszła na wylot. Ale liczyły się chęci.', 'Ostatnia osoba, która mnie głaskała, odeszła w marcu.', 'Ciepło było. Ostatnio tak mi było za życia.'],
     sleep: ['Położyłem się w pustym folderze. Git nic nie zauważył.', 'Miałem dziś straszyć. Ale zobaczyłem łóżko.'],
     idle: [
-      'Było tak cicho, że prawie zacząłem cię oprowadzać.',
+      'Było tak cicho, że prawie oprowadziłem cię po zaświatach.',
       'Kursor mrugał. Był z nas wszystkich najżywszy.',
       'Był tu komentarz „tymczasowo”. Przeżył nas wszystkich.',
       'Ktoś zostawił tu herbatę w 2019. Zdążyliśmy się zżyć.',
@@ -46,7 +46,7 @@ export const LINES: Lines = {
   de: {
     hello: ['Hier lag mal eine Datei. Wir konnten so gut schweigen.', 'Dieses Tippen kannte ich. Zuerst kam immer ein Vertipper.', 'Ich war im Repo inbegriffen. Stand im Kleingedruckten.'],
     done: ['Das war es dann. Das Kondolenzbuch lag beim Drucker.', 'Ich hatte eine Rede. Die Hälfte war auskommentiert.', 'Die alte Version lag unterm Bett. Nachts seufzte sie.'],
-    error: ['Ich war das nicht. Ich machte immer nur Türen.', 'Jahrelang stöhnte ich in diesem Log. Es las ja keiner.', 'Da drin ist etwas gestorben. Ich kannte das Gefühl.'],
+    error: ['Ich war das nicht. Ich war nur für Türen zuständig.', 'Jahrelang stöhnte ich in diesem Log. Es las ja keiner.', 'Da drin ist etwas gestorben. Ich kannte das Gefühl.'],
     pet: ['Die Hand ging glatt durch. Aber der Wille zählte.', 'Wer mich zuletzt gestreichelt hat, kündigte im März.', 'Mir wurde warm. Das war zuletzt 1904 der Fall.'],
     sleep: ['Ich schlief in einem leeren Ordner. Git merkte nichts.', 'Heute wollte ich spuken. Dann sah ich das Bett.'],
     idle: [
@@ -65,15 +65,15 @@ export const LINES: Lines = {
     ],
   },
   es: {
-    hello: ['Aquí vivía un archivo. Qué bien nos callábamos juntos.', 'Yo conocía ese tecleo. Siempre empezaba con una errata.', 'Yo venía con el repositorio. Lo ponía en letra pequeña.'],
+    hello: ['Aquí vivía un archivo. Qué bien nos callábamos juntos.', 'Yo conocía ese tecleo. Siempre empezaba con una errata.', 'Yo venía con el repositorio. Lo ponía en la letra pequeña.'],
     done: ['Y así acabó todo. Vine de negro, por si acaso.', 'Traía un discurso. La mitad era código comentado.', 'Guardé la versión vieja bajo la cama. De noche suspiraba.'],
     error: ['Yo no fui. Lo mío siempre fueron las puertas.', 'Gemí años en ese log. No lo leyó ni un alma.', 'Algo murió ahí dentro. Me trajo recuerdos.'],
     pet: ['La mano me atravesó. La intención fue bonita.', 'Quien me acarició la última vez dimitió en marzo.', 'Sentí un calorcito. No me pasaba desde 1904.'],
     sleep: ['Me acosté en una carpeta vacía. Git ni se enteró.', 'Hoy me tocaba asustar. Pero entonces vi la cama.'],
     idle: [
-      'Había tanta calma que casi te enseñé el más allá.',
+      'Con tanta calma, estuve por enseñarte el más allá.',
       'El cursor parpadeaba. Era el más vivo de la sala.',
-      'Un comentario decía «provisional». Nos enterró a todos.',
+      'Un comentario decía «provisional». Vivió más que nadie.',
       'Hubo un becario aquí. Dejó una taza y un if enorme.',
     ],
     hungry: [
@@ -88,26 +88,26 @@ export const LINES: Lines = {
   fr: {
     hello: ['Il y avait un fichier, ici. On se taisait si bien.', 'Je connaissais ta frappe. La coquille venait en premier.', "J'étais fourni avec le dépôt. C'était dans le contrat."],
     done: ["Et ce fut tout. J'avais prévu une minute de silence.", "J'avais un discours. La moitié était en commentaire.", "L'ancienne version dormait sous mon lit. Elle soupirait."],
-    error: ["C'était pas moi. Moi, je faisais les portes.", "J'ai gémi des années dans ce log. Pas une âme n'a lu.", "Quelque chose est mort là-dedans. Ça m'a rajeuni."],
+    error: ["C'était pas moi. Moi, je faisais les portes.", "J'ai gémi des années dans ce log. Pas une âme ne l'a lu.", "Quelque chose est mort là-dedans. Ça m'a rajeuni."],
     pet: ["La main est passée à travers. L'intention y était.", 'La dernière main à faire ça a démissionné en mars.', "J'ai eu chaud. Ça ne m'était pas arrivé depuis 1904."],
-    sleep: ["J'ai dormi dans un dossier vide. Git n'a rien vu.", "Je devais hanter, ce soir. Et puis j'ai vu le lit."],
+    sleep: ["J'ai dormi dans un dossier vide. Git n'a rien vu.", "Je devais faire peur, ce soir. Et puis j'ai vu le lit."],
     idle: [
       "C'était si calme que j'ai failli te faire visiter.",
       "Le curseur clignotait. C'était le plus vivant de nous.",
-      'Un commentaire disait « provisoire ». Il nous a enterrés.',
+      'Un commentaire disait « provisoire ». Il nous a survécu.',
       "Ici, on prenait le café. C'était avant l'open space.",
     ],
     hungry: [
       'Un jour, on a tapé /sidelings feed. Quelle soirée !',
       "J'ai enterré la dernière miette, seul. /sidelings feed.",
-      "J'ai mangé la poussière du dimanche. /sidelings feed.",
-      "Tu avais du courrier. Le timbre collait. /sidelings feed.",
+      "J'ai mordu la poussière. Pas mauvaise. /sidelings feed.",
+      'Tu avais une lettre. Un délice. /sidelings feed.',
       "Dîner aux chandelles : j'en ai pris deux. /sidelings feed.",
       "La faim m'a déjà tué. C'était long. /sidelings feed.",
     ],
   },
   ja: {
-    hello: ['昔ここにファイルがいた。黙っていても楽しかった。', 'その打ち方、覚えていた。いつも誤字から始まった。', 'このリポジトリは事故物件だった。説明はあったはず。'],
+    hello: ['昔ここにファイルがいた。黙っていても楽しかった。', 'その打ち方、覚えていた。いつも誤字から始まった。', 'このリポジトリは事故物件だった。告知義務はあった。'],
     done: ['終わってしまった。念のため、喪服で来ていた。', '弔辞を用意していた。半分はコメントアウトだった。', '古い版はベッドの下にいた。夜ごとため息をついていた。'],
     error: ['わたしじゃなかった。昔からドア専門だった。', 'このログで何年もうめいていた。誰も読まなかった。', '中で何かが死んだ。あの感じ、懐かしかった。'],
     pet: ['手がすり抜けた。でも気持ちは届いた。', '前になでてくれた人は、三月に辞めた。', 'あたたかかった。明治以来だった。'],

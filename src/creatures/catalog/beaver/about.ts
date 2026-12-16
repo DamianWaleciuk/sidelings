@@ -3,7 +3,7 @@ import type { Abouts } from '../../model/about'
 export const ABOUT: Abouts = {
   en: {
     name: 'beaver',
-    character: 'Thrilled by all it sees, and sure it could build it better. Now and then a joyful Polish "kurwa" slips out, never at the person.',
+    character: 'Thrilled by all it sees, and sure it could build it better.',
     hobby: 'building dams where nobody asked',
     dishes: ['twig', 'bark', 'birch', 'log'],
   },

@@ -18,7 +18,7 @@ const TAIL_UP: HalfRows = {
   8: 'D.D.D.O....NNN',
   9: 'DD.D.DO.......',
   10: '.D.D.DO...M...',
-  11: '..D.D.O....MMM',
+  11: '..D.D.O....MM.',
   12: '...DDDO....WW.',
   13: '....DDO....WW.',
   14: '....DDO....WW.',
@@ -31,7 +31,7 @@ const TAIL_UP: HalfRows = {
 
 /** And flat on the ground, with what it throws up. */
 const TAIL_DOWN: HalfRows = {
-  11: '..OO.......MMM',
+  11: '..OO.......MM.',
   12: 'S...OO.....WW.',
   13: '..S...OO...WW.',
   14: 'S..S....O..WW.',
@@ -73,6 +73,7 @@ export default createCreature({
     D: '#9a8fa8', // tail
     S: '#5cc8ff', // splashes
   },
+  // The lip is parted: in one piece it joins the teeth as it breathes out, a row lower, and takes their colour.
   half: [
     '.........OOOOO',
     '..OOO..OO.....',
@@ -85,7 +86,7 @@ export default createCreature({
     '.O.........NNN',
     '.O............',
     '.O........M...',
-    '..O........MMM',
+    '..O........MM.',
     '...OO......WW.',
     '.....O.....WW.',
     '....O......WW.',
@@ -99,9 +100,13 @@ export default createCreature({
   mouthRow: 9,
   gait: 'walk',
   step: {
-    16: '....OOO..DDDDD',
-    17: '....O..OD.D.D.',
-    18: '.....OO.DD.D.D',
+    12: '...O.......WW.',
+    13: '.OO........WW.',
+    14: 'O..........WW.',
+    15: 'O...OO........',
+    16: '.OOO..O..DDDDD',
+    17: '.......OD.D.D.',
+    18: '........DD.D.D',
     19: '.........DDDDD',
   },
   menu: MENU,

@@ -132,7 +132,7 @@ test('a larger pet is drawn in solid blocks, a line for every two rows of dots',
   expect([0.5, 1.9, 2, 3.9, 4].map(scaleIn)).toEqual([1, 1, 2, 2, 4])
 })
 
-test('the largest pet fits its card', async ($, on) => {
+test('the largest pet is no wider than its card', async ($, on) => {
   mock.clock(on)
   mock.store(on, { settings: { pet: 'beaver' }, pets: { beaver: 1 } })
   const cells = beaver.width / CELL_WIDTH

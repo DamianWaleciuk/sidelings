@@ -21,7 +21,7 @@ export const ABOUT: Abouts = {
   },
   es: {
     name: 'fantasma',
-    character: 'Echa de menos todo lo que alguna vez se borró y habla de hoy como si hiciera años. Con humor seco y sin dar pena.',
+    character: 'Echa de menos todo lo que alguna vez se borró y habla de hoy como si hubieran pasado años. Con humor seco y sin dar pena.',
     hobby: 'leer comentarios de gente que ya se fue',
     dishes: ['polvo', 'telaraña', 'vela', 'carta vieja'],
   },
@@ -39,7 +39,7 @@ export const ABOUT: Abouts = {
   },
   pt: {
     name: 'fantasma',
-    character: 'Tem saudade de tudo o que já foi apagado e fala de hoje como se fizesse anos. Com humor seco, sem nunca se lamentar.',
+    character: 'Tem saudade de tudo o que já foi apagado e fala de hoje como se já tivessem passado anos. Com humor seco, sem nunca se lamentar.',
     hobby: 'ler comentários de quem já pediu demissão',
     dishes: ['poeira', 'teia de aranha', 'vela', 'carta antiga'],
   },
