@@ -2,21 +2,31 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Timer } from 'claude-code'
 
 import type { Bubble } from '../../types'
+import type { Noticed, Work } from '../awareness/watcher'
 import { PET } from '../creatures/current'
-import { PERSONALITIES } from '../personalities'
-import type { Occasion } from '../personalities/personality'
+import { isHungry, readBowl } from '../food/bowl'
+import { paceOf } from '../food/costs'
+import { personalityOf } from '../personalities'
+import type { Occasion, Personality, Topic } from '../personalities/personality'
 import { loadSettings } from '../settings/settings'
-import { pickLine } from './pick'
+import type { Moment } from '../wit/ask'
+import { thinkOfLine } from '../wit/wit'
+import { fillLine, pickLine } from './line'
 
 const BUBBLE_MS = 8_000
-/** Unasked, the pet speaks at most this often. */
-const QUIET_MS = 60_000
+/** The same topic is not joked about again for this long. */
+const STALE_MS = 10 * 60_000
+/** How many of its last lines the pet is reminded of, to not repeat itself. */
+const MEMORY = 5
 
 const bubble = atom({ plugin: 'sidelings', key: 'bubble' } as const, null as Bubble | null)
 
 let closing: Timer | undefined
-let lastLine: string | undefined
+/** The last lines said, the newest at the end. */
+let said: readonly string[] = []
+/** When it last spoke, or began to think of what to say. */
 let spokeAt: number | undefined
+const jokedAt = new Map<Topic, number>()
 
 /** The open bubble, or null; read while drawing, it redraws on a change. */
 export async function currentBubble($: EngineInterface): Promise<Bubble | null> {
@@ -28,20 +38,57 @@ export async function hush($: EngineInterface, id?: number): Promise<void> {
   await update($, bubble, open => (id === undefined || open?.id === id ? null : open))
 }
 
-/** Says a line for the occasion, unless muted or, when nobody asked, too soon after the last one. */
-export async function say($: EngineInterface, occasion: Occasion, { isAsked = false } = {}): Promise<void> {
-  const now = await $.clock.now()
-  if (!isAsked && spokeAt !== undefined && now - spokeAt < QUIET_MS) return
+type Speech = {
+  /** The person asked for it, so it is said however recent the last line was. */
+  isAsked?: boolean
+  /** What stands out in the work; a joke about it goes before the occasion's own lines. */
+  about?: Noticed
+  /** What the pet may comment on in its own words; a written line is said where it finds none. */
+  seen?: { moment: Moment; work: Work }
+}
 
-  const { language, isMuted } = await loadSettings($)
-  if (isMuted) return
-
-  const text = pickLine(PERSONALITIES[PET.personality][language][occasion], lastLine, Math.random())
-  if (text === undefined) return
-
-  lastLine = text
-  spokeAt = now
+async function open($: EngineInterface, text: string): Promise<void> {
+  const id = await $.clock.now()
+  said = [...said, text].slice(-MEMORY)
   closing?.cancel()
-  await update($, bubble, () => ({ text, id: now }))
-  closing = $.clock.after(BUBBLE_MS, () => void hush($, now))
+  await update($, bubble, () => ({ text, id }))
+  closing = $.clock.after(BUBBLE_MS, () => void hush($, id))
+}
+
+/** Says a line written for the topic, if not joked about lately, or else for the occasion. */
+async function sayWritten($: EngineInterface, personality: Personality, occasion: Occasion | undefined, about: Noticed | undefined, now: number): Promise<void> {
+  const isFresh = about !== undefined && now - (jokedAt.get(about.topic) ?? -Infinity) >= STALE_MS
+  const joke = isFresh ? pickLine(personality.topics[about.topic] ?? [], said.at(-1), Math.random()) : undefined
+  const line = joke ?? (occasion && pickLine(personality[occasion], said.at(-1), Math.random()))
+  if (line === undefined) return
+
+  if (joke !== undefined && about !== undefined) jokedAt.set(about.topic, now)
+  spokeAt = now
+  await open($, fillLine(line, about?.details))
+}
+
+/**
+ * Says a line, unless in bed, hungry, too soon after the last one, or with
+ * nothing to say. Never waits for the model.
+ */
+export async function say($: EngineInterface, occasion: Occasion | undefined, { isAsked = false, about, seen }: Speech = {}): Promise<void> {
+  const settings = await loadSettings($)
+  const bowl = await readBowl($)
+  if (settings.isAsleep || isHungry(bowl)) return
+
+  const now = await $.clock.now()
+  if (!isAsked && spokeAt !== undefined && now - spokeAt < paceOf(bowl.tokens)) return
+
+  const personality = personalityOf(settings.personality, PET.personality)
+  if (seen === undefined) return sayWritten($, personality, occasion, about, now)
+
+  // Taken before the answer comes, so that nothing else is asked meanwhile.
+  spokeAt = now
+  const think = async () => {
+    const line = await thinkOfLine($, { pet: PET.id, character: personality.character, said, ...seen })
+    if (line === null || spokeAt !== now || (await loadSettings($)).isAsleep) return
+    await (line === undefined ? sayWritten($, personality, occasion, about, now) : open($, line))
+  }
+  // The session may end while the pet still thinks; then there is nobody to tell.
+  think().catch(() => undefined)
 }

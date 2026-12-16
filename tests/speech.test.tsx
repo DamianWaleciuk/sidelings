@@ -1,10 +1,10 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-import { pickLine } from '../src/speech/pick'
+import { fillLine, pickLine } from '../src/speech/line'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { PERSONALITIES } from '../src/personalities'
-import { LANGUAGES, OCCASIONS } from '../src/personalities/personality'
-import type { Language, Occasion } from '../src/personalities/personality'
+import { OCCASIONS, TOPICS } from '../src/personalities/personality'
+import type { Occasion, Personality } from '../src/personalities/personality'
 import { bottomEdge, layoutBubble, wrap } from '../src/speech/bubble-layout'
 
 const CELL = {
@@ -13,22 +13,39 @@ const CELL = {
   props: { maxColumns: 40, floatRows: 20, floatColumns: 80, isWorking: false, view: {} },
 } as const
 
-const lines = (language: Language, occasion: Occasion) => PERSONALITIES.lazy[language][occasion]
-const isOneOf = (said: string | undefined, pool: readonly string[]) =>
-  pool.includes((said ?? '').replace(/[│╭╮╰╯─×\s]+/g, ' ').trim())
+/** Enough to eat for the pet to speak at its quickest. */
+const FED = { bowl: { tokens: 1_000_000, days: {} } }
+/** A model that does not answer, so that the written lines are said. */
+const NO_ANSWER = {
+  value: {
+    isAnswered: false,
+    reason: 'empty-reply',
+    usage: { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 },
+  },
+} as const
+
+const lines = (occasion: Occasion) => PERSONALITIES.lazy[occasion]
+/** The words in a drawn bubble, without the frame around them. */
+const wordsOf = (drawn = '') => drawn.replace(/[│╭╮╰╯─×\s]+/g, ' ').trim()
+const isOneOf = (drawn: string | undefined, pool: readonly string[]) => pool.includes(wordsOf(drawn))
 
 const PET_CLICK = { type: 'down', x: 4, y: 4, button: 'left', in: 'pet' } as const
 const BUBBLE_CLICK = { type: 'down', x: 3, y: 1, button: 'left', in: 'bubble' } as const
 
+/** The longest details the watcher gives. */
+const DETAILS = { file: 'x'.repeat(24), count: '12', minutes: '120' }
+
+/** Every set of lines of a personality, by the occasion or topic it is for. */
+const poolsOf = (spoken: Personality): Array<[string, readonly string[]]> => [
+  ...OCCASIONS.map((occasion): [string, readonly string[]] => [occasion, spoken[occasion]]),
+  ...TOPICS.map((topic): [string, readonly string[]] => [topic, spoken.topics[topic] ?? []]),
+]
+
 for (const [name, personality] of Object.entries(PERSONALITIES)) {
-  test(`${name} has as many lines in every language, short enough for a bubble`, () => {
-    for (const occasion of OCCASIONS) {
-      const counts = LANGUAGES.map(language => personality[language][occasion].length)
-      expect(Math.min(...counts)).toBeGreaterThan(1)
-      expect(new Set(counts).size).toBe(1)
-      const tooLong = LANGUAGES.flatMap(language => personality[language][occasion].filter(line => line.length > 60))
-      expect(tooLong).toEqual([])
-    }
+  test(`${name} has lines short enough and with no slot left open`, () => {
+    const filled = poolsOf(personality).flatMap(([, pool]) => pool.map(line => fillLine(line, DETAILS)))
+    expect(filled.filter(line => line.length > 60 || line.includes('{'))).toEqual([])
+    for (const occasion of OCCASIONS) expect(personality[occasion].length).toBeGreaterThan(1)
   })
 }
 
@@ -52,12 +69,12 @@ test('the arrow is one line with the border', () => {
 
 test('petting the rabbit opens a bubble and a click on it closes it', async ($, on) => {
   mock.clock(on)
-  mock.store(on)
+  mock.store(on, FED)
   for (const surface of ['terminal', 'desktop'] as const) {
     const ui = await $.ui.mount({ ...CELL, surface })
     await ui.pointer(PET_CLICK)
     const said = (await ui.find({ type: 'Box', in: 'bubble' }))?.text
-    expect(isOneOf(said, lines('en', 'pet'))).toBe(true)
+    expect(isOneOf(said, lines('pet'))).toBe(true)
 
     expect((await ui.find({ type: 'Text', text: /╰╮╭╯/, in: 'bubble' }))?.props).toMatchObject({ color: rabbit.palette.O })
 
@@ -70,7 +87,7 @@ test('petting the rabbit opens a bubble and a click on it closes it', async ($, 
 
 test('a low window gets the rabbit without its bubble', async ($, on) => {
   mock.clock(on)
-  mock.store(on)
+  mock.store(on, FED)
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, floatRows: 8 } })
   await ui.pointer(PET_CLICK)
   expect(await ui.find({ key: 'pet' })).toBeDefined()
@@ -80,7 +97,7 @@ test('a low window gets the rabbit without its bubble', async ($, on) => {
 
 test('a bubble closes by itself', async ($, on) => {
   const clock = mock.clock(on)
-  mock.store(on)
+  mock.store(on, FED)
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
   await ui.pointer(PET_CLICK)
   await clock.advance(7_900)
@@ -92,11 +109,13 @@ test('a bubble closes by itself', async ($, on) => {
 
 test('unasked, the rabbit speaks once and then keeps quiet for a while', async ($, on) => {
   const clock = mock.clock(on)
-  mock.store(on)
+  mock.store(on, FED)
   on('tool.call', () => ({ result: 'boom', isError: true }))
+  on('model.complete', () => NO_ANSWER)
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
 
   await $.tool.call({ tool: 'Bash', command: 'false' })
+  expect(await ui.find({ key: 'bubble' })).toBeDefined()
   await ui.pointer(BUBBLE_CLICK)
   await $.tool.call({ tool: 'Bash', command: 'false' })
   expect(await ui.find({ key: 'bubble' })).toBeUndefined()
@@ -107,16 +126,21 @@ test('unasked, the rabbit speaks once and then keeps quiet for a while', async (
   await ui.unmount()
 })
 
-test('the rabbit speaks Polish when saved so, and nothing when muted', async ($, on) => {
-  mock.clock(on)
-  mock.store(on, { settings: { language: 'pl' } })
-  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
-  await ui.pointer(PET_CLICK)
-  expect(isOneOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text, lines('pl', 'pet'))).toBe(true)
+const typed = (text: string) => ({ text, wait: false, origin: { kind: 'composer' } }) as const
 
-  await $.command.run({ command: 'sidelings', args: 'mute', origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } })
-  expect(await ui.find({ key: 'bubble' })).toBeUndefined()
-  await ui.pointer(PET_CLICK)
+test('the rabbit jokes about what the prompt is about', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on, FED)
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('model.complete', () => NO_ANSWER)
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+
+  await $.prompt.submit(typed('napraw logowanie'))
+  expect(PERSONALITIES.lazy.topics.login).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
+
+  // The same topic again, once the quiet minute is over: no second joke about it yet.
+  await clock.advance(61_000)
+  await $.prompt.submit(typed('logowanie dalej leży'))
   expect(await ui.find({ key: 'bubble' })).toBeUndefined()
   await ui.unmount()
 })

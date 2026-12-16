@@ -1,35 +1,95 @@
 import type { EngineInterface } from 'claude-code'
 
-import { react } from '../src/mood/mood'
-import type { Language } from '../src/personalities/personality'
-import { isLanguage, saveSettings } from '../src/settings/settings'
-import { hush, say } from '../src/speech/speech'
+import { PET } from '../src/creatures/current'
+import { FULL, putIn, readBowl, takeBack } from '../src/food/bowl'
+import { NOTHING, dayOf, dollarsOf, showDollars, showTokens, totalOf } from '../src/food/costs'
+import type { Tally } from '../src/food/costs'
+import { FOODS, parseTokens } from '../src/food/foods'
+import { goToBed, react, wakeUp } from '../src/mood/mood'
+import { PERSONALITIES, personalityOf } from '../src/personalities'
+import { loadSettings, saveSettings } from '../src/settings/settings'
 import type { Mood } from '../types'
+import { FEED_PANE, FEED_ROWS, describeBowl } from './feed-pane'
 
-const MOODS: readonly Mood[] = ['idle', 'work', 'happy', 'sad', 'sleep']
-const REPLY: Record<Language, string> = { en: 'The pet speaks English now.', pl: 'Stworek mówi teraz po polsku.' }
+/** Moods to look at by hand; going to bed has a command of its own. */
+const MOODS: readonly Mood[] = ['idle', 'work', 'happy', 'sad']
+const MAX_CHARACTER = 300
 
-export const ARGUMENTS = '[en | pl | mute | unmute | <mood>]'
+export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | sleep | wake | personality <name or description> | <mood>]'
 
 const isMood = (text: string): text is Mood => (MOODS as readonly string[]).includes(text)
 
+/** Puts tokens in the bowl and shows that the pet likes it. Answers whether it could. */
+export async function feed($: EngineInterface, tokens: number): Promise<boolean> {
+  const isFed = await putIn($, tokens)
+  if (isFed) await react($, 'happy')
+  return isFed
+}
+
+/** Takes tokens back, which the pet does not like, and answers how many. */
+export async function punish($: EngineInterface, tokens?: number): Promise<number> {
+  const taken = await takeBack($, tokens)
+  if (taken > 0) await react($, 'sad')
+  return taken
+}
+
+const AMOUNTS = `an amount such as 50k, or one of ${FOODS.map(({ id }) => id).join(', ')}`
+
+async function runFeed($: EngineInterface, amount: string): Promise<string> {
+  if (amount === '') {
+    const { isPlaced } = await $.ui.open({ id: FEED_PANE, title: 'Feed', focus: true, closeOnEscape: true, rows: FEED_ROWS })
+    return isPlaced ? 'Pick something to eat.' : `There is no room for the menu. Try /sidelings feed with ${AMOUNTS}.`
+  }
+  const tokens = parseTokens(amount)
+  if (tokens === undefined) return `Feed it ${AMOUNTS}.`
+  if (tokens > FULL) return `Too much: the bowl holds ${showTokens(FULL)} tokens.`
+  if (!(await feed($, tokens))) return 'The bowl is in use by another session. Try again.'
+  return `${describeBowl(await readBowl($))} It may use that much of your own account, on Haiku.`
+}
+
+async function runPunish($: EngineInterface, amount: string): Promise<string> {
+  const tokens = amount === '' ? undefined : parseTokens(amount)
+  if (amount !== '' && tokens === undefined) return `Take ${AMOUNTS}, or nothing to take it all.`
+  return `The pet gave back ${showTokens(await punish($, tokens))} tokens. ${describeBowl(await readBowl($))}`
+}
+
+const tell = (when: string, tally: Tally) =>
+  `${when}: ${showTokens(tally.remarks)} remarks, ${showTokens(tally.input)} tokens in, ${showTokens(tally.output)} out, about ${showDollars(dollarsOf(tally))}`
+
+async function runStats($: EngineInterface): Promise<string> {
+  const bowl = await readBowl($)
+  const today = bowl.days[dayOf(await $.clock.now())] ?? NOTHING
+  return [describeBowl(bowl), tell('Today', today), tell('Last 31 active days', totalOf(bowl.days))].join('\n')
+}
+
+async function runPersonality($: EngineInterface, chosen: string): Promise<string> {
+  if (chosen === '') {
+    const { personality } = await loadSettings($)
+    const names = Object.keys(PERSONALITIES).join(', ')
+    return `Personality: ${personalityOf(personality, PET.personality).character}\nPick one of ${names}, describe your own, or reset.`
+  }
+  if (chosen === 'reset') {
+    await saveSettings($, { personality: undefined })
+    return `The pet is itself again: ${PET.personality}.`
+  }
+  if (chosen.length > MAX_CHARACTER) return `Too long: describe it in at most ${MAX_CHARACTER} characters.`
+  await saveSettings($, { personality: chosen })
+  return `Personality set: ${chosen}`
+}
+
 /** Runs `/sidelings <argument>` and answers with the line to show. */
 export async function runCommand($: EngineInterface, argument: string): Promise<string> {
-  if (isLanguage(argument)) {
-    await saveSettings($, { language: argument })
-    await say($, 'hello', { isAsked: true })
-    return REPLY[argument]
+  const [name = '', ...words] = argument.split(/\s+/)
+  const rest = words.join(' ')
+  if (name === 'feed') return runFeed($, rest)
+  if (name === 'punish') return runPunish($, rest)
+  if (name === 'stats') return runStats($)
+  if (name === 'personality') return runPersonality($, rest)
+  if (name === 'sleep') {
+    await goToBed($)
+    return 'Good night. No remarks and no tokens used until /sidelings wake or a click on the pet.'
   }
-  if (argument === 'mute') {
-    await saveSettings($, { isMuted: true })
-    await hush($)
-    return 'Muted. /sidelings unmute brings the bubbles back.'
-  }
-  if (argument === 'unmute') {
-    await saveSettings($, { isMuted: false })
-    await say($, 'hello', { isAsked: true })
-    return 'Bubbles are back.'
-  }
+  if (name === 'wake') return (await wakeUp($)) ? 'Good morning.' : 'The pet is already up.'
   if (isMood(argument)) {
     await react($, argument)
     return `Playing: ${argument}`

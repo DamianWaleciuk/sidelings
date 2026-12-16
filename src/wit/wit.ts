@@ -1,0 +1,34 @@
+import type { EngineInterface } from 'claude-code'
+
+import { BITE, finishBite, takeBite } from '../food/bowl'
+import { buildQuestion, readReply } from './ask'
+import type { Question } from './ask'
+
+const MODEL = 'haiku'
+/** A later remark would be about something already gone. */
+const TIMEOUT_MS = 8_000
+
+/**
+ * Asks the model for a line in the pet's own words, paid from the bowl: null
+ * where it would rather keep quiet or has nothing to eat, undefined where there
+ * is no answer and a written line should do.
+ */
+export async function thinkOfLine($: EngineInterface, question: Question): Promise<string | null | undefined> {
+  if (!(await takeBite($))) return null
+  try {
+    const reply = await $.model.complete({ model: MODEL, ...buildQuestion(question), effort: 'low', maxTokens: 100, timeoutMs: TIMEOUT_MS })
+    const { input_tokens, cache_read_input_tokens, cache_creation_input_tokens, output_tokens } = reply.usage
+    const input = input_tokens + cache_read_input_tokens + cache_creation_input_tokens
+    if (reply.isAnswered) {
+      await finishBite($, { remarks: 1, input, output: output_tokens })
+      return readReply(reply.text)
+    }
+    // A request cut short tells no usage but may have been paid for, so the whole bite counts.
+    const isCut = reply.reason === 'aborted'
+    await finishBite($, { remarks: 0, input: isCut ? Math.max(BITE, input) : input, output: output_tokens })
+  } catch {
+    // The request was refused: the model may be blocked by an organization.
+    await finishBite($)
+  }
+  return undefined
+}

@@ -1,0 +1,78 @@
+import { expect, mock, test } from 'claude-code/testing'
+
+import { EMPTY } from '../src/creatures/model/creature'
+import { addToDay, dayOf, paceOf, showDollars, totalOf, worthOf } from '../src/food/costs'
+import { FOODS, parseTokens } from '../src/food/foods'
+
+const PANE = {
+  plugin: 'sidelings',
+  component: 'Pane',
+  requestId: 'feed',
+  props: { title: 'Feed', isFocused: true, bodyColumns: 100, placement: 'inline', scroll: { offset: 0, bodyRows: 13 }, view: {} },
+} as const
+
+const command = (args: string) =>
+  ({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } }) as const
+
+test('every food is drawn 12 by 12 dots, in its own colours', () => {
+  for (const { grid, palette } of FOODS) {
+    expect([grid.length, ...grid.map(row => row.length)]).toEqual(Array(13).fill(12))
+    expect([...grid.join('')].filter(key => key !== EMPTY && !(key in palette))).toEqual([])
+  }
+})
+
+test('an amount is read as a person would write it', () => {
+  expect(['50000', '50,000', '50k', '1.5m', 'Carrot'].map(parseTokens)).toEqual([50_000, 50_000, 50_000, 1_500_000, 10_000])
+  expect(['', '0', '-5', '1,5m', 'stone', '5 k'].map(parseTokens)).toEqual(Array(6).fill(undefined))
+})
+
+test('the emptier the bowl, the rarer the remarks', () => {
+  expect([1_000_000, 50_000, 49_999, 10_000, 9_999].map(paceOf)).toEqual([60_000, 60_000, 180_000, 180_000, 600_000])
+})
+
+test('worth goes by an estimate, then by what remarks really took', () => {
+  expect(worthOf(850_000, {}).remarks).toBe(1_000)
+  expect(showDollars(worthOf(8_500_000, {}).dollars)).toBe('$1.05')
+  expect(worthOf(850_000, { '2026-01-01': { remarks: 20, input: 32_000, output: 2_000 } }).remarks).toBe(500)
+  expect([0, 0.00123, 0.1235].map(showDollars)).toEqual(['$0.00', '$0.0012', '$0.12'])
+})
+
+test('a day adds up, and the last 31 days are kept', () => {
+  const tally = { remarks: 1, input: 10, output: 1 }
+  let days = {}
+  for (let i = 0; i < 40; i += 1) days = addToDay(days, dayOf(Date.UTC(2026, 0, 1 + i, 12)), tally)
+  expect(Object.keys(days)).toHaveLength(31)
+  expect(Object.keys(days).at(-1)).toBe('2026-02-09')
+  expect(totalOf(addToDay(days, '2026-02-09', tally)).remarks).toBe(32)
+})
+
+for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
+  test(`a food on the menu goes into the bowl, and can be taken back, on ${surface}`, async ($, on) => {
+    mock.clock(on)
+    mock.store(on)
+    const ui = await $.ui.mount({ ...PANE, surface })
+    expect(await ui.find({ type: 'Text', text: 'The bowl is empty.' })).toBeDefined()
+    expect(await ui.find({ key: 'take-all' })).toBeUndefined()
+
+    await ui.press({ key: 'food-apple' })
+    await ui.press({ key: 'food-carrot' })
+    expect(await ui.find({ type: 'Text', text: /In the bowl: 60,000 tokens/ })).toBeDefined()
+
+    await ui.press({ key: 'take-half' })
+    expect(await ui.find({ type: 'Text', text: /In the bowl: 30,000 tokens/ })).toBeDefined()
+    await ui.press({ key: 'take-all' })
+    expect(await ui.find({ type: 'Text', text: 'The bowl is empty.' })).toBeDefined()
+    await ui.unmount()
+  })
+}
+
+test('the pet is fed and punished by command, with no more than fits or is there', async ($, on) => {
+  mock.clock(on)
+  mock.store(on)
+  const run = async (args: string) => (await $.command.run(command(args)))?.text
+  expect(await run('feed 50k')).toContain('In the bowl: 50,000 tokens')
+  expect(await run('feed 11m')).toContain('Too much')
+  expect(await run('feed stone')).toContain('Feed it')
+  expect(await run('punish 20k')).toContain('gave back 20,000 tokens. In the bowl: 30,000')
+  expect(await run('punish')).toContain('gave back 30,000 tokens. The bowl is empty.')
+})

@@ -15,7 +15,7 @@ export type Recipe = {
   id: string
   /** Whose lines it speaks, from src/personalities. */
   personality: PersonalityName
-  /** Colours of the drawing's keys. `O` (outline) and `P` (accent) also colour the bubble; `E` (eyes) and `T` (tear) have defaults. */
+  /** Colours of the drawing's keys. `O` (outline) and `P` (accent) also colour the bubble; `E` (eyes), `T` (tear) and `B` (blanket) have defaults. */
   palette: CreaturePalette
   /** The left half, sitting. Its number of rows is a multiple of 4. */
   half: Grid
@@ -29,9 +29,12 @@ export type Recipe = {
   twitch?: HalfRows
 }
 
-const FACE: Palette = { E: 'text', T: '#5cc8ff' }
+const FACE: Palette = { E: 'text', T: '#5cc8ff', B: '#6f8fdc' }
 /** Dots the pet rises when it hops: one whole character row, so colours stay in their cells. */
 const HOP = CELL_HEIGHT
+
+/** Rows of the blanket: whole character rows, so that its colour stays off the face. */
+const BLANKET_ROWS = CELL_HEIGHT * 2
 
 type Dot = readonly [x: number, y: number]
 
@@ -46,6 +49,14 @@ function stamp(grid: Grid, dots: readonly Dot[], key: string): Grid {
     if (row && x >= 0 && x < row.length) row[x] = key
   }
   return rows.map(row => row.join(''))
+}
+
+/** A blanket as wide as the pet: a rounded top, a folded hem and dots. */
+function createBlanket(width: number): Grid {
+  const filled = 'B'.repeat(width - 2)
+  const side = `B${EMPTY.repeat(width - 2)}B`
+  const dots = `B${'..B.'.repeat(width).slice(0, width - 2)}B`
+  return [`.${filled}.`, side, `B${filled}B`, side, dots, side, side, `.${filled}.`]
 }
 
 /** Builds every frame and animation of a creature from its recipe. */
@@ -93,6 +104,14 @@ export function createCreature({ id, personality, palette, half, eye, squashRow,
   const smile = look(sitting, 'smiling')
   const asleep = look(twitching, 'closed')
 
+  // In bed the pet sits a character row higher, with the blanket over all below its face.
+  const tucked = asleep.slice(0, height - BLANKET_ROWS)
+  const blanket = createBlanket(width)
+  const bed: Animation = [
+    { grid: [...tucked, ...blanket], ms: 1800 },
+    { grid: [blank, ...tucked.slice(0, -1), ...blanket], ms: 1400 },
+  ]
+
   const animations: Record<Mood, Animation> = {
     idle: [
       { grid: sit, ms: 1600 },
@@ -129,6 +148,14 @@ export function createCreature({ id, personality, palette, half, eye, squashRow,
       { grid: place(asleep), ms: 1800 },
       { grid: place(squash(asleep)), ms: 1400 },
     ],
+    bedtime: [
+      { grid: sit, ms: 500 },
+      { grid: blink, ms: 400 },
+      { grid: sit, ms: 300 },
+      { grid: place(asleep), ms: 1200 },
+    ],
+    lightsOut: bed,
+    bed,
   }
 
   return { id, personality, width, height, palette: { ...FACE, ...palette }, animations }

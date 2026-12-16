@@ -1,21 +1,20 @@
 import type { EngineInterface } from 'claude-code'
 
-import { LANGUAGES } from '../personalities/personality'
-import type { Language } from '../personalities/personality'
-
-export type Settings = { language: Language; isMuted: boolean }
+export type Settings = {
+  /** Put to bed by the person: no remarks, in any session, until woken. */
+  isAsleep: boolean
+  /** The name of a personality or a description of one; absent, the pet's own. */
+  personality?: string
+}
 
 const KEY = 'settings'
-const DEFAULTS: Settings = { language: 'en', isMuted: false }
-
-export const isLanguage = (value: unknown): value is Language => (LANGUAGES as readonly unknown[]).includes(value)
 
 /** Reads the saved settings, with the default for whatever is missing or unknown. */
 export async function loadSettings($: EngineInterface): Promise<Settings> {
   const saved = ((await $.store.get(KEY)) ?? {}) as Partial<Record<keyof Settings, unknown>>
   return {
-    language: isLanguage(saved.language) ? saved.language : DEFAULTS.language,
-    isMuted: typeof saved.isMuted === 'boolean' ? saved.isMuted : DEFAULTS.isMuted,
+    isAsleep: saved.isAsleep === true,
+    personality: typeof saved.personality === 'string' ? saved.personality : undefined,
   }
 }
 
