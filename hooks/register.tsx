@@ -63,6 +63,7 @@ export const register: Register = on => {
     await $.command.register({ name: 'sidelings', description: 'Your pet: feed it tokens and it comments on your work, animations', argumentHint: ARGUMENTS })
     await movePet($, false)
     await meetAll($)
+    await countAgents($)
     await rest($)
     await say($, 'hello')
     return next(e)

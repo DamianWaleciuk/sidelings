@@ -21,6 +21,8 @@ const BESIDE = { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: fals
 async function setUp($: Parameters<TestBody>[0], on: Parameters<TestBody>[1]) {
   const clock = mock.clock(on)
   mock.store(on)
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('command.register', () => ({ value: { command: 'sidelings' } }))
   const agents: Array<Record<string, unknown>> = []
   const calls = { list: 0 }
   on('agent.list', () => {
@@ -103,4 +105,27 @@ test('the floor comes back when the status of an agent is final only after the e
   expect(await heights()).toEqual([0, 1])
   await first.unmount()
   await second.unmount()
+})
+
+test('a fresh session corrects a stale count, and the recheck goes on while an agent runs', async ($, on) => {
+  const { clock, agents, heights, row } = await setUp($, on)
+  const first = await row('a')
+  await clock.advance(1)
+  expect(await heights()).toEqual([3, 4])
+
+  // The agent is gone, and nothing told us: a new session counts again.
+  agents.splice(0, 1)
+  await $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })
+  await clock.advance(1)
+  expect(await heights()).toEqual([0, 1])
+
+  // While one runs, the count is looked at again and again, not once.
+  agents.push({ id: 'b', status: 'running', hasRow: true })
+  await $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })
+  await clock.advance(1)
+  expect(await heights()).toEqual([3, 4])
+  agents[0] = { ...agents[0], status: 'completed' }
+  await clock.advance(AGENT_RECHECK_MS)
+  expect(await heights()).toEqual([0, 1])
+  await first.unmount()
 })

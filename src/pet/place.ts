@@ -1,5 +1,5 @@
 import { atom, read, update } from 'claude-code'
-import type { EngineInterface } from 'claude-code'
+import type { EngineInterface, Timer } from 'claude-code'
 
 import { AGENT_RECHECK_MS, agentRowsOf } from './agent-rows'
 
@@ -22,7 +22,8 @@ export async function movePetAfterDrawing($: EngineInterface, toPane: boolean): 
 const statusRows = atom({ plugin: 'sidelings', key: 'statusRows' } as const, 0 as number)
 
 const agentRows = atom({ plugin: 'sidelings', key: 'agentRows' } as const, 0 as number)
-const isRecounting = atom({ plugin: 'sidelings', key: 'isRecounting' } as const, false as boolean)
+
+let recheck: Timer | undefined
 
 /** How many rows there are under the prompt's lower line: the person's own status line, if any, the hints, and the list of agents. */
 export async function footerRows($: EngineInterface): Promise<number> {
@@ -38,21 +39,14 @@ export async function noteStatusLine($: EngineInterface, text: string | null): P
 /**
  * Counts the rows of the agent list from `$.agent.list()` and notes them where they changed. While there are
  * any it looks again every `AGENT_RECHECK_MS`, one timer at a time, as an agent may end, be held or vanish with no event.
+ * The timer is kept here, not in `$.state`: after a reload the state says one is pending, and none is.
  */
 export async function countAgents($: EngineInterface): Promise<void> {
   const rows = agentRowsOf(await $.agent.list())
   if ((await read($, agentRows)) !== rows) await update($, agentRows, () => rows)
-  if (rows === 0) return
-  let wasRecounting = false
-  await update($, isRecounting, was => {
-    wasRecounting = was
-    return true
-  })
-  if (wasRecounting) return
-  $.clock.after(AGENT_RECHECK_MS, async () => {
-    await update($, isRecounting, () => false)
-    await countAgents($)
-  })
+  // Cancelled and armed again with no await between, so that only one timer is ever pending.
+  recheck?.cancel()
+  recheck = rows === 0 ? undefined : $.clock.after(AGENT_RECHECK_MS, () => void countAgents($))
 }
 
 /** An agent's row is drawn: nothing is read or written while drawing, so the list is counted right after. */
