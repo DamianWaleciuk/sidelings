@@ -15,7 +15,7 @@ export const DOT_BITS = [
 ] as const
 
 /** Neighbouring cells of one colour, drawn as one text. */
-export type Run = { text: string; color?: string }
+export type Run = { text: string; color?: string; background?: string }
 
 /** The key most dots of a cell have; the first one met wins a tie. */
 function mostCommon(keys: readonly string[]): string | undefined {
@@ -50,6 +50,33 @@ export function paint(grid: Grid, palette: Palette): Run[][] {
       const cell = cellAt(grid, palette, left, top)
       const last = runs.at(-1)
       if (last && last.color === cell.color) last.text += cell.text
+      else runs.push(cell)
+    }
+    lines.push(runs)
+  }
+  return lines
+}
+
+/** One character for two dots above each other: half blocks, which leave no gaps between lines as braille does in most fonts. */
+function blockAt(upper: string | undefined, lower: string | undefined): Run {
+  if (upper === undefined) return lower === undefined ? { text: ' ' } : { text: '▄', color: lower }
+  if (upper === lower) return { text: '█', color: upper }
+  return lower === undefined ? { text: '▀', color: upper } : { text: '▀', color: upper, background: lower }
+}
+
+/** As `paint`, but in solid blocks, twice as wide and as high. */
+export function paintSolid(grid: Grid, palette: Palette): Run[][] {
+  const colourAt = (x: number, y: number) => {
+    const key = grid[y]?.[x] ?? EMPTY
+    return key === EMPTY ? undefined : palette[key]
+  }
+  const lines: Run[][] = []
+  for (let top = 0; top < grid.length; top += 2) {
+    const runs: Run[] = []
+    for (let x = 0; x < (grid[top]?.length ?? 0); x += 1) {
+      const cell = blockAt(colourAt(x, top), colourAt(x, top + 1))
+      const last = runs.at(-1)
+      if (last && last.color === cell.color && last.background === cell.background) last.text += cell.text
       else runs.push(cell)
     }
     lines.push(runs)

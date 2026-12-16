@@ -3,15 +3,14 @@ import type { ClientModule } from 'claude-code'
 import type { Act } from '../../../types'
 import { animationOf, stepAt } from '../../creatures/model/animation'
 import { CREATURES } from '../../creatures/catalog'
-import { enlarge } from '../../creatures/model/paint'
-import { drawGrid } from '../grid'
+import { drawScaled } from '../grid'
 import type { UiMessage } from './messages'
 
 const TICK_MS = 40
 /** Away for less than this, the person is not greeted. */
 const MISSED_AFTER_MS = 30_000
 
-/** `scale` is how many dots wide each of its dots is drawn, one unless told. */
+/** `scale` is how many times larger it is drawn, from `scaleIn`, once unless told. */
 export type PetProps = Act & { creature: string; scale?: number }
 
 type Playing = PetProps & { step: number }
@@ -63,7 +62,7 @@ const Pet: ClientModule<PetProps, Playing> = ({ creature, mood: asked, id, scale
   const index = isCurrent && !surface.isMotionReduced ? playing.step : 0
   const { grid } = stepAt(animationOf(pet, { mood, id }), index)
 
-  return drawGrid(surface.elements, enlarge(grid, scale), pet.palette)
+  return drawScaled(surface.elements, grid, pet.palette, scale)
 }
 
 export default Pet

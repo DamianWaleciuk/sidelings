@@ -1,12 +1,13 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import rabbit from '../src/creatures/catalog/rabbit'
-import { CELL_WIDTH } from '../src/creatures/model/paint'
+import { CELL_WIDTH, paintSolid } from '../src/creatures/model/paint'
 import { STATS } from '../src/creatures/model/nature'
 import { wordsIn } from '../src/words'
 import { LANGUAGE_CODES } from '../src/language'
 import { columnsOf } from '../src/text-width'
 import { drawFacts, portraitColumns } from '../src/ui/panel/card-art'
+import { scaleIn } from '../src/ui/grid'
 import { CARD_ROWS, spacingIn } from '../src/ui/panes/card'
 
 const PANE = {
@@ -53,10 +54,10 @@ test('a lower window takes the room from between the stats first, then from betw
   ])
 })
 
-test('the bars are as wide as the card', async ($, on) => {
+test('the card is as wide as its tastes ask for, and its bars with it', async ($, on) => {
   mock.clock(on)
   mock.store(on, { pets: { rabbit: 1 } })
-  for (const [bodyColumns, cells, scale] of [[100, 71, 2], [80, 55, 2], [40, 15, 1]] as const) {
+  for (const [bodyColumns, cells, scale] of [[200, 37, 2], [80, 37, 2], [40, 15, 1]] as const) {
     const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, bodyColumns } })
     const bars = (await ui.findAll({ type: 'Text', text: /^▆+$/ })).map(({ text }) => text.length)
     expect((await ui.find({ key: 'pet' }))?.props.width).toBe((rabbit.width / CELL_WIDTH) * scale)
@@ -100,7 +101,7 @@ test('the card is written in the language chosen, with names that leave room for
 test('the picture is as large as the window leaves room for', async ($, on) => {
   mock.clock(on)
   mock.store(on, { pets: { rabbit: 1 } })
-  for (const [bodyRows, scale] of [[50, 3], [CARD_ROWS, 2], [30, 2], [24, 1]] as const) {
+  for (const [bodyRows, scale] of [[50, 2], [CARD_ROWS, 2], [30, 2], [24, 1]] as const) {
     const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, scroll: { offset: 0, bodyRows } } })
     expect((await ui.find({ key: 'pet' }))?.props.width).toBe((rabbit.width / CELL_WIDTH) * scale)
     await ui.unmount()
@@ -115,4 +116,15 @@ test('in the panel the pet is as high as its tastes, also where they take more l
     // The row above the pet is free, for a hop.
     expect(Math.round((portraitColumns(rabbit, facts, 44) * 7 * (rabbit.height - 4)) / rabbit.width)).toBe(height)
   }
+})
+
+test('a larger pet is drawn in solid blocks, a line for every two rows of dots', () => {
+  const colours = { O: '#111111', P: '#222222' }
+  expect(paintSolid(['O.OP', 'OO.O'], colours)).toEqual([
+    [
+      { text: '█▄▀', color: '#111111' },
+      { text: '▀', color: '#222222', background: '#111111' },
+    ],
+  ])
+  expect([0.5, 1.9, 2, 3.9, 4].map(scaleIn)).toEqual([1, 1, 2, 2, 4])
 })

@@ -1,6 +1,7 @@
 import type { Elements, RenderElement } from 'claude-code'
 
 import type { Creature } from '../../creatures/model/creature'
+import { CELL_HEIGHT } from '../../creatures/model/paint'
 import { statsOf, tastesOf } from '../../pet/nature'
 import type { Wording } from '../../words'
 import { wrap } from '../../text-width'
@@ -40,6 +41,8 @@ export type Details = {
 
 /** What each surface draws in its own way. */
 export type CardArt = {
+  /** How wide the card is inside and its picture are, where the card is only as wide as what is on it. */
+  fit?: (facts: Details['facts']) => { inside: number; picture: number }
   stars: RenderElement
   /** Whether the pet and the tastes beside it stand on one line, and not in the middle of each other. */
   isAtFoot?: boolean
@@ -74,16 +77,19 @@ export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderE
   const { name, character } = pet.about[words.language]
   const facts = [...tastesOf(pet, words), ...(since === undefined ? [] : [[words.facts.since, words.day(since)] as const])]
   const stats = statsOf(pet.nature, words)
-  const width = Math.min(CARD_COLUMNS, columns)
+  const fit = art.fit?.(facts)
+  const width = Math.min(fit ? fit.inside + EDGES : CARD_COLUMNS, columns)
   const inside = Math.max(1, width - EDGES)
   const isSplit = inside >= PORTRAIT_COLUMNS + GAP + FACTS_COLUMNS
-  const right = isSplit ? Math.max(FACTS_COLUMNS, Math.floor((inside - GAP) / 2)) : inside
+  const half = fit ? inside - GAP - fit.picture : Math.max(FACTS_COLUMNS, Math.floor((inside - GAP) / 2))
+  const right = isSplit ? half : inside
   const left = isSplit ? inside - GAP - right : inside
-  // The character has room above and below it, also where the other parts have none.
-  const margin = spacing.parts === 0 ? 1 : 0
   // What the rest of the card leaves for the picture.
-  const under = wrap(character, inside).length + 2 * margin + stats.length + (stats.length - 1) * spacing.stats
-  const room = limit - OTHER_ROWS - 4 * spacing.parts - under
+  const under = wrap(character, inside).length + stats.length + (stats.length - 1) * spacing.stats
+  const spare = limit - OTHER_ROWS - 4 * spacing.parts - under
+  // The character has room above and below it, also where the other parts have none, unless the picture needs it.
+  const margin = spacing.parts === 0 && spare - 2 >= pet.height / CELL_HEIGHT ? 1 : 0
+  const room = spare - 2 * margin
   const pictureRows = Math.min(PICTURE_ROWS.most, room)
   return (
     <Box flexDirection="column" alignItems="center" justifyContent="center" width={columns} minHeight={rows} rowGap={spacing.parts}>

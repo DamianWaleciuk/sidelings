@@ -2,52 +2,57 @@ import type { Elements, RenderElement } from 'claude-code'
 
 import type { Act } from '../../../types'
 import { animationOf } from '../../creatures/model/animation'
-import { CELL_HEIGHT, enlarge } from '../../creatures/model/paint'
-import type { Creature, Grid } from '../../creatures/model/creature'
+import { CELL_HEIGHT } from '../../creatures/model/paint'
+import type { Creature } from '../../creatures/model/creature'
 import { barOf } from '../../pet/nature'
-import { drawGrid } from '../grid'
+import { columnsOf } from '../../text-width'
+import { drawGrid, drawScaled, scaleIn } from '../grid'
 import { STAR_COLOUR } from '../panes/card'
 import type { CardArt } from '../panes/card'
 import type { PetProps } from './Pet'
 import { sizeOf } from './standing-pet'
 
-/** A star two characters high, with a free column before the next. */
-const STAR: Grid = [
-  '....SS......',
-  '....SS......',
-  'SSSSSSSSSS..',
-  '.SSSSSSSS...',
-  '..SSSSSS....',
-  '..SSSSSS....',
-  '.SSS..SSS...',
-  '.SS....SS...',
-]
+/** A star in solid blocks: braille would leave a gap between its two lines. */
+const STAR = ['▄▄█▄▄', '▗▛▀▜▖'] as const
 /** What it does not have, of stars and of a stat. A colour of its own: dimmed text is hardly seen in some terminals. */
 const MISSING = '#3f3f49'
 /** Solid, and a little lower than its line, so that bars under each other do not run together. */
 const BAR = '▆'
 const NAME_COLUMNS = 14
 const PERCENT_COLUMNS = 5
+const GAP = 2
+/** How wide the card is inside: as its longest taste asks for, within these. */
+const INSIDE = { least: 56, most: 64 }
 
 /** The card's stars, pet, words and bars in characters. The pet moves where drawing code runs, and stands still elsewhere. */
 export function drawCardArt(elements: Elements['terminal'] | Elements['desktop'] | Elements['mobile'], pet: Creature, act: Act): CardArt {
   const { Box, Text } = elements
   const size = sizeOf(pet)
   return {
+    fit: facts => {
+      // The pet twice as large, as a window seldom has the rows for more.
+      const picture = 2 * size.columns
+      const asked = picture + GAP + NAME_COLUMNS + Math.max(...facts.map(([, value]) => columnsOf(value)))
+      return { inside: Math.min(INSIDE.most, Math.max(INSIDE.least, asked)), picture }
+    },
     stars: (
-      <Box flexDirection="row">
+      <Box flexDirection="row" columnGap={1}>
         {Array.from({ length: 5 }, (_, index) => (
-          <Box key={`star-${index}`}>{drawGrid(elements, STAR, { S: index < pet.rarity ? STAR_COLOUR : MISSING })}</Box>
+          <Box key={`star-${index}`} flexDirection="column">
+            {STAR.map(line => (
+              <Text color={index < pet.rarity ? STAR_COLOUR : MISSING}>{line}</Text>
+            ))}
+          </Box>
         ))}
       </Box>
     ),
     portrait: (columns, rows) => {
-      const scale = Math.max(1, Math.floor(Math.min(columns / size.columns, rows / size.rows)))
+      const scale = scaleIn(Math.min(columns / size.columns, rows / size.rows))
       const props: PetProps = { creature: pet.id, ...act, scale }
       return 'Client' in elements ? (
         <elements.Client key="pet" module="./Pet.tsx" props={props} width={size.columns * scale} height={size.rows * scale} />
       ) : (
-        drawGrid(elements, enlarge(animationOf(pet, act)[0].grid, scale), pet.palette)
+        drawScaled(elements, animationOf(pet, act)[0].grid, pet.palette, scale)
       )
     },
     facts: (facts, columns) => (
