@@ -7,7 +7,7 @@ import { beatIn, followBeat } from '../src/pet/beat'
 import { currentPet, loadOwned, meetAll } from '../src/pet/collection'
 import { currentAct, goToBed, petIt, react, rest, stir, wakeUp } from '../src/pet/mood'
 import { moodAbout } from '../src/pet/nature'
-import { isPetInPane, movePet, movePetAfterDrawing } from '../src/pet/place'
+import { footerRows, isPetInPane, movePet, movePetAfterDrawing, noteStatusLine } from '../src/pet/place'
 import { currentBubble, hush, say } from '../src/pet/speech'
 import { loadSettings, loadWords } from '../src/settings'
 import { drawPetBand } from '../src/ui/panel/band'
@@ -19,7 +19,8 @@ import { FEED_PANE, FEED_ROWS, drawFeedPane } from '../src/ui/panes/feed'
 import type { FeedActions } from '../src/ui/panes/feed'
 import { PETS_PANE, PETS_ROWS, drawPetsPane } from '../src/ui/panes/pets'
 import { SETTINGS_PANE, SETTINGS_ROWS, drawSettingsPane } from '../src/ui/panes/settings'
-import { drawBesidePrompt } from '../src/ui/terminal/beside-prompt'
+import { drawBesideBox, drawOnFloor } from '../src/ui/terminal/beside-prompt'
+import type { BesideProps } from '../src/ui/terminal/beside-prompt'
 import { drawCardArt, drawStill } from '../src/ui/terminal/card-art'
 import { parseMessage } from '../src/ui/terminal/messages'
 import { drawOverPane } from '../src/ui/terminal/over-pane'
@@ -226,19 +227,26 @@ export const register: Register = on => {
     return band
   })
 
+  // Only looked at, to know where the prompt's lower line is.
+  on('ui.render', { component: 'StatusLine' }, async ($, e, next) => {
+    await noteStatusLine($, e.props.text)
+    return next(e)
+  })
+
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
-    const elements = $.ui.resolve(e)
     const pet = await currentPet($)
-    if (!('Client' in elements) || e.props.maxColumns < sizeOf(pet).columns || (await loadSettings($)).isHidden) return next(e)
-    if (e.surface === 'terminal' && (await isPetInPane($))) return next(e)
+    if (e.props.maxColumns < sizeOf(pet).columns || (await loadSettings($)).isHidden) return next(e)
 
     const { mood, id } = await currentAct($)
-    return drawBesidePrompt(elements, {
+    const beside: BesideProps = {
       pet,
       act: { mood: moodToShow(mood, e.props.isWorking), id },
       bubble: await currentBubble($),
       floatColumns: e.props.floatColumns,
       floatRows: e.props.floatRows,
-    })
+    }
+    if (e.surface === 'desktop') return drawBesideBox($.ui.resolve(e), beside)
+    if (e.surface !== 'terminal' || (await isPetInPane($))) return next(e)
+    return drawOnFloor($.ui.resolve(e), { ...beside, bowl: await readBowl($), words: await loadWords($), footerRows: await footerRows($) })
   })
 }

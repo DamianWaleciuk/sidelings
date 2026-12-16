@@ -16,6 +16,8 @@ const LOCALES: Readonly<Record<Language, string>> = { en: 'en-GB', pl: 'pl-PL', 
 export type Wording = Words & {
   language: Language
   count: (number: number) => string
+  /** As `count`, but rounded down to at most six characters: 3.2k, 998.7k, 1.25M. */
+  shortCount: (number: number) => string
   /** A day as people write it: 16 Dec 2026. */
   day: (ms: number) => string
 }
@@ -24,6 +26,11 @@ export const wordsIn = (language: Language): Wording => ({
   ...WORDS[language],
   language,
   count: number => number.toLocaleString(LOCALES[language]),
+  shortCount: number => {
+    if (number < 1_000) return String(Math.floor(number))
+    if (number < 1_000_000) return `${(Math.floor(number / 100) / 10).toLocaleString(LOCALES[language])}k`
+    return `${(Math.floor(number / 10_000) / 100).toLocaleString(LOCALES[language])}M`
+  },
   day: ms => new Date(ms).toLocaleDateString(LOCALES[language], { day: 'numeric', month: 'short', year: 'numeric' }),
 })
 

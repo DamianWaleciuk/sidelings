@@ -6,7 +6,7 @@ import rabbit from '../src/creatures/catalog/rabbit'
 import { CREATURES } from '../src/creatures/catalog'
 import { OCCASIONS, TOPICS } from '../src/creatures/model/personality'
 import type { Occasion, Personality } from '../src/creatures/model/personality'
-import { bottomEdge, layoutBubble, squeezeBubble } from '../src/ui/bubble-layout'
+import { bottomEdge, cutBubble, layoutBubble, squeezeBubble } from '../src/ui/bubble-layout'
 import { wrap } from '../src/text-width'
 
 const CELL = {
@@ -92,7 +92,8 @@ test('petting the rabbit opens a bubble and a click on it closes it', async ($, 
     const said = (await ui.find({ type: 'Box', in: 'bubble' }))?.text
     expect(isOneOf(said, lines('pet'))).toBe(true)
 
-    expect((await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' }))?.props).toMatchObject({ color: rabbit.palette.O })
+    // The arrow goes to the pet: beside the bubble in the terminal, under it in the desktop app.
+    expect((await ui.find({ type: 'Text', text: surface === 'terminal' ? /^\s╰╮$/ : /^ +╰╯$/, in: 'bubble' }))?.props).toMatchObject({ color: rabbit.palette.O })
 
     await ui.pointer(BUBBLE_CLICK)
     expect(await ui.find({ key: 'bubble' })).toBeUndefined()
@@ -104,9 +105,12 @@ test('petting the rabbit opens a bubble and a click on it closes it', async ($, 
 test('the rows the terminal gives are enough for every line', () => {
   // Measured in Claude Code: 8 rows and 40 columns, however big the window. Over the pet the prompt adds 4 and the pet takes 7.
   const room = { columns: 40, rows: 8 + 4 - rabbit.height / 4 }
+  // Beside the pet there are fewer columns, but all the rows.
+  const beside = { columns: 40 - rabbit.width / 2 - 1, rows: 8 }
   for (const { personality } of Object.values(CREATURES)) {
     const all = poolsOf(personality).flatMap(([, pool]) => pool.map(line => fillLine(line, DETAILS)))
     expect(all.filter(line => layoutBubble(line, room) === undefined)).toEqual([])
+    expect(all.filter(line => cutBubble(line, beside)?.lines.at(-1)?.endsWith('…') !== false)).toEqual([])
   }
 })
 
@@ -123,6 +127,17 @@ test('a low or narrow window keeps the bubble', async ($, on) => {
     expect(await ui.find({ key: 'bubble' })).toBeUndefined()
     await ui.unmount()
   }
+})
+
+test('the bubble stands above all that is stacked on the prompt', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, FED)
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  await ui.pointer(PET_CLICK)
+  const boxes = (await ui.findAll({ type: 'Box' })).filter(({ props }) => props.anchor === 'above')
+  expect(boxes).toHaveLength(1)
+  expect(Number(boxes[0]?.props.bottom)).toBeGreaterThan(-1)
+  await ui.unmount()
 })
 
 test('a bubble closes by itself', async ($, on) => {

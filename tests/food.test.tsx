@@ -1,8 +1,10 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import rabbit from '../src/creatures/catalog/rabbit'
+import { FULL } from '../src/food/bowl'
 import { addToDay, dayOf, paceOf, showDollars, totalOf, worthOf } from '../src/food/costs'
 import { foodsOf, parseTokens } from '../src/food/foods'
+import { wordsIn } from '../src/words'
 
 const PANE = {
   plugin: 'sidelings',
@@ -93,4 +95,33 @@ test('the menu and the settings are painted on the terminal as it is', async ($,
   await $.command.run(command('feed'))
   await $.command.run(command('settings'))
   expect(opened).toEqual([['feed', 'transparent'], ['settings', 'transparent']])
+})
+
+test('a short number is never rounded up, nor wider than its place', () => {
+  const { shortCount } = wordsIn('en')
+  expect([0, 999, 1_000, 3_290, 999_999, 1_000_000, 9_999_999, FULL].map(shortCount)).toEqual(['0', '999', '1k', '3.2k', '999.9k', '1M', '9.99M', '10M'])
+  expect([3_200, 1_250_000].map(wordsIn('pl').shortCount)).toEqual(['3,2k', '1,25M'])
+})
+
+test('the terminal tells what is in the bowl under the floor, which goes on from the lower line of the prompt', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  on('ui.render', { component: 'StatusLine' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>{e.props.text ?? ''}</Text>
+  })
+  const props = { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} } as const
+  const ui = await $.ui.mount({ plugin: 'sidelings', component: 'BesidePrompt', surface: 'terminal', props })
+  const heights = async () => [(await ui.find({ key: 'bowl' }))?.props.bottom, (await ui.find({ key: 'floor' }))?.props.bottom]
+  expect(await ui.find({ type: 'Text', text: `${rabbit.foodIcon} 0` })).toBeDefined()
+  await $.command.run(command('feed 50k'))
+  expect(await ui.find({ type: 'Text', text: `${rabbit.foodIcon} 50k` })).toBeDefined()
+  expect(await heights()).toEqual([0, 1])
+
+  // A status line of the person's own puts the prompt higher, and so the floor.
+  const status = await $.ui.mount({ plugin: 'sidelings', component: 'StatusLine', surface: 'terminal', props: { text: 'one\ntwo', isManaged: false, isWorking: false, maxRows: 5, columns: 100 } })
+  await clock.advance(1)
+  expect(await heights()).toEqual([2, 3])
+  await status.unmount()
+  await ui.unmount()
 })
