@@ -64,8 +64,8 @@ const MOST_COVERED = 1
  * anchored above the prompt and all that is stacked on it, so the footer does not
  * matter: it keeps its place where there is room over what is stacked, and
  * otherwise stands right over it. It never reaches over `floatRows`, coming lower
- * where it must; where the rows do not allow the arrow it is left out before any
- * text is.
+ * where it must; where the rows do not allow the arrow in its place, or only lower
+ * on the pet, it is left out before any text is.
  *
  * Where the window is so low that words would be cut, or that its frame would
  * cover more of the pet than `MOST_COVERED` rows, it goes beside the pet, above all
@@ -85,8 +85,9 @@ export function placeBubble({ pet, bubble, floatColumns, floatRows, isWorking, w
   // The row of the arrow is the top row of the pet that shows, under the one kept for a hop, or lower where three lines would not fit
   // over it in a full room: the same place for every number of lines, so that the bubble grows upwards from it.
   const arrowAt = Math.max(0, Math.min(rows - ROWS.hop - ROWS.box, ROWS.float - (BUBBLE_LINES + BORDERS + TIP_ROWS)) - stacked)
-  // The arrow takes a row of its own under the frame; where the rows do not allow it, it is left out.
-  const hasTip = above !== undefined && frameRows + TIP_ROWS <= floatRows
+  // The arrow takes a row of its own under the frame; where the rows do not allow it, it is left out. So it is where the bubble would
+  // have to come lower than its place: the arrow would be further down the pet, where its eyes may be, and the text keeps priority.
+  const hasTip = above !== undefined && arrowAt + frameRows + TIP_ROWS <= floatRows
   const tipRows = hasTip ? TIP_ROWS : 0
   // Where the window is so low that the bubble would not stand there, it comes lower, as far as it must.
   const bottom = Math.max(0, Math.min(arrowAt + TIP_ROWS - tipRows, floatRows - frameRows - tipRows))

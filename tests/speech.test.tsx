@@ -323,3 +323,29 @@ test('the arrow of a bubble stays in one place whatever its lines, and the bubbl
     }
   }
 })
+
+test('in a low window the arrow stays off the eyes too, or is left out', () => {
+  const word = 'x'.repeat(30)
+  // A tall one built from the rabbit: 24 dots high, its eyes at grid row 8, the highest the rules for creatures to come allow.
+  const grid = rabbit.acts.breathe[0].grid.slice(0, 24).map((row, y) => (y === 8 ? row.replace(/./g, 'E') : row.replace(/E/g, 'P')))
+  const eyed = { ...rabbit, id: 'eyed', height: 24, acts: { ...rabbit.acts, breathe: [{ ...rabbit.acts.breathe[0], grid }] } } as typeof rabbit
+  for (const pet of [...Object.values(CREATURES), eyed]) {
+    const rows = pet.height / 4
+    const eyes = pet.acts.breathe[0].grid.flatMap((row, y) => (row.includes('E') ? [y] : []))
+    const eyeRow = Math.floor(Math.min(...eyes) / 4)
+    for (const count of [1, 2, 3]) {
+      for (const [windowRows, floatRows] of [[18, 7], [18, 6], [21, 7], [21, 6]] as const) {
+        const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
+        const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows, isWorking: false, windowRows })
+        if (placed?.speech.tip === 'beside') continue
+        const stacked = reachOf(floatRows, windowRows) - floatRows
+        const bottom = Number(placed?.place.bottom)
+        const hasTip = typeof placed?.speech.tip === 'number'
+        // The row of the pet, from its top, that the arrow would be on, or the frame's lowest row where there is none.
+        const arrowRow = rows - 2 - stacked - bottom - (hasTip ? 1 : 0)
+        const where = [pet.id, count, windowRows, floatRows]
+        expect([...where, hasTip ? arrowRow < eyeRow : true, bottom + (placed?.speech.lines.length ?? 0) + 2 + (hasTip ? 1 : 0) <= floatRows]).toEqual([...where, true, true])
+      }
+    }
+  }
+})
