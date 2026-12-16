@@ -3,9 +3,9 @@ import { expect, mock, test } from 'claude-code/testing'
 import { fillLine, linesFor, pickLine } from '../src/pet/line'
 import { quietOf } from '../src/pet/nature'
 import rabbit from '../src/creatures/catalog/rabbit'
-import { PERSONALITIES } from '../src/personalities'
-import { OCCASIONS, TOPICS } from '../src/personalities/personality'
-import type { Occasion, Personality } from '../src/personalities/personality'
+import { CREATURES } from '../src/creatures/catalog'
+import { OCCASIONS, TOPICS } from '../src/creatures/model/personality'
+import type { Occasion, Personality } from '../src/creatures/model/personality'
 import { bottomEdge, layoutBubble, wrap } from '../src/ui/bubble-layout'
 
 const CELL = {
@@ -25,7 +25,7 @@ const NO_ANSWER = {
   },
 } as const
 
-const lines = (occasion: Occasion) => linesFor(rabbit, PERSONALITIES.lazy, 'en', occasion)
+const lines = (occasion: Occasion) => linesFor(rabbit, 'en', occasion)
 /** The words in a drawn bubble, without the frame around them. */
 const wordsOf = (drawn = '') => drawn.replace(/[│╭╮╰╯─\s]+/g, ' ').trim()
 const isOneOf = (drawn: string | undefined, pool: readonly string[]) => pool.includes(wordsOf(drawn))
@@ -42,7 +42,7 @@ const poolsOf = (spoken: Personality): Array<[string, readonly string[]]> => [
   ...TOPICS.map((topic): [string, readonly string[]] => [topic, spoken.topics[topic] ?? []]),
 ]
 
-for (const [name, personality] of Object.entries(PERSONALITIES)) {
+for (const [name, { personality }] of Object.entries(CREATURES)) {
   test(`${name} has lines short enough and with no slot left open`, () => {
     const filled = poolsOf(personality).flatMap(([, pool]) => pool.map(line => fillLine(line, DETAILS)))
     expect(filled.filter(line => line.length > 60 || line.includes('{'))).toEqual([])
@@ -95,7 +95,7 @@ test('petting the rabbit opens a bubble and a click on it closes it', async ($, 
 test('the rows the terminal gives are enough for every line', () => {
   // Measured in Claude Code: 8 rows and 40 columns, however big the window; the prompt adds 4 and the pet takes 7.
   const room = { columns: 40, rows: 8 + 4 - rabbit.height / 4 }
-  for (const personality of Object.values(PERSONALITIES)) {
+  for (const { personality } of Object.values(CREATURES)) {
     const all = poolsOf(personality).flatMap(([, pool]) => pool.map(line => fillLine(line, DETAILS)))
     expect(all.filter(line => layoutBubble(line, room) === undefined)).toEqual([])
   }
@@ -171,7 +171,7 @@ test('the rabbit jokes about what the prompt is about', async ($, on) => {
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
 
   await $.prompt.submit(typed('napraw logowanie'))
-  expect(PERSONALITIES.lazy.topics.login).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
+  expect(rabbit.personality.topics.login).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
 
   // The same topic again, once it would speak again: no second joke about it yet.
   await clock.advance(60_000 * quietOf(rabbit.nature) + 1_000)

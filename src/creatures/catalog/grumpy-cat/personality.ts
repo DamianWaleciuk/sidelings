@@ -1,8 +1,7 @@
-import type { Personality } from '../personality'
+import type { Personality } from '../../model/personality'
 
 /** Likes nothing and says so. Stays anyway, which is as close to fondness as it gets. */
-export const grumpy: Personality = {
-  character: 'Grumpy and impossible to please. Dislikes everything, complains about all of it in a dry, deadpan way, and expected no better.',
+export const PERSONALITY: Personality = {
   hello: [
     "Oh. It's you. Again.",
     'Good morning? Says who?',

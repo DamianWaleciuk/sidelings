@@ -53,13 +53,24 @@ for (const [id, creature] of Object.entries(CREATURES)) {
     // One emoji, as the button has the room for no more.
     expect(creature.foodIcon).toMatch(/^\p{Extended_Pictographic}\uFE0F?$/u)
 
-    const { stats, likes, dislikes, hobby, favourite } = creature.nature
+    const { stats, likes, dislikes, favourite } = creature.nature
+    const { hobby, dishes } = creature.about.en
     expect(Object.values(stats).every(percent => Number.isInteger(percent) && percent >= 0 && percent <= 100)).toBe(true)
     expect([1, 2, 3, 4, 5]).toContain(creature.rarity)
     expect(likes).not.toBe(dislikes)
     // It goes into a sentence, and a line of the settings.
     expect(hobby).toMatch(/^[a-z][^.]{3,55}$/)
     expect(creature.menu.map(({ id }) => id)).toContain(favourite)
+    expect(creature.menu.map(({ id }) => id)).toEqual([...dishes])
+    for (const about of Object.values(creature.about)) {
+      const { name, character } = about
+      expect([JSON.stringify(about).includes('TODO'), columnsOf(name) <= 16, columnsOf(character) <= 160]).toEqual([false, true, true])
+    }
+
+    // Its personality is its own.
+    expect(JSON.stringify(creature.personality)).not.toContain('TODO')
+    const others = Object.values(CREATURES).filter(({ id }) => id !== creature.id)
+    expect(others.every(({ personality, about: { en } }) => personality !== creature.personality && en.character !== creature.about.en.character)).toBe(true)
 
     // It gets somewhere, with its eyes on the way.
     expect([stride.left.at(-1)?.x, stride.right.at(-1)?.x]).toEqual([STRIDE, STRIDE])

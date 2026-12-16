@@ -3,7 +3,6 @@ import { expect, mock, test } from 'claude-code/testing'
 import { createWatcher } from '../src/pet/awareness/watcher'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { BITE } from '../src/food/bowl'
-import { PERSONALITIES, personalityOf } from '../src/personalities'
 import { buildQuestion, readReply } from '../src/pet/question'
 
 const CELL = {
@@ -29,7 +28,6 @@ test('a question holds the character, the prompt, the events and the earlier lin
     character: 'A grumpy pirate.',
     language: 'pl',
     nature: rabbit.nature,
-    isHobbyOn: false,
     moment: 'error',
     work: { prompt: 'fix the login', events: ['edited login.ts', 'a step failed'] },
     said: ['Arr.'],
@@ -50,14 +48,6 @@ test('a reply becomes one plain line, silence, or nothing of use', () => {
   expect(readReply('x'.repeat(91))).toBeUndefined()
 })
 
-test('a personality is chosen by name or described', () => {
-  expect(personalityOf(undefined, 'lazy')).toBe(PERSONALITIES.lazy)
-  expect(personalityOf('lazy', 'lazy')).toBe(PERSONALITIES.lazy)
-  expect(personalityOf('toString', 'lazy').character).toBe('toString')
-  expect(personalityOf('a pirate', 'lazy')).toEqual({ ...PERSONALITIES.lazy, character: 'a pirate' })
-  expect(personalityOf('grumpy', 'lazy')).toBe(PERSONALITIES.grumpy)
-})
-
 test('the watcher tells of the work without commands, paths or a whole long prompt', () => {
   const watcher = createWatcher()
   watcher.sawPrompt('x'.repeat(5_000), 14)
@@ -69,7 +59,7 @@ test('the watcher tells of the work without commands, paths or a whole long prom
   expect(watcher.work()).toEqual({ prompt: 'next', events: [] })
 })
 
-test('a fed pet says what the model answers, in the character described', async ($, on) => {
+test('a fed pet says what the model answers, in its own character', async ($, on) => {
   mock.clock(on)
   mock.store(on, { bowl: { tokens: 100_000, days: {} } })
   on('ui.open', () => NO_ROOM)
@@ -79,13 +69,12 @@ test('a fed pet says what the model answers, in the character described', async 
     return answer('Client angry? I would hide.')
   })
   on('prompt.submit', (_, e) => ({ text: e.text }))
-  await $.command.run(command('personality a Grumpy pirate'))
   const ui = await $.ui.mount(CELL)
 
   await $.prompt.submit(typed('the client is angry'))
   expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe('Client angry? I would hide.')
   expect(asked).toHaveLength(1)
-  expect(asked[0]?.system).toContain('a Grumpy pirate')
+  expect(asked[0]?.system).toContain(rabbit.about.en.character)
   expect(asked[0]?.prompt).toContain('the client is angry')
 
   // What the remark took is gone from the bowl and counted.
@@ -131,7 +120,7 @@ test('a hungry pet says so, not too often, and asks no model', async ($, on) => 
   on('prompt.submit', (_, e) => ({ text: e.text }))
   const ui = await $.ui.mount(CELL)
   await $.prompt.submit(typed('fix the login'))
-  expect([...rabbit.lines.en.hungry, ...PERSONALITIES.lazy.hungry]).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
+  expect([...rabbit.lines.en.hungry, ...rabbit.personality.hungry]).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
 
   await clock.advance(9 * 60_000)
   await $.prompt.submit(typed('fix the login'))
@@ -167,7 +156,7 @@ for (const [reason, left] of [
     on('prompt.submit', (_, e) => ({ text: e.text }))
     const ui = await $.ui.mount(CELL)
     await $.prompt.submit(typed('fix the login'))
-    expect(PERSONALITIES.lazy.topics.login).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
+    expect(rabbit.personality.topics.login).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
     expect((await $.command.run(command('stats')))?.text).toContain(`${left.toLocaleString('en-US')} tokens`)
     await ui.unmount()
   })

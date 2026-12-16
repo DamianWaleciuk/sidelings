@@ -4,16 +4,20 @@ import { join } from 'node:path'
 
 import { DISH_SIZE, EMPTY } from '../src/creatures/model/creature'
 import { OWN_LINES } from '../src/creatures/model/lines'
+import { OCCASIONS } from '../src/creatures/model/personality'
 import { LANGUAGE_CODES } from '../src/language'
 import { CREATURES_DIR, writeRegistry } from './registry'
 
 const starter = (id: string) => `import { createCreature } from '../../model/recipe'
+import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
+import { PERSONALITY } from './personality'
 
 export default createCreature({
   id: '${id}',
-  personality: 'lazy',
+  about: ABOUT,
+  personality: PERSONALITY,
   palette: {
     O: '#a894cc', // outline
     P: '#f08fa9', // cheeks
@@ -45,12 +49,11 @@ export default createCreature({
   lines: LINES,
   foodIcon: '🍽️', // one emoji of what it eats
   rarity: 1, // stars: 1 is common, 5 the rarest
-  // Who it is. Stats are percentages; likes and dislikes are topics from src/personalities/personality.ts.
+  // Who it is. Stats are percentages; likes and dislikes are topics from src/creatures/model/personality.ts.
   nature: {
     stats: { debugger: 50, motivation: 50, roastMaster: 50, talker: 50, energy: 50, courage: 50 },
     likes: 'thanks',
     dislikes: 'testsFailed',
-    hobby: 'collecting semicolons',
     favourite: 'feast',
   },
   // What only this creature does when idle: rows that change on either side, drawn as left halves.
@@ -96,6 +99,23 @@ ${LANGUAGE_CODES.map(code => `  ${code}: {\n${Object.entries(OWN_LINES).map(([oc
 }
 `
 
+const starterAbout = () => `import type { Abouts } from '../../model/about'
+
+/** The dishes are in the order of the menu, and the English ones are its ids. */
+export const ABOUT: Abouts = {
+${LANGUAGE_CODES.map(code => `  ${code}: { name: 'TODO', character: 'TODO', hobby: 'TODO', dishes: ['bite', 'snack', 'meal', 'feast'] },`).join('\n')}
+}
+`
+
+const starterPersonality = () => `import type { Personality } from '../../model/personality'
+
+/** How it talks in English, beside its own lines. Jokes about work go under topics. */
+export const PERSONALITY: Personality = {
+${OCCASIONS.map(occasion => todo(occasion, 2).slice(2)).join('\n')}
+  topics: {},
+}
+`
+
 const id = process.argv[2]
 if (id !== undefined) {
   if (!/^[a-z]+(-[a-z]+)*$/.test(id)) throw new Error(`"${id}" is not a name like red-panda`)
@@ -105,6 +125,8 @@ if (id !== undefined) {
   writeFileSync(join(folder, 'index.ts'), starter(id))
   writeFileSync(join(folder, 'menu.ts'), starterMenu())
   writeFileSync(join(folder, 'lines.ts'), starterLines())
+  writeFileSync(join(folder, 'about.ts'), starterAbout())
+  writeFileSync(join(folder, 'personality.ts'), starterPersonality())
 }
 writeRegistry()
-console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts its food in menu.ts and its words in lines.ts, then: npm run preview -- ${id}`)
+console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts, its food in menu.ts and its words in about.ts, lines.ts and personality.ts, then: npm run preview -- ${id}`)

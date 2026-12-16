@@ -1,4 +1,4 @@
-import type { Topic } from '../../personalities/personality'
+import type { Topic } from '../../creatures/model/personality'
 import { topicOfCommand } from './command'
 import { topicOfPrompt } from './prompt'
 

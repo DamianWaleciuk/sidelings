@@ -49,11 +49,11 @@ export function drawStars(rarity: number): string {
 const linesOf = (text: string, width: number) => wrap(text, Math.max(1, Math.floor(width / WORDS.letter)))
 
 /**
- * The tastes, the personality and the stats as one picture, as the panel draws
+ * The tastes and the stats as one picture, as the panel draws
  * only so many. It tells no size of its own, so the editor makes it as wide as
  * its place. The editor gives it the colour of its own text.
  */
-export function drawDetails({ facts, character, stats }: Details, colour: string, columns: number, spacing: Spacing): string {
+export function drawDetails({ facts, stats }: Details, colour: string, columns: number, spacing: Spacing): string {
   const width = columns * COLUMN
   const { size, line, font } = WORDS
   const parts: string[] = []
@@ -66,11 +66,6 @@ export function drawDetails({ facts, character, stats }: Details, colour: string
       write(words, NAME_WIDTH)
       top += line
     }
-  }
-  top += spacing.parts * line
-  for (const words of linesOf(character, width)) {
-    write(words, 0, ' opacity=".7" font-style="italic"')
-    top += line
   }
   top += spacing.parts * line
 
@@ -89,8 +84,8 @@ export function drawDetails({ facts, character, stats }: Details, colour: string
 }
 
 /** The details in words, for who cannot see the picture. */
-const tell = ({ facts, character, stats }: Details) =>
-  [...facts.map(([name, value]) => `${name}: ${value}`), character, ...stats.map(({ name, percent }) => `${name}: ${percent}%`)].join('\n')
+const tell = ({ facts, stats }: Details) =>
+  [...facts.map(([name, value]) => `${name}: ${value}`), ...stats.map(({ name, percent }) => `${name}: ${percent}%`)].join('\n')
 
 /** The card's stars, pet and words for the VS Code panel, which draws pictures. */
 export function drawCardPictures({ Svg }: Elements['vscode'], pet: Creature, act: Act): CardArt {

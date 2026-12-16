@@ -4,7 +4,6 @@ import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { stepAtTime } from '../src/creatures/model/animation'
 import { foodsOf } from '../src/food/foods'
-import { PERSONALITIES } from '../src/personalities'
 import { drawBubble, roomForBubble } from '../src/ui/panel/bubble'
 import { toSvg } from '../src/ui/panel/svg'
 import { createWalk } from '../src/ui/panel/walk'
@@ -86,7 +85,7 @@ test('every animation fits in a picture', () => {
 })
 
 test('a bubble stays on its track, in the room kept for it', () => {
-  const lines = Object.values(PERSONALITIES).flatMap(({ topics, character: _, ...said }) => [...Object.values(said), ...Object.values(topics)].flat())
+  const lines = Object.values(CREATURES).flatMap(({ lines: own, personality: { topics, ...said } }) => [...Object.values(own).flatMap(inOne => Object.values(inOne)), ...Object.values(said), ...Object.values(topics)].flat())
   for (const trackWidth of [288, 480]) {
     for (const text of lines) {
       for (const middle of [rabbit.width, trackWidth / 2, trackWidth - rabbit.width]) {
@@ -113,7 +112,7 @@ test('in VS Code the pet strolls above the prompt, with buttons beside it', asyn
   const source = async () => (await ui.findAll({ type: 'Svg' })).at(-1)?.props.source
   expect(await source()).toBe(strolling())
   const roomAbove = (await ui.findAll({ type: 'Svg' }))[0]?.props.height
-  expect(await ui.find({ type: 'Text', text: 'The bowl is empty' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: 'The bowl is empty.' })).toBeDefined()
 
   await ui.press({ key: 'feed' })
   await ui.press({ key: 'settings', link: { href: 'https://settings.invalid' } })

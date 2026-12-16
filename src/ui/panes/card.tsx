@@ -1,8 +1,9 @@
 import type { Elements, RenderElement } from 'claude-code'
 
 import type { Creature } from '../../creatures/model/creature'
-import { showDay } from '../../pet/collection'
 import { statsOf, tastesOf } from '../../pet/nature'
+import type { Wording } from '../../words'
+import { wrap } from '../bubble-layout'
 
 export const CARD_PANE = 'stats'
 /** How many rows the card takes with room between its parts, and between its stats too. */
@@ -23,8 +24,10 @@ const GAP = 2
 /** What the words need beside the picture, and the picture beside them. With less they go under it. */
 const DETAILS_COLUMNS = 36
 const PORTRAIT_COLUMNS = 18
-/** Rows the sentence about its personality takes, about. */
-const CHARACTER_ROWS = 3
+/** Rows of the card beside its picture: the border, the name and stars, and the buttons. */
+const OTHER_ROWS = 6
+/** How much higher than the words beside it the picture may be. */
+const TALLER_ROWS = 4
 /** Rows of the picture where the words are under it. */
 const STACKED_ROWS = 9
 export const STAR_COLOUR = '#ffd75e'
@@ -34,8 +37,6 @@ type Parts = Pick<Elements['terminal'], 'Box' | 'Text' | 'Button'>
 /** Who the pet is, in words and numbers. */
 export type Details = {
   facts: ReadonlyArray<readonly [name: string, value: string]>
-  /** Its personality, in a sentence or two. */
-  character: string
   stats: ReturnType<typeof statsOf>
 }
 
@@ -44,13 +45,13 @@ export type CardArt = {
   stars: RenderElement
   /** The pet, as large as this room lets it be. */
   portrait: (columns: number, rows: number) => RenderElement
-  /** The tastes, the personality and the stats under each other, across all of `columns`. */
+  /** The tastes and the stats under each other, across all of `columns`. */
   details: (details: Details, columns: number, spacing: Spacing) => RenderElement
 }
 
 export type CardProps = {
   pet: Creature
-  character: string
+  words: Wording
   /** When the person got it, where that is known. */
   since: number | undefined
   art: CardArt
@@ -62,14 +63,13 @@ export type CardProps = {
   close: () => Promise<unknown>
 }
 
-/** The pet as a character card: its name and stars on top, then its picture on the left half and who it is on the right. */
+/** The pet as a character card: its name and stars on top, then its picture and character on the left half and its tastes and stats on the right. */
 export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderElement {
-  const { pet, character, since, art, columns, rows, spacing, feed, close } = card
+  const { pet, words, since, art, columns, rows, spacing, feed, close } = card
   const colour = pet.palette.O
   const details: Details = {
-    facts: [...tastesOf(pet.nature), ...(since === undefined ? [] : [['Yours since', showDay(since)] as const])],
-    character,
-    stats: statsOf(pet.nature),
+    facts: [...tastesOf(pet, words), ...(since === undefined ? [] : [[words.facts.since, words.day(since)] as const])],
+    stats: statsOf(pet.nature, words),
   }
   const width = Math.min(CARD_COLUMNS, columns)
   const inside = Math.max(1, width - EDGES)
@@ -77,17 +77,25 @@ export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderE
   const right = isSplit ? Math.max(DETAILS_COLUMNS, Math.floor((inside - GAP) / 2)) : inside
   const left = isSplit ? inside - GAP - right : inside
   const { facts, stats } = details
-  const detailRows = facts.length + CHARACTER_ROWS + stats.length + 2 * spacing.parts + (stats.length - 1) * spacing.stats
+  const detailRows = facts.length + stats.length + spacing.parts + (stats.length - 1) * spacing.stats
+  const { name, character } = pet.about[words.language]
+  const sentences = wrap(character, Math.max(1, left - 2))
+  const room = (rows ?? Infinity) - OTHER_ROWS - 3 * spacing.parts - sentences.length
   return (
     <Box flexDirection="column" alignItems="center" justifyContent="center" width={columns} minHeight={rows} rowGap={spacing.parts}>
       <Box flexDirection="column" flexShrink={0} width={width} borderStyle="round" borderColor={colour} paddingX={PADDING} rowGap={spacing.parts}>
         <Box flexDirection="column" alignItems="center">
-          <Text bold color={colour}>{pet.id.toUpperCase()}</Text>
+          <Text bold color={colour}>{name.toUpperCase()}</Text>
           {art.stars}
         </Box>
         <Box flexDirection={isSplit ? 'row' : 'column'} flexWrap="nowrap" alignItems="center" columnGap={GAP} rowGap={spacing.parts}>
-          <Box width={left} flexShrink={0} justifyContent="center">
-            {art.portrait(left, isSplit ? detailRows : STACKED_ROWS)}
+          <Box width={left} flexShrink={0} flexDirection="column" alignItems="center" rowGap={spacing.parts}>
+            {art.portrait(left, isSplit ? Math.min(detailRows + TALLER_ROWS, room) : STACKED_ROWS)}
+            <Box flexDirection="column" alignItems="center">
+              {sentences.map(line => (
+                <Text italic dimColor>{line}</Text>
+              ))}
+            </Box>
           </Box>
           <Box width={right} flexShrink={1}>
             {art.details(details, right, spacing)}
@@ -95,8 +103,8 @@ export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderE
         </Box>
       </Box>
       <Box flexDirection="row" columnGap={2}>
-        <Button key="card-feed" hotkey="f" label="feed" onPress={feed} />
-        <Button key="close" hotkey="c" role="dismiss" label="close" onPress={close} />
+        <Button key="card-feed" hotkey="f" label={words.feed} onPress={feed} />
+        <Button key="close" hotkey="c" role="dismiss" label={words.close} onPress={close} />
       </Box>
     </Box>
   )

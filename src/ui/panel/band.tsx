@@ -5,8 +5,9 @@ import { EMPTY } from '../../creatures/model/creature'
 import type { Animation, Creature, Grid } from '../../creatures/model/creature'
 import { isHungry } from '../../food/bowl'
 import type { Bowl } from '../../food/bowl'
-import { showTokens } from '../../food/costs'
 import { LAMPS, LAMP_PALETTE } from '../../pet/lamp'
+import { capital } from '../../words'
+import type { Wording } from '../../words'
 import { FULL_WIDTH, drawBubble, roomForBubble } from './bubble'
 import { COLUMN, drawClickArea } from './click-area'
 import { label } from './label'
@@ -20,7 +21,7 @@ const DOT = 2
 const TRACK_SHARE = 0.5
 const MAX_TRACK = 240
 /** What the widest button takes, in columns, so that a narrow panel does not break its words. */
-const BUTTON_COLUMNS = 14
+const BUTTON_COLUMNS = 18
 const ICON_COLUMNS = 3
 const GAPS = 2
 
@@ -30,6 +31,7 @@ export type BandProps = {
   mood: Mood
   bubble: Bubble | null
   bowl: Bowl
+  words: Wording
   columns: number
   stroll: Stroll
   now: number
@@ -59,7 +61,7 @@ const atFoot = (grid: Grid, rows: number): Grid => [...Array.from({ length: rows
  */
 export function drawPetBand(elements: Elements['vscode'], band: BandProps): RenderElement {
   const { Box, Text, Button, Svg, Markdown } = elements
-  const { pet, mood, bubble, bowl, columns, stroll, now, actions } = band
+  const { pet, mood, bubble, bowl, words, columns, stroll, now, actions } = band
   const track = trackOf(pet, columns)
   const trackWidth = track * DOT
   const walk = createWalk(pet, track)
@@ -86,19 +88,19 @@ export function drawPetBand(elements: Elements['vscode'], band: BandProps): Rend
       <Box flexDirection="column" justifyContent="space-between" flexShrink={1} flexGrow={1} minWidth={BUTTON_COLUMNS}>
         <Box flexDirection="row" flexWrap="wrap" columnGap={1} rowGap={0.15}>
           {/* Solid only when it is the thing to do; the rest are light outlines. */}
-          <Button key="feed" label={label(pet.foodIcon, 'Feed')} dimColor={!isEmpty} variant={isEmpty ? 'primary' : 'secondary'} onPress={actions.feed} />
+          <Button key="feed" label={label(pet.foodIcon, capital(words.feed))} dimColor={!isEmpty} variant={isEmpty ? 'primary' : 'secondary'} onPress={actions.feed} />
           {mood === 'bed' ? (
-            <Button key="wake" label={label('☀️', 'Wake')} dimColor onPress={actions.wake} />
+            <Button key="wake" label={label('☀️', capital(words.wake))} dimColor onPress={actions.wake} />
           ) : (
-            <Button key="sleep" label={label('🌙', 'Sleep')} dimColor onPress={actions.sleep} />
+            <Button key="sleep" label={label('🌙', capital(words.sleep))} dimColor onPress={actions.sleep} />
           )}
           {/* On a line of its own, under the first two. */}
           <Box width="100%" flexDirection="row" flexWrap="wrap" columnGap={1} rowGap={0.15}>
-            <Button key="stats" label={label('📊', 'Stats')} dimColor onPress={actions.stats} />
-            <Button key="pets" label={label('🐾', 'Pets')} dimColor onPress={actions.pets} />
+            <Button key="stats" label={label('📊', capital(words.statsTitle))} dimColor onPress={actions.stats} />
+            <Button key="pets" label={label('🐾', capital(words.pets))} dimColor onPress={actions.pets} />
           </Box>
         </Box>
-        <Text dimColor>{isEmpty ? 'The bowl is empty' : `${showTokens(bowl.tokens)} tokens in the bowl`}</Text>
+        <Text dimColor>{isEmpty ? words.bowlEmpty : words.inBowl(words.count(bowl.tokens))}</Text>
       </Box>
       <Box flexDirection="column" justifyContent="flex-end" flexShrink={0} width={trackWidth / COLUMN}>
         <Svg source={drawAbove()} alt={bubble?.text ?? (lamp ? 'a lamp' : '')} width={trackWidth} height={roomRows * DOT} />

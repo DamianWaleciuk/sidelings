@@ -1,0 +1,97 @@
+import type { Stat } from '../creatures/model/nature'
+import type { Topic } from '../creatures/model/personality'
+
+/**
+ * Every word of the mod but what the pet says, in English; the other languages
+ * have the same. Numbers come as text. The names of stats and facts stand
+ * before a bar or a value, so they are at most 13 columns wide.
+ */
+export const en = {
+  stats: {
+    debugger: 'Debugger',
+    motivation: 'Motivation',
+    roastMaster: 'Roast master',
+    talker: 'Talker',
+    energy: 'Energy',
+    courage: 'Courage',
+  } satisfies Record<Stat, string>,
+  facts: { rarity: 'Rarity', likes: 'Likes', dislikes: 'Dislikes', hobby: 'Hobby', favourite: 'Loves to eat', since: 'Yours since' },
+  topics: {
+    tests: 'writing tests',
+    bug: 'hunting bugs',
+    login: 'logins',
+    database: 'databases',
+    design: 'design',
+    refactor: 'refactoring',
+    release: 'releases',
+    docs: 'docs',
+    rush: 'being rushed',
+    thanks: 'being thanked',
+    commit: 'commits',
+    push: 'pushing code',
+    install: 'installing packages',
+    testsFailed: 'failing tests',
+    errorStreak: 'errors in a row',
+    sameFile: 'editing one file over and over',
+    longTurn: 'long waits',
+    lateNight: 'late nights',
+  } satisfies Record<Topic, string>,
+
+  // Titles and buttons.
+  feed: 'feed',
+  statsTitle: 'stats',
+  pets: 'pets',
+  settings: 'settings',
+  sleep: 'sleep',
+  wake: 'wake',
+  close: 'close',
+  choose: 'choose',
+  chosen: 'chosen',
+  hide: "Don't show a sideling",
+  takeHalf: 'take half back',
+  takeAll: 'take it all back',
+  feedOrTake: 'feed or take back',
+  languageTitle: 'Language',
+  yourPets: 'Your sidelings',
+  feedYourPet: 'Feed your pet',
+
+  // The bowl.
+  bowl: 'Bowl',
+  bowlEmpty: 'The bowl is empty.',
+  bowlHolds: (tokens: string, remarks: string, dollars: string) => `In the bowl: ${tokens} tokens, about ${remarks} remarks or ${dollars}.`,
+  inBowl: (tokens: string) => `${tokens} tokens in the bowl`,
+  tokens: (tokens: string) => `${tokens} tokens`,
+  remarks: (remarks: string) => `~${remarks} remarks`,
+  nothingBought: 'Nothing is bought here: you let the pet use up to this many tokens of your own account, on Haiku.',
+  today: 'Today',
+  lastDays: 'Last 31 active days',
+  tally: (remarks: string, input: string, output: string, dollars: string) => `${remarks} remarks, ${input} tokens in, ${output} out, about ${dollars}`,
+
+  // Answers to commands.
+  pickFood: 'Pick something to eat.',
+  noRoomForMenu: 'There is no room for the menu: use /sidelings feed with an amount.',
+  amounts: (dishes: string) => `Give an amount such as 50k, or one of: ${dishes}.`,
+  tooMuch: (tokens: string) => `Too much: the bowl holds ${tokens} tokens.`,
+  busy: 'The bowl is in use by another session. Try again.',
+  mayUse: 'It may use that much of your own account, on Haiku.',
+  gaveBack: (tokens: string) => `The pet gave back ${tokens} tokens.`,
+  meet: (name: string) => `Meet your ${name}.`,
+  settingsOpen: 'Here are the settings.',
+  noRoomForSettings: 'There is no room for the settings. Try /sidelings language.',
+  hidden: 'Nobody is shown and no tokens are used. /sidelings pets brings one back.',
+  petsOpen: 'Here are your sidelings.',
+  petsList: (names: string) => `Yours: ${names}. Try /sidelings pets with a name, or hide.`,
+  noSuchPet: (name: string, names: string) => `You have no ${name}. Yours: ${names}.`,
+  petIsHere: (name: string) => `Your ${name} is here.`,
+  speaks: (language: string, all: string) => `Language: ${language}. Pick one of: ${all}.`,
+  noSuchLanguage: (asked: string, all: string) => `There is no ${asked}. Pick one of: ${all}.`,
+  speaksNow: (language: string) => `Language set: ${language}.`,
+  likesThat: 'It likes that.',
+  goodNight: 'Good night. No remarks and no tokens used until /sidelings wake or a click on the pet.',
+  goodMorning: 'Good morning.',
+  alreadyUp: 'The pet is already up.',
+  playing: (mood: string) => `Playing: ${mood}`,
+  usage: (commands: string, moods: string) => `Usage: /sidelings ${commands}, where a mood is one of ${moods}`,
+}
+
+export type Words = typeof en

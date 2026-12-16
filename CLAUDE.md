@@ -8,7 +8,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 - `npm run new -- <id>`: adds `src/creatures/catalog/<id>/` from a starter drawing and rebuilds the registry. Run it with no id after deleting a creature.
 - `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose), `.gif` (every animation) and `-food.png` (its menu), and lists colour clashes. Without an id it does every creature and opens a page with all of them. None of it is in git.
 - `npm run check`: types, `claude plugin validate`, `claude plugin test`. Run it before calling anything done.
-- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | personality <name or description> | language [name] | happy | sad | bored | eat | work | idle`.
+- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | language [name] | happy | sad | bored | eat | work | idle`.
 
 `npm run check` needs `.claude-plugin/types/`, which Claude Code writes the first time it loads the mod with `--plugin-dir`.
 
@@ -32,8 +32,10 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | its own words, through Haiku | `src/pet/question.ts` is what is asked, `remark.ts` the call, paid from the bowl |
 | what it notices about the work | `src/pet/awareness/`: plain rules on prompts, commands, error streaks and files; no `$`, nothing stored |
 | its own 20 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` |
-| its character, and the English lines that go with it | `src/personalities/<name>/`; occasions are required, topics may be left out |
-| the languages a pet speaks | `src/language.ts`; how wide their letters are: `src/text-width.ts` |
+| who it is in words, in every language: name, character, hobby, dishes | `src/creatures/catalog/<id>/about.ts` |
+| how it talks in English, jokes about the work included | `src/creatures/catalog/<id>/personality.ts`; occasions are required, topics may be left out: `src/creatures/model/personality.ts` |
+| any other word: menus, buttons, names of stats, answers to commands | `src/words/<language>.ts`, the same in all seven |
+| the languages there are | `src/language.ts`; how wide their letters are: `src/text-width.ts` |
 | how a creature looks and moves | `src/creatures/`, which has a `CLAUDE.md` of its own: what every creature must have, and how to draw one |
 | portions, the bowl, prices | `src/food/`: `foods.ts` (the dishes themselves are in `src/creatures/catalog/<id>/menu.ts`), `bowl.ts` (shared by all sessions, in `$.store`), `costs.ts` (the prices of Haiku) |
 | what is remembered between sessions | `src/settings.ts` |
@@ -43,7 +45,7 @@ Tests are in `tests/`, a file per area: `panel` for VS Code, `speech`, `mood` an
 
 Rules:
 
-- Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `settings`, `creatures` > `personalities` > `language`, `text-width`. The surfaces in `ui/` never import from each other.
+- Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `settings` > `words` > `creatures` > `language`, `text-width`. The surfaces in `ui/` never import from each other.
 - Drawing is in `ui/` and takes what it shows and what its buttons do as arguments: no `$` there.
 - Logic that needs no `$` goes in a file of its own, with a test. Only code that must touches `$`.
 - Functions that take `$` must be top-level declarations, and each `$.state` value is declared and read in the file that owns it: `validate` refuses the rest.
@@ -59,13 +61,14 @@ Rules:
 ## Decided
 
 - Everything is local (`$.store`). No Supabase until there is syncing, trading or a ranking; keep storage behind its own module.
-- The pet speaks the language chosen in the settings, English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). Haiku answers in it, and every creature has 20 lines of its own in each. The lines of the personalities, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Buttons, commands and answers stay English. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
-- Lines come from written pools by personality. A fed pet comments on the work in its own words instead, through Haiku (`$.model.complete`, on the account of the session); the pools stay as the fallback and for greetings and petting. Chosen over a model of our own: about 850 tokens a remark by estimate, so cents a month.
+- One language for all, chosen in the settings and English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). The pet speaks it, through Haiku and in its own 20 lines, and menus, buttons, stats and answers are written in it. Commands themselves stay English. The lines in `personality.ts`, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
+- Every creature has a personality of its own, which nobody can change.
+- Lines come from written pools of the creature. A fed pet comments on the work in its own words instead, through Haiku (`$.model.complete`, on the account of the session); the pools stay as the fallback and for greetings and petting. Chosen over a model of our own: about 850 tokens a remark by estimate, so cents a month.
 - Feeding is the only switch and the only budget: the person puts tokens in the bowl, the pet spends them on remarks, and the emptier the bowl the rarer they are (1, 3, then 10 minutes). Nothing is bought: say so wherever tokens are given. Hungry, it makes no remarks and only says that it is, and how to feed it: when greeting or petted, and otherwise at most every ten minutes. No falling ill, and no XP for being fed.
 - `punish` takes tokens back. `sleep` puts the pet to bed until woken, in every session: no remarks, nothing spent.
 - No hook waits for a remark. Only the start of the prompt and short notes of events with file names are sent: never commands, output or file contents.
 - The bubble sits above the pet, flush with the right edge, in a plain round frame of the pet's outline colour. The frame is drawn in characters, so its arrow is one unbroken line with the border.
-- Where the model gives no answer, jokes about the work come from rules. To add one: a topic in `personality.ts`, a rule in `src/pet/awareness/`, lines in each personality.
+- Where the model gives no answer, jokes about the work come from rules. To add one: a topic in `src/creatures/model/personality.ts`, a rule in `src/pet/awareness/`, lines in each creature, its name in `src/words/`.
 - The same topic is joked about at most once in ten minutes. Never claim tests passed: a piped command exits cleanly even when they failed.
 - A bubble must never be in the way: a click on it closes it, a written line closes itself after 8 s, and unasked a full pet speaks at most once a minute.
 - What the pet says in its own words stays until clicked, so that it can be read. Until then nothing takes its place and no new remark is paid for.
@@ -79,7 +82,7 @@ Rules:
 - A cell taller than the prompt is cut, so the pet floats up from a one-row cell.
 - The pet and its bubble are always on top. The terminal cuts what floats at the edge of a pane above the prompt, so there our pane draws the pet itself, in its corner, and the one beside the prompt is gone until the pane closes.
 - The terminal gives what floats 8 rows above the prompt and 40 columns, fewer rows in a low window (6 of 18, 4 of 12). So a bubble has two lines of 36, an arrow one row high and no close mark.
-- `/sidelings stats` opens a character card over the whole window (`placement: 'full'`): the name and stars on top, the pet on the left half, as large as fits, its tastes, personality and stats on the right one; on a narrow card they go under it. Where no card can be placed it answers in words. What was eaten is in the settings. The panel ignores the `size` of a text, so there the right half is one picture with larger letters.
+- `/sidelings stats` opens a character card over the whole window (`placement: 'full'`): the name and stars on top, the pet on the left half, as large as fits, with its character under it, its tastes and stats on the right one; on a narrow card they go under it. Where no card can be placed it answers in words. What was eaten is in the settings. The panel ignores the `size` of a text, so there the right half is one picture with larger letters.
 - The VS Code panel has nothing beside the prompt and runs no `Client`, so there the pet sits in the band above it (`AbovePrompt`), as pictures (SVG) that play by themselves. It strolls, and stops where it is while it speaks. The buttons for feeding and sleep are in a row at the top, those for the stats and the list of pets under them, the tokens in the bowl at the foot, and a cog for the settings in the top right corner, no higher than the buttons: the editor cuts what rises to its own caption; in the terminal the commands do that. The editor frames every band and names its plugin; that is not ours to take away.
 - The editor plays a picture from its start again whenever it likes (out of sight, another size or theme), so nothing may be told from a long one. A strolling pet is drawn again every 3 s from where it is.
 - In the panel the bubble looks as in the terminal, so it is drawn as a picture too, words and all. Its room is always kept: nothing may move when a bubble or the lamp shows.

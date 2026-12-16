@@ -15,8 +15,8 @@ export type Question = {
   /** What it speaks, whatever language the prompt is in. */
   language: Language
   nature: Nature
-  /** Whether its hobby is to come up this time. */
-  isHobbyOn: boolean
+  /** Its hobby, where that is to come up this time. */
+  hobby?: string
   moment: Moment
   work: Work
   /** The last lines it said, so that it does not repeat itself. */
@@ -34,11 +34,11 @@ const MOMENTS: Record<Moment, string> = {
 export const LONGEST_LINE = 64
 
 /** The system prompt and the message that ask the model for one line. */
-export function buildQuestion({ pet, character, language, nature, isHobbyOn, moment, work, said }: Question): { system: string; prompt: string } {
+export function buildQuestion({ pet, character, language, nature, hobby, moment, work, said }: Question): { system: string; prompt: string } {
   const system = [
     `You are a small ${pet} sitting beside the prompt of a programmer who works with a coding assistant.`,
     `Your character, which must show in every line: ${character}`,
-    describeNature(nature, isHobbyOn),
+    describeNature(nature, hobby),
     'Make one short remark about what is going on, specific to it, as that character would.',
     'Rules:',
     `- At most ${language === 'ja' ? '28 characters' : '10 words and 60 characters'}, one sentence, in natural, casual ${LANGUAGES[language].english} whatever language the prompt is in. Plain text: no quotes, no emoji.`,

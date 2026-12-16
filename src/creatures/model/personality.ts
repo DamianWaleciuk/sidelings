@@ -35,11 +35,10 @@ export const TOPICS = [
 export type Topic = (typeof TOPICS)[number]
 
 /**
- * How a pet talks: its character in a sentence or two, for the model, and the
- * lines written for it. Address the reader without assuming a gender. A topic
- * left out is simply not joked about.
+ * How a creature talks: the lines written for it in English, beside its own ones. No two
+ * creatures share one. Address the reader without assuming a gender. A topic left out is
+ * simply not joked about.
  */
 export type Personality = Readonly<Record<Occasion, readonly string[]>> & {
-  readonly character: string
   readonly topics: Readonly<Partial<Record<Topic, readonly string[]>>>
 }

@@ -1,7 +1,9 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
+import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
+import { PERSONALITY } from './personality'
 
 const EARS_BACK: HalfRows = {
   0: '..........',
@@ -29,7 +31,8 @@ const TAIL_UP: HalfRows = {
 
 export default createCreature({
   id: 'grumpy-cat',
-  personality: 'grumpy',
+  about: ABOUT,
+  personality: PERSONALITY,
   palette: {
     O: '#8fa3bf', // outline, brows and whiskers
     P: '#e58fa0', // inside of the ears, which do not show: every palette has it
@@ -76,7 +79,6 @@ export default createCreature({
     stats: { debugger: 65, motivation: 5, roastMaster: 75, talker: 90, energy: 30, courage: 85 },
     likes: 'testsFailed', // it said so from the start
     dislikes: 'thanks',
-    hobby: 'writing one-star reviews',
     favourite: 'lemon', // as sour as itself
   },
   // Lays its ears back, glares and lashes its tail.

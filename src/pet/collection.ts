@@ -47,6 +47,3 @@ export async function currentPet($: EngineInterface): Promise<Creature> {
   const { pet } = await loadSettings($)
   return (pet === undefined ? undefined : CREATURES[pet]) ?? STARTER
 }
-
-/** A day as people write it: 16 Dec 2026. */
-export const showDay = (ms: number): string => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })

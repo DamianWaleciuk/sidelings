@@ -5,8 +5,7 @@ import type { Bubble } from '../../types'
 import type { Noticed, Work } from './awareness/watcher'
 import { isHungry, readBowl } from '../food/bowl'
 import { paceOf } from '../food/costs'
-import { personalityOf } from '../personalities'
-import type { Occasion, Topic } from '../personalities/personality'
+import type { Occasion, Topic } from '../creatures/model/personality'
 import { loadSettings } from '../settings'
 import type { Moment } from './question'
 import { thinkOfLine } from './remark'
@@ -63,11 +62,10 @@ async function open($: EngineInterface, text: string, stays = false): Promise<vo
 /** Says a line written for the topic, if not joked about lately, or else for the occasion. */
 async function sayWritten($: EngineInterface, occasion: Occasion | undefined, about: Noticed | undefined, now: number): Promise<void> {
   const pet = await currentPet($)
-  const { personality: chosen, language } = await loadSettings($)
-  const personality = personalityOf(chosen, pet.personality)
+  const { language } = await loadSettings($)
   const isFresh = about !== undefined && now - (jokedAt.get(about.topic) ?? -Infinity) >= STALE_MS
-  const joke = isFresh ? pickLine(jokesAbout(about.topic, personality, language), said.at(-1), Math.random()) : undefined
-  const line = joke ?? (occasion && pickLine(linesFor(pet, personality, language, occasion), said.at(-1), Math.random()))
+  const joke = isFresh ? pickLine(jokesAbout(pet, language, about.topic), said.at(-1), Math.random()) : undefined
+  const line = joke ?? (occasion && pickLine(linesFor(pet, language, occasion), said.at(-1), Math.random()))
   if (line === undefined) return
 
   if (joke !== undefined && about !== undefined) jokedAt.set(about.topic, now)
@@ -99,9 +97,9 @@ export async function say($: EngineInterface, occasion: Occasion | undefined, { 
   // Taken before the answer comes, so that nothing else is asked meanwhile.
   spokeAt = now
   const think = async () => {
-    const { character } = personalityOf(settings.personality, pet.personality)
+    const { name, character, hobby } = pet.about.en
     const { language } = settings
-    const line = await thinkOfLine($, { pet: pet.id, character, language, nature: pet.nature, isHobbyOn: isOnHobby(Math.random()), said, ...seen })
+    const line = await thinkOfLine($, { pet: name, character, language, nature: pet.nature, hobby: isOnHobby(Math.random()) ? hobby : undefined, said, ...seen })
     const { isAsleep, isHidden } = await loadSettings($)
     if (line === null || spokeAt !== now || isAsleep || isHidden) return
     await (line === undefined ? sayWritten($, occasion, about, now) : open($, line, true))

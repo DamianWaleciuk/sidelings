@@ -66,9 +66,20 @@ test('the pet is fed and punished by command, with no more than fits or is there
   const run = async (args: string) => (await $.command.run(command(args)))?.text
   expect(await run('feed 50k')).toContain('In the bowl: 50,000 tokens')
   expect(await run('feed 11m')).toContain('Too much')
-  expect(await run('feed stone')).toContain('Feed it')
+  expect(await run('feed stone')).toContain('carrot, apple')
   expect(await run('punish 20k')).toContain('gave back 20,000 tokens. In the bowl: 30,000')
   expect(await run('punish')).toContain('gave back 30,000 tokens. The bowl is empty.')
+})
+
+test('in another language a dish goes by its name there, and numbers look as people write them', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { settings: { language: 'de' } })
+  const run = async (args: string) => (await $.command.run(command(args)))?.text
+  expect(await run('feed Möhre')).toContain('Im Napf: 10.000 Tokens')
+  expect(await run('feed carrot')).toContain('Im Napf: 20.000 Tokens')
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(await ui.find({ type: 'Text', text: '1 Möhre' })).toBeDefined()
+  await ui.unmount()
 })
 
 test('the menu and the settings are painted on the terminal as it is', async ($, on) => {

@@ -1,7 +1,9 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
+import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
+import { PERSONALITY } from './personality'
 
 /** An ear hanging down beside the face. */
 const EAR_DOWN: HalfRows = {
@@ -46,7 +48,8 @@ const PAW_LOW: HalfRows = {
 
 export default createCreature({
   id: 'rabbit',
-  personality: 'lazy',
+  about: ABOUT,
+  personality: PERSONALITY,
   palette: {
     O: '#a894cc', // outline
     P: '#f08fa9', // ears and cheeks
@@ -89,7 +92,6 @@ export default createCreature({
     stats: { debugger: 25, motivation: 30, roastMaster: 50, talker: 25, energy: 10, courage: 70 },
     likes: 'longTurn', // time for a nap
     dislikes: 'rush',
-    hobby: 'rating places to nap',
     favourite: 'cake',
   },
   // Pulls an ear down and washes it.

@@ -2,6 +2,8 @@ import type { EngineInterface } from 'claude-code'
 
 import { DEFAULT_LANGUAGE, readLanguage } from './language'
 import type { Language } from './language'
+import { wordsIn } from './words'
+import type { Wording } from './words'
 
 export type Settings = {
   /** Put to bed by the person: no remarks, in any session, until woken. */
@@ -10,9 +12,7 @@ export type Settings = {
   isHidden: boolean
   /** The id of the creature that is out; absent, the starter. */
   pet?: string
-  /** The name of a personality or a description of one; absent, the pet's own. */
-  personality?: string
-  /** What the pet speaks, in its own words and in written lines. */
+  /** What the pet speaks, and what the menus and answers are written in. */
   language: Language
 }
 
@@ -25,7 +25,6 @@ export async function loadSettings($: EngineInterface): Promise<Settings> {
     isAsleep: saved.isAsleep === true,
     isHidden: saved.isHidden === true,
     pet: typeof saved.pet === 'string' ? saved.pet : undefined,
-    personality: typeof saved.personality === 'string' ? saved.personality : undefined,
     language: (typeof saved.language === 'string' ? readLanguage(saved.language) : undefined) ?? DEFAULT_LANGUAGE,
   }
 }
@@ -33,4 +32,9 @@ export async function loadSettings($: EngineInterface): Promise<Settings> {
 export async function saveSettings($: EngineInterface, change: Partial<Settings>): Promise<void> {
   await $.store.set(KEY, { ...(await loadSettings($)), ...change })
   $.ui.invalidate('ui.render')
+}
+
+/** The words in the language chosen. */
+export async function loadWords($: EngineInterface): Promise<Wording> {
+  return wordsIn((await loadSettings($)).language)
 }

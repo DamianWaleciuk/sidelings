@@ -1,7 +1,8 @@
 import type { EngineInterface } from 'claude-code'
 
-import { NOTHING, addToDay, dayOf, showDollars, showTokens, worthOf } from './costs'
+import { NOTHING, addToDay, dayOf, showDollars, worthOf } from './costs'
 import type { Days, Tally } from './costs'
+import type { Wording } from '../words'
 
 /**
  * The tokens the pet may still spend and what it spent by day, shared by all
@@ -19,10 +20,10 @@ export const BITE = 1_000
 export const isHungry = ({ tokens }: Bowl): boolean => tokens < BITE
 
 /** What is in the bowl, in words. */
-export function describeBowl(bowl: Bowl): string {
-  if (isHungry(bowl)) return 'The bowl is empty.'
+export function describeBowl(bowl: Bowl, words: Wording): string {
+  if (isHungry(bowl)) return words.bowlEmpty
   const { remarks, dollars } = worthOf(bowl.tokens, bowl.days)
-  return `In the bowl: ${showTokens(bowl.tokens)} tokens, about ${showTokens(remarks)} remarks or ${showDollars(dollars)}.`
+  return words.bowlHolds(words.count(bowl.tokens), words.count(remarks), showDollars(dollars))
 }
 
 const bowlOf = (saved: unknown): Bowl => {

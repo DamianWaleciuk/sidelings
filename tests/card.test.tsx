@@ -3,7 +3,9 @@ import { expect, mock, test } from 'claude-code/testing'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { CELL_WIDTH } from '../src/creatures/model/paint'
 import { STATS } from '../src/creatures/model/nature'
-import { PERSONALITIES } from '../src/personalities'
+import { wordsIn } from '../src/words'
+import { LANGUAGE_CODES } from '../src/language'
+import { columnsOf } from '../src/text-width'
 import { CARD_ROWS, spacingIn } from '../src/ui/panes/card'
 
 const PANE = {
@@ -20,8 +22,12 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
     mock.clock(on)
     mock.store(on, { pets: { rabbit: new Date(2026, 11, 16, 12).getTime() } })
     const ui = await $.ui.mount({ ...PANE, surface })
-    const { stats, hobby, favourite } = rabbit.nature
-    const texts = ['RABBIT', PERSONALITIES.lazy.character, ...Object.values(STATS), ...Object.values(stats).map(percent => `${percent}%`), hobby, favourite, '16 Dec 2026']
+    const { stats, favourite } = rabbit.nature
+    const { hobby, character } = rabbit.about.en
+    const texts = ['RABBIT', ...Object.values(wordsIn('en').stats), ...Object.values(stats).map(percent => `${percent}%`), hobby, favourite, '16 Dec 2026']
+    // Its character is under the picture, broken into lines.
+    const words = (await ui.findAll({ type: 'Text' })).map(({ text }) => text).join(' ')
+    expect(words).toContain(character)
     // The panel draws the stars, the pet and all the words as pictures.
     if (surface === 'vscode') {
       const pictures = await ui.findAll({ type: 'Svg' })
@@ -56,7 +62,7 @@ test('the picture is on the left half and the bars across the right one, or unde
     const bars = (await ui.findAll({ type: 'Text', text: /^▆+$/ })).map(({ text }) => text.length)
     expect((await ui.find({ key: 'pet' }))?.props.width).toBe((rabbit.width / CELL_WIDTH) * scale)
     // Each stat is a part done and a part left.
-    expect(bars.reduce((sum, length) => sum + length, 0)).toBe(Object.keys(STATS).length * cells)
+    expect(bars.reduce((sum, length) => sum + length, 0)).toBe(STATS.length * cells)
     await ui.unmount()
   }
 })
@@ -75,4 +81,29 @@ test('the card asks for the whole window, and is told in words where it has no r
   isPlaced = false
   const told = (await $.command.run(command('stat')))?.text
   for (const part of ['Debugger', '25%', 'The bowl is empty.']) expect(told).toContain(part)
+})
+
+test('the card is written in the language chosen, with names that leave room for the bars', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { settings: { language: 'pl' }, pets: { rabbit: new Date(2026, 11, 16, 12).getTime() } })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  for (const text of ['KRÓLIK', 'Odwaga', 'Lubi', 'długie czekanie', 'ocenianie miejsc do drzemki', 'ciasto', '16 gru 2026']) {
+    expect(await ui.find({ type: 'Text', text })).toBeDefined()
+  }
+  await ui.unmount()
+  for (const code of LANGUAGE_CODES) {
+    const { stats, facts } = wordsIn(code)
+    const names = [...Object.values(stats), ...Object.values(facts)]
+    expect(names.filter(name => columnsOf(name) > 13)).toEqual([])
+  }
+})
+
+test('a window as low as the card asks for holds all of it', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { pets: { rabbit: 1 } })
+  for (const [bodyRows, scale] of [[40, 3], [CARD_ROWS, 2], [24, 2]] as const) {
+    const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, scroll: { offset: 0, bodyRows } } })
+    expect((await ui.find({ key: 'pet' }))?.props.width).toBe((rabbit.width / CELL_WIDTH) * scale)
+    await ui.unmount()
+  }
 })

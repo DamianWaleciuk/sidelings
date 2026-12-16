@@ -1,7 +1,8 @@
 import type { Mood } from '../../../types'
 import type { Lines } from './lines'
 import type { Nature } from './nature'
-import type { PersonalityName } from '../../personalities'
+import type { Abouts } from './about'
+import type { Personality } from './personality'
 
 /** Rows of one character per dot: a palette key, or `.` for a empty dot. */
 export type Grid = readonly string[]
@@ -33,7 +34,10 @@ export type IdleAct = (typeof IDLE_ACTS)[number]
 
 export type Creature = {
   id: string
-  personality: PersonalityName
+  /** Its name, character, hobby and dishes, in every language. */
+  about: Abouts
+  /** How it talks. Its own, and nobody can change it. */
+  personality: Personality
   /** Size of every grid, in dots: whole character cells of 2 by 4. */
   width: number
   height: number

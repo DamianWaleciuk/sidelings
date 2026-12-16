@@ -50,7 +50,7 @@ export function drawCardArt(elements: Elements['terminal'] | Elements['desktop']
         drawGrid(elements, enlarge(animationOf(pet, act)[0].grid, scale), pet.palette)
       )
     },
-    details: ({ facts, character, stats }, columns, spacing) => {
+    details: ({ facts, stats }, columns, spacing) => {
       const barColumns = Math.max(1, columns - NAME_COLUMNS - PERCENT_COLUMNS)
       return (
         <Box flexDirection="column" width={columns} rowGap={spacing.parts}>
@@ -66,7 +66,6 @@ export function drawCardArt(elements: Elements['terminal'] | Elements['desktop']
               </Box>
             ))}
           </Box>
-          <Text italic dimColor>{character}</Text>
           <Box flexDirection="column" rowGap={spacing.stats}>
             {stats.map(({ name, percent }) => {
               const { done, left } = barOf(percent, barColumns, [BAR, BAR])

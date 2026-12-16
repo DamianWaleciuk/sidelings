@@ -47,5 +47,4 @@ export function worthOf(tokens: number, days: Days): { remarks: number; dollars:
   return { remarks: Math.floor(share * basis.remarks), dollars: share * dollarsOf(basis) }
 }
 
-export const showTokens = (tokens: number): string => tokens.toLocaleString('en-US')
 export const showDollars = (dollars: number): string => `$${dollars.toFixed(dollars > 0 && dollars < 0.01 ? 4 : 2)}`

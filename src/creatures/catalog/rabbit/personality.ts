@@ -1,8 +1,7 @@
-import type { Personality } from '../personality'
+import type { Personality } from '../../model/personality'
 
 /** Would rather be asleep. Fond of the reader, mildly put out by work. */
-export const lazy: Personality = {
-  character: 'Lazy and sleepy. Would rather be napping, finds work tiring even to watch, but is fond of the person.',
+export const PERSONALITY: Personality = {
   hello: [
     'Working already? I was about to lie down.',
     'You do the code, I do the nap. Deal?',

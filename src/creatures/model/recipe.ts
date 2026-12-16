@@ -8,7 +8,8 @@ import type { GaitName } from './gait'
 import type { Lines } from './lines'
 import type { Nature } from './nature'
 import type { Mood } from '../../../types'
-import type { PersonalityName } from '../../personalities'
+import type { Abouts } from './about'
+import type { Personality } from './personality'
 
 /** Rows to replace in a drawing, by row number. */
 export type HalfRows = Readonly<Record<number, string>>
@@ -25,8 +26,10 @@ export type OwnPose = { left?: HalfRows; right?: HalfRows; eyes?: Gaze; ms: numb
  */
 export type Recipe = {
   id: string
-  /** Whose lines it speaks, from src/personalities. */
-  personality: PersonalityName
+  /** Its name, character, hobby and dishes, in every language. */
+  about: Abouts
+  /** How it talks, like no other creature. */
+  personality: Personality
   /** Colours of the drawing's keys. `O` (outline) also colours the bubble; `E` (eyes), `T` (tear), `M` (mouth) and `B` (blanket) have defaults. */
   palette: CreaturePalette
   /** The left half, sitting. Its number of rows is a multiple of 4. */
@@ -47,7 +50,7 @@ export type Recipe = {
   foodIcon: string
   /** Stars: 1 is common, 5 the rarest. */
   rarity: Rarity
-  /** Who it is: its stats, tastes and hobby. */
+  /** Who it is: its stats and tastes. */
   nature: Nature
   /** What only this creature does when idle, such as washing an ear. */
   signature: readonly [OwnPose, OwnPose, ...OwnPose[]]
@@ -94,7 +97,7 @@ function createBlanket(width: number): Grid {
 }
 
 /** Builds every frame and animation of a creature from its recipe. */
-export function createCreature({ id, personality, palette, half, eye, mouthRow, gait, step, menu, lines, foodIcon, rarity, nature, signature, squashRow, sad, twitch }: Recipe): Creature {
+export function createCreature({ id, about, personality, palette, half, eye, mouthRow, gait, step, menu, lines, foodIcon, rarity, nature, signature, squashRow, sad, twitch }: Recipe): Creature {
   const width = (half[0]?.length ?? 0) * 2
   const height = half.length + HOP
   const blank = EMPTY.repeat(width)
@@ -269,5 +272,5 @@ export function createCreature({ id, personality, palette, half, eye, mouthRow, 
     bed,
   }
 
-  return { id, personality, width, height, palette: { ...FACE, ...palette }, animations, acts, idles, stride: { left: stride('left'), right: stride('right') }, menu, lines, foodIcon, rarity, nature }
+  return { id, about, personality, width, height, palette: { ...FACE, ...palette }, animations, acts, idles, stride: { left: stride('left'), right: stride('right') }, menu, lines, foodIcon, rarity, nature }
 }

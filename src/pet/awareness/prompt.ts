@@ -1,4 +1,4 @@
-import type { Topic } from '../../personalities/personality'
+import type { Topic } from '../../creatures/model/personality'
 
 /**
  * Beginnings of words; the first topic that fits wins. The pet speaks English

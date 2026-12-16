@@ -1,28 +1,26 @@
-import type { Topic } from '../../personalities/personality'
+import type { Topic } from './personality'
 
 /**
  * What a creature is good at and how it behaves, each from 0 to 100 percent. Every one
  * must change something that can be seen: what they do is in src/pet/nature.ts.
  */
-export const STATS = {
-  debugger: 'Debugger', // how much sense it makes of errors
-  motivation: 'Motivation', // how much it cheers the work on; the less, the more it mocks it
-  roastMaster: 'Roast master', // kind words for the person when low, insults when high
-  talker: 'Talker', // how often it speaks, within what the bowl allows
-  energy: 'Energy', // how fast it moves, how far it walks and how soon it does something again
-  courage: 'Courage', // how it takes errors, and how long it is sad
-} as const
-export type Stat = keyof typeof STATS
+export const STATS = [
+  'debugger', // how much sense it makes of errors
+  'motivation', // how much it cheers the work on; the less, the more it mocks it
+  'roastMaster', // kind words for the person when low, insults when high
+  'talker', // how often it speaks, within what the bowl allows
+  'energy', // how fast it moves, how far it walks and how soon it does something again
+  'courage', // how it takes errors, and how long it is sad
+] as const
+export type Stat = (typeof STATS)[number]
 
-/** Who a creature is, whatever personality the person gives it. */
+/** What a creature is like. */
 export type Nature = {
   stats: Readonly<Record<Stat, number>>
   /** The work that pleases it, and the work it grumbles at. */
   likes: Topic
   dislikes: Topic
-  /** What it does in its free time, to go after "Your hobby is": it brings it up now and then. */
-  hobby: string
-  /** The name of the dish on its menu that it is happiest about. */
+  /** The id of the dish on its menu that it is happiest about. */
   favourite: string
 }
 

@@ -2,7 +2,7 @@ import type { Creature } from '../creatures/model/creature'
 import type { OwnOccasion } from '../creatures/model/lines'
 import { DEFAULT_LANGUAGE } from '../language'
 import type { Language } from '../language'
-import type { Occasion, Personality, Topic } from '../personalities/personality'
+import type { Occasion, Topic } from '../creatures/model/personality'
 
 const OWN: Record<Occasion, OwnOccasion> = {
   hello: 'hello',
@@ -17,13 +17,13 @@ const OWN: Record<Occasion, OwnOccasion> = {
 }
 
 /** What can be said on an occasion: the creature's own lines, and in English those of its personality too. */
-export function linesFor({ lines }: Pick<Creature, 'lines'>, personality: Personality, language: Language, occasion: Occasion): readonly string[] {
+export function linesFor({ lines, personality }: Pick<Creature, 'lines' | 'personality'>, language: Language, occasion: Occasion): readonly string[] {
   const own = lines[language][OWN[occasion]]
   return language === DEFAULT_LANGUAGE ? [...own, ...personality[occasion]] : own
 }
 
 /** Jokes about a topic, which are written in English only. */
-export const jokesAbout = (topic: Topic, personality: Personality, language: Language): readonly string[] =>
+export const jokesAbout = ({ personality }: Pick<Creature, 'personality'>, language: Language, topic: Topic): readonly string[] =>
   language === DEFAULT_LANGUAGE ? (personality.topics[topic] ?? []) : []
 
 /** Picks a line other than the last one said. `roll` is from 0 up to 1. */
