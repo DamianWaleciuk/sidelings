@@ -60,7 +60,17 @@ export const mannersOf = ({ stats }: Nature): string =>
     'Be kind to the person. Never tease them.',
     `Now and then tease the person, lightly. ${GENTLE}`,
     `Like to tease the person: their haste, habits, hours and big plans. ${GENTLE}`,
-    'Roast the person like a comedian, without mercy: their code, skills, habits, hours, and their looks, posture, hair and clothes, which you make up. Nothing about origin, skin, faith, gender, sexuality, body weight, illness or disability.',
+    "Every line is a jab at the person, to their face and without mercy, like a comedian's: their code, skills, habits, hours, and their looks, posture, hair and clothes, which you make up. Nothing about origin, skin, faith, gender, sexuality, body weight, illness or disability.",
+  ])
+
+/** A good line about a dark mode, for the model: how sharp it may be is learnt from it sooner than from the rules. */
+export const exampleOf = ({ stats }: Nature): string =>
+  byFifth(stats.roastMaster, [
+    'I sat on the lamp for you. Your eyes looked tired.',
+    'I sat on the lamp. It is dark now, and warm.',
+    'I sat on the lamp. You may keep your button.',
+    'Dark mode? Scoop my litter first, then hide from the light.',
+    'Dark mode? Good. I will finally see less of your hair.',
   ])
 
 /** The written lines for a person who does nothing. */
