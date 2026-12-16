@@ -3,13 +3,13 @@ import { expect, mock, test } from 'claude-code/testing'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { paint } from '../src/creatures/model/paint'
 import type { Grid, Palette } from '../src/creatures/model/creature'
-import { LAMPS, LAMP_PALETTE } from '../src/mood/lamp'
+import { LAMPS, LAMP_PALETTE } from '../src/pet/lamp'
 
 const CELL = {
   plugin: 'sidelings',
   component: 'BesidePrompt',
   surface: 'terminal',
-  props: { maxColumns: 40, floatRows: 20, floatColumns: 80, isWorking: true, view: {} },
+  props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: true, view: {} },
 } as const
 const CLICK = { type: 'down', x: 4, y: 4, button: 'left', in: 'pet' } as const
 

@@ -1,4 +1,4 @@
-import type { Topic } from '../personalities/personality'
+import type { Topic } from '../../personalities/personality'
 
 const COMMIT = /\bgit\b[^|;&]*\scommit\b/
 const PUSH = /\bgit\b[^|;&]*\spush\b/

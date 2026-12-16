@@ -76,3 +76,16 @@ test('the pet is fed and punished by command, with no more than fits or is there
   expect(await run('punish 20k')).toContain('gave back 20,000 tokens. In the bowl: 30,000')
   expect(await run('punish')).toContain('gave back 30,000 tokens. The bowl is empty.')
 })
+
+test('the menu and the settings are painted on the terminal as it is', async ($, on) => {
+  mock.clock(on)
+  mock.store(on)
+  const opened: unknown[] = []
+  on('ui.open', (_, e) => {
+    opened.push([e.id, e.backgroundColor])
+    return { value: { isPlaced: true } }
+  })
+  await $.command.run(command('feed'))
+  await $.command.run(command('settings'))
+  expect(opened).toEqual([['feed', 'transparent'], ['settings', 'transparent']])
+})

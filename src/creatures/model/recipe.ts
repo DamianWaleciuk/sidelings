@@ -15,7 +15,7 @@ export type Recipe = {
   id: string
   /** Whose lines it speaks, from src/personalities. */
   personality: PersonalityName
-  /** Colours of the drawing's keys. `O` (outline) and `P` (accent) also colour the bubble; `E` (eyes), `T` (tear) and `B` (blanket) have defaults. */
+  /** Colours of the drawing's keys. `O` (outline) also colours the bubble; `E` (eyes), `T` (tear) and `B` (blanket) have defaults. */
   palette: CreaturePalette
   /** The left half, sitting. Its number of rows is a multiple of 4. */
   half: Grid

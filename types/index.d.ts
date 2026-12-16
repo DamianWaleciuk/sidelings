@@ -4,11 +4,11 @@ export type Mood = 'idle' | 'work' | 'happy' | 'sad' | 'sleep' | 'bedtime' | 'li
 /** What the pet is doing. `id` grows with every change, so a repeated mood restarts its animation. */
 export type Act = { mood: Mood; id: number }
 
-/** What the pet is saying. `id` tells one bubble from the next, so a late click closes only its own. */
-export type Bubble = { text: string; id: number }
+/** What the pet is saying. `id` tells one bubble from the next, so a late click closes only its own. One that `stays` waits for a click. */
+export type Bubble = { text: string; id: number; stays?: boolean }
 
 declare module 'claude-code' {
   interface PluginState {
-    sidelings: { act: Act; bubble: Bubble | null }
+    sidelings: { act: Act; bubble: Bubble | null; isInPane: boolean }
   }
 }

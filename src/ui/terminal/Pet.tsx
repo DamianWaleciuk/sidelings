@@ -1,10 +1,10 @@
 import type { ClientModule } from 'claude-code'
 
-import type { Act } from '../../types'
-import { stepAt } from '../creatures/model/animation'
-import { CELL_WIDTH, paint } from '../creatures/model/paint'
-import { CREATURES } from '../creatures/catalog'
-import type { UiMessage } from '../shared/messages'
+import type { Act } from '../../../types'
+import { stepAt } from '../../creatures/model/animation'
+import { CREATURES } from '../../creatures/catalog'
+import { drawGrid } from '../grid'
+import type { UiMessage } from './messages'
 
 const TICK_MS = 40
 
@@ -14,7 +14,7 @@ type Playing = PetProps & { step: number }
 
 /** Plays the pet's animation on the drawing surface itself, so no hook runs per frame. */
 const Pet: ClientModule<PetProps, Playing> = ({ creature, mood, id }, surface) => {
-  const { Box, Text } = surface.elements
+  const { Box } = surface.elements
   const pet = CREATURES[creature]
   if (!pet) return <Box />
 
@@ -50,17 +50,7 @@ const Pet: ClientModule<PetProps, Playing> = ({ creature, mood, id }, surface) =
   const index = isCurrent && !surface.isMotionReduced ? playing.step : 0
   const { grid } = stepAt(pet.animations[mood], index)
 
-  return (
-    <Box flexDirection="column" width={pet.width / CELL_WIDTH}>
-      {paint(grid, pet.palette).map(runs => (
-        <Text>
-          {runs.map(({ text, color }) => (
-            <Text color={color}>{text}</Text>
-          ))}
-        </Text>
-      ))}
-    </Box>
-  )
+  return drawGrid(surface.elements, grid, pet.palette)
 }
 
 export default Pet

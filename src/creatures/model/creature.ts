@@ -7,7 +7,7 @@ export type Grid = readonly string[]
 /** Palette key to a colour: `#rrggbb` or a theme key such as `text`. */
 export type Palette = Readonly<Record<string, string>>
 
-/** A creature's palette: its outline `O` and its accent `P` also colour its speech bubble. */
+/** A creature's palette: its outline `O` also colours its speech bubble. */
 export type CreaturePalette = Palette & Readonly<Record<'O' | 'P', string>>
 
 /** One step of an animation: the grid shown, for how long, and how many dots to the right where there is room to walk. */

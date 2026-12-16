@@ -1,9 +1,10 @@
-const MAX_TEXT = 30
+/** With its sides, the 40 columns the terminal gives; it gives few rows, so lines are long. */
+const MAX_TEXT = 36
 const MIN_TEXT = 10
-/** Beside the text: two borders, two blanks of padding, the close mark and the blank before it. */
-export const SIDES = 6
-/** Above and below the text: two borders and the two rows of the arrow. */
-const ENDS = 4
+/** Beside the text: two borders and two blanks of padding. */
+export const SIDES = 4
+/** Above and below the text: two borders and the tip of the arrow. */
+const ENDS = 3
 
 export type BubbleLayout = { width: number; lines: string[] }
 
@@ -41,17 +42,12 @@ export function layoutBubble(text: string, room: { columns: number; rows: number
 /**
  * The bottom border and the arrow it runs down into, as one unbroken line:
  *
- *   ╰─────╮  ╭──╯
- *         ╰╮╭╯
+ *   ╰──────╮╭───╯
  *          ╰╯
  *
  * `tipRight` counts the columns from the right edge to the middle of the tip.
  */
-export function bottomEdge(width: number, tipRight: number): readonly [string, string, string] {
-  const left = width - tipRight - 2
-  return [
-    `╰${'─'.repeat(left - 1)}╮  ╭${'─'.repeat(tipRight - 3)}╯`,
-    `${' '.repeat(left)}╰╮╭╯`,
-    `${' '.repeat(left + 1)}╰╯`,
-  ]
+export function bottomEdge(width: number, tipRight: number): readonly [string, string] {
+  const left = width - tipRight - 1
+  return [`╰${'─'.repeat(left - 1)}╮╭${'─'.repeat(tipRight - 2)}╯`, `${' '.repeat(left)}╰╯`]
 }

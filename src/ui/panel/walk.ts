@@ -1,6 +1,6 @@
-import { CELL_HEIGHT } from './paint'
-import { EMPTY } from './creature'
-import type { Animation, Creature, Step } from './creature'
+import { CELL_HEIGHT } from '../../creatures/model/paint'
+import { EMPTY } from '../../creatures/model/creature'
+import type { Animation, Creature, Step } from '../../creatures/model/creature'
 
 /** Dots forward with each hop. */
 const STRIDE = 8

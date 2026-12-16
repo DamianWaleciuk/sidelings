@@ -1,14 +1,13 @@
 import type { Elements, RenderElement } from 'claude-code'
 
-import { CELL_WIDTH, paint } from '../src/creatures/model/paint'
-import type { Grid, Palette } from '../src/creatures/model/creature'
-import { isHungry } from '../src/food/bowl'
-import type { Bowl } from '../src/food/bowl'
-import { showDollars, showTokens, worthOf } from '../src/food/costs'
-import { FOODS } from '../src/food/foods'
+import { describeBowl, isHungry } from '../../food/bowl'
+import type { Bowl } from '../../food/bowl'
+import { showDollars, showTokens, worthOf } from '../../food/costs'
+import { FOODS } from '../../food/foods'
+import { drawGrid } from '../grid'
 
 export const FEED_PANE = 'feed'
-export const FEED_ROWS = 13
+export const FEED_ROWS = 15
 
 type Parts = Pick<Elements['terminal'], 'Box' | 'Text' | 'Button'>
 
@@ -19,36 +18,16 @@ export type FeedActions = {
   close: () => Promise<unknown>
 }
 
-/** A still drawing in braille, for where no animation is needed. */
-export function drawGrid({ Box, Text }: Pick<Parts, 'Box' | 'Text'>, grid: Grid, palette: Palette): RenderElement {
-  return (
-    <Box flexDirection="column" width={(grid[0]?.length ?? 0) / CELL_WIDTH}>
-      {paint(grid, palette).map(runs => (
-        <Text>
-          {runs.map(({ text, color }) => (
-            <Text color={color}>{text}</Text>
-          ))}
-        </Text>
-      ))}
-    </Box>
-  )
-}
-
-/** What is in the bowl, in words. */
-export function describeBowl(bowl: Bowl): string {
-  if (isHungry(bowl)) return 'The bowl is empty.'
-  const { remarks, dollars } = worthOf(bowl.tokens, bowl.days)
-  return `In the bowl: ${showTokens(bowl.tokens)} tokens, about ${showTokens(remarks)} remarks or ${showDollars(dollars)}.`
-}
-
 /** The menu: what there is to eat, what it costs, and what is in the bowl. */
 export function drawFeedPane(parts: Parts, pet: string, bowl: Bowl, { feed, take, close }: FeedActions): RenderElement {
   const { Box, Text, Button } = parts
   return (
-    <Box flexDirection="column">
-      <Text bold>{`Feed your ${pet}`}</Text>
-      <Text>{describeBowl(bowl)}</Text>
-      <Box flexDirection="row" flexWrap="wrap" columnGap={3}>
+    <Box flexDirection="column" rowGap={1}>
+      <Box flexDirection="column">
+        <Text bold>{`Feed your ${pet}`}</Text>
+        <Text>{describeBowl(bowl)}</Text>
+      </Box>
+      <Box flexDirection="row" flexWrap="wrap" columnGap={2} rowGap={1}>
         {FOODS.map(({ id, tokens, palette, grid }, index) => {
           const { remarks, dollars } = worthOf(tokens, bowl.days)
           const price = `~${showDollars(dollars)}`

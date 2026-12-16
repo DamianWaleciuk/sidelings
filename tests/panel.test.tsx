@@ -3,13 +3,16 @@ import { expect, mock, test } from 'claude-code/testing'
 import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { stepAtTime } from '../src/creatures/model/animation'
-import { toSvg } from '../src/creatures/model/svg'
-import { createWalk } from '../src/creatures/model/walk'
-import { createStroll } from '../src/mood/stroll'
+import { FOODS } from '../src/food/foods'
+import { PERSONALITIES } from '../src/personalities'
+import { drawBubble, roomForBubble } from '../src/ui/panel/bubble'
+import { toSvg } from '../src/ui/panel/svg'
+import { createWalk } from '../src/ui/panel/walk'
+import { createStroll } from '../src/ui/panel/stroll'
 import type { Mood } from '../types'
 
 /** What 80 columns leave for the stroll, in dots. */
-const TRACK = 140
+const TRACK = 144
 const BAND = {
   plugin: 'sidelings',
   component: 'AbovePrompt',
@@ -63,6 +66,21 @@ test('every animation fits in a picture', () => {
   expect(Math.max(...sizes)).toBeLessThan(131_072)
 })
 
+test('a bubble stays on its track, in the room kept for it', () => {
+  const lines = Object.values(PERSONALITIES).flatMap(({ topics, character: _, ...said }) => [...Object.values(said), ...Object.values(topics)].flat())
+  for (const trackWidth of [288, 480]) {
+    for (const text of lines) {
+      for (const middle of [rabbit.width, trackWidth / 2, trackWidth - rabbit.width]) {
+        const bubble = drawBubble(text, { trackWidth, middle, outline: '#000000' })
+        expect(bubble?.height).toBe(roomForBubble(trackWidth))
+        expect((bubble?.left ?? -1) >= 0 && (bubble?.left ?? 0) + (bubble?.width ?? 0) <= trackWidth).toBe(true)
+      }
+    }
+  }
+  expect(drawBubble('a < b & c', { trackWidth: 288, middle: 100, outline: '#000000' })?.source).toContain('>a &lt; b &amp; c</text>')
+  expect(drawBubble('too narrow', { trackWidth: 40, middle: 20, outline: '#000000' })).toBeUndefined()
+})
+
 test('in VS Code the pet strolls above the prompt, with buttons beside it', async ($, on) => {
   const clock = mock.clock(on)
   mock.store(on)
@@ -72,25 +90,29 @@ test('in VS Code the pet strolls above the prompt, with buttons beside it', asyn
     return { value: { isPlaced: true } }
   })
   const ui = await $.ui.mount({ ...BAND, surface: 'vscode' })
-  const source = async () => (await ui.find({ type: 'Svg' }))?.props.source
+  // The pet is the last picture, under its bubble or lamp.
+  const source = async () => (await ui.findAll({ type: 'Svg' })).at(-1)?.props.source
   expect(await source()).toBe(strolling())
+  const roomAbove = (await ui.findAll({ type: 'Svg' }))[0]?.props.height
   expect(await ui.find({ type: 'Text', text: 'The bowl is empty' })).toBeDefined()
 
   await ui.press({ key: 'feed' })
-  await ui.press({ key: 'settings' })
+  await ui.press({ key: 'settings', link: { href: 'https://settings.invalid' } })
   expect(opened).toEqual(['feed', 'settings'])
 
   // Hungry as it is, it tells how to feed it, and stands where it got to until the bubble is gone.
   await clock.advance(11_000)
   const place = stepAtTime(walk, 11_000).x ?? 0
   expect(place).toBeLessThan(HOME)
-  await ui.press({ key: 'pet' })
+  await ui.press({ key: 'pet-0', link: { href: 'https://pet.invalid' } })
   expect(await source()).toBe(standing('happy', place))
   await clock.advance(5_000)
   expect(await source()).toBe(standing('idle', place))
-  expect(await ui.find({ type: 'Text', text: /sidelings feed/ })).toBeDefined()
-  await ui.press({ key: 'hush' })
-  expect(await ui.find({ key: 'hush' })).toBeUndefined()
+  const [above] = await ui.findAll({ type: 'Svg' })
+  expect(above?.props.alt).toMatch(/sidelings feed/)
+  expect(above?.props.height).toBe(roomAbove)
+  await ui.press({ key: 'close-0', link: { href: 'https://close.invalid' } })
+  expect(await ui.find({ key: 'close-0' })).toBeUndefined()
   expect(await source()).toBe(strolling(11_000))
 
   await ui.press({ key: 'sleep' })
@@ -99,6 +121,16 @@ test('in VS Code the pet strolls above the prompt, with buttons beside it', asyn
   expect(await source()).toBe(standing('bed', place))
   await ui.press({ key: 'wake' })
   expect(await ui.find({ key: 'sleep' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('in VS Code the menu shows a picture of every food, as a button there has only words', async ($, on) => {
+  mock.clock(on)
+  mock.store(on)
+  const props = { title: 'Feed', isFocused: true, bodyColumns: 80, placement: 'inline', scroll: { offset: 0, bodyRows: 13 }, view: {} } as const
+  const ui = await $.ui.mount({ plugin: 'sidelings', component: 'Pane', requestId: 'feed', props, surface: 'vscode' })
+  const pictures = (await ui.findAll({ type: 'Svg' })).map(({ props: { source } }) => source)
+  expect(pictures).toEqual(FOODS.map(({ grid, palette }) => toSvg([{ grid, ms: 1000 }], palette)))
   await ui.unmount()
 })
 

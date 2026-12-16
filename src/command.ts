@@ -1,16 +1,16 @@
 import type { EngineInterface } from 'claude-code'
 
-import { PET } from '../src/creatures/current'
-import { FULL, putIn, readBowl, takeBack } from '../src/food/bowl'
-import { NOTHING, dayOf, dollarsOf, showDollars, showTokens, totalOf } from '../src/food/costs'
-import type { Tally } from '../src/food/costs'
-import { FOODS, parseTokens } from '../src/food/foods'
-import { goToBed, petIt, react, wakeUp } from '../src/mood/mood'
-import { PERSONALITIES, personalityOf } from '../src/personalities'
-import { loadSettings, saveSettings } from '../src/settings/settings'
 import type { Mood } from '../types'
-import { FEED_PANE, FEED_ROWS, describeBowl } from './feed-pane'
-import { SETTINGS_PANE, SETTINGS_ROWS } from './settings-pane'
+import { PET } from './creatures/current'
+import { FULL, describeBowl, putIn, readBowl, takeBack } from './food/bowl'
+import { NOTHING, dayOf, dollarsOf, showDollars, showTokens, totalOf } from './food/costs'
+import type { Tally } from './food/costs'
+import { FOODS, parseTokens } from './food/foods'
+import { goToBed, petIt, react, wakeUp } from './pet/mood'
+import { PERSONALITIES, personalityOf } from './personalities'
+import { loadSettings, saveSettings } from './settings'
+import { FEED_PANE, FEED_ROWS } from './ui/panes/feed'
+import { SETTINGS_PANE, SETTINGS_ROWS } from './ui/panes/settings'
 
 /** Moods to look at by hand; going to bed has a command of its own. */
 const MOODS: readonly Mood[] = ['idle', 'work', 'happy', 'sad']
@@ -36,9 +36,12 @@ export async function punish($: EngineInterface, tokens?: number): Promise<numbe
 
 const AMOUNTS = `an amount such as 50k, or one of ${FOODS.map(({ id }) => id).join(', ')}`
 
+/** How both panes open. Without a colour of its own the terminal paints a pane grey. */
+const DIALOG = { focus: true, closeOnEscape: true, backgroundColor: 'transparent' } as const
+
 /** Opens the menu and answers with what to do next. */
 export async function openMenu($: EngineInterface): Promise<string> {
-  const { isPlaced } = await $.ui.open({ id: FEED_PANE, title: 'Feed', focus: true, closeOnEscape: true, rows: FEED_ROWS })
+  const { isPlaced } = await $.ui.open({ id: FEED_PANE, title: 'Feed', ...DIALOG, rows: FEED_ROWS })
   return isPlaced ? 'Pick something to eat.' : `There is no room for the menu. Try /sidelings feed with ${AMOUNTS}.`
 }
 
@@ -69,7 +72,7 @@ export async function readStats($: EngineInterface): Promise<string[]> {
 
 /** Opens the settings and answers with what to do next. */
 export async function openSettings($: EngineInterface): Promise<string> {
-  const { isPlaced } = await $.ui.open({ id: SETTINGS_PANE, title: 'Settings', focus: true, closeOnEscape: true, rows: SETTINGS_ROWS })
+  const { isPlaced } = await $.ui.open({ id: SETTINGS_PANE, title: 'Settings', ...DIALOG, rows: SETTINGS_ROWS })
   return isPlaced ? 'Here are the settings.' : 'There is no room for the settings. Try /sidelings personality and /sidelings stats.'
 }
 

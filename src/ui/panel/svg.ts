@@ -1,5 +1,5 @@
-import { EMPTY } from './creature'
-import type { Animation, Grid, Palette } from './creature'
+import { EMPTY } from '../../creatures/model/creature'
+import type { Animation, Grid, Palette } from '../../creatures/model/creature'
 
 /** An image knows nothing of the theme around it, so `text` becomes a grey that reads on light and dark. */
 const TEXT = '#8e8e99'

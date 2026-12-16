@@ -2,8 +2,8 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Timer } from 'claude-code'
 
 import type { Act, Mood } from '../../types'
-import { loadSettings, saveSettings } from '../settings/settings'
-import { hush, say } from '../speech/speech'
+import { loadSettings, saveSettings } from '../settings'
+import { hush, say } from './speech'
 
 const REACTION_MS = 4_000
 const NAP_AFTER_MS = 3 * 60_000

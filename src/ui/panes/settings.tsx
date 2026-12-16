@@ -1,6 +1,6 @@
 import type { Elements, RenderElement } from 'claude-code'
 
-import type { PersonalityName } from '../src/personalities'
+import type { PersonalityName } from '../../personalities'
 
 export const SETTINGS_PANE = 'settings'
 export const SETTINGS_ROWS = 14

@@ -8,7 +8,7 @@ import type { Mood } from '../types'
 const CELL = {
   plugin: 'sidelings',
   component: 'BesidePrompt',
-  props: { maxColumns: 40, floatRows: 20, floatColumns: 80, isWorking: false, view: {} },
+  props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} },
 } as const
 
 const SURFACES = ['terminal', 'desktop'] as const
@@ -63,4 +63,36 @@ test('the rabbit leaves a narrow window alone', async ($, on) => {
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, maxColumns: 6 } })
   expect(await ui.find({ type: 'Client' })).toBeUndefined()
   await ui.unmount()
+})
+
+test('a pane above the prompt takes the pet and its bubble on top of it, and gives it back', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  let unmountPane = async () => {}
+  on('ui.close', async () => {
+    await unmountPane()
+    return { value: undefined }
+  })
+  on('ui.panes', () => ({ value: [] }))
+  const props = { title: 'Feed', isFocused: true, bodyColumns: 100, placement: 'inline', scroll: { offset: 0, bodyRows: 16 }, view: {} } as const
+  const beside = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  const pane = await $.ui.mount({ plugin: 'sidelings', component: 'Pane', requestId: 'feed', surface: 'terminal', props })
+  unmountPane = () => pane.unmount()
+  await clock.advance(1)
+  expect(await beside.find({ key: 'pet' })).toBeUndefined()
+  await pane.pointer({ type: 'down', x: 4, y: 4, button: 'left', in: 'pet' })
+  expect(await pane.find({ key: 'bubble' })).toBeDefined()
+
+  // Beside the transcript it covers nothing.
+  await pane.redraw({ ...props, placement: 'dock' })
+  await clock.advance(1)
+  expect(await pane.find({ key: 'pet' })).toBeUndefined()
+  expect(await beside.find({ key: 'pet' })).toBeDefined()
+
+  await pane.redraw(props)
+  await clock.advance(1)
+  expect(await beside.find({ key: 'pet' })).toBeUndefined()
+  await pane.press({ key: 'close' })
+  expect(await beside.find({ key: 'pet' })).toBeDefined()
+  await beside.unmount()
 })

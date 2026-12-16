@@ -1,8 +1,8 @@
 import type { EngineInterface } from 'claude-code'
 
 import { BITE, finishBite, takeBite } from '../food/bowl'
-import { buildQuestion, readReply } from './ask'
-import type { Question } from './ask'
+import { buildQuestion, readReply } from './question'
+import type { Question } from './question'
 
 const MODEL = 'haiku'
 /** A later remark would be about something already gone. */

@@ -1,5 +1,5 @@
-import { stepAtTime } from '../creatures/model/animation'
-import type { Animation } from '../creatures/model/creature'
+import { stepAtTime } from '../../creatures/model/animation'
+import type { Animation } from '../../creatures/model/creature'
 
 export type Stroll = {
   /** Lets the pet walk, and answers how far into the walk it set off, in milliseconds. */

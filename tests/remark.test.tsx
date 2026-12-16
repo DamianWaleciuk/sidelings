@@ -1,18 +1,18 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-import { createWatcher } from '../src/awareness/watcher'
+import { createWatcher } from '../src/pet/awareness/watcher'
 import { BITE } from '../src/food/bowl'
 import { PERSONALITIES, personalityOf } from '../src/personalities'
-import { buildQuestion, readReply } from '../src/wit/ask'
+import { buildQuestion, readReply } from '../src/pet/question'
 
 const CELL = {
   plugin: 'sidelings',
   component: 'BesidePrompt',
   surface: 'terminal',
-  props: { maxColumns: 40, floatRows: 20, floatColumns: 80, isWorking: false, view: {} },
+  props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} },
 } as const
 
-const wordsOf = (drawn = '') => drawn.replace(/[│╭╮╰╯─×\s]+/g, ' ').trim()
+const wordsOf = (drawn = '') => drawn.replace(/[│╭╮╰╯─\s]+/g, ' ').trim()
 const typed = (text: string) => ({ text, wait: false, origin: { kind: 'composer' } }) as const
 const command = (args: string) =>
   ({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } }) as const
@@ -80,6 +80,31 @@ test('a fed pet says what the model answers, in the character described', async 
   const stats = (await $.command.run(command('stats')))?.text
   expect(stats).toContain('In the bowl: 99,280 tokens')
   expect(stats).toContain('Today: 1 remarks, 700 tokens in, 20 out')
+  await ui.unmount()
+})
+
+test('its own words stay until clicked, and nothing takes their place', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on, FED)
+  let calls = 0
+  on('model.complete', () => {
+    calls += 1
+    return answer(`Remark ${calls}.`)
+  })
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  const ui = await $.ui.mount(CELL)
+  const shown = async () => wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)
+  await $.prompt.submit(typed('fix the login'))
+  await clock.advance(5 * 60_000)
+  await $.prompt.submit(typed('fix the login'))
+  await $.command.run(command('pet'))
+  expect(await shown()).toBe('Remark 1.')
+  expect(calls).toBe(1)
+
+  await ui.pointer({ type: 'down', x: 3, y: 1, button: 'left', in: 'bubble' })
+  expect(await ui.find({ key: 'bubble' })).toBeUndefined()
+  await $.prompt.submit(typed('fix the login'))
+  expect(await shown()).toBe('Remark 2.')
   await ui.unmount()
 })
 

@@ -1,16 +1,16 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-import { fillLine, pickLine } from '../src/speech/line'
+import { fillLine, pickLine } from '../src/pet/line'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { PERSONALITIES } from '../src/personalities'
 import { OCCASIONS, TOPICS } from '../src/personalities/personality'
 import type { Occasion, Personality } from '../src/personalities/personality'
-import { bottomEdge, layoutBubble, wrap } from '../src/speech/bubble-layout'
+import { bottomEdge, layoutBubble, wrap } from '../src/ui/bubble-layout'
 
 const CELL = {
   plugin: 'sidelings',
   component: 'BesidePrompt',
-  props: { maxColumns: 40, floatRows: 20, floatColumns: 80, isWorking: false, view: {} },
+  props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} },
 } as const
 
 /** Enough to eat for the pet to speak at its quickest. */
@@ -26,7 +26,7 @@ const NO_ANSWER = {
 
 const lines = (occasion: Occasion) => PERSONALITIES.lazy[occasion]
 /** The words in a drawn bubble, without the frame around them. */
-const wordsOf = (drawn = '') => drawn.replace(/[│╭╮╰╯─×\s]+/g, ' ').trim()
+const wordsOf = (drawn = '') => drawn.replace(/[│╭╮╰╯─\s]+/g, ' ').trim()
 const isOneOf = (drawn: string | undefined, pool: readonly string[]) => pool.includes(wordsOf(drawn))
 
 const PET_CLICK = { type: 'down', x: 4, y: 4, button: 'left', in: 'pet' } as const
@@ -56,15 +56,15 @@ test('a line is not said twice in a row', () => {
 })
 
 test('a bubble fits its line, and gives up where the room is too small', () => {
-  expect(layoutBubble('Zzz...', { columns: 80, rows: 13 })).toEqual({ width: 16, lines: ['Zzz...'] })
+  expect(layoutBubble('Zzz...', { columns: 80, rows: 13 })).toEqual({ width: 14, lines: ['Zzz...'] })
   expect(layoutBubble('one two three four five six seven eight', { columns: 80, rows: 13 })?.lines).toHaveLength(2)
-  expect(layoutBubble('Zzz...', { columns: 15, rows: 13 })).toBeUndefined()
-  expect(layoutBubble('Zzz...', { columns: 80, rows: 4 })).toBeUndefined()
+  expect(layoutBubble('Zzz...', { columns: 13, rows: 13 })).toBeUndefined()
+  expect(layoutBubble('Zzz...', { columns: 80, rows: 3 })).toBeUndefined()
   expect(wrap('a verylongword b', 5)).toEqual(['a', 'veryl', 'ongwo', 'rd b'])
 })
 
 test('the arrow is one line with the border', () => {
-  expect(bottomEdge(16, 5)).toEqual(['╰────────╮  ╭──╯', '         ╰╮╭╯', '          ╰╯'])
+  expect(bottomEdge(16, 5)).toEqual(['╰─────────╮╭───╯', '          ╰╯'])
 })
 
 test('petting the rabbit opens a bubble and a click on it closes it', async ($, on) => {
@@ -76,7 +76,7 @@ test('petting the rabbit opens a bubble and a click on it closes it', async ($, 
     const said = (await ui.find({ type: 'Box', in: 'bubble' }))?.text
     expect(isOneOf(said, lines('pet'))).toBe(true)
 
-    expect((await ui.find({ type: 'Text', text: /╰╮╭╯/, in: 'bubble' }))?.props).toMatchObject({ color: rabbit.palette.O })
+    expect((await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' }))?.props).toMatchObject({ color: rabbit.palette.O })
 
     await ui.pointer(BUBBLE_CLICK)
     expect(await ui.find({ key: 'bubble' })).toBeUndefined()
@@ -85,10 +85,19 @@ test('petting the rabbit opens a bubble and a click on it closes it', async ($, 
   }
 })
 
+test('the rows the terminal gives are enough for every line', () => {
+  // Measured in Claude Code: 8 rows and 40 columns, however big the window; the prompt adds 4 and the pet takes 7.
+  const room = { columns: 40, rows: 8 + 4 - rabbit.height / 4 }
+  for (const personality of Object.values(PERSONALITIES)) {
+    const all = poolsOf(personality).flatMap(([, pool]) => pool.map(line => fillLine(line, DETAILS)))
+    expect(all.filter(line => layoutBubble(line, room) === undefined)).toEqual([])
+  }
+})
+
 test('a low window gets the rabbit without its bubble', async ($, on) => {
   mock.clock(on)
   mock.store(on, FED)
-  const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, floatRows: 8 } })
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, floatRows: 4 } })
   await ui.pointer(PET_CLICK)
   expect(await ui.find({ key: 'pet' })).toBeDefined()
   expect(await ui.find({ key: 'bubble' })).toBeUndefined()

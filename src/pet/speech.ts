@@ -2,15 +2,15 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Timer } from 'claude-code'
 
 import type { Bubble } from '../../types'
-import type { Noticed, Work } from '../awareness/watcher'
+import type { Noticed, Work } from './awareness/watcher'
 import { PET } from '../creatures/current'
 import { isHungry, readBowl } from '../food/bowl'
 import { paceOf } from '../food/costs'
 import { personalityOf } from '../personalities'
 import type { Occasion, Personality, Topic } from '../personalities/personality'
-import { loadSettings } from '../settings/settings'
-import type { Moment } from '../wit/ask'
-import { thinkOfLine } from '../wit/wit'
+import { loadSettings } from '../settings'
+import type { Moment } from './question'
+import { thinkOfLine } from './remark'
 import { fillLine, pickLine } from './line'
 
 const BUBBLE_MS = 8_000
@@ -50,12 +50,13 @@ type Speech = {
   seen?: { moment: Moment; work: Work }
 }
 
-async function open($: EngineInterface, text: string): Promise<void> {
+/** Opens a bubble, which closes by itself unless it `stays` until clicked. */
+async function open($: EngineInterface, text: string, stays = false): Promise<void> {
   const id = await $.clock.now()
   said = [...said, text].slice(-MEMORY)
   closing?.cancel()
-  await update($, bubble, () => ({ text, id }))
-  closing = $.clock.after(BUBBLE_MS, () => void hush($, id))
+  await update($, bubble, () => ({ text, id, stays }))
+  if (!stays) closing = $.clock.after(BUBBLE_MS, () => void hush($, id))
 }
 
 /** Says a line written for the topic, if not joked about lately, or else for the occasion. */
@@ -72,12 +73,13 @@ async function sayWritten($: EngineInterface, personality: Personality, occasion
 
 /**
  * Says a line, unless in bed, too soon after the last one, or with nothing to
- * say. A hungry pet says only that it is. Never waits for the model.
+ * say. A hungry pet says only that it is. Never waits for the model. Its own
+ * words stay until clicked, and until then it says nothing else.
  */
 export async function say($: EngineInterface, occasion: Occasion | undefined, { isAsked = false, about, seen }: Speech = {}): Promise<void> {
   const settings = await loadSettings($)
   const bowl = await readBowl($)
-  if (settings.isAsleep) return
+  if (settings.isAsleep || (await currentBubble($))?.stays) return
 
   const now = await $.clock.now()
   if (!isAsked && spokeAt !== undefined && now - spokeAt < (isHungry(bowl) ? paceOf(Infinity) : paceOf(bowl.tokens))) return
@@ -95,7 +97,7 @@ export async function say($: EngineInterface, occasion: Occasion | undefined, { 
   const think = async () => {
     const line = await thinkOfLine($, { pet: PET.id, character: personality.character, said, ...seen })
     if (line === null || spokeAt !== now || (await loadSettings($)).isAsleep) return
-    await (line === undefined ? sayWritten($, personality, occasion, about, now) : open($, line))
+    await (line === undefined ? sayWritten($, personality, occasion, about, now) : open($, line, true))
   }
   // The session may end while the pet still thinks; then there is nobody to tell.
   think().catch(() => undefined)
