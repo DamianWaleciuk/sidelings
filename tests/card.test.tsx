@@ -1,5 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
+import { CREATURES } from '../src/creatures/catalog'
+import beaver from '../src/creatures/catalog/beaver'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { CELL_WIDTH, paintSolid } from '../src/creatures/model/paint'
 import { STATS } from '../src/creatures/model/nature'
@@ -128,4 +130,18 @@ test('a larger pet is drawn in solid blocks, a line for every two rows of dots',
     ],
   ])
   expect([0.5, 1.9, 2, 3.9, 4].map(scaleIn)).toEqual([1, 1, 2, 2, 4])
+})
+
+test('the largest pet fits its card', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { settings: { pet: 'beaver' }, pets: { beaver: 1 } })
+  const cells = beaver.width / CELL_WIDTH
+  expect(cells).toBe(Math.max(...Object.values(CREATURES).map(({ width }) => width / CELL_WIDTH)))
+  for (const bodyColumns of [100, 40]) {
+    const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, bodyColumns } })
+    const width = Number((await ui.find({ type: 'Client', key: 'pet' }))?.props.width)
+    // The card is 70 columns at most, with its frame and the room inside it.
+    expect([bodyColumns, width > 0, width % cells, width <= Math.min(bodyColumns, 70) - 6]).toEqual([bodyColumns, true, 0, true])
+    await ui.unmount()
+  }
 })

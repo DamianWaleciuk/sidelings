@@ -349,3 +349,15 @@ test('in a low window the arrow stays off the eyes too, or is left out', () => {
     }
   }
 })
+
+test('in a window of 18 rows no line of its own is cut', () => {
+  for (const pet of Object.values(CREATURES)) {
+    for (const [code, own] of Object.entries(pet.lines)) {
+      const cut = Object.values(own).flat().filter(text => {
+        const placed = placeBubble({ pet, bubble: { id: 1, text }, floatColumns: 40, floatRows: 6, isWorking: false, windowRows: 18 })
+        return placed === undefined || isCut(placed.speech)
+      })
+      expect([pet.id, code, cut]).toEqual([pet.id, code, []])
+    }
+  }
+})

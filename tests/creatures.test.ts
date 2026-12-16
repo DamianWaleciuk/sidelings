@@ -12,7 +12,10 @@ import { columnsOf } from '../src/text-width'
 import { layoutBubble } from '../src/ui/bubble-layout'
 import { DISH_SIZE, IDLE_ACTS } from '../src/creatures/model/creature'
 import type { Animation } from '../src/creatures/model/creature'
+import type { Personality } from '../src/creatures/model/personality'
 
+/** Every line of a personality, those on topics included. */
+const linesOf = ({ topics, ...occasions }: Personality) => [...Object.values(occasions), ...Object.values(topics)].flat()
 const posesOf = (animation: Animation) => new Set(animation.map(({ grid }) => grid.join('\n')))
 
 for (const [id, creature] of Object.entries(CREATURES)) {
@@ -178,7 +181,19 @@ test('a floating creature rises and sinks without a squat', () => {
 
 test('the rubber duck only asks', () => {
   const { lines, personality } = duck
-  const { topics, ...occasions } = personality
-  const spoken = [...Object.values(lines).flatMap(own => Object.values(own)), ...Object.values(occasions), ...Object.values(topics)].flat()
+  const spoken = [...Object.values(lines).flatMap(own => Object.values(own).flat()), ...linesOf(personality)]
   expect(spoken.filter(line => !/[?？]$/.test(line))).toEqual([])
+})
+
+test('only the beaver swears, and not all the time', () => {
+  const swearsIn = (said: readonly string[]) => said.filter(line => /kurw/i.test(line)).length
+  for (const { id, lines, personality } of Object.values(CREATURES)) {
+    const allowed = id === 'beaver' ? { lines: [3, 4], personality: [1, 2, 3, 4, 5] } : { lines: [0], personality: [0] }
+    for (const code of LANGUAGE_CODES) {
+      const count = swearsIn(Object.values(lines[code]).flat())
+      expect([id, code, count, allowed.lines.includes(count)]).toEqual([id, code, count, true])
+    }
+    const count = swearsIn(linesOf(personality))
+    expect([id, count, allowed.personality.includes(count)]).toEqual([id, count, true])
+  }
 })
