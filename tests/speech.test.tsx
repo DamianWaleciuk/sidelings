@@ -132,9 +132,9 @@ test('what is stacked on the prompt takes no rows from a bubble over the pet', (
   expect([reachOf(4, 12), reachOf(6, 18), reachOf(3)]).toEqual([4, 6, 3])
 })
 
-for (const [name, text, hasArrow] of [
-  ['two lines stand over the pet with their arrow', 'Pour me some fresh lemon juice at last, you hopeless person.', true],
-  ['three lines go without the arrow and up, no lower on the pet than two', 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.', false],
+for (const [name, text, hasArrow, bottom] of [
+  ['two lines stand over the pet with their arrow', 'Pour me some fresh lemon juice at last, you hopeless person.', true, 3],
+  ['three lines stand over the pet with their arrow, the frame no lower than two', 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.', true, 2],
 ] as const) {
   test(`${name}, also while Claude works`, async ($, on) => {
     mock.clock(on)
@@ -145,10 +145,9 @@ for (const [name, text, hasArrow] of [
     await $.prompt.submit(typed('fix the login'))
     expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe(text)
     expect((await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' })) !== undefined).toBe(hasArrow)
-    // Five rows, the top one the eighth above the prompt, which is three rows over a footer of one.
+    // Two lines and the arrow stand as high as five rows, three lines and the arrow as six, the frame of three no lower than that of two. The top is the eighth row above the prompt.
     const box = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.position === 'absolute' && props.right === 0)
-    // Counted up from the line clear of the prompt, so it is three rows less than from the foot of the cell.
-    expect(box?.props).toMatchObject({ anchor: 'above', bottom: 8 - 5 })
+    expect(box?.props).toMatchObject({ anchor: 'above', bottom })
     await ui.unmount()
   })
 }
@@ -255,9 +254,9 @@ test('a bubble stands over what shows of every creature, whatever its size', () 
       expect(placed?.speech.lines).toHaveLength(count)
       // Over the footer and the floor, without the empty row kept for a hop.
       const shown = pet.height / 4 - 1
-      // `bottom` counts from the line clear of the prompt, which is the box and the footer over the floor here.
-      const covered = Math.max(0, shown - (Number(placed?.place.bottom) + 2))
-      expect([pet.id, count, covered]).toEqual([pet.id, count, pet.id === 'rabbit' && count > 1 ? 1 : 0])
+      // `bottom` counts from the line clear of the prompt, which is the box and the footer over the floor here. The frame stands over the arrow.
+      const covered = Math.max(0, shown - (Number(placed?.place.bottom) + 1 + 2))
+      expect([pet.id, count, covered]).toEqual([pet.id, count, pet.id === 'rabbit' && count > 2 ? 1 : 0])
     }
   }
 })
@@ -268,7 +267,8 @@ test('in a low window a bubble goes beside a creature rather than over its face'
     for (const floatRows of [7, 6, 5]) {
       const placed = placeBubble({ pet, bubble: { id: 1, text }, floatColumns: 40, floatRows, footerRows: 1, isWorking: false, windowRows: 3 * floatRows })
       const isBeside = placed?.speech.tip === 'beside'
-      const covered = pet.height / 4 - 1 - (Number(placed?.place.bottom) + 2)
+      // The frame stands over the arrow, if any.
+      const covered = pet.height / 4 - 1 - (Number(placed?.place.bottom) + (typeof placed?.speech.tip === 'number' ? 1 : 0) + 2)
       expect([pet.id, floatRows, isBeside || covered <= 1]).toEqual([pet.id, floatRows, true])
     }
   }
@@ -286,6 +286,26 @@ test('a bubble stays in the rows the host gives, over whatever is stacked on the
         const bottom = Number(placed?.place.bottom)
         expect([pet.id, count, floatRows, placed?.place.anchor, bottom >= 0, bottom + height <= floatRows]).toEqual([pet.id, count, floatRows, 'above', true, true])
         expect(at(3)).toEqual(placed)
+      }
+    }
+  }
+})
+
+test('a bubble over a creature has its arrow whatever its lines, and the arrow stays off the eyes', () => {
+  const word = 'x'.repeat(30)
+  for (const pet of Object.values(CREATURES)) {
+    const rows = pet.height / 4
+    const eyes = pet.acts.breathe[0].grid.flatMap((row, y) => (row.includes('E') ? [y] : []))
+    const eyeRow = Math.floor(Math.min(...eyes) / 4)
+    for (const count of [1, 2, 3]) {
+      // Nothing stacked, and a notice of one row.
+      for (const floatRows of [8, 7]) {
+        const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
+        const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows, footerRows: 1, isWorking: false, windowRows: 50 })
+        const bottom = Number(placed?.place.bottom)
+        // The rows of the pet from its top that the arrow is on, where the head is `rows - 2` over the anchor, less what is stacked.
+        const arrowRow = rows - 2 - (8 - floatRows) - bottom - 1
+        expect([pet.id, count, floatRows, typeof placed?.speech.tip, bottom + count + 3 <= floatRows, arrowRow < eyeRow]).toEqual([pet.id, count, floatRows, 'number', true, true])
       }
     }
   }

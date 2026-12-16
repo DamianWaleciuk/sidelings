@@ -52,17 +52,19 @@ export type PlaceProps = Pick<OnFloorProps, 'pet' | 'bubble' | 'floatColumns' | 
 
 export type Placed = { speech: BubbleProps; place: BoxProps }
 
-/** The rows of the pet that a bubble over its head may cover, the empty one kept for a hop not counted. */
+/** The rows of the pet that the frame of a bubble over its head may cover, the empty one kept for a hop not counted. The arrow may cover one more. */
 const MOST_COVERED = 1
 
 /**
- * The bubble over the pet, its arrow on the head, as low as the rows ask for: it
- * may cover the top of the pet but not its face. Like the one beside the pet, it
+ * The bubble over the pet, its arrow on the head, as low as the rows ask for: its
+ * frame may cover the top of the pet but not its face, and the arrow, drawn in two
+ * characters, one row more. Like the one beside the pet, it
  * is anchored above the prompt and all that is stacked on it, so the footer does
  * not matter: it keeps its height where there is room over what is stacked, and
- * otherwise stands right over it. It never reaches over `floatRows`. One with the most lines has no
- * arrow, so it grows upwards and comes no lower than a shorter one. Where the
- * window is so low that words would be cut, or that the bubble would cover more
+ * otherwise stands right over it. It never reaches over `floatRows`; where the rows do not allow
+ * the arrow, as with a notice stacked on the prompt, it is left out before any text
+ * is. Where the
+ * window is so low that words would be cut, or that its frame would cover more
  * of the pet than `MOST_COVERED` rows, it goes beside the pet, above all that is
  * stacked on the prompt and, as far as there are rows, above the lines of a turn;
  * unless that would cut words that fit whole over the head.
@@ -77,15 +79,20 @@ export function placeBubble({ pet, bubble, floatColumns, floatRows, isWorking, w
   // What is stacked on the prompt, which the footer does not tell of, and the rows the host leaves over it.
   const stacked = reach - floatRows
   const above = cutBubble(bubble.text, { columns: floatColumns, rows: Math.min(free + rows - ROWS.prompt, floatRows) })
-  const hasTip = above !== undefined && above.lines.length < BUBBLE_LINES && above.lines.length + BORDERS + TIP_ROWS <= floatRows
-  const down = above ? Math.max(0, above.lines.length + BORDERS + (hasTip ? TIP_ROWS : 0) - free) : 0
+  // The frame stands where it always has: two lines over their arrow, three one row higher, as the arrow of three hangs below them.
+  const frameRows = above ? above.lines.length + BORDERS : 0
+  const spare = above && above.lines.length < BUBBLE_LINES ? TIP_ROWS : 0
+  const down = above ? Math.max(0, frameRows + spare - free) : 0
+  // The head of the pet is this far over the anchor, and the frame's foot over it.
+  const frameBottom = ROWS.floor + rows - ROWS.box - stacked - down + spare
+  // The arrow takes a row of its own under the frame, never lower than the anchor; without room for it, it is left out.
+  const hasTip = above !== undefined && Math.max(0, frameBottom - TIP_ROWS) + frameRows + TIP_ROWS <= floatRows
   const onHead = above && {
     speech: { ...above, ...look, ...(hasTip && { tip: columns / 2 }) },
-    // From the line clear of the prompt and all on it: the pet's head over the prompt's upper line, less the rows stacked.
-    place: { ...standingStyles.bubbleOverHead, bottom: Math.max(0, ROWS.floor + rows - down - ROWS.box - stacked) },
+    place: { ...standingStyles.bubbleOverHead, bottom: Math.max(0, frameBottom - (hasTip ? TIP_ROWS : 0)) },
   }
   const isWhole = above !== undefined && !isCut(above)
-  if (onHead && isWhole && down - 1 <= MOST_COVERED) return onHead
+  if (onHead && isWhole && down - spare - 1 <= MOST_COVERED) return onHead
 
   const beside = cutBubble(bubble.text, { columns: floatColumns - columns - ARROW_COLUMNS, rows: floatRows })
   if (beside === undefined || (onHead && isWhole && isCut(beside))) return onHead
