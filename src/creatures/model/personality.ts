@@ -4,8 +4,8 @@ export const OCCASIONS = ['hello', 'done', 'error', 'pet', 'sleep', 'kind', 'pok
  * must hold even when the work went wrong. `kind` warms and `poke` teases a person who has
  * done nothing for a while: never about looks, wits or who they are. `roast` is the same
  * from a pet that holds nothing back: looks and skills too, but never origin,
- * faith, gender, weight or health. `hungry` is said in place of
- * all the others while the bowl is empty, and tells how to feed the pet.
+ * faith, gender, weight or health. `hungry` is said between
+ * the others while the bowl is empty, and tells how to feed the pet.
  */
 export type Occasion = (typeof OCCASIONS)[number]
 

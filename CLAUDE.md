@@ -31,7 +31,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | what the pet says, and when | `src/pet/speech.ts`, and `line.ts` for picking a written line |
 | its own words, through Haiku | `src/pet/question.ts` is what is asked, `remark.ts` the call, paid from the bowl |
 | what it notices about the work | `src/pet/awareness/`: plain rules on prompts, commands, error streaks and files; no `$`, nothing stored |
-| its own 20 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` |
+| its own 24 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` |
 | who it is in words, in every language: name, character, hobby, dishes | `src/creatures/catalog/<id>/about.ts` |
 | how it talks in English, jokes about the work included | `src/creatures/catalog/<id>/personality.ts`; occasions are required, topics may be left out: `src/creatures/model/personality.ts` |
 | any other word: menus, buttons, names of stats, answers to commands | `src/words/<language>.ts`, the same in all seven |
@@ -61,10 +61,10 @@ Rules:
 ## Decided
 
 - Everything is local (`$.store`). No Supabase until there is syncing, trading or a ranking; keep storage behind its own module.
-- One language for all, chosen in the settings and English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). The pet speaks it, through Haiku and in its own 20 lines, and menus, buttons, stats and answers are written in it. Commands themselves stay English. The lines in `personality.ts`, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
+- One language for all, chosen in the settings and English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). The pet speaks it, through Haiku and in its own 24 lines, and menus, buttons, stats and answers are written in it. Commands themselves stay English. The lines in `personality.ts`, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
 - Every creature has a personality of its own, which nobody can change.
 - Lines come from written pools of the creature. A fed pet comments on the work in its own words instead, through Haiku (`$.model.complete`, on the account of the session); the pools stay as the fallback and for greetings and petting. Chosen over a model of our own: about 850 tokens a remark by estimate, so cents a month.
-- Feeding is the only switch and the only budget: the person puts tokens in the bowl, the pet spends them on remarks, and the emptier the bowl the rarer they are (1, 3, then 10 minutes). Nothing is bought: say so wherever tokens are given. Hungry, it makes no remarks and only says that it is, and how to feed it: when greeting or petted, and otherwise at most every ten minutes. No falling ill, and no XP for being fed.
+- Feeding is the only switch and the only budget: the person puts tokens in the bowl, the pet spends them on remarks, and the emptier the bowl the rarer they are (1, 3, then 10 minutes). Nothing is bought: say so wherever tokens are given. Hungry, it asks no model: every other line is one of its six about the empty bowl, with how to feed it, and those between are its written ones. Unasked that is at most every ten minutes. No falling ill, and no XP for being fed.
 - `punish` takes tokens back. `sleep` puts the pet to bed until woken, in every session: no remarks, nothing spent.
 - No hook waits for a remark. Only the start of the prompt and short notes of events with file names are sent: never commands, output or file contents.
 - The bubble is in a plain round frame of the pet's outline colour, drawn in characters, so its arrow is one unbroken line with the border. In the terminal it is on the left of the pet, above the prompt; in the desktop app, in a pane and in VS Code it sits above the pet, flush with the right edge.

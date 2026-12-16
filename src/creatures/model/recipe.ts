@@ -44,7 +44,7 @@ export type Recipe = {
   step?: HalfRows
   /** Its own foods, from a bite to a feast; no other creature may have the same drawing. */
   menu: Menu
-  /** Its own 20 lines, in every language. */
+  /** Its own 24 lines, in every language. */
   lines: Lines
   /** One emoji of what it eats, for the button that feeds it. */
   foodIcon: string

@@ -8,7 +8,13 @@ export const LINES: Lines = {
     pet: ['Not there. Not there either. Still wrong. Go on.', 'Two strokes. The third one costs a finger.', "You're ruining my fur and my mood."],
     sleep: ["One eye stays open. I don't trust you.", 'Your keyboard was warmer.'],
     idle: ['I stared at the wall. It had more to say.', "There's a glass on your desk. For now.", 'You blink too loudly.', "I've met mice with a better plan."],
-    hungry: ['I can see the bottom of the bowl. /sidelings feed.', 'Not even a lemon left. /sidelings feed.'],
+    hungry: [
+      'I can see the bottom of the bowl. /sidelings feed.', 'Not even a lemon left. /sidelings feed.',
+      'Even the mice have moved out. /sidelings feed.',
+      'I chewed your cable. Too salty. /sidelings feed.',
+      'Your plant tastes awful. I checked twice. /sidelings feed.',
+      'I am now eyeing your sandwich. /sidelings feed.',
+    ],
   },
   pl: {
     hello: ['Znowu ty. A tak miło było tu bez nikogo.', 'Ogon w dół, uszy po sobie. Oto powitanie.', 'Byłem tu pierwszy. Zapamiętaj to.'],
@@ -17,7 +23,13 @@ export const LINES: Lines = {
     pet: ['Nie tu. Tu też nie. Dalej źle. Kontynuuj.', 'Dwa głaski. Trzeci kosztuje palec.', 'Psujesz mi futro i humor.'],
     sleep: ['Jedno oko czuwa. Nie ufam ci.', 'Twoja klawiatura była cieplejsza.'],
     idle: ['Gapiłem się w ścianę. Miała więcej do powiedzenia.', 'Na twoim biurku stoi szklanka. Na razie.', 'Za głośno mrugasz.', 'Znałem myszy z lepszym planem.'],
-    hungry: ['Widzę dno miski. /sidelings feed.', 'Nawet cytryny nie ma. /sidelings feed.'],
+    hungry: [
+      'Widzę dno miski. /sidelings feed.', 'Nawet cytryny nie ma. /sidelings feed.',
+      'Nawet myszy się wyprowadziły. /sidelings feed.',
+      'Pogryzłem ci kabel. Za słony. /sidelings feed.',
+      'Twój kwiatek jest ohydny. Zjadłem pół. /sidelings feed.',
+      'Patrzę teraz na twoją kanapkę. /sidelings feed.',
+    ],
   },
   de: {
     hello: ['Du schon wieder. Ohne alle war es so schön hier.', 'Schwanz runter, Ohren an. Mehr Empfang gibt es nicht.', 'Ich war zuerst hier. Merk dir das.'],
@@ -26,7 +38,13 @@ export const LINES: Lines = {
     pet: ['Nicht da. Da auch nicht. Immer noch falsch. Weiter.', 'Zweimal streicheln. Das dritte Mal kostet einen Finger.', 'Du ruinierst mir Fell und Laune.'],
     sleep: ['Ein Auge bleibt offen. Ich traue dir nicht.', 'Deine Tastatur war wärmer.'],
     idle: ['Ich habe die Wand angestarrt. Sie war gesprächiger.', 'Auf deinem Tisch steht ein Glas. Noch.', 'Du blinzelst zu laut.', 'Ich kannte Mäuse mit einem besseren Plan.'],
-    hungry: ['Ich sehe den Boden vom Napf. /sidelings feed.', 'Nicht mal eine Zitrone übrig. /sidelings feed.'],
+    hungry: [
+      'Ich sehe den Boden vom Napf. /sidelings feed.', 'Nicht mal eine Zitrone übrig. /sidelings feed.',
+      'Sogar die Mäuse sind ausgezogen. /sidelings feed.',
+      'Dein Kabel angekaut. Zu salzig. /sidelings feed.',
+      'Deine Pflanze schmeckt furchtbar. /sidelings feed.',
+      'Ich beobachte jetzt dein Brot. /sidelings feed.',
+    ],
   },
   es: {
     hello: ['Tú otra vez. Se estaba tan bien sin nadie.', 'Cola baja, orejas atrás. Esa es tu bienvenida.', 'Yo llegué primero. Que no se te olvide.'],
@@ -35,7 +53,13 @@ export const LINES: Lines = {
     pet: ['Ahí no. Ahí tampoco. Sigue mal. Continúa.', 'Dos caricias. La tercera cuesta un dedo.', 'Me estropeas el pelaje y el humor.'],
     sleep: ['Un ojo queda abierto. No me fío de ti.', 'Tu teclado estaba más calentito.'],
     idle: ['Miré la pared. Tenía más que decir.', 'Hay un vaso en tu mesa. Por ahora.', 'Parpadeas demasiado fuerte.', 'He conocido ratones con mejores planes.'],
-    hungry: ['Veo el fondo del cuenco. /sidelings feed.', 'No queda ni un limón. /sidelings feed.'],
+    hungry: [
+      'Veo el fondo del cuenco. /sidelings feed.', 'No queda ni un limón. /sidelings feed.',
+      'Hasta los ratones se han mudado. /sidelings feed.',
+      'Mordí tu cable. Demasiado salado. /sidelings feed.',
+      'Tu planta sabe fatal. Probé dos veces. /sidelings feed.',
+      'Ahora vigilo tu bocadillo. /sidelings feed.',
+    ],
   },
   fr: {
     hello: ['Encore toi. On était si bien sans personne.', "Queue basse, oreilles couchées. Voilà l'accueil.", "J'étais là avant. Ne l'oublie pas."],
@@ -44,7 +68,13 @@ export const LINES: Lines = {
     pet: ['Pas là. Là non plus. Toujours pas. Continue.', 'Deux caresses. La troisième coûte un doigt.', 'Tu abîmes mon poil et mon humeur.'],
     sleep: ['Un œil reste ouvert. Je me méfie de toi.', 'Ton clavier était plus chaud.'],
     idle: ["J'ai fixé le mur. Il avait plus à dire.", "Il y a un verre sur ton bureau. Pour l'instant.", 'Tu clignes des yeux trop fort.', "J'ai connu des souris avec un meilleur plan."],
-    hungry: ['Je vois le fond du bol. /sidelings feed.', 'Même plus un citron. /sidelings feed.'],
+    hungry: [
+      'Je vois le fond du bol. /sidelings feed.', 'Même plus un citron. /sidelings feed.',
+      'Même les souris ont déménagé. /sidelings feed.',
+      "J'ai mâché ton câble. Trop salé. /sidelings feed.",
+      'Ta plante est infecte. Goûtée deux fois. /sidelings feed.',
+      'Je surveille ton sandwich, maintenant. /sidelings feed.',
+    ],
   },
   ja: {
     hello: ['またか。誰もいなくて快適だったのに。', 'しっぽは下、耳は後ろ。これが歓迎だ。', '先にいたのはこっちだ。覚えておけ。'],
@@ -53,7 +83,13 @@ export const LINES: Lines = {
     pet: ['そこじゃない。そこも違う。まあ続けろ。', 'なでるのは二回まで。三回目は指をもらう。', '毛並みも機嫌も台無しだ。'],
     sleep: ['片目は開けておく。信用してないからな。', 'キーボードの方が暖かかった。'],
     idle: ['壁を見ていた。壁の方が話が面白い。', '机にコップがあるな。今のところは。', 'まばたきがうるさい。', 'もっと計画的なネズミを知っている。'],
-    hungry: ['皿の底が見える。/sidelings feed だ。', 'レモンすらない。/sidelings feed だ。'],
+    hungry: [
+      '皿の底が見える。/sidelings feed だ。', 'レモンすらない。/sidelings feed だ。',
+      'ネズミまで引っ越した。/sidelings feed だ。',
+      'ケーブルをかじった。塩辛い。/sidelings feed',
+      'その観葉植物、まずい。/sidelings feed だ。',
+      '今そのサンドイッチを見ている。/sidelings feed',
+    ],
   },
   pt: {
     hello: ['Você de novo. Estava tão bom sem ninguém.', 'Rabo baixo, orelhas para trás. Eis as boas-vindas.', 'Eu cheguei primeiro. Não se esqueça.'],
@@ -62,6 +98,12 @@ export const LINES: Lines = {
     pet: ['Aí não. Aí também não. Ainda errado. Continua.', 'Dois carinhos. O terceiro custa um dedo.', 'Você estraga meu pelo e meu humor.'],
     sleep: ['Um olho fica aberto. Não confio em você.', 'Seu teclado estava mais quente.'],
     idle: ['Encarei a parede. Ela tinha mais a dizer.', 'Tem um copo na sua mesa. Por enquanto.', 'Você pisca alto demais.', 'Já conheci ratos com planos melhores.'],
-    hungry: ['Dá para ver o fundo da tigela. /sidelings feed.', 'Nem um limão sobrou. /sidelings feed.'],
+    hungry: [
+      'Dá para ver o fundo da tigela. /sidelings feed.', 'Nem um limão sobrou. /sidelings feed.',
+      'Até os ratos se mudaram. /sidelings feed.',
+      'Mastiguei seu cabo. Salgado demais. /sidelings feed.',
+      'Sua planta é horrível. Provei duas vezes. /sidelings feed.',
+      'Agora estou de olho no seu sanduíche. /sidelings feed.',
+    ],
   },
 }

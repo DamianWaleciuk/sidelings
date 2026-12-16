@@ -78,8 +78,8 @@ for (const [id, creature] of Object.entries(CREATURES)) {
   })
 }
 
-test('every creature has 20 lines of its own in every language, short enough for its bubble', () => {
-  expect(Object.values(OWN_LINES).reduce((sum: number, count) => sum + count, 0)).toBe(20)
+test('every creature has 24 lines of its own in every language, short enough for its bubble', () => {
+  expect(Object.values(OWN_LINES).reduce((sum: number, count) => sum + count, 0)).toBe(24)
   const all = Object.values(CREATURES).flatMap(({ id, height, lines }) =>
     LANGUAGE_CODES.flatMap(code => {
       const counts = Object.fromEntries(Object.entries(lines[code]).map(([occasion, { length }]) => [occasion, length]))

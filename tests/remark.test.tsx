@@ -144,7 +144,7 @@ test('its own words stay until clicked, nothing takes their place, and then it r
   await ui.unmount()
 })
 
-test('a hungry pet says so, not too often, and asks no model', async ($, on) => {
+test('a hungry pet says so between its other lines, not too often, and asks no model', async ($, on) => {
   const clock = mock.clock(on)
   mock.store(on, { bowl: { tokens: BITE - 1, days: {} } })
   let calls = 0
@@ -162,7 +162,15 @@ test('a hungry pet says so, not too often, and asks no model', async ($, on) => 
   expect(await ui.find({ key: 'bubble' })).toBeUndefined()
   await clock.advance(60_000)
   await $.prompt.submit(typed('fix the login'))
-  expect(await ui.find({ key: 'bubble' })).toBeDefined()
+  const shown = async () => wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)
+  expect(rabbit.personality.topics.login).toContain(await shown())
+  const begging = [...rabbit.lines.en.hungry, ...rabbit.personality.hungry]
+  const isBegging = []
+  for (let i = 0; i < 4; i += 1) {
+    await $.command.run(command('pet'))
+    isBegging.push(begging.includes(await shown()))
+  }
+  expect(isBegging).toEqual([true, false, true, false])
   expect(calls).toBe(0)
   await ui.unmount()
 })
