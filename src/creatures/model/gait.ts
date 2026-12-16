@@ -24,6 +24,13 @@ export const GAITS = {
     { grid: rightUp, ms: 200, x: (STRIDE / 4) * 3 },
     { grid: sit, ms: 160, x: STRIDE },
   ],
+  // Up and down again, slowly, with nothing to push off from.
+  float: ({ sit, lifted }) => [
+    { grid: sit, ms: 260, x: STRIDE / 4 },
+    { grid: lifted, ms: 320, x: STRIDE / 2 },
+    { grid: lifted, ms: 320, x: (STRIDE / 4) * 3 },
+    { grid: sit, ms: 260, x: STRIDE },
+  ],
 } satisfies Record<string, (poses: MovingPoses) => Animation>
 
 export type GaitName = keyof typeof GAITS

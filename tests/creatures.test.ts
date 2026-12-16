@@ -3,7 +3,7 @@ import { expect, test } from 'claude-code/testing'
 import { EMPTY } from '../src/creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH, paint } from '../src/creatures/model/paint'
 import { CREATURES } from '../src/creatures/catalog'
-import { STRIDE } from '../src/creatures/model/gait'
+import { GAITS, STRIDE } from '../src/creatures/model/gait'
 import { createIdler } from '../src/creatures/model/idle'
 import { OWN_LINES } from '../src/creatures/model/lines'
 import { LANGUAGE_CODES } from '../src/language'
@@ -163,4 +163,14 @@ test('idling goes through all four acts in an order that changes, the same for t
   }
   expect(new Set(orders.map(order => order.join())).size).toBeGreaterThan(1)
   expect(actsOf(1)).toEqual(orders[0])
+})
+
+test('a floating creature rises and sinks without a squat', () => {
+  const [sit, squashed, lifted, leftUp, rightUp] = [['s'], ['q'], ['l'], ['a'], ['b']] as const
+  expect(GAITS.float({ sit, squashed, lifted, leftUp, rightUp })).toEqual([
+    { grid: sit, ms: 260, x: 2 },
+    { grid: lifted, ms: 320, x: 4 },
+    { grid: lifted, ms: 320, x: 6 },
+    { grid: sit, ms: 260, x: 8 },
+  ])
 })
