@@ -26,8 +26,8 @@ const FACTS_COLUMNS = 36
 const PORTRAIT_COLUMNS = 18
 /** Rows of the card beside its picture: the border, the name and stars, and the buttons. */
 const OTHER_ROWS = 6
-/** Rows of the picture: at most, where nothing tells how many there are, and where the tastes are under it. */
-const PICTURE_ROWS = { most: 21, usual: 14, stacked: 9 }
+/** Rows of the picture: at most, and where the tastes are under it. */
+const PICTURE_ROWS = { most: 21, stacked: 9 }
 export const STAR_COLOUR = '#ffd75e'
 
 type Parts = Pick<Elements['terminal'], 'Box' | 'Text' | 'Button'>
@@ -41,8 +41,10 @@ export type Details = {
 /** What each surface draws in its own way. */
 export type CardArt = {
   stars: RenderElement
-  /** The pet, as large as this room lets it be. */
-  portrait: (columns: number, rows: number) => RenderElement
+  /** Whether the pet and the tastes beside it stand on one line, and not in the middle of each other. */
+  isAtFoot?: boolean
+  /** The pet, as large as this room lets it be, or as the tastes are in `factsColumns`. */
+  portrait: (columns: number, rows: number, facts: Details['facts'], factsColumns: number) => RenderElement
   /** The tastes under each other, across all of `columns`. */
   facts: (facts: Details['facts'], columns: number) => RenderElement
   /** The stats with their bars, across all of `columns`. */
@@ -82,7 +84,7 @@ export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderE
   // What the rest of the card leaves for the picture.
   const under = wrap(character, inside).length + 2 * margin + stats.length + (stats.length - 1) * spacing.stats
   const room = limit - OTHER_ROWS - 4 * spacing.parts - under
-  const pictureRows = limit === Infinity ? PICTURE_ROWS.usual : Math.min(PICTURE_ROWS.most, room)
+  const pictureRows = Math.min(PICTURE_ROWS.most, room)
   return (
     <Box flexDirection="column" alignItems="center" justifyContent="center" width={columns} minHeight={rows} rowGap={spacing.parts}>
       <Box flexDirection="column" flexShrink={0} width={width} borderStyle="round" borderColor={colour} paddingX={PADDING} rowGap={spacing.parts}>
@@ -90,9 +92,9 @@ export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderE
           <Text bold color={colour}>{name.toUpperCase()}</Text>
           {art.stars}
         </Box>
-        <Box flexDirection={isSplit ? 'row' : 'column'} flexWrap="nowrap" alignItems="center" columnGap={GAP} rowGap={spacing.parts}>
+        <Box flexDirection={isSplit ? 'row' : 'column'} flexWrap="nowrap" alignItems={isSplit && art.isAtFoot ? 'flex-end' : 'center'} columnGap={GAP} rowGap={spacing.parts}>
           <Box width={left} flexShrink={0} justifyContent="center">
-            {art.portrait(left, isSplit ? pictureRows : PICTURE_ROWS.stacked)}
+            {art.portrait(left, isSplit ? pictureRows : PICTURE_ROWS.stacked, facts, right)}
           </Box>
           <Box width={right} flexShrink={1}>
             {art.facts(facts, right)}

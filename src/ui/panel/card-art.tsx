@@ -14,18 +14,16 @@ import { toSvg } from './svg'
 
 /** Pixels a dot of a pet in the list takes. */
 const DOT = 3
-/** About how many pixels a line of the card takes. */
-const LINE = 18
 const STAR = { size: 20, gap: 4 }
 const STARS_WIDTH = 5 * STAR.size + 4 * STAR.gap
-/** The words of the card in pixels. The panel has one size of text, so larger ones are drawn. */
-const WORDS = { size: 15, line: 23, letter: 7.7, font: "system-ui,'Segoe UI',sans-serif" }
+/** The words of the card in pixels. Drawn, as the panel has one size of text; small, so that the card stays low. */
+const WORDS = { size: 12, line: 18, letter: 6.2, font: "system-ui,'Segoe UI',sans-serif" }
 /** Where the tastes and the bars begin, how wide `100%` is, and how high a bar is. */
-const NAME_WIDTH = 104
-const PERCENT_WIDTH = 46
-const BAR_HEIGHT = 9
+const NAME_WIDTH = 88
+const PERCENT_WIDTH = 38
+const BAR_HEIGHT = 7
 /** From the middle of a line down to where its letters stand. */
-const BASELINE = 5
+const BASELINE = 4
 
 /** The panel is as high as it needs, and takes parts of a line. */
 export const PANEL_SPACING: Spacing = { parts: 0.6, stats: 0 }
@@ -58,6 +56,14 @@ const write = (text: string, x: number, top: number, look = '') => `<text x="${x
 const toPicture = (parts: readonly string[], width: number, height: number) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><g fill="currentColor" font-size="${WORDS.size}" font-family="${WORDS.font}">${parts.join('')}</g></svg>`
 
+/** How high the tastes are, in pixels. */
+const heightOfFacts = (facts: Details['facts'], columns: number) =>
+  facts.reduce((sum, [, value]) => sum + linesOf(value, columns * COLUMN - NAME_WIDTH).length * WORDS.line, 0)
+
+/** How wide the pet is, in columns, where without the free row above it it is as high as the tastes. */
+export const portraitColumns = ({ width, height }: Pick<Creature, 'width' | 'height'>, facts: Details['facts'], factsColumns: number): number =>
+  (heightOfFacts(facts, factsColumns) * width) / (height - CELL_HEIGHT) / COLUMN
+
 /** The tastes under each other. */
 export function drawFacts(facts: Details['facts'], columns: number): string {
   const width = columns * COLUMN
@@ -70,7 +76,7 @@ export function drawFacts(facts: Details['facts'], columns: number): string {
       top += WORDS.line
     }
   }
-  return toPicture(parts, width, top)
+  return toPicture(parts, width, heightOfFacts(facts, columns))
 }
 
 /** The stats under each other, each with its bar and percentage. */
@@ -94,13 +100,16 @@ export function drawStats(stats: Details['stats'], colour: string, columns: numb
 }
 
 /** The card's stars, pet and words for the VS Code panel, which draws pictures. */
-export function drawCardPictures({ Svg }: Elements['vscode'], pet: Creature, act: Act): CardArt {
+export function drawCardPictures({ Box, Svg }: Elements['vscode'], pet: Creature, act: Act): CardArt {
   return {
     stars: <Svg source={drawStars(pet.rarity)} alt={starsOf(pet)} width={STARS_WIDTH} height={STAR.size} />,
-    portrait: (columns, rows) => {
-      const dot = Math.max(1, Math.floor(Math.min((columns * COLUMN) / pet.width, (rows * LINE) / pet.height)))
-      return <Svg source={toSvg(animationOf(pet, act), pet.palette)} alt={pet.id} width={pet.width * dot} height={pet.height * dot} />
-    },
+    isAtFoot: true,
+    // As wide as its place, like the tastes: so they stay as high as each other, however wide the editor's columns are.
+    portrait: (columns, _rows, facts, factsColumns) => (
+      <Box flexShrink={0} width={Math.min(columns, portraitColumns(pet, facts, factsColumns))}>
+        <Svg source={toSvg(animationOf(pet, act), pet.palette)} alt={pet.id} />
+      </Box>
+    ),
     // The words again as a text, for who cannot see the pictures.
     facts: (facts, columns) => <Svg source={drawFacts(facts, columns)} alt={facts.map(([name, value]) => `${name}: ${value}`).join('\n')} />,
     stats: (stats, columns, spacing) => (

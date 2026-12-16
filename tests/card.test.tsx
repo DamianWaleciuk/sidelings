@@ -6,6 +6,7 @@ import { STATS } from '../src/creatures/model/nature'
 import { wordsIn } from '../src/words'
 import { LANGUAGE_CODES } from '../src/language'
 import { columnsOf } from '../src/text-width'
+import { drawFacts, portraitColumns } from '../src/ui/panel/card-art'
 import { CARD_ROWS, spacingIn } from '../src/ui/panes/card'
 
 const PANE = {
@@ -103,5 +104,15 @@ test('the picture is as large as the window leaves room for', async ($, on) => {
     const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, scroll: { offset: 0, bodyRows } } })
     expect((await ui.find({ key: 'pet' }))?.props.width).toBe((rabbit.width / CELL_WIDTH) * scale)
     await ui.unmount()
+  }
+})
+
+test('in the panel the pet is as high as its tastes, also where they take more lines', () => {
+  const short = [['Likes', 'cake'], ['Hobby', 'naps']] as const
+  const long = [...short, ['Dislikes', 'being rushed by everybody and everything, all day and every day']] as const
+  for (const facts of [short, long]) {
+    const height = Number(/viewBox="0 0 \d+ (\d+)"/.exec(drawFacts(facts, 44))?.[1])
+    // The row above the pet is free, for a hop.
+    expect(Math.round((portraitColumns(rabbit, facts, 44) * 7 * (rabbit.height - 4)) / rabbit.width)).toBe(height)
   }
 })
