@@ -7,7 +7,7 @@ import { beatIn, followBeat } from '../src/pet/beat'
 import { currentPet, loadOwned, meetAll } from '../src/pet/collection'
 import { currentAct, goToBed, petIt, react, rest, stir, wakeUp } from '../src/pet/mood'
 import { moodAbout } from '../src/pet/nature'
-import { footerRows, isPetInPane, movePet, movePetAfterDrawing, noteStatusLine } from '../src/pet/place'
+import { footerRows, isPetInPane, movePet, movePetAfterDrawing, noteAgentEnd, noteAgentRow, noteStatusLine } from '../src/pet/place'
 import { currentBubble, hush, say } from '../src/pet/speech'
 import { loadSettings, loadWords } from '../src/settings'
 import { drawPetBand } from '../src/ui/panel/band'
@@ -105,6 +105,7 @@ export const register: Register = on => {
   })
 
   on('turn.complete', async ($, e, next) => {
+    if (e.agentId !== undefined) await noteAgentEnd($)
     if (e.agentId === undefined && e.reason === 'answer') {
       const about = watcher.sawTurnEnd(e.durationMs, e.answer)
       await react($, moodAbout((await currentPet($)).nature, about?.topic) ?? 'happy')
@@ -232,6 +233,12 @@ export const register: Register = on => {
   // Only looked at, to know where the prompt's lower line is.
   on('ui.render', { component: 'StatusLine' }, async ($, e, next) => {
     await noteStatusLine($, e.props.text)
+    return next(e)
+  })
+
+  // Likewise: the rows the list of agents takes under the prompt.
+  on('ui.render', { component: 'AgentRow', surface: 'terminal' }, async ($, e, next) => {
+    await noteAgentRow($, e.props.id, e.props.isHidden)
     return next(e)
   })
 
