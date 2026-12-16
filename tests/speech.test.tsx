@@ -147,7 +147,8 @@ for (const [name, text, hasArrow] of [
     expect((await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' })) !== undefined).toBe(hasArrow)
     // Five rows, the top one the eighth above the prompt, which is three rows over a footer of one.
     const box = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.position === 'absolute' && props.right === 0)
-    expect(box?.props.bottom).toBe(1 + 3 + 8 - 5)
+    // Counted up from the line clear of the prompt, so it is three rows less than from the foot of the cell.
+    expect(box?.props).toMatchObject({ anchor: 'above', bottom: 8 - 5 })
     await ui.unmount()
   })
 }
@@ -254,7 +255,8 @@ test('a bubble stands over what shows of every creature, whatever its size', () 
       expect(placed?.speech.lines).toHaveLength(count)
       // Over the footer and the floor, without the empty row kept for a hop.
       const shown = pet.height / 4 - 1
-      const covered = Math.max(0, shown - (Number(placed?.place.bottom) - 2))
+      // `bottom` counts from the line clear of the prompt, which is the box and the footer over the floor here.
+      const covered = Math.max(0, shown - (Number(placed?.place.bottom) + 2))
       expect([pet.id, count, covered]).toEqual([pet.id, count, pet.id === 'rabbit' && count > 1 ? 1 : 0])
     }
   }
@@ -265,9 +267,26 @@ test('in a low window a bubble goes beside a creature rather than over its face'
   for (const pet of Object.values(CREATURES)) {
     for (const floatRows of [7, 6, 5]) {
       const placed = placeBubble({ pet, bubble: { id: 1, text }, floatColumns: 40, floatRows, footerRows: 1, isWorking: false, windowRows: 3 * floatRows })
-      const isBeside = placed?.place.anchor === 'above'
-      const covered = pet.height / 4 - 1 - (Number(placed?.place.bottom) - 2)
+      const isBeside = placed?.speech.tip === 'beside'
+      const covered = pet.height / 4 - 1 - (Number(placed?.place.bottom) + 2)
       expect([pet.id, floatRows, isBeside || covered <= 1]).toEqual([pet.id, floatRows, true])
+    }
+  }
+})
+
+test('a bubble stays in the rows the host gives, over whatever is stacked on the prompt, whatever the footer', () => {
+  const word = 'x'.repeat(30)
+  for (const pet of Object.values(CREATURES)) {
+    for (const count of [1, 2, 3]) {
+      for (const floatRows of [8, 7, 6, 5, 4]) {
+        const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
+        const at = (footerRows: number) => placeBubble({ pet, bubble, floatColumns: 40, floatRows, footerRows, isWorking: false, windowRows: 50 })
+        const placed = at(1)
+        const height = (placed?.speech.lines.length ?? 0) + 2 + (typeof placed?.speech.tip === 'number' ? 1 : 0)
+        const bottom = Number(placed?.place.bottom)
+        expect([pet.id, count, floatRows, placed?.place.anchor, bottom >= 0, bottom + height <= floatRows]).toEqual([pet.id, count, floatRows, 'above', true, true])
+        expect(at(3)).toEqual(placed)
+      }
     }
   }
 })

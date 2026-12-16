@@ -41,6 +41,8 @@ export const standingStyles = {
   pet: { ...FLOATING, bottom: 0, left: 0 },
   lamp: FLOATING,
   bubbleAbove: { ...FLOATING, right: 0 },
+  /** Over the pet's head beside the prompt, where the host keeps its distance from all that is stacked on it. */
+  bubbleOverHead: { ...FLOATING, anchor: 'above', right: 0 },
   bubbleBeside: { ...FLOATING, anchor: 'above' },
   overPane: { ...FLOATING, right: 0 },
 } as const satisfies Record<string, BoxProps>

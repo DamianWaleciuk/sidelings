@@ -57,25 +57,32 @@ const MOST_COVERED = 1
 
 /**
  * The bubble over the pet, its arrow on the head, as low as the rows ask for: it
- * may cover the top of the pet but not its face. One with the most lines has no
+ * may cover the top of the pet but not its face. Like the one beside the pet, it
+ * is anchored above the prompt and all that is stacked on it, so the footer does
+ * not matter: it keeps its height where there is room over what is stacked, and
+ * otherwise stands right over it. It never reaches over `floatRows`. One with the most lines has no
  * arrow, so it grows upwards and comes no lower than a shorter one. Where the
  * window is so low that words would be cut, or that the bubble would cover more
  * of the pet than `MOST_COVERED` rows, it goes beside the pet, above all that is
  * stacked on the prompt and, as far as there are rows, above the lines of a turn;
  * unless that would cut words that fit whole over the head.
  */
-export function placeBubble({ pet, bubble, floatColumns, floatRows, footerRows, isWorking, windowRows }: PlaceProps): Placed | undefined {
+export function placeBubble({ pet, bubble, floatColumns, floatRows, isWorking, windowRows }: PlaceProps): Placed | undefined {
   if (bubble === null) return undefined
   const { columns, rows } = sizeOf(pet)
   const look = { id: bubble.id, outline: pet.palette.O }
 
-  const free = reachOf(floatRows, windowRows) + ROWS.box - ROWS.floor - rows
-  const above = cutBubble(bubble.text, { columns: floatColumns, rows: free + rows - ROWS.prompt })
-  const hasTip = above !== undefined && above.lines.length < BUBBLE_LINES
+  const reach = reachOf(floatRows, windowRows)
+  const free = reach + ROWS.box - ROWS.floor - rows
+  // What is stacked on the prompt, which the footer does not tell of, and the rows the host leaves over it.
+  const stacked = reach - floatRows
+  const above = cutBubble(bubble.text, { columns: floatColumns, rows: Math.min(free + rows - ROWS.prompt, floatRows) })
+  const hasTip = above !== undefined && above.lines.length < BUBBLE_LINES && above.lines.length + BORDERS + TIP_ROWS <= floatRows
   const down = above ? Math.max(0, above.lines.length + BORDERS + (hasTip ? TIP_ROWS : 0) - free) : 0
   const onHead = above && {
     speech: { ...above, ...look, ...(hasTip && { tip: columns / 2 }) },
-    place: { ...standingStyles.bubbleAbove, bottom: footerRows + ROWS.floor + rows - down },
+    // From the line clear of the prompt and all on it: the pet's head over the prompt's upper line, less the rows stacked.
+    place: { ...standingStyles.bubbleOverHead, bottom: Math.max(0, ROWS.floor + rows - down - ROWS.box - stacked) },
   }
   const isWhole = above !== undefined && !isCut(above)
   if (onHead && isWhole && down - 1 <= MOST_COVERED) return onHead
