@@ -1,4 +1,4 @@
-import { createCreature } from '../../core/recipe'
+import { createCreature } from '../../model/recipe'
 
 export default createCreature({
   id: 'rabbit',

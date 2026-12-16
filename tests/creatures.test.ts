@@ -1,8 +1,8 @@
 import { expect, test } from 'claude-code/testing'
 
-import { EMPTY } from '../src/core/creature'
-import { CELL_HEIGHT, CELL_WIDTH, paint } from '../src/core/paint'
-import { CREATURES } from '../src/creatures'
+import { EMPTY } from '../src/creatures/model/creature'
+import { CELL_HEIGHT, CELL_WIDTH, paint } from '../src/creatures/model/paint'
+import { CREATURES } from '../src/creatures/catalog'
 
 for (const [id, creature] of Object.entries(CREATURES)) {
   test(`${id} is drawn in whole cells, every frame its size, in its own colours`, () => {

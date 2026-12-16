@@ -4,7 +4,7 @@ import { join } from 'node:path'
 
 import { CREATURES_DIR, writeRegistry } from './registry'
 
-const starter = (id: string) => `import { createCreature } from '../../core/recipe'
+const starter = (id: string) => `import { createCreature } from '../../model/recipe'
 
 export default createCreature({
   id: '${id}',
@@ -47,4 +47,4 @@ if (id !== undefined) {
   writeFileSync(join(folder, 'index.ts'), starter(id))
 }
 writeRegistry()
-console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/${id}/index.ts, then: npm run preview -- ${id}`)
+console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts, then: npm run preview -- ${id}`)

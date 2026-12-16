@@ -1,11 +1,11 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-import { pickLine } from '../src/core/pick'
-import rabbit from '../src/creatures/rabbit'
+import { pickLine } from '../src/speech/pick'
+import rabbit from '../src/creatures/catalog/rabbit'
 import { PERSONALITIES } from '../src/personalities'
 import { LANGUAGES, OCCASIONS } from '../src/personalities/personality'
 import type { Language, Occasion } from '../src/personalities/personality'
-import { bottomEdge, layoutBubble, wrap } from '../src/ui/bubble-layout'
+import { bottomEdge, layoutBubble, wrap } from '../src/speech/bubble-layout'
 
 const CELL = {
   plugin: 'sidelings',

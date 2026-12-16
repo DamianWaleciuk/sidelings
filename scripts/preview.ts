@@ -5,11 +5,11 @@ import { join } from 'node:path'
 import gifenc from 'gifenc'
 import { PNG } from 'pngjs'
 
-import { stepAt } from '../src/core/animation'
-import { EMPTY } from '../src/core/creature'
-import type { Animation, Creature, Grid } from '../src/core/creature'
-import { CELL_HEIGHT, CELL_WIDTH, DOT_BITS, BRAILLE_BASE, paint } from '../src/core/paint'
-import { CREATURES } from '../src/creatures'
+import { stepAt } from '../src/creatures/model/animation'
+import { EMPTY } from '../src/creatures/model/creature'
+import type { Animation, Creature, Grid } from '../src/creatures/model/creature'
+import { CELL_HEIGHT, CELL_WIDTH, DOT_BITS, BRAILLE_BASE, paint } from '../src/creatures/model/paint'
+import { CREATURES } from '../src/creatures/catalog'
 
 const DOT = 8
 const GAP = 4

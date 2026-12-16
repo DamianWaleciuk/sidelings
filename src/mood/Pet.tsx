@@ -1,10 +1,10 @@
 import type { ClientModule } from 'claude-code'
 
 import type { Act } from '../../types'
-import { stepAt } from '../core/animation'
-import { CELL_WIDTH, paint } from '../core/paint'
-import { CREATURES } from '../creatures'
-import type { UiMessage } from './messages'
+import { stepAt } from '../creatures/model/animation'
+import { CELL_WIDTH, paint } from '../creatures/model/paint'
+import { CREATURES } from '../creatures/catalog'
+import type { UiMessage } from '../shared/messages'
 
 const TICK_MS = 40
 

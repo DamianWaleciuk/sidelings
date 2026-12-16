@@ -5,7 +5,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 
 ## Commands
 
-- `npm run new -- <id>`: adds `src/creatures/<id>/` from a starter drawing and rebuilds the registry. Run it with no id after deleting a creature.
+- `npm run new -- <id>`: adds `src/creatures/catalog/<id>/` from a starter drawing and rebuilds the registry. Run it with no id after deleting a creature.
 - `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose) and `.gif` (every animation), and lists colour clashes.
 - `npm run check`: types, `claude plugin validate`, `claude plugin test`. Run it before calling anything done.
 - Try it live: `claude --plugin-dir .`, then `/sidelings pl | en | mute | unmute | happy | sad | work | sleep | idle`.
@@ -14,13 +14,23 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 
 ## Layout
 
-- `hooks/register.tsx`: wires Claude Code events to moods, and nothing else. Functions that take `$` must be top-level declarations.
-- `src/core/`: plain logic with no Claude API. `recipe.ts` builds all frames and animations, `paint.ts` turns dots into characters.
-- `src/creatures/<id>/`: one recipe per creature. `index.ts` beside them is generated.
+Feature first: a folder in `src/` per feature, holding its logic and its drawing together. No domain/data/presentation layers; the features are too small for them.
+
+- `hooks/`: the entry. `register.tsx` wires Claude Code events to the features and places the drawings; `command.ts` answers `/sidelings`.
+- `src/creatures/`: what a pet looks like. `model/` is plain logic (`recipe.ts` builds all frames and animations, `paint.ts` turns dots into characters), `catalog/` has a folder per creature and a generated `index.ts`.
 - `src/personalities/`: the lines, one file per personality, typed so that no language or occasion can be missing.
-- `src/pet/`: what the pet does (`mood.ts`), says (`speech.ts`), remembers (`settings.ts`) and answers (`command.ts`). Each `$.state` value is declared and read in the file that owns it; `validate` refuses an imported atom.
-- `src/ui/`: `Pet.tsx` and `Bubble.tsx` run on the drawing surface, so no hook runs per frame. Clicks come back as `ui.message`.
+- `src/mood/`: what the pet does, and `Pet.tsx`, which plays it.
+- `src/speech/`: what the pet says, and `Bubble.tsx`.
+- `src/settings/`: what is remembered between sessions, in `$.store`.
+- `src/shared/`: what several features need. Keep it small.
 - `types/index.d.ts`: the contract for what is kept in `$.state`.
+
+Rules:
+
+- Imports go one way: `hooks` > `mood` > `speech` > `settings`, `creatures` > `personalities`. A feature never imports from `hooks`.
+- Logic that needs no `$` goes in a file of its own, with a test. Only code that must touches `$`.
+- Functions that take `$` must be top-level declarations, and each `$.state` value is declared and read in the file that owns it: `validate` refuses the rest.
+- The `.tsx` files in `src/` run on the drawing surface, so no hook runs per frame. Clicks come back as `ui.message`.
 
 ## Drawing a creature
 

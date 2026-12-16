@@ -1,7 +1,8 @@
 import { EMPTY } from './creature'
+import { CELL_HEIGHT } from './paint'
 import type { Animation, Creature, CreaturePalette, Grid, Palette } from './creature'
-import type { Mood } from '../../types'
-import type { PersonalityName } from '../personalities'
+import type { Mood } from '../../../types'
+import type { PersonalityName } from '../../personalities'
 
 /** Rows to replace in a drawing, by row number. */
 export type HalfRows = Readonly<Record<number, string>>
@@ -30,8 +31,7 @@ export type Recipe = {
 
 const FACE: Palette = { E: 'text', T: '#5cc8ff' }
 /** Dots the pet rises when it hops: one whole character row, so colours stay in their cells. */
-const HOP = 4
-const CELL_HEIGHT = 4
+const HOP = CELL_HEIGHT
 
 type Dot = readonly [x: number, y: number]
 

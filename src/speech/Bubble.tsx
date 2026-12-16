@@ -2,7 +2,7 @@ import type { ClientModule } from 'claude-code'
 
 import { SIDES, bottomEdge } from './bubble-layout'
 import type { BubbleLayout } from './bubble-layout'
-import type { UiMessage } from './messages'
+import type { UiMessage } from '../shared/messages'
 
 export type BubbleProps = BubbleLayout & {
   id: number

@@ -1,14 +1,14 @@
 import type { Register } from 'claude-code'
 
-import { CELL_HEIGHT, CELL_WIDTH } from '../src/core/paint'
-import { ARGUMENTS, runCommand } from '../src/pet/command'
-import { currentAct, react, rest } from '../src/pet/mood'
-import { PET } from '../src/pet/pet'
-import { currentBubble, hush, say } from '../src/pet/speech'
-import { layoutBubble } from '../src/ui/bubble-layout'
-import type { BubbleProps } from '../src/ui/Bubble'
-import { parseMessage } from '../src/ui/messages'
-import type { PetProps } from '../src/ui/Pet'
+import { PET } from '../src/creatures/current'
+import { CELL_HEIGHT, CELL_WIDTH } from '../src/creatures/model/paint'
+import { currentAct, react, rest } from '../src/mood/mood'
+import type { PetProps } from '../src/mood/Pet'
+import { parseMessage } from '../src/shared/messages'
+import type { BubbleProps } from '../src/speech/Bubble'
+import { layoutBubble } from '../src/speech/bubble-layout'
+import { currentBubble, hush, say } from '../src/speech/speech'
+import { ARGUMENTS, runCommand } from './command'
 
 const COLUMNS = PET.width / CELL_WIDTH
 const ROWS = PET.height / CELL_HEIGHT
@@ -75,11 +75,11 @@ export const register: Register = on => {
     return (
       <Box width={COLUMNS} height={1}>
         <Box position="absolute" bottom={0} left={0}>
-          <Client key="pet" module="../src/ui/Pet.tsx" props={pet} width={COLUMNS} height={ROWS} />
+          <Client key="pet" module="../src/mood/Pet.tsx" props={pet} width={COLUMNS} height={ROWS} />
         </Box>
         {speech && (
           <Box position="absolute" bottom={ROWS} right={0}>
-            <Client key="bubble" module="../src/ui/Bubble.tsx" props={speech} width={speech.width} />
+            <Client key="bubble" module="../src/speech/Bubble.tsx" props={speech} width={speech.width} />
           </Box>
         )}
       </Box>

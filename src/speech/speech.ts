@@ -2,11 +2,11 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Timer } from 'claude-code'
 
 import type { Bubble } from '../../types'
-import { pickLine } from '../core/pick'
+import { PET } from '../creatures/current'
 import { PERSONALITIES } from '../personalities'
 import type { Occasion } from '../personalities/personality'
-import { PET } from './pet'
-import { loadSettings } from './settings'
+import { loadSettings } from '../settings/settings'
+import { pickLine } from './pick'
 
 const BUBBLE_MS = 8_000
 /** Unasked, the pet speaks at most this often. */

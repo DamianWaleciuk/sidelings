@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Timer } from 'claude-code'
 
 import type { Act, Mood } from '../../types'
-import { say } from './speech'
+import { say } from '../speech/speech'
 
 const REACTION_MS = 4_000
 const SLEEP_AFTER_MS = 3 * 60_000

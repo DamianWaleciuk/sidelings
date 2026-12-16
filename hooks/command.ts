@@ -1,10 +1,10 @@
 import type { EngineInterface } from 'claude-code'
 
-import type { Mood } from '../../types'
-import type { Language } from '../personalities/personality'
-import { react } from './mood'
-import { isLanguage, saveSettings } from './settings'
-import { hush, say } from './speech'
+import { react } from '../src/mood/mood'
+import type { Language } from '../src/personalities/personality'
+import { isLanguage, saveSettings } from '../src/settings/settings'
+import { hush, say } from '../src/speech/speech'
+import type { Mood } from '../types'
 
 const MOODS: readonly Mood[] = ['idle', 'work', 'happy', 'sad', 'sleep']
 const REPLY: Record<Language, string> = { en: 'The pet speaks English now.', pl: 'Stworek mówi teraz po polsku.' }

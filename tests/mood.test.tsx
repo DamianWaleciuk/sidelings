@@ -1,8 +1,8 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-import { paint } from '../src/core/paint'
-import rabbit from '../src/creatures/rabbit'
-import type { Grid } from '../src/core/creature'
+import { paint } from '../src/creatures/model/paint'
+import rabbit from '../src/creatures/catalog/rabbit'
+import type { Grid } from '../src/creatures/model/creature'
 import type { Mood } from '../types'
 
 const CELL = {

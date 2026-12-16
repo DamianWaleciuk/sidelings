@@ -1,5 +1,5 @@
-import type { Mood } from '../../types'
-import type { PersonalityName } from '../personalities'
+import type { Mood } from '../../../types'
+import type { PersonalityName } from '../../personalities'
 
 /** Rows of one character per dot: a palette key, or `.` for a empty dot. */
 export type Grid = readonly string[]
