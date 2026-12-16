@@ -118,3 +118,28 @@ test('new creatures join those a person has, whose days stay', async ($, on) => 
   expect(days).toEqual([wordsIn('en').day(old), ...ids.slice(1).map(() => wordsIn('en').day(today))])
   await ui.unmount()
 })
+
+test('the creatures scroll and the buttons stay', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { pets: PETS })
+  on('ui.close', () => ({ value: undefined }))
+  on('ui.panes', () => ({ value: [] }))
+  const scrolled = async (props: Record<string, unknown>) => {
+    const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, ...props } })
+    const boxes = (await ui.findAll({ type: 'Box' })).filter(box => box.props.overflowY === 'scroll')
+    return { ui, boxes }
+  }
+  const full = await scrolled({ scroll: { offset: 0, bodyRows: 10 } })
+  expect(full.boxes).toHaveLength(1)
+  // What the box holds is as it is drawn: the buttons to choose a creature, but not those to hide it or to close the list.
+  const shown = (await full.ui.find({ key: 'creatures' }))?.text ?? ''
+  expect(shown).toContain('chosen')
+  expect(shown).not.toMatch(/show a sideling|close/i)
+  expect(await full.ui.find({ key: 'hide' })).toBeDefined()
+  expect(await full.ui.find({ key: 'close' })).toBeDefined()
+  await full.ui.unmount()
+
+  const inline = await scrolled({ placement: 'inline' })
+  expect(inline.boxes).toHaveLength(0)
+  await inline.ui.unmount()
+})

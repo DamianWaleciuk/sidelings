@@ -52,7 +52,9 @@ export const feedStyles = {
 export const petsStyles = {
   pane: { flexDirection: 'column', alignItems: 'center', justifyContent: 'center', rowGap: 1 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 2, rowGap: 1 },
-  tile: { flexDirection: 'column', alignItems: 'center', flexShrink: 0, width: 20, borderStyle: 'round', paddingX: 1 },
+  /** The part of a full window that scrolls, so that the buttons under it stay in sight: the host gives it the rows the rest leaves. */
+  scrolled: { overflowY: 'scroll', flexShrink: 1 },
+  tile: { flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', flexShrink: 0, width: 20, borderStyle: 'round', paddingX: 1 },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 2 },
 } as const satisfies Record<string, BoxProps>
 

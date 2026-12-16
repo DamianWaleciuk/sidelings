@@ -32,20 +32,22 @@ export function drawPetsPane({ Box, Text, Button }: Parts, pets: PetsProps): Ren
   return (
     <Box {...petsStyles.pane} width={columns} minHeight={rows}>
       <Text {...LOOKS.title}>{words.yourPets}</Text>
-      <Box {...petsStyles.tiles}>
-        {owned.map(({ creature, since }, index) => {
-          const { id, palette, about } = creature
-          const isOut = id === chosen
-          return (
-            <Box key={`tile-${id}`} {...petsStyles.tile} borderColor={isOut ? palette.O : undefined} borderDimColor={!isOut}>
-              {portrait(creature)}
-              <Text {...LOOKS.title} color={palette.O}>{about[words.language].name}</Text>
-              <Text color={COLOURS.star}>{starsOf(creature)}</Text>
-              <Text {...LOOKS.faint}>{words.day(since)}</Text>
-              <Button key={`pet-${id}`} hotkey={index < 9 ? String(index + 1) : undefined} label={isOut ? `${CHOSEN}${words.chosen}` : words.choose} onPress={() => choose(id)} />
-            </Box>
-          )
-        })}
+      <Box key="creatures" {...(rows === undefined ? {} : petsStyles.scrolled)}>
+        <Box {...petsStyles.tiles}>
+          {owned.map(({ creature, since }, index) => {
+            const { id, palette, about } = creature
+            const isOut = id === chosen
+            return (
+              <Box key={`tile-${id}`} {...petsStyles.tile} borderColor={isOut ? palette.O : undefined} borderDimColor={!isOut}>
+                {portrait(creature)}
+                <Text {...LOOKS.title} color={palette.O}>{about[words.language].name}</Text>
+                <Text color={COLOURS.star}>{starsOf(creature)}</Text>
+                <Text {...LOOKS.faint}>{words.day(since)}</Text>
+                <Button key={`pet-${id}`} hotkey={index < 9 ? String(index + 1) : undefined} label={isOut ? `${CHOSEN}${words.chosen}` : words.choose} onPress={() => choose(id)} />
+              </Box>
+            )
+          })}
+        </Box>
       </Box>
       <Box {...petsStyles.buttons}>
         <Button key="hide" hotkey="h" label={`${chosen === undefined ? CHOSEN : ''}${words.hide}`} onPress={hide} />
