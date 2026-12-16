@@ -29,6 +29,13 @@ Never write frames by hand. A recipe is the LEFT HALF of the sitting pose, the e
 - Outlines read better than filled shapes.
 - Draw everything ourselves. No art from asciiart.eu (personal use only) and none that copies `/buddy`.
 
+## Versions and commits
+
+- The version in `plugin.json` comes from git: the latest `vX.Y.Z` tag plus one patch per commit since. Never edit it by hand. People who installed the mod get an update only when it changes.
+- A pre-commit hook writes it. `npm install` turns the hook on.
+- New release: `git tag vX.Y.0`, then push the tag too (`git push origin main vX.Y.0`). The next commit carries `X.Y.1`.
+- Commits follow Conventional Commits with a subject of at most 50 characters, and carry no AI attribution or session links.
+
 ## Decided
 
 - Everything is local (`$.store`). No Supabase until there is syncing, trading or a ranking; keep storage behind its own module.

@@ -5,6 +5,8 @@
   "scripts": {
     "new": "tsx scripts/new-creature.ts",
     "preview": "tsx scripts/preview.ts",
+    "prepare": "git config core.hooksPath scripts/hooks",
+    "version:sync": "tsx scripts/sync-version.ts",
     "check": "tsc -p . && tsc -p scripts && claude plugin validate . && claude plugin test ."
   },
   "devDependencies": {
