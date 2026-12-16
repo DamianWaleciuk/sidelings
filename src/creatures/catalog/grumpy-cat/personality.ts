@@ -13,6 +13,7 @@ export const PERSONALITY: Personality = {
     'Finished? It went on far too long.',
     'Done. Was that really necessary?',
     "That's the end. Not a good one, but an end.",
+    "Surely doesn't work. AI slop, and that's that.",
   ],
   error: [
     'An error. I expected nothing less.',

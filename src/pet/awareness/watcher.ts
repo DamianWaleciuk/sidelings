@@ -5,15 +5,15 @@ import { topicOfPrompt } from './prompt'
 /** Something worth a joke, with the details its lines may hold. */
 export type Noticed = { topic: Topic; details?: Readonly<Record<string, string>> }
 
-/** The work as a model may be told of it: the start of the last prompt and what happened since, oldest first. */
-export type Work = { prompt?: string; events: readonly string[] }
+/** The work as a model may be told of it: the start of the last prompt, what happened since, oldest first, and the start of what the assistant answered. */
+export type Work = { prompt?: string; answer?: string; events: readonly string[] }
 
 export type ToolRun = { command?: string; file?: string; isError: boolean }
 
 export type Watcher = {
   sawPrompt: (text: string, hour: number) => Noticed | undefined
   sawTool: (run: ToolRun) => Noticed | undefined
-  sawTurnEnd: (durationMs: number) => Noticed | undefined
+  sawTurnEnd: (durationMs: number, answer: string) => Noticed | undefined
   work: () => Work
 }
 
@@ -22,6 +22,7 @@ const SAME_FILE = 4
 const LONG_TURN_MINUTES = 5
 const MAX_FILE_NAME = 24
 const MAX_PROMPT = 600
+const MAX_ANSWER = 600
 const MAX_EVENTS = 6
 
 /** Topics of the work in words; the rest say enough by their names. */
@@ -29,6 +30,9 @@ const EVENTS: Partial<Record<Topic, string>> = { testsFailed: 'the tests failed'
 
 const isLate = (hour: number) => hour >= 23 || hour < 5
 const nameOf = (path: string) => path.split(/[\\/]/).at(-1) ?? path
+
+/** An answer without its blocks of code, which may hold commands, output and what is in files. */
+const withoutCode = (answer: string) => answer.replace(/^[ \t]*(```|~~~)[\s\S]*?(^[ \t]*\1.*$|$(?![\s\S]))/gm, '').trim()
 
 /**
  * Follows one session's work in memory and says what stands out. Nothing it
@@ -38,6 +42,7 @@ export function createWatcher(): Watcher {
   let errors = 0
   const edits = new Map<string, number>()
   let prompt: string | undefined
+  let answer: string | undefined
   let events: string[] = []
 
   const note = (event: string) => {
@@ -47,6 +52,7 @@ export function createWatcher(): Watcher {
   return {
     sawPrompt(text, hour) {
       prompt = text.slice(0, MAX_PROMPT)
+      answer = undefined
       events = isLate(hour) ? ['it is late at night'] : []
       const topic = topicOfPrompt(text) ?? (isLate(hour) ? 'lateNight' : undefined)
       return topic && { topic }
@@ -75,13 +81,14 @@ export function createWatcher(): Watcher {
       return done && { topic: done }
     },
 
-    sawTurnEnd(durationMs) {
+    sawTurnEnd(durationMs, text) {
+      answer = withoutCode(text).slice(0, MAX_ANSWER) || undefined
       const minutes = Math.floor(durationMs / 60_000)
       if (minutes < LONG_TURN_MINUTES) return undefined
       note(`that took ${minutes} minutes`)
       return { topic: 'longTurn', details: { minutes: String(minutes) } }
     },
 
-    work: () => ({ prompt, events }),
+    work: () => ({ prompt, answer, events }),
   }
 }

@@ -45,8 +45,8 @@ test('the fourth edit of one file stands out, by the name of the file alone', ()
 
 test('long turns and late hours stand out', () => {
   const watcher = createWatcher()
-  expect(watcher.sawTurnEnd(4 * 60_000)).toBeUndefined()
-  expect(watcher.sawTurnEnd(7.5 * 60_000)).toEqual({ topic: 'longTurn', details: { minutes: '7' } })
+  expect(watcher.sawTurnEnd(4 * 60_000, 'Done.')).toBeUndefined()
+  expect(watcher.sawTurnEnd(7.5 * 60_000, 'Done.')).toEqual({ topic: 'longTurn', details: { minutes: '7' } })
   expect(watcher.sawPrompt('ok', 1)).toEqual({ topic: 'lateNight' })
   expect(watcher.sawPrompt('ok', 14)).toBeUndefined()
 })

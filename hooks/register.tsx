@@ -104,7 +104,7 @@ export const register: Register = on => {
 
   on('turn.complete', async ($, e, next) => {
     if (e.agentId === undefined && e.reason === 'answer') {
-      const about = watcher.sawTurnEnd(e.durationMs)
+      const about = watcher.sawTurnEnd(e.durationMs, e.answer)
       await react($, moodAbout((await currentPet($)).nature, about?.topic) ?? 'happy')
       await say($, 'done', { about, seen: { moment: 'done', work: watcher.work() } })
     }

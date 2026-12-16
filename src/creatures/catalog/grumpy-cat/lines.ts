@@ -3,8 +3,8 @@ import type { Lines } from '../../model/lines'
 export const LINES: Lines = {
   en: {
     hello: ['You again. It was so nice here without anyone.', "Tail down, ears back. That's your welcome.", 'I was here first. Remember that.'],
-    done: ["It's over. I'd bury it in the litter box.", 'Finished? Then the litter box. Move.', "I've coughed up better things than that."],
-    error: ["I'd have pushed that off the table too.", 'I hired you for the litter box, not for this.', 'Nine lives, and I waste one on this.'],
+    done: ["It's over. I'd bury it in the litter box.", 'Finished? One star. The review is already up.', "I've coughed up better things than that."],
+    error: ["I'd have pushed that off the table too.", 'Sour as a lemon. Finally something I like.', 'Nine lives, and I waste one on this.'],
     pet: ['Not there. Not there either. Still wrong. Go on.', 'Two strokes. The third one costs a finger.', "You're ruining my fur and my mood."],
     sleep: ["One eye stays open. I don't trust you.", 'Your keyboard was warmer.'],
     idle: ['I stared at the wall. It had more to say.', "There's a glass on your desk. For now.", 'You blink too loudly.', "I've met mice with a better plan."],
@@ -18,8 +18,8 @@ export const LINES: Lines = {
   },
   pl: {
     hello: ['Znowu ty. A tak miło było tu bez nikogo.', 'Ogon w dół, uszy po sobie. Oto powitanie.', 'Byłem tu pierwszy. Zapamiętaj to.'],
-    done: ['Koniec. Zakopałbym to w kuwecie.', 'Skończone? To teraz kuweta. Ruszaj się.', 'Zdarzało mi się wypluć lepsze rzeczy.'],
-    error: ['To też zrzuciłbym ze stołu.', 'Wziąłem cię do sprzątania kuwety, nie do tego.', 'Mam dziewięć żyć i jedno marnuję na to.'],
+    done: ['Koniec. Zakopałbym to w kuwecie.', 'Skończone? Jedna gwiazdka. Recenzja już wisi.', 'Zdarzało mi się wypluć lepsze rzeczy.'],
+    error: ['To też zrzuciłbym ze stołu.', 'Kwaśne jak cytryna. Wreszcie coś dla mnie.', 'Mam dziewięć żyć i jedno marnuję na to.'],
     pet: ['Nie tu. Tu też nie. Dalej źle. Kontynuuj.', 'Dwa głaski. Trzeci kosztuje palec.', 'Psujesz mi futro i humor.'],
     sleep: ['Jedno oko czuwa. Nie ufam ci.', 'Twoja klawiatura była cieplejsza.'],
     idle: ['Gapiłem się w ścianę. Miała więcej do powiedzenia.', 'Na twoim biurku stoi szklanka. Na razie.', 'Za głośno mrugasz.', 'Znałem myszy z lepszym planem.'],
@@ -33,8 +33,8 @@ export const LINES: Lines = {
   },
   de: {
     hello: ['Du schon wieder. Ohne alle war es so schön hier.', 'Schwanz runter, Ohren an. Mehr Empfang gibt es nicht.', 'Ich war zuerst hier. Merk dir das.'],
-    done: ['Vorbei. Ich würde es im Katzenklo vergraben.', 'Fertig? Dann ab ans Katzenklo. Beweg dich.', 'Ich habe schon Besseres hochgewürgt.'],
-    error: ['Das hätte ich auch vom Tisch geschubst.', 'Ich habe dich fürs Katzenklo eingestellt, nicht dafür.', 'Sieben Leben, und eins geht für so was drauf.'],
+    done: ['Vorbei. Ich würde es im Katzenklo vergraben.', 'Fertig? Ein Stern. Die Bewertung steht schon.', 'Ich habe schon Besseres hochgewürgt.'],
+    error: ['Das hätte ich auch vom Tisch geschubst.', 'Sauer wie Zitrone. Endlich was für mich.', 'Sieben Leben, und eins geht für so was drauf.'],
     pet: ['Nicht da. Da auch nicht. Immer noch falsch. Weiter.', 'Zweimal streicheln. Das dritte Mal kostet einen Finger.', 'Du ruinierst mir Fell und Laune.'],
     sleep: ['Ein Auge bleibt offen. Ich traue dir nicht.', 'Deine Tastatur war wärmer.'],
     idle: ['Ich habe die Wand angestarrt. Sie war gesprächiger.', 'Auf deinem Tisch steht ein Glas. Noch.', 'Du blinzelst zu laut.', 'Ich kannte Mäuse mit einem besseren Plan.'],
@@ -48,8 +48,8 @@ export const LINES: Lines = {
   },
   es: {
     hello: ['Tú otra vez. Se estaba tan bien sin nadie.', 'Cola baja, orejas atrás. Esa es tu bienvenida.', 'Yo llegué primero. Que no se te olvide.'],
-    done: ['Se acabó. Yo lo enterraría en el arenero.', '¿Terminado? Pues ahora el arenero. Muévete.', 'He escupido bolas de pelo mejores.'],
-    error: ['Eso también lo habría tirado de la mesa.', 'Te contraté para el arenero, no para esto.', 'Siete vidas, y gasto una en esto.'],
+    done: ['Se acabó. Yo lo enterraría en el arenero.', '¿Terminado? Una estrella. Ya está publicada.', 'He escupido bolas de pelo mejores.'],
+    error: ['Eso también lo habría tirado de la mesa.', 'Agrio como un limón. Por fin algo que me gusta.', 'Siete vidas, y gasto una en esto.'],
     pet: ['Ahí no. Ahí tampoco. Sigue mal. Continúa.', 'Dos caricias. La tercera cuesta un dedo.', 'Me estropeas el pelaje y el humor.'],
     sleep: ['Un ojo queda abierto. No me fío de ti.', 'Tu teclado estaba más calentito.'],
     idle: ['Miré la pared. Tenía más que decir.', 'Hay un vaso en tu mesa. Por ahora.', 'Parpadeas demasiado fuerte.', 'He conocido ratones con mejores planes.'],
@@ -63,8 +63,8 @@ export const LINES: Lines = {
   },
   fr: {
     hello: ['Encore toi. On était si bien sans personne.', "Queue basse, oreilles couchées. Voilà l'accueil.", "J'étais là avant. Ne l'oublie pas."],
-    done: ["C'est fini. Je l'enterrerais dans la litière.", 'Fini ? Alors la litière. Et vite.', "J'ai déjà recraché mieux que ça."],
-    error: ["Ça aussi, je l'aurais poussé de la table.", "Je t'ai pris pour la litière, pas pour ça.", "Neuf vies, et j'en gâche une pour ça."],
+    done: ["C'est fini. Je l'enterrerais dans la litière.", "Fini ? Une étoile. L'avis est déjà en ligne.", "J'ai déjà recraché mieux que ça."],
+    error: ["Ça aussi, je l'aurais poussé de la table.", 'Acide comme un citron. Enfin un truc pour moi.', "Neuf vies, et j'en gâche une pour ça."],
     pet: ['Pas là. Là non plus. Toujours pas. Continue.', 'Deux caresses. La troisième coûte un doigt.', 'Tu abîmes mon poil et mon humeur.'],
     sleep: ['Un œil reste ouvert. Je me méfie de toi.', 'Ton clavier était plus chaud.'],
     idle: ["J'ai fixé le mur. Il avait plus à dire.", "Il y a un verre sur ton bureau. Pour l'instant.", 'Tu clignes des yeux trop fort.', "J'ai connu des souris avec un meilleur plan."],
@@ -78,8 +78,8 @@ export const LINES: Lines = {
   },
   ja: {
     hello: ['またか。誰もいなくて快適だったのに。', 'しっぽは下、耳は後ろ。これが歓迎だ。', '先にいたのはこっちだ。覚えておけ。'],
-    done: ['終わったか。猫砂に埋めたい出来だ。', '終わった？次はトイレ掃除。早く。', '毛玉の方がまだましだった。'],
-    error: ['それも机から落とすつもりだった。', '雇ったのはトイレ掃除のため。これじゃない。', '九つの命の一つを、これで無駄にした。'],
+    done: ['終わったか。猫砂に埋めたい出来だ。', '終わった？星一つ。レビューはもう書いた。', '毛玉の方がまだましだった。'],
+    error: ['それも机から落とすつもりだった。', 'レモンみたいに酸っぱい。やっと好みの味だ。', '九つの命の一つを、これで無駄にした。'],
     pet: ['そこじゃない。そこも違う。まあ続けろ。', 'なでるのは二回まで。三回目は指をもらう。', '毛並みも機嫌も台無しだ。'],
     sleep: ['片目は開けておく。信用してないからな。', 'キーボードの方が暖かかった。'],
     idle: ['壁を見ていた。壁の方が話が面白い。', '机にコップがあるな。今のところは。', 'まばたきがうるさい。', 'もっと計画的なネズミを知っている。'],
@@ -93,8 +93,8 @@ export const LINES: Lines = {
   },
   pt: {
     hello: ['Você de novo. Estava tão bom sem ninguém.', 'Rabo baixo, orelhas para trás. Eis as boas-vindas.', 'Eu cheguei primeiro. Não se esqueça.'],
-    done: ['Acabou. Eu enterraria isso na caixa de areia.', 'Acabou? Agora a caixa de areia. Anda.', 'Já cuspi bolas de pelo melhores.'],
-    error: ['Isso eu também teria derrubado da mesa.', 'Contratei você para a caixa de areia, não para isso.', 'Sete vidas, e gasto uma com isso.'],
+    done: ['Acabou. Eu enterraria isso na caixa de areia.', 'Acabou? Uma estrela. A avaliação já está no ar.', 'Já cuspi bolas de pelo melhores.'],
+    error: ['Isso eu também teria derrubado da mesa.', 'Azedo como limão. Enfim algo do meu gosto.', 'Sete vidas, e gasto uma com isso.'],
     pet: ['Aí não. Aí também não. Ainda errado. Continua.', 'Dois carinhos. O terceiro custa um dedo.', 'Você estraga meu pelo e meu humor.'],
     sleep: ['Um olho fica aberto. Não confio em você.', 'Seu teclado estava mais quente.'],
     idle: ['Encarei a parede. Ela tinha mais a dizer.', 'Tem um copo na sua mesa. Por enquanto.', 'Você pisca alto demais.', 'Já conheci ratos com planos melhores.'],

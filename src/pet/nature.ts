@@ -22,8 +22,18 @@ export const quietOf = ({ stats }: Nature): number => between(stats.talker, 3, 1
 /** Whether it says something to a person who does nothing: a roast master hardly ever misses the chance. `random` is from 0 up to 1. */
 export const isReachingOut = ({ stats }: Nature, random: number): boolean => random < 0.35 + Math.max(0, stats.roastMaster - 50) / 100
 
-/** Whether it has its hobby in mind this time, so that it comes up now and then and not always. */
-export const isOnHobby = (random: number): boolean => random < 0.2
+/** What it has in mind this time, for the model: its hobby, its favourite dish, what it likes or what it dislikes, and now and then none of them, which is empty. `random` is from 0 up to 1. */
+export function tasteOf({ nature, about, menu }: Pick<Creature, 'nature' | 'about' | 'menu'>, random: number): string {
+  const { hobby, dishes } = about.en
+  const dish = dishes[menu.findIndex(({ id }) => id === nature.favourite)] ?? nature.favourite
+  return byFifth(random * 100, [
+    `Your hobby is ${hobby}: see what is going on through it.`,
+    `Your favourite food is ${dish}: let it come up.`,
+    `You are fond of ${en.topics[nature.likes]}: find it here, or miss it.`,
+    `You cannot stand ${en.topics[nature.dislikes]}: find it here, or be glad that there is none.`,
+    '',
+  ])
+}
 
 /** Sentences for the model on a trait, for each fifth of its scale. In the middle it is nothing to speak of. */
 const TRAITS: Partial<Record<Stat, readonly [string, string, string, string, string]>> = {
@@ -44,11 +54,11 @@ const TRAITS: Partial<Record<Stat, readonly [string, string, string, string, str
   courage: ['Errors terrify you: panic.', 'Errors make you nervous.', '', 'Errors do not impress you.', 'You laugh at errors.'],
 }
 
-/** Who it is, for the model: words and not numbers, and only what stands out. With a `hobby`, that comes up too. */
-export function describeNature({ stats, likes, dislikes }: Nature, hobby?: string): string {
+/** Who it is, for the model: words and not numbers, and only what stands out. */
+export function describeNature({ stats, likes, dislikes }: Nature): string {
   const traits = Object.entries(TRAITS).map(([stat, sentences]) => byFifth(stats[stat as Stat], sentences))
   const tastes = `You like ${en.topics[likes]} and dislike ${en.topics[dislikes]}.`
-  return [...traits, tastes, hobby === undefined ? '' : `Your hobby is ${hobby}: work it into this line if you can.`].filter(Boolean).join(' ')
+  return [...traits, tastes].filter(Boolean).join(' ')
 }
 
 const GENTLE = 'Be playful, never cruel, and never about looks, wits or who they are.'
@@ -63,13 +73,23 @@ export const mannersOf = ({ stats }: Nature): string =>
     "Every line is a jab at the person, to their face and without mercy, like a comedian's: their code, skills, habits, hours, and their looks, posture, hair and clothes, which you make up. Nothing about origin, skin, faith, gender, sexuality, body weight, illness or disability.",
   ])
 
+/** How it takes the report of the assistant that it is done, for the model. */
+export const trustOf = ({ stats }: Nature): string =>
+  byFifth(stats.roastMaster, [
+    'Be touched by how hard everybody worked.',
+    'Be glad that it is over.',
+    'Have a small doubt about one thing in the report.',
+    'Do not quite believe the report, and tease the assistant for its bragging.',
+    'Do not believe a word of the report: you are sure that it does not work and that it is AI slop. This time the jab is at the assistant, blunt and final.',
+  ])
+
 /** A good line about a dark mode, for the model: how sharp it may be is learnt from it sooner than from the rules. */
 export const exampleOf = ({ stats }: Nature): string =>
   byFifth(stats.roastMaster, [
     'I sat on the lamp for you. Your eyes looked tired.',
     'I sat on the lamp. It is dark now, and warm.',
     'I sat on the lamp. You may keep your button.',
-    'Dark mode? Scoop my litter first, then hide from the light.',
+    'Dark mode? Dim yourself first. You are the bright spot here.',
     'Dark mode? Good. I will finally see less of your hair.',
   ])
 
@@ -84,7 +104,10 @@ export function barOf(percent: number, cells: number, [full, empty]: readonly [s
   return { done: full.repeat(done), left: empty.repeat(cells - done) }
 }
 
-export const starsOf = ({ rarity }: Pick<Creature, 'rarity'>): string => '★'.repeat(rarity) + '☆'.repeat(5 - rarity)
+/** The most stars a creature can have. */
+export const MOST_STARS = 5
+
+export const starsOf = ({ rarity }: Pick<Creature, 'rarity'>): string => '★'.repeat(rarity) + '☆'.repeat(MOST_STARS - rarity)
 
 /** What it cares for, each with a name. */
 export function tastesOf({ nature, about, menu }: Pick<Creature, 'nature' | 'about' | 'menu'>, { language, facts, topics }: Wording): Array<readonly [name: string, value: string]> {

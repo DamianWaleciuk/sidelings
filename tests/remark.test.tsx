@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { createWatcher } from '../src/pet/awareness/watcher'
+import grumpyCat from '../src/creatures/catalog/grumpy-cat'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { BITE } from '../src/food/bowl'
 import { quietOf } from '../src/pet/nature'
@@ -43,6 +44,25 @@ test('a question holds the character, the prompt, the events and the earlier lin
   for (const part of ['fix the login', 'edited login.ts; a step failed', '- Arr.', 'Demand rum.']) expect(prompt).toContain(part)
 })
 
+test('a question on the end of a turn holds the report, and how far the pet believes it', () => {
+  const ask = (creature: typeof rabbit, moment: 'done' | 'step') =>
+    buildQuestion({
+      pet: 'pet',
+      character: '',
+      language: 'en',
+      nature: creature.nature,
+      voice: [],
+      angle: '',
+      moment,
+      work: { prompt: 'fix the login', answer: 'The login works now.', events: [] },
+      said: [],
+    }).prompt
+  expect(ask(grumpyCat, 'done')).toContain('The login works now.')
+  expect(ask(grumpyCat, 'done')).toContain('Do not believe a word')
+  expect(ask(rabbit, 'done')).not.toContain('Do not believe a word')
+  expect(ask(grumpyCat, 'step')).not.toContain('The login works now.')
+})
+
 test('a reply becomes one plain line, silence, or nothing of use', () => {
   expect(readReply('"Login again? Yawn." 🐰\nAnd more.')).toBe('Login again? Yawn.')
   expect(readReply('\u001b[31mRed\u2026 it\u2019s late')).toBe("[31mRed... it's late")
@@ -63,6 +83,48 @@ test('the watcher tells of the work without commands, paths or a whole long prom
 
   watcher.sawPrompt('next', 14)
   expect(watcher.work()).toEqual({ prompt: 'next', events: [] })
+})
+
+test('of an answer the watcher tells the start, without blocks of code', () => {
+  const watcher = createWatcher()
+  watcher.sawTurnEnd(0, 'Done.\n```sh\ncurl secret\n```\nAll `good`.\n  ~~~\nsecret\n  ~~~\n- Bye.\n```\nsecret, cut short')
+  expect(watcher.work().answer?.split(/\n+/)).toEqual(['Done.', 'All `good`.', '- Bye.'])
+  watcher.sawTurnEnd(0, 'x'.repeat(5_000))
+  expect(watcher.work().answer).toBe('x'.repeat(600))
+  watcher.sawTurnEnd(0, '')
+  expect(watcher.work().answer).toBeUndefined()
+  watcher.sawTurnEnd(0, 'Done.')
+  watcher.sawPrompt('next', 14)
+  expect(watcher.work().answer).toBeUndefined()
+})
+
+test('after words about a prompt the next are about what Claude answered', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on, FED)
+  const asked: string[] = []
+  on('model.complete', (_, e) => {
+    asked.push(e.prompt)
+    return answer(`Remark ${asked.length}.`)
+  })
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('turn.complete', (_, e) => ({ text: e.answer }))
+  const ui = await $.ui.mount(CELL)
+  const takeTurn = async () => {
+    await $.prompt.submit(typed('fix the login'))
+    await $.turn.complete({ answer: 'The login works now.', durationMs: 1_000, isAborted: false, turnId: 'a', reason: 'answer' })
+  }
+  const close = async () => {
+    // Nothing waits for the pet to think, so the bubble may come a little later.
+    for (let tries = 0; tries < 50 && (await ui.find({ key: 'bubble' })) === undefined; tries += 1);
+    await ui.pointer({ type: 'down', x: 3, y: 1, button: 'left', in: 'bubble' })
+    await clock.advance(5 * 60_000 * quietOf(rabbit.nature))
+  }
+  for (let turn = 0; turn < 3; turn += 1) {
+    await takeTurn()
+    await close()
+  }
+  expect(asked.map(prompt => prompt.includes('The login works now.'))).toEqual([false, true, false])
+  await ui.unmount()
 })
 
 test('a fed pet says what the model answers, in its own character', async ($, on) => {
@@ -139,6 +201,9 @@ test('its own words stay until clicked, nothing takes their place, and then it r
   expect(await ui.find({ key: 'bubble' })).toBeUndefined()
   expect(calls).toBe(1)
   await clock.advance(1)
+  // The first prompt after words about one is let go, for what comes of it.
+  await $.prompt.submit(typed('fix the login'))
+  expect(calls).toBe(1)
   await $.prompt.submit(typed('fix the login'))
   expect(await shown()).toBe('Remark 2.')
   await ui.unmount()

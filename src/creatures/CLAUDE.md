@@ -36,7 +36,7 @@ The personality is how it talks, the nature how it behaves; both belong to the c
 | `courage` | errors terrify it, sad for longer | shrugs errors off |
 
 - A liked topic makes it happy and a disliked one grumpy, at no cost in tokens.
-- The hobby comes up in one of five remarks of its own words, by chance. Write it to follow "Your hobby is", without a full stop.
+- The hobby, the favourite dish, the `likes` and the `dislikes` each come up in one of five remarks of its own words, by chance (`tasteOf`). So the character tells how it is and names no chore or thing, or every remark is about that. Write the hobby to follow "Your hobby is", without a full stop.
 - After its favourite dish it is happy for a while longer.
 - Spread the points: a creature that is high in everything is nobody.
 - Speed, pauses and chances follow every percent; what it says changes with each fifth of the scale (0, 20, 40, 60, 80), and the middle one says nothing.

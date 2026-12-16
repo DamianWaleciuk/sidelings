@@ -28,8 +28,8 @@ claude --plugin-dir .
 **Tokens:** nothing is bought. The bowl is how much of your own Claude account the pet may use for its remarks, on Haiku.
 An empty bowl means it uses none.
 
-**Privacy:** for a remark it sends the model the start of your prompt and short notes of what happened, with file names.
-Never commands, their output or what is in your files. Everything it remembers stays on your computer.
+**Privacy:** for a remark it sends the model the start of your prompt, short notes of what happened, with file names, and the start of Claude's answer without its blocks of code.
+Never the commands that ran, their output or your files themselves. Everything it remembers stays on your computer.
 
 ## See the creatures
 

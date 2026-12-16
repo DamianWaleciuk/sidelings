@@ -12,7 +12,7 @@ import type { Moment } from './question'
 import { thinkOfLine } from './remark'
 import { currentPet } from './collection'
 import { fillLine, jokesAbout, linesFor, pickLine, voiceOf } from './line'
-import { isOnHobby, quietOf } from './nature'
+import { quietOf, tasteOf } from './nature'
 
 const BUBBLE_MS = 8_000
 /** The same topic is not joked about again for this long. */
@@ -33,6 +33,8 @@ let said: readonly string[] = []
 let spokeAt: number | undefined
 /** When it last began to think of words of its own, which cost tokens and so are rarer. */
 let thoughtAt: number | undefined
+/** Whether its last own words were about a prompt, so that the next prompt is let go and the work that follows gets its turn. */
+let isWorkNext = false
 /** When its own words were last on the screen. */
 let seenAt: number | undefined
 /** Whether a hungry pet said last that it is, so that its other lines come in between. */
@@ -113,17 +115,24 @@ export async function say($: EngineInterface, occasion: Occasion | undefined, { 
     return
   }
 
+  const isAboutPrompt = seen.moment === 'prompt'
+  if (isAboutPrompt && isWorkNext) {
+    isWorkNext = false
+    return
+  }
+  isWorkNext = isAboutPrompt
+
   // Taken before the answer comes, so that nothing else is asked meanwhile.
   thoughtAt = now
   const think = async () => {
-    const { name, character, hobby } = pet.about.en
+    const { name, character } = pet.about.en
     const { language } = settings
     const line = await thinkOfLine($, {
       pet: name,
       character,
       language,
       nature: pet.nature,
-      hobby: isOnHobby(Math.random()) ? hobby : undefined,
+      taste: tasteOf(pet, Math.random()),
       voice: voiceOf(pet, language),
       angle: pickLine(ANGLES, undefined, Math.random()) ?? ANGLES[0],
       said,

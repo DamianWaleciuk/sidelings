@@ -4,7 +4,7 @@ import rabbit from '../src/creatures/catalog/rabbit'
 import { restOf, slownessOf, stopChanceOf } from '../src/creatures/model/nature'
 import type { Nature, Stat } from '../src/creatures/model/nature'
 import { wordsIn } from '../src/words'
-import { barOf, describeNature, isReachingOut, mannersOf, moodAbout, quietOf, reachingOutOf, sadMsOf, tellNature } from '../src/pet/nature'
+import { barOf, describeNature, isReachingOut, mannersOf, moodAbout, quietOf, reachingOutOf, sadMsOf, tasteOf, tellNature } from '../src/pet/nature'
 
 const withStat = (stat: Stat, level: number): Nature => ({ ...rabbit.nature, stats: { ...rabbit.nature.stats, [stat]: level } })
 /** One of each fifth of the scale, its ends included. */
@@ -33,9 +33,12 @@ test('the less motivation, the more it mocks the work', () => {
   expect(describeNature(withStat('motivation', 79))).toContain('cheer')
 })
 
-test('a hobby comes up only when it is on, and tastes show', () => {
-  expect(describeNature(rabbit.nature, rabbit.about.en.hobby)).toContain(rabbit.about.en.hobby)
-  expect(describeNature(rabbit.nature)).not.toContain('hobby')
+test('each of its tastes comes up in its turn, and now and then none', () => {
+  const { likes, dislikes } = rabbit.nature
+  const { topics } = wordsIn('en')
+  const named = [rabbit.about.en.hobby, 'cake', topics[likes], topics[dislikes]]
+  named.forEach((name, index) => expect(tasteOf(rabbit, index / 5 + 0.1)).toContain(name))
+  expect(tasteOf(rabbit, 0.99)).toBe('')
   expect([moodAbout(rabbit.nature, 'longTurn'), moodAbout(rabbit.nature, 'rush'), moodAbout(rabbit.nature, 'docs'), moodAbout(rabbit.nature, undefined)]).toEqual(['happy', 'grumpy', undefined, undefined])
   expect(tellNature(rabbit, wordsIn('en')).every(line => line.length <= 66)).toBe(true)
   expect(tellNature({ ...rabbit, rarity: 4 }, wordsIn('en'))[0]).toBe('Rarity        ★★★★☆')
