@@ -7,7 +7,7 @@ import { CREATURES } from '../src/creatures/catalog'
 import { OCCASIONS, TOPICS } from '../src/creatures/model/personality'
 import type { Occasion, Personality } from '../src/creatures/model/personality'
 import { bottomEdge, cutBubble, isCut, layoutBubble, squeezeBubble } from '../src/ui/bubble-layout'
-import { reachOf } from '../src/ui/terminal/beside-prompt'
+import { placeBubble, reachOf } from '../src/ui/terminal/beside-prompt'
 import { wrap } from '../src/text-width'
 
 const CELL = {
@@ -243,4 +243,31 @@ test('the rabbit jokes about what the prompt is about', async ($, on) => {
   await $.prompt.submit(typed('logowanie dalej leży'))
   expect(await ui.find({ key: 'bubble' })).toBeUndefined()
   await ui.unmount()
+})
+
+test('a bubble stands over what shows of every creature, whatever its size', () => {
+  const word = 'x'.repeat(30)
+  for (const pet of Object.values(CREATURES)) {
+    for (const count of [1, 2, 3]) {
+      const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
+      const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows: 8, footerRows: 1, isWorking: false, windowRows: 50 })
+      expect(placed?.speech.lines).toHaveLength(count)
+      // Over the footer and the floor, without the empty row kept for a hop.
+      const shown = pet.height / 4 - 1
+      const covered = Math.max(0, shown - (Number(placed?.place.bottom) - 2))
+      expect([pet.id, count, covered]).toEqual([pet.id, count, pet.id === 'rabbit' && count > 1 ? 1 : 0])
+    }
+  }
+})
+
+test('in a low window a bubble goes beside a creature rather than over its face', () => {
+  const text = `${'x'.repeat(20)} ${'x'.repeat(20)}`
+  for (const pet of Object.values(CREATURES)) {
+    for (const floatRows of [7, 6, 5]) {
+      const placed = placeBubble({ pet, bubble: { id: 1, text }, floatColumns: 40, floatRows, footerRows: 1, isWorking: false, windowRows: 3 * floatRows })
+      const isBeside = placed?.place.anchor === 'above'
+      const covered = pet.height / 4 - 1 - (Number(placed?.place.bottom) - 2)
+      expect([pet.id, floatRows, isBeside || covered <= 1]).toEqual([pet.id, floatRows, true])
+    }
+  }
 })

@@ -48,16 +48,23 @@ export type OnFloorProps = BesideProps & {
  */
 export const reachOf = (floatRows: number, windowRows = 0): number => Math.max(floatRows, Math.min(ROWS.float, Math.floor(windowRows * ROWS.floatShare)))
 
-type Placed = { speech: BubbleProps; place: BoxProps }
+export type PlaceProps = Pick<OnFloorProps, 'pet' | 'bubble' | 'floatColumns' | 'floatRows' | 'footerRows' | 'isWorking' | 'windowRows'>
+
+export type Placed = { speech: BubbleProps; place: BoxProps }
+
+/** The rows of the pet that a bubble over its head may cover, the empty one kept for a hop not counted. */
+const MOST_COVERED = 1
 
 /**
  * The bubble over the pet, its arrow on the head, as low as the rows ask for: it
  * may cover the top of the pet but not its face. One with the most lines has no
- * arrow, so it grows upwards and comes no lower than a shorter one. Only where the window is so low
- * that words would be cut does it go beside the pet, above all that is stacked on
- * the prompt and, as far as there are rows, above the lines of a turn.
+ * arrow, so it grows upwards and comes no lower than a shorter one. Where the
+ * window is so low that words would be cut, or that the bubble would cover more
+ * of the pet than `MOST_COVERED` rows, it goes beside the pet, above all that is
+ * stacked on the prompt and, as far as there are rows, above the lines of a turn;
+ * unless that would cut words that fit whole over the head.
  */
-function placeBubble({ pet, bubble, floatColumns, floatRows, footerRows, isWorking, windowRows }: OnFloorProps): Placed | undefined {
+export function placeBubble({ pet, bubble, floatColumns, floatRows, footerRows, isWorking, windowRows }: PlaceProps): Placed | undefined {
   if (bubble === null) return undefined
   const { columns, rows } = sizeOf(pet)
   const look = { id: bubble.id, outline: pet.palette.O }
@@ -65,14 +72,16 @@ function placeBubble({ pet, bubble, floatColumns, floatRows, footerRows, isWorki
   const free = reachOf(floatRows, windowRows) + ROWS.box - ROWS.floor - rows
   const above = cutBubble(bubble.text, { columns: floatColumns, rows: free + rows - ROWS.prompt })
   const hasTip = above !== undefined && above.lines.length < BUBBLE_LINES
+  const down = above ? Math.max(0, above.lines.length + BORDERS + (hasTip ? TIP_ROWS : 0) - free) : 0
   const onHead = above && {
     speech: { ...above, ...look, ...(hasTip && { tip: columns / 2 }) },
-    place: { ...standingStyles.bubbleAbove, bottom: footerRows + ROWS.floor + rows - Math.max(0, above.lines.length + BORDERS + (hasTip ? TIP_ROWS : 0) - free) },
+    place: { ...standingStyles.bubbleAbove, bottom: footerRows + ROWS.floor + rows - down },
   }
-  if (onHead && !isCut(above)) return onHead
+  const isWhole = above !== undefined && !isCut(above)
+  if (onHead && isWhole && down - 1 <= MOST_COVERED) return onHead
 
   const beside = cutBubble(bubble.text, { columns: floatColumns - columns - ARROW_COLUMNS, rows: floatRows })
-  if (beside === undefined) return onHead
+  if (beside === undefined || (onHead && isWhole && isCut(beside))) return onHead
   const lift = isWorking ? Math.max(0, Math.min(ROWS.working, floatRows - BORDERS - beside.lines.length)) : 0
   return { speech: { ...beside, ...look, tip: 'beside' }, place: { ...standingStyles.bubbleBeside, bottom: lift, right: columns } }
 }

@@ -98,3 +98,20 @@ test('the creatures are met as the session starts, and keep the day they were me
   await start()
   expect(await told()).toBe(day)
 })
+
+test('new creatures join those a person has, whose days stay', async ($, on) => {
+  mock.clock(on, { now: Date.UTC(2026, 11, 16, 12) })
+  mock.store(on, { pets: { rabbit: 1, 'grumpy-cat': 2 } })
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('command.register', () => ({ value: { command: 'sidelings' } }))
+  await $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const tiles = (await ui.findAll({ type: 'Button' })).filter(({ key }) => key?.startsWith('pet-'))
+  const days = await ui.findAll({ type: 'Text', text: /^\d+ \w+ \d{4}$/ })
+  expect(tiles.map(({ key }) => key)).toHaveLength(Object.keys(CREATURES).length)
+  expect(tiles.slice(0, 2).map(({ key }) => key)).toEqual(['pet-rabbit', 'pet-grumpy-cat'])
+  // The first two keep their old days, the rest are met today.
+  expect(days.map(({ text }) => text).slice(0, 2)).toEqual(['1 Jan 1970', '1 Jan 1970'])
+  expect(days.slice(2).every(({ text }) => text === '16 Dec 2026')).toBe(true)
+  await ui.unmount()
+})

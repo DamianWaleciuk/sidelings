@@ -35,6 +35,15 @@ for (const [id, creature] of Object.entries(CREATURES)) {
     expect(faults).toEqual([])
   })
 
+  test(`${id} is of a size that leaves room for its bubble`, () => {
+    expect([20, 24, 28]).toContain(creature.width)
+    // With the four rows kept for a hop. The rabbit came before the rule.
+    expect(id === 'rabbit' ? [28] : [20, 24]).toContain(creature.height)
+    // The eyes are under what a bubble may cover, and over the blanket.
+    const eyes = creature.acts.breathe[0].grid.flatMap((row, y) => (row.includes('E') ? [y] : []))
+    expect([Math.min(...eyes) >= 8, Math.max(...eyes) < creature.height - 4]).toEqual([true, true])
+  })
+
   test(`${id} keeps the rules of every creature`, () => {
     const { acts, animations, idles, stride } = creature
 
@@ -77,6 +86,13 @@ for (const [id, creature] of Object.entries(CREATURES)) {
     expect(stride.left[0].grid).not.toEqual(stride.right[0].grid)
   })
 }
+
+test('no two creatures share a name, a nature or an icon', () => {
+  const all = Object.values(CREATURES)
+  for (const code of LANGUAGE_CODES) expect(new Set(all.map(({ about }) => about[code].name.toLowerCase())).size).toBe(all.length)
+  expect(new Set(all.map(({ nature }) => JSON.stringify(nature.stats))).size).toBe(all.length)
+  expect(new Set(all.map(({ foodIcon }) => foodIcon)).size).toBe(all.length)
+})
 
 test('every creature has 24 lines of its own in every language, short enough for its bubble', () => {
   expect(Object.values(OWN_LINES).reduce((sum: number, count) => sum + count, 0)).toBe(24)
