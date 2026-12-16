@@ -35,7 +35,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | who it is in words, in every language: name, character, hobby, dishes | `src/creatures/catalog/<id>/about.ts` |
 | how it talks in English, jokes about the work included | `src/creatures/catalog/<id>/personality.ts`; occasions are required, topics may be left out: `src/creatures/model/personality.ts` |
 | any other word: menus, buttons, names of stats, answers to commands | `src/words/<language>.ts`, the same in all seven |
-| the languages there are | `src/language.ts`; how wide their letters are: `src/text-width.ts` |
+| the languages there are | `src/language.ts`; how wide their letters are and where lines break: `src/text-width.ts` |
 | how a creature looks and moves | `src/creatures/`, which has a `CLAUDE.md` of its own: what every creature must have, and how to draw one |
 | portions, the bowl, prices | `src/food/`: `foods.ts` (the dishes themselves are in `src/creatures/catalog/<id>/menu.ts`), `bowl.ts` (shared by all sessions, in `$.store`), `costs.ts` (the prices of Haiku) |
 | what is remembered between sessions | `src/settings.ts` |

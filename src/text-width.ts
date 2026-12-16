@@ -5,3 +5,37 @@ const WIDE_ONES = new RegExp(`[${WIDE}]`, 'g')
 
 /** How many columns a text takes in a terminal. */
 export const columnsOf = (text: string): number => text.length + (text.match(WIDE_ONES)?.length ?? 0)
+
+/** The longest text of a bubble. With its sides a line takes the 40 columns the terminal gives, and it gives rows for no more lines. */
+export const BUBBLE_COLUMNS = 36
+export const BUBBLE_LINES = 3
+
+/** Signs that must not begin a line of Japanese: closing punctuation, small letters and the long vowel. */
+const CLOSING = '、。！？」』）ーぁぃぅぇぉっゃゅょァィゥェォッャュョ'
+/** What stays on one line: a wide letter, as Japanese has no blanks, or a word; with what closes it. Or the blanks between. */
+const UNITS = new RegExp(`\\s+|(?:[${WIDE}]|[^\\s${WIDE}]+)[${CLOSING}]*`, 'g')
+
+/** Breaks text between words, and inside a word only where it fills a line by itself. */
+export function wrap(text: string, columns: number): string[] {
+  const lines: string[] = []
+  let line = ''
+  let gap = ''
+  for (const unit of text.trim().match(UNITS) ?? []) {
+    if (unit.trim() === '') {
+      gap = ' '
+      continue
+    }
+    let rest = unit
+    if (line && columnsOf(line + gap + rest) > columns) {
+      lines.push(line)
+      line = ''
+    }
+    while (columnsOf(rest) > columns) {
+      lines.push(rest.slice(0, columns))
+      rest = rest.slice(columns)
+    }
+    line = line ? line + gap + rest : rest
+    gap = ''
+  }
+  return line ? [...lines, line] : lines
+}

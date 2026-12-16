@@ -6,7 +6,8 @@ import rabbit from '../src/creatures/catalog/rabbit'
 import { CREATURES } from '../src/creatures/catalog'
 import { OCCASIONS, TOPICS } from '../src/creatures/model/personality'
 import type { Occasion, Personality } from '../src/creatures/model/personality'
-import { bottomEdge, layoutBubble, wrap } from '../src/ui/bubble-layout'
+import { bottomEdge, layoutBubble, squeezeBubble } from '../src/ui/bubble-layout'
+import { wrap } from '../src/text-width'
 
 const CELL = {
   plugin: 'sidelings',
@@ -64,6 +65,14 @@ test('a bubble fits its line, and gives up where the room is too small', () => {
   expect(wrap('a verylongword b', 5)).toEqual(['a', 'veryl', 'ongwo', 'rd b'])
 })
 
+test('a bubble short of room loses its arrow first and then the end of its text', () => {
+  const text = 'one two three four five six'
+  expect(squeezeBubble(text, { columns: 14, rows: 6 })).toEqual({ width: 14, lines: ['one two', 'three four', 'five six'], hasTip: true })
+  expect(squeezeBubble(text, { columns: 14, rows: 5 })).toEqual({ width: 14, lines: ['one two', 'three four', 'five six'], hasTip: false })
+  expect(squeezeBubble(text, { columns: 14, rows: 4 })).toEqual({ width: 14, lines: ['one two', 'three fou…'], hasTip: false })
+  expect(squeezeBubble(text, { columns: 14, rows: 2 })).toBeUndefined()
+})
+
 test('Japanese takes two columns a letter and breaks anywhere but before what closes a word', () => {
   expect(wrap('もう終わり？耳が寝た。', 10)).toEqual(['もう終わ', 'り？耳が寝', 'た。'])
   expect(wrap('皿の底 /sidelings feed だ。', 16)).toEqual(['皿の底', '/sidelings feed', 'だ。'])
@@ -93,7 +102,7 @@ test('petting the rabbit opens a bubble and a click on it closes it', async ($, 
 })
 
 test('the rows the terminal gives are enough for every line', () => {
-  // Measured in Claude Code: 8 rows and 40 columns, however big the window; the prompt adds 4 and the pet takes 7.
+  // Measured in Claude Code: 8 rows and 40 columns, however big the window. Over the pet the prompt adds 4 and the pet takes 7.
   const room = { columns: 40, rows: 8 + 4 - rabbit.height / 4 }
   for (const { personality } of Object.values(CREATURES)) {
     const all = poolsOf(personality).flatMap(([, pool]) => pool.map(line => fillLine(line, DETAILS)))
@@ -101,14 +110,19 @@ test('the rows the terminal gives are enough for every line', () => {
   }
 })
 
-test('a low window gets the rabbit without its bubble', async ($, on) => {
+test('a low or narrow window keeps the bubble', async ($, on) => {
   mock.clock(on)
   mock.store(on, FED)
-  const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, floatRows: 4 } })
-  await ui.pointer(PET_CLICK)
-  expect(await ui.find({ key: 'pet' })).toBeDefined()
-  expect(await ui.find({ key: 'bubble' })).toBeUndefined()
-  await ui.unmount()
+  const rooms = [{ floatRows: 6 }, { floatRows: 4 }, { floatRows: 3 }, { floatColumns: 25 }]
+  for (const [surface, room] of rooms.flatMap(room => [['terminal', room], ['desktop', room]] as const)) {
+    const ui = await $.ui.mount({ ...CELL, surface, props: { ...CELL.props, ...room } })
+    await ui.pointer(PET_CLICK)
+    expect(await ui.find({ key: 'pet' })).toBeDefined()
+    expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).not.toBe('')
+    await ui.pointer(BUBBLE_CLICK)
+    expect(await ui.find({ key: 'bubble' })).toBeUndefined()
+    await ui.unmount()
+  }
 })
 
 test('a bubble closes by itself', async ($, on) => {

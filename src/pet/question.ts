@@ -1,7 +1,7 @@
 import type { Nature } from '../creatures/model/nature'
 import { LANGUAGES } from '../language'
 import type { Language } from '../language'
-import { columnsOf } from '../text-width'
+import { BUBBLE_COLUMNS, BUBBLE_LINES, wrap } from '../text-width'
 import { describeNature, mannersOf } from './nature'
 import type { Work } from './awareness/watcher'
 
@@ -29,9 +29,6 @@ const MOMENTS: Record<Moment, string> = {
   error: 'A step has just failed.',
   done: 'The assistant has just finished its turn. Whether it worked is not known.',
 }
-
-/** Columns in two lines of a bubble, with some room lost where words break. */
-export const LONGEST_LINE = 64
 
 /** The system prompt and the message that ask the model for one line. */
 export function buildQuestion({ pet, character, language, nature, hobby, moment, work, said }: Question): { system: string; prompt: string } {
@@ -78,5 +75,5 @@ export function readReply(reply: string): string | null | undefined {
     .trim()
     .replace(/^"(.*)"$/, '$1')
   if (line === '-') return null
-  return line === '' || columnsOf(line) > LONGEST_LINE ? undefined : line
+  return line === '' || wrap(line, BUBBLE_COLUMNS).length > BUBBLE_LINES ? undefined : line
 }

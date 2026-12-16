@@ -3,7 +3,7 @@ import type { Elements, RenderElement } from 'claude-code'
 import type { Creature } from '../../creatures/model/creature'
 import { statsOf, tastesOf } from '../../pet/nature'
 import type { Wording } from '../../words'
-import { wrap } from '../bubble-layout'
+import { wrap } from '../../text-width'
 
 export const CARD_PANE = 'stats'
 /** How many rows the card takes with room between its parts, and between its stats too. */

@@ -1,48 +1,18 @@
-import { WIDE, columnsOf } from '../text-width'
+import { BUBBLE_COLUMNS, columnsOf, wrap } from '../text-width'
 
-/** With its sides, the 40 columns the terminal gives; it gives few rows, so lines are long. */
-const MAX_TEXT = 36
 const MIN_TEXT = 10
 /** Beside the text: two borders and two blanks of padding. */
 export const SIDES = 4
-/** Above and below the text: two borders and the tip of the arrow. */
-const ENDS = 3
+/** Above and below the text: two borders. */
+export const BORDERS = 2
+/** And with the tip of the arrow. */
+const ENDS = BORDERS + 1
 
 export type BubbleLayout = { width: number; lines: string[] }
 
-/** Signs that must not begin a line of Japanese: closing punctuation, small letters and the long vowel. */
-const CLOSING = '、。！？」』）ーぁぃぅぇぉっゃゅょァィゥェォッャュョ'
-/** What stays on one line: a wide letter, as Japanese has no blanks, or a word; with what closes it. Or the blanks between. */
-const UNITS = new RegExp(`\\s+|(?:[${WIDE}]|[^\\s${WIDE}]+)[${CLOSING}]*`, 'g')
-
-/** Breaks text between words, and inside a word only where it fills a line by itself. */
-export function wrap(text: string, columns: number): string[] {
-  const lines: string[] = []
-  let line = ''
-  let gap = ''
-  for (const unit of text.trim().match(UNITS) ?? []) {
-    if (unit.trim() === '') {
-      gap = ' '
-      continue
-    }
-    let rest = unit
-    if (line && columnsOf(line + gap + rest) > columns) {
-      lines.push(line)
-      line = ''
-    }
-    while (columnsOf(rest) > columns) {
-      lines.push(rest.slice(0, columns))
-      rest = rest.slice(columns)
-    }
-    line = line ? line + gap + rest : rest
-    gap = ''
-  }
-  return line ? [...lines, line] : lines
-}
-
-/** Lays a line out for the room above the pet, or answers undefined where it does not fit. */
+/** Lays a line out for the room there is, or answers undefined where it does not fit. */
 export function layoutBubble(text: string, room: { columns: number; rows: number }): BubbleLayout | undefined {
-  const columns = Math.min(MAX_TEXT, room.columns - SIDES)
+  const columns = Math.min(BUBBLE_COLUMNS, room.columns - SIDES)
   if (columns < MIN_TEXT) return undefined
 
   const lines = wrap(text, columns)
@@ -50,6 +20,27 @@ export function layoutBubble(text: string, room: { columns: number; rows: number
 
   const longest = Math.max(MIN_TEXT, ...lines.map(columnsOf))
   return { width: longest + SIDES, lines }
+}
+
+/** Lays a line out between two borders, without a row for an arrow, and cuts the end of the text where the rows are too few. */
+export function cutBubble(text: string, room: { columns: number; rows: number }): BubbleLayout | undefined {
+  const whole = layoutBubble(text, { columns: room.columns, rows: Infinity })
+  const most = room.rows - BORDERS
+  if (whole === undefined || most < 1) return undefined
+  const { width, lines } = whole
+  if (lines.length <= most) return whole
+
+  let last = lines[most - 1] ?? ''
+  while (columnsOf(`${last}…`) > width - SIDES) last = last.slice(0, -1)
+  return { width, lines: [...lines.slice(0, most - 1), `${last}…`] }
+}
+
+/** As `layoutBubble`, but where the room is too small the arrow goes first, and then the end of the text. */
+export function squeezeBubble(text: string, room: { columns: number; rows: number }): (BubbleLayout & { hasTip: boolean }) | undefined {
+  const whole = layoutBubble(text, room)
+  if (whole) return { ...whole, hasTip: true }
+  const cut = cutBubble(text, room)
+  return cut && { ...cut, hasTip: false }
 }
 
 /**

@@ -1,5 +1,4 @@
-import { LONGEST_LINE } from '../../pet/question'
-import { columnsOf } from '../../text-width'
+import { BUBBLE_COLUMNS, BUBBLE_LINES, columnsOf } from '../../text-width'
 import { SIDES, layoutBubble } from '../bubble-layout'
 
 /** A character of the bubble in pixels. The words are stretched to it, whatever font there is. */
@@ -24,8 +23,7 @@ export const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g
 /** The room kept for a bubble on a track this wide, so that nothing moves when one opens. */
 export function roomForBubble(trackWidth: number): number {
   const columns = Math.min(FULL_WIDTH, trackWidth) / CHAR_WIDTH - SIDES
-  // A word that does not fit leaves a few columns of its line empty.
-  return heightOf(Math.max(2, Math.min(4, Math.ceil(LONGEST_LINE / Math.max(1, columns - 4)))))
+  return heightOf(Math.max(BUBBLE_LINES, Math.min(5, Math.ceil((BUBBLE_LINES * BUBBLE_COLUMNS) / Math.max(1, columns)))))
 }
 
 export type PanelBubble = { source: string; left: number; width: number; height: number }

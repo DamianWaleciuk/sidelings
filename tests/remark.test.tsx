@@ -20,6 +20,8 @@ const usage = { input_tokens: 700, output_tokens: 20, cache_read_input_tokens: 0
 const FED = { bowl: { tokens: 1_000_000, days: {} } }
 /** Nowhere to place the card, so that the stats come as text. */
 const NO_ROOM = { value: { isPlaced: false, reason: 'no room' } } as const
+/** Three lines of a bubble. */
+const LONG = 'Client angry again? I would hide under the desk and wait there until somebody brings carrots.'
 const answer = (text: string) => ({ value: { isAnswered: true, text, usage } }) as const
 
 test('a question holds the character, the prompt, the events and the earlier lines', () => {
@@ -42,10 +44,10 @@ test('a reply becomes one plain line, silence, or nothing of use', () => {
   expect(readReply('\u001b[31mRed\u2026 it\u2019s late')).toBe("[31mRed... it's late")
   expect(readReply('¿Otra vez? „Łóżko” czeka…')).toBe('¿Otra vez? "Łóżko" czeka...')
   expect(readReply('「ログイン」か〜。眠い！😴')).toBe('「ログイン」かー。眠い！')
-  expect(readReply('眠'.repeat(33))).toBeUndefined()
+  expect(readReply('眠'.repeat(55))).toBeUndefined()
   expect(readReply(' - ')).toBeNull()
   expect(readReply('')).toBeUndefined()
-  expect(readReply('x'.repeat(91))).toBeUndefined()
+  expect(readReply('x'.repeat(109))).toBeUndefined()
 })
 
 test('the watcher tells of the work without commands, paths or a whole long prompt', () => {
@@ -66,13 +68,13 @@ test('a fed pet says what the model answers, in its own character', async ($, on
   const asked: Array<{ system?: string; prompt: string }> = []
   on('model.complete', (_, e) => {
     asked.push(e)
-    return answer('Client angry? I would hide.')
+    return answer(LONG)
   })
   on('prompt.submit', (_, e) => ({ text: e.text }))
   const ui = await $.ui.mount(CELL)
 
   await $.prompt.submit(typed('the client is angry'))
-  expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe('Client angry? I would hide.')
+  expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe(LONG)
   expect(asked).toHaveLength(1)
   expect(asked[0]?.system).toContain(rabbit.about.en.character)
   expect(asked[0]?.prompt).toContain('the client is angry')
