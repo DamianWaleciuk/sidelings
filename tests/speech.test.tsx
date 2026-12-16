@@ -132,21 +132,25 @@ test('what is stacked on the prompt takes no rows from a bubble over the pet', (
   expect([reachOf(4, 12), reachOf(6, 18), reachOf(3)]).toEqual([4, 6, 3])
 })
 
-test('three lines stand over the pet with their arrow, and leave its face in sight, also while Claude works', async ($, on) => {
-  mock.clock(on)
-  mock.store(on, FED)
-  on('prompt.submit', (_, e) => ({ text: e.text }))
-  const text = 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.'
-  on('model.complete', () => ({ value: { ...NO_ANSWER.value, isAnswered: true, text } }) as const)
-  const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, isWorking: true } })
-  await $.prompt.submit(typed('fix the login'))
-  expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe(text)
-  expect(await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' })).toBeDefined()
-  // Six rows, the top one the eighth above the prompt, which is three rows over a footer of one.
-  const box = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.position === 'absolute' && props.right === 0)
-  expect(box?.props.bottom).toBe(1 + 3 + 8 - 6)
-  await ui.unmount()
-})
+for (const [name, text, hasArrow] of [
+  ['two lines stand over the pet with their arrow', 'Pour me some fresh lemon juice at last, you hopeless person.', true],
+  ['three lines go without the arrow and up, no lower on the pet than two', 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.', false],
+] as const) {
+  test(`${name}, also while Claude works`, async ($, on) => {
+    mock.clock(on)
+    mock.store(on, FED)
+    on('prompt.submit', (_, e) => ({ text: e.text }))
+    on('model.complete', () => ({ value: { ...NO_ANSWER.value, isAnswered: true, text } }) as const)
+    const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, isWorking: true } })
+    await $.prompt.submit(typed('fix the login'))
+    expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe(text)
+    expect((await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' })) !== undefined).toBe(hasArrow)
+    // Five rows, the top one the eighth above the prompt, which is three rows over a footer of one.
+    const box = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.position === 'absolute' && props.right === 0)
+    expect(box?.props.bottom).toBe(1 + 3 + 8 - 5)
+    await ui.unmount()
+  })
+}
 
 test('in a low window the bubble stands beside the pet, above all that is stacked on the prompt', async ($, on) => {
   mock.clock(on)
