@@ -44,6 +44,17 @@ test('a question holds the character, the prompt, the events and the earlier lin
   for (const part of ['fix the login', 'edited login.ts; a step failed', '- Arr.', 'Demand rum.']) expect(prompt).toContain(part)
 })
 
+test('the manner of a pet goes before the rules on speech', () => {
+  const ask = (manner?: string) =>
+    buildQuestion({ pet: 'duck', character: '', language: 'en', nature: rabbit.nature, voice: [], angle: '', moment: 'prompt', work: { events: [] }, said: [], manner }).system
+  const manner = 'Every line you say is a question.'
+  const system = ask(manner)
+  const line = `How you speak, whatever the rules below say: ${manner}`
+  expect(system).toContain(line)
+  expect(system.indexOf(line)).toBeLessThan(system.indexOf('Rules:'))
+  expect(ask()).not.toContain('How you speak')
+})
+
 test('a question on the end of a turn holds the report, and how far the pet believes it', () => {
   const ask = (creature: typeof rabbit, moment: 'done' | 'step') =>
     buildQuestion({

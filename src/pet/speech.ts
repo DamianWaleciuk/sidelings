@@ -130,6 +130,7 @@ export async function say($: EngineInterface, occasion: Occasion | undefined, { 
     const line = await thinkOfLine($, {
       pet: name,
       character,
+      manner: pet.manner,
       language,
       nature: pet.nature,
       taste: tasteOf(pet, Math.random()),

@@ -76,6 +76,12 @@ for (const [id, creature] of Object.entries(CREATURES)) {
       expect([JSON.stringify(about).includes('TODO'), columnsOf(name) <= 16, columnsOf(character) <= 160]).toEqual([false, true, true])
     }
 
+    // How it speaks, for the model: the rabbit and the cat have none.
+    if (!['rabbit', 'grumpy-cat'].includes(creature.id)) {
+      const { manner = '' } = creature
+      expect([manner === '', manner.includes('TODO'), manner.length <= 200]).toEqual([false, false, true])
+    }
+
     // Its personality is its own.
     expect(JSON.stringify(creature.personality)).not.toContain('TODO')
     const others = Object.values(CREATURES).filter(({ id }) => id !== creature.id)

@@ -12,6 +12,8 @@ export type Question = {
   /** What animal the pet is. */
   pet: string
   character: string
+  /** The form of its speech, in a sentence or two, or none. */
+  manner?: string
   /** What it speaks, whatever language the prompt is in. */
   language: Language
   nature: Nature
@@ -45,10 +47,11 @@ export const ANGLES = [
 ] as const
 
 /** The system prompt and the message that ask the model for one line. */
-export function buildQuestion({ pet, character, language, nature, taste = '', voice, angle, moment, work, said }: Question): { system: string; prompt: string } {
+export function buildQuestion({ pet, character, manner, language, nature, taste = '', voice, angle, moment, work, said }: Question): { system: string; prompt: string } {
   const system = [
     `You are a small ${pet} sitting beside the prompt of a programmer who works with a coding assistant. You are no programmer and no helper: you see a few words of the work and drag them into your own small animal world.`,
     `Your character, which must show in every line: ${character}`,
+    manner === undefined ? '' : `How you speak, whatever the rules below say: ${manner}`,
     describeNature(nature),
     'You talk like this. Learn the tone from it, not what to talk about:',
     ...voice.map(line => `- ${line}`),
@@ -66,7 +69,9 @@ export function buildQuestion({ pet, character, language, nature, taste = '', vo
     '- Do not repeat the lines above, your earlier ones or their jokes, nor begin the same way. A thing or chore they speak of is used up: take another.',
     '- Reply with the line alone, at once: no name before it, no notes, no counting, no second try.',
     '- Only if the matter is sad or serious, reply with a single dash: -',
-  ].join('\n')
+  ]
+    .filter(Boolean)
+    .join('\n')
 
   const prompt = [
     MOMENTS[moment],

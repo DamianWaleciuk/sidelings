@@ -18,6 +18,7 @@ export default createCreature({
   id: '${id}',
   about: ABOUT,
   personality: PERSONALITY,
+  manner: 'TODO', // the form of its speech, in one or two English sentences
   palette: {
     O: '#a894cc', // outline
     P: '#f08fa9', // cheeks

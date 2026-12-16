@@ -38,6 +38,8 @@ export type Creature = {
   about: Abouts
   /** How it talks. Its own, and nobody can change it. */
   personality: Personality
+  /** The form of its speech for the model, in a sentence or two. Left out where its character says it all. */
+  manner?: string
   /** Size of every grid, in dots: whole character cells of 2 by 4. */
   width: number
   height: number

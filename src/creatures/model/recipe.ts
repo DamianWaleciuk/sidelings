@@ -30,6 +30,8 @@ export type Recipe = {
   about: Abouts
   /** How it talks, like no other creature. */
   personality: Personality
+  /** The form of its speech for the model, in one or two English sentences, at most 200 characters. */
+  manner?: string
   /** Colours of the drawing's keys. `O` (outline) also colours the bubble; `E` (eyes), `T` (tear), `M` (mouth) and `B` (blanket) have defaults. */
   palette: CreaturePalette
   /** The left half, sitting. Its number of rows is a multiple of 4. */
@@ -97,7 +99,7 @@ function createBlanket(width: number): Grid {
 }
 
 /** Builds every frame and animation of a creature from its recipe. */
-export function createCreature({ id, about, personality, palette, half, eye, mouthRow, gait, step, menu, lines, foodIcon, rarity, nature, signature, squashRow, sad, twitch }: Recipe): Creature {
+export function createCreature({ id, about, personality, manner, palette, half, eye, mouthRow, gait, step, menu, lines, foodIcon, rarity, nature, signature, squashRow, sad, twitch }: Recipe): Creature {
   const width = (half[0]?.length ?? 0) * 2
   const height = half.length + HOP
   const blank = EMPTY.repeat(width)
@@ -272,5 +274,5 @@ export function createCreature({ id, about, personality, palette, half, eye, mou
     bed,
   }
 
-  return { id, about, personality, width, height, palette: { ...FACE, ...palette }, animations, acts, idles, stride: { left: stride('left'), right: stride('right') }, menu, lines, foodIcon, rarity, nature }
+  return { id, about, personality, manner, width, height, palette: { ...FACE, ...palette }, animations, acts, idles, stride: { left: stride('left'), right: stride('right') }, menu, lines, foodIcon, rarity, nature }
 }

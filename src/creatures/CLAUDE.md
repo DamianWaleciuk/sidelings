@@ -16,6 +16,7 @@ The types and `tests/creatures.test.ts` refuse a creature without these.
 | It is called something | `about.ts`: name (16 columns at most), character in a sentence or two, hobby and dishes, in all seven languages | its card, the menu and what the model is told (the English ones) |
 | It has something to say | `lines.ts`: 24 lines, six of them for an empty bowl, only this animal would say, in all seven languages, at most 60 columns each (a Japanese letter takes two). Jokes are retold and not translated word by word, and assume no gender of the reader | nothing more |
 | It has a personality of its own | `personality.ts`: how it talks in English, with jokes about the work; no two creatures share one | these lines are said beside its own ones, in English only |
+| It speaks in its own form | `manner` in `index.ts`: one or two English sentences, at most 200 characters, on the form of its speech and not its subject ("Every line you say is a question."); the rabbit and the cat have none | a line in what the model is told, before its rules |
 | It eats when fed | nothing more: `mouthRow` again | chewing |
 | It is more or less rare | `rarity`: 1 to 5 stars | the stars on its card and in the gallery; later, how likely it is to hatch |
 | It is somebody | `nature`: six stats from 0 to 100 percent, a topic it likes and one it dislikes, a favourite dish | what it says and how it behaves, see below |
