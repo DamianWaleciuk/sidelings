@@ -6,7 +6,8 @@ import rabbit from '../src/creatures/catalog/rabbit'
 import { CREATURES } from '../src/creatures/catalog'
 import { OCCASIONS, TOPICS } from '../src/creatures/model/personality'
 import type { Occasion, Personality } from '../src/creatures/model/personality'
-import { bottomEdge, cutBubble, layoutBubble, squeezeBubble } from '../src/ui/bubble-layout'
+import { bottomEdge, cutBubble, isCut, layoutBubble, squeezeBubble } from '../src/ui/bubble-layout'
+import { reachOf } from '../src/ui/terminal/beside-prompt'
 import { wrap } from '../src/text-width'
 
 const CELL = {
@@ -92,8 +93,8 @@ test('petting the rabbit opens a bubble and a click on it closes it', async ($, 
     const said = (await ui.find({ type: 'Box', in: 'bubble' }))?.text
     expect(isOneOf(said, lines('pet'))).toBe(true)
 
-    // The arrow goes to the pet: beside the bubble in the terminal, under it in the desktop app.
-    expect((await ui.find({ type: 'Text', text: surface === 'terminal' ? /^\s╰╮$/ : /^ +╰╯$/, in: 'bubble' }))?.props).toMatchObject({ color: rabbit.palette.O })
+    // The arrow goes down to the pet.
+    expect((await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' }))?.props).toMatchObject({ color: rabbit.palette.O })
 
     await ui.pointer(BUBBLE_CLICK)
     expect(await ui.find({ key: 'bubble' })).toBeUndefined()
@@ -105,12 +106,9 @@ test('petting the rabbit opens a bubble and a click on it closes it', async ($, 
 test('the rows the terminal gives are enough for every line', () => {
   // Measured in Claude Code: 8 rows and 40 columns, however big the window. Over the pet the prompt adds 4 and the pet takes 7.
   const room = { columns: 40, rows: 8 + 4 - rabbit.height / 4 }
-  // Beside the pet there are fewer columns, but all the rows.
-  const beside = { columns: 40 - rabbit.width / 2 - 1, rows: 8 }
   for (const { personality } of Object.values(CREATURES)) {
     const all = poolsOf(personality).flatMap(([, pool]) => pool.map(line => fillLine(line, DETAILS)))
     expect(all.filter(line => layoutBubble(line, room) === undefined)).toEqual([])
-    expect(all.filter(line => cutBubble(line, beside)?.lines.at(-1)?.endsWith('…') !== false)).toEqual([])
   }
 })
 
@@ -129,10 +127,31 @@ test('a low or narrow window keeps the bubble', async ($, on) => {
   }
 })
 
-test('the bubble stands above all that is stacked on the prompt', async ($, on) => {
+test('what is stacked on the prompt takes no rows from a bubble over the pet', () => {
+  expect([reachOf(8, 50), reachOf(6, 50), reachOf(8)]).toEqual([8, 8, 8])
+  expect([reachOf(4, 12), reachOf(6, 18), reachOf(3)]).toEqual([4, 6, 3])
+})
+
+test('three lines stand over the pet with their arrow, and leave its face in sight, also while Claude works', async ($, on) => {
   mock.clock(on)
   mock.store(on, FED)
-  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  const text = 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.'
+  on('model.complete', () => ({ value: { ...NO_ANSWER.value, isAnswered: true, text } }) as const)
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, isWorking: true } })
+  await $.prompt.submit(typed('fix the login'))
+  expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe(text)
+  expect(await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' })).toBeDefined()
+  // Six rows, the top one the eighth above the prompt, which is three rows over a footer of one.
+  const box = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.position === 'absolute' && props.right === 0)
+  expect(box?.props.bottom).toBe(1 + 3 + 8 - 6)
+  await ui.unmount()
+})
+
+test('in a low window the bubble stands beside the pet, above all that is stacked on the prompt', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, FED)
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, floatRows: 3 } })
   await ui.pointer(PET_CLICK)
   const boxes = (await ui.findAll({ type: 'Box' })).filter(({ props }) => props.anchor === 'above')
   expect(boxes).toHaveLength(1)
@@ -140,10 +159,10 @@ test('the bubble stands above all that is stacked on the prompt', async ($, on) 
   await ui.unmount()
 })
 
-test('while Claude works the bubble stands above the lines that say so, as far as there is room', async ($, on) => {
+test('while Claude works a bubble beside the pet stands above the lines that say so, as far as there is room', async ($, on) => {
   mock.clock(on)
   mock.store(on, FED)
-  for (const [isWorking, floatRows, bottom] of [[false, 8, 0], [true, 8, 2], [true, 3, 0]] as const) {
+  for (const [isWorking, floatRows, bottom] of [[false, 4, 0], [true, 3, 0]] as const) {
     const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, floatRows, isWorking } })
     await ui.pointer(PET_CLICK)
     const box = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.anchor === 'above')

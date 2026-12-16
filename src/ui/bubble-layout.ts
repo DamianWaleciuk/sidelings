@@ -28,6 +28,9 @@ export function cutBubble(text: string, room: { columns: number; rows: number })
   return { width, lines: [...lines.slice(0, most - 1), `${last}${CUT}`] }
 }
 
+/** Whether the end of the text was cut. */
+export const isCut = ({ lines }: BubbleLayout): boolean => lines.at(-1)?.endsWith(CUT) === true
+
 /** As `layoutBubble`, but where the room is too small the arrow goes first, and then the end of the text. */
 export function squeezeBubble(text: string, room: { columns: number; rows: number }): (BubbleLayout & { hasTip: boolean }) | undefined {
   const whole = layoutBubble(text, room)

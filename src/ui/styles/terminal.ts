@@ -13,6 +13,9 @@ export const ROWS = {
   box: 3,
   /** What tells that Claude works: the line that moves and a tip under it. The terminal draws them over all that floats. */
   working: 2,
+  /** The most that floats above the prompt, what is stacked on it included, and the share of a low window it is. */
+  float: 8,
+  floatShare: 1 / 3,
 } as const
 
 /** The column the arrow of a bubble beside the pet takes. */
