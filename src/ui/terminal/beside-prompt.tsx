@@ -5,7 +5,7 @@ import type { Creature } from '../../creatures/model/creature'
 import { isHungry } from '../../food/bowl'
 import type { Bowl } from '../../food/bowl'
 import type { Wording } from '../../words'
-import { cutBubble } from '../bubble-layout'
+import { BORDERS, cutBubble } from '../bubble-layout'
 import type { BubbleProps } from './Bubble'
 import type { PetProps } from './Pet'
 import { PROMPT_ROWS, drawLamp, drawStandingPet, sizeOf } from './standing-pet'
@@ -14,6 +14,8 @@ import { PROMPT_ROWS, drawLamp, drawStandingPet, sizeOf } from './standing-pet'
 const FLOOR_ROWS = 1
 /** The rows of the prompt from its lower line up, with one line of text. */
 const BOX_ROWS = 3
+/** What tells that Claude works: the line that moves and a tip under it. The terminal draws them over all that floats. */
+const WORKING_ROWS = 2
 
 export type BesideProps = {
   pet: Creature
@@ -37,6 +39,7 @@ export type OnFloorProps = BesideProps & {
   words: Wording
   /** The rows under the prompt's lower line, at least one. */
   footerRows: number
+  isWorking: boolean
 }
 
 /**
@@ -45,7 +48,7 @@ export type OnFloorProps = BesideProps & {
  * rows for a bubble over it, so that one is on its left, above the prompt and all
  * that is stacked on it. All of it floats, as a cell taller than the prompt is cut.
  */
-export function drawOnFloor(elements: Elements['terminal'], { pet, act, bubble, floatColumns, floatRows, bowl, words, footerRows }: OnFloorProps): RenderElement {
+export function drawOnFloor(elements: Elements['terminal'], { pet, act, bubble, floatColumns, floatRows, bowl, words, footerRows, isWorking }: OnFloorProps): RenderElement {
   const { Box, Text, Client } = elements
   const { columns, rows } = sizeOf(pet)
   const playing: PetProps = { creature: pet.id, mood: act.mood, id: act.id }
@@ -53,6 +56,8 @@ export function drawOnFloor(elements: Elements['terminal'], { pet, act, bubble, 
 
   // One column is for the arrow.
   const layout = bubble === null ? undefined : cutBubble(bubble.text, { columns: floatColumns - columns - 1, rows: floatRows })
+  // Above the lines of a turn, as far as there are rows for that.
+  const lift = isWorking && layout !== undefined ? Math.max(0, Math.min(WORKING_ROWS, floatRows - BORDERS - layout.lines.length)) : 0
   const speech: BubbleProps | undefined = bubble !== null && layout !== undefined ? { ...layout, id: bubble.id, tip: 'beside', outline: pet.palette.O } : undefined
 
   return (
@@ -69,7 +74,7 @@ export function drawOnFloor(elements: Elements['terminal'], { pet, act, bubble, 
       </Box>
       {drawLamp(elements, act, { columns, bottom: feet + rows, rows: floatRows + BOX_ROWS + footerRows - feet - rows })}
       {speech && (
-        <Box position="absolute" anchor="above" bottom={0} right={columns}>
+        <Box position="absolute" anchor="above" bottom={lift} right={columns}>
           <Client key="bubble" module="./Bubble.tsx" props={speech} width={speech.width + 1} />
         </Box>
       )}

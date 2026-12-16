@@ -247,6 +247,6 @@ export const register: Register = on => {
     }
     if (e.surface === 'desktop') return drawBesideBox($.ui.resolve(e), beside)
     if (e.surface !== 'terminal' || (await isPetInPane($))) return next(e)
-    return drawOnFloor($.ui.resolve(e), { ...beside, bowl: await readBowl($), words: await loadWords($), footerRows: await footerRows($) })
+    return drawOnFloor($.ui.resolve(e), { ...beside, bowl: await readBowl($), words: await loadWords($), footerRows: await footerRows($), isWorking: e.props.isWorking })
   })
 }

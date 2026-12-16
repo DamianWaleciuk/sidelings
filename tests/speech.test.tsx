@@ -140,6 +140,19 @@ test('the bubble stands above all that is stacked on the prompt', async ($, on) 
   await ui.unmount()
 })
 
+test('while Claude works the bubble stands above the lines that say so, as far as there is room', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, FED)
+  for (const [isWorking, floatRows, bottom] of [[false, 8, 0], [true, 8, 2], [true, 3, 0]] as const) {
+    const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, floatRows, isWorking } })
+    await ui.pointer(PET_CLICK)
+    const box = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.anchor === 'above')
+    expect(box?.props.bottom).toBe(bottom)
+    await ui.pointer(BUBBLE_CLICK)
+    await ui.unmount()
+  }
+})
+
 test('a bubble closes by itself', async ($, on) => {
   const clock = mock.clock(on)
   mock.store(on, FED)
