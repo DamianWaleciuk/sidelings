@@ -7,8 +7,8 @@ import { wrap } from '../bubble-layout'
 
 export const CARD_PANE = 'stats'
 /** How many rows the card takes with room between its parts, and between its stats too. */
-const SPACED_ROWS = 25
-export const CARD_ROWS = 30
+const SPACED_ROWS = 32
+export const CARD_ROWS = 37
 
 /** Empty lines between the parts of the card, and between its stats. */
 export type Spacing = { parts: number; stats: number }
@@ -21,15 +21,13 @@ const CARD_COLUMNS = 96
 const PADDING = 2
 const EDGES = 2 * (1 + PADDING)
 const GAP = 2
-/** What the words need beside the picture, and the picture beside them. With less they go under it. */
-const DETAILS_COLUMNS = 36
+/** What the tastes need beside the picture, and the picture beside them. With less they go under it. */
+const FACTS_COLUMNS = 36
 const PORTRAIT_COLUMNS = 18
 /** Rows of the card beside its picture: the border, the name and stars, and the buttons. */
 const OTHER_ROWS = 6
-/** How much higher than the words beside it the picture may be. */
-const TALLER_ROWS = 4
-/** Rows of the picture where the words are under it. */
-const STACKED_ROWS = 9
+/** Rows of the picture: at most, where nothing tells how many there are, and where the tastes are under it. */
+const PICTURE_ROWS = { most: 21, usual: 14, stacked: 9 }
 export const STAR_COLOUR = '#ffd75e'
 
 type Parts = Pick<Elements['terminal'], 'Box' | 'Text' | 'Button'>
@@ -45,8 +43,10 @@ export type CardArt = {
   stars: RenderElement
   /** The pet, as large as this room lets it be. */
   portrait: (columns: number, rows: number) => RenderElement
-  /** The tastes and the stats under each other, across all of `columns`. */
-  details: (details: Details, columns: number, spacing: Spacing) => RenderElement
+  /** The tastes under each other, across all of `columns`. */
+  facts: (facts: Details['facts'], columns: number) => RenderElement
+  /** The stats with their bars, across all of `columns`. */
+  stats: (stats: Details['stats'], columns: number, spacing: Spacing) => RenderElement
 }
 
 export type CardProps = {
@@ -55,32 +55,34 @@ export type CardProps = {
   /** When the person got it, where that is known. */
   since: number | undefined
   art: CardArt
-  /** The room there is; `rows` only where the card has a window to stand in the middle of. */
   columns: number
+  /** The window to stand in the middle of, where there is one. */
   rows?: number
+  /** The rows there are for all of the card, where it cannot be as high as it likes. */
+  limit?: number
   spacing: Spacing
   feed: () => Promise<unknown>
   close: () => Promise<unknown>
 }
 
-/** The pet as a character card: its name and stars on top, then its picture and character on the left half and its tastes and stats on the right. */
+/** The pet as a character card: its name and stars on top, then its picture beside its tastes, and under them its character and its stats, as wide as the card. */
 export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderElement {
-  const { pet, words, since, art, columns, rows, spacing, feed, close } = card
+  const { pet, words, since, art, columns, rows, limit = Infinity, spacing, feed, close } = card
   const colour = pet.palette.O
-  const details: Details = {
-    facts: [...tastesOf(pet, words), ...(since === undefined ? [] : [[words.facts.since, words.day(since)] as const])],
-    stats: statsOf(pet.nature, words),
-  }
+  const { name, character } = pet.about[words.language]
+  const facts = [...tastesOf(pet, words), ...(since === undefined ? [] : [[words.facts.since, words.day(since)] as const])]
+  const stats = statsOf(pet.nature, words)
   const width = Math.min(CARD_COLUMNS, columns)
   const inside = Math.max(1, width - EDGES)
-  const isSplit = inside >= PORTRAIT_COLUMNS + GAP + DETAILS_COLUMNS
-  const right = isSplit ? Math.max(DETAILS_COLUMNS, Math.floor((inside - GAP) / 2)) : inside
+  const isSplit = inside >= PORTRAIT_COLUMNS + GAP + FACTS_COLUMNS
+  const right = isSplit ? Math.max(FACTS_COLUMNS, Math.floor((inside - GAP) / 2)) : inside
   const left = isSplit ? inside - GAP - right : inside
-  const { facts, stats } = details
-  const detailRows = facts.length + stats.length + spacing.parts + (stats.length - 1) * spacing.stats
-  const { name, character } = pet.about[words.language]
-  const sentences = wrap(character, Math.max(1, left - 2))
-  const room = (rows ?? Infinity) - OTHER_ROWS - 3 * spacing.parts - sentences.length
+  // The character has room above and below it, also where the other parts have none.
+  const margin = spacing.parts === 0 ? 1 : 0
+  // What the rest of the card leaves for the picture.
+  const under = wrap(character, inside).length + 2 * margin + stats.length + (stats.length - 1) * spacing.stats
+  const room = limit - OTHER_ROWS - 4 * spacing.parts - under
+  const pictureRows = limit === Infinity ? PICTURE_ROWS.usual : Math.min(PICTURE_ROWS.most, room)
   return (
     <Box flexDirection="column" alignItems="center" justifyContent="center" width={columns} minHeight={rows} rowGap={spacing.parts}>
       <Box flexDirection="column" flexShrink={0} width={width} borderStyle="round" borderColor={colour} paddingX={PADDING} rowGap={spacing.parts}>
@@ -89,18 +91,17 @@ export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderE
           {art.stars}
         </Box>
         <Box flexDirection={isSplit ? 'row' : 'column'} flexWrap="nowrap" alignItems="center" columnGap={GAP} rowGap={spacing.parts}>
-          <Box width={left} flexShrink={0} flexDirection="column" alignItems="center" rowGap={spacing.parts}>
-            {art.portrait(left, isSplit ? Math.min(detailRows + TALLER_ROWS, room) : STACKED_ROWS)}
-            <Box flexDirection="column" alignItems="center">
-              {sentences.map(line => (
-                <Text italic dimColor>{line}</Text>
-              ))}
-            </Box>
+          <Box width={left} flexShrink={0} justifyContent="center">
+            {art.portrait(left, isSplit ? pictureRows : PICTURE_ROWS.stacked)}
           </Box>
           <Box width={right} flexShrink={1}>
-            {art.details(details, right, spacing)}
+            {art.facts(facts, right)}
           </Box>
         </Box>
+        <Box marginY={margin}>
+          <Text italic dimColor>{character}</Text>
+        </Box>
+        {art.stats(stats, inside, spacing)}
       </Box>
       <Box flexDirection="row" columnGap={2}>
         <Button key="card-feed" hotkey="f" label={words.feed} onPress={feed} />

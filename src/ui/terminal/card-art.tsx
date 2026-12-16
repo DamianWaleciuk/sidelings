@@ -50,41 +50,41 @@ export function drawCardArt(elements: Elements['terminal'] | Elements['desktop']
         drawGrid(elements, enlarge(animationOf(pet, act)[0].grid, scale), pet.palette)
       )
     },
-    details: ({ facts, stats }, columns, spacing) => {
+    facts: (facts, columns) => (
+      <Box flexDirection="column" width={columns}>
+        {facts.map(([name, value]) => (
+          <Box key={`fact-${name}`} flexDirection="row" flexWrap="nowrap">
+            <Box width={NAME_COLUMNS} flexShrink={0}>
+              <Text dimColor>{name}</Text>
+            </Box>
+            <Box flexShrink={1}>
+              <Text>{value}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    ),
+    stats: (stats, columns, spacing) => {
       const barColumns = Math.max(1, columns - NAME_COLUMNS - PERCENT_COLUMNS)
       return (
-        <Box flexDirection="column" width={columns} rowGap={spacing.parts}>
-          <Box flexDirection="column">
-            {facts.map(([name, value]) => (
-              <Box key={`fact-${name}`} flexDirection="row" flexWrap="nowrap">
+        <Box flexDirection="column" width={columns} rowGap={spacing.stats}>
+          {stats.map(({ name, percent }) => {
+            const { done, left } = barOf(percent, barColumns, [BAR, BAR])
+            return (
+              <Box key={`stat-${name}`} flexDirection="row" flexWrap="nowrap">
                 <Box width={NAME_COLUMNS} flexShrink={0}>
-                  <Text dimColor>{name}</Text>
+                  <Text>{name}</Text>
                 </Box>
-                <Box flexShrink={1}>
-                  <Text>{value}</Text>
+                <Box flexDirection="row" width={barColumns} flexShrink={0}>
+                  <Text color={pet.palette.O}>{done}</Text>
+                  <Text color={MISSING}>{left}</Text>
+                </Box>
+                <Box width={PERCENT_COLUMNS} flexShrink={0} justifyContent="flex-end">
+                  <Text bold>{`${percent}%`}</Text>
                 </Box>
               </Box>
-            ))}
-          </Box>
-          <Box flexDirection="column" rowGap={spacing.stats}>
-            {stats.map(({ name, percent }) => {
-              const { done, left } = barOf(percent, barColumns, [BAR, BAR])
-              return (
-                <Box key={`stat-${name}`} flexDirection="row" flexWrap="nowrap">
-                  <Box width={NAME_COLUMNS} flexShrink={0}>
-                    <Text>{name}</Text>
-                  </Box>
-                  <Box flexDirection="row" width={barColumns} flexShrink={0}>
-                    <Text color={pet.palette.O}>{done}</Text>
-                    <Text color={MISSING}>{left}</Text>
-                  </Box>
-                  <Box width={PERCENT_COLUMNS} flexShrink={0} justifyContent="flex-end">
-                    <Text bold>{`${percent}%`}</Text>
-                  </Box>
-                </Box>
-              )
-            })}
-          </Box>
+            )
+          })}
         </Box>
       )
     },

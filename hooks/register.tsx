@@ -155,6 +155,7 @@ export const register: Register = on => {
       art: e.surface === 'vscode' ? drawCardPictures($.ui.resolve(e), pet, act) : drawCardArt($.ui.resolve(e), pet, act),
       columns: bodyColumns,
       rows: placement === 'full' ? scroll.bodyRows : undefined,
+      limit: e.surface === 'vscode' ? undefined : scroll.bodyRows,
       spacing: e.surface === 'vscode' ? PANEL_SPACING : spacingIn(scroll.bodyRows),
       feed: async () => {
         await closePane($, CARD_PANE)

@@ -25,14 +25,12 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
     const { stats, favourite } = rabbit.nature
     const { hobby, character } = rabbit.about.en
     const texts = ['RABBIT', ...Object.values(wordsIn('en').stats), ...Object.values(stats).map(percent => `${percent}%`), hobby, favourite, '16 Dec 2026']
-    // Its character is under the picture, broken into lines.
-    const words = (await ui.findAll({ type: 'Text' })).map(({ text }) => text).join(' ')
-    expect(words).toContain(character)
+    expect(await ui.find({ type: 'Text', text: character })).toBeDefined()
     // The panel draws the stars, the pet and all the words as pictures.
     if (surface === 'vscode') {
       const pictures = await ui.findAll({ type: 'Svg' })
-      expect(pictures).toHaveLength(3)
-      for (const text of texts.slice(1)) expect(String(pictures[2]?.props.alt)).toContain(text)
+      expect(pictures).toHaveLength(4)
+      for (const text of texts.slice(1)) expect(`${pictures[2]?.props.alt}\n${pictures[3]?.props.alt}`).toContain(text)
       expect(pictures[0]?.props.alt).toBe('★☆☆☆☆')
       expect(String(pictures[0]?.props.source).split('#ffd75e')).toHaveLength(1 + rabbit.rarity)
     } else {
@@ -47,17 +45,17 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
 }
 
 test('a lower window takes the room from between the stats first, then from between the parts', () => {
-  expect([CARD_ROWS, CARD_ROWS - 1, 24].map(spacingIn)).toEqual([
+  expect([CARD_ROWS, CARD_ROWS - 1, 31].map(spacingIn)).toEqual([
     { parts: 1, stats: 1 },
     { parts: 1, stats: 0 },
     { parts: 0, stats: 0 },
   ])
 })
 
-test('the picture is on the left half and the bars across the right one, or under it on a narrow card', async ($, on) => {
+test('the bars are as wide as the card', async ($, on) => {
   mock.clock(on)
   mock.store(on, { pets: { rabbit: 1 } })
-  for (const [bodyColumns, cells, scale] of [[100, 25, 3], [80, 17, 3], [40, 15, 1]] as const) {
+  for (const [bodyColumns, cells, scale] of [[100, 71, 2], [80, 55, 2], [40, 15, 1]] as const) {
     const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, bodyColumns } })
     const bars = (await ui.findAll({ type: 'Text', text: /^▆+$/ })).map(({ text }) => text.length)
     expect((await ui.find({ key: 'pet' }))?.props.width).toBe((rabbit.width / CELL_WIDTH) * scale)
@@ -98,10 +96,10 @@ test('the card is written in the language chosen, with names that leave room for
   }
 })
 
-test('a window as low as the card asks for holds all of it', async ($, on) => {
+test('the picture is as large as the window leaves room for', async ($, on) => {
   mock.clock(on)
   mock.store(on, { pets: { rabbit: 1 } })
-  for (const [bodyRows, scale] of [[40, 3], [CARD_ROWS, 2], [24, 2]] as const) {
+  for (const [bodyRows, scale] of [[50, 3], [CARD_ROWS, 2], [30, 2], [24, 1]] as const) {
     const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, scroll: { offset: 0, bodyRows } } })
     expect((await ui.find({ key: 'pet' }))?.props.width).toBe((rabbit.width / CELL_WIDTH) * scale)
     await ui.unmount()

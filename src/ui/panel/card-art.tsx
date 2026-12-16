@@ -48,44 +48,50 @@ export function drawStars(rarity: number): string {
 /** Breaks a text into lines of about this many pixels. */
 const linesOf = (text: string, width: number) => wrap(text, Math.max(1, Math.floor(width / WORDS.letter)))
 
+/** A text at `x` on the line that begins at `top`. */
+const write = (text: string, x: number, top: number, look = '') => `<text x="${x}" y="${top + WORDS.line / 2 + BASELINE}"${look}>${escape(text)}</text>`
+
 /**
- * The tastes and the stats as one picture, as the panel draws
- * only so many. It tells no size of its own, so the editor makes it as wide as
- * its place. The editor gives it the colour of its own text.
+ * Words as a picture. It tells no size of its own, so the editor makes it as wide
+ * as its place. The editor gives it the colour of its own text.
  */
-export function drawDetails({ facts, stats }: Details, colour: string, columns: number, spacing: Spacing): string {
+const toPicture = (parts: readonly string[], width: number, height: number) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><g fill="currentColor" font-size="${WORDS.size}" font-family="${WORDS.font}">${parts.join('')}</g></svg>`
+
+/** The tastes under each other. */
+export function drawFacts(facts: Details['facts'], columns: number): string {
   const width = columns * COLUMN
-  const { size, line, font } = WORDS
   const parts: string[] = []
   let top = 0
-  const write = (text: string, x: number, look = '') => parts.push(`<text x="${x}" y="${top + line / 2 + BASELINE}"${look}>${escape(text)}</text>`)
-
   for (const [name, value] of facts) {
-    write(name, 0, ' opacity=".7"')
+    parts.push(write(name, 0, top, ' opacity=".7"'))
     for (const words of linesOf(value, width - NAME_WIDTH)) {
-      write(words, NAME_WIDTH)
-      top += line
+      parts.push(write(words, NAME_WIDTH, top))
+      top += WORDS.line
     }
   }
-  top += spacing.parts * line
-
-  // What is left of a bar is a grey that reads on light and dark.
-  const bar = Math.max(BAR_HEIGHT, width - NAME_WIDTH - PERCENT_WIDTH)
-  const draw = (length: number, fill: string) =>
-    parts.push(`<rect x="${NAME_WIDTH}" y="${top + (line - BAR_HEIGHT) / 2}" width="${length}" height="${BAR_HEIGHT}" rx="${BAR_HEIGHT / 2}" ${fill}/>`)
-  for (const { name, percent } of stats) {
-    write(name, 0)
-    draw(bar, 'fill="#8e8e99" fill-opacity=".25"')
-    if (percent > 0) draw(Math.max(BAR_HEIGHT, (bar * percent) / 100), `fill="${colour}"`)
-    write(`${percent}%`, width, ' text-anchor="end" font-weight="bold"')
-    top += line * (1 + spacing.stats)
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${top}"><g fill="currentColor" font-size="${size}" font-family="${font}">${parts.join('')}</g></svg>`
+  return toPicture(parts, width, top)
 }
 
-/** The details in words, for who cannot see the picture. */
-const tell = ({ facts, stats }: Details) =>
-  [...facts.map(([name, value]) => `${name}: ${value}`), ...stats.map(({ name, percent }) => `${name}: ${percent}%`)].join('\n')
+/** The stats under each other, each with its bar and percentage. */
+export function drawStats(stats: Details['stats'], colour: string, columns: number, spacing: Spacing): string {
+  const width = columns * COLUMN
+  // What is left of a bar is a grey that reads on light and dark.
+  const bar = Math.max(BAR_HEIGHT, width - NAME_WIDTH - PERCENT_WIDTH)
+  const step = WORDS.line * (1 + spacing.stats)
+  const parts = stats.flatMap(({ name, percent }, index) => {
+    const top = index * step
+    const draw = (length: number, fill: string) =>
+      `<rect x="${NAME_WIDTH}" y="${top + (WORDS.line - BAR_HEIGHT) / 2}" width="${length}" height="${BAR_HEIGHT}" rx="${BAR_HEIGHT / 2}" ${fill}/>`
+    return [
+      write(name, 0, top),
+      draw(bar, 'fill="#8e8e99" fill-opacity=".25"'),
+      percent > 0 ? draw(Math.max(BAR_HEIGHT, (bar * percent) / 100), `fill="${colour}"`) : '',
+      write(`${percent}%`, width, top, ' text-anchor="end" font-weight="bold"'),
+    ]
+  })
+  return toPicture(parts, width, stats.length * step)
+}
 
 /** The card's stars, pet and words for the VS Code panel, which draws pictures. */
 export function drawCardPictures({ Svg }: Elements['vscode'], pet: Creature, act: Act): CardArt {
@@ -95,7 +101,11 @@ export function drawCardPictures({ Svg }: Elements['vscode'], pet: Creature, act
       const dot = Math.max(1, Math.floor(Math.min((columns * COLUMN) / pet.width, (rows * LINE) / pet.height)))
       return <Svg source={toSvg(animationOf(pet, act), pet.palette)} alt={pet.id} width={pet.width * dot} height={pet.height * dot} />
     },
-    details: (details, columns, spacing) => <Svg source={drawDetails(details, pet.palette.O, columns, spacing)} alt={tell(details)} />,
+    // The words again as a text, for who cannot see the pictures.
+    facts: (facts, columns) => <Svg source={drawFacts(facts, columns)} alt={facts.map(([name, value]) => `${name}: ${value}`).join('\n')} />,
+    stats: (stats, columns, spacing) => (
+      <Svg source={drawStats(stats, pet.palette.O, columns, spacing)} alt={stats.map(({ name, percent }) => `${name}: ${percent}%`).join('\n')} />
+    ),
   }
 }
 
