@@ -4,6 +4,7 @@ import beaver from './beaver'
 import ghost from './ghost'
 import grumpyCat from './grumpy-cat'
 import rabbit from './rabbit'
+import raccoon from './raccoon'
 import rubberDuck from './rubber-duck'
 import wednesdayFrog from './wednesday-frog'
 
@@ -12,6 +13,7 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   ghost,
   'grumpy-cat': grumpyCat,
   rabbit,
+  raccoon,
   'rubber-duck': rubberDuck,
   'wednesday-frog': wednesdayFrog,
 }
