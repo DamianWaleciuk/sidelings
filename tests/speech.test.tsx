@@ -341,10 +341,10 @@ test('in a low window the arrow stays off the eyes too, or is left out', () => {
         const stacked = reachOf(floatRows, windowRows) - floatRows
         const bottom = Number(placed?.place.bottom)
         const hasTip = typeof placed?.speech.tip === 'number'
-        // The row of the pet, from its top, that the arrow would be on, or the frame's lowest row where there is none.
-        const arrowRow = rows - 2 - stacked - bottom - (hasTip ? 1 : 0)
+        // The row of the pet, from its top, that the lowest row of the frame is on: the arrow, or where there is none, the border.
+        const lowestRow = rows - 2 - stacked - bottom - 1
         const where = [pet.id, count, windowRows, floatRows]
-        expect([...where, hasTip ? arrowRow < eyeRow : true, bottom + (placed?.speech.lines.length ?? 0) + 2 + (hasTip ? 1 : 0) <= floatRows]).toEqual([...where, true, true])
+        expect([...where, lowestRow < eyeRow, bottom + (placed?.speech.lines.length ?? 0) + 2 + (hasTip ? 1 : 0) <= floatRows]).toEqual([...where, true, true])
       }
     }
   }

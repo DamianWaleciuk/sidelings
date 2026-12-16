@@ -19,7 +19,7 @@ export type PetsProps = {
   /** Draws a creature sitting still, as the surface can. */
   portrait: (creature: Creature) => RenderElement
   columns: number
-  /** The window to stand in the middle of, where there is one. */
+  /** The rows the tiles scroll in: given only in a full window. */
   rows?: number
   choose: (id: string) => Promise<unknown>
   hide: () => Promise<unknown>

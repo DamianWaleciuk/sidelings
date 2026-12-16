@@ -137,6 +137,10 @@ test('the creatures scroll and the buttons stay', async ($, on) => {
   expect(shown).not.toMatch(/show a sideling|close/i)
   expect(await full.ui.find({ key: 'hide' })).toBeDefined()
   expect(await full.ui.find({ key: 'close' })).toBeDefined()
+  // The title is outside the scrolling box, and a tile keeps its pet on the floor of it.
+  expect(shown).not.toContain(wordsIn('en').yourPets)
+  expect(await full.ui.find({ text: wordsIn('en').yourPets })).toBeDefined()
+  expect((await full.ui.find({ key: 'tile-rabbit' }))?.props.justifyContent).toBe('flex-end')
   await full.ui.unmount()
 
   const inline = await scrolled({ placement: 'inline' })
