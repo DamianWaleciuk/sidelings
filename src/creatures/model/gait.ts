@@ -3,8 +3,8 @@ import type { Animation, Grid } from './creature'
 /** Dots forward with each stride. */
 export const STRIDE = 8
 
-/** The poses a way of moving is made of, all with the eyes on where it goes. */
-export type MovingPoses = Record<'sit' | 'squashed' | 'lifted', Grid>
+/** The poses a way of moving is made of, all with the eyes on where it goes. In the last two a front paw is up. */
+export type MovingPoses = Record<'sit' | 'squashed' | 'lifted' | 'leftUp' | 'rightUp', Grid>
 
 /**
  * The ways a creature gets about: one stride each, `x` counting forward from 0
@@ -16,6 +16,13 @@ export const GAITS = {
     { grid: lifted, ms: 200, x: STRIDE / 2 },
     { grid: squashed, ms: 140, x: STRIDE },
     { grid: sit, ms: 260, x: STRIDE },
+  ],
+  // One paw after the other, never off the ground. Needs the `step` of the recipe.
+  walk: ({ sit, leftUp, rightUp }) => [
+    { grid: leftUp, ms: 200, x: STRIDE / 4 },
+    { grid: sit, ms: 160, x: STRIDE / 2 },
+    { grid: rightUp, ms: 200, x: (STRIDE / 4) * 3 },
+    { grid: sit, ms: 160, x: STRIDE },
   ],
 } satisfies Record<string, (poses: MovingPoses) => Animation>
 

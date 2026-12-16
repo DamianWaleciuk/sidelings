@@ -36,6 +36,8 @@ export type Recipe = {
   mouthRow: number
   /** How it gets about. */
   gait: GaitName
+  /** Rows that change where a front paw is up, for the gait `walk`: one side at a time. */
+  step?: HalfRows
   /** Its own foods, from a bite to a feast; no other creature may have the same drawing. */
   menu: Menu
   /** One emoji of what it eats, for the button that feeds it. */
@@ -89,7 +91,7 @@ function createBlanket(width: number): Grid {
 }
 
 /** Builds every frame and animation of a creature from its recipe. */
-export function createCreature({ id, personality, palette, half, eye, mouthRow, gait, menu, foodIcon, rarity, nature, signature, squashRow, sad, twitch }: Recipe): Creature {
+export function createCreature({ id, personality, palette, half, eye, mouthRow, gait, step, menu, foodIcon, rarity, nature, signature, squashRow, sad, twitch }: Recipe): Creature {
   const width = (half[0]?.length ?? 0) * 2
   const height = half.length + HOP
   const blank = EMPTY.repeat(width)
@@ -189,8 +191,15 @@ export function createCreature({ id, personality, palette, half, eye, mouthRow, 
 
   const stride = (gaze: 'left' | 'right'): Animation => {
     const body = look(sitting, gaze)
-    const [first, ...rest] = GAITS[gait]({ sit: place(body), squashed: place(squash(body)), lifted: place(body, HOP) })
-    const slow = <T extends Step>(step: T): T => ({ ...step, ms: Math.round(step.ms * slownessOf(nature)) })
+    const stepping = edit(half, step)
+    const [first, ...rest] = GAITS[gait]({
+      sit: place(body),
+      squashed: place(squash(body)),
+      lifted: place(body, HOP),
+      leftUp: place(look(join(stepping, half), gaze)),
+      rightUp: place(look(join(half, stepping), gaze)),
+    })
+    const slow = <T extends Step>(pose: T): T => ({ ...pose, ms: Math.round(pose.ms * slownessOf(nature)) })
     return [slow(first), ...rest.map(slow)]
   }
 

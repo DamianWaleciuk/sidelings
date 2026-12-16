@@ -54,4 +54,4 @@ A recipe is the LEFT HALF of the sitting pose, where the eyes and the mouth are,
 
 ## Where in `model/`
 
-`recipe.ts` builds the frames, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (only `hop` so far: add `walk`, `float` or `slither` with the first creature that needs it), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
+`recipe.ts` builds the frames, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (`hop`, and `walk`, which needs the rows of a raised paw in `step`: add `float` or `slither` with the first creature that needs it), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.

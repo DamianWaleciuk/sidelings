@@ -49,7 +49,8 @@ test('a personality is chosen by name or described', () => {
   expect(personalityOf(undefined, 'lazy')).toBe(PERSONALITIES.lazy)
   expect(personalityOf('lazy', 'lazy')).toBe(PERSONALITIES.lazy)
   expect(personalityOf('toString', 'lazy').character).toBe('toString')
-  expect(personalityOf('grumpy', 'lazy')).toEqual({ ...PERSONALITIES.lazy, character: 'grumpy' })
+  expect(personalityOf('a pirate', 'lazy')).toEqual({ ...PERSONALITIES.lazy, character: 'a pirate' })
+  expect(personalityOf('grumpy', 'lazy')).toBe(PERSONALITIES.grumpy)
 })
 
 test('the watcher tells of the work without commands, paths or a whole long prompt', () => {
