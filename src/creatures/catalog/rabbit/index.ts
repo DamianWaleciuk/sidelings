@@ -1,5 +1,6 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
+import { LINES } from './lines'
 import { MENU } from './menu'
 
 /** An ear hanging down beside the face. */
@@ -81,6 +82,7 @@ export default createCreature({
   mouthRow: 17,
   gait: 'hop',
   menu: MENU,
+  lines: LINES,
   foodIcon: '🥕',
   rarity: 1,
   nature: {

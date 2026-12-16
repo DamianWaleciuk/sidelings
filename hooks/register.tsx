@@ -1,6 +1,6 @@
 import type { EngineInterface, Register, RenderElement, RenderInput } from 'claude-code'
 
-import { ARGUMENTS, HIDDEN, choosePet, feed, hidePet, openCard, openMenu, openPets, openSettings, punish, readStats, runCommand, runPersonality } from '../src/command'
+import { ARGUMENTS, HIDDEN, choosePet, feed, hidePet, openCard, openMenu, openPets, openSettings, punish, readStats, runCommand, runLanguage, runPersonality } from '../src/command'
 import { readBowl } from '../src/food/bowl'
 import { PERSONALITIES, personalityOf } from '../src/personalities'
 import type { PersonalityName } from '../src/personalities'
@@ -134,14 +134,16 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'Pane', requestId: SETTINGS_PANE }, async ($, e) => {
     const pet = await currentPet($)
-    const { personality } = await loadSettings($)
+    const { personality, language } = await loadSettings($)
     const settings = drawSettingsPane($.ui.resolve(e), {
       pet: pet.id,
       character: personalityOf(personality, pet.personality).character,
       chosen: personality ?? pet.personality,
       names: Object.keys(PERSONALITIES) as PersonalityName[],
+      language,
       stats: await readStats($),
       choose: text => runPersonality($, text.trim()),
+      speak: code => runLanguage($, code),
       feed: () => openMenu($),
       close: () => closePane($, SETTINGS_PANE),
     })

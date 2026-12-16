@@ -5,6 +5,7 @@ import { slownessOf } from './nature'
 import { CELL_HEIGHT } from './paint'
 import type { Animation, Creature, CreaturePalette, Grid, Menu, Palette, Rarity, Step } from './creature'
 import type { GaitName } from './gait'
+import type { Lines } from './lines'
 import type { Nature } from './nature'
 import type { Mood } from '../../../types'
 import type { PersonalityName } from '../../personalities'
@@ -40,6 +41,8 @@ export type Recipe = {
   step?: HalfRows
   /** Its own foods, from a bite to a feast; no other creature may have the same drawing. */
   menu: Menu
+  /** Its own 20 lines, in every language. */
+  lines: Lines
   /** One emoji of what it eats, for the button that feeds it. */
   foodIcon: string
   /** Stars: 1 is common, 5 the rarest. */
@@ -91,7 +94,7 @@ function createBlanket(width: number): Grid {
 }
 
 /** Builds every frame and animation of a creature from its recipe. */
-export function createCreature({ id, personality, palette, half, eye, mouthRow, gait, step, menu, foodIcon, rarity, nature, signature, squashRow, sad, twitch }: Recipe): Creature {
+export function createCreature({ id, personality, palette, half, eye, mouthRow, gait, step, menu, lines, foodIcon, rarity, nature, signature, squashRow, sad, twitch }: Recipe): Creature {
   const width = (half[0]?.length ?? 0) * 2
   const height = half.length + HOP
   const blank = EMPTY.repeat(width)
@@ -266,5 +269,5 @@ export function createCreature({ id, personality, palette, half, eye, mouthRow, 
     bed,
   }
 
-  return { id, personality, width, height, palette: { ...FACE, ...palette }, animations, acts, idles, stride: { left: stride('left'), right: stride('right') }, menu, foodIcon, rarity, nature }
+  return { id, personality, width, height, palette: { ...FACE, ...palette }, animations, acts, idles, stride: { left: stride('left'), right: stride('right') }, menu, lines, foodIcon, rarity, nature }
 }

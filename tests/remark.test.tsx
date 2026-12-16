@@ -27,6 +27,7 @@ test('a question holds the character, the prompt, the events and the earlier lin
   const { system, prompt } = buildQuestion({
     pet: 'rabbit',
     character: 'A grumpy pirate.',
+    language: 'pl',
     nature: rabbit.nature,
     isHobbyOn: false,
     moment: 'error',
@@ -34,12 +35,16 @@ test('a question holds the character, the prompt, the events and the earlier lin
     said: ['Arr.'],
   })
   expect(system).toContain('A grumpy pirate.')
+  expect(system).toContain('casual Polish')
   for (const part of ['fix the login', 'edited login.ts; a step failed', '- Arr.']) expect(prompt).toContain(part)
 })
 
 test('a reply becomes one plain line, silence, or nothing of use', () => {
   expect(readReply('"Login again? Yawn." 🐰\nAnd more.')).toBe('Login again? Yawn.')
   expect(readReply('\u001b[31mRed\u2026 it\u2019s late')).toBe("[31mRed... it's late")
+  expect(readReply('¿Otra vez? „Łóżko” czeka…')).toBe('¿Otra vez? "Łóżko" czeka...')
+  expect(readReply('「ログイン」か〜。眠い！😴')).toBe('「ログイン」かー。眠い！')
+  expect(readReply('眠'.repeat(33))).toBeUndefined()
   expect(readReply(' - ')).toBeNull()
   expect(readReply('')).toBeUndefined()
   expect(readReply('x'.repeat(91))).toBeUndefined()
@@ -126,7 +131,7 @@ test('a hungry pet says so, not too often, and asks no model', async ($, on) => 
   on('prompt.submit', (_, e) => ({ text: e.text }))
   const ui = await $.ui.mount(CELL)
   await $.prompt.submit(typed('fix the login'))
-  expect(PERSONALITIES.lazy.hungry).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
+  expect([...rabbit.lines.en.hungry, ...PERSONALITIES.lazy.hungry]).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
 
   await clock.advance(9 * 60_000)
   await $.prompt.submit(typed('fix the login'))

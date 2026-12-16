@@ -1,5 +1,6 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
+import { LINES } from './lines'
 import { MENU } from './menu'
 
 const EARS_BACK: HalfRows = {
@@ -68,6 +69,7 @@ export default createCreature({
     19: '....O..OOO',
   },
   menu: MENU,
+  lines: LINES,
   foodIcon: '🐟',
   rarity: 4,
   nature: {

@@ -6,7 +6,7 @@ const PANE = {
   plugin: 'sidelings',
   component: 'Pane',
   requestId: 'settings',
-  props: { title: 'Settings', isFocused: true, bodyColumns: 100, placement: 'inline', scroll: { offset: 0, bodyRows: 14 }, view: {} },
+  props: { title: 'Settings', isFocused: true, bodyColumns: 100, placement: 'inline', scroll: { offset: 0, bodyRows: 16 }, view: {} },
 } as const
 
 for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
@@ -26,6 +26,22 @@ for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
 
     await ui.press({ key: 'personality-reset' })
     expect(await shows(PERSONALITIES.lazy.character)).toBe(true)
+
+    const label = async (code: string) => (await ui.find({ key: `language-${code}` }))?.props.label
+    expect([await label('en'), await label('pl')]).toEqual(['✓ English', 'Polski'])
+    await ui.press({ key: 'language-pl' })
+    expect([await label('en'), await label('pl')]).toEqual(['English', '✓ Polski'])
     await ui.unmount()
   })
 }
+
+test('a language is chosen by code or name, and an unknown one is refused', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { settings: { language: 'xx' } })
+  const run = async (args: string) =>
+    (await $.command.run({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } }))?.text
+  expect(await run('language')).toContain('speaks English')
+  for (const name of ['ja', 'Japanese', '日本語']) expect(await run(`language ${name}`)).toBe('Your pet speaks 日本語 now.')
+  expect(await run('language klingon')).toContain('does not speak klingon')
+  expect(await run('language')).toContain('speaks 日本語')
+})

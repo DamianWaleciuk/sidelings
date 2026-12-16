@@ -8,7 +8,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 - `npm run new -- <id>`: adds `src/creatures/catalog/<id>/` from a starter drawing and rebuilds the registry. Run it with no id after deleting a creature.
 - `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose), `.gif` (every animation) and `-food.png` (its menu), and lists colour clashes. Without an id it does every creature and opens a page with all of them. None of it is in git.
 - `npm run check`: types, `claude plugin validate`, `claude plugin test`. Run it before calling anything done.
-- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | personality <name or description> | happy | sad | bored | eat | work | idle`.
+- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | personality <name or description> | language [name] | happy | sad | bored | eat | work | idle`.
 
 `npm run check` needs `.claude-plugin/types/`, which Claude Code writes the first time it loads the mod with `--plugin-dir`.
 
@@ -31,7 +31,9 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | what the pet says, and when | `src/pet/speech.ts`, and `line.ts` for picking a written line |
 | its own words, through Haiku | `src/pet/question.ts` is what is asked, `remark.ts` the call, paid from the bowl |
 | what it notices about the work | `src/pet/awareness/`: plain rules on prompts, commands, error streaks and files; no `$`, nothing stored |
-| its written lines and character | `src/personalities/<name>/`; occasions are required, topics may be left out |
+| its own 20 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` |
+| its character, and the English lines that go with it | `src/personalities/<name>/`; occasions are required, topics may be left out |
+| the languages a pet speaks | `src/language.ts`; how wide their letters are: `src/text-width.ts` |
 | how a creature looks and moves | `src/creatures/`, which has a `CLAUDE.md` of its own: what every creature must have, and how to draw one |
 | portions, the bowl, prices | `src/food/`: `foods.ts` (the dishes themselves are in `src/creatures/catalog/<id>/menu.ts`), `bowl.ts` (shared by all sessions, in `$.store`), `costs.ts` (the prices of Haiku) |
 | what is remembered between sessions | `src/settings.ts` |
@@ -41,7 +43,7 @@ Tests are in `tests/`, a file per area: `panel` for VS Code, `speech`, `mood` an
 
 Rules:
 
-- Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `settings`, `creatures` > `personalities`. The surfaces in `ui/` never import from each other.
+- Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `settings`, `creatures` > `personalities` > `language`, `text-width`. The surfaces in `ui/` never import from each other.
 - Drawing is in `ui/` and takes what it shows and what its buttons do as arguments: no `$` there.
 - Logic that needs no `$` goes in a file of its own, with a test. Only code that must touches `$`.
 - Functions that take `$` must be top-level declarations, and each `$.state` value is declared and read in the file that owns it: `validate` refuses the rest.
@@ -57,7 +59,7 @@ Rules:
 ## Decided
 
 - Everything is local (`$.store`). No Supabase until there is syncing, trading or a ranking; keep storage behind its own module.
-- The pet speaks English only. Prompts are still read in Polish too (`src/pet/awareness/prompt.ts`).
+- The pet speaks the language chosen in the settings, English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). Haiku answers in it, and every creature has 20 lines of its own in each. The lines of the personalities, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Buttons, commands and answers stay English. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
 - Lines come from written pools by personality. A fed pet comments on the work in its own words instead, through Haiku (`$.model.complete`, on the account of the session); the pools stay as the fallback and for greetings and petting. Chosen over a model of our own: about 850 tokens a remark by estimate, so cents a month.
 - Feeding is the only switch and the only budget: the person puts tokens in the bowl, the pet spends them on remarks, and the emptier the bowl the rarer they are (1, 3, then 10 minutes). Nothing is bought: say so wherever tokens are given. Hungry, it makes no remarks and only says that it is, and how to feed it: when greeting or petted, and otherwise at most every ten minutes. No falling ill, and no XP for being fed.
 - `punish` takes tokens back. `sleep` puts the pet to bed until woken, in every session: no remarks, nothing spent.

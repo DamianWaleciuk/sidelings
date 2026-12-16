@@ -21,6 +21,7 @@ claude --plugin-dir .
 | `/sidelings pets` | your creatures, to choose which one keeps you company, or nobody; also `pets <name>` and `pets hide` |
 | `/sidelings settings` | its personality, what is in the bowl and what was used |
 | `/sidelings personality <name or description>` | changes its character; `reset` brings back its own |
+| `/sidelings language [name]` | what it speaks: English, Polish, German, Spanish, French, Japanese or Portuguese; also in the settings |
 | `/sidelings pet` | pets it; a click on the pet does the same |
 | `/sidelings sleep`, `wake` | no remarks and no tokens used until you wake it |
 | `/sidelings happy`, `sad`, `bored`, `eat`, `work`, `idle` | plays an animation |
@@ -43,8 +44,8 @@ The files are in `.preview/`, which is not in git, so run it again after a fresh
 
 ## Add a creature
 
-1. `npm run new -- red-panda` makes `src/creatures/catalog/red-panda/index.ts` from a starter drawing, and `menu.ts` beside it.
-2. Draw the left half of it there, and its own four foods in `menu.ts`; all frames are built from the half. What every creature must have is in [src/creatures/CLAUDE.md](src/creatures/CLAUDE.md).
+1. `npm run new -- red-panda` makes `src/creatures/catalog/red-panda/index.ts` from a starter drawing, with `menu.ts` and `lines.ts` beside it.
+2. Draw the left half of it there, its own four foods in `menu.ts` and its 20 lines in every language in `lines.ts`; all frames are built from the half. What every creature must have is in [src/creatures/CLAUDE.md](src/creatures/CLAUDE.md).
 3. `npm run preview -- red-panda` draws only this one: `.preview/red-panda.png` has every pose, `.preview/red-panda.gif` every animation, `.preview/red-panda-food.png` its food.
 4. `npm run check` tells whether it keeps the rules.
 

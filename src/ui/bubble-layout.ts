@@ -1,3 +1,5 @@
+import { WIDE, columnsOf } from '../text-width'
+
 /** With its sides, the 40 columns the terminal gives; it gives few rows, so lines are long. */
 const MAX_TEXT = 36
 const MIN_TEXT = 10
@@ -8,21 +10,32 @@ const ENDS = 3
 
 export type BubbleLayout = { width: number; lines: string[] }
 
+/** Signs that must not begin a line of Japanese: closing punctuation, small letters and the long vowel. */
+const CLOSING = '、。！？」』）ーぁぃぅぇぉっゃゅょァィゥェォッャュョ'
+/** What stays on one line: a wide letter, as Japanese has no blanks, or a word; with what closes it. Or the blanks between. */
+const UNITS = new RegExp(`\\s+|(?:[${WIDE}]|[^\\s${WIDE}]+)[${CLOSING}]*`, 'g')
+
 /** Breaks text between words, and inside a word only where it fills a line by itself. */
 export function wrap(text: string, columns: number): string[] {
   const lines: string[] = []
   let line = ''
-  for (const word of text.split(/\s+/)) {
-    let rest = word
-    if (line && line.length + 1 + rest.length > columns) {
+  let gap = ''
+  for (const unit of text.trim().match(UNITS) ?? []) {
+    if (unit.trim() === '') {
+      gap = ' '
+      continue
+    }
+    let rest = unit
+    if (line && columnsOf(line + gap + rest) > columns) {
       lines.push(line)
       line = ''
     }
-    while (rest.length > columns) {
+    while (columnsOf(rest) > columns) {
       lines.push(rest.slice(0, columns))
       rest = rest.slice(columns)
     }
-    line = line ? `${line} ${rest}` : rest
+    line = line ? line + gap + rest : rest
+    gap = ''
   }
   return line ? [...lines, line] : lines
 }
@@ -35,7 +48,7 @@ export function layoutBubble(text: string, room: { columns: number; rows: number
   const lines = wrap(text, columns)
   if (lines.length + ENDS > room.rows) return undefined
 
-  const longest = Math.max(MIN_TEXT, ...lines.map(line => line.length))
+  const longest = Math.max(MIN_TEXT, ...lines.map(columnsOf))
   return { width: longest + SIDES, lines }
 }
 

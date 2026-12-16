@@ -5,6 +5,10 @@ import { CELL_HEIGHT, CELL_WIDTH, paint } from '../src/creatures/model/paint'
 import { CREATURES } from '../src/creatures/catalog'
 import { STRIDE } from '../src/creatures/model/gait'
 import { createIdler } from '../src/creatures/model/idle'
+import { OWN_LINES } from '../src/creatures/model/lines'
+import { LANGUAGE_CODES } from '../src/language'
+import { columnsOf } from '../src/text-width'
+import { layoutBubble } from '../src/ui/bubble-layout'
 import { DISH_SIZE, IDLE_ACTS } from '../src/creatures/model/creature'
 import type { Animation } from '../src/creatures/model/creature'
 
@@ -62,6 +66,23 @@ for (const [id, creature] of Object.entries(CREATURES)) {
     expect(stride.left[0].grid).not.toEqual(stride.right[0].grid)
   })
 }
+
+test('every creature has 20 lines of its own in every language, short enough for its bubble', () => {
+  expect(Object.values(OWN_LINES).reduce((sum: number, count) => sum + count, 0)).toBe(20)
+  const all = Object.values(CREATURES).flatMap(({ id, height, lines }) =>
+    LANGUAGE_CODES.flatMap(code => {
+      const counts = Object.fromEntries(Object.entries(lines[code]).map(([occasion, { length }]) => [occasion, length]))
+      expect([id, code, counts]).toEqual([id, code, OWN_LINES])
+      expect(lines[code].hungry.every(line => line.includes('/sidelings feed'))).toBe(true)
+      // The rows the terminal gives, see tests/speech.test.tsx.
+      const rows = 8 + 4 - height / CELL_HEIGHT
+      return Object.values(lines[code]).flat().map(line => ({ line, name: `${id}, ${code}: ${line}`, rows }))
+    }),
+  )
+  const isBad = ({ line, rows }: (typeof all)[number]) => line.includes('TODO') || columnsOf(line) > 60 || layoutBubble(line, { columns: 40, rows }) === undefined
+  expect(all.filter(isBad).map(({ name }) => name)).toEqual([])
+  expect(new Set(all.map(({ line }) => line)).size).toBe(all.length)
+})
 
 test('every food is drawn in full, in its own colours, and no two look the same', () => {
   const menus = Object.entries(CREATURES).flatMap(([id, { menu }]) => menu.map(dish => ({ ...dish, of: id })))

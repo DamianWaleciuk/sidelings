@@ -6,12 +6,12 @@ import type { Noticed, Work } from './awareness/watcher'
 import { isHungry, readBowl } from '../food/bowl'
 import { paceOf } from '../food/costs'
 import { personalityOf } from '../personalities'
-import type { Occasion, Personality, Topic } from '../personalities/personality'
+import type { Occasion, Topic } from '../personalities/personality'
 import { loadSettings } from '../settings'
 import type { Moment } from './question'
 import { thinkOfLine } from './remark'
 import { currentPet } from './collection'
-import { fillLine, pickLine } from './line'
+import { fillLine, jokesAbout, linesFor, pickLine } from './line'
 import { isOnHobby, quietOf } from './nature'
 
 const BUBBLE_MS = 8_000
@@ -61,10 +61,13 @@ async function open($: EngineInterface, text: string, stays = false): Promise<vo
 }
 
 /** Says a line written for the topic, if not joked about lately, or else for the occasion. */
-async function sayWritten($: EngineInterface, personality: Personality, occasion: Occasion | undefined, about: Noticed | undefined, now: number): Promise<void> {
+async function sayWritten($: EngineInterface, occasion: Occasion | undefined, about: Noticed | undefined, now: number): Promise<void> {
+  const pet = await currentPet($)
+  const { personality: chosen, language } = await loadSettings($)
+  const personality = personalityOf(chosen, pet.personality)
   const isFresh = about !== undefined && now - (jokedAt.get(about.topic) ?? -Infinity) >= STALE_MS
-  const joke = isFresh ? pickLine(personality.topics[about.topic] ?? [], said.at(-1), Math.random()) : undefined
-  const line = joke ?? (occasion && pickLine(personality[occasion], said.at(-1), Math.random()))
+  const joke = isFresh ? pickLine(jokesAbout(about.topic, personality, language), said.at(-1), Math.random()) : undefined
+  const line = joke ?? (occasion && pickLine(linesFor(pet, personality, language, occasion), said.at(-1), Math.random()))
   if (line === undefined) return
 
   if (joke !== undefined && about !== undefined) jokedAt.set(about.topic, now)
@@ -86,21 +89,22 @@ export async function say($: EngineInterface, occasion: Occasion | undefined, { 
   const now = await $.clock.now()
   if (!isAsked && spokeAt !== undefined && now - spokeAt < (isHungry(bowl) ? paceOf(Infinity) : paceOf(bowl.tokens) * quietOf(pet.nature))) return
 
-  const personality = personalityOf(settings.personality, pet.personality)
   if (isHungry(bowl)) {
     if (!isAsked && hungryAt !== undefined && now - hungryAt < HUNGRY_MS) return
     hungryAt = now
-    return sayWritten($, personality, 'hungry', undefined, now)
+    return sayWritten($, 'hungry', undefined, now)
   }
-  if (seen === undefined) return sayWritten($, personality, occasion, about, now)
+  if (seen === undefined) return sayWritten($, occasion, about, now)
 
   // Taken before the answer comes, so that nothing else is asked meanwhile.
   spokeAt = now
   const think = async () => {
-    const line = await thinkOfLine($, { pet: pet.id, character: personality.character, nature: pet.nature, isHobbyOn: isOnHobby(Math.random()), said, ...seen })
+    const { character } = personalityOf(settings.personality, pet.personality)
+    const { language } = settings
+    const line = await thinkOfLine($, { pet: pet.id, character, language, nature: pet.nature, isHobbyOn: isOnHobby(Math.random()), said, ...seen })
     const { isAsleep, isHidden } = await loadSettings($)
     if (line === null || spokeAt !== now || isAsleep || isHidden) return
-    await (line === undefined ? sayWritten($, personality, occasion, about, now) : open($, line, true))
+    await (line === undefined ? sayWritten($, occasion, about, now) : open($, line, true))
   }
   // The session may end while the pet still thinks; then there is nobody to tell.
   think().catch(() => undefined)

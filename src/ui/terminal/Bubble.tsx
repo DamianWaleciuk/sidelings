@@ -1,5 +1,6 @@
 import type { ClientModule } from 'claude-code'
 
+import { columnsOf } from '../../text-width'
 import { SIDES, bottomEdge } from '../bubble-layout'
 import type { BubbleLayout } from '../bubble-layout'
 import type { UiMessage } from './messages'
@@ -30,7 +31,7 @@ const SpeechBubble: ClientModule<BubbleProps> = ({ id, width, lines, tipRight, o
         {lines.map(line => (
           <Text>
             <Text color={outline}>{'│\u00a0'}</Text>
-            <Text>{line.padEnd(width - SIDES).replaceAll(' ', '\u00a0')}</Text>
+            <Text>{(line + ' '.repeat(width - SIDES - columnsOf(line))).replaceAll(' ', '\u00a0')}</Text>
             <Text color={outline}>{'\u00a0│'}</Text>
           </Text>
         ))}

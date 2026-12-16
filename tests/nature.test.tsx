@@ -62,7 +62,7 @@ test('a bored pet pokes the person now and then', async ($, on) => {
     await $.command.run({ command: 'sidelings', args: 'idle', origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } })
     await clock.advance(4_000)
     await clock.advance(60_000)
-    hasPoked = PERSONALITIES.lazy.poke.includes(await said())
+    hasPoked = [...rabbit.lines.en.idle, ...PERSONALITIES.lazy.poke].includes(await said())
     await clock.advance(100_000)
   }
   expect(hasPoked).toBe(true)

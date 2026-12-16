@@ -6,6 +6,7 @@ import { FULL, describeBowl, putIn, readBowl, takeBack } from './food/bowl'
 import { NOTHING, dayOf, dollarsOf, showDollars, showTokens, totalOf } from './food/costs'
 import type { Tally } from './food/costs'
 import { foodsOf, parseTokens } from './food/foods'
+import { LANGUAGES, LANGUAGE_CODES, readLanguage } from './language'
 import { currentPet, loadOwned } from './pet/collection'
 import { tellNature } from './pet/nature'
 import { goToBed, petIt, react, wakeUp } from './pet/mood'
@@ -21,7 +22,7 @@ import { SETTINGS_PANE, SETTINGS_ROWS } from './ui/panes/settings'
 const MOODS: readonly Mood[] = ['idle', 'bored', 'work', 'eat', 'happy', 'sad']
 const MAX_CHARACTER = 300
 
-export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | personality <name or description> | <mood>]'
+export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | personality <name or description> | language [name] | <mood>]'
 
 const isMood = (text: string): text is Mood => (MOODS as readonly string[]).includes(text)
 
@@ -89,7 +90,7 @@ export async function openCard($: EngineInterface): Promise<string> {
 /** Opens the settings and answers with what to do next. */
 export async function openSettings($: EngineInterface): Promise<string> {
   const { isPlaced } = await $.ui.open({ id: SETTINGS_PANE, title: 'Settings', ...DIALOG, rows: SETTINGS_ROWS })
-  return isPlaced ? 'Here are the settings.' : 'There is no room for the settings. Try /sidelings personality.'
+  return isPlaced ? 'Here are the settings.' : 'There is no room for the settings. Try /sidelings personality or language.'
 }
 
 /** Brings a creature out in place of the one there is, also where nobody was shown. */
@@ -148,6 +149,16 @@ export async function runPersonality($: EngineInterface, chosen: string): Promis
   return `Personality set: ${chosen}`
 }
 
+/** Chooses what the pet speaks, by code or name; with nothing, tells what it is. */
+export async function runLanguage($: EngineInterface, chosen: string): Promise<string> {
+  const names = LANGUAGE_CODES.map(code => `${LANGUAGES[code].own} (${code})`).join(', ')
+  if (chosen === '') return `Your pet speaks ${LANGUAGES[(await loadSettings($)).language].own}. Pick one of ${names}.`
+  const language = readLanguage(chosen)
+  if (language === undefined) return `It does not speak ${chosen}. Pick one of ${names}.`
+  await saveSettings($, { language })
+  return `Your pet speaks ${LANGUAGES[language].own} now.`
+}
+
 /** Runs `/sidelings <argument>` and answers with the line to show. */
 export async function runCommand($: EngineInterface, argument: string): Promise<string> {
   const [name = '', ...words] = argument.split(/\s+/)
@@ -158,6 +169,7 @@ export async function runCommand($: EngineInterface, argument: string): Promise<
   if (name === 'pets') return runPets($, rest)
   if (name === 'settings') return openSettings($)
   if (name === 'personality') return runPersonality($, rest)
+  if (name === 'language') return runLanguage($, rest)
   if (name === 'pet') {
     await petIt($)
     return 'It likes that.'

@@ -1,4 +1,5 @@
 import { LONGEST_LINE } from '../../pet/question'
+import { columnsOf } from '../../text-width'
 import { SIDES, layoutBubble } from '../bubble-layout'
 
 /** A character of the bubble in pixels. The words are stretched to it, whatever font there is. */
@@ -56,7 +57,7 @@ export function drawBubble(text: string, { trackWidth, middle, outline }: { trac
   ].join('')
   const words = layout.lines.map(
     (line, index) =>
-      `<text x="${left + 2 * CHAR_WIDTH}" y="${top + (index + 1) * CHAR_HEIGHT + BASELINE}" textLength="${line.length * CHAR_WIDTH}">${escape(line)}</text>`,
+      `<text x="${left + 2 * CHAR_WIDTH}" y="${top + (index + 1) * CHAR_HEIGHT + BASELINE}" textLength="${columnsOf(line) * CHAR_WIDTH}">${escape(line)}</text>`,
   )
   const source = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${trackWidth} ${height}">`,

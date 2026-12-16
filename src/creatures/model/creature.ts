@@ -1,4 +1,5 @@
 import type { Mood } from '../../../types'
+import type { Lines } from './lines'
 import type { Nature } from './nature'
 import type { PersonalityName } from '../../personalities'
 
@@ -45,6 +46,8 @@ export type Creature = {
   stride: Readonly<Record<'left' | 'right', Animation>>
   /** Its own foods, which look like no other creature's. */
   menu: Menu
+  /** What only this creature says, in every language. */
+  lines: Lines
   /** One emoji of what it eats, for the button that feeds it. */
   foodIcon: string
   /** The rarer, the less likely it is to hatch. */

@@ -1,6 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-import { fillLine, pickLine } from '../src/pet/line'
+import { fillLine, linesFor, pickLine } from '../src/pet/line'
 import { quietOf } from '../src/pet/nature'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { PERSONALITIES } from '../src/personalities'
@@ -25,7 +25,7 @@ const NO_ANSWER = {
   },
 } as const
 
-const lines = (occasion: Occasion) => PERSONALITIES.lazy[occasion]
+const lines = (occasion: Occasion) => linesFor(rabbit, PERSONALITIES.lazy, 'en', occasion)
 /** The words in a drawn bubble, without the frame around them. */
 const wordsOf = (drawn = '') => drawn.replace(/[│╭╮╰╯─\s]+/g, ' ').trim()
 const isOneOf = (drawn: string | undefined, pool: readonly string[]) => pool.includes(wordsOf(drawn))
@@ -62,6 +62,12 @@ test('a bubble fits its line, and gives up where the room is too small', () => {
   expect(layoutBubble('Zzz...', { columns: 13, rows: 13 })).toBeUndefined()
   expect(layoutBubble('Zzz...', { columns: 80, rows: 3 })).toBeUndefined()
   expect(wrap('a verylongword b', 5)).toEqual(['a', 'veryl', 'ongwo', 'rd b'])
+})
+
+test('Japanese takes two columns a letter and breaks anywhere but before what closes a word', () => {
+  expect(wrap('もう終わり？耳が寝た。', 10)).toEqual(['もう終わ', 'り？耳が寝', 'た。'])
+  expect(wrap('皿の底 /sidelings feed だ。', 16)).toEqual(['皿の底', '/sidelings feed', 'だ。'])
+  expect(layoutBubble('もう終わり？', { columns: 80, rows: 13 })).toEqual({ width: 16, lines: ['もう終わり？'] })
 })
 
 test('the arrow is one line with the border', () => {
@@ -141,6 +147,21 @@ test('unasked, the rabbit speaks once and then keeps quiet for a while', async (
 })
 
 const typed = (text: string) => ({ text, wait: false, origin: { kind: 'composer' } }) as const
+
+test('in another language the pet says only lines written in it', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { ...FED, settings: { language: 'ja' } })
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('model.complete', () => NO_ANSWER)
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  // The jokes about the work are in English.
+  await $.prompt.submit(typed('fix the login'))
+  expect(await ui.find({ key: 'bubble' })).toBeUndefined()
+  await ui.pointer(PET_CLICK)
+  const said = wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text).replaceAll(' ', '')
+  expect(rabbit.lines.ja.pet).toContain(said)
+  await ui.unmount()
+})
 
 test('the rabbit jokes about what the prompt is about', async ($, on) => {
   const clock = mock.clock(on)

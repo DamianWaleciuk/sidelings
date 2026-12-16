@@ -13,6 +13,7 @@ The types and `tests/creatures.test.ts` refuse a creature without these.
 | It has four idle acts | `signature`: an act no other creature has | `breathe`, `look` and `stretch`, and the order and pauses, which change |
 | It gets about the panel in its own way | `gait` | strides both ways, eyes on where it goes |
 | It has its own food | `menu.ts`: four dishes of 12 by 12 dots, from a bite to a feast, that look like no other creature's, in shape and not just in colour; `foodIcon`: one emoji of it | the menu and the button that feeds; the portions in tokens are the same for all (`src/food/foods.ts`) |
+| It has something to say | `lines.ts`: 20 lines only this animal would say, in all seven languages, at most 60 columns each (a Japanese letter takes two). Jokes are retold and not translated word by word, and assume no gender of the reader | nothing more: the personality adds its own in English |
 | It eats when fed | nothing more: `mouthRow` again | chewing |
 | It is more or less rare | `rarity`: 1 to 5 stars | the stars on its card and in the gallery; later, how likely it is to hatch |
 | It is somebody | `nature`: six stats from 0 to 100 percent, a topic it likes and one it dislikes, a hobby, a favourite dish | what it says and how it behaves, see below |

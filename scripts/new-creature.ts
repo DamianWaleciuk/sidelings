@@ -3,9 +3,12 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { DISH_SIZE, EMPTY } from '../src/creatures/model/creature'
+import { OWN_LINES } from '../src/creatures/model/lines'
+import { LANGUAGE_CODES } from '../src/language'
 import { CREATURES_DIR, writeRegistry } from './registry'
 
 const starter = (id: string) => `import { createCreature } from '../../model/recipe'
+import { LINES } from './lines'
 import { MENU } from './menu'
 
 export default createCreature({
@@ -39,6 +42,7 @@ export default createCreature({
   mouthRow: 9, // right under the nose
   gait: 'hop',
   menu: MENU,
+  lines: LINES,
   foodIcon: '🍽️', // one emoji of what it eats
   rarity: 1, // stars: 1 is common, 5 the rarest
   // Who it is. Stats are percentages; likes and dislikes are topics from src/personalities/personality.ts.
@@ -81,6 +85,17 @@ export const MENU: Menu = [
 ${[dish('bite', 4), dish('snack', 7), dish('meal', 9), dish('feast', 12)].join('')}]
 `
 
+const todo = (occasion: string, count: number) =>
+  `    ${occasion}: [${Array.from({ length: count }, (_, index) => `'TODO ${occasion} ${index + 1}'`).join(', ')}],`
+
+const starterLines = () => `import type { Lines } from '../../model/lines'
+
+/** What only this creature would say. The check refuses every TODO. */
+export const LINES: Lines = {
+${LANGUAGE_CODES.map(code => `  ${code}: {\n${Object.entries(OWN_LINES).map(([occasion, count]) => todo(occasion, count)).join('\n')}\n  },`).join('\n')}
+}
+`
+
 const id = process.argv[2]
 if (id !== undefined) {
   if (!/^[a-z]+(-[a-z]+)*$/.test(id)) throw new Error(`"${id}" is not a name like red-panda`)
@@ -89,6 +104,7 @@ if (id !== undefined) {
   mkdirSync(folder)
   writeFileSync(join(folder, 'index.ts'), starter(id))
   writeFileSync(join(folder, 'menu.ts'), starterMenu())
+  writeFileSync(join(folder, 'lines.ts'), starterLines())
 }
 writeRegistry()
-console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts and its food in menu.ts, then: npm run preview -- ${id}`)
+console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts its food in menu.ts and its words in lines.ts, then: npm run preview -- ${id}`)
