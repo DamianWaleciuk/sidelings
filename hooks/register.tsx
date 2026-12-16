@@ -1,38 +1,47 @@
 import type { EngineInterface, Register, RenderElement, RenderInput } from 'claude-code'
 
-import { ARGUMENTS, feed, openMenu, openSettings, punish, readStats, runCommand, runPersonality } from '../src/command'
-import { PET } from '../src/creatures/current'
+import { ARGUMENTS, HIDDEN, choosePet, feed, hidePet, openCard, openMenu, openPets, openSettings, punish, readStats, runCommand, runPersonality } from '../src/command'
 import { readBowl } from '../src/food/bowl'
 import { PERSONALITIES, personalityOf } from '../src/personalities'
 import type { PersonalityName } from '../src/personalities'
 import { createWatcher } from '../src/pet/awareness/watcher'
-import { currentAct, goToBed, petIt, react, rest, wakeUp } from '../src/pet/mood'
+import { beatIn, followBeat } from '../src/pet/beat'
+import { currentPet, loadOwned, meetAll } from '../src/pet/collection'
+import { currentAct, goToBed, petIt, react, rest, stir, wakeUp } from '../src/pet/mood'
+import { moodAbout } from '../src/pet/nature'
 import { isPetInPane, movePet, movePetAfterDrawing } from '../src/pet/place'
 import { currentBubble, hush, say } from '../src/pet/speech'
 import { loadSettings } from '../src/settings'
 import { drawPetBand } from '../src/ui/panel/band'
+import { PANEL_SPACING, drawCardPictures, drawStillPicture } from '../src/ui/panel/card-art'
 import { drawFeedCards } from '../src/ui/panel/feed'
-import { createStroll } from '../src/ui/panel/stroll'
+import { REDRAW_MS, createStroll } from '../src/ui/panel/stroll'
+import { CARD_PANE, drawCard, spacingIn } from '../src/ui/panes/card'
 import { FEED_PANE, FEED_ROWS, drawFeedPane } from '../src/ui/panes/feed'
 import type { FeedActions } from '../src/ui/panes/feed'
+import { PETS_PANE, PETS_ROWS, drawPetsPane } from '../src/ui/panes/pets'
 import { SETTINGS_PANE, SETTINGS_ROWS, drawSettingsPane } from '../src/ui/panes/settings'
 import { drawBesidePrompt } from '../src/ui/terminal/beside-prompt'
+import { drawCardArt, drawStill } from '../src/ui/terminal/card-art'
 import { parseMessage } from '../src/ui/terminal/messages'
 import { drawOverPane } from '../src/ui/terminal/over-pane'
-import { COLUMNS } from '../src/ui/terminal/standing-pet'
+import { sizeOf } from '../src/ui/terminal/standing-pet'
 import type { Mood } from '../types'
 
+/** How long the way back stays on the screen after the pet was hidden. */
+const HIDDEN_MS = 12_000
+
 /** A pet with nothing else to do works along while Claude does. */
-const moodToShow = (mood: Mood, isWorking: boolean): Mood => (isWorking && (mood === 'idle' || mood === 'sleep') ? 'work' : mood)
+const moodToShow = (mood: Mood, isWorking: boolean): Mood => (isWorking && (mood === 'idle' || mood === 'bored' || mood === 'sleep') ? 'work' : mood)
 
 /** Puts the pet on top of a pane that stands above the terminal's prompt, where it would cover the pet. */
 async function withPet($: EngineInterface, e: RenderInput<'Pane'>, rows: number, content: RenderElement): Promise<RenderElement> {
-  if (e.surface !== 'terminal') return content
+  if (e.surface !== 'terminal' || (await loadSettings($)).isHidden) return content
   const isAbovePrompt = e.props.placement === 'inline'
   await movePetAfterDrawing($, isAbovePrompt)
   if (!isAbovePrompt) return content
   const { bodyColumns, scroll } = e.props
-  return drawOverPane($.ui.resolve(e), content, { act: await currentAct($), bubble: await currentBubble($), bodyColumns, rows, scroll })
+  return drawOverPane($.ui.resolve(e), content, { pet: await currentPet($), act: await currentAct($), bubble: await currentBubble($), bodyColumns, rows, scroll })
 }
 
 /** Puts the pet back beside the prompt once no pane is left. */
@@ -52,6 +61,7 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: 'sidelings', description: 'Your pet: feed it tokens and it comments on your work, animations', argumentHint: ARGUMENTS })
     await movePet($, false)
+    await meetAll($)
     await rest($)
     await say($, 'hello')
     return next(e)
@@ -63,13 +73,15 @@ export const register: Register = on => {
     if (e.command === undefined && e.isMeta !== true) {
       const hour = new Date(await $.clock.now()).getHours()
       const about = watcher.sawPrompt(e.text, hour)
+      const felt = moodAbout((await currentPet($)).nature, about?.topic)
+      if (felt) await react($, felt)
       await say($, undefined, { about, seen: { moment: 'prompt', work: watcher.work() } })
     }
     return next(e)
   })
 
   on('turn.start', async ($, e, next) => {
-    if (e.agentId === undefined) await rest($)
+    if (e.agentId === undefined) await stir($)
     return next(e)
   })
 
@@ -83,7 +95,8 @@ export const register: Register = on => {
       file: e.tool === 'Edit' || e.tool === 'Write' ? e.file_path : undefined,
       isError,
     })
-    if (isError) await react($, 'sad')
+    const felt = isError ? 'sad' : moodAbout((await currentPet($)).nature, about?.topic)
+    if (felt) await react($, felt)
     if (isError || about !== undefined) {
       await say($, isError ? 'error' : undefined, { about, seen: { moment: isError ? 'error' : 'step', work: watcher.work() } })
     }
@@ -92,8 +105,8 @@ export const register: Register = on => {
 
   on('turn.complete', async ($, e, next) => {
     if (e.agentId === undefined && e.reason === 'answer') {
-      await react($, 'happy')
       const about = watcher.sawTurnEnd(e.durationMs)
+      await react($, moodAbout((await currentPet($)).nature, about?.topic) ?? 'happy')
       await say($, 'done', { about, seen: { moment: 'done', work: watcher.work() } })
     }
     return next(e)
@@ -103,26 +116,29 @@ export const register: Register = on => {
     const message = parseMessage(e.data)
     if (message?.type === 'close') await hush($, message.id)
     if (message?.type === 'pet') await petIt($)
+    if (message?.type === 'back') await react($, 'happy')
     return next(e)
   })
 
   on('ui.render', { component: 'Pane', requestId: FEED_PANE }, async ($, e) => {
+    const pet = await currentPet($)
     const bowl = await readBowl($)
     const actions: FeedActions = {
       feed: tokens => feed($, tokens),
       take: tokens => punish($, tokens),
       close: () => closePane($, FEED_PANE),
     }
-    if (e.surface === 'vscode') return drawFeedCards($.ui.resolve(e), PET.id, bowl, actions)
-    return withPet($, e, FEED_ROWS, drawFeedPane($.ui.resolve(e), PET.id, bowl, actions))
+    if (e.surface === 'vscode') return drawFeedCards($.ui.resolve(e), pet, bowl, actions)
+    return withPet($, e, FEED_ROWS, drawFeedPane($.ui.resolve(e), pet, bowl, actions))
   })
 
   on('ui.render', { component: 'Pane', requestId: SETTINGS_PANE }, async ($, e) => {
+    const pet = await currentPet($)
     const { personality } = await loadSettings($)
     const settings = drawSettingsPane($.ui.resolve(e), {
-      pet: PET.id,
-      character: personalityOf(personality, PET.personality).character,
-      chosen: personality ?? PET.personality,
+      pet: pet.id,
+      character: personalityOf(personality, pet.personality).character,
+      chosen: personality ?? pet.personality,
       names: Object.keys(PERSONALITIES) as PersonalityName[],
       stats: await readStats($),
       choose: text => runPersonality($, text.trim()),
@@ -130,6 +146,52 @@ export const register: Register = on => {
       close: () => closePane($, SETTINGS_PANE),
     })
     return withPet($, e, SETTINGS_ROWS, settings)
+  })
+
+  on('ui.render', { component: 'Pane', requestId: CARD_PANE }, async ($, e) => {
+    const { placement, bodyColumns, scroll } = e.props
+    // The card has the pet on it, so the one it would cover beside the prompt goes.
+    if (e.surface === 'terminal') await movePetAfterDrawing($, placement === 'inline')
+    const act = await currentAct($)
+    const pet = await currentPet($)
+    const { personality } = await loadSettings($)
+    return drawCard($.ui.resolve(e), {
+      pet,
+      character: personalityOf(personality, pet.personality).character,
+      since: (await loadOwned($)).find(({ creature }) => creature.id === pet.id)?.since,
+      art: e.surface === 'vscode' ? drawCardPictures($.ui.resolve(e), pet, act) : drawCardArt($.ui.resolve(e), pet, act),
+      columns: bodyColumns,
+      rows: placement === 'full' ? scroll.bodyRows : undefined,
+      spacing: e.surface === 'vscode' ? PANEL_SPACING : spacingIn(scroll.bodyRows),
+      feed: async () => {
+        await closePane($, CARD_PANE)
+        await openMenu($)
+      },
+      close: () => closePane($, CARD_PANE),
+    })
+  })
+
+  on('ui.render', { component: 'Pane', requestId: PETS_PANE }, async ($, e) => {
+    const { placement, bodyColumns, scroll } = e.props
+    const { isHidden } = await loadSettings($)
+    const pick = async (change: Promise<void>) => {
+      await change
+      await closePane($, PETS_PANE)
+    }
+    const pets = drawPetsPane($.ui.resolve(e), {
+      owned: await loadOwned($),
+      chosen: isHidden ? undefined : (await currentPet($)).id,
+      portrait: e.surface === 'vscode' ? drawStillPicture($.ui.resolve(e)) : drawStill($.ui.resolve(e)),
+      columns: bodyColumns,
+      rows: placement === 'full' ? scroll.bodyRows : undefined,
+      choose: id => pick(choosePet($, id)),
+      hide: async () => {
+        await pick(hidePet($))
+        $.ui.toast(HIDDEN, { timeoutMs: HIDDEN_MS })
+      },
+      close: () => closePane($, PETS_PANE),
+    })
+    return withPet($, e, PETS_ROWS, pets)
   })
 
   // Closed by the person; what the mod closes itself, its own hooks do not hear.
@@ -141,10 +203,11 @@ export const register: Register = on => {
 
   // VS Code has no room beside the prompt; the terminal and the desktop app do.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (e.surface !== 'vscode' || e.props.hasSurvey || e.props.isCollapsed) return next(e)
+    if (e.surface !== 'vscode' || e.props.hasSurvey || e.props.isCollapsed || (await loadSettings($)).isHidden) return next(e)
     const { mood } = await currentAct($)
-    return drawPetBand($.ui.resolve(e), {
-      pet: PET,
+    await followBeat($)
+    const band = drawPetBand($.ui.resolve(e), {
+      pet: await currentPet($),
       mood: moodToShow(mood, e.props.isWorking),
       bubble: await currentBubble($),
       bowl: await readBowl($),
@@ -153,6 +216,8 @@ export const register: Register = on => {
       now: await $.clock.now(),
       actions: {
         feed: () => openMenu($),
+        stats: () => openCard($),
+        pets: () => openPets($),
         pet: () => petIt($),
         sleep: () => goToBed($),
         wake: () => wakeUp($),
@@ -160,15 +225,19 @@ export const register: Register = on => {
         hush: () => hush($),
       },
     })
+    beatIn($, stroll.isGoing() ? REDRAW_MS : undefined)
+    return band
   })
 
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
     const elements = $.ui.resolve(e)
-    if (!('Client' in elements) || e.props.maxColumns < COLUMNS) return next(e)
+    const pet = await currentPet($)
+    if (!('Client' in elements) || e.props.maxColumns < sizeOf(pet).columns || (await loadSettings($)).isHidden) return next(e)
     if (e.surface === 'terminal' && (await isPetInPane($))) return next(e)
 
     const { mood, id } = await currentAct($)
     return drawBesidePrompt(elements, {
+      pet,
       act: { mood: moodToShow(mood, e.props.isWorking), id },
       bubble: await currentBubble($),
       floatColumns: e.props.floatColumns,

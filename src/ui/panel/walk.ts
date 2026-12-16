@@ -1,40 +1,42 @@
-import { CELL_HEIGHT } from '../../creatures/model/paint'
-import { EMPTY } from '../../creatures/model/creature'
+import { STRIDE } from '../../creatures/model/gait'
+import { createIdler } from '../../creatures/model/idle'
+import { stopChanceOf } from '../../creatures/model/nature'
+import { createRandom } from '../../creatures/model/random'
 import type { Animation, Creature, Step } from '../../creatures/model/creature'
 
-/** Dots forward with each hop. */
-const STRIDE = 8
+/** Trips there and back before it all repeats: each with its own stops. */
+const TRIPS = 2
+/** Any number: the walk is the same each time it is drawn, so that the pet can be found on it. */
+const SEED = 7
 
 /**
  * A stroll over a track `track` dots wide: from its right end to the left and
- * back, in hops, with a rest at both ends. Made of the poses of idling, so any
- * creature can do it.
+ * back, in strides of the creature's own, with a rest at both ends and now and
+ * then on the way.
  */
-export function createWalk({ animations, width }: Creature, track: number): Animation {
-  const { idle } = animations
+export function createWalk(creature: Creature, track: number): Animation {
+  const { stride, width } = creature
   const home = Math.max(0, track - width)
-  const hops = Math.floor(home / STRIDE)
-  const sit = idle[0].grid
-  const squashed = idle[1]?.grid ?? sit
-  // The builder leaves one character row free above the pet to hop into.
-  const lifted = [...sit.slice(CELL_HEIGHT), ...Array<string>(CELL_HEIGHT).fill(EMPTY.repeat(width))]
+  const strides = Math.floor(home / STRIDE)
+  const random = createRandom(SEED)
+  const stopChance = stopChanceOf(creature.nature)
+  const nextAct = createIdler(creature, SEED)
 
-  const hop = (from: number, to: number): Step[] => [
-    { grid: squashed, ms: 140, x: from },
-    { grid: lifted, ms: 200, x: (from + to) / 2 },
-    { grid: squashed, ms: 140, x: to },
-    { grid: sit, ms: 260, x: to },
-  ]
-  const places = Array.from({ length: hops + 1 }, (_, index) => home - index * STRIDE)
-  const stroll = (stops: readonly number[]) => stops.slice(1).flatMap((to, index) => hop(stops[index] ?? to, to))
-  const restAt = (x: number): Step[] => idle.map(step => ({ ...step, x }))
+  const restAt = (x: number): Step[] => nextAct().map(step => ({ ...step, x }))
+  const go = (from: number, way: 'left' | 'right'): Step[] =>
+    stride[way].map(step => ({ ...step, x: from + (step.x ?? 0) * (way === 'left' ? -1 : 1) }))
 
-  const [first, ...rest] = restAt(home)
-  return [
-    first ?? { grid: sit, ms: 1000, x: home },
-    ...rest,
-    ...stroll(places),
-    ...restAt(places.at(-1) ?? home),
-    ...stroll([...places].reverse()),
-  ]
+  const steps: Step[] = []
+  for (let trip = 0; trip < TRIPS; trip += 1) {
+    for (const way of ['left', 'right'] as const) {
+      const start = way === 'left' ? home : home - strides * STRIDE
+      steps.push(...restAt(start))
+      for (let done = 0; done < strides; done += 1) {
+        const x = start + done * STRIDE * (way === 'left' ? -1 : 1)
+        if (done > 0 && random() < stopChance) steps.push(...restAt(x))
+        steps.push(...go(x, way))
+      }
+    }
+  }
+  return steps as [Step, ...Step[]]
 }

@@ -17,7 +17,8 @@ export const FULL_WIDTH = Math.ceil(40 * CHAR_WIDTH)
 const FONT = "'Cascadia Mono',Consolas,Menlo,'DejaVu Sans Mono',monospace"
 
 const heightOf = (lines: number) => (lines + FRAME_ROWS) * CHAR_HEIGHT + 2 * STROKE
-const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+/** Makes a text safe to put in a picture. */
+export const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 /** The room kept for a bubble on a track this wide, so that nothing moves when one opens. */
 export function roomForBubble(trackWidth: number): number {

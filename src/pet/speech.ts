@@ -3,7 +3,6 @@ import type { EngineInterface, Timer } from 'claude-code'
 
 import type { Bubble } from '../../types'
 import type { Noticed, Work } from './awareness/watcher'
-import { PET } from '../creatures/current'
 import { isHungry, readBowl } from '../food/bowl'
 import { paceOf } from '../food/costs'
 import { personalityOf } from '../personalities'
@@ -11,7 +10,9 @@ import type { Occasion, Personality, Topic } from '../personalities/personality'
 import { loadSettings } from '../settings'
 import type { Moment } from './question'
 import { thinkOfLine } from './remark'
+import { currentPet } from './collection'
 import { fillLine, pickLine } from './line'
+import { isOnHobby, quietOf } from './nature'
 
 const BUBBLE_MS = 8_000
 /** The same topic is not joked about again for this long. */
@@ -72,19 +73,20 @@ async function sayWritten($: EngineInterface, personality: Personality, occasion
 }
 
 /**
- * Says a line, unless in bed, too soon after the last one, or with nothing to
+ * Says a line, unless in bed, hidden, too soon after the last one, or with nothing to
  * say. A hungry pet says only that it is. Never waits for the model. Its own
  * words stay until clicked, and until then it says nothing else.
  */
 export async function say($: EngineInterface, occasion: Occasion | undefined, { isAsked = false, about, seen }: Speech = {}): Promise<void> {
   const settings = await loadSettings($)
   const bowl = await readBowl($)
-  if (settings.isAsleep || (await currentBubble($))?.stays) return
+  if (settings.isAsleep || settings.isHidden || (await currentBubble($))?.stays) return
 
+  const pet = await currentPet($)
   const now = await $.clock.now()
-  if (!isAsked && spokeAt !== undefined && now - spokeAt < (isHungry(bowl) ? paceOf(Infinity) : paceOf(bowl.tokens))) return
+  if (!isAsked && spokeAt !== undefined && now - spokeAt < (isHungry(bowl) ? paceOf(Infinity) : paceOf(bowl.tokens) * quietOf(pet.nature))) return
 
-  const personality = personalityOf(settings.personality, PET.personality)
+  const personality = personalityOf(settings.personality, pet.personality)
   if (isHungry(bowl)) {
     if (!isAsked && hungryAt !== undefined && now - hungryAt < HUNGRY_MS) return
     hungryAt = now
@@ -95,8 +97,9 @@ export async function say($: EngineInterface, occasion: Occasion | undefined, { 
   // Taken before the answer comes, so that nothing else is asked meanwhile.
   spokeAt = now
   const think = async () => {
-    const line = await thinkOfLine($, { pet: PET.id, character: personality.character, said, ...seen })
-    if (line === null || spokeAt !== now || (await loadSettings($)).isAsleep) return
+    const line = await thinkOfLine($, { pet: pet.id, character: personality.character, nature: pet.nature, isHobbyOn: isOnHobby(Math.random()), said, ...seen })
+    const { isAsleep, isHidden } = await loadSettings($)
+    if (line === null || spokeAt !== now || isAsleep || isHidden) return
     await (line === undefined ? sayWritten($, personality, occasion, about, now) : open($, line, true))
   }
   // The session may end while the pet still thinks; then there is nobody to tell.

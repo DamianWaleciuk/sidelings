@@ -1,4 +1,5 @@
 import type { Mood } from '../../../types'
+import type { Nature } from './nature'
 import type { PersonalityName } from '../../personalities'
 
 /** Rows of one character per dot: a palette key, or `.` for a empty dot. */
@@ -16,6 +17,19 @@ export type Step = { grid: Grid; ms: number; x?: number }
 /** Steps played in a loop; the first one is also the still picture for reduced motion. */
 export type Animation = readonly [Step, ...Step[]]
 
+/** Stars: 1 is common, 5 the rarest. */
+export type Rarity = 1 | 2 | 3 | 4 | 5
+
+/** A food, drawn DISH_SIZE by DISH_SIZE dots in colours of its own. */
+export type Dish = { id: string; palette: Palette; grid: Grid }
+export const DISH_SIZE = 12
+/** What a creature eats, from a bite to a feast. */
+export type Menu = readonly [Dish, Dish, Dish, Dish]
+
+export const IDLE_ACTS = ['breathe', 'look', 'stretch', 'signature'] as const
+/** What every creature does when there is nothing to do. `signature` is its own and no other's. */
+export type IdleAct = (typeof IDLE_ACTS)[number]
+
 export type Creature = {
   id: string
   personality: PersonalityName
@@ -24,6 +38,18 @@ export type Creature = {
   height: number
   palette: CreaturePalette
   animations: Readonly<Record<Mood, Animation>>
+  acts: Readonly<Record<IdleAct, Animation>>
+  /** Ways to idle: its acts in different orders, the first one being `animations.idle`. */
+  idles: readonly Animation[]
+  /** One stride each way, `x` counting forward in dots. */
+  stride: Readonly<Record<'left' | 'right', Animation>>
+  /** Its own foods, which look like no other creature's. */
+  menu: Menu
+  /** One emoji of what it eats, for the button that feeds it. */
+  foodIcon: string
+  /** The rarer, the less likely it is to hatch. */
+  rarity: Rarity
+  nature: Nature
 }
 
 export const EMPTY = '.'

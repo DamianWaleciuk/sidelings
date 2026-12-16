@@ -56,3 +56,7 @@ export function paint(grid: Grid, palette: Palette): Run[][] {
   }
   return lines
 }
+
+/** The same drawing with every dot a square of `scale` by `scale` dots. */
+export const enlarge = (grid: Grid, scale: number): Grid =>
+  scale === 1 ? grid : grid.flatMap(row => Array.from({ length: scale }, () => row.replace(/./g, dot => dot.repeat(scale))))

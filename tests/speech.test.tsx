@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { fillLine, pickLine } from '../src/pet/line'
+import { quietOf } from '../src/pet/nature'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { PERSONALITIES } from '../src/personalities'
 import { OCCASIONS, TOPICS } from '../src/personalities/personality'
@@ -129,7 +130,11 @@ test('unasked, the rabbit speaks once and then keeps quiet for a while', async (
   await $.tool.call({ tool: 'Bash', command: 'false' })
   expect(await ui.find({ key: 'bubble' })).toBeUndefined()
 
-  await clock.advance(60_000)
+  // A pet of few words is quiet for longer than the minute of a full bowl.
+  await clock.advance(60_000 * quietOf(rabbit.nature) - 1)
+  await $.tool.call({ tool: 'Bash', command: 'false' })
+  expect(await ui.find({ key: 'bubble' })).toBeUndefined()
+  await clock.advance(1)
   await $.tool.call({ tool: 'Bash', command: 'false' })
   expect(await ui.find({ key: 'bubble' })).toBeDefined()
   await ui.unmount()
@@ -147,8 +152,8 @@ test('the rabbit jokes about what the prompt is about', async ($, on) => {
   await $.prompt.submit(typed('napraw logowanie'))
   expect(PERSONALITIES.lazy.topics.login).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
 
-  // The same topic again, once the quiet minute is over: no second joke about it yet.
-  await clock.advance(61_000)
+  // The same topic again, once it would speak again: no second joke about it yet.
+  await clock.advance(60_000 * quietOf(rabbit.nature) + 1_000)
   await $.prompt.submit(typed('logowanie dalej leży'))
   expect(await ui.find({ key: 'bubble' })).toBeUndefined()
   await ui.unmount()

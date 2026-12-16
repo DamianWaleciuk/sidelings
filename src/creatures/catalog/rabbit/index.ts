@@ -1,4 +1,47 @@
 import { createCreature } from '../../model/recipe'
+import type { HalfRows } from '../../model/recipe'
+import { MENU } from './menu'
+
+/** An ear hanging down beside the face. */
+const EAR_DOWN: HalfRows = {
+  0: '..........',
+  1: '..........',
+  2: '..........',
+  3: '..........',
+  4: '..........',
+  5: '..........',
+  6: '..........',
+  7: '..........',
+  8: '..........',
+  9: '.......OOO',
+  10: '..OOOOO...',
+  11: '.O.O......',
+  12: 'O..O......',
+  13: 'O..O......',
+  14: 'O..O......',
+  15: 'O..O......',
+  16: 'O..OPP...N',
+  17: 'O..O......',
+  18: '.OOO......',
+}
+
+const PAW_HIGH: HalfRows = {
+  ...EAR_DOWN,
+  15: 'O.OO......',
+  16: 'OO..OO...N',
+  17: 'O.....O...',
+  18: '.O...O....',
+  19: '..OOO.....',
+}
+
+const PAW_LOW: HalfRows = {
+  ...EAR_DOWN,
+  16: 'O..O.....N',
+  17: 'O.OOO.....',
+  18: 'OO...O....',
+  19: '..O..O....',
+  20: '..OOO.....',
+}
 
 export default createCreature({
   id: 'rabbit',
@@ -35,6 +78,28 @@ export default createCreature({
     '...OOOOOOO',
   ],
   eye: { x: 6, y: 12 },
+  mouthRow: 17,
+  gait: 'hop',
+  menu: MENU,
+  foodIcon: '🥕',
+  rarity: 1,
+  nature: {
+    stats: { debugger: 25, motivation: 30, roastMaster: 50, talker: 25, energy: 10, courage: 70 },
+    likes: 'longTurn', // time for a nap
+    dislikes: 'rush',
+    hobby: 'rating places to nap',
+    favourite: 'cake',
+  },
+  // Pulls an ear down and washes it.
+  signature: [
+    { left: EAR_DOWN, ms: 500 },
+    { left: PAW_LOW, eyes: 'closed', ms: 260 },
+    { left: PAW_HIGH, eyes: 'closed', ms: 260 },
+    { left: PAW_LOW, eyes: 'closed', ms: 260 },
+    { left: PAW_HIGH, eyes: 'closed', ms: 260 },
+    { left: PAW_LOW, eyes: 'closed', ms: 260 },
+    { left: EAR_DOWN, ms: 400 },
+  ],
   squashRow: 20,
   twitch: {
     0: '..........',
@@ -46,25 +111,5 @@ export default createCreature({
     6: '.....O.O..',
     7: '.....O..O.',
   },
-  sad: {
-    0: '..........',
-    1: '..........',
-    2: '..........',
-    3: '..........',
-    4: '..........',
-    5: '..........',
-    6: '..........',
-    7: '..........',
-    8: '..........',
-    9: '.......OOO',
-    10: '..OOOOO...',
-    11: '.O.O......',
-    12: 'O..O......',
-    13: 'O..O......',
-    14: 'O..O......',
-    15: 'O..O......',
-    16: 'O..OPP...N',
-    17: 'O..O......',
-    18: '.OOO......',
-  },
+  sad: EAR_DOWN,
 })

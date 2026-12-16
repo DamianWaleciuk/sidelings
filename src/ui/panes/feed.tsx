@@ -1,9 +1,10 @@
 import type { Elements, RenderElement } from 'claude-code'
 
+import type { Creature } from '../../creatures/model/creature'
 import { describeBowl, isHungry } from '../../food/bowl'
 import type { Bowl } from '../../food/bowl'
 import { showDollars, showTokens, worthOf } from '../../food/costs'
-import { FOODS } from '../../food/foods'
+import { foodsOf } from '../../food/foods'
 import { drawGrid } from '../grid'
 
 export const FEED_PANE = 'feed'
@@ -19,16 +20,16 @@ export type FeedActions = {
 }
 
 /** The menu: what there is to eat, what it costs, and what is in the bowl. */
-export function drawFeedPane(parts: Parts, pet: string, bowl: Bowl, { feed, take, close }: FeedActions): RenderElement {
+export function drawFeedPane(parts: Parts, pet: Creature, bowl: Bowl, { feed, take, close }: FeedActions): RenderElement {
   const { Box, Text, Button } = parts
   return (
     <Box flexDirection="column" rowGap={1}>
       <Box flexDirection="column">
-        <Text bold>{`Feed your ${pet}`}</Text>
+        <Text bold>{`Feed your ${pet.id}`}</Text>
         <Text>{describeBowl(bowl)}</Text>
       </Box>
       <Box flexDirection="row" flexWrap="wrap" columnGap={2} rowGap={1}>
-        {FOODS.map(({ id, tokens, palette, grid }, index) => {
+        {foodsOf(pet).map(({ id, tokens, palette, grid }, index) => {
           const { remarks, dollars } = worthOf(tokens, bowl.days)
           const price = `~${showDollars(dollars)}`
           return (

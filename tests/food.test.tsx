@@ -1,8 +1,8 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-import { EMPTY } from '../src/creatures/model/creature'
+import rabbit from '../src/creatures/catalog/rabbit'
 import { addToDay, dayOf, paceOf, showDollars, totalOf, worthOf } from '../src/food/costs'
-import { FOODS, parseTokens } from '../src/food/foods'
+import { foodsOf, parseTokens } from '../src/food/foods'
 
 const PANE = {
   plugin: 'sidelings',
@@ -14,16 +14,10 @@ const PANE = {
 const command = (args: string) =>
   ({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } }) as const
 
-test('every food is drawn 12 by 12 dots, in its own colours', () => {
-  for (const { grid, palette } of FOODS) {
-    expect([grid.length, ...grid.map(row => row.length)]).toEqual(Array(13).fill(12))
-    expect([...grid.join('')].filter(key => key !== EMPTY && !(key in palette))).toEqual([])
-  }
-})
-
 test('an amount is read as a person would write it', () => {
-  expect(['50000', '50,000', '50k', '1.5m', 'Carrot'].map(parseTokens)).toEqual([50_000, 50_000, 50_000, 1_500_000, 10_000])
-  expect(['', '0', '-5', '1,5m', 'stone', '5 k'].map(parseTokens)).toEqual(Array(6).fill(undefined))
+  const read = (text: string) => parseTokens(text, foodsOf(rabbit))
+  expect(['50000', '50,000', '50k', '1.5m', 'Carrot'].map(read)).toEqual([50_000, 50_000, 50_000, 1_500_000, 10_000])
+  expect(['', '0', '-5', '1,5m', 'stone', '5 k'].map(read)).toEqual(Array(6).fill(undefined))
 })
 
 test('the emptier the bowl, the rarer the remarks', () => {

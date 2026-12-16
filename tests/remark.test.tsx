@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { createWatcher } from '../src/pet/awareness/watcher'
+import rabbit from '../src/creatures/catalog/rabbit'
 import { BITE } from '../src/food/bowl'
 import { PERSONALITIES, personalityOf } from '../src/personalities'
 import { buildQuestion, readReply } from '../src/pet/question'
@@ -18,12 +19,16 @@ const command = (args: string) =>
   ({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } }) as const
 const usage = { input_tokens: 700, output_tokens: 20, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }
 const FED = { bowl: { tokens: 1_000_000, days: {} } }
+/** Nowhere to place the card, so that the stats come as text. */
+const NO_ROOM = { value: { isPlaced: false, reason: 'no room' } } as const
 const answer = (text: string) => ({ value: { isAnswered: true, text, usage } }) as const
 
 test('a question holds the character, the prompt, the events and the earlier lines', () => {
   const { system, prompt } = buildQuestion({
     pet: 'rabbit',
     character: 'A grumpy pirate.',
+    nature: rabbit.nature,
+    isHobbyOn: false,
     moment: 'error',
     work: { prompt: 'fix the login', events: ['edited login.ts', 'a step failed'] },
     said: ['Arr.'],
@@ -61,6 +66,7 @@ test('the watcher tells of the work without commands, paths or a whole long prom
 test('a fed pet says what the model answers, in the character described', async ($, on) => {
   mock.clock(on)
   mock.store(on, { bowl: { tokens: 100_000, days: {} } })
+  on('ui.open', () => NO_ROOM)
   const asked: Array<{ system?: string; prompt: string }> = []
   on('model.complete', (_, e) => {
     asked.push(e)
@@ -151,6 +157,7 @@ for (const [reason, left] of [
     mock.clock(on)
     mock.store(on, FED)
     on('model.complete', () => ({ value: { isAnswered: false, reason, usage } }) as const)
+    on('ui.open', () => NO_ROOM)
     on('prompt.submit', (_, e) => ({ text: e.text }))
     const ui = await $.ui.mount(CELL)
     await $.prompt.submit(typed('fix the login'))

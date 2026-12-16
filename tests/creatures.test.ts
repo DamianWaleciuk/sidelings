@@ -3,13 +3,19 @@ import { expect, test } from 'claude-code/testing'
 import { EMPTY } from '../src/creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH, paint } from '../src/creatures/model/paint'
 import { CREATURES } from '../src/creatures/catalog'
+import { STRIDE } from '../src/creatures/model/gait'
+import { createIdler } from '../src/creatures/model/idle'
+import { DISH_SIZE, IDLE_ACTS } from '../src/creatures/model/creature'
+import type { Animation } from '../src/creatures/model/creature'
+
+const posesOf = (animation: Animation) => new Set(animation.map(({ grid }) => grid.join('\n')))
 
 for (const [id, creature] of Object.entries(CREATURES)) {
   test(`${id} is drawn in whole cells, every frame its size, in its own colours`, () => {
     expect(creature.id).toBe(id)
     expect([creature.width % CELL_WIDTH, creature.height % CELL_HEIGHT]).toEqual([0, 0])
 
-    const faults = Object.entries(creature.animations).flatMap(([mood, animation]) =>
+    const faults = Object.entries({ ...creature.animations, ...creature.acts, ...creature.stride }).flatMap(([mood, animation]) =>
       animation.flatMap(({ grid }, index) => {
         const where = `${mood} ${index}`
         const rows = grid.length === creature.height ? [] : [`${where}: ${grid.length} rows`]
@@ -24,7 +30,60 @@ for (const [id, creature] of Object.entries(CREATURES)) {
     )
     expect(faults).toEqual([])
   })
+
+  test(`${id} keeps the rules of every creature`, () => {
+    const { acts, animations, idles, stride } = creature
+
+    // An act of its own: poses that nothing else it does has.
+    const common = new Set([...posesOf(acts.breathe), ...posesOf(acts.look), ...posesOf(acts.stretch)])
+    expect([...posesOf(acts.signature)].filter(pose => !common.has(pose)).length).toBeGreaterThan(0)
+    for (const idle of idles) {
+      const seen = posesOf(idle)
+      for (const act of IDLE_ACTS) expect([...posesOf(acts[act])].every(pose => seen.has(pose))).toBe(true)
+    }
+
+    // Bored, it makes a face that idling does not have.
+    const idling = posesOf(animations.idle)
+    expect([...posesOf(animations.bored)].some(pose => idling.has(pose))).toBe(false)
+
+    // One emoji, as the button has the room for no more.
+    expect(creature.foodIcon).toMatch(/^\p{Extended_Pictographic}\uFE0F?$/u)
+
+    const { stats, likes, dislikes, hobby, favourite } = creature.nature
+    expect(Object.values(stats).every(percent => Number.isInteger(percent) && percent >= 0 && percent <= 100)).toBe(true)
+    expect([1, 2, 3, 4, 5]).toContain(creature.rarity)
+    expect(likes).not.toBe(dislikes)
+    // It goes into a sentence, and a line of the settings.
+    expect(hobby).toMatch(/^[a-z][^.]{3,55}$/)
+    expect(creature.menu.map(({ id }) => id)).toContain(favourite)
+
+    // It gets somewhere, with its eyes on the way.
+    expect([stride.left.at(-1)?.x, stride.right.at(-1)?.x]).toEqual([STRIDE, STRIDE])
+    expect(stride.left[0].grid).not.toEqual(stride.right[0].grid)
+  })
 }
+
+test('every food is drawn in full, in its own colours, and no two look the same', () => {
+  const menus = Object.entries(CREATURES).flatMap(([id, { menu }]) => menu.map(dish => ({ ...dish, of: id })))
+  const seen = new Map<string, string>()
+  const faults = menus.flatMap(({ of, id, grid, palette }) => {
+    const name = `${of}: ${id}`
+    const drawing = grid.map(row => row.replace(/[^.]/g, '#')).join('\n')
+    const twin = seen.get(drawing)
+    seen.set(drawing, name)
+    const isWhole = grid.length === DISH_SIZE && grid.every(row => row.length === DISH_SIZE)
+    const unknown = [...grid.join('')].filter(key => key !== EMPTY && !(key in palette))
+    return [
+      ...(isWhole ? [] : [`${name} is not ${DISH_SIZE} by ${DISH_SIZE}`]),
+      ...(unknown.length === 0 ? [] : [`${name} has no colour for ${unknown[0]}`]),
+      ...(twin === undefined ? [] : [`${name} looks like ${twin}`]),
+      // Its name is typed after `/sidelings feed`.
+      ...(/^[a-z]+(-[a-z]+)*$/.test(id) ? [] : [`${name} is not a name like honey-cake`]),
+    ]
+  })
+  expect(faults).toEqual([])
+  for (const { menu } of Object.values(CREATURES)) expect(new Set(menu.map(({ id }) => id)).size).toBe(menu.length)
+})
 
 test('a block of 2 by 4 dots becomes one braille character', () => {
   const palette = { A: '#111111', B: '#222222' }
@@ -32,4 +91,22 @@ test('a block of 2 by 4 dots becomes one braille character', () => {
   expect(paint(['A...BB', 'A...BB', 'A...BB', 'A...BA'], palette)).toEqual([
     [{ text: '⡇', color: '#111111' }, { text: ' ' }, { text: '⣿', color: '#222222' }],
   ])
+})
+
+test('idling goes through all four acts in an order that changes, the same for the same seed', () => {
+  const [creature] = Object.values(CREATURES)
+  if (!creature) throw new Error('no creatures')
+  const actsOf = (seed: number) => {
+    const next = createIdler(creature, seed)
+    return Array.from({ length: 8 }, () => {
+      const [, ...steps] = next()
+      return IDLE_ACTS.find(act => creature.acts[act][0] === steps[0])
+    })
+  }
+  const orders = [1, 2, 3, 4].map(actsOf)
+  for (const order of orders) {
+    expect([new Set(order.slice(0, 4)).size, new Set(order.slice(4)).size]).toEqual([4, 4])
+  }
+  expect(new Set(orders.map(order => order.join())).size).toBeGreaterThan(1)
+  expect(actsOf(1)).toEqual(orders[0])
 })

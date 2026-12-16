@@ -3,12 +3,12 @@ import { expect, mock, test } from 'claude-code/testing'
 import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { stepAtTime } from '../src/creatures/model/animation'
-import { FOODS } from '../src/food/foods'
+import { foodsOf } from '../src/food/foods'
 import { PERSONALITIES } from '../src/personalities'
 import { drawBubble, roomForBubble } from '../src/ui/panel/bubble'
 import { toSvg } from '../src/ui/panel/svg'
 import { createWalk } from '../src/ui/panel/walk'
-import { createStroll } from '../src/ui/panel/stroll'
+import { REDRAW_MS, createStroll, pieceAt } from '../src/ui/panel/stroll'
 import type { Mood } from '../types'
 
 /** What 80 columns leave for the stroll, in dots. */
@@ -21,7 +21,7 @@ const BAND = {
 
 const walk = createWalk(rabbit, TRACK)
 const HOME = TRACK - rabbit.width
-const strolling = (startMs = 0) => toSvg(walk, rabbit.palette, { width: TRACK, startMs })
+const strolling = (ms = 0) => toSvg(pieceAt(walk, ms), rabbit.palette, { width: TRACK, isOnce: true, still: walk[0] })
 const standing = (mood: Mood, x: number) => {
   const [first, ...rest] = rabbit.animations[mood]
   return toSvg([{ ...first, x }, ...rest.map(step => ({ ...step, x }))], rabbit.palette, { width: TRACK })
@@ -29,14 +29,33 @@ const standing = (mood: Mood, x: number) => {
 
 test('a stroll is stopped where it got to, and goes on from there', () => {
   const stroll = createStroll()
-  expect(stroll.go(walk, 1_000)).toBe(0)
-  expect(stroll.go(walk, 9_000)).toBe(0)
+  expect(stroll.go(walk, 1_000)).toEqual(pieceAt(walk, 0))
+  expect(stroll.go(walk, 9_000)).toEqual(pieceAt(walk, 8_000))
   const place = stroll.stop(walk, 11_000)
   expect(place).toBe(stepAtTime(walk, 10_000).x)
   expect(place).toBeLessThan(HOME)
   // Time spent standing does not count.
   expect(stroll.stop(walk, 60_000)).toBe(place)
-  expect(stroll.go(walk, 90_000)).toBe(10_000)
+  expect(stroll.go(walk, 90_000)).toEqual(pieceAt(walk, 10_000))
+})
+
+test('a piece of a walk shows what the whole would, over its end too', () => {
+  const length = walk.reduce((sum, { ms }) => sum + ms, 0)
+  for (const from of [0, 1, 8_765, length - 1, length + 500]) {
+    const piece = pieceAt(walk, from)
+    for (const ms of [0, 1_234, REDRAW_MS, 9_999]) {
+      const { grid, x } = stepAtTime(walk, from + ms)
+      expect(stepAtTime(piece, ms)).toMatchObject({ grid, x })
+    }
+  }
+})
+
+test('a picture played once ends on its last step', () => {
+  const svg = toSvg([{ grid: ['A.'], ms: 100 }, { grid: ['.A'], ms: 100, x: 2 }], { A: '#111111' }, { isOnce: true, still: { grid: ['AA'], ms: 1, x: 5 } })
+  expect(svg).toContain('200ms step-end forwards')
+  expect(svg).toContain('@keyframes m{0%{transform:translate(0px)}50%{transform:translate(2px)}100%{transform:translate(2px)}}')
+  expect(svg).toContain('#m{animation-name:m;transform:translate(5px)}')
+  expect(svg).toContain('<g class="p" id="p0"><path fill="#111111" d="M0 0h2v1h-2z"/></g>')
 })
 
 test('a drawing becomes a picture with each pose once, shown and moved in its turns', () => {
@@ -100,8 +119,12 @@ test('in VS Code the pet strolls above the prompt, with buttons beside it', asyn
   await ui.press({ key: 'settings', link: { href: 'https://settings.invalid' } })
   expect(opened).toEqual(['feed', 'settings'])
 
+  // Drawn again and again from where it is, as the editor may have played the picture from its start.
+  await clock.advance(REDRAW_MS)
+  expect(await source()).toBe(strolling(REDRAW_MS))
+
   // Hungry as it is, it tells how to feed it, and stands where it got to until the bubble is gone.
-  await clock.advance(11_000)
+  await clock.advance(11_000 - REDRAW_MS)
   const place = stepAtTime(walk, 11_000).x ?? 0
   expect(place).toBeLessThan(HOME)
   await ui.press({ key: 'pet-0', link: { href: 'https://pet.invalid' } })
@@ -130,7 +153,7 @@ test('in VS Code the menu shows a picture of every food, as a button there has o
   const props = { title: 'Feed', isFocused: true, bodyColumns: 80, placement: 'inline', scroll: { offset: 0, bodyRows: 13 }, view: {} } as const
   const ui = await $.ui.mount({ plugin: 'sidelings', component: 'Pane', requestId: 'feed', props, surface: 'vscode' })
   const pictures = (await ui.findAll({ type: 'Svg' })).map(({ props: { source } }) => source)
-  expect(pictures).toEqual(FOODS.map(({ grid, palette }) => toSvg([{ grid, ms: 1000 }], palette)))
+  expect(pictures).toEqual(foodsOf(rabbit).map(({ grid, palette }) => toSvg([{ grid, ms: 1000 }], palette)))
   await ui.unmount()
 })
 

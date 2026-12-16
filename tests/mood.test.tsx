@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { paint } from '../src/creatures/model/paint'
+import { sadMsOf } from '../src/pet/nature'
 import rabbit from '../src/creatures/catalog/rabbit'
 import type { Grid } from '../src/creatures/model/creature'
 import type { Mood } from '../types'
@@ -41,11 +42,71 @@ test('a failed tool makes the rabbit sad, then it settles', async ($, on) => {
   await $.tool.call({ tool: 'Bash', command: 'false' })
   expect(await shown(ui)).toBe(frame('sad', 0))
 
-  await clock.advance(4_000)
+  await clock.advance(sadMsOf(rabbit.nature))
   expect(await shown(ui)).toBe(frame('idle', 0))
 
-  await clock.advance(3 * 60_000)
+  await clock.advance(60_000)
+  expect(await shown(ui)).toBe(frame('bored', 0))
+  await clock.advance(2 * 60_000)
   expect(await shown(ui)).toBe(frame('sleep', 0))
+  await ui.unmount()
+})
+
+test('with nobody looking the rabbit is bored, and glad when the person is back after a while', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  await ui.setWindowFocused(false)
+  expect(await shown(ui)).toBe(frame('bored', 0))
+
+  // A glance away is not worth a greeting.
+  await ui.advance(5_000)
+  await ui.setWindowFocused(true)
+  await ui.advance(40)
+  expect(await shown(ui)).toBe(frame('idle', 0))
+
+  await ui.setWindowFocused(false)
+  await ui.advance(30_000)
+  await ui.setWindowFocused(true)
+  await ui.advance(40)
+  expect(await shown(ui)).toBe(frame('happy', 0))
+  await clock.advance(4_000)
+  expect(await shown(ui)).toBe(frame('idle', 0))
+  await ui.unmount()
+})
+
+test('the rabbit chews when fed', async ($, on) => {
+  mock.clock(on)
+  mock.store(on)
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  await $.command.run({ command: 'sidelings', args: 'feed 50k', origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } })
+  expect(await shown(ui)).toBe(frame('eat', 0))
+  await ui.unmount()
+})
+
+test('the favourite dish makes the rabbit happy after it has eaten', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  await $.command.run({ command: 'sidelings', args: `feed ${rabbit.nature.favourite}`, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } })
+  expect(await shown(ui)).toBe(frame('eat', 0))
+  await clock.advance(4_000)
+  expect(await shown(ui)).toBe(frame('happy', 0))
+  await clock.advance(4_000)
+  expect(await shown(ui)).toBe(frame('idle', 0))
+  await ui.unmount()
+})
+
+test('the rabbit grumbles at work it dislikes, also once the turn has started', async ($, on) => {
+  mock.clock(on)
+  mock.store(on)
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('turn.start', (_, e) => ({ turnId: e.turnId }))
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, isWorking: true } })
+  await $.prompt.submit({ text: 'quickly, this is urgent', wait: false, origin: { kind: 'composer' } })
+  expect(await shown(ui)).toBe(frame('grumpy', 0))
+  await $.turn.start({ text: 'quickly, this is urgent', turnId: 'turn' })
+  expect(await shown(ui)).toBe(frame('grumpy', 0))
   await ui.unmount()
 })
 

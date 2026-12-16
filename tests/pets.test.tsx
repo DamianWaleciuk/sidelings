@@ -1,0 +1,100 @@
+import { expect, mock, test } from 'claude-code/testing'
+
+import { CREATURES } from '../src/creatures/catalog'
+
+const PANE = {
+  plugin: 'sidelings',
+  component: 'Pane',
+  requestId: 'pets',
+  props: { title: 'Pets', isFocused: true, bodyColumns: 100, placement: 'full', scroll: { offset: 0, bodyRows: 40 }, view: {} },
+} as const
+const BESIDE = {
+  plugin: 'sidelings',
+  component: 'BesidePrompt',
+  surface: 'terminal',
+  props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} },
+} as const
+const BAND = {
+  plugin: 'sidelings',
+  component: 'AbovePrompt',
+  surface: 'vscode',
+  props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 20, bodyColumns: 80, scroll: { offset: 0, bodyRows: 20 }, view: {} },
+} as const
+const PETS = Object.fromEntries(Object.keys(CREATURES).map((id, index) => [id, Date.UTC(2026, 11, 1 + index, 12)]))
+const command = (args: string) =>
+  ({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } }) as const
+
+for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
+  test(`every creature can be chosen from the list, or none, on ${surface}`, async ($, on) => {
+    mock.clock(on)
+    mock.store(on, { pets: PETS })
+    on('ui.close', () => ({ value: undefined }))
+    on('ui.panes', () => ({ value: [] }))
+    const toasts: string[] = []
+    on('ui.toast', (_, e) => {
+      toasts.push(String(e.text))
+      return { value: undefined }
+    })
+    const ui = await $.ui.mount({ ...PANE, surface })
+    const label = async (key: string) => String((await ui.find({ key }))?.props.label)
+    expect(await label('pet-rabbit')).toBe('✓ chosen')
+    for (const id of Object.keys(CREATURES)) {
+      await ui.press({ key: `pet-${id}` })
+      expect(await label(`pet-${id}`)).toBe('✓ chosen')
+    }
+    await ui.press({ key: 'hide' })
+    expect(await label('hide')).toBe("✓ Don't show a sideling")
+    expect(await label('pet-rabbit')).toBe('choose')
+    // Nothing is left to click, so the way back is told.
+    expect(toasts.join()).toContain('/sidelings pets')
+    await ui.unmount()
+  })
+}
+
+test('a hidden pet is nowhere, says nothing and asks no model, until one is chosen again', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { pets: PETS, bowl: { tokens: 1_000_000, days: {} } })
+  let calls = 0
+  on('model.complete', () => {
+    calls += 1
+    return { deny: 'not in this test' }
+  })
+  on('tool.call', () => ({ result: 'boom', isError: true }))
+  const beside = await $.ui.mount(BESIDE)
+  const band = await $.ui.mount(BAND)
+  expect((await $.command.run(command('pets hide')))?.text).toContain('/sidelings pets')
+  expect(await beside.find({ type: 'Client' })).toBeUndefined()
+  expect(await band.find({ type: 'Svg' })).toBeUndefined()
+  await $.tool.call({ tool: 'Bash', command: 'false' })
+  expect(calls).toBe(0)
+
+  expect((await $.command.run(command('pets dragonfly')))?.text).toContain('You have no dragonfly')
+  expect((await $.command.run(command('pets rabbit')))?.text).toBe('Your rabbit is here.')
+  expect(await beside.find({ key: 'pet' })).toBeDefined()
+  expect(await beside.find({ key: 'bubble' })).toBeDefined()
+  expect(await band.find({ key: 'pets' })).toBeDefined()
+  await beside.unmount()
+  await band.unmount()
+})
+
+test('the creatures are met as the session starts, and keep the day they were met', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('command.register', () => ({ value: { command: 'sidelings' } }))
+  const start = () => $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })
+  const told = async () => {
+    const ui = await $.ui.mount({ ...PANE, requestId: 'stats', surface: 'terminal' })
+    const label = await ui.find({ type: 'Text', text: 'Yours since' })
+    const day = (await ui.findAll({ type: 'Text', text: /^\d+ \w+ \d{4}$/ }))[0]?.text
+    await ui.unmount()
+    return label && day
+  }
+  expect(await told()).toBeUndefined()
+  await start()
+  const day = await told()
+  expect(day).toMatch(/^\d+ \w{3,4} \d{4}$/)
+  await clock.advance(3 * 24 * 60 * 60_000)
+  await start()
+  expect(await told()).toBe(day)
+})

@@ -1,41 +1,50 @@
-/** Renders a creature as the mod draws it: npm run preview -- <id>. Writes .preview/<id>.png and <id>.gif. */
+/**
+ * Renders creatures as the mod draws them: npm run preview [-- <id>].
+ * Writes .preview/<id>.png with every pose, <id>.gif with every animation and <id>-food.png with its menu.
+ * Without an id it does all of them and opens a page that shows them.
+ */
+import { spawn } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import gifenc from 'gifenc'
 import { PNG } from 'pngjs'
 
-import { stepAt } from '../src/creatures/model/animation'
-import { EMPTY } from '../src/creatures/model/creature'
-import type { Animation, Creature, Grid } from '../src/creatures/model/creature'
+import { stepAtTime } from '../src/creatures/model/animation'
+import { DISH_SIZE, EMPTY } from '../src/creatures/model/creature'
+import type { Animation, Creature, Grid, Palette } from '../src/creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH, DOT_BITS, BRAILLE_BASE, paint } from '../src/creatures/model/paint'
 import { CREATURES } from '../src/creatures/catalog'
 
-const DOT = 8
+/** Dots between one pet and the next. */
 const GAP = 4
-const FRAME_MS = 80
 const LENGTH_MS = 9_000
+/** A GIF counts time in hundredths of a second, and players slow down what is shorter than two. */
+const MIN_FRAME_MS = 20
 const BACKGROUND = '#1e1e26'
 const TEXT = '#f0f0f5'
 
-type Picture = { width: number; height: number; data: Uint8Array }
+const POSES = { dot: 8, columns: 8 }
+const GIF = { dot: 4, columns: 5 }
 
+/** What a picture is drawn of. */
+type Drawn = Pick<Creature, 'width' | 'height'> & { palette: Palette }
+type Picture = { width: number; height: number; /** A number of a colour for each pixel. */ pixels: Uint8Array }
+
+/** The colours of a creature's pictures; the background is the first. */
+const coloursOf = ({ palette }: Drawn) => [...new Set([BACKGROUND, ...Object.values(palette)])]
 const rgb = (color: string) => [1, 3, 5].map(at => parseInt((color === 'text' ? TEXT : color).slice(at, at + 2), 16))
 
-/** Draws grids side by side from the characters the mod would print, cell colours included. */
-function draw({ width, height, palette }: Creature, grids: readonly Grid[]): Picture {
-  const picture = {
-    width: (grids.length * (width + GAP) + GAP) * DOT,
-    height: (height + 2) * DOT,
-  }
-  const data = new Uint8Array(picture.width * picture.height * 4)
-  const put = (px: number, py: number, color: readonly number[]) => data.set([...color, 255], (py * picture.width + px) * 4)
-
-  const background = rgb(BACKGROUND)
-  for (let at = 0; at < data.length; at += 4) data.set([...background, 255], at)
+/** Draws grids in rows from the characters the mod would print, cell colours included. */
+function draw(creature: Drawn, grids: readonly Grid[], { dot, columns }: typeof GIF): Picture {
+  const colours = coloursOf(creature)
+  const tile = { width: creature.width + GAP, height: creature.height + GAP }
+  const width = (Math.min(columns, grids.length) * tile.width + GAP) * dot
+  const height = (Math.ceil(grids.length / columns) * tile.height + GAP) * dot
+  const pixels = new Uint8Array(width * height)
 
   grids.forEach((grid, index) =>
-    paint(grid, palette).forEach((runs, line) => {
+    paint(grid, creature.palette).forEach((runs, line) => {
       let column = 0
       for (const { text, color } of runs) {
         for (const character of text) {
@@ -43,9 +52,9 @@ function draw({ width, height, palette }: Creature, grids: readonly Grid[]): Pic
           DOT_BITS.forEach((row, dy) =>
             row.forEach((bit, dx) => {
               if ((bits & bit) === 0 || color === undefined) return
-              const left = (GAP + index * (width + GAP) + column * CELL_WIDTH + dx) * DOT
-              const top = (1 + line * CELL_HEIGHT + dy) * DOT
-              for (let y = 1; y < DOT - 1; y += 1) for (let x = 1; x < DOT - 1; x += 1) put(left + x, top + y, rgb(color))
+              const left = (GAP + (index % columns) * tile.width + column * CELL_WIDTH + dx) * dot
+              const top = (GAP + Math.floor(index / columns) * tile.height + line * CELL_HEIGHT + dy) * dot
+              for (let y = top; y < top + dot - 1; y += 1) pixels.fill(colours.indexOf(color), y * width + left, y * width + left + dot - 1)
             }),
           )
           column += 1
@@ -53,20 +62,63 @@ function draw({ width, height, palette }: Creature, grids: readonly Grid[]): Pic
       }
     }),
   )
-  return { ...picture, data }
+  return { width, height, pixels }
 }
 
-function gridAt(animation: Animation, ms: number): Grid {
-  let left = ms
-  for (let index = 0; ; index += 1) {
-    const step = stepAt(animation, index)
-    if (left < step.ms) return step.grid
-    left -= step.ms
+function toPng(creature: Drawn, { width, height, pixels }: Picture): Uint8Array {
+  const colours = coloursOf(creature).map(rgb)
+  const png = new PNG({ width, height })
+  pixels.forEach((colour, at) => png.data.set([...(colours[colour] ?? []), 255], at * 4))
+  return PNG.sync.write(png)
+}
+
+/** The dishes side by side. Each has colours of its own, so their keys are made different first. */
+function drawMenu(menu: Creature['menu']): Uint8Array {
+  const keyOf = (index: number, key: string) => (key === EMPTY ? EMPTY : String.fromCharCode(key.charCodeAt(0) + (index + 1) * 256))
+  const palette = Object.fromEntries(menu.flatMap((dish, index) => Object.entries(dish.palette).map(([key, colour]) => [keyOf(index, key), colour])))
+  const grids = menu.map(({ grid }, index) => grid.map(row => [...row].map(key => keyOf(index, key)).join('')))
+  const drawn = { width: DISH_SIZE, height: DISH_SIZE, palette }
+  return toPng(drawn, draw(drawn, grids, POSES))
+}
+
+/** A frame for each change of any of the animations, holding only the pixels that changed. */
+function toGif(creature: Creature, animations: readonly Animation[]): Uint8Array {
+  const palette = coloursOf(creature).map(rgb)
+  const unchanged = palette.length
+  const gif = gifenc.GIFEncoder()
+
+  const gridsAt = (ms: number) => animations.map(animation => stepAtTime(animation, ms).grid)
+  let before: { grids: Grid[]; pixels?: Uint8Array } = { grids: [] }
+  let frame: { pixels: Uint8Array; width: number; height: number; since: number } | undefined
+  const write = (until: number) => {
+    if (!frame) return
+    const { pixels, width, height, since } = frame
+    const isFirst = since === 0
+    gif.writeFrame(pixels, width, height, {
+      delay: until - since,
+      ...(isFirst ? { palette: [...palette, [0, 0, 0]], repeat: 0 } : {}),
+      transparent: !isFirst,
+      transparentIndex: unchanged,
+      dispose: 1,
+    })
   }
+
+  for (let ms = 0; ms < LENGTH_MS; ms += MIN_FRAME_MS) {
+    const grids = gridsAt(ms)
+    if (grids.every((grid, index) => grid === before.grids[index])) continue
+    write(ms)
+    const { pixels, width, height } = draw(creature, grids, GIF)
+    const old = before.pixels
+    frame = { pixels: old ? pixels.map((colour, at) => (colour === old[at] ? unchanged : colour)) : pixels, width, height, since: ms }
+    before = { grids, pixels }
+  }
+  write(LENGTH_MS)
+  gif.finish()
+  return gif.bytes()
 }
 
 /** Characters where an eye or a tear meets another colour: one of the two is drawn in the wrong one. */
-function clashesIn(animations: Creature['animations']): string[] {
+function clashesIn(animations: Record<string, Animation>): string[] {
   const found = new Set<string>()
   for (const [mood, animation] of Object.entries(animations)) {
     animation.forEach(({ grid }, step) => {
@@ -82,29 +134,54 @@ function clashesIn(animations: Creature['animations']): string[] {
   return [...found]
 }
 
-const id = process.argv[2] ?? ''
-const creature = CREATURES[id]
-if (!creature) throw new Error(`No creature "${id}". There are: ${Object.keys(CREATURES).join(', ')}`)
+const PREVIEW_DIR = join(import.meta.dirname, '..', '.preview')
 
-const folder = join(import.meta.dirname, '..', '.preview')
-mkdirSync(folder, { recursive: true })
-const animations = Object.values(creature.animations)
+/** Writes the pictures of a creature and answers what its GIF shows, in order. */
+function preview(id: string, creature: Creature): string[] {
+  // The acts of idling are shown one by one, not in the order they happen to come; the pet is in bed the same with the lamp just out.
+  const { idle: _, lightsOut: __, ...moods } = creature.animations
+  const shown: Record<string, Animation> = { ...creature.acts, ...moods, strideLeft: creature.stride.left, strideRight: creature.stride.right }
+  const animations = Object.values(shown)
+  const poses = [...new Map(animations.flat().map(({ grid }) => [grid.join(), grid])).values()]
 
-const poses = [...new Map(animations.flat().map(({ grid }) => [grid.join(), grid])).values()]
-const sheet = draw(creature, poses)
-const png = new PNG({ width: sheet.width, height: sheet.height })
-png.data.set(sheet.data)
-writeFileSync(join(folder, `${id}.png`), PNG.sync.write(png))
+  writeFileSync(join(PREVIEW_DIR, `${id}.png`), toPng(creature, draw(creature, poses, POSES)))
+  writeFileSync(join(PREVIEW_DIR, `${id}.gif`), toGif(creature, animations))
 
-const { GIFEncoder, quantize, applyPalette } = gifenc
-const gif = GIFEncoder()
-for (let ms = 0; ms < LENGTH_MS; ms += FRAME_MS) {
-  const { width, height, data } = draw(creature, animations.map(animation => gridAt(animation, ms)))
-  const palette = quantize(data, 16)
-  gif.writeFrame(applyPalette(data, palette), width, height, { palette, delay: FRAME_MS })
+  writeFileSync(join(PREVIEW_DIR, `${id}-food.png`), drawMenu(creature.menu))
+
+  console.log(`.preview/${id}.png, ${id}.gif, ${id}-food.png`)
+  for (const clash of clashesIn(shown)) console.log(`colour clash, ${clash}`)
+  return Object.keys(shown)
 }
-gif.finish()
-writeFileSync(join(folder, `${id}.gif`), gif.bytes())
 
-console.log(`.preview/${id}.png: ${poses.length} poses; .preview/${id}.gif: ${Object.keys(creature.animations).join(', ')}`)
-for (const clash of clashesIn(creature.animations)) console.log(`colour clash, ${clash}`)
+/** A page with the GIF of every creature and the names of what it does. */
+function drawPage(creatures: readonly { id: string; rarity: number; names: readonly string[] }[]): string {
+  const figures = creatures.map(({ id, rarity, names }) => {
+    const cells = names.map(name => `<span>${name}</span>`).join('')
+    return `<figure><h2>${id} ${'★'.repeat(rarity)}</h2><img src="${id}.gif" alt="${id}"><figcaption>${cells}</figcaption><img src="${id}-food.png" alt="food of ${id}"></figure>`
+  })
+  return `<!doctype html><meta charset="utf-8"><title>Sidelings</title><style>
+body{margin:2rem;background:${BACKGROUND};color:${TEXT};font:14px system-ui;display:flex;flex-wrap:wrap;gap:3rem}
+figure{margin:0}figcaption{display:grid;grid-template-columns:repeat(${GIF.columns},1fr);gap:.2rem 1rem;opacity:.7}
+</style>${figures.join('')}`
+}
+
+function openInBrowser(path: string): void {
+  const openers: Partial<Record<NodeJS.Platform, string>> = { win32: 'explorer.exe', darwin: 'open' }
+  const opening = spawn(openers[process.platform] ?? 'xdg-open', [path], { detached: true, stdio: 'ignore' })
+  opening.on('error', () => console.log('Open it in a browser.'))
+  opening.unref()
+}
+
+mkdirSync(PREVIEW_DIR, { recursive: true })
+const id = process.argv[2]
+if (id === undefined) {
+  const page = join(PREVIEW_DIR, 'index.html')
+  writeFileSync(page, drawPage(Object.entries(CREATURES).map(([name, creature]) => ({ id: name, rarity: creature.rarity, names: preview(name, creature) }))))
+  console.log('All of them: .preview/index.html')
+  openInBrowser(page)
+} else {
+  const creature = CREATURES[id]
+  if (!creature) throw new Error(`No creature "${id}". There are: ${Object.keys(CREATURES).join(', ')}`)
+  preview(id, creature)
+}

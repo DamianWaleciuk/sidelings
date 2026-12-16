@@ -3,16 +3,21 @@ import type { EngineInterface, Timer } from 'claude-code'
 
 import type { Act, Mood } from '../../types'
 import { loadSettings, saveSettings } from '../settings'
+import { currentPet } from './collection'
+import { isReachingOut, reachingOutOf, sadMsOf } from './nature'
 import { hush, say } from './speech'
 
 const REACTION_MS = 4_000
-const NAP_AFTER_MS = 3 * 60_000
+/** With nothing happening it is bored first, and then takes a nap. */
+const BORED_AFTER_MS = 60_000
+const NAP_AFTER_MS = 2 * 60_000
 /** How long the lamp is lit, and then dark, on the way to bed. */
 const LAMP_MS = 1_800
 
 const act = atom({ plugin: 'sidelings', key: 'act' } as const, { mood: 'idle', id: 0 } as Act)
 
 let settling: Timer | undefined
+let isReacting = false
 
 /** What the pet is doing; read while drawing, it redraws on a change. */
 export async function currentAct($: EngineInterface): Promise<Act> {
@@ -28,20 +33,35 @@ async function nap($: EngineInterface): Promise<void> {
   await say($, 'sleep')
 }
 
-/** Back to idling, and to a nap when nothing happens for a while; in bed, it stays there. */
-export async function rest($: EngineInterface): Promise<void> {
-  settling?.cancel()
-  if ((await loadSettings($)).isAsleep) return show($, 'bed')
-  await show($, 'idle')
+async function getBored($: EngineInterface): Promise<void> {
+  await show($, 'bored')
   settling = $.clock.after(NAP_AFTER_MS, () => void nap($))
+  const { nature } = await currentPet($)
+  if (isReachingOut(nature, Math.random())) await say($, reachingOutOf(nature))
 }
 
-/** Plays a mood for a moment, then rests. Nothing moves a pet that is in bed. */
-export async function react($: EngineInterface, mood: Mood): Promise<void> {
+/** Back to idling, and to boredom and a nap when nothing happens for a while; in bed, it stays there. */
+export async function rest($: EngineInterface): Promise<void> {
+  settling?.cancel()
+  isReacting = false
+  if ((await loadSettings($)).isAsleep) return show($, 'bed')
+  await show($, 'idle')
+  settling = $.clock.after(BORED_AFTER_MS, () => void getBored($))
+}
+
+/** Has a pet that was bored or napping idle again, but lets it finish what it plays. */
+export async function stir($: EngineInterface): Promise<void> {
+  if (!isReacting) await rest($)
+}
+
+/** Plays a mood for a moment, and `then` another, then rests. Nothing moves a pet that is in bed. */
+export async function react($: EngineInterface, mood: Mood, then?: Mood): Promise<void> {
   if ((await loadSettings($)).isAsleep) return
   settling?.cancel()
+  isReacting = true
   await show($, mood)
-  settling = $.clock.after(REACTION_MS, () => void rest($))
+  const ms = mood === 'sad' ? sadMsOf((await currentPet($)).nature) : REACTION_MS
+  settling = $.clock.after(ms, () => void (then === undefined ? rest($) : react($, then)))
 }
 
 async function lightsOut($: EngineInterface): Promise<void> {

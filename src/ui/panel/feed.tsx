@@ -1,9 +1,10 @@
 import type { Elements, RenderElement } from 'claude-code'
 
+import type { Creature } from '../../creatures/model/creature'
 import { describeBowl, isHungry } from '../../food/bowl'
 import type { Bowl } from '../../food/bowl'
 import { showDollars, showTokens, worthOf } from '../../food/costs'
-import { FOODS } from '../../food/foods'
+import { foodsOf } from '../../food/foods'
 import type { FeedActions } from '../panes/feed'
 import { label } from './label'
 import { toSvg } from './svg'
@@ -14,15 +15,15 @@ const PICTURE = 36
 const CARD_COLUMNS = 18
 
 /** The menu for the VS Code panel, which draws no more of a button than its words: a card for each food, with its button at the foot. */
-export function drawFeedCards({ Box, Text, Button, Svg }: Elements['vscode'], pet: string, bowl: Bowl, { feed, take, close }: FeedActions): RenderElement {
+export function drawFeedCards({ Box, Text, Button, Svg }: Elements['vscode'], pet: Creature, bowl: Bowl, { feed, take, close }: FeedActions): RenderElement {
   return (
     <Box flexDirection="column" rowGap={0.6}>
       <Box flexDirection="column">
-        <Text bold>{`Feed your ${pet}`}</Text>
+        <Text bold>{`Feed your ${pet.id}`}</Text>
         <Text>{describeBowl(bowl)}</Text>
       </Box>
       <Box flexDirection="row" flexWrap="wrap" alignItems="stretch" columnGap={1.5} rowGap={0.5}>
-        {FOODS.map(({ id, tokens, palette, grid }) => {
+        {foodsOf(pet).map(({ id, tokens, palette, grid }) => {
           const { remarks, dollars } = worthOf(tokens, bowl.days)
           return (
             <Box flexDirection="column" flexShrink={0} width={CARD_COLUMNS} borderStyle="round" paddingX={1} paddingY={0.4} rowGap={0.4}>

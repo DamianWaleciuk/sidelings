@@ -1,11 +1,22 @@
 import { EMPTY } from './creature'
+import { GAITS } from './gait'
+import { createIdler } from './idle'
+import { slownessOf } from './nature'
 import { CELL_HEIGHT } from './paint'
-import type { Animation, Creature, CreaturePalette, Grid, Palette } from './creature'
+import type { Animation, Creature, CreaturePalette, Grid, Menu, Palette, Rarity, Step } from './creature'
+import type { GaitName } from './gait'
+import type { Nature } from './nature'
 import type { Mood } from '../../../types'
 import type { PersonalityName } from '../../personalities'
 
 /** Rows to replace in a drawing, by row number. */
 export type HalfRows = Readonly<Record<number, string>>
+
+/** Where the eyes look or how they are shut. `bored` ones are half shut. */
+export type Gaze = 'open' | 'closed' | 'smiling' | 'left' | 'right' | 'boredLeft' | 'boredRight'
+
+/** A pose of a creature's own: what changes on each side, both as LEFT halves. */
+export type OwnPose = { left?: HalfRows; right?: HalfRows; eyes?: Gaze; ms: number }
 
 /**
  * All an artist supplies. Drawings are LEFT HALVES, mirrored by the builder,
@@ -15,13 +26,27 @@ export type Recipe = {
   id: string
   /** Whose lines it speaks, from src/personalities. */
   personality: PersonalityName
-  /** Colours of the drawing's keys. `O` (outline) also colours the bubble; `E` (eyes), `T` (tear) and `B` (blanket) have defaults. */
+  /** Colours of the drawing's keys. `O` (outline) also colours the bubble; `E` (eyes), `T` (tear), `M` (mouth) and `B` (blanket) have defaults. */
   palette: CreaturePalette
   /** The left half, sitting. Its number of rows is a multiple of 4. */
   half: Grid
   /** Top left dot of the left eye, which is 2 by 2 dots. */
   eye: { x: number; y: number }
-  /** The row left out to breathe out, best in the belly. */
+  /** The row right under the nose. The mouth takes three rows from here, best all in one character row. */
+  mouthRow: number
+  /** How it gets about. */
+  gait: GaitName
+  /** Its own foods, from a bite to a feast; no other creature may have the same drawing. */
+  menu: Menu
+  /** One emoji of what it eats, for the button that feeds it. */
+  foodIcon: string
+  /** Stars: 1 is common, 5 the rarest. */
+  rarity: Rarity
+  /** Who it is: its stats, tastes and hobby. */
+  nature: Nature
+  /** What only this creature does when idle, such as washing an ear. */
+  signature: readonly [OwnPose, OwnPose, ...OwnPose[]]
+  /** The row left out to breathe out, and repeated to stretch, best in the belly. */
   squashRow: number
   /** Rows that change when sad, on both sides. */
   sad?: HalfRows
@@ -29,12 +54,16 @@ export type Recipe = {
   twitch?: HalfRows
 }
 
-const FACE: Palette = { E: 'text', T: '#5cc8ff', B: '#6f8fdc' }
+const FACE: Palette = { E: 'text', T: '#5cc8ff', M: '#f08fa9', B: '#6f8fdc' }
 /** Dots the pet rises when it hops: one whole character row, so colours stay in their cells. */
 const HOP = CELL_HEIGHT
 
 /** Rows of the blanket: whole character rows, so that its colour stays off the face. */
 const BLANKET_ROWS = CELL_HEIGHT * 2
+
+/** How many orders of its idle acts a creature has, and how many acts each is long: all of them, twice. */
+const IDLES = 5
+const IDLE_LENGTH = 8
 
 type Dot = readonly [x: number, y: number]
 
@@ -60,7 +89,7 @@ function createBlanket(width: number): Grid {
 }
 
 /** Builds every frame and animation of a creature from its recipe. */
-export function createCreature({ id, personality, palette, half, eye, squashRow, sad, twitch }: Recipe): Creature {
+export function createCreature({ id, personality, palette, half, eye, mouthRow, gait, menu, foodIcon, rarity, nature, signature, squashRow, sad, twitch }: Recipe): Creature {
   const width = (half[0]?.length ?? 0) * 2
   const height = half.length + HOP
   const blank = EMPTY.repeat(width)
@@ -71,20 +100,33 @@ export function createCreature({ id, personality, palette, half, eye, squashRow,
 
   const { x, y } = eye
   const open = both(square(x, y))
-  const eyes = {
+  const lids = both([[x - 1, y], [x, y], [x + 1, y]])
+  const eyes: Record<Gaze, readonly Dot[]> = {
     open,
     closed: both([[x - 1, y + 1], [x, y + 1], [x + 1, y + 1]]),
     smiling: both([[x, y], [x + 1, y], [x - 1, y + 1], [x + 2, y + 1]]),
     left: open.map(([ex, ey]): Dot => [ex - 1, ey]),
     right: open.map(([ex, ey]): Dot => [ex + 1, ey]),
+    boredLeft: [...lids, [x - 1, y + 1], [x, y + 1], [width - 2 - x, y + 1], [width - 1 - x, y + 1]],
+    boredRight: [...lids, [x, y + 1], [x + 1, y + 1], [width - 1 - x, y + 1], [width - x, y + 1]],
+  }
+  // Open, the mouth is a ring closed at the top by the nose.
+  const middle = width / 2 - 1
+  const mouths = {
+    open: both([[middle - 1, mouthRow], [middle - 1, mouthRow + 1], [middle, mouthRow + 2]]),
+    flat: both([[middle, mouthRow + 1], [middle - 1, mouthRow + 1]]),
   }
 
   const sitting = join(half, half)
   const twitching = join(edit(half, twitch), half)
   const drooping = join(edit(half, sad), edit(half, sad))
-  const look = (body: Grid, gaze: keyof typeof eyes) => stamp(body, eyes[gaze], 'E')
+  const look = (body: Grid, gaze: Gaze) => stamp(body, eyes[gaze], 'E')
+
+  const speak = (gaze: Gaze, mouth: keyof typeof mouths) => stamp(look(sitting, gaze), mouths[mouth], 'M')
 
   const squash = (body: Grid) => body.filter((_, row) => row !== squashRow)
+  // Taller by the row of characters left for the hop, so colours stay in their cells.
+  const stretch = (body: Grid) => body.flatMap((row, at) => (at === squashRow ? Array<string>(HOP + 1).fill(row) : [row]))
   const place = (body: Grid, lift = 0): Grid => [
     ...Array<string>(height - body.length - lift).fill(blank),
     ...body,
@@ -112,18 +154,75 @@ export function createCreature({ id, personality, palette, half, eye, squashRow,
     { grid: [blank, ...tucked.slice(0, -1), ...blanket], ms: 1400 },
   ]
 
-  const animations: Record<Mood, Animation> = {
-    idle: [
-      { grid: sit, ms: 1600 },
+  const acts: Creature['acts'] = {
+    breathe: [
+      { grid: sit, ms: 600 },
       { grid: breathe, ms: 700 },
       { grid: sit, ms: 1400 },
       { grid: blink, ms: 160 },
-      { grid: sit, ms: 1200 },
-      { grid: breathe, ms: 700 },
       { grid: sit, ms: 900 },
+      { grid: breathe, ms: 700 },
+    ],
+    look: [
+      { grid: lookLeft, ms: 900 },
+      { grid: blink, ms: 160 },
+      { grid: lookRight, ms: 1100 },
+      { grid: sit, ms: 500 },
       { grid: perk, ms: 220 },
       { grid: sit, ms: 160 },
       { grid: perk, ms: 220 },
+    ],
+    stretch: [
+      { grid: place(squash(look(sitting, 'closed'))), ms: 400 },
+      { grid: place(stretch(look(sitting, 'closed'))), ms: 1100 },
+      { grid: place(squash(look(sitting, 'closed'))), ms: 220 },
+    ],
+    signature: signature.map(({ left, right, eyes: gaze = 'open', ms }) => ({
+      grid: place(look(join(edit(half, left), edit(half, right)), gaze)),
+      ms,
+    })) as [Step, ...Step[]],
+  }
+  const idles = Array.from({ length: IDLES }, (_, seed): Animation => {
+    const next = createIdler({ acts, nature }, seed)
+    return [...next(), ...Array.from({ length: IDLE_LENGTH - 1 }, next).flat()] as [Step, ...Step[]]
+  })
+
+  const stride = (gaze: 'left' | 'right'): Animation => {
+    const body = look(sitting, gaze)
+    const [first, ...rest] = GAITS[gait]({ sit: place(body), squashed: place(squash(body)), lifted: place(body, HOP) })
+    const slow = <T extends Step>(step: T): T => ({ ...step, ms: Math.round(step.ms * slownessOf(nature)) })
+    return [slow(first), ...rest.map(slow)]
+  }
+
+  const bored = place(speak('closed', 'flat'))
+  const chew = place(speak('smiling', 'open'))
+  const swallow = place(speak('smiling', 'flat'))
+
+  const animations: Record<Mood, Animation> = {
+    idle: idles[0] ?? acts.breathe,
+    // Nobody is looking, or nothing happens: -_-
+    bored: [
+      { grid: bored, ms: 2600 },
+      { grid: place(speak('boredLeft', 'flat')), ms: 1300 },
+      { grid: bored, ms: 1500 },
+      { grid: place(speak('boredRight', 'flat')), ms: 1300 },
+      { grid: bored, ms: 1700 },
+      { grid: place(speak('closed', 'open')), ms: 1200 },
+    ],
+    // It looks away from what it does not like.
+    grumpy: [
+      { grid: place(speak('boredLeft', 'flat')), ms: 1200 },
+      { grid: bored, ms: 500 },
+      { grid: place(speak('boredRight', 'flat')), ms: 900 },
+      { grid: bored, ms: 500 },
+    ],
+    eat: [
+      { grid: chew, ms: 200 },
+      { grid: swallow, ms: 160 },
+      { grid: chew, ms: 200 },
+      { grid: swallow, ms: 160 },
+      { grid: chew, ms: 200 },
+      { grid: place(squash(smile)), ms: 260 },
     ],
     work: [
       { grid: lookLeft, ms: 700 },
@@ -158,5 +257,5 @@ export function createCreature({ id, personality, palette, half, eye, squashRow,
     bed,
   }
 
-  return { id, personality, width, height, palette: { ...FACE, ...palette }, animations }
+  return { id, personality, width, height, palette: { ...FACE, ...palette }, animations, acts, idles, stride: { left: stride('left'), right: stride('right') }, menu, foodIcon, rarity, nature }
 }

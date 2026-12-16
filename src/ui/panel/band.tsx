@@ -24,7 +24,7 @@ const BUTTON_COLUMNS = 14
 const ICON_COLUMNS = 3
 const GAPS = 2
 
-export type BandActions = Record<'feed' | 'pet' | 'sleep' | 'wake' | 'settings' | 'hush', () => Promise<unknown>>
+export type BandActions = Record<'feed' | 'stats' | 'pets' | 'pet' | 'sleep' | 'wake' | 'settings' | 'hush', () => Promise<unknown>>
 export type BandProps = {
   pet: Creature
   mood: Mood
@@ -65,8 +65,10 @@ export function drawPetBand(elements: Elements['vscode'], band: BandProps): Rend
   const walk = createWalk(pet, track)
 
   const isStrolling = bubble === null && (mood === 'idle' || mood === 'work')
-  const startMs = isStrolling ? stroll.go(walk, now) : 0
   const x = isStrolling ? 0 : stroll.stop(walk, now)
+  const picture = isStrolling
+    ? toSvg(stroll.go(walk, now), pet.palette, { width: track, isOnce: true, still: walk[0] })
+    : toSvg(shift(pet.animations[mood], x), pet.palette, { width: track })
 
   const speech = bubble === null ? undefined : drawBubble(bubble.text, { trackWidth, middle: (x + pet.width / 2) * DOT, outline: pet.palette.O })
   const lamp = LAMPS[mood]
@@ -84,12 +86,17 @@ export function drawPetBand(elements: Elements['vscode'], band: BandProps): Rend
       <Box flexDirection="column" justifyContent="space-between" flexShrink={1} flexGrow={1} minWidth={BUTTON_COLUMNS}>
         <Box flexDirection="row" flexWrap="wrap" columnGap={1} rowGap={0.15}>
           {/* Solid only when it is the thing to do; the rest are light outlines. */}
-          <Button key="feed" label={label('🥕', 'Feed')} dimColor={!isEmpty} variant={isEmpty ? 'primary' : 'secondary'} onPress={actions.feed} />
+          <Button key="feed" label={label(pet.foodIcon, 'Feed')} dimColor={!isEmpty} variant={isEmpty ? 'primary' : 'secondary'} onPress={actions.feed} />
           {mood === 'bed' ? (
             <Button key="wake" label={label('☀️', 'Wake')} dimColor onPress={actions.wake} />
           ) : (
             <Button key="sleep" label={label('🌙', 'Sleep')} dimColor onPress={actions.sleep} />
           )}
+          {/* On a line of its own, under the first two. */}
+          <Box width="100%" flexDirection="row" flexWrap="wrap" columnGap={1} rowGap={0.15}>
+            <Button key="stats" label={label('📊', 'Stats')} dimColor onPress={actions.stats} />
+            <Button key="pets" label={label('🐾', 'Pets')} dimColor onPress={actions.pets} />
+          </Box>
         </Box>
         <Text dimColor>{isEmpty ? 'The bowl is empty' : `${showTokens(bowl.tokens)} tokens in the bowl`}</Text>
       </Box>
@@ -97,7 +104,7 @@ export function drawPetBand(elements: Elements['vscode'], band: BandProps): Rend
         <Svg source={drawAbove()} alt={bubble?.text ?? (lamp ? 'a lamp' : '')} width={trackWidth} height={roomRows * DOT} />
         {speech && drawClickArea(elements, { key: 'close', left: speech.left, width: speech.width, height: speech.height, onPress: actions.hush })}
         <Svg
-          source={toSvg(isStrolling ? walk : shift(pet.animations[mood], x), pet.palette, { width: track, startMs })}
+          source={picture}
           alt={`${pet.id}, ${isStrolling ? 'strolling' : mood}`}
           width={trackWidth}
           height={pet.height * DOT}

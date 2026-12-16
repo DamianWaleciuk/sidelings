@@ -2,9 +2,11 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+import { DISH_SIZE, EMPTY } from '../src/creatures/model/creature'
 import { CREATURES_DIR, writeRegistry } from './registry'
 
 const starter = (id: string) => `import { createCreature } from '../../model/recipe'
+import { MENU } from './menu'
 
 export default createCreature({
   id: '${id}',
@@ -34,8 +36,49 @@ export default createCreature({
     '...OOOOOOO',
   ],
   eye: { x: 6, y: 4 },
+  mouthRow: 9, // right under the nose
+  gait: 'hop',
+  menu: MENU,
+  foodIcon: '🍽️', // one emoji of what it eats
+  rarity: 1, // stars: 1 is common, 5 the rarest
+  // Who it is. Stats are percentages; likes and dislikes are topics from src/personalities/personality.ts.
+  nature: {
+    stats: { debugger: 50, motivation: 50, roastMaster: 50, talker: 50, energy: 50, courage: 50 },
+    likes: 'thanks',
+    dislikes: 'testsFailed',
+    hobby: 'collecting semicolons',
+    favourite: 'feast',
+  },
+  // What only this creature does when idle: rows that change on either side, drawn as left halves.
+  signature: [
+    { eyes: 'left', ms: 400 },
+    { eyes: 'closed', left: { 8: '..O.PP.P.N' }, ms: 600 },
+  ],
   squashRow: 12,
 })
+`
+
+/** A ball this wide, to be drawn over. */
+function ball(size: number): string[] {
+  const middle = (DISH_SIZE - 1) / 2
+  const isIn = (x: number, y: number) => Math.hypot(x - middle, y - middle) < size / 2
+  return Array.from({ length: DISH_SIZE }, (_, y) => Array.from({ length: DISH_SIZE }, (_, x) => (isIn(x, y) ? 'F' : EMPTY)).join(''))
+}
+
+const dish = (name: string, size: number) => `  {
+    id: '${name}',
+    palette: { F: '#ff9f43' },
+    grid: [
+${ball(size).map(row => `      '${row}',`).join('\n')}
+    ],
+  },
+`
+
+const starterMenu = () => `import type { Menu } from '../../model/creature'
+
+/** From a bite to a feast. Draw what only this creature eats, and name it. */
+export const MENU: Menu = [
+${[dish('bite', 4), dish('snack', 7), dish('meal', 9), dish('feast', 12)].join('')}]
 `
 
 const id = process.argv[2]
@@ -45,6 +88,7 @@ if (id !== undefined) {
   if (existsSync(folder)) throw new Error(`${folder} is there already`)
   mkdirSync(folder)
   writeFileSync(join(folder, 'index.ts'), starter(id))
+  writeFileSync(join(folder, 'menu.ts'), starterMenu())
 }
 writeRegistry()
-console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts, then: npm run preview -- ${id}`)
+console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts and its food in menu.ts, then: npm run preview -- ${id}`)

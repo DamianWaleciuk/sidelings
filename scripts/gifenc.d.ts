@@ -1,14 +1,20 @@
 declare module 'gifenc' {
-  type Palette = number[][]
+  type FrameOptions = {
+    /** Needed for the first frame; the rest share it. */
+    palette?: number[][]
+    delay: number
+    /** 0 is for ever. */
+    repeat?: number
+    transparent?: boolean
+    transparentIndex?: number
+    /** What becomes of the frame after it: 1 leaves it under the next. */
+    dispose?: number
+  }
   type Encoder = {
-    writeFrame(index: Uint8Array, width: number, height: number, options: { palette: Palette; delay: number }): void
+    writeFrame(index: Uint8Array, width: number, height: number, options: FrameOptions): void
     finish(): void
     bytes(): Uint8Array
   }
-  const gifenc: {
-    GIFEncoder(): Encoder
-    quantize(data: Uint8Array, maxColors: number): Palette
-    applyPalette(data: Uint8Array, palette: Palette): Uint8Array
-  }
+  const gifenc: { GIFEncoder(): Encoder }
   export default gifenc
 }
