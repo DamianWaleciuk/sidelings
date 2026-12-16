@@ -8,7 +8,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 - `npm run new -- <id>`: adds `src/creatures/catalog/<id>/` from a starter drawing and rebuilds the registry. Run it with no id after deleting a creature.
 - `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose) and `.gif` (every animation), and lists colour clashes.
 - `npm run check`: types, `claude plugin validate`, `claude plugin test`. Run it before calling anything done.
-- Try it live: `claude --plugin-dir .`, then `/sidelings pl | en | mute | unmute | happy | sad | work | sleep | idle`.
+- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | sleep | wake | personality <name or description> | happy | sad | work | idle`.
 
 `npm run check` needs `.claude-plugin/types/`, which Claude Code writes the first time it loads the mod with `--plugin-dir`.
 
@@ -16,9 +16,12 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 
 Feature first: a folder in `src/` per feature, holding its logic and its drawing together. No domain/data/presentation layers; the features are too small for them.
 
-- `hooks/`: the entry. `register.tsx` wires Claude Code events to the features and places the drawings; `command.ts` answers `/sidelings`.
+- `hooks/`: the entry. `register.tsx` wires Claude Code events to the features and places the drawings; `command.ts` answers `/sidelings`; `feed-pane.tsx` draws the menu.
 - `src/creatures/`: what a pet looks like. `model/` is plain logic (`recipe.ts` builds all frames and animations, `paint.ts` turns dots into characters), `catalog/` has a folder per creature and a generated `index.ts`.
-- `src/personalities/`: the lines, one file per personality, typed so that no language or occasion can be missing.
+- `src/personalities/`: a folder per personality: its character in a sentence, for the model, and its written lines. Occasions are required; topics may be left out.
+- `src/awareness/`: what the work is about (words of a prompt, shell commands, error streaks, the same file again), by plain rules. No `$`, nothing stored.
+- `src/food/`: what there is to eat (`foods.ts`), the bowl shared by all sessions with a tally per day (`bowl.ts`, in `$.store`), and what tokens are worth (`costs.ts`, which holds the prices of Haiku).
+- `src/wit/`: the pet's own words: what Haiku is asked (`ask.ts`) and the call, paid from the bowl (`wit.ts`).
 - `src/mood/`: what the pet does, and `Pet.tsx`, which plays it.
 - `src/speech/`: what the pet says, and `Bubble.tsx`.
 - `src/settings/`: what is remembered between sessions, in `$.store`.
@@ -27,7 +30,7 @@ Feature first: a folder in `src/` per feature, holding its logic and its drawing
 
 Rules:
 
-- Imports go one way: `hooks` > `mood` > `speech` > `settings`, `creatures` > `personalities`. A feature never imports from `hooks`.
+- Imports go one way: `hooks` > `mood` > `speech` > `wit` > `food` > `settings`, `creatures`, `awareness` > `personalities`. A feature never imports from `hooks`.
 - Logic that needs no `$` goes in a file of its own, with a test. Only code that must touches `$`.
 - Functions that take `$` must be top-level declarations, and each `$.state` value is declared and read in the file that owns it: `validate` refuses the rest.
 - The `.tsx` files in `src/` run on the drawing surface, so no hook runs per frame. Clicks come back as `ui.message`.
@@ -51,11 +54,17 @@ Never write frames by hand. A recipe is the LEFT HALF of the sitting pose, the e
 ## Decided
 
 - Everything is local (`$.store`). No Supabase until there is syncing, trading or a ranking; keep storage behind its own module.
-- Lines come from written pools by personality, never from a model: no tokens spent. Polish and English, with a test that neither lacks a line.
+- The pet speaks English only. Prompts are still read in Polish too (`src/awareness/prompt.ts`).
+- Lines come from written pools by personality. A fed pet comments on the work in its own words instead, through Haiku (`$.model.complete`, on the account of the session); the pools stay as the fallback and for greetings and petting. Chosen over a model of our own: about 850 tokens a remark by estimate, so cents a month.
+- Feeding is the only switch and the only budget: the person puts tokens in the bowl, the pet spends them on remarks, and the emptier the bowl the rarer they are (1, 3, then 10 minutes). Nothing is bought: say so wherever tokens are given. Hungry, it only moves about: no remarks, no begging, no falling ill, and no XP for being fed.
+- `punish` takes tokens back. `sleep` puts the pet to bed until woken, in every session: no remarks, nothing spent.
+- No hook waits for a remark. Only the start of the prompt and short notes of events with file names are sent: never commands, output or file contents.
 - The bubble sits above the pet, flush with the right edge, in a plain round frame of the pet's outline colour. The frame is drawn in characters, so its arrow is one unbroken line with the border.
-- A bubble must never be in the way: a click on it closes it, it closes itself after 8 s, and unasked the pet speaks at most once a minute.
+- Where the model gives no answer, jokes about the work come from rules. To add one: a topic in `personality.ts`, a rule in `src/awareness/`, lines in each personality.
+- The same topic is joked about at most once in ten minutes. Never claim tests passed: a piped command exits cleanly even when they failed.
+- A bubble must never be in the way: a click on it closes it, it closes itself after 8 s, and unasked a full pet speaks at most once a minute.
 - The end of a turn is not a success: `done` lines say it is over, never that it worked.
-- Lines avoid assuming the reader's gender, which Polish makes easy to slip on.
+- Lines avoid assuming the reader's gender.
 - A cell taller than the prompt is cut, so the pet floats up from a one-row cell.
 
 ## Proposed, not confirmed by the owner
@@ -65,7 +74,9 @@ Never write frames by hand. A recipe is the LEFT HALF of the sitting pose, the e
 
 ## Next
 
-1. XP and levels, safe with several sessions writing at once (`ifVersion`).
-2. Eggs and rolling, once there are five creatures, one per rarity.
-3. Messages from other sessions.
-4. README with a recording, licence, publishing.
+1. Measure own words for real: tokens and cost a remark and a day, from the tally (`/sidelings stats`), and the estimate in `costs.ts` set by it.
+2. Lines for a hungry pet.
+3. XP and levels, safe with several sessions writing at once (`ifVersion`).
+4. Eggs and rolling, once there are five creatures, one per rarity.
+5. Messages from other sessions.
+6. README with a recording, licence, publishing.
