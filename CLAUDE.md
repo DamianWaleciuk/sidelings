@@ -68,9 +68,10 @@ Rules:
 - `punish` takes tokens back. `sleep` puts the pet to bed until woken, in every session: no remarks, nothing spent.
 - No hook waits for a remark. Only the start of the prompt and short notes of events with file names are sent: never commands, output or file contents.
 - The bubble is in a plain round frame of the pet's outline colour, drawn in characters, so its arrow is one unbroken line with the border. In the terminal it is on the left of the pet, above the prompt; in the desktop app, in a pane and in VS Code it sits above the pet, flush with the right edge.
+- The model is shown the pet's own lines in its language as a pattern, and is given one way to be funny at a time (`ANGLES` in `question.ts`). Without them it sighs about the prompt in the same way every time.
 - Where the model gives no answer, jokes about the work come from rules. To add one: a topic in `src/creatures/model/personality.ts`, a rule in `src/pet/awareness/`, lines in each creature, its name in `src/words/`.
 - The same topic is joked about at most once in ten minutes. Never claim tests passed: a piped command exits cleanly even when they failed.
-- A bubble must never be in the way: a click on it closes it, a written line closes itself after 8 s, and unasked a full pet speaks at most once a minute.
+- A bubble must never be in the way: a click on it closes it, a written line closes itself after 8 s, and unasked a full pet speaks at most once a minute. After its own words, from when they are closed, it says nothing unasked for 5 minutes, up to three times as long for one of few words: a remark at every prompt is too many. A greeting or a written line does not hold back its own words: with little in the bowl that would be for minutes after every start.
 - What the pet says in its own words stays until clicked, so that it can be read. Until then nothing takes its place and no new remark is paid for.
 - The end of a turn is not a success: `done` lines say it is over, never that it worked.
 - Lines avoid assuming the reader's gender.

@@ -22,6 +22,12 @@ export function linesFor({ lines, personality }: Pick<Creature, 'lines' | 'perso
   return language === DEFAULT_LANGUAGE ? [...own, ...personality[occasion]] : own
 }
 
+/** Lines that show the model how it talks, in the language it is to speak. */
+export const voiceOf = ({ lines }: Pick<Creature, 'lines'>, language: Language): readonly string[] => {
+  const { idle, done, error } = lines[language]
+  return [...idle, ...done, ...error]
+}
+
 /** Jokes about a topic, which are written in English only. */
 export const jokesAbout = ({ personality }: Pick<Creature, 'personality'>, language: Language, topic: Topic): readonly string[] =>
   language === DEFAULT_LANGUAGE ? (personality.topics[topic] ?? []) : []

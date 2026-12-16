@@ -3,6 +3,7 @@ import { expect, mock, test } from 'claude-code/testing'
 import { createWatcher } from '../src/pet/awareness/watcher'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { BITE } from '../src/food/bowl'
+import { quietOf } from '../src/pet/nature'
 import { buildQuestion, readReply } from '../src/pet/question'
 
 const CELL = {
@@ -30,13 +31,16 @@ test('a question holds the character, the prompt, the events and the earlier lin
     character: 'A grumpy pirate.',
     language: 'pl',
     nature: rabbit.nature,
+    voice: ['Shiver me ears.'],
+    angle: 'Demand rum.',
     moment: 'error',
     work: { prompt: 'fix the login', events: ['edited login.ts', 'a step failed'] },
     said: ['Arr.'],
   })
   expect(system).toContain('A grumpy pirate.')
   expect(system).toContain('casual Polish')
-  for (const part of ['fix the login', 'edited login.ts; a step failed', '- Arr.']) expect(prompt).toContain(part)
+  expect(system).toContain('- Shiver me ears.')
+  for (const part of ['fix the login', 'edited login.ts; a step failed', '- Arr.', 'Demand rum.']) expect(prompt).toContain(part)
 })
 
 test('a reply becomes one plain line, silence, or nothing of use', () => {
@@ -86,7 +90,31 @@ test('a fed pet says what the model answers, in its own character', async ($, on
   await ui.unmount()
 })
 
-test('its own words stay until clicked, and nothing takes their place', async ($, on) => {
+test('a greeting does not hold back its own words, however little is in the bowl', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on, { bowl: { tokens: 9_000, days: {} } })
+  let calls = 0
+  on('model.complete', () => {
+    calls += 1
+    return answer('Login again.')
+  })
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  const ui = await $.ui.mount(CELL)
+  await $.command.run(command('pet'))
+  expect(await ui.find({ key: 'bubble' })).toBeDefined()
+  await clock.advance(2_000)
+  await $.prompt.submit(typed('fix the login'))
+  expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe('Login again.')
+
+  // The next one waits as long as so few tokens ask for.
+  await ui.pointer({ type: 'down', x: 3, y: 1, button: 'left', in: 'bubble' })
+  await clock.advance(5 * 60_000)
+  await $.prompt.submit(typed('fix the login'))
+  expect(calls).toBe(1)
+  await ui.unmount()
+})
+
+test('its own words stay until clicked, nothing takes their place, and then it rests', async ($, on) => {
   const clock = mock.clock(on)
   mock.store(on, FED)
   let calls = 0
@@ -105,7 +133,12 @@ test('its own words stay until clicked, and nothing takes their place', async ($
   expect(calls).toBe(1)
 
   await ui.pointer({ type: 'down', x: 3, y: 1, button: 'left', in: 'bubble' })
+  const rest = 5 * 60_000 * quietOf(rabbit.nature)
+  await clock.advance(rest - 1)
+  await $.prompt.submit(typed('fix the login'))
   expect(await ui.find({ key: 'bubble' })).toBeUndefined()
+  expect(calls).toBe(1)
+  await clock.advance(1)
   await $.prompt.submit(typed('fix the login'))
   expect(await shown()).toBe('Remark 2.')
   await ui.unmount()
