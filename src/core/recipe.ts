@@ -1,0 +1,132 @@
+import { EMPTY } from './creature'
+import type { Animation, Creature, Grid, Palette } from './creature'
+import type { Mood } from '../../types'
+
+/** Rows to replace in a drawing, by row number. */
+export type HalfRows = Readonly<Record<number, string>>
+
+/**
+ * All an artist supplies. Drawings are LEFT HALVES, mirrored by the builder,
+ * and leave out the eyes: every expression is drawn from where the eyes are.
+ */
+export type Recipe = {
+  id: string
+  /** Colours of the drawing's keys. `E` (eyes) and `T` (tear) have defaults. */
+  palette: Palette
+  /** The left half, sitting. Its number of rows is a multiple of 4. */
+  half: Grid
+  /** Top left dot of the left eye, which is 2 by 2 dots. */
+  eye: { x: number; y: number }
+  /** The row left out to breathe out, best in the belly. */
+  squashRow: number
+  /** Rows that change when sad, on both sides. */
+  sad?: HalfRows
+  /** Rows that change when an ear, a horn or a leaf twitches, on the left side only. */
+  twitch?: HalfRows
+}
+
+const FACE: Palette = { E: 'text', T: '#5cc8ff' }
+/** Dots the pet rises when it hops: one whole character row, so colours stay in their cells. */
+const HOP = 4
+const CELL_HEIGHT = 4
+
+type Dot = readonly [x: number, y: number]
+
+const reverse = (row: string) => [...row].reverse().join('')
+const edit = (half: Grid, rows: HalfRows = {}): Grid => half.map((row, y) => rows[y] ?? row)
+const join = (left: Grid, right: Grid): Grid => left.map((row, y) => row + reverse(right[y] ?? ''))
+
+function stamp(grid: Grid, dots: readonly Dot[], key: string): Grid {
+  const rows = grid.map(row => [...row])
+  for (const [x, y] of dots) {
+    const row = rows[y]
+    if (row && x >= 0 && x < row.length) row[x] = key
+  }
+  return rows.map(row => row.join(''))
+}
+
+/** Builds every frame and animation of a creature from its recipe. */
+export function createCreature({ id, palette, half, eye, squashRow, sad, twitch }: Recipe): Creature {
+  const width = (half[0]?.length ?? 0) * 2
+  const height = half.length + HOP
+  const blank = EMPTY.repeat(width)
+
+  const mirror = ([x, y]: Dot): Dot => [width - 1 - x, y]
+  const both = (dots: readonly Dot[]) => [...dots, ...dots.map(mirror)]
+  const square = (x: number, y: number): Dot[] => [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]
+
+  const { x, y } = eye
+  const open = both(square(x, y))
+  const eyes = {
+    open,
+    closed: both([[x - 1, y + 1], [x, y + 1], [x + 1, y + 1]]),
+    smiling: both([[x, y], [x + 1, y], [x - 1, y + 1], [x + 2, y + 1]]),
+    left: open.map(([ex, ey]): Dot => [ex - 1, ey]),
+    right: open.map(([ex, ey]): Dot => [ex + 1, ey]),
+  }
+
+  const sitting = join(half, half)
+  const twitching = join(edit(half, twitch), half)
+  const drooping = join(edit(half, sad), edit(half, sad))
+  const look = (body: Grid, gaze: keyof typeof eyes) => stamp(body, eyes[gaze], 'E')
+
+  const squash = (body: Grid) => body.filter((_, row) => row !== squashRow)
+  const place = (body: Grid, lift = 0): Grid => [
+    ...Array<string>(height - body.length - lift).fill(blank),
+    ...body,
+    ...Array<string>(lift).fill(blank),
+  ]
+
+  // The tear starts in the character row under the eye: one character has one colour.
+  const tearRow = Math.ceil((y + 2) / CELL_HEIGHT) * CELL_HEIGHT
+  const tear = (row: number) => stamp(look(drooping, 'open'), [[x, row], [x + 1, row]], 'T')
+
+  const sit = place(look(sitting, 'open'))
+  const breathe = place(squash(look(sitting, 'open')))
+  const blink = place(look(sitting, 'closed'))
+  const perk = place(look(twitching, 'open'))
+  const lookLeft = place(look(sitting, 'left'))
+  const lookRight = place(look(sitting, 'right'))
+  const smile = look(sitting, 'smiling')
+  const asleep = look(twitching, 'closed')
+
+  const animations: Record<Mood, Animation> = {
+    idle: [
+      { grid: sit, ms: 1600 },
+      { grid: breathe, ms: 700 },
+      { grid: sit, ms: 1400 },
+      { grid: blink, ms: 160 },
+      { grid: sit, ms: 1200 },
+      { grid: breathe, ms: 700 },
+      { grid: sit, ms: 900 },
+      { grid: perk, ms: 220 },
+      { grid: sit, ms: 160 },
+      { grid: perk, ms: 220 },
+    ],
+    work: [
+      { grid: lookLeft, ms: 700 },
+      { grid: lookRight, ms: 700 },
+      { grid: lookLeft, ms: 700 },
+      { grid: blink, ms: 160 },
+      { grid: lookRight, ms: 700 },
+      { grid: perk, ms: 220 },
+    ],
+    happy: [
+      { grid: place(smile), ms: 240 },
+      { grid: place(squash(smile)), ms: 120 },
+      { grid: place(smile, HOP), ms: 240 },
+      { grid: place(squash(smile)), ms: 120 },
+    ],
+    sad: [
+      { grid: place(look(drooping, 'open')), ms: 700 },
+      { grid: place(tear(tearRow)), ms: 400 },
+      { grid: place(tear(tearRow + 2)), ms: 400 },
+    ],
+    sleep: [
+      { grid: place(asleep), ms: 1800 },
+      { grid: place(squash(asleep)), ms: 1400 },
+    ],
+  }
+
+  return { id, width, height, palette: { ...FACE, ...palette }, animations }
+}
