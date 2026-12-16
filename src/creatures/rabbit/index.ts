@@ -2,6 +2,7 @@ import { createCreature } from '../../core/recipe'
 
 export default createCreature({
   id: 'rabbit',
+  personality: 'lazy',
   palette: {
     O: '#a894cc', // outline
     P: '#f08fa9', // ears and cheeks

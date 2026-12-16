@@ -1,6 +1,7 @@
 import { EMPTY } from './creature'
-import type { Animation, Creature, Grid, Palette } from './creature'
+import type { Animation, Creature, CreaturePalette, Grid, Palette } from './creature'
 import type { Mood } from '../../types'
+import type { PersonalityName } from '../personalities'
 
 /** Rows to replace in a drawing, by row number. */
 export type HalfRows = Readonly<Record<number, string>>
@@ -11,8 +12,10 @@ export type HalfRows = Readonly<Record<number, string>>
  */
 export type Recipe = {
   id: string
-  /** Colours of the drawing's keys. `E` (eyes) and `T` (tear) have defaults. */
-  palette: Palette
+  /** Whose lines it speaks, from src/personalities. */
+  personality: PersonalityName
+  /** Colours of the drawing's keys. `O` (outline) and `P` (accent) also colour the bubble; `E` (eyes) and `T` (tear) have defaults. */
+  palette: CreaturePalette
   /** The left half, sitting. Its number of rows is a multiple of 4. */
   half: Grid
   /** Top left dot of the left eye, which is 2 by 2 dots. */
@@ -46,7 +49,7 @@ function stamp(grid: Grid, dots: readonly Dot[], key: string): Grid {
 }
 
 /** Builds every frame and animation of a creature from its recipe. */
-export function createCreature({ id, palette, half, eye, squashRow, sad, twitch }: Recipe): Creature {
+export function createCreature({ id, personality, palette, half, eye, squashRow, sad, twitch }: Recipe): Creature {
   const width = (half[0]?.length ?? 0) * 2
   const height = half.length + HOP
   const blank = EMPTY.repeat(width)
@@ -128,5 +131,5 @@ export function createCreature({ id, palette, half, eye, squashRow, sad, twitch 
     ],
   }
 
-  return { id, width, height, palette: { ...FACE, ...palette }, animations }
+  return { id, personality, width, height, palette: { ...FACE, ...palette }, animations }
 }

@@ -8,7 +8,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 - `npm run new -- <id>`: adds `src/creatures/<id>/` from a starter drawing and rebuilds the registry. Run it with no id after deleting a creature.
 - `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose) and `.gif` (every animation), and lists colour clashes.
 - `npm run check`: types, `claude plugin validate`, `claude plugin test`. Run it before calling anything done.
-- Try it live: `claude --plugin-dir .`, then `/sidelings happy | sad | work | sleep | idle`.
+- Try it live: `claude --plugin-dir .`, then `/sidelings pl | en | mute | unmute | happy | sad | work | sleep | idle`.
 
 `npm run check` needs `.claude-plugin/types/`, which Claude Code writes the first time it loads the mod with `--plugin-dir`.
 
@@ -17,7 +17,9 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 - `hooks/register.tsx`: wires Claude Code events to moods, and nothing else. Functions that take `$` must be top-level declarations.
 - `src/core/`: plain logic with no Claude API. `recipe.ts` builds all frames and animations, `paint.ts` turns dots into characters.
 - `src/creatures/<id>/`: one recipe per creature. `index.ts` beside them is generated.
-- `src/ui/Pet.tsx`: plays the animation on the drawing surface, so no hook runs per frame.
+- `src/personalities/`: the lines, one file per personality, typed so that no language or occasion can be missing.
+- `src/pet/`: what the pet does (`mood.ts`), says (`speech.ts`), remembers (`settings.ts`) and answers (`command.ts`). Each `$.state` value is declared and read in the file that owns it; `validate` refuses an imported atom.
+- `src/ui/`: `Pet.tsx` and `Bubble.tsx` run on the drawing surface, so no hook runs per frame. Clicks come back as `ui.message`.
 - `types/index.d.ts`: the contract for what is kept in `$.state`.
 
 ## Drawing a creature
@@ -40,6 +42,10 @@ Never write frames by hand. A recipe is the LEFT HALF of the sitting pose, the e
 
 - Everything is local (`$.store`). No Supabase until there is syncing, trading or a ranking; keep storage behind its own module.
 - Lines come from written pools by personality, never from a model: no tokens spent. Polish and English, with a test that neither lacks a line.
+- The bubble sits above the pet, flush with the right edge, in a plain round frame of the pet's outline colour. The frame is drawn in characters, so its arrow is one unbroken line with the border.
+- A bubble must never be in the way: a click on it closes it, it closes itself after 8 s, and unasked the pet speaks at most once a minute.
+- The end of a turn is not a success: `done` lines say it is over, never that it worked.
+- Lines avoid assuming the reader's gender, which Polish makes easy to slip on.
 - A cell taller than the prompt is cut, so the pet floats up from a one-row cell.
 
 ## Proposed, not confirmed by the owner
@@ -49,8 +55,7 @@ Never write frames by hand. A recipe is the LEFT HALF of the sitting pose, the e
 
 ## Next
 
-1. Speech bubbles, PL/EN lines, petting, mute.
-2. XP and levels, safe with several sessions writing at once (`ifVersion`).
-3. Eggs and rolling, once there are five creatures, one per rarity.
-4. Messages from other sessions.
-5. README with a recording, licence, publishing.
+1. XP and levels, safe with several sessions writing at once (`ifVersion`).
+2. Eggs and rolling, once there are five creatures, one per rarity.
+3. Messages from other sessions.
+4. README with a recording, licence, publishing.

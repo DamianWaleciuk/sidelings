@@ -4,6 +4,7 @@ import type { Act } from '../../types'
 import { stepAt } from '../core/animation'
 import { CELL_WIDTH, paint } from '../core/paint'
 import { CREATURES } from '../creatures'
+import type { UiMessage } from './messages'
 
 const TICK_MS = 40
 
@@ -20,6 +21,11 @@ const Pet: ClientModule<PetProps, Playing> = ({ creature, mood, id }, surface) =
   const playing = surface.state
 
   if (playing === undefined) {
+    surface.onPointer(event => {
+      const message: UiMessage = { type: 'pet' }
+      if (event.type === 'down') surface.post(message)
+    })
+
     let shown = ''
     let heldMs = 0
     surface.every(TICK_MS, () => {

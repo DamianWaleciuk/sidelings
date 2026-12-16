@@ -1,59 +1,27 @@
-import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Register, Timer } from 'claude-code'
+import type { Register } from 'claude-code'
 
 import { CELL_HEIGHT, CELL_WIDTH } from '../src/core/paint'
-import rabbit from '../src/creatures/rabbit'
+import { ARGUMENTS, runCommand } from '../src/pet/command'
+import { currentAct, react, rest } from '../src/pet/mood'
+import { PET } from '../src/pet/pet'
+import { currentBubble, hush, say } from '../src/pet/speech'
+import { layoutBubble } from '../src/ui/bubble-layout'
+import type { BubbleProps } from '../src/ui/Bubble'
+import { parseMessage } from '../src/ui/messages'
 import type { PetProps } from '../src/ui/Pet'
-import type { Act, Mood } from '../types'
 
-const REACTION_MS = 4_000
-const SLEEP_AFTER_MS = 3 * 60_000
-/** The one pet there is, until pets can be collected. */
-const PET = rabbit
 const COLUMNS = PET.width / CELL_WIDTH
 const ROWS = PET.height / CELL_HEIGHT
-const MOODS: readonly Mood[] = ['idle', 'work', 'happy', 'sad', 'sleep']
-
-const act = atom({ plugin: 'sidelings', key: 'act' } as const, { mood: 'idle', id: 0 } as Act)
-
-const isMood = (text: string): text is Mood => (MOODS as readonly string[]).includes(text)
-
-let settling: Timer | undefined
-
-async function show($: EngineInterface, mood: Mood): Promise<void> {
-  await update($, act, now => ({ mood, id: now.id + 1 }))
-}
-
-/** Back to idling, and off to sleep when nothing happens for a while. */
-async function rest($: EngineInterface): Promise<void> {
-  settling?.cancel()
-  await show($, 'idle')
-  settling = $.clock.after(SLEEP_AFTER_MS, () => void show($, 'sleep'))
-}
-
-async function react($: EngineInterface, mood: Mood): Promise<void> {
-  settling?.cancel()
-  await show($, mood)
-  settling = $.clock.after(REACTION_MS, () => void rest($))
-}
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    await $.command.register({
-      name: 'sidelings',
-      description: 'Preview a pet animation',
-      argumentHint: `[${MOODS.join(' | ')}]`,
-    })
+    await $.command.register({ name: 'sidelings', description: 'Your pet: language, bubbles, animations', argumentHint: ARGUMENTS })
     await rest($)
+    await say($, 'hello')
     return next(e)
   })
 
-  on('command.run', { command: 'sidelings' }, async ($, e) => {
-    const mood = e.args.trim()
-    if (!isMood(mood)) return { text: `Usage: /sidelings ${MOODS.join(' | ')}` }
-    await react($, mood)
-    return { text: `Playing: ${mood}` }
-  })
+  on('command.run', { command: 'sidelings' }, async ($, e) => ({ text: await runCommand($, e.args.trim()) }))
 
   on('turn.start', async ($, e, next) => {
     if (e.agentId === undefined) await rest($)
@@ -62,12 +30,28 @@ export const register: Register = on => {
 
   on('tool.call', async ($, e, next) => {
     const ran = await next(e)
-    if (ran.deny === undefined && ran.isError === true) await react($, 'sad')
+    if (ran.deny === undefined && ran.isError === true) {
+      await react($, 'sad')
+      await say($, 'error')
+    }
     return ran
   })
 
   on('turn.complete', async ($, e, next) => {
-    if (e.agentId === undefined && e.reason === 'answer') await react($, 'happy')
+    if (e.agentId === undefined && e.reason === 'answer') {
+      await react($, 'happy')
+      await say($, 'done')
+    }
+    return next(e)
+  })
+
+  on('ui.message', async ($, e, next) => {
+    const message = parseMessage(e.data)
+    if (message?.type === 'close') await hush($, message.id)
+    if (message?.type === 'pet') {
+      await react($, 'happy')
+      await say($, 'pet', { isAsked: true })
+    }
     return next(e)
   })
 
@@ -75,17 +59,29 @@ export const register: Register = on => {
     const elements = $.ui.resolve(e)
     if (!('Client' in elements) || e.props.maxColumns < COLUMNS) return next(e)
 
-    const { mood, id } = await read($, act)
-    const isResting = mood === 'idle' || mood === 'sleep'
-    const shown: PetProps = { creature: PET.id, mood: isResting && e.props.isWorking ? 'work' : mood, id }
     const { Box, Client } = elements
+    const { mood, id } = await currentAct($)
+    const isResting = mood === 'idle' || mood === 'sleep'
+    const pet: PetProps = { creature: PET.id, mood: isResting && e.props.isWorking ? 'work' : mood, id }
 
-    // A cell taller than the prompt is cut, so the pet floats up from a one-row cell.
+    const open = await currentBubble($)
+    const room = { columns: e.props.floatColumns, rows: e.props.floatRows - ROWS }
+    const layout = open === null ? undefined : layoutBubble(open.text, room)
+    const { O: outline, P: accent } = PET.palette
+    const speech: BubbleProps | undefined =
+      open !== null && layout !== undefined ? { ...layout, id: open.id, tipRight: COLUMNS / 2, outline, accent } : undefined
+
+    // A cell taller than the prompt is cut, so the pet and its bubble float up from a one-row cell.
     return (
       <Box width={COLUMNS} height={1}>
         <Box position="absolute" bottom={0} left={0}>
-          <Client key="pet" module="../src/ui/Pet.tsx" props={shown} width={COLUMNS} height={ROWS} />
+          <Client key="pet" module="../src/ui/Pet.tsx" props={pet} width={COLUMNS} height={ROWS} />
         </Box>
+        {speech && (
+          <Box position="absolute" bottom={ROWS} right={0}>
+            <Client key="bubble" module="../src/ui/Bubble.tsx" props={speech} width={speech.width} />
+          </Box>
+        )}
       </Box>
     )
   })

@@ -8,6 +8,7 @@ const starter = (id: string) => `import { createCreature } from '../../core/reci
 
 export default createCreature({
   id: '${id}',
+  personality: 'lazy',
   palette: {
     O: '#a894cc', // outline
     P: '#f08fa9', // cheeks

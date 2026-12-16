@@ -22,6 +22,7 @@ const shown = async (ui: Drawing) => (await ui.find({ type: 'Box', in: 'pet' }))
 
 test('the rabbit idles, frame after frame, on both surfaces', async ($, on) => {
   mock.clock(on)
+  mock.store(on)
   for (const surface of SURFACES) {
     const ui = await $.ui.mount({ ...CELL, surface })
     expect(await shown(ui)).toBe(frame('idle', 0))
@@ -33,6 +34,7 @@ test('the rabbit idles, frame after frame, on both surfaces', async ($, on) => {
 
 test('a failed tool makes the rabbit sad, then it settles', async ($, on) => {
   const clock = mock.clock(on)
+  mock.store(on)
   on('tool.call', () => ({ result: 'boom', isError: true }))
 
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
@@ -49,6 +51,7 @@ test('a failed tool makes the rabbit sad, then it settles', async ($, on) => {
 
 test('the rabbit works while Claude does', async ($, on) => {
   mock.clock(on)
+  mock.store(on)
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, isWorking: true } })
   expect(await shown(ui)).toBe(frame('work', 0))
   await ui.unmount()
@@ -56,6 +59,7 @@ test('the rabbit works while Claude does', async ($, on) => {
 
 test('the rabbit leaves a narrow window alone', async ($, on) => {
   mock.clock(on)
+  mock.store(on)
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, maxColumns: 6 } })
   expect(await ui.find({ type: 'Client' })).toBeUndefined()
   await ui.unmount()
