@@ -48,7 +48,7 @@ export type OnFloorProps = BesideProps & {
  */
 export const reachOf = (floatRows: number, windowRows = 0): number => Math.max(floatRows, Math.min(ROWS.float, Math.floor(windowRows * ROWS.floatShare)))
 
-export type PlaceProps = Pick<OnFloorProps, 'pet' | 'bubble' | 'floatColumns' | 'floatRows' | 'footerRows' | 'isWorking' | 'windowRows'>
+export type PlaceProps = Pick<OnFloorProps, 'pet' | 'bubble' | 'floatColumns' | 'floatRows' | 'isWorking' | 'windowRows'>
 
 export type Placed = { speech: BubbleProps; place: BoxProps }
 
@@ -58,16 +58,16 @@ const MOST_COVERED = 1
 /**
  * The bubble over the pet, its arrow on the head, as low as the rows ask for: its
  * frame may cover the top of the pet but not its face, and the arrow, drawn in two
- * characters, one row more. Like the one beside the pet, it
- * is anchored above the prompt and all that is stacked on it, so the footer does
- * not matter: it keeps its height where there is room over what is stacked, and
- * otherwise stands right over it. It never reaches over `floatRows`; where the rows do not allow
- * the arrow, as with a notice stacked on the prompt, it is left out before any text
- * is. Where the
- * window is so low that words would be cut, or that its frame would cover more
- * of the pet than `MOST_COVERED` rows, it goes beside the pet, above all that is
- * stacked on the prompt and, as far as there are rows, above the lines of a turn;
- * unless that would cut words that fit whole over the head.
+ * characters, one row more. Like the one beside the pet, it is anchored above the
+ * prompt and all that is stacked on it, so the footer does not matter: it keeps its
+ * height where there is room over what is stacked, and otherwise stands right over
+ * it. It never reaches over `floatRows`; where the rows do not allow the arrow, as
+ * with a notice stacked on the prompt, it is left out before any text is.
+ *
+ * Where the window is so low that words would be cut, or that its frame would
+ * cover more of the pet than `MOST_COVERED` rows, it goes beside the pet, above all
+ * that is stacked on the prompt and, as far as there are rows, above the lines of a
+ * turn; unless that would cut words that fit whole over the head.
  */
 export function placeBubble({ pet, bubble, floatColumns, floatRows, isWorking, windowRows }: PlaceProps): Placed | undefined {
   if (bubble === null) return undefined

@@ -250,7 +250,7 @@ test('a bubble stands over what shows of every creature, whatever its size', () 
   for (const pet of Object.values(CREATURES)) {
     for (const count of [1, 2, 3]) {
       const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
-      const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows: 8, footerRows: 1, isWorking: false, windowRows: 50 })
+      const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows: 8, isWorking: false, windowRows: 50 })
       expect(placed?.speech.lines).toHaveLength(count)
       // Over the footer and the floor, without the empty row kept for a hop.
       const shown = pet.height / 4 - 1
@@ -265,7 +265,7 @@ test('in a low window a bubble goes beside a creature rather than over its face'
   const text = `${'x'.repeat(20)} ${'x'.repeat(20)}`
   for (const pet of Object.values(CREATURES)) {
     for (const floatRows of [7, 6, 5]) {
-      const placed = placeBubble({ pet, bubble: { id: 1, text }, floatColumns: 40, floatRows, footerRows: 1, isWorking: false, windowRows: 3 * floatRows })
+      const placed = placeBubble({ pet, bubble: { id: 1, text }, floatColumns: 40, floatRows, isWorking: false, windowRows: 3 * floatRows })
       const isBeside = placed?.speech.tip === 'beside'
       // The frame stands over the arrow, if any.
       const covered = pet.height / 4 - 1 - (Number(placed?.place.bottom) + (typeof placed?.speech.tip === 'number' ? 1 : 0) + 2)
@@ -274,18 +274,16 @@ test('in a low window a bubble goes beside a creature rather than over its face'
   }
 })
 
-test('a bubble stays in the rows the host gives, over whatever is stacked on the prompt, whatever the footer', () => {
+test('a bubble stays in the rows the host gives, over whatever is stacked on the prompt', () => {
   const word = 'x'.repeat(30)
   for (const pet of Object.values(CREATURES)) {
     for (const count of [1, 2, 3]) {
       for (const floatRows of [8, 7, 6, 5, 4]) {
         const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
-        const at = (footerRows: number) => placeBubble({ pet, bubble, floatColumns: 40, floatRows, footerRows, isWorking: false, windowRows: 50 })
-        const placed = at(1)
+        const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows, isWorking: false, windowRows: 50 })
         const height = (placed?.speech.lines.length ?? 0) + 2 + (typeof placed?.speech.tip === 'number' ? 1 : 0)
         const bottom = Number(placed?.place.bottom)
         expect([pet.id, count, floatRows, placed?.place.anchor, bottom >= 0, bottom + height <= floatRows]).toEqual([pet.id, count, floatRows, 'above', true, true])
-        expect(at(3)).toEqual(placed)
       }
     }
   }
@@ -301,7 +299,7 @@ test('a bubble over a creature has its arrow whatever its lines, and the arrow s
       // Nothing stacked, and a notice of one row.
       for (const floatRows of [8, 7]) {
         const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
-        const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows, footerRows: 1, isWorking: false, windowRows: 50 })
+        const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows, isWorking: false, windowRows: 50 })
         const bottom = Number(placed?.place.bottom)
         // The rows of the pet from its top that the arrow is on, where the head is `rows - 2` over the anchor, less what is stacked.
         const arrowRow = rows - 2 - (8 - floatRows) - bottom - 1

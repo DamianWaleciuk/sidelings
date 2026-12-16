@@ -9,6 +9,6 @@ export type Bubble = { text: string; id: number; stays?: boolean }
 
 declare module 'claude-code' {
   interface PluginState {
-    sidelings: { act: Act; bubble: Bubble | null; isInPane: boolean; statusRows: number; agentList: { hidden: string[]; rows: number }; beat: number }
+    sidelings: { act: Act; bubble: Bubble | null; isInPane: boolean; statusRows: number; agentRows: number; isRecounting: boolean; beat: number }
   }
 }
