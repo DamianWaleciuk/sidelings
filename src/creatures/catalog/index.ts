@@ -4,10 +4,12 @@ import beaver from './beaver'
 import ghost from './ghost'
 import grumpyCat from './grumpy-cat'
 import rabbit from './rabbit'
+import rubberDuck from './rubber-duck'
 
 export const CREATURES: Readonly<Record<string, Creature>> = {
   beaver,
   ghost,
   'grumpy-cat': grumpyCat,
   rabbit,
+  'rubber-duck': rubberDuck,
 }

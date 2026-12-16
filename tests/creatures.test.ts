@@ -3,6 +3,7 @@ import { expect, test } from 'claude-code/testing'
 import { EMPTY } from '../src/creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH, paint } from '../src/creatures/model/paint'
 import { CREATURES } from '../src/creatures/catalog'
+import duck from '../src/creatures/catalog/rubber-duck'
 import { GAITS, STRIDE } from '../src/creatures/model/gait'
 import { createIdler } from '../src/creatures/model/idle'
 import { OWN_LINES } from '../src/creatures/model/lines'
@@ -173,4 +174,11 @@ test('a floating creature rises and sinks without a squat', () => {
     { grid: lifted, ms: 320, x: 6 },
     { grid: sit, ms: 260, x: 8 },
   ])
+})
+
+test('the rubber duck only asks', () => {
+  const { lines, personality } = duck
+  const { topics, ...occasions } = personality
+  const spoken = [...Object.values(lines).flatMap(own => Object.values(own)), ...Object.values(occasions), ...Object.values(topics)].flat()
+  expect(spoken.filter(line => !/[?？]$/.test(line))).toEqual([])
 })
