@@ -6,9 +6,9 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 ## Commands
 
 - `npm run new -- <id>`: adds `src/creatures/catalog/<id>/` from a starter drawing and rebuilds the registry. Run it with no id after deleting a creature.
-- `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose) and `.gif` (every animation), and lists colour clashes.
+- `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose), `.gif` (every animation) and `-food.png` (its menu), and lists colour clashes. Without an id it does every creature and opens a page with all of them. None of it is in git.
 - `npm run check`: types, `claude plugin validate`, `claude plugin test`. Run it before calling anything done.
-- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | settings | pet | sleep | wake | personality <name or description> | happy | sad | work | idle`.
+- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | personality <name or description> | happy | sad | bored | eat | work | idle`.
 
 `npm run check` needs `.claude-plugin/types/`, which Claude Code writes the first time it loads the mod with `--plugin-dir`.
 
@@ -19,22 +19,25 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | To change | Go to |
 | --- | --- |
 | the pet or bubble in the terminal and the desktop app | `src/ui/terminal/`: `beside-prompt.tsx` and `over-pane.tsx` place them, `standing-pet.tsx` puts them together, `Pet.tsx` and `Bubble.tsx` draw them, `messages.ts` is what their clicks send |
-| the pet, bubble or buttons in the VS Code panel | `src/ui/panel/`: `band.tsx` lays it out, `bubble.ts` draws the bubble, `click-area.tsx` makes pictures clickable, `feed.tsx` is the menu as cards, `svg.ts` turns animations into pictures, `walk.ts` and `stroll.ts` are the stroll |
+| the pet, bubble or buttons in the VS Code panel | `src/ui/panel/`: `band.tsx` lays it out, `bubble.ts` draws the bubble, `click-area.tsx` makes pictures clickable, `feed.tsx` is the menu as cards, `svg.ts` turns animations into pictures, `walk.ts` and `stroll.ts` are the stroll, and `src/pet/beat.ts` has it drawn again |
+| the character card | `src/ui/panes/card.tsx` lays it out for all; `card-art.tsx` in `terminal/` and in `panel/` draws its pet and bars |
+| the list of creatures to choose from | `src/ui/panes/pets.tsx`; whose they are, since when, and which one is out: `src/pet/collection.ts` |
 | the menu or the settings | `src/ui/panes/`: `feed.tsx` (but `src/ui/panel/feed.tsx` in VS Code), `settings.tsx` |
 | how words are laid out in a bubble, or a still drawing in braille | `src/ui/bubble-layout.ts`, `src/ui/grid.tsx`: shared by the surfaces |
 | what `/sidelings` answers, and what buttons do | `src/command.ts` |
 | what the pet does, and when | `src/pet/mood.ts`, and `lamp.ts` for the lamp at bedtime |
 | whether the pet is beside the prompt or in a pane | `src/pet/place.ts` |
+| what its stats, tastes and hobby do | `src/pet/nature.ts`; the values are in each creature, the list in `src/creatures/model/nature.ts` |
 | what the pet says, and when | `src/pet/speech.ts`, and `line.ts` for picking a written line |
 | its own words, through Haiku | `src/pet/question.ts` is what is asked, `remark.ts` the call, paid from the bowl |
 | what it notices about the work | `src/pet/awareness/`: plain rules on prompts, commands, error streaks and files; no `$`, nothing stored |
 | its written lines and character | `src/personalities/<name>/`; occasions are required, topics may be left out |
-| how a creature looks | `src/creatures/catalog/<id>/`; `model/` builds all frames from it (`recipe.ts`) and turns dots into characters (`paint.ts`) |
-| foods, the bowl, prices | `src/food/`: `foods.ts`, `bowl.ts` (shared by all sessions, in `$.store`), `costs.ts` (the prices of Haiku) |
+| how a creature looks and moves | `src/creatures/`, which has a `CLAUDE.md` of its own: what every creature must have, and how to draw one |
+| portions, the bowl, prices | `src/food/`: `foods.ts` (the dishes themselves are in `src/creatures/catalog/<id>/menu.ts`), `bowl.ts` (shared by all sessions, in `$.store`), `costs.ts` (the prices of Haiku) |
 | what is remembered between sessions | `src/settings.ts` |
 | what is kept in `$.state` | `types/index.d.ts` |
 
-Tests are in `tests/`, a file per area: `panel` for VS Code, `speech`, `mood` and `bed` for the terminal, `remark` for its own words.
+Tests are in `tests/`, a file per area: `panel` for VS Code, `speech`, `mood` and `bed` for the terminal, `nature` for the stats, `card` for the card, `remark` for its own words.
 
 Rules:
 
@@ -43,15 +46,6 @@ Rules:
 - Logic that needs no `$` goes in a file of its own, with a test. Only code that must touches `$`.
 - Functions that take `$` must be top-level declarations, and each `$.state` value is declared and read in the file that owns it: `validate` refuses the rest.
 - `Pet.tsx` and `Bubble.tsx` run on the drawing surface, so no hook runs per frame. Clicks come back as `ui.message`.
-
-## Drawing a creature
-
-Never write frames by hand. A recipe is the LEFT HALF of the sitting pose, the eye position and, if wanted, rows for `sad` and `twitch`.
-
-- The standard size is a half of 10 dots by 16 to 24 rows; the row count is a multiple of 4. The builder adds 4 rows for the hop.
-- One character is 2 by 4 dots and has ONE colour. Keep eyes, cheeks and nose in different characters; `preview` reports clashes.
-- Outlines read better than filled shapes.
-- Draw everything ourselves. No art from asciiart.eu (personal use only) and none that copies `/buddy`.
 
 ## Versions and commits
 
@@ -75,23 +69,30 @@ Never write frames by hand. A recipe is the LEFT HALF of the sitting pose, the e
 - What the pet says in its own words stays until clicked, so that it can be read. Until then nothing takes its place and no new remark is paid for.
 - The end of a turn is not a success: `done` lines say it is over, never that it worked.
 - Lines avoid assuming the reader's gender.
+- A pet may tease the person, and one with a high `roastMaster` does: their haste, habits, hours and plans, never cruelly. From 80 % it is a real roast, without mercy, looks and skills included; only origin, faith, gender, weight, health and the like stay out. Poking a person who does nothing is a written line, so it costs no tokens.
+- With nothing happening the pet idles, is bored after a minute and naps two minutes later. In the terminal and the desktop app it is also bored while the window has no focus, and glad when the person is back after 30 s or more. VS Code does not tell its panel about the focus, so there only time counts.
+- Creatures will be collected: they hatch from eggs, and the more stars (`rarity`, 1 to 5), the smaller the chance. The stars are there, hatching is not yet: until then `meetAll` gives everybody every creature in the catalog as the session starts, with the day it was met.
+- The person chooses which of their creatures is out, or nobody: hidden, nothing is drawn, said or spent in any session. In VS Code the band goes too, so `/sidelings pets` is the way back.
+- Which creature is out can change at any time: ask `currentPet($)`, never take one from the catalog.
 - A cell taller than the prompt is cut, so the pet floats up from a one-row cell.
 - The pet and its bubble are always on top. The terminal cuts what floats at the edge of a pane above the prompt, so there our pane draws the pet itself, in its corner, and the one beside the prompt is gone until the pane closes.
 - The terminal gives what floats 8 rows above the prompt and 40 columns, fewer rows in a low window (6 of 18, 4 of 12). So a bubble has two lines of 36, an arrow one row high and no close mark.
-- The VS Code panel has nothing beside the prompt and runs no `Client`, so there the pet sits in the band above it (`AbovePrompt`), as pictures (SVG) that play by themselves. It strolls, and stops where it is while it speaks. The buttons for feeding and sleep are in a row at the top, the tokens in the bowl at the foot, and a cog for the settings in the top right corner, no higher than the buttons: the editor cuts what rises to its own caption; in the terminal the commands do that. The editor frames every band and names its plugin; that is not ours to take away.
+- `/sidelings stats` opens a character card over the whole window (`placement: 'full'`): the name and stars on top, the pet on the left half, as large as fits, its tastes, personality and stats on the right one; on a narrow card they go under it. Where no card can be placed it answers in words. What was eaten is in the settings. The panel ignores the `size` of a text, so there the right half is one picture with larger letters.
+- The VS Code panel has nothing beside the prompt and runs no `Client`, so there the pet sits in the band above it (`AbovePrompt`), as pictures (SVG) that play by themselves. It strolls, and stops where it is while it speaks. The buttons for feeding and sleep are in a row at the top, those for the stats and the list of pets under them, the tokens in the bowl at the foot, and a cog for the settings in the top right corner, no higher than the buttons: the editor cuts what rises to its own caption; in the terminal the commands do that. The editor frames every band and names its plugin; that is not ours to take away.
+- The editor plays a picture from its start again whenever it likes (out of sight, another size or theme), so nothing may be told from a long one. A strolling pet is drawn again every 3 s from where it is.
 - In the panel the bubble looks as in the terminal, so it is drawn as a picture too, words and all. Its room is always kept: nothing may move when a bubble or the lamp shows.
 - The panel takes no click on a picture, so strips of blank links lie over the pet's whole track (petting) and over the bubble (closing). There is no button for petting.
 
 ## Proposed, not confirmed by the owner
 
-- Rarity 1 to 5 stars: 55 / 27 / 12 / 5 / 1 %, five stars at the latest on roll 60. Duplicates give XP.
+- The chances of the stars: 55 / 27 / 12 / 5 / 1 %, five stars at the latest on roll 60. Duplicates give XP.
 - XP grows a pet, points buy eggs. Earned by turns over 30 s, passing tests and fixed errors, capped per hour; never by the number of prompts.
 
 ## Next
 
-1. Measure own words for real: tokens and cost a remark and a day, from the tally (`/sidelings stats`), and the estimate in `costs.ts` set by it.
+1. Measure own words for real: tokens and cost a remark and a day, from the tally (`/sidelings settings`), and the estimate in `costs.ts` set by it.
 2. Buttons beside the pet in the terminal, if commands are not enough.
 3. XP and levels, safe with several sessions writing at once (`ifVersion`).
 4. Eggs and rolling, once there are five creatures, one per rarity.
 5. Messages from other sessions.
-6. README with a recording, licence, publishing.
+6. A recording in the README, licence, publishing.

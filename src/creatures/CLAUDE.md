@@ -1,0 +1,57 @@
+# Creatures
+
+A creature is a recipe in `catalog/<id>/index.ts`; `model/` builds every frame from it. Never write frames by hand.
+Start one with `npm run new -- <id>`, look at it with `npm run preview -- <id>`.
+
+## What every creature must have
+
+The types and `tests/creatures.test.ts` refuse a creature without these.
+
+| Rule | What the artist gives | What the builder makes |
+| --- | --- | --- |
+| It gets bored (`-_-`) | `mouthRow` | flat and sideways eyes, a flat mouth, a yawn |
+| It has four idle acts | `signature`: an act no other creature has | `breathe`, `look` and `stretch`, and the order and pauses, which change |
+| It gets about the panel in its own way | `gait` | strides both ways, eyes on where it goes |
+| It has its own food | `menu.ts`: four dishes of 12 by 12 dots, from a bite to a feast, that look like no other creature's, in shape and not just in colour; `foodIcon`: one emoji of it | the menu and the button that feeds; the portions in tokens are the same for all (`src/food/foods.ts`) |
+| It eats when fed | nothing more: `mouthRow` again | chewing |
+| It is more or less rare | `rarity`: 1 to 5 stars | the stars on its card and in the gallery; later, how likely it is to hatch |
+| It is somebody | `nature`: six stats from 0 to 100 percent, a topic it likes and one it dislikes, a hobby, a favourite dish | what it says and how it behaves, see below |
+
+Every creature gets a GIF of all it does by itself, from `npm run preview`: never make one by hand. It is for people. To check a drawing read `.preview/<id>.png`, or `<id>-food.png` for the menu, and only when the drawing changed.
+
+## Nature
+
+The personality is how it talks, and the person may change it; the nature belongs to the creature and stays. Every stat must change something that can be seen (`src/pet/nature.ts`):
+
+| Stat | Low | High |
+| --- | --- | --- |
+| `debugger` | clueless about errors, but pretends | hints at what went wrong |
+| `motivation` | sees no point in the work and mocks it | cheers the work on |
+| `roastMaster` | says kind things to the person | insults the person; from 80 a real roast, looks included |
+| `talker` | keeps quiet up to 3 times longer than the bowl asks | speaks as often as the bowl allows |
+| `energy` | slow, sits long between its acts, stops a lot on its walk | quick, its acts come one after another, hardly stops |
+| `courage` | errors terrify it, sad for longer | shrugs errors off |
+
+- A liked topic makes it happy and a disliked one grumpy, at no cost in tokens.
+- The hobby comes up in one of five remarks of its own words, by chance. Write it to follow "Your hobby is", without a full stop.
+- After its favourite dish it is happy for a while longer.
+- Spread the points: a creature that is high in everything is nobody.
+- Speed, pauses and chances follow every percent; what it says changes with each fifth of the scale (0, 20, 40, 60, 80), and the middle one says nothing.
+
+`signature` is what tells creatures apart: make it something only this animal would do.
+
+## Drawing
+
+A recipe is the LEFT HALF of the sitting pose, where the eyes and the mouth are, and, if wanted, rows for `sad` and `twitch`.
+
+- The standard size is a half of 10 dots by 16 to 24 rows; the row count is a multiple of 4. The builder adds 4 rows for the hop and the stretch.
+- One character is 2 by 4 dots and has ONE colour. Keep eyes, cheeks and nose in different characters; `preview` reports clashes of the eyes and tears, the rest is for your own eyes.
+- `mouthRow` is right under the nose, which closes the open mouth at the top. Give `M` the colour of the nose: they share a character.
+- The rows of `signature` are left halves on both sides, `right` ones too.
+- `squashRow` is left out to breathe and repeated to stretch, so pick a row of plain sides.
+- Outlines read better than filled shapes.
+- Draw everything ourselves. No art from asciiart.eu (personal use only) and none that copies `/buddy`.
+
+## Where in `model/`
+
+`recipe.ts` builds the frames, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (only `hop` so far: add `walk`, `float` or `slither` with the first creature that needs it), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
