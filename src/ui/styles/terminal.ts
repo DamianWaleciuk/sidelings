@@ -11,6 +11,8 @@ export const ROWS = {
   floor: 1,
   /** The rows of the prompt from its lower line up, with one line of text. */
   box: 3,
+  /** The row at the top of every pet that is kept empty for a hop, and is not the pet. */
+  hop: 1,
   /** What tells that Claude works: the line that moves and a tip under it. The terminal draws them over all that floats. */
   working: 2,
   /** The most that floats above the prompt, what is stacked on it included, and the share of a low window it is. */
