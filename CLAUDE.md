@@ -8,7 +8,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 - `npm run new -- <id>`: adds `src/creatures/catalog/<id>/` from a starter drawing and rebuilds the registry. Run it with no id after deleting a creature.
 - `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose) and `.gif` (every animation), and lists colour clashes.
 - `npm run check`: types, `claude plugin validate`, `claude plugin test`. Run it before calling anything done.
-- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | sleep | wake | personality <name or description> | happy | sad | work | idle`.
+- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | settings | pet | sleep | wake | personality <name or description> | happy | sad | work | idle`.
 
 `npm run check` needs `.claude-plugin/types/`, which Claude Code writes the first time it loads the mod with `--plugin-dir`.
 
@@ -16,7 +16,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 
 Feature first: a folder in `src/` per feature, holding its logic and its drawing together. No domain/data/presentation layers; the features are too small for them.
 
-- `hooks/`: the entry. `register.tsx` wires Claude Code events to the features and places the drawings; `command.ts` answers `/sidelings`; `feed-pane.tsx` draws the menu.
+- `hooks/`: the entry. `register.tsx` wires Claude Code events to the features and places the drawings; `command.ts` answers `/sidelings`; `feed-pane.tsx` draws the menu, `settings-pane.tsx` the settings, `pet-band.tsx` the pet for VS Code.
 - `src/creatures/`: what a pet looks like. `model/` is plain logic (`recipe.ts` builds all frames and animations, `paint.ts` turns dots into characters), `catalog/` has a folder per creature and a generated `index.ts`.
 - `src/personalities/`: a folder per personality: its character in a sentence, for the model, and its written lines. Occasions are required; topics may be left out.
 - `src/awareness/`: what the work is about (words of a prompt, shell commands, error streaks, the same file again), by plain rules. No `$`, nothing stored.
@@ -56,7 +56,7 @@ Never write frames by hand. A recipe is the LEFT HALF of the sitting pose, the e
 - Everything is local (`$.store`). No Supabase until there is syncing, trading or a ranking; keep storage behind its own module.
 - The pet speaks English only. Prompts are still read in Polish too (`src/awareness/prompt.ts`).
 - Lines come from written pools by personality. A fed pet comments on the work in its own words instead, through Haiku (`$.model.complete`, on the account of the session); the pools stay as the fallback and for greetings and petting. Chosen over a model of our own: about 850 tokens a remark by estimate, so cents a month.
-- Feeding is the only switch and the only budget: the person puts tokens in the bowl, the pet spends them on remarks, and the emptier the bowl the rarer they are (1, 3, then 10 minutes). Nothing is bought: say so wherever tokens are given. Hungry, it only moves about: no remarks, no begging, no falling ill, and no XP for being fed.
+- Feeding is the only switch and the only budget: the person puts tokens in the bowl, the pet spends them on remarks, and the emptier the bowl the rarer they are (1, 3, then 10 minutes). Nothing is bought: say so wherever tokens are given. Hungry, it makes no remarks and only says that it is, and how to feed it: when greeting or petted, and otherwise at most every ten minutes. No falling ill, and no XP for being fed.
 - `punish` takes tokens back. `sleep` puts the pet to bed until woken, in every session: no remarks, nothing spent.
 - No hook waits for a remark. Only the start of the prompt and short notes of events with file names are sent: never commands, output or file contents.
 - The bubble sits above the pet, flush with the right edge, in a plain round frame of the pet's outline colour. The frame is drawn in characters, so its arrow is one unbroken line with the border.
@@ -66,6 +66,7 @@ Never write frames by hand. A recipe is the LEFT HALF of the sitting pose, the e
 - The end of a turn is not a success: `done` lines say it is over, never that it worked.
 - Lines avoid assuming the reader's gender.
 - A cell taller than the prompt is cut, so the pet floats up from a one-row cell.
+- The VS Code panel has nothing beside the prompt and runs no `Client`, so there the pet sits in the band above it (`AbovePrompt`), as an SVG that plays by itself (`svg.ts`) and strolls (`walk.ts`), stopping where it is while it speaks (`stroll.ts` tells the place from the time), with a column of buttons for feeding, petting and sleep, and a cog for the settings in the top right corner. In the terminal the commands do that. The editor frames every band and names its plugin; that is not ours to take away.
 
 ## Proposed, not confirmed by the owner
 
@@ -75,7 +76,7 @@ Never write frames by hand. A recipe is the LEFT HALF of the sitting pose, the e
 ## Next
 
 1. Measure own words for real: tokens and cost a remark and a day, from the tally (`/sidelings stats`), and the estimate in `costs.ts` set by it.
-2. Lines for a hungry pet.
+2. Buttons beside the pet in the terminal, if commands are not enough.
 3. XP and levels, safe with several sessions writing at once (`ifVersion`).
 4. Eggs and rolling, once there are five creatures, one per rarity.
 5. Messages from other sessions.
