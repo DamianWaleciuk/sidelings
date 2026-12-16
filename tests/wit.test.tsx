@@ -83,8 +83,8 @@ test('a fed pet says what the model answers, in the character described', async 
   await ui.unmount()
 })
 
-test('a hungry pet says nothing and asks no model', async ($, on) => {
-  mock.clock(on)
+test('a hungry pet says so, not too often, and asks no model', async ($, on) => {
+  const clock = mock.clock(on)
   mock.store(on, { bowl: { tokens: BITE - 1, days: {} } })
   let calls = 0
   on('model.complete', () => {
@@ -94,9 +94,15 @@ test('a hungry pet says nothing and asks no model', async ($, on) => {
   on('prompt.submit', (_, e) => ({ text: e.text }))
   const ui = await $.ui.mount(CELL)
   await $.prompt.submit(typed('fix the login'))
-  expect(calls).toBe(0)
+  expect(PERSONALITIES.lazy.hungry).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
+
+  await clock.advance(9 * 60_000)
+  await $.prompt.submit(typed('fix the login'))
   expect(await ui.find({ key: 'bubble' })).toBeUndefined()
-  expect(await ui.find({ key: 'pet' })).toBeDefined()
+  await clock.advance(60_000)
+  await $.prompt.submit(typed('fix the login'))
+  expect(await ui.find({ key: 'bubble' })).toBeDefined()
+  expect(calls).toBe(0)
   await ui.unmount()
 })
 

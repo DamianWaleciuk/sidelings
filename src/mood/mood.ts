@@ -59,6 +59,13 @@ export async function goToBed($: EngineInterface): Promise<void> {
   settling = $.clock.after(LAMP_MS, () => void lightsOut($))
 }
 
+/** Pets the pet, or wakes it where it is in bed. */
+export async function petIt($: EngineInterface): Promise<void> {
+  if (await wakeUp($)) return
+  await react($, 'happy')
+  await say($, 'pet', { isAsked: true })
+}
+
 /** Gets the pet out of bed, or answers false when it was not there. */
 export async function wakeUp($: EngineInterface): Promise<boolean> {
   if (!(await loadSettings($)).isAsleep) return false

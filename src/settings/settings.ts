@@ -20,4 +20,5 @@ export async function loadSettings($: EngineInterface): Promise<Settings> {
 
 export async function saveSettings($: EngineInterface, change: Partial<Settings>): Promise<void> {
   await $.store.set(KEY, { ...(await loadSettings($)), ...change })
+  $.ui.invalidate('ui.render')
 }

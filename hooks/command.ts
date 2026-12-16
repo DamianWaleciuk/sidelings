@@ -5,17 +5,18 @@ import { FULL, putIn, readBowl, takeBack } from '../src/food/bowl'
 import { NOTHING, dayOf, dollarsOf, showDollars, showTokens, totalOf } from '../src/food/costs'
 import type { Tally } from '../src/food/costs'
 import { FOODS, parseTokens } from '../src/food/foods'
-import { goToBed, react, wakeUp } from '../src/mood/mood'
+import { goToBed, petIt, react, wakeUp } from '../src/mood/mood'
 import { PERSONALITIES, personalityOf } from '../src/personalities'
 import { loadSettings, saveSettings } from '../src/settings/settings'
 import type { Mood } from '../types'
 import { FEED_PANE, FEED_ROWS, describeBowl } from './feed-pane'
+import { SETTINGS_PANE, SETTINGS_ROWS } from './settings-pane'
 
 /** Moods to look at by hand; going to bed has a command of its own. */
 const MOODS: readonly Mood[] = ['idle', 'work', 'happy', 'sad']
 const MAX_CHARACTER = 300
 
-export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | sleep | wake | personality <name or description> | <mood>]'
+export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | settings | pet | sleep | wake | personality <name or description> | <mood>]'
 
 const isMood = (text: string): text is Mood => (MOODS as readonly string[]).includes(text)
 
@@ -35,11 +36,14 @@ export async function punish($: EngineInterface, tokens?: number): Promise<numbe
 
 const AMOUNTS = `an amount such as 50k, or one of ${FOODS.map(({ id }) => id).join(', ')}`
 
+/** Opens the menu and answers with what to do next. */
+export async function openMenu($: EngineInterface): Promise<string> {
+  const { isPlaced } = await $.ui.open({ id: FEED_PANE, title: 'Feed', focus: true, closeOnEscape: true, rows: FEED_ROWS })
+  return isPlaced ? 'Pick something to eat.' : `There is no room for the menu. Try /sidelings feed with ${AMOUNTS}.`
+}
+
 async function runFeed($: EngineInterface, amount: string): Promise<string> {
-  if (amount === '') {
-    const { isPlaced } = await $.ui.open({ id: FEED_PANE, title: 'Feed', focus: true, closeOnEscape: true, rows: FEED_ROWS })
-    return isPlaced ? 'Pick something to eat.' : `There is no room for the menu. Try /sidelings feed with ${AMOUNTS}.`
-  }
+  if (amount === '') return openMenu($)
   const tokens = parseTokens(amount)
   if (tokens === undefined) return `Feed it ${AMOUNTS}.`
   if (tokens > FULL) return `Too much: the bowl holds ${showTokens(FULL)} tokens.`
@@ -56,13 +60,21 @@ async function runPunish($: EngineInterface, amount: string): Promise<string> {
 const tell = (when: string, tally: Tally) =>
   `${when}: ${showTokens(tally.remarks)} remarks, ${showTokens(tally.input)} tokens in, ${showTokens(tally.output)} out, about ${showDollars(dollarsOf(tally))}`
 
-async function runStats($: EngineInterface): Promise<string> {
+/** What is in the bowl and what was eaten, a line each. */
+export async function readStats($: EngineInterface): Promise<string[]> {
   const bowl = await readBowl($)
   const today = bowl.days[dayOf(await $.clock.now())] ?? NOTHING
-  return [describeBowl(bowl), tell('Today', today), tell('Last 31 active days', totalOf(bowl.days))].join('\n')
+  return [describeBowl(bowl), tell('Today', today), tell('Last 31 active days', totalOf(bowl.days))]
 }
 
-async function runPersonality($: EngineInterface, chosen: string): Promise<string> {
+/** Opens the settings and answers with what to do next. */
+export async function openSettings($: EngineInterface): Promise<string> {
+  const { isPlaced } = await $.ui.open({ id: SETTINGS_PANE, title: 'Settings', focus: true, closeOnEscape: true, rows: SETTINGS_ROWS })
+  return isPlaced ? 'Here are the settings.' : 'There is no room for the settings. Try /sidelings personality and /sidelings stats.'
+}
+
+/** Chooses a personality by name or description, or with `reset` the pet's own; with nothing, tells which it is. */
+export async function runPersonality($: EngineInterface, chosen: string): Promise<string> {
   if (chosen === '') {
     const { personality } = await loadSettings($)
     const names = Object.keys(PERSONALITIES).join(', ')
@@ -83,8 +95,13 @@ export async function runCommand($: EngineInterface, argument: string): Promise<
   const rest = words.join(' ')
   if (name === 'feed') return runFeed($, rest)
   if (name === 'punish') return runPunish($, rest)
-  if (name === 'stats') return runStats($)
+  if (name === 'stats') return (await readStats($)).join('\n')
+  if (name === 'settings') return openSettings($)
   if (name === 'personality') return runPersonality($, rest)
+  if (name === 'pet') {
+    await petIt($)
+    return 'It likes that.'
+  }
   if (name === 'sleep') {
     await goToBed($)
     return 'Good night. No remarks and no tokens used until /sidelings wake or a click on the pet.'

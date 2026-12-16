@@ -5,20 +5,31 @@ import { PET } from '../src/creatures/current'
 import { CELL_HEIGHT, CELL_WIDTH } from '../src/creatures/model/paint'
 import { readBowl } from '../src/food/bowl'
 import { LAMPS, LAMP_PALETTE } from '../src/mood/lamp'
-import { currentAct, react, rest, wakeUp } from '../src/mood/mood'
+import { currentAct, goToBed, petIt, react, rest, wakeUp } from '../src/mood/mood'
+import { createStroll } from '../src/mood/stroll'
 import type { PetProps } from '../src/mood/Pet'
+import { PERSONALITIES, personalityOf } from '../src/personalities'
+import type { PersonalityName } from '../src/personalities'
+import { loadSettings } from '../src/settings/settings'
 import { parseMessage } from '../src/shared/messages'
 import type { BubbleProps } from '../src/speech/Bubble'
 import { layoutBubble } from '../src/speech/bubble-layout'
 import { currentBubble, hush, say } from '../src/speech/speech'
-import { ARGUMENTS, feed, punish, runCommand } from './command'
+import type { Mood } from '../types'
+import { ARGUMENTS, feed, openMenu, openSettings, punish, readStats, runCommand, runPersonality } from './command'
 import { FEED_PANE, drawFeedPane, drawGrid } from './feed-pane'
+import { drawPetBand } from './pet-band'
+import { SETTINGS_PANE, drawSettingsPane } from './settings-pane'
 
 const COLUMNS = PET.width / CELL_WIDTH
 const ROWS = PET.height / CELL_HEIGHT
 
+/** A pet with nothing else to do works along while Claude does. */
+const moodToShow = (mood: Mood, isWorking: boolean): Mood => (isWorking && (mood === 'idle' || mood === 'sleep') ? 'work' : mood)
+
 export const register: Register = on => {
   const watcher = createWatcher()
+  const stroll = createStroll()
 
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: 'sidelings', description: 'Your pet: feed it tokens and it comments on your work, animations', argumentHint: ARGUMENTS })
@@ -72,10 +83,7 @@ export const register: Register = on => {
   on('ui.message', async ($, e, next) => {
     const message = parseMessage(e.data)
     if (message?.type === 'close') await hush($, message.id)
-    if (message?.type === 'pet' && !(await wakeUp($))) {
-      await react($, 'happy')
-      await say($, 'pet', { isAsked: true })
-    }
+    if (message?.type === 'pet') await petIt($)
     return next(e)
   })
 
@@ -87,14 +95,50 @@ export const register: Register = on => {
     }),
   )
 
+  on('ui.render', { component: 'Pane', requestId: SETTINGS_PANE }, async ($, e) => {
+    const { personality } = await loadSettings($)
+    return drawSettingsPane($.ui.resolve(e), {
+      pet: PET.id,
+      character: personalityOf(personality, PET.personality).character,
+      chosen: personality ?? PET.personality,
+      names: Object.keys(PERSONALITIES) as PersonalityName[],
+      stats: await readStats($),
+      choose: text => runPersonality($, text.trim()),
+      feed: () => openMenu($),
+      close: () => $.ui.close({ id: SETTINGS_PANE }),
+    })
+  })
+
+  // VS Code has no room beside the prompt; the terminal and the desktop app do.
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.surface !== 'vscode' || e.props.hasSurvey || e.props.isCollapsed) return next(e)
+    const { mood } = await currentAct($)
+    return drawPetBand($.ui.resolve(e), {
+      pet: PET,
+      mood: moodToShow(mood, e.props.isWorking),
+      bubble: await currentBubble($),
+      bowl: await readBowl($),
+      columns: e.props.bodyColumns,
+      stroll,
+      now: await $.clock.now(),
+      actions: {
+        feed: () => openMenu($),
+        pet: () => petIt($),
+        sleep: () => goToBed($),
+        wake: () => wakeUp($),
+        settings: () => openSettings($),
+        hush: () => hush($),
+      },
+    })
+  })
+
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
     const elements = $.ui.resolve(e)
     if (!('Client' in elements) || e.props.maxColumns < COLUMNS) return next(e)
 
     const { Box, Client } = elements
     const { mood, id } = await currentAct($)
-    const isResting = mood === 'idle' || mood === 'sleep'
-    const pet: PetProps = { creature: PET.id, mood: isResting && e.props.isWorking ? 'work' : mood, id }
+    const pet: PetProps = { creature: PET.id, mood: moodToShow(mood, e.props.isWorking), id }
 
     const open = await currentBubble($)
     const room = { columns: e.props.floatColumns, rows: e.props.floatRows - ROWS }

@@ -27,6 +27,11 @@ export const lazy: Personality = {
     'Now this is my kind of work.',
     "Five more minutes and I'll get up. Maybe.",
   ],
+  hungry: [
+    'Too hungry to talk. Try /sidelings feed.',
+    'My bowl is empty. /sidelings feed, please?',
+    'No snacks, no jokes. /sidelings feed.',
+  ],
   sleep: ['Zzz...', 'Just resting my eyes.', "If anyone asks, I'm not here.", 'Wake me for snacks.'],
   topics: {
     tests: ["Tests? Wake me when they're green.", "Let the tests run. I'll stay lying down."],
