@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
+import { wordsIn } from '../src/words'
 
 const PANE = {
   plugin: 'sidelings',
@@ -100,18 +101,20 @@ test('the creatures are met as the session starts, and keep the day they were me
 })
 
 test('new creatures join those a person has, whose days stay', async ($, on) => {
-  mock.clock(on, { now: Date.UTC(2026, 11, 16, 12) })
-  mock.store(on, { pets: { rabbit: 1, 'grumpy-cat': 2 } })
+  // Mid-month, noon: the same day in every zone.
+  const [old, today] = [Date.UTC(2026, 5, 10, 12), Date.UTC(2026, 11, 16, 12)]
+  mock.clock(on, { now: today })
+  mock.store(on, { pets: { rabbit: old } })
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('command.register', () => ({ value: { command: 'sidelings' } }))
   await $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   const tiles = (await ui.findAll({ type: 'Button' })).filter(({ key }) => key?.startsWith('pet-'))
-  const days = await ui.findAll({ type: 'Text', text: /^\d+ \w+ \d{4}$/ })
-  expect(tiles.map(({ key }) => key)).toHaveLength(Object.keys(CREATURES).length)
-  expect(tiles.slice(0, 2).map(({ key }) => key)).toEqual(['pet-rabbit', 'pet-grumpy-cat'])
-  // The first two keep their old days, the rest are met today.
-  expect(days.map(({ text }) => text).slice(0, 2)).toEqual(['1 Jan 1970', '1 Jan 1970'])
-  expect(days.slice(2).every(({ text }) => text === '16 Dec 2026')).toBe(true)
+  const days = (await ui.findAll({ type: 'Text', text: /^\d+ \w+ \d{4}$/ })).map(({ text }) => text)
+  // The older first, then the rest as met today, one tile each.
+  const ids = Object.keys(CREATURES)
+  expect(tiles.map(({ key }) => key).sort()).toEqual(ids.map(id => `pet-${id}`).sort())
+  expect(tiles[0]?.key).toBe('pet-rabbit')
+  expect(days).toEqual([wordsIn('en').day(old), ...ids.slice(1).map(() => wordsIn('en').day(today))])
   await ui.unmount()
 })
