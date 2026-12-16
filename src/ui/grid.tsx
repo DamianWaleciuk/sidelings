@@ -1,13 +1,14 @@
 import type { Elements, RenderElement } from 'claude-code'
 
-import { CELL_WIDTH, enlarge, paint, paintSolid } from '../creatures/model/paint'
+import { CELL_WIDTH, SOLID_SCALE, enlarge, paint, paintSolid } from '../creatures/model/paint'
 import type { Grid, Palette } from '../creatures/model/creature'
 import type { Run } from '../creatures/model/paint'
+import { DRAWING } from './styles/theme'
 
 type Parts = Pick<Elements['terminal'], 'Box' | 'Text'>
 
 const drawLines = ({ Box, Text }: Parts, lines: Run[][], width: number): RenderElement => (
-  <Box flexDirection="column" width={width}>
+  <Box {...DRAWING} width={width}>
     {lines.map(runs => (
       <Text>
         {runs.map(({ text, color, background }) => (
@@ -23,11 +24,11 @@ export const drawGrid = (elements: Parts, grid: Grid, palette: Palette): RenderE
   drawLines(elements, paint(grid, palette), (grid[0]?.length ?? 0) / CELL_WIDTH)
 
 /** How large a drawing can be: as it is, or an even number of times larger, as only then solid blocks fit its dots. */
-export const scaleIn = (most: number): number => (most < 2 ? 1 : Math.floor(most / 2) * 2)
+export const scaleIn = (most: number): number => (most < SOLID_SCALE ? 1 : Math.floor(most / SOLID_SCALE) * SOLID_SCALE)
 
 /** A drawing `scale` times larger, in solid blocks, or in braille where it is not larger. */
 export function drawScaled(elements: Parts, grid: Grid, palette: Palette, scale: number): RenderElement {
   if (scale === 1) return drawGrid(elements, grid, palette)
-  const large = enlarge(grid, scale / 2)
+  const large = enlarge(grid, scale / SOLID_SCALE)
   return drawLines(elements, paintSolid(large, palette), large[0]?.length ?? 0)
 }

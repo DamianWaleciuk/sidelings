@@ -1,12 +1,8 @@
 import type { Elements, RenderElement } from 'claude-code'
 
-/** About how many pixels a column and a line of the band take. */
-export const COLUMN = 7
-const LINE = 18
-/** The share of a line a strip shows: its upper part, as a link is underlined lower down. */
-const STRIP_LINES = 0.6
-/** How many hard spaces surely fill a column, narrow as they are in some fonts. */
-const BLANKS = 3
+import { CLICK, COLUMN, LINE, clickStyles } from '../styles/panel'
+
+const { stripLines, blanks } = CLICK
 
 /**
  * A place to click over what was drawn just before it, given in pixels. The
@@ -19,10 +15,10 @@ export function drawClickArea(
 ): RenderElement {
   const columns = Math.floor(width / COLUMN)
   return (
-    <Box flexDirection="column" justifyContent="flex-end" height={0} width={columns} marginLeft={left / COLUMN}>
-      {Array.from({ length: Math.round(height / LINE / STRIP_LINES) }, (_, index) => (
-        <Box flexShrink={0} height={STRIP_LINES} overflow="hidden">
-          <Markdown key={`${key}-${index}`} text={`[${' '.repeat(columns * BLANKS)}](https://${key}.invalid)`} onLinkPress={onPress} />
+    <Box {...clickStyles.area} width={columns} marginLeft={left / COLUMN}>
+      {Array.from({ length: Math.round(height / LINE / stripLines) }, (_, index) => (
+        <Box {...clickStyles.strip}>
+          <Markdown key={`${key}-${index}`} text={`[${' '.repeat(columns * blanks)}](https://${key}.invalid)`} onLinkPress={onPress} />
         </Box>
       ))}
     </Box>

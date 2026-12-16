@@ -1,29 +1,18 @@
 import { BUBBLE_COLUMNS, BUBBLE_LINES, columnsOf } from '../../text-width'
-import { SIDES, layoutBubble } from '../bubble-layout'
+import { layoutBubble } from '../bubble-layout'
+import { SIDES } from '../styles/bubble'
+import { BUBBLE } from '../styles/panel'
 
-/** A character of the bubble in pixels. The words are stretched to it, whatever font there is. */
-const CHAR_WIDTH = 7.2
-const CHAR_HEIGHT = 16
-/** Where a line of words stands below the middle of its row. */
-const BASELINE = 4
-/** Rows from the top line of the frame to the tip of the arrow, beside those of the words. */
-const FRAME_ROWS = 2
-const STROKE = 1.2
-/** How far the middle of the pet is from the bubble's right end where there is room, as in the terminal. */
-const TIP_RIGHT = 5 * CHAR_WIDTH
-/** How wide a bubble with the longest lines is, in pixels. */
-export const FULL_WIDTH = Math.ceil(40 * CHAR_WIDTH)
+const { char: CHAR, stroke: STROKE } = BUBBLE
 
-const FONT = "'Cascadia Mono',Consolas,Menlo,'DejaVu Sans Mono',monospace"
-
-const heightOf = (lines: number) => (lines + FRAME_ROWS) * CHAR_HEIGHT + 2 * STROKE
+const heightOf = (lines: number) => (lines + BUBBLE.frameRows) * CHAR.height + 2 * STROKE
 /** Makes a text safe to put in a picture. */
 export const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 /** The room kept for a bubble on a track this wide, so that nothing moves when one opens. */
 export function roomForBubble(trackWidth: number): number {
-  const columns = Math.min(FULL_WIDTH, trackWidth) / CHAR_WIDTH - SIDES
-  return heightOf(Math.max(BUBBLE_LINES, Math.min(5, Math.ceil((BUBBLE_LINES * BUBBLE_COLUMNS) / Math.max(1, columns)))))
+  const columns = Math.min(BUBBLE.fullWidth, trackWidth) / CHAR.width - SIDES
+  return heightOf(Math.max(BUBBLE_LINES, Math.min(BUBBLE.maxRoomLines, Math.ceil((BUBBLE_LINES * BUBBLE_COLUMNS) / Math.max(1, columns)))))
 }
 
 export type PanelBubble = { source: string; left: number; width: number; height: number }
@@ -34,19 +23,19 @@ export type PanelBubble = { source: string; left: number; width: number; height:
  * points at `middle`. The editor gives a picture the colour of its own text.
  */
 export function drawBubble(text: string, { trackWidth, middle, outline }: { trackWidth: number; middle: number; outline: string }): PanelBubble | undefined {
-  const layout = layoutBubble(text, { columns: Math.floor(trackWidth / CHAR_WIDTH), rows: Infinity })
+  const layout = layoutBubble(text, { columns: Math.floor(trackWidth / CHAR.width), rows: Infinity })
   if (layout === undefined) return undefined
 
-  const width = layout.width * CHAR_WIDTH
+  const width = layout.width * CHAR.width
   const height = Math.max(roomForBubble(trackWidth), heightOf(layout.lines.length))
-  const left = Math.max(0, Math.min(trackWidth - width, middle + TIP_RIGHT - width))
+  const left = Math.max(0, Math.min(trackWidth - width, middle + BUBBLE.tipRight - width))
 
   // As in characters, the line runs through the middle of its cells and turns within half a cell.
-  const r = CHAR_WIDTH / 2
+  const r = CHAR.width / 2
   const [x1, x2] = [left + r, left + width - r]
   const tip = height - STROKE
-  const bottom = tip - CHAR_HEIGHT
-  const top = bottom - (layout.lines.length + 1) * CHAR_HEIGHT
+  const bottom = tip - CHAR.height
+  const top = bottom - (layout.lines.length + 1) * CHAR.height
   const arc = (sweep: 0 | 1, x: number, y: number) => `a${r} ${r} 0 0 ${sweep} ${x * r} ${y * r}`
   const frame = [
     `M${x1 + r} ${top}H${x2 - r}${arc(1, 1, 1)}V${bottom - r}${arc(1, -1, 1)}`,
@@ -55,12 +44,12 @@ export function drawBubble(text: string, { trackWidth, middle, outline }: { trac
   ].join('')
   const words = layout.lines.map(
     (line, index) =>
-      `<text x="${left + 2 * CHAR_WIDTH}" y="${top + (index + 1) * CHAR_HEIGHT + BASELINE}" textLength="${columnsOf(line) * CHAR_WIDTH}">${escape(line)}</text>`,
+      `<text x="${left + (SIDES / 2) * CHAR.width}" y="${top + (index + 1) * CHAR.height + BUBBLE.baseline}" textLength="${columnsOf(line) * CHAR.width}">${escape(line)}</text>`,
   )
   const source = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${trackWidth} ${height}">`,
     `<path d="${frame}" fill="none" stroke="${outline}" stroke-width="${STROKE}"/>`,
-    `<g fill="currentColor" font-size="12" font-family="${FONT}">${words.join('')}</g></svg>`,
+    `<g fill="currentColor" font-size="${BUBBLE.fontSize}" font-family="${BUBBLE.font}">${words.join('')}</g></svg>`,
   ].join('')
   return { source, left, width, height }
 }

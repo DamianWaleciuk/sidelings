@@ -4,16 +4,12 @@ import type { Act, Bubble } from '../../../types'
 import type { Creature } from '../../creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH } from '../../creatures/model/paint'
 import { LAMPS, LAMP_PALETTE } from '../../pet/lamp'
-import { BORDERS, squeezeBubble } from '../bubble-layout'
+import { squeezeBubble } from '../bubble-layout'
 import { drawGrid } from '../grid'
+import { BORDERS, TIP_ROWS } from '../styles/bubble'
+import { ROWS, standingStyles } from '../styles/terminal'
 import type { BubbleProps } from './Bubble'
 import type { PetProps } from './Pet'
-
-/**
- * The least the prompt takes: two rules, a line of text and the footer. What floats
- * is cut there, so as many rows of the pet, its face among them, stay in sight.
- */
-export const PROMPT_ROWS = 4
 
 /** How much room a creature takes, in characters. */
 export const sizeOf = ({ width, height }: Creature) => ({ columns: width / CELL_WIDTH, rows: height / CELL_HEIGHT })
@@ -32,7 +28,7 @@ export function drawLamp(elements: Elements['terminal'] | Elements['desktop'], a
   if (lamp === undefined || lamp.length / CELL_HEIGHT > rows) return undefined
   const { Box } = elements
   return (
-    <Box position="absolute" bottom={bottom} left={(columns - (lamp[0]?.length ?? 0) / CELL_WIDTH) / 2}>
+    <Box {...standingStyles.lamp} bottom={bottom} left={(columns - (lamp[0]?.length ?? 0) / CELL_WIDTH) / 2}>
       {drawGrid(elements, lamp, LAMP_PALETTE)}
     </Box>
   )
@@ -45,19 +41,19 @@ export function drawStandingPet(elements: Elements['terminal'] | Elements['deskt
   const playing: PetProps = { creature: pet.id, mood: act.mood, id: act.id }
 
   // Where the rows above are too few the bubble comes down: over the empty row kept for a hop, then over the top of the pet.
-  const layout = bubble === null ? undefined : squeezeBubble(bubble.text, { columns: room.columns, rows: room.rows + rows - PROMPT_ROWS })
-  const lowered = layout === undefined ? 0 : Math.max(0, layout.lines.length + BORDERS + (layout.hasTip ? 1 : 0) - room.rows)
+  const layout = bubble === null ? undefined : squeezeBubble(bubble.text, { columns: room.columns, rows: room.rows + rows - ROWS.prompt })
+  const lowered = layout === undefined ? 0 : Math.max(0, layout.lines.length + BORDERS + (layout.hasTip ? TIP_ROWS : 0) - room.rows)
   const speech: BubbleProps | undefined =
     bubble !== null && layout !== undefined ? { width: layout.width, lines: layout.lines, id: bubble.id, ...(layout.hasTip && { tip: columns / 2 }), outline: pet.palette.O } : undefined
 
   return (
     <Box width={columns} {...box}>
-      <Box position="absolute" bottom={0} left={0}>
+      <Box {...standingStyles.pet}>
         <Client key="pet" module="./Pet.tsx" props={playing} width={columns} height={rows} />
       </Box>
       {drawLamp(elements, act, { columns, bottom: rows, rows: room.rows })}
       {speech && (
-        <Box position="absolute" bottom={rows - lowered} right={0}>
+        <Box {...standingStyles.bubbleAbove} bottom={rows - lowered}>
           <Client key="bubble" module="./Bubble.tsx" props={speech} width={speech.width} />
         </Box>
       )}

@@ -5,17 +5,13 @@ import type { Creature } from '../../creatures/model/creature'
 import { isHungry } from '../../food/bowl'
 import type { Bowl } from '../../food/bowl'
 import type { Wording } from '../../words'
-import { BORDERS, cutBubble } from '../bubble-layout'
+import { cutBubble } from '../bubble-layout'
+import { BORDERS } from '../styles/bubble'
+import { ARROW_COLUMNS, CELL, FLOOR_LINE, FLOOR_REACH, ROWS, standingStyles } from '../styles/terminal'
+import { COLOURS } from '../styles/theme'
 import type { BubbleProps } from './Bubble'
 import type { PetProps } from './Pet'
-import { PROMPT_ROWS, drawLamp, drawStandingPet, sizeOf } from './standing-pet'
-
-/** The line under the pet. */
-const FLOOR_ROWS = 1
-/** The rows of the prompt from its lower line up, with one line of text. */
-const BOX_ROWS = 3
-/** What tells that Claude works: the line that moves and a tip under it. The terminal draws them over all that floats. */
-const WORKING_ROWS = 2
+import { drawLamp, drawStandingPet, sizeOf } from './standing-pet'
 
 export type BesideProps = {
   pet: Creature
@@ -31,7 +27,7 @@ export type BesideProps = {
  * the box, so they count as room.
  */
 export function drawBesideBox(elements: Elements['desktop'], { pet, act, bubble, floatColumns, floatRows }: BesideProps): RenderElement {
-  return drawStandingPet(elements, { pet, act, bubble, room: { columns: floatColumns, rows: floatRows + PROMPT_ROWS - sizeOf(pet).rows } }, { height: 1 })
+  return drawStandingPet(elements, { pet, act, bubble, room: { columns: floatColumns, rows: floatRows + ROWS.prompt - sizeOf(pet).rows } }, CELL)
 }
 
 export type OnFloorProps = BesideProps & {
@@ -52,30 +48,28 @@ export function drawOnFloor(elements: Elements['terminal'], { pet, act, bubble, 
   const { Box, Text, Client } = elements
   const { columns, rows } = sizeOf(pet)
   const playing: PetProps = { creature: pet.id, mood: act.mood, id: act.id }
-  const feet = footerRows + FLOOR_ROWS
+  const feet = footerRows + ROWS.floor
 
-  // One column is for the arrow.
-  const layout = bubble === null ? undefined : cutBubble(bubble.text, { columns: floatColumns - columns - 1, rows: floatRows })
+  const layout = bubble === null ? undefined : cutBubble(bubble.text, { columns: floatColumns - columns - ARROW_COLUMNS, rows: floatRows })
   // Above the lines of a turn, as far as there are rows for that.
-  const lift = isWorking && layout !== undefined ? Math.max(0, Math.min(WORKING_ROWS, floatRows - BORDERS - layout.lines.length)) : 0
+  const lift = isWorking && layout !== undefined ? Math.max(0, Math.min(ROWS.working, floatRows - BORDERS - layout.lines.length)) : 0
   const speech: BubbleProps | undefined = bubble !== null && layout !== undefined ? { ...layout, id: bubble.id, tip: 'beside', outline: pet.palette.O } : undefined
 
   return (
-    <Box width={columns} height={1}>
-      <Box key="bowl" position="absolute" bottom={footerRows - 1} left={0} width={columns} justifyContent="center">
+    <Box {...CELL} width={columns}>
+      <Box key="bowl" {...standingStyles.bowl} bottom={footerRows - 1} width={columns}>
         <Text dimColor={!isHungry(bowl)}>{`${pet.foodIcon} ${words.shortCount(bowl.tokens)}`}</Text>
       </Box>
-      {/* From the blank column before the cell, so that it is one line with the prompt's. */}
-      <Box key="floor" position="absolute" bottom={footerRows} left={-1}>
-        <Text color="promptBorder">{'─'.repeat(columns + 1)}</Text>
+      <Box key="floor" {...standingStyles.floor} bottom={footerRows}>
+        <Text color={COLOURS.floor}>{FLOOR_LINE.repeat(columns + FLOOR_REACH)}</Text>
       </Box>
-      <Box position="absolute" bottom={feet} left={0}>
+      <Box {...standingStyles.onFloor} bottom={feet}>
         <Client key="pet" module="./Pet.tsx" props={playing} width={columns} height={rows} />
       </Box>
-      {drawLamp(elements, act, { columns, bottom: feet + rows, rows: floatRows + BOX_ROWS + footerRows - feet - rows })}
+      {drawLamp(elements, act, { columns, bottom: feet + rows, rows: floatRows + ROWS.box + footerRows - feet - rows })}
       {speech && (
-        <Box position="absolute" anchor="above" bottom={lift} right={columns}>
-          <Client key="bubble" module="./Bubble.tsx" props={speech} width={speech.width + 1} />
+        <Box {...standingStyles.bubbleBeside} bottom={lift} right={columns}>
+          <Client key="bubble" module="./Bubble.tsx" props={speech} width={speech.width + ARROW_COLUMNS} />
         </Box>
       )}
     </Box>

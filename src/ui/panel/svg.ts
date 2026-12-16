@@ -1,10 +1,8 @@
 import { EMPTY } from '../../creatures/model/creature'
 import type { Animation, Grid, Palette, Step } from '../../creatures/model/creature'
+import { COLOURS } from '../styles/theme'
 
-/** An image knows nothing of the theme around it, so `text` becomes a grey that reads on light and dark. */
-const TEXT = '#8e8e99'
-
-/** One path for each colour, a rectangle for each run of dots. */
+/** One path for each colour, a rectangle for each run of dots. The theme's `text` becomes a grey, as an image knows no theme. */
 function pathsOf(grid: Grid, palette: Palette): string {
   const paths = new Map<string, string>()
   grid.forEach((row, y) => {
@@ -13,7 +11,7 @@ function pathsOf(grid: Grid, palette: Palette): string {
       if (key !== EMPTY) paths.set(key, `${paths.get(key) ?? ''}M${x} ${y}h${run.length}v1h-${run.length}z`)
     }
   })
-  return [...paths].map(([key, d]) => `<path fill="${palette[key] === 'text' ? TEXT : palette[key]}" d="${d}"/>`).join('')
+  return [...paths].map(([key, d]) => `<path fill="${palette[key] === 'text' ? COLOURS.grey : palette[key]}" d="${d}"/>`).join('')
 }
 
 export type PictureOptions = { width?: number; isOnce?: boolean; still?: Step }

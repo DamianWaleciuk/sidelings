@@ -1,0 +1,64 @@
+import type { BoxProps } from 'claude-code'
+
+/** The rows each pane asks for: the card as many as it likes best, the settings enough for the pet on top of them to have a bubble. */
+export const PANE_ROWS = { card: 37, feed: 15, pets: 20, settings: 12 } as const
+
+/** Without a colour of its own the terminal paints a pane grey. */
+export const PANE_LOOK = { backgroundColor: 'transparent' } as const
+
+/** Empty lines between the parts of the card, and between its stats. */
+export type Spacing = { parts: number; stats: number }
+
+const CARD_PADDING = 2
+/** The character card. */
+export const CARD = {
+  columns: 96,
+  /** How many rows it takes with room between its parts. With `PANE_ROWS.card` there is some between its stats too. */
+  spacedRows: 32,
+  /** Its border and the free columns inside it, on both sides. */
+  edges: 2 * (1 + CARD_PADDING),
+  gap: 2,
+  /** What the tastes need beside the picture, and the picture beside them. With less they go under it. */
+  factsColumns: 36,
+  portraitColumns: 18,
+  /** Rows beside its picture: the border, the name and stars, and the buttons. */
+  otherRows: 6,
+  /** How many times there is room between its parts. */
+  partGaps: 4,
+  /** Rows of the picture: at most, and where the tastes are under it. */
+  pictureRows: { most: 21, stacked: 9 },
+  /** Empty lines above and below the character, where the other parts have none. */
+  characterMargin: 1,
+} as const
+
+export const cardStyles = {
+  pane: { flexDirection: 'column', alignItems: 'center', justifyContent: 'center' },
+  frame: { flexDirection: 'column', flexShrink: 0, borderStyle: 'round', paddingX: CARD_PADDING },
+  heading: { flexDirection: 'column', alignItems: 'center' },
+  who: { flexWrap: 'nowrap', columnGap: CARD.gap },
+  portrait: { flexShrink: 0, justifyContent: 'center' },
+  facts: { flexShrink: 1 },
+  buttons: { flexDirection: 'row', columnGap: 2 },
+} as const satisfies Record<string, BoxProps>
+
+export const feedStyles = {
+  pane: { flexDirection: 'column', rowGap: 1 },
+  heading: { flexDirection: 'column' },
+  foods: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 2, rowGap: 1 },
+  food: { flexDirection: 'column' },
+  buttons: { flexDirection: 'row', columnGap: 2 },
+} as const satisfies Record<string, BoxProps>
+
+export const petsStyles = {
+  pane: { flexDirection: 'column', alignItems: 'center', justifyContent: 'center', rowGap: 1 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 2, rowGap: 1 },
+  tile: { flexDirection: 'column', alignItems: 'center', flexShrink: 0, width: 20, borderStyle: 'round', paddingX: 1 },
+  buttons: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 2 },
+} as const satisfies Record<string, BoxProps>
+
+export const settingsStyles = {
+  pane: { flexDirection: 'column', rowGap: 1 },
+  part: { flexDirection: 'column' },
+  languages: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 1 },
+  buttons: { flexDirection: 'row', columnGap: 1 },
+} as const satisfies Record<string, BoxProps>

@@ -5,31 +5,14 @@ import { CELL_HEIGHT } from '../../creatures/model/paint'
 import { statsOf, tastesOf } from '../../pet/nature'
 import type { Wording } from '../../words'
 import { wrap } from '../../text-width'
+import { CARD, PANE_ROWS, cardStyles } from '../styles/panes'
+import type { Spacing } from '../styles/panes'
+import { LOOKS } from '../styles/theme'
 
 export const CARD_PANE = 'stats'
-/** How many rows the card takes with room between its parts, and between its stats too. */
-const SPACED_ROWS = 32
-export const CARD_ROWS = 37
-
-/** Empty lines between the parts of the card, and between its stats. */
-export type Spacing = { parts: number; stats: number }
 
 /** As much room as a window of this many rows leaves. */
-export const spacingIn = (rows: number): Spacing => ({ parts: rows >= SPACED_ROWS ? 1 : 0, stats: rows >= CARD_ROWS ? 1 : 0 })
-
-const CARD_COLUMNS = 96
-/** Its border and the free columns inside it, on both sides. */
-const PADDING = 2
-const EDGES = 2 * (1 + PADDING)
-const GAP = 2
-/** What the tastes need beside the picture, and the picture beside them. With less they go under it. */
-const FACTS_COLUMNS = 36
-const PORTRAIT_COLUMNS = 18
-/** Rows of the card beside its picture: the border, the name and stars, and the buttons. */
-const OTHER_ROWS = 6
-/** Rows of the picture: at most, and where the tastes are under it. */
-const PICTURE_ROWS = { most: 21, stacked: 9 }
-export const STAR_COLOUR = '#ffd75e'
+export const spacingIn = (rows: number): Spacing => ({ parts: rows >= CARD.spacedRows ? 1 : 0, stats: rows >= PANE_ROWS.card ? 1 : 0 })
 
 type Parts = Pick<Elements['terminal'], 'Box' | 'Text' | 'Button'>
 
@@ -78,40 +61,40 @@ export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderE
   const facts = [...tastesOf(pet, words), ...(since === undefined ? [] : [[words.facts.since, words.day(since)] as const])]
   const stats = statsOf(pet.nature, words)
   const fit = art.fit?.(facts)
-  const width = Math.min(fit ? fit.inside + EDGES : CARD_COLUMNS, columns)
-  const inside = Math.max(1, width - EDGES)
-  const isSplit = inside >= PORTRAIT_COLUMNS + GAP + FACTS_COLUMNS
-  const half = fit ? inside - GAP - fit.picture : Math.max(FACTS_COLUMNS, Math.floor((inside - GAP) / 2))
+  const width = Math.min(fit ? fit.inside + CARD.edges : CARD.columns, columns)
+  const inside = Math.max(1, width - CARD.edges)
+  const isSplit = inside >= CARD.portraitColumns + CARD.gap + CARD.factsColumns
+  const half = fit ? inside - CARD.gap - fit.picture : Math.max(CARD.factsColumns, Math.floor((inside - CARD.gap) / 2))
   const right = isSplit ? half : inside
-  const left = isSplit ? inside - GAP - right : inside
+  const left = isSplit ? inside - CARD.gap - right : inside
   // What the rest of the card leaves for the picture.
   const under = wrap(character, inside).length + stats.length + (stats.length - 1) * spacing.stats
-  const spare = limit - OTHER_ROWS - 4 * spacing.parts - under
+  const spare = limit - CARD.otherRows - CARD.partGaps * spacing.parts - under
   // The character has room above and below it, also where the other parts have none, unless the picture needs it.
-  const margin = spacing.parts === 0 && spare - 2 >= pet.height / CELL_HEIGHT ? 1 : 0
+  const margin = spacing.parts === 0 && spare - 2 * CARD.characterMargin >= pet.height / CELL_HEIGHT ? CARD.characterMargin : 0
   const room = spare - 2 * margin
-  const pictureRows = Math.min(PICTURE_ROWS.most, room)
+  const pictureRows = Math.min(CARD.pictureRows.most, room)
   return (
-    <Box flexDirection="column" alignItems="center" justifyContent="center" width={columns} minHeight={rows} rowGap={spacing.parts}>
-      <Box flexDirection="column" flexShrink={0} width={width} borderStyle="round" borderColor={colour} paddingX={PADDING} rowGap={spacing.parts}>
-        <Box flexDirection="column" alignItems="center">
-          <Text bold color={colour}>{name.toUpperCase()}</Text>
+    <Box {...cardStyles.pane} width={columns} minHeight={rows} rowGap={spacing.parts}>
+      <Box {...cardStyles.frame} width={width} borderColor={colour} rowGap={spacing.parts}>
+        <Box {...cardStyles.heading}>
+          <Text {...LOOKS.title} color={colour}>{name.toUpperCase()}</Text>
           {art.stars}
         </Box>
-        <Box flexDirection={isSplit ? 'row' : 'column'} flexWrap="nowrap" alignItems={isSplit && art.isAtFoot ? 'flex-end' : 'center'} columnGap={GAP} rowGap={spacing.parts}>
-          <Box width={left} flexShrink={0} justifyContent="center">
-            {art.portrait(left, isSplit ? pictureRows : PICTURE_ROWS.stacked, facts, right)}
+        <Box {...cardStyles.who} flexDirection={isSplit ? 'row' : 'column'} alignItems={isSplit && art.isAtFoot ? 'flex-end' : 'center'} rowGap={spacing.parts}>
+          <Box {...cardStyles.portrait} width={left}>
+            {art.portrait(left, isSplit ? pictureRows : CARD.pictureRows.stacked, facts, right)}
           </Box>
-          <Box width={right} flexShrink={1}>
+          <Box {...cardStyles.facts} width={right}>
             {art.facts(facts, right)}
           </Box>
         </Box>
         <Box marginY={margin}>
-          <Text italic dimColor>{character}</Text>
+          <Text {...LOOKS.quote}>{character}</Text>
         </Box>
         {art.stats(stats, inside, spacing)}
       </Box>
-      <Box flexDirection="row" columnGap={2}>
+      <Box {...cardStyles.buttons}>
         <Button key="card-feed" hotkey="f" label={words.feed} onPress={feed} />
         <Button key="close" hotkey="c" role="dismiss" label={words.close} onPress={close} />
       </Box>

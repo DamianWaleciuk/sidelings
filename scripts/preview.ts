@@ -15,17 +15,11 @@ import { DISH_SIZE, EMPTY } from '../src/creatures/model/creature'
 import type { Animation, Creature, Grid, Palette } from '../src/creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH, DOT_BITS, BRAILLE_BASE, paint } from '../src/creatures/model/paint'
 import { CREATURES } from '../src/creatures/catalog'
+import { BACKGROUND, GAP, GIF, PAGE, POSES, TEXT } from './preview-style'
 
-/** Dots between one pet and the next. */
-const GAP = 4
 const LENGTH_MS = 9_000
 /** A GIF counts time in hundredths of a second, and players slow down what is shorter than two. */
 const MIN_FRAME_MS = 20
-const BACKGROUND = '#1e1e26'
-const TEXT = '#f0f0f5'
-
-const POSES = { dot: 8, columns: 8 }
-const GIF = { dot: 4, columns: 5 }
 
 /** What a picture is drawn of. */
 type Drawn = Pick<Creature, 'width' | 'height'> & { palette: Palette }
@@ -160,10 +154,7 @@ function drawPage(creatures: readonly { id: string; rarity: number; names: reado
     const cells = names.map(name => `<span>${name}</span>`).join('')
     return `<figure><h2>${id} ${'★'.repeat(rarity)}</h2><img src="${id}.gif" alt="${id}"><figcaption>${cells}</figcaption><img src="${id}-food.png" alt="food of ${id}"></figure>`
   })
-  return `<!doctype html><meta charset="utf-8"><title>Sidelings</title><style>
-body{margin:2rem;background:${BACKGROUND};color:${TEXT};font:14px system-ui;display:flex;flex-wrap:wrap;gap:3rem}
-figure{margin:0}figcaption{display:grid;grid-template-columns:repeat(${GIF.columns},1fr);gap:.2rem 1rem;opacity:.7}
-</style>${figures.join('')}`
+  return `<!doctype html><meta charset="utf-8"><title>Sidelings</title><style>${PAGE}</style>${figures.join('')}`
 }
 
 function openInBrowser(path: string): void {

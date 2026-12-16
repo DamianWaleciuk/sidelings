@@ -8,22 +8,14 @@ import type { Bowl } from '../../food/bowl'
 import { LAMPS, LAMP_PALETTE } from '../../pet/lamp'
 import { capital } from '../../words'
 import type { Wording } from '../../words'
-import { FULL_WIDTH, drawBubble, roomForBubble } from './bubble'
-import { COLUMN, drawClickArea } from './click-area'
+import { BAND, BUBBLE, COLUMN, ICONS, STILL_MS, bandStyles, feedButton } from '../styles/panel'
+import { LOOKS } from '../styles/theme'
+import { drawBubble, roomForBubble } from './bubble'
+import { drawClickArea } from './click-area'
 import { label } from './label'
 import type { Stroll } from './stroll'
 import { toSvg } from './svg'
 import { createWalk } from './walk'
-
-/** Pixels a dot of the drawing takes. */
-const DOT = 2
-/** The share of the band the pet walks over; the rest is for the buttons. */
-const TRACK_SHARE = 0.5
-const MAX_TRACK = 240
-/** What the widest button takes, in columns, so that a narrow panel does not break its words. */
-const BUTTON_COLUMNS = 18
-const ICON_COLUMNS = 3
-const GAPS = 2
 
 export type BandActions = Record<'feed' | 'stats' | 'pets' | 'pet' | 'sleep' | 'wake' | 'settings' | 'hush', () => Promise<unknown>>
 export type BandProps = {
@@ -40,9 +32,9 @@ export type BandProps = {
 
 /** How wide the track is, in dots: wide enough for a whole bubble where the buttons leave the room. */
 export function trackOf(pet: Creature, columns: number): number {
-  const share = columns * COLUMN * TRACK_SHARE
-  const left = (columns - BUTTON_COLUMNS - ICON_COLUMNS - GAPS) * COLUMN
-  return Math.max(pet.width, Math.min(MAX_TRACK, Math.floor(Math.max(share, Math.min(FULL_WIDTH, left)) / DOT)))
+  const share = columns * COLUMN * BAND.trackShare
+  const left = (columns - BAND.buttonColumns - BAND.iconColumns - BAND.gaps) * COLUMN
+  return Math.max(pet.width, Math.min(BAND.maxTrack, Math.floor(Math.max(share, Math.min(BUBBLE.fullWidth, left)) / BAND.dot)))
 }
 
 const shift = ([first, ...rest]: Animation, x: number): Animation => [{ ...first, x }, ...rest.map(step => ({ ...step, x }))]
@@ -63,7 +55,7 @@ export function drawPetBand(elements: Elements['vscode'], band: BandProps): Rend
   const { Box, Text, Button, Svg, Markdown } = elements
   const { pet, mood, bubble, bowl, words, columns, stroll, now, actions } = band
   const track = trackOf(pet, columns)
-  const trackWidth = track * DOT
+  const trackWidth = track * BAND.dot
   const walk = createWalk(pet, track)
 
   const isStrolling = bubble === null && (mood === 'idle' || mood === 'work')
@@ -72,51 +64,48 @@ export function drawPetBand(elements: Elements['vscode'], band: BandProps): Rend
     ? toSvg(stroll.go(walk, now), pet.palette, { width: track, isOnce: true, still: walk[0] })
     : toSvg(shift(pet.animations[mood], x), pet.palette, { width: track })
 
-  const speech = bubble === null ? undefined : drawBubble(bubble.text, { trackWidth, middle: (x + pet.width / 2) * DOT, outline: pet.palette.O })
+  const speech = bubble === null ? undefined : drawBubble(bubble.text, { trackWidth, middle: (x + pet.width / 2) * BAND.dot, outline: pet.palette.O })
   const lamp = LAMPS[mood]
-  const roomRows = Math.ceil((speech?.height ?? roomForBubble(trackWidth)) / DOT)
+  const roomRows = Math.ceil((speech?.height ?? roomForBubble(trackWidth)) / BAND.dot)
   const drawAbove = () => {
     if (speech) return speech.source
     const grid = atFoot(lamp ?? [EMPTY.repeat(pet.width)], roomRows)
-    return toSvg([{ grid, ms: 1000, x: x + Math.floor((pet.width - (grid[0]?.length ?? 0)) / 2) }], LAMP_PALETTE, { width: track })
+    return toSvg([{ grid, ms: STILL_MS, x: x + Math.floor((pet.width - (grid[0]?.length ?? 0)) / 2) }], LAMP_PALETTE, { width: track })
   }
 
   const isEmpty = isHungry(bowl)
   return (
-    // Stretched in so many words: beside a lone button the editor would line the columns up by their text.
-    <Box flexDirection="row" flexWrap="nowrap" alignItems="stretch" justifyContent="space-between" columnGap={1}>
-      <Box flexDirection="column" justifyContent="space-between" flexShrink={1} flexGrow={1} minWidth={BUTTON_COLUMNS}>
-        <Box flexDirection="row" flexWrap="wrap" columnGap={1} rowGap={0.15}>
-          {/* Solid only when it is the thing to do; the rest are light outlines. */}
-          <Button key="feed" label={label(pet.foodIcon, capital(words.feed))} dimColor={!isEmpty} variant={isEmpty ? 'primary' : 'secondary'} onPress={actions.feed} />
+    <Box {...bandStyles.band}>
+      <Box {...bandStyles.controls}>
+        <Box {...bandStyles.buttons}>
+          <Button key="feed" label={label(pet.foodIcon, capital(words.feed))} {...(isEmpty ? feedButton.wanted : feedButton.usual)} onPress={actions.feed} />
           {mood === 'bed' ? (
-            <Button key="wake" label={label('☀️', capital(words.wake))} dimColor onPress={actions.wake} />
+            <Button key="wake" label={label(ICONS.wake, capital(words.wake))} {...LOOKS.faint} onPress={actions.wake} />
           ) : (
-            <Button key="sleep" label={label('🌙', capital(words.sleep))} dimColor onPress={actions.sleep} />
+            <Button key="sleep" label={label(ICONS.sleep, capital(words.sleep))} {...LOOKS.faint} onPress={actions.sleep} />
           )}
-          {/* On a line of its own, under the first two. */}
-          <Box width="100%" flexDirection="row" flexWrap="wrap" columnGap={1} rowGap={0.15}>
-            <Button key="stats" label={label('📊', capital(words.statsTitle))} dimColor onPress={actions.stats} />
-            <Button key="pets" label={label('🐾', capital(words.pets))} dimColor onPress={actions.pets} />
+          <Box {...bandStyles.moreButtons}>
+            <Button key="stats" label={label(ICONS.stats, capital(words.statsTitle))} {...LOOKS.faint} onPress={actions.stats} />
+            <Button key="pets" label={label(ICONS.pets, capital(words.pets))} {...LOOKS.faint} onPress={actions.pets} />
           </Box>
         </Box>
-        <Text dimColor>{isEmpty ? words.bowlEmpty : words.inBowl(words.count(bowl.tokens))}</Text>
+        <Text {...LOOKS.faint}>{isEmpty ? words.bowlEmpty : words.inBowl(words.count(bowl.tokens))}</Text>
       </Box>
-      <Box flexDirection="column" justifyContent="flex-end" flexShrink={0} width={trackWidth / COLUMN}>
-        <Svg source={drawAbove()} alt={bubble?.text ?? (lamp ? 'a lamp' : '')} width={trackWidth} height={roomRows * DOT} />
+      <Box {...bandStyles.track} width={trackWidth / COLUMN}>
+        <Svg source={drawAbove()} alt={bubble?.text ?? (lamp ? 'a lamp' : '')} width={trackWidth} height={roomRows * BAND.dot} />
         {speech && drawClickArea(elements, { key: 'close', left: speech.left, width: speech.width, height: speech.height, onPress: actions.hush })}
         <Svg
           source={picture}
           alt={`${pet.id}, ${isStrolling ? 'strolling' : mood}`}
           width={trackWidth}
-          height={pet.height * DOT}
+          height={pet.height * BAND.dot}
         />
         {/* All of the track, as a picture that plays by itself does not tell where the pet is. */}
-        {drawClickArea(elements, { key: 'pet', width: trackWidth, height: pet.height * DOT, onPress: actions.pet })}
+        {drawClickArea(elements, { key: 'pet', width: trackWidth, height: pet.height * BAND.dot, onPress: actions.pet })}
       </Box>
       {/* A button of one sign gets a frame or an underline; a link with a press of its own gets neither, but takes all the width it is given. */}
-      <Box flexShrink={0} width={ICON_COLUMNS}>
-        <Markdown key="settings" text="[⚙️](https://settings.invalid)" onLinkPress={actions.settings} />
+      <Box {...bandStyles.corner}>
+        <Markdown key="settings" text={`[${ICONS.settings}](https://settings.invalid)`} onLinkPress={actions.settings} />
       </Box>
     </Box>
   )

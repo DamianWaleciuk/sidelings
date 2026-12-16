@@ -23,6 +23,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | the character card | `src/ui/panes/card.tsx` lays it out for all; `card-art.tsx` in `terminal/` and in `panel/` draws its pet and bars |
 | the list of creatures to choose from | `src/ui/panes/pets.tsx`; whose they are, since when, and which one is out: `src/pet/collection.ts` |
 | the menu or the settings | `src/ui/panes/`: `feed.tsx` (but `src/ui/panel/feed.tsx` in VS Code), `settings.tsx` |
+| how anything looks: colours, sizes, gaps, borders, fonts, icons | `src/ui/styles/`: `theme.ts` and `bubble.ts` for all surfaces, `panes.ts`, `terminal.ts`, `panel.ts` for each; the pages of `npm run preview` have `scripts/preview-style.ts` |
 | how words are laid out in a bubble, or a still drawing in braille | `src/ui/bubble-layout.ts`, `src/ui/grid.tsx`: shared by the surfaces |
 | what `/sidelings` answers, and what buttons do | `src/command.ts` |
 | what the pet does, and when | `src/pet/mood.ts`, and `lamp.ts` for the lamp at bedtime |
@@ -47,6 +48,8 @@ Rules:
 
 - Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `settings` > `words` > `creatures` > `language`, `text-width`. The surfaces in `ui/` never import from each other.
 - Drawing is in `ui/` and takes what it shows and what its buttons do as arguments: no `$` there.
+- No looks in the drawing code: a colour, size, gap or sign has a name in `src/ui/styles/`, and fixed layout props come from there as one object (`{...bandStyles.band}`). Only what is worked out while drawing is set in place. The styles of one surface never import those of the other.
+- Something new is drawn with the styles there are: read `src/ui/styles/` first and take its colours, looks, gaps and layouts as they are. Where none fits, say so and ask the owner before adding one; never add a near copy of one, such as another grey or a slightly different gap. A layout that two places share gets one name, not two.
 - Logic that needs no `$` goes in a file of its own, with a test. Only code that must touches `$`.
 - Functions that take `$` must be top-level declarations, and each `$.state` value is declared and read in the file that owns it: `validate` refuses the rest.
 - `Pet.tsx` and `Bubble.tsx` run on the drawing surface, so no hook runs per frame. Clicks come back as `ui.message`.

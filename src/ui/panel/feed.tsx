@@ -8,49 +8,46 @@ import { foodsOf } from '../../food/foods'
 import { capital } from '../../words'
 import type { Wording } from '../../words'
 import type { FeedActions } from '../panes/feed'
+import { FOOD_PICTURE, ICONS, STILL_MS, menuStyles } from '../styles/panel'
+import { LOOKS } from '../styles/theme'
 import { label } from './label'
 import { toSvg } from './svg'
-
-/** Pixels the drawing of a food takes: three for each of its dots. */
-const PICTURE = 36
-/** Four cards in a row where the panel has the room, else fewer. */
-const CARD_COLUMNS = 18
 
 /** The menu for the VS Code panel, which draws no more of a button than its words: a card for each food, with its button at the foot. */
 export function drawFeedCards({ Box, Text, Button, Svg }: Elements['vscode'], pet: Creature, bowl: Bowl, words: Wording, { feed, take, close }: FeedActions): RenderElement {
   return (
-    <Box flexDirection="column" rowGap={0.6}>
-      <Box flexDirection="column">
-        <Text bold>{words.feedYourPet}</Text>
+    <Box {...menuStyles.menu}>
+      <Box {...menuStyles.heading}>
+        <Text {...LOOKS.title}>{words.feedYourPet}</Text>
         <Text>{describeBowl(bowl, words)}</Text>
       </Box>
-      <Box flexDirection="row" flexWrap="wrap" alignItems="stretch" columnGap={1.5} rowGap={0.5}>
+      <Box {...menuStyles.cards}>
         {foodsOf(pet, words.language).map(({ id, name, tokens, palette, grid }) => {
           const { remarks, dollars } = worthOf(tokens, bowl.days)
           return (
-            <Box flexDirection="column" flexShrink={0} width={CARD_COLUMNS} borderStyle="round" paddingX={1} paddingY={0.4} rowGap={0.4}>
-              <Box flexDirection="row" flexWrap="nowrap" alignItems="center" columnGap={1}>
-                <Svg source={toSvg([{ grid, ms: 1000 }], palette)} alt="" width={PICTURE} height={PICTURE} />
-                <Box flexDirection="column">
-                  <Text bold>{name}</Text>
-                  <Text dimColor>{`~${showDollars(dollars)}`}</Text>
+            <Box {...menuStyles.card}>
+              <Box {...menuStyles.food}>
+                <Svg source={toSvg([{ grid, ms: STILL_MS }], palette)} alt="" width={FOOD_PICTURE} height={FOOD_PICTURE} />
+                <Box {...menuStyles.words}>
+                  <Text {...LOOKS.title}>{name}</Text>
+                  <Text {...LOOKS.faint}>{`~${showDollars(dollars)}`}</Text>
                 </Box>
               </Box>
-              <Box flexDirection="column">
+              <Box {...menuStyles.words}>
                 <Text>{words.tokens(words.count(tokens))}</Text>
-                <Text dimColor>{words.remarks(words.count(remarks))}</Text>
+                <Text {...LOOKS.faint}>{words.remarks(words.count(remarks))}</Text>
               </Box>
               <Button key={`food-${id}`} label={` ${capital(words.feed)} `} onPress={() => feed(tokens)} />
             </Box>
           )
         })}
       </Box>
-      <Box flexDirection="row" flexWrap="wrap" columnGap={1} rowGap={0.4}>
-        {!isHungry(bowl) && <Button key="take-half" label={label('🥄', capital(words.takeHalf))} dimColor onPress={() => take(Math.ceil(bowl.tokens / 2))} />}
-        {!isHungry(bowl) && <Button key="take-all" label={label('🥣', capital(words.takeAll))} dimColor onPress={() => take()} />}
-        <Button key="close" role="dismiss" label={label('✕', capital(words.close))} dimColor onPress={close} />
+      <Box {...menuStyles.buttons}>
+        {!isHungry(bowl) && <Button key="take-half" label={label(ICONS.takeHalf, capital(words.takeHalf))} {...LOOKS.faint} onPress={() => take(Math.ceil(bowl.tokens / 2))} />}
+        {!isHungry(bowl) && <Button key="take-all" label={label(ICONS.takeAll, capital(words.takeAll))} {...LOOKS.faint} onPress={() => take()} />}
+        <Button key="close" role="dismiss" label={label(ICONS.close, capital(words.close))} {...LOOKS.faint} onPress={close} />
       </Box>
-      <Text dimColor>{words.nothingBought}</Text>
+      <Text {...LOOKS.faint}>{words.nothingBought}</Text>
     </Box>
   )
 }

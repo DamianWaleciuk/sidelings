@@ -64,7 +64,10 @@ function blockAt(upper: string | undefined, lower: string | undefined): Run {
   return lower === undefined ? { text: '▀', color: upper } : { text: '▀', color: upper, background: lower }
 }
 
-/** As `paint`, but in solid blocks, twice as wide and as high. */
+/** How many times larger a drawing in solid blocks is. */
+export const SOLID_SCALE = 2
+
+/** As `paint`, but in solid blocks, `SOLID_SCALE` times as wide and as high. */
 export function paintSolid(grid: Grid, palette: Palette): Run[][] {
   const colourAt = (x: number, y: number) => {
     const key = grid[y]?.[x] ?? EMPTY

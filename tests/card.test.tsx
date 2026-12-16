@@ -8,7 +8,8 @@ import { LANGUAGE_CODES } from '../src/language'
 import { columnsOf } from '../src/text-width'
 import { drawFacts, portraitColumns } from '../src/ui/panel/card-art'
 import { scaleIn } from '../src/ui/grid'
-import { CARD_ROWS, spacingIn } from '../src/ui/panes/card'
+import { spacingIn } from '../src/ui/panes/card'
+import { PANE_ROWS } from '../src/ui/styles/panes'
 
 const PANE = {
   plugin: 'sidelings',
@@ -47,7 +48,7 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
 }
 
 test('a lower window takes the room from between the stats first, then from between the parts', () => {
-  expect([CARD_ROWS, CARD_ROWS - 1, 31].map(spacingIn)).toEqual([
+  expect([PANE_ROWS.card, PANE_ROWS.card - 1, 31].map(spacingIn)).toEqual([
     { parts: 1, stats: 1 },
     { parts: 1, stats: 0 },
     { parts: 0, stats: 0 },
@@ -77,7 +78,7 @@ test('the card asks for the whole window, and is told in words where it has no r
     return { value: isPlaced ? { isPlaced } : { isPlaced, reason: 'no room' } }
   })
   expect((await $.command.run(command('stats')))?.text).toBe('Meet your rabbit.')
-  expect(asked).toEqual([['stats', 'full', CARD_ROWS]])
+  expect(asked).toEqual([['stats', 'full', PANE_ROWS.card]])
   isPlaced = false
   const told = (await $.command.run(command('stat')))?.text
   for (const part of ['Debugger', '25%', 'The bowl is empty.']) expect(told).toContain(part)
@@ -101,7 +102,7 @@ test('the card is written in the language chosen, with names that leave room for
 test('the picture is as large as the window leaves room for', async ($, on) => {
   mock.clock(on)
   mock.store(on, { pets: { rabbit: 1 } })
-  for (const [bodyRows, scale] of [[50, 2], [CARD_ROWS, 2], [30, 2], [24, 1]] as const) {
+  for (const [bodyRows, scale] of [[50, 2], [PANE_ROWS.card, 2], [30, 2], [24, 1]] as const) {
     const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, scroll: { offset: 0, bodyRows } } })
     expect((await ui.find({ key: 'pet' }))?.props.width).toBe((rabbit.width / CELL_WIDTH) * scale)
     await ui.unmount()

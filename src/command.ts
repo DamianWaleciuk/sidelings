@@ -12,10 +12,11 @@ import { tellNature } from './pet/nature'
 import { goToBed, petIt, react, wakeUp } from './pet/mood'
 import { hush, say } from './pet/speech'
 import { loadWords, saveSettings } from './settings'
-import { FEED_PANE, FEED_ROWS } from './ui/panes/feed'
-import { CARD_PANE, CARD_ROWS } from './ui/panes/card'
-import { PETS_PANE, PETS_ROWS } from './ui/panes/pets'
-import { SETTINGS_PANE, SETTINGS_ROWS } from './ui/panes/settings'
+import { FEED_PANE } from './ui/panes/feed'
+import { CARD_PANE } from './ui/panes/card'
+import { PETS_PANE } from './ui/panes/pets'
+import { SETTINGS_PANE } from './ui/panes/settings'
+import { PANE_LOOK, PANE_ROWS } from './ui/styles/panes'
 import { capital, wordsIn } from './words'
 import type { Wording } from './words'
 
@@ -45,13 +46,13 @@ export async function punish($: EngineInterface, tokens?: number): Promise<numbe
 /** What can be typed after `feed` and `punish`. */
 const amountsFor = (pet: Creature, words: Wording) => words.amounts(foodsOf(pet, words.language).map(({ name }) => name).join(', '))
 
-/** How the panes open. Without a colour of its own the terminal paints a pane grey. */
-const DIALOG = { focus: true, closeOnEscape: true, backgroundColor: 'transparent' } as const
+/** How the panes open. */
+const DIALOG = { focus: true, closeOnEscape: true, ...PANE_LOOK } as const
 
 /** Opens the menu and answers with what to do next. */
 export async function openMenu($: EngineInterface): Promise<string> {
   const words = await loadWords($)
-  const { isPlaced } = await $.ui.open({ id: FEED_PANE, title: capital(words.feed), ...DIALOG, rows: FEED_ROWS })
+  const { isPlaced } = await $.ui.open({ id: FEED_PANE, title: capital(words.feed), ...DIALOG, rows: PANE_ROWS.feed })
   return isPlaced ? words.pickFood : `${words.noRoomForMenu} ${amountsFor(await currentPet($), words)}`
 }
 
@@ -88,7 +89,7 @@ export async function readStats($: EngineInterface): Promise<string[]> {
 /** Opens the card of the pet, over the whole window where there is one, and answers with what to do next. */
 export async function openCard($: EngineInterface): Promise<string> {
   const words = await loadWords($)
-  const { isPlaced } = await $.ui.open({ id: CARD_PANE, title: capital(words.statsTitle), ...DIALOG, rows: CARD_ROWS, placement: 'full' })
+  const { isPlaced } = await $.ui.open({ id: CARD_PANE, title: capital(words.statsTitle), ...DIALOG, rows: PANE_ROWS.card, placement: 'full' })
   const pet = await currentPet($)
   const { name, character } = pet.about[words.language]
   return isPlaced ? words.meet(name) : [character, ...tellNature(pet, words), ...(await readStats($))].join('\n')
@@ -97,7 +98,7 @@ export async function openCard($: EngineInterface): Promise<string> {
 /** Opens the settings and answers with what to do next. */
 export async function openSettings($: EngineInterface): Promise<string> {
   const words = await loadWords($)
-  const { isPlaced } = await $.ui.open({ id: SETTINGS_PANE, title: capital(words.settings), ...DIALOG, rows: SETTINGS_ROWS })
+  const { isPlaced } = await $.ui.open({ id: SETTINGS_PANE, title: capital(words.settings), ...DIALOG, rows: PANE_ROWS.settings })
   return isPlaced ? words.settingsOpen : words.noRoomForSettings
 }
 
@@ -126,7 +127,7 @@ async function runPets($: EngineInterface, chosen: string): Promise<string> {
   const owned = (await loadOwned($)).map(({ creature }) => creature)
   const names = owned.map(({ id }) => id).join(', ')
   if (chosen === '') {
-    const { isPlaced } = await $.ui.open({ id: PETS_PANE, title: capital(words.pets), ...DIALOG, rows: PETS_ROWS, placement: 'full' })
+    const { isPlaced } = await $.ui.open({ id: PETS_PANE, title: capital(words.pets), ...DIALOG, rows: PANE_ROWS.pets, placement: 'full' })
     return isPlaced ? words.petsOpen : words.petsList(names)
   }
   const nameOf = ({ about }: Creature) => about[words.language].name

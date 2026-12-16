@@ -4,25 +4,14 @@ import type { Act } from '../../../types'
 import { animationOf } from '../../creatures/model/animation'
 import { CELL_HEIGHT } from '../../creatures/model/paint'
 import type { Creature } from '../../creatures/model/creature'
-import { barOf } from '../../pet/nature'
+import { MOST_STARS, barOf } from '../../pet/nature'
 import { columnsOf } from '../../text-width'
 import { drawGrid, drawScaled, scaleIn } from '../grid'
-import { STAR_COLOUR } from '../panes/card'
 import type { CardArt } from '../panes/card'
+import { BAR, CARD_ART, STAR, cardArtStyles } from '../styles/terminal'
+import { COLOURS, LOOKS } from '../styles/theme'
 import type { PetProps } from './Pet'
 import { sizeOf } from './standing-pet'
-
-/** A star in solid blocks: braille would leave a gap between its two lines. */
-const STAR = ['▄▄█▄▄', '▗▛▀▜▖'] as const
-/** What it does not have, of stars and of a stat. A colour of its own: dimmed text is hardly seen in some terminals. */
-const MISSING = '#3f3f49'
-/** Solid, and a little lower than its line, so that bars under each other do not run together. */
-const BAR = '▆'
-const NAME_COLUMNS = 14
-const PERCENT_COLUMNS = 5
-const GAP = 2
-/** How wide the card is inside: as its longest taste asks for, within these. */
-const INSIDE = { least: 56, most: 64 }
 
 /** The card's stars, pet, words and bars in characters. The pet moves where drawing code runs, and stands still elsewhere. */
 export function drawCardArt(elements: Elements['terminal'] | Elements['desktop'] | Elements['mobile'], pet: Creature, act: Act): CardArt {
@@ -30,17 +19,16 @@ export function drawCardArt(elements: Elements['terminal'] | Elements['desktop']
   const size = sizeOf(pet)
   return {
     fit: facts => {
-      // The pet twice as large, as a window seldom has the rows for more.
-      const picture = 2 * size.columns
-      const asked = picture + GAP + NAME_COLUMNS + Math.max(...facts.map(([, value]) => columnsOf(value)))
-      return { inside: Math.min(INSIDE.most, Math.max(INSIDE.least, asked)), picture }
+      const picture = CARD_ART.petScale * size.columns
+      const asked = picture + CARD_ART.gap + CARD_ART.name + Math.max(...facts.map(([, value]) => columnsOf(value)))
+      return { inside: Math.min(CARD_ART.inside.most, Math.max(CARD_ART.inside.least, asked)), picture }
     },
     stars: (
-      <Box flexDirection="row" columnGap={1}>
-        {Array.from({ length: 5 }, (_, index) => (
-          <Box key={`star-${index}`} flexDirection="column">
+      <Box {...cardArtStyles.stars}>
+        {Array.from({ length: MOST_STARS }, (_, index) => (
+          <Box key={`star-${index}`} {...cardArtStyles.star}>
             {STAR.map(line => (
-              <Text color={index < pet.rarity ? STAR_COLOUR : MISSING}>{line}</Text>
+              <Text color={index < pet.rarity ? COLOURS.star : COLOURS.missing}>{line}</Text>
             ))}
           </Box>
         ))}
@@ -56,13 +44,13 @@ export function drawCardArt(elements: Elements['terminal'] | Elements['desktop']
       )
     },
     facts: (facts, columns) => (
-      <Box flexDirection="column" width={columns}>
+      <Box {...cardArtStyles.list} width={columns}>
         {facts.map(([name, value]) => (
-          <Box key={`fact-${name}`} flexDirection="row" flexWrap="nowrap">
-            <Box width={NAME_COLUMNS} flexShrink={0}>
-              <Text dimColor>{name}</Text>
+          <Box key={`fact-${name}`} {...cardArtStyles.line}>
+            <Box {...cardArtStyles.name}>
+              <Text {...LOOKS.faint}>{name}</Text>
             </Box>
-            <Box flexShrink={1}>
+            <Box {...cardArtStyles.value}>
               <Text>{value}</Text>
             </Box>
           </Box>
@@ -70,22 +58,22 @@ export function drawCardArt(elements: Elements['terminal'] | Elements['desktop']
       </Box>
     ),
     stats: (stats, columns, spacing) => {
-      const barColumns = Math.max(1, columns - NAME_COLUMNS - PERCENT_COLUMNS)
+      const barColumns = Math.max(1, columns - CARD_ART.name - CARD_ART.percent)
       return (
-        <Box flexDirection="column" width={columns} rowGap={spacing.stats}>
+        <Box {...cardArtStyles.list} width={columns} rowGap={spacing.stats}>
           {stats.map(({ name, percent }) => {
             const { done, left } = barOf(percent, barColumns, [BAR, BAR])
             return (
-              <Box key={`stat-${name}`} flexDirection="row" flexWrap="nowrap">
-                <Box width={NAME_COLUMNS} flexShrink={0}>
+              <Box key={`stat-${name}`} {...cardArtStyles.line}>
+                <Box {...cardArtStyles.name}>
                   <Text>{name}</Text>
                 </Box>
-                <Box flexDirection="row" width={barColumns} flexShrink={0}>
+                <Box {...cardArtStyles.bar} width={barColumns}>
                   <Text color={pet.palette.O}>{done}</Text>
-                  <Text color={MISSING}>{left}</Text>
+                  <Text color={COLOURS.missing}>{left}</Text>
                 </Box>
-                <Box width={PERCENT_COLUMNS} flexShrink={0} justifyContent="flex-end">
-                  <Text bold>{`${percent}%`}</Text>
+                <Box {...cardArtStyles.percent}>
+                  <Text {...LOOKS.title}>{`${percent}%`}</Text>
                 </Box>
               </Box>
             )

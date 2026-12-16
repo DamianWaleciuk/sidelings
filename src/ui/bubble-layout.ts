@@ -1,12 +1,5 @@
 import { BUBBLE_COLUMNS, columnsOf, wrap } from '../text-width'
-
-const MIN_TEXT = 10
-/** Beside the text: two borders and two blanks of padding. */
-export const SIDES = 4
-/** Above and below the text: two borders. */
-export const BORDERS = 2
-/** And with the tip of the arrow. */
-const ENDS = BORDERS + 1
+import { BORDERS, CUT, FRAME, MIN_TEXT, SIDES, TIP_ROWS } from './styles/bubble'
 
 export type BubbleLayout = { width: number; lines: string[] }
 
@@ -16,7 +9,7 @@ export function layoutBubble(text: string, room: { columns: number; rows: number
   if (columns < MIN_TEXT) return undefined
 
   const lines = wrap(text, columns)
-  if (lines.length + ENDS > room.rows) return undefined
+  if (lines.length + BORDERS + TIP_ROWS > room.rows) return undefined
 
   const longest = Math.max(MIN_TEXT, ...lines.map(columnsOf))
   return { width: longest + SIDES, lines }
@@ -31,8 +24,8 @@ export function cutBubble(text: string, room: { columns: number; rows: number })
   if (lines.length <= most) return whole
 
   let last = lines[most - 1] ?? ''
-  while (columnsOf(`${last}…`) > width - SIDES) last = last.slice(0, -1)
-  return { width, lines: [...lines.slice(0, most - 1), `${last}…`] }
+  while (columnsOf(`${last}${CUT}`) > width - SIDES) last = last.slice(0, -1)
+  return { width, lines: [...lines.slice(0, most - 1), `${last}${CUT}`] }
 }
 
 /** As `layoutBubble`, but where the room is too small the arrow goes first, and then the end of the text. */
@@ -53,5 +46,9 @@ export function squeezeBubble(text: string, room: { columns: number; rows: numbe
  */
 export function bottomEdge(width: number, tipRight: number): readonly [string, string] {
   const left = width - tipRight - 1
-  return [`╰${'─'.repeat(left - 1)}╮╭${'─'.repeat(tipRight - 2)}╯`, `${' '.repeat(left)}╰╯`]
+  const { topLeft, topRight, bottomLeft, bottomRight, across } = FRAME
+  return [
+    `${bottomLeft}${across.repeat(left - 1)}${topRight}${topLeft}${across.repeat(tipRight - 2)}${bottomRight}`,
+    `${' '.repeat(left)}${bottomLeft}${bottomRight}`,
+  ]
 }

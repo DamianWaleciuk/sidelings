@@ -11,14 +11,16 @@ import { footerRows, isPetInPane, movePet, movePetAfterDrawing, noteStatusLine }
 import { currentBubble, hush, say } from '../src/pet/speech'
 import { loadSettings, loadWords } from '../src/settings'
 import { drawPetBand } from '../src/ui/panel/band'
-import { PANEL_SPACING, drawCardPictures, drawStillPicture } from '../src/ui/panel/card-art'
+import { drawCardPictures, drawStillPicture } from '../src/ui/panel/card-art'
 import { drawFeedCards } from '../src/ui/panel/feed'
 import { REDRAW_MS, createStroll } from '../src/ui/panel/stroll'
 import { CARD_PANE, drawCard, spacingIn } from '../src/ui/panes/card'
-import { FEED_PANE, FEED_ROWS, drawFeedPane } from '../src/ui/panes/feed'
+import { FEED_PANE, drawFeedPane } from '../src/ui/panes/feed'
 import type { FeedActions } from '../src/ui/panes/feed'
-import { PETS_PANE, PETS_ROWS, drawPetsPane } from '../src/ui/panes/pets'
-import { SETTINGS_PANE, SETTINGS_ROWS, drawSettingsPane } from '../src/ui/panes/settings'
+import { PETS_PANE, drawPetsPane } from '../src/ui/panes/pets'
+import { SETTINGS_PANE, drawSettingsPane } from '../src/ui/panes/settings'
+import { PANEL_SPACING } from '../src/ui/styles/panel'
+import { PANE_ROWS } from '../src/ui/styles/panes'
 import { drawBesideBox, drawOnFloor } from '../src/ui/terminal/beside-prompt'
 import type { BesideProps } from '../src/ui/terminal/beside-prompt'
 import { drawCardArt, drawStill } from '../src/ui/terminal/card-art'
@@ -129,7 +131,7 @@ export const register: Register = on => {
       close: () => closePane($, FEED_PANE),
     }
     if (e.surface === 'vscode') return drawFeedCards($.ui.resolve(e), pet, bowl, words, actions)
-    return withPet($, e, FEED_ROWS, drawFeedPane($.ui.resolve(e), pet, bowl, words, actions))
+    return withPet($, e, PANE_ROWS.feed, drawFeedPane($.ui.resolve(e), pet, bowl, words, actions))
   })
 
   on('ui.render', { component: 'Pane', requestId: SETTINGS_PANE }, async ($, e) => {
@@ -140,7 +142,7 @@ export const register: Register = on => {
       feed: () => openMenu($),
       close: () => closePane($, SETTINGS_PANE),
     })
-    return withPet($, e, SETTINGS_ROWS, settings)
+    return withPet($, e, PANE_ROWS.settings, settings)
   })
 
   on('ui.render', { component: 'Pane', requestId: CARD_PANE }, async ($, e) => {
@@ -188,7 +190,7 @@ export const register: Register = on => {
       },
       close: () => closePane($, PETS_PANE),
     })
-    return withPet($, e, PETS_ROWS, pets)
+    return withPet($, e, PANE_ROWS.pets, pets)
   })
 
   // Closed by the person; what the mod closes itself, its own hooks do not hear.
