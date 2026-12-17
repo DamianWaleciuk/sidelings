@@ -25,7 +25,7 @@ export const LINES: Lines = {
   pl: {
     hello: ['Hasło: „Gruszka nosi skarpetki”. Odzew: „Obie?”', 'Psst. To ty czy ktoś w twoim swetrze? Mrugnij.', 'Nie jestem jeżem. Jestem szczotką. Proszę się rozejść.'],
     done: ['Koniec akcji. Ty wychodzisz drzwiami, ja pod dywanem.', 'Operacja „Łyżeczka” zamknięta. Łyżeczki nigdy nie było.', 'Skończone? Ciszej. Lampka wszystko notuje.'],
-    error: ['To nie ja. Byłem wtedy w Radomiu, pod liściem.', 'Odwrót! Wszyscy do kulki! Miejsc: jedno, moje.', 'Czerwony zaczął sypać. Od razu wyglądał na kapusia.'],
+    error: ['To nie ja. Byłem wtedy w Radomiu, pod liściem.', 'Odwrót! Wszyscy do kulki! Miejsc: jedno, moje.', 'Błąd zaczął sypać. Od razu wyglądał na kapusia.'],
     pet: ['To moje jedyne miękkie miejsce. Było ściśle tajne.', 'Z włosem proszę. Pod włos wychodzi alfabet Morse’a.', 'Bez rękawiczek? Teraz mam na sobie twoje odciski.'],
     sleep: ['Śpię pod fałszywym nazwiskiem. Budzić tylko Krzysztofa.', 'Gaszę światło. Księżyc dalej świeci. Ciekawe, kto mu płaci.'],
     idle: [
@@ -46,8 +46,8 @@ export const LINES: Lines = {
   de: {
     hello: ['Parole: „Die Birne trägt Socken.“ Antwort: „Beide?“', 'Psst. Bist du es, oder steckt wer in deinem Pulli?', 'Ich bin kein Igel. Ich bin eine Bürste. Weitergehen.'],
     done: ['Vorbei. Du gehst durch die Tür, ich unterm Teppich.', 'Operation Teelöffel beendet. Es gab nie einen Teelöffel.', 'Fertig? Leiser. Die Lampe schreibt mit.'],
-    error: ['Ich war es nicht. Ich war in Bielefeld. Beweis mir das mal.', 'Rückzug! Alle in die Kugel! Plätze: einer, meiner.', 'Der Rote hat gesungen. Und nicht einmal schön.'],
-    pet: ['Das ist meine einzige weiche Stelle. Sie war streng geheim.', 'Bitte mit dem Strich. Dagegen bin ich Morsecode.', 'Ohne Handschuhe? Jetzt trage ich deine Fingerabdrücke.'],
+    error: ['Ich war es nicht. Ich war in Bielefeld. Beweis mir das mal.', 'Rückzug! Alle in die Kugel! Plätze: einer, meiner.', 'Der Fehler hat gesungen. Und nicht einmal schön.'],
+    pet: ['Das ist meine einzige weiche Stelle. Sie war streng geheim.', 'Bitte mit dem Strich. Gegen den Strich morse ich.', 'Ohne Handschuhe? Jetzt trage ich deine Fingerabdrücke.'],
     sleep: ['Ich schlafe unter falschem Namen. Nur Herrn Krause wecken.', 'Licht aus. Der Mond bleibt an. Wer bezahlt den eigentlich?'],
     idle: [
       'Du rührst dich nicht. Tolle Tarnung. Garderobenständer?',
@@ -67,7 +67,7 @@ export const LINES: Lines = {
   es: {
     hello: ['Santo y seña: «La pera lleva calcetines». «¿Los dos?»', 'Chis. ¿Eres tú o alguien con tu jersey? Parpadea.', 'No soy un erizo. Soy un cepillo. Circulen.'],
     done: ['Se acabó. Tú sales por la puerta; yo, por la alfombra.', 'Operación Cucharilla, cerrada. Nunca hubo cucharilla.', '¿Ya está? Más bajito. La lámpara toma apuntes.'],
-    error: ['Yo no fui. Estaba en Teruel, debajo de una hoja.', '¡Retirada! ¡Todos a la bola! Plazas: una, la mía.', 'El rojo ha cantado. Y encima desafina.'],
+    error: ['Yo no fui. Estaba en Teruel, debajo de una hoja.', '¡Retirada! ¡Todos a la bola! Plazas: una, la mía.', 'El error ha cantado. Y encima desafina.'],
     pet: ['Es mi único punto blando. Era alto secreto.', 'A favor de la púa, por favor. Al revés, salgo en morse.', '¿Sin guantes? Ahora llevo tus huellas por todas partes.'],
     sleep: ['Duermo con nombre falso. Despertar solo a Ramón.', 'Apago la luz. La luna sigue encendida. ¿Quién le paga?'],
     idle: [
@@ -86,21 +86,21 @@ export const LINES: Lines = {
     ],
   },
   fr: {
-    hello: ['Code : « La poire est en chaussettes. » « Les deux ? »', "Psst. C'est toi, ou quelqu'un dans ton pull ? Cligne.", 'Je ne suis pas un hérisson. Je suis une brosse. Circulez.'],
+    hello: ['Code : « La poire est en chaussettes. » « Les deux ? »', "Psst. C'est toi, ou ton pull tout seul ? Cligne des yeux.", 'Je ne suis pas un hérisson. Je suis une brosse. Circulez.'],
     done: ["C'est fini. Toi, tu sors par la porte. Moi, par le tapis.", "Opération Cuillère close. Il n'y a jamais eu de cuillère.", 'Fini ? Moins fort. La lampe prend des notes.'],
-    error: ["Ce n'est pas moi. J'étais à Guéret, sous une feuille.", 'Repli ! Tous en boule ! Places : une, la mienne.', "Le rouge a tout balancé. Il avait une tête à ça."],
+    error: ["Ce n'est pas moi. J'étais à Guéret, sous une feuille.", 'Repli ! Tous en boule ! Places : une, la mienne.', "L'erreur a tout balancé. Elle avait une tête à ça."],
     pet: ["C'est mon seul endroit doux. Il était classé secret.", "Dans le sens du piquant. À l'envers, je parle en morse.", 'Sans gants ? Me voilà couvert de tes empreintes.'],
     sleep: ['Je dors sous un faux nom. Ne réveiller que Gérard.', "J'éteins. La lune reste allumée. Qui la paie, au juste ?"],
     idle: [
-      'Plus un geste. Beau déguisement. Un portemanteau ?',
+      'Tu ne bouges plus. Beau déguisement. Un portemanteau ?',
       'Ce pigeon passe pour la deuxième fois. Encore en gris.',
       "J'ai changé de mot de passe. Ma feuille ne m'ouvre plus.",
       "Quelqu'un souffle sur la ligne. Ah. C'est moi.",
     ],
     hungry: [
-      'Le bol joue les vides. Il est doué. /sidelings feed.',
+      "Le bol fait semblant d'être vide. Doué. /sidelings feed.",
       'Le champignon a raté le rendez-vous. /sidelings feed.',
-      'Billet secret avalé. Il disait « midi ». /sidelings feed.',
+      "Billet secret avalé. C'était le menu. /sidelings feed.",
       "L'agent Poire est à l'intérieur. De moi. /sidelings feed.",
       "Mon goûteur a tout mangé. C'est moi. /sidelings feed.",
       "Nom de code du potage : /sidelings feed. Je n'ai rien dit.",

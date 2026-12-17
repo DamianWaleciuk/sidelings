@@ -32,7 +32,7 @@ export const LINES: Lines = {
       'Z mchem się nie ścigaj. Da ci wygrać i wszystkim powie.',
       'Po drugiej stronie liścia też jest liść. Szedłem tam dzień.',
       'Mój ślad lśni jak srebro. Łyżka też, a nikt jej nie słucha.',
-      'Na każdą sprawę patrz z dwóch stron. Ja potrafię naraz.',
+      'Na sprawę patrz z dwóch stron. Ja potrafię z obu naraz.',
     ],
     hungry: [
       'Miska to rondo bez zjazdu. Szóste kółko. /sidelings feed.',
@@ -44,10 +44,10 @@ export const LINES: Lines = {
     ],
   },
   de: {
-    hello: ['Ich bin gestern losgekrochen, dich zu begrüßen. Pünktlich.', 'Besuch ist wie Tau: früh da, leise und um zehn wieder weg.', 'Wer sein Haus trägt, ist immer daheim. Schuhe bitte aus.'],
-    done: ['Jeder Weg endet an einer Mauer. Dann geht man senkrecht.', 'Wer zurückblickt, sieht den Weg. Meiner war ein Kreis.', 'Auch ein Meter ist eine Reise. Am Freitag zeige ich Dias.'],
+    hello: ['Gestern losgekrochen, um dich zu begrüßen. Pünktlich da.', 'Besuch ist wie Tau: früh da, leise und um zehn wieder weg.', 'Wer sein Haus trägt, ist immer daheim. Schuhe bitte aus.'],
+    done: ['Jeder Weg endet an einer Mauer. Dann geht es senkrecht.', 'Wer zurückblickt, sieht den Weg. Meiner war ein Kreis.', 'Auch ein Meter ist eine Reise. Am Freitag zeige ich Dias.'],
     error: ['Wer stolpert, hat einen Fuß zu viel. Ich habe nur einen.', 'Wer von der Mauer fällt, ist früher unten. Ich rate ab.', 'Durch den Riss kommt Licht. Dann Zugluft. Dann ein Ohrwurm.'],
-    pet: ['Streichle ruhig das Haus. Ich bin gerade im Hinterzimmer.', 'Eine warme Hand ist eine kleine Sonne. Ich trockne schon.', 'Berührte Augen gehen hinein. Für Salat kommen sie wieder.'],
+    pet: ['Streichle ruhig das Haus. Ich bin gerade im Hinterzimmer.', 'Eine warme Hand ist eine kleine Sonne. Ich trockne schon.', 'Wer ein Auge antippt, ist es los. Für Salat kommt es wieder.'],
     sleep: ['Nachts schließe ich ab. Ohne Tür, aber das weiß ja keiner.', 'Wer gut klebt, schläft gut. Auch an der Decke.'],
     idle: [
       'Mit Moos läuft man nicht um die Wette. Es petzt.',
@@ -58,14 +58,14 @@ export const LINES: Lines = {
     hungry: [
       'Der Napf ist ein Kreisverkehr. Runde sechs. /sidelings feed.',
       '14 000 Zähne, und keiner hat zu tun. /sidelings feed.',
-      'Papier ist auch Blatt. Seite zwei war gut. /sidelings feed.',
+      'Papier ist auch ein Blatt. Seite 2 war gut. /sidelings feed.',
       'Geduld ist bitter. Erdbeeren sind es nicht. /sidelings feed.',
       'Im Mai brach ich zum Kühlschrank auf. Bald. /sidelings feed.',
       'Das letzte Blatt teilt man. Ich war allein. /sidelings feed.',
     ],
   },
   es: {
-    hello: ['Salí ayer a recibirte. Llego justo a tiempo.', 'La visita es como el rocío: a las diez ya no queda.', 'Quien lleva su casa siempre está en casa. Pasa, no cabes.'],
+    hello: ['Salí ayer a recibirte. Llego justo a tiempo.', 'La visita es como el rocío: a las diez ya no queda.', 'Con la casa a cuestas siempre se está en casa. No cabes.'],
     done: ['Todo camino acaba en un muro. Luego se sigue muro arriba.', 'Mirando atrás se entiende el camino. El mío era un círculo.', 'Un metro también es un viaje. Traigo fotos.'],
     error: ['Para tropezar hacen falta dos pies. Yo vine con uno.', 'Quien se cae del muro llega antes. No lo recomiendo.', 'Por la grieta entra la luz. Luego el aire. Luego el vecino.'],
     pet: ['Acaricia el caparazón sin prisa. Yo estoy en otro cuarto.', 'Una mano tibia es un sol pequeño. No me vayas a secar.', 'Si tocas un ojo, se mete. Saldrá cuando haya algo que ver.'],
@@ -74,7 +74,7 @@ export const LINES: Lines = {
       'No compitas con el musgo. Te deja ganar y luego lo cuenta.',
       'Detrás de la hoja hay más hoja. Tardé un día en saberlo.',
       'Mi rastro brilla como la plata. Una cuchara, también.',
-      'Las cosas se miran por los dos lados. Yo puedo a la vez.',
+      'Las cosas se miran por los dos lados. Yo, a la vez.',
     ],
     hungry: [
       'El cuenco es una rotonda. Sexta vuelta. /sidelings feed.',
@@ -107,7 +107,7 @@ export const LINES: Lines = {
     ],
   },
   ja: {
-    hello: ['お出迎えに、昨日出発しました。ちょうど今です。', '客は朝露に似ています。十時には、もういません。', '家を背負えば、どこでも自宅。足はふいてください。'],
+    hello: ['お出迎えに、昨日出発しました。今、着きました。', '客は朝露に似ています。十時には、もういません。', '家を背負えば、どこでも自宅。足はふいてください。'],
     done: ['どの道も壁で終わります。あとは壁を登ります。', '振り返れば道が見えます。きれいな丸でした。', '一メートルも旅です。みやげ話が七日分あります。'],
     error: ['つまずくには足が二本いります。私は一本です。', '壁から落ちると早く着きます。おすすめはしません。', 'ひびから光が入ります。次に風、次にハサミムシ。'],
     pet: ['殻はご自由にどうぞ。私は奥の部屋におります。', '温かい手は小さなお日さま。少し乾いてきました。', '目は触ると引っ込みます。葉物があれば戻ります。'],

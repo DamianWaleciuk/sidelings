@@ -15,7 +15,7 @@ export const ABOUT: Abouts = {
   },
   de: {
     name: 'Waschbär',
-    character: 'Ein Schlitzohr mit weichem Herzen. Sieht in jedem Abfall einen Schatz und nimmt es persönlich, wenn etwas wirklich wegkommt.',
+    character: 'Ein Schlitzohr mit weichem Herzen. Sieht in jedem Stück Müll einen Schatz und nimmt es persönlich, wenn etwas wirklich wegkommt.',
     hobby: 'den Müll anderer Leute sortieren',
     dishes: ['Apfelrest', 'Gräte', 'Pizzarand', 'Müllsack'],
   },

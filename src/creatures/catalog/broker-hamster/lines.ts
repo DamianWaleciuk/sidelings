@@ -130,13 +130,13 @@ export const LINES: Lines = {
   },
   pt: {
     hello: ['RODINHA +9%! A noite toda subindo! E a vista é a mesma!', 'Você chegou! GENTE +12% desde o café! Vou com tudo!', 'Um passarinho me contou! Passarinho mesmo! Comprei o ninho!'],
-    done: ['FIM +30%! Fim de quê, não sei! Comprei nove!', 'Reto? Que reto! Isso é um foguete deitado!', 'Vender? Nunca! Eu seguro! O quê, eu vejo depois!'],
+    done: ['FIM +30%! Fim de quê, não sei! Comprei nove!', 'De lado? Que nada! Isso é um foguete deitado!', 'Vender? Nunca! Eu seguro! O quê, eu vejo depois!'],
     error: ['ERRO -80%! Até que enfim! Agora dá pra levar dois!', 'Vermelho! Meu tom de verde preferido!', 'Caiu? Vira o monitor! Olha aí, disparou!'],
     pet: ['PELO +15%! Carinho só pra cima! Sempre pra cima!', 'Olha a bochecha! Esquerda, aposentadoria! Direita, almoço!', '400 batimentos por minuto! Isso é que é pregão!'],
     sleep: ['Zzz... COBERTOR +2%... comprar... a outra metade...', 'Dormir? Tóquio já abriu! ...TRAVESSEIRO +8%. Tá, comprei.'],
     idle: [
       'VOCÊ: 0% em cinco minutos! É a calmaria antes da alta!',
-      'Liguei duas migalhas com um risco! A tendência é geladeira!',
+      'Liguei duas migalhas! A tendência aponta pra geladeira!',
       'Um urso mandou vender! Logo ele, que dorme meio ano!',
       'Tudo numa noz só! Meu consultor chorou! De alegria!',
     ],
@@ -146,7 +146,7 @@ export const LINES: Lines = {
       'Comi a carteira! Era quase toda semente! /sidelings feed!',
       'Compre na baixa, coma no alto! Não alcanço! /sidelings feed!',
       'Liguei pro corretor! Ocupado! Sou eu! /sidelings feed!',
-      'Dia de dividendo! Ofereço a outra face! /sidelings feed!',
+      'Dividendo! Ofereço a outra bochecha! /sidelings feed!',
     ],
   },
 }

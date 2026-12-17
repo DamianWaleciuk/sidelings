@@ -3,13 +3,13 @@ import type { Abouts } from '../../model/about'
 export const ABOUT: Abouts = {
   en: {
     name: 'Wednesday frog',
-    character: 'Loud and solemn. Announces everything to a crowd that is not there, and judges all of life by the calendar.',
+    character: 'Loud and solemn. Announces everything to a crowd that is not there, and is the only one impressed.',
     hobby: 'counting the days to Wednesday',
     dishes: ['fly', 'beetle', 'worm', 'lily'],
   },
   pl: {
     name: 'środowa żaba',
-    character: 'Donośna i uroczysta. Ogłasza wszystko tłumom, których nie ma, a całe życie ocenia według kalendarza.',
+    character: 'Głośna i uroczysta. Ogłasza wszystko tłumom, których nie ma, a całe życie ocenia według kalendarza.',
     hobby: 'odliczanie dni do środy',
     dishes: ['mucha', 'żuk', 'dżdżownica', 'lilia wodna'],
   },

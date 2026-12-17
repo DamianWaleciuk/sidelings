@@ -65,7 +65,7 @@ export const PERSONALITY: Personality = {
     tests: ["Send one eye out first. If it's fine, send the other.", 'Test the leaf before you sit on it. Then the pond below.'],
     bug: ['A small bug has a big aunt. She visits in spring.', 'Every beetle is at home somewhere. This one likes line 9.'],
     login: ['A good password is like a shell: only you fit in.', 'I knock at my own house too. Nobody opens. Very secure.'],
-    database: ['Keep only what you can carry. I keep one room.', 'A full cellar forgets its onions. Label the onions.'],
+    database: ["Keep what you'd carry uphill. I kept the doormat.", 'A full cellar forgets its onions. Label the onions.'],
     design: ["Round is never wrong. I've lived in it for years.", 'Leave some space. The best part of a leaf is the hole.'],
     refactor: ['Tidy from the middle outwards. Shells are made that way.', 'I move house every day. So far, always into this one.'],
     release: ['A ripe pear lets go by itself. Then it meets a hat.', 'Every paper boat is brave until the puddle ends.'],

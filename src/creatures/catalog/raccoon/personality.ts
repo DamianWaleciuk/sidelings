@@ -42,7 +42,7 @@ export const PERSONALITY: Personality = {
     "Here, a button. It's off the good coat.",
     "Bad day? Give it here. I'll see to the hinge.",
     "You're the real thing. I bit the corner to check.",
-    'They offered me a canoe for you. I only looked at it.',
+    'Take the warm end of the blanket. It was a flag once.',
   ],
   poke: [
     "You've gathered dust. Leave it on, dust sells.",
@@ -59,10 +59,10 @@ export const PERSONALITY: Personality = {
     "I'd put your code by the till. People like a laugh.",
     'I valued your keyboard by the crumbs. Three dinners.',
     "That haircut is handmade. By whom, we don't say.",
-    "A variable called 'x2'? No label, no sale.",
+    "Your chair squeaks in two keys. I'd sell it as a piano.",
   ],
   topics: {
-    tests: ['I test kettles by licking them. Yours looks safer.', "Untested, it's a bargain. Tested, I'd have to know."],
+    tests: ["I'd test that kettle, but it hisses at strangers.", "Untested, it's a bargain. Tested, I'd have to know."],
     bug: ["Is the moth included? Then I'll take the coat.", 'That bug has all six legs! Quick, get it a frame.'],
     login: ["A jar of old keys! One of them's bound to be yours.", 'My lock is a brick on a lid. Works on all but me.'],
     database: ["You're dropping a table? This way! I have the chairs.", 'All those rows and not one price tag. It hurts.'],

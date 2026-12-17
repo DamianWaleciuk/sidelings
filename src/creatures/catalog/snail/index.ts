@@ -16,13 +16,13 @@ const DRAWING_IN: HalfRows = {
   6: '......S....SSS',
   7: '......S...S...',
   8: '..OO..S..S....',
-  9: '..OO..S..S..SS',
-  10: '...O..S..S....',
-  11: '...O..S...S...',
-  12: '..O....S...SSS',
-  13: '..O.....S.....',
-  14: '.O.......S....',
-  15: 'OOOOOO....SSSS',
+  9: '...O..S..S..SS',
+  10: '...O..S...S...',
+  11: '...O...S...SSS',
+  12: '..O.....S.....',
+  13: '.O.......S....',
+  14: 'O.........SSSS',
+  15: 'OOOOOOOOSSSSSS',
 }
 
 /** All in: nothing but shell, with the eyes in the dark of it. The two sides make one spiral. */
@@ -60,14 +60,16 @@ const SHELL_RIGHT: HalfRows = {
 /** Stalks that hang over, each with its eye at the end. */
 const WILTED: HalfRows = {
   3: '..OOO.S....SSS',
-  4: '.O....S...S...',
+  4: '.O....S..SS...',
   5: '.O....S..S....',
   6: '.O....S..S..SS',
-  7: '.O.....S..S...',
-  8: '.O......S..SSS',
-  9: '.O.......S....',
-  10: '.O.....O..SSSS',
-  11: '.O....O.......',
+  7: '.O....S...S...',
+  8: '.O.....S...SSS',
+  9: '.O......S.....',
+  10: '.O.......SSSSS',
+  11: '.O....OOO.....',
+  12: '..OOOO......NN',
+  13: '.O............',
 }
 
 export default createCreature({
@@ -79,8 +81,8 @@ export default createCreature({
   palette: {
     O: '#c3c977', // body and stalks
     P: '#c3c977', // not in the drawing: every palette has it
-    N: '#e8818c', // mouth, shut
-    M: '#e8818c', // mouth
+    N: '#c3c977', // mouth: as the body, whose foot is in the same characters
+    M: '#c3c977', // mouth
     S: '#d9905f', // shell
   },
   half: [
@@ -88,18 +90,18 @@ export default createCreature({
     '........SS....',
     '.......S......',
     '......S....SSS',
-    '......S...S...',
+    '......S..SS...',
     '......S..S....',
     '......S..S..SS',
-    '.......S..S...',
-    '..OO....S..SSS',
-    '..OO.....S....',
-    '..O.OO....SSSS',
-    '..O...OO......',
-    '..O.........NN',
-    '.O............',
+    '......S...S...',
+    '..OO...S...SSS',
+    '...O....S.....',
+    '...O.....SSSSS',
+    '..OOOOOOO.....',
+    '.O..........NN',
     'O.............',
-    'OOOOOOOOOOOO..',
+    'O.............',
+    '.OOOOOOOOOOOOO',
   ],
   eye: { x: 3, y: 5 },
   mouthRow: 12,
@@ -123,10 +125,10 @@ export default createCreature({
     { left: DRAWING_IN, right: DRAWING_IN, eyes: 'closed', ms: 420 },
     { ms: 500 },
   ],
-  squashRow: 13,
+  squashRow: 14,
   twitch: {
-    8: '...OO...S..SSS',
-    9: '..OO.....S....',
+    8: '...OO..S...SSS',
+    9: '..OO....S.....',
   },
   sad: WILTED,
 })

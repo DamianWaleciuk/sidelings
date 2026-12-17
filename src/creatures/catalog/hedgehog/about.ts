@@ -27,7 +27,7 @@ export const ABOUT: Abouts = {
   },
   fr: {
     name: 'hérisson',
-    character: "Méfiant, feutré et terriblement sérieux. Persuadé que tout le monde écoute. Il se méfie même de lui, mais ne trahit jamais un ami.",
+    character: "Méfiant, chuchoteur et terriblement sérieux. Persuadé que tout le monde écoute. Il se méfie même de lui, mais ne trahit jamais un ami.",
     hobby: 'changer ses mots de passe',
     dishes: ['mûre', 'champignon', 'poire', 'gland'],
   },
@@ -35,7 +35,7 @@ export const ABOUT: Abouts = {
     name: 'はりねずみ',
     character: '疑り深く、いつも小声で、やけに重々しい。誰もが聞き耳を立てていると信じている。自分さえ疑うが、仲間は決して売らない。',
     hobby: 'パスワードを変えること',
-    dishes: ['木いちご', 'きのこ', '梨', 'どんぐり'],
+    dishes: ['ブラックベリー', 'きのこ', '梨', 'どんぐり'],
   },
   pt: {
     name: 'ouriço',

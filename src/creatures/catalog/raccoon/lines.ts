@@ -47,13 +47,13 @@ export const LINES: Lines = {
   de: {
     hello: ['Immer reinspaziert! Frische Ware, direkt aus der Tonne.', 'Anfassen kostet nichts. Ablecken schon.', 'Alles frisch gewaschen! Von mir. In deinem Kaffee.'],
     done: ['Gekauft wie gesehen. Das Klappern gibt es gratis dazu.', 'Dafür gebe ich zwei Kronkorken. Drei, falls es angeht.', 'Fertig? Die Reste zu mir. Ich kenne da wen im Gully.'],
-    error: ['Ein Riss? Das ist Patina. Patina kostet extra.', 'Zerfallen? Herrlich. In Einzelteilen bringt es mehr.', 'Nur der Fehler: ein Korken. Mit allen Warnungen: fünf.'],
-    pet: ['Das ist ein Flohmarkt. Fell gratis, Flöhe nach Gewicht.', 'Schwanz im Originalzustand. Ringe ab Werk, nie lackiert.', 'Ruhig weiter. Ich schätze nur kurz deine Armbanduhr.'],
+    error: ['Ein Riss? Das ist Patina. Patina kostet extra.', 'Zerfallen? Herrlich. In Einzelteilen bringt es mehr.', 'Nur der Fehler: ein Kronkorken. Mit allen Warnungen: fünf.'],
+    pet: ['Das ist ein Flohmarkt. Fell gratis, Flöhe nach Gewicht.', 'Fell im Originalzustand. Ringel ab Werk, nie lackiert.', 'Ruhig weiter. Ich schätze nur kurz deine Armbanduhr.'],
     sleep: ['Stand geschlossen. Ich schlafe in der Ware. Nicht wühlen.', 'Weck mich zum Sperrmüll. Ich habe da einen Stammplatz.'],
     idle: [
       'Tasse ohne Henkel? Nehme ich. Den Henkel habe ich schon.',
       'Eine Socke, Einzelstück. Ich weiß, wer die andere hat.',
-      'Jemand fragte, was du kostest. Mit Stuhl mehr, sage ich.',
+      'Jemand fragte, was du kostest. Mit Sessel mehr, sage ich.',
       'Die Zeile nicht wegwerfen! Die lege ich einer Lampe bei.',
     ],
     hungry: [
@@ -66,7 +66,7 @@ export const LINES: Lines = {
     ],
   },
   es: {
-    hello: ['¡Pasen y vean! Género fresco, directo del contenedor.', 'Mirar es gratis. Tocar, también. Chupar ya se paga.', 'Vendo los dos montones. El de la izquierda es mi cama.'],
+    hello: ['¡Pasen y vean! Género fresco, directo del contenedor.', 'Mirar es gratis. Tocar, también. Lamer ya se paga.', 'Vendo los dos montones. El de la izquierda es mi cama.'],
     done: ['Se vende tal cual. Lo que suena dentro va de regalo.', 'Te doy dos chapas por eso. Tres si se enciende.', '¿Se acabó? Guárdame los recortes. En la cloaca pagan bien.'],
     error: ['¿Una grieta? Eso es pátina. La pátina se cobra aparte.', '¿Se ha roto? Mejor. Por piezas le saco el doble.', 'El error suelto, una chapa. Con sus avisos, cinco.'],
     pet: ['Las caricias, gratis. Las pulgas son de época y se pagan.', 'Cola original, anillos de fábrica. Nunca repintada.', 'Sigue, sigue. Yo solo te estoy tasando el reloj.'],
@@ -82,7 +82,7 @@ export const LINES: Lines = {
       'Vendí mi almuerzo. El beneficio no llena. /sidelings feed.',
       'Medio bollo era el tapón de la bañera. /sidelings feed.',
       'En tu papelera solo hay papel. ¡Estafa! /sidelings feed.',
-      '¡Dos tapas por un borde de pizza! ¿Tres? /sidelings feed.',
+      '¡Dos chapas por un borde de pizza! ¿Tres? /sidelings feed.',
       'Vendo raspa. Compro pescado a juego. /sidelings feed.',
     ],
   },
@@ -90,7 +90,7 @@ export const LINES: Lines = {
     hello: ['Entrez, entrez ! Arrivage du jour, tout droit de la benne.', "Toucher, c'est gratuit. Sentir aussi. Lécher, ça se paie.", 'Les deux tas sont à vendre. Sur celui de gauche, je dors.'],
     done: ["Vendu en l'état. Le petit bruit dedans est offert.", "Je t'en donne deux capsules. Trois si ça s'allume.", "Fini ? Garde-moi les chutes. J'ai un client aux égouts."],
     error: ["Une fissure ? C'est la patine. La patine, c'est en sus.", "En morceaux ? Parfait. Au détail, j'en tire le double.", "L'erreur seule, une capsule. Avec ses alertes, cinq."],
-    pet: ["Caresses offertes. Les puces, elles, sont d'époque.", "Queue d'origine, anneaux d'usine. Jamais repeinte.", "Continue, continue. J'estime juste ta montre."],
+    pet: ["Caresses offertes. Les puces, elles, sont d'époque.", "Pelage d'origine, rayures d'usine. Jamais repeint.", "Continue, continue. J'estime juste ta montre."],
     sleep: ['Stand fermé. Je dors dans le stock, défense de fouiller.', "Réveille-moi pour les encombrants. J'y ai ma place."],
     idle: [
       "Ta tasse sans anse, combien ? L'anse, je l'ai déjà.",
@@ -130,7 +130,7 @@ export const LINES: Lines = {
   },
   pt: {
     hello: ['Pode chegar! Tudo fresquinho, direto da caçamba.', 'Olhar é de graça. Apertar também. Lamber eu cobro.', 'Os dois montes estão à venda. O da esquerda é minha cama.'],
-    done: ['Vendido no estado. O barulhinho lá dentro é brinde.', 'Dou duas tampinhas nisso. Três, se ligar na tomada.', 'Acabou? Os retalhos são meus. Tenho cliente no bueiro.'],
+    done: ['Vendido no estado. O barulhinho lá dentro é brinde.', 'Dou duas tampinhas nisso. Três, se ainda ligar.', 'Acabou? Os retalhos são meus. Tenho cliente no bueiro.'],
     error: ['Rachou? Isso é pátina. Pátina se cobra à parte.', 'Desmontou? Ótimo. No desmanche vale o dobro.', 'Só o erro, uma tampinha. Com os avisos originais, cinco.'],
     pet: ['Carinho é cortesia. As pulgas são de época, essas custam.', 'Cauda de único dono. Listras de fábrica, nada repintado.', 'Continua, continua. Só estou avaliando o seu relógio.'],
     sleep: ['Barraca fechada. Estou dormindo no estoque. Não remexa.', 'Me acorda no dia do cata-treco. Já guardei lugar.'],

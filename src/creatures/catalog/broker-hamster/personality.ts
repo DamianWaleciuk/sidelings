@@ -64,7 +64,7 @@ export const PERSONALITY: Personality = {
   topics: {
     tests: ["TESTS +12%! What do they do? Don't tell me, I'm in!", 'You check BEFORE you jump? Is that even legal?'],
     bug: ["BUG, brand new listing! I'm in on day one!", "It's got six legs! That's six ways to run up!"],
-    login: ['LOGIN +5%! Everybody wants in! Must be good in there!', "My password's 'buy'! Nobody guessed it! I told them!"],
+    login: ['LOGIN +5%! Everybody wants in! Must be good in there!', 'It asks who I am! The next big thing! Let me in!'],
     database: ['A table that only grows! Why would you clean that?', "DROP? Nobody panic! That's just a cheap table!"],
     design: ['Could the button point up? And a bit to the right?', 'BLUE +4%! Somebody knows something about blue!'],
     refactor: ["Same thing, new name? That's a second company!", "You split it in two! Now we've got double!"],
@@ -76,7 +76,7 @@ export const PERSONALITY: Personality = {
     push: ['PUSH +35%! Straight to market! Go, go, go!', "It's off! Did we keep any? We kept NONE?"],
     install: ['Four hundred packages! Finally, some spread!', "PACKAGE +8%! It's bringing friends! I love its friends!"],
     testsFailed: ["Red across the board? It's a sale! Everybody in!", 'TESTS -40%! A healthy correction! I read that on a mug!'],
-    errorStreak: ["{count} dips! I've run out of cheeks to buy with!", 'ERROR +{count}! Look at that trend! Unstoppable!'],
+    errorStreak: ['Dips, {count} of them! I need a second hamster!', 'ERROR +{count}! Look at that trend! Unstoppable!'],
     sameFile: ['{count} trades in {file}! Insider!', '{file} is HOT! You bought it {count} times!'],
     longTurn: ["{minutes} minutes! I've been rich twice! Not now, though!", "{minutes} minutes sideways! It's saving up for a jump!"],
     lateNight: ['Night session! Just us and the moths! Moths are up!', "You're swapping tomorrow for today! Bad rate! Bed!"],
