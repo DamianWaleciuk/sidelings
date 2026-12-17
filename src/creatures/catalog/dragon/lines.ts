@@ -70,7 +70,7 @@ export const LINES: Lines = {
     done: ["C'est fini, sur Notre ordre. Il paraîtra tantôt.", "Au trésor ! Mais plié en deux : c'est une boîte à camembert.", 'On quitte le trône à reculons. Tiens. La corbeille.'],
     error: ["Guerre à cette erreur ! Que quelqu'un Nous porte.", "Nous l'exilons par-delà les mers. La flaque, près du café.", "Notre feu a foudroyé l'ennemi ! On dit « à vos souhaits »."],
     pet: ['Un doigt, soit. La main entière serait une invasion.', 'Crime de lèse-majesté ! Récidivez, un peu plus à gauche.', 'Un dragon ne se caresse pas. Il se lustre. Avec la manche.'],
-    sleep: ["Nous avons éteint la lampe par décret. Elle l'ignore.", 'Nous dormons sur Notre or. Quatre pièces, une en chocolat.'],
+    sleep: ['Par décret, Nous éteignons la lampe. Elle fait appel.', 'Nous dormons sur Notre or. Quatre pièces, une en chocolat.'],
     idle: [
       'Nous avons conquis la soucoupe. Elle était humide.', 'Deux fois le tour du royaume ! Et votre thé fume encore.',
       "Le peuple se tait. C'est la révolution, ou le goûter.", 'Nous comptions le trésor. Sept. Atchoum ! Bon. Un.',
@@ -78,7 +78,7 @@ export const LINES: Lines = {
     hungry: [
       'Nous avons mangé le trésorier. Un nougat. /sidelings feed.', 'On Nous donne une cuillère. Nous y logeons. /sidelings feed.',
       "Nous assiégeons le frigo. Il l'ignore. /sidelings feed.", "L'écu est en or. Nos dents l'attestent. /sidelings feed.",
-      'Notre royaume pour un potage ! Sans tapis. /sidelings feed.', 'Notre ventre gronde. Le voilà duc. /sidelings feed.',
+      'Demi-royaume contre soupe ! Côté humide. /sidelings feed.', 'Notre ventre gronde. Le voilà duc. /sidelings feed.',
     ],
   },
   ja: {
@@ -91,7 +91,7 @@ export const LINES: Lines = {
     hungry: [
       '勘定奉行を食べた。最中じゃった。/sidelings feed', '匙が届いた。余がすっぽり入った。/sidelings feed',
       '冷蔵庫を兵糧攻めにした。余が空腹じゃ。/sidelings feed', '小判をかじった。本物じゃ。無念。/sidelings feed',
-      '汁物に領土の半分をやる。湿った方じゃ。/sidelings feed', '腹が鳴る。雅楽ということにした。/sidelings feed',
+      '汁物を持て。領土を半分やる。湿った方じゃ。/sidelings feed', '腹が鳴る。雅楽ということにした。/sidelings feed',
     ],
   },
   pt: {
@@ -107,7 +107,7 @@ export const LINES: Lines = {
     hungry: [
       'Comemos o tesoureiro. Era de paçoca. /sidelings feed.', 'Trouxeram uma colher. Coubemos nela. /sidelings feed.',
       'Sitiamos a geladeira. Ela nem notou. /sidelings feed.', 'Mordemos a moeda. Ouro puro. Que pena. /sidelings feed.',
-      'Meio reino por uma sopa! O lado úmido. /sidelings feed.', 'A barriga ronca. Já é barão. /sidelings feed.',
+      'Meio reino por uma sopa! O lado úmido. /sidelings feed.', 'A barriga ronca. Já é baronesa. /sidelings feed.',
     ],
   },
 }

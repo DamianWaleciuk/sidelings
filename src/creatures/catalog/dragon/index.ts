@@ -80,7 +80,7 @@ export default createCreature({
   about: ABOUT,
   personality: PERSONALITY,
   manner:
-    'Speak in the royal we, in the decrees and titles of an old court; open differently each time. In the same breath let slip how tiny you are. The person is your whole people.',
+    'Speak in the royal we, in the decrees and titles of an old court, and open differently each time. The second half of the line is a small defeat that undoes the first.',
   palette: {
     O: '#35c98e', // scales
     H: '#ffd257', // horns and spikes

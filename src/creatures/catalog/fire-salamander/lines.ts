@@ -35,7 +35,7 @@ export const LINES: Lines = {
       'The fridge is so cosy. All of it pours now. /sidelings feed.',
       'I cook by heart. The cookbook cooks itself. /sidelings feed.',
       'Dinner by candlelight. The table joined in. /sidelings feed.',
-      'My bowl has relaxed. I call it a plate. /sidelings feed.',
+      'A nice man hosed down my dinner. Rinsed! /sidelings feed.',
     ],
   },
   pl: {
@@ -72,12 +72,12 @@ export const LINES: Lines = {
       'W lodówce milutko. Wszystko do picia. /sidelings feed.',
       'Gotuję z pamięci. Przepisy poszły z dymem. /sidelings feed.',
       'Kolacja przy świecach. Stół się dołączył. /sidelings feed.',
-      'Miska mi klapła. Będzie z niej talerz. /sidelings feed.',
+      'Ktoś z podwórka umył mi obiad. Wężem! /sidelings feed.',
     ],
   },
   de: {
     hello: [
-      'Schön warm heute am Server. Die Vorhänge sind neu. Waren.',
+      'Schön warm heute am Server. Die Vorhänge sind neu. Gewesen.',
       'Komm rein! Die Klinke glüht, die findest du auch nachts.',
       'Nimm das Sofa. Die linke Seite, da ist es noch eins.',
     ],
@@ -109,12 +109,12 @@ export const LINES: Lines = {
       'Mollig im Kühlschrank. Alles trinkbar. /sidelings feed.',
       'Ich koche frei. Das Kochbuch gart noch. /sidelings feed.',
       'Kerzen zum Essen. Der Tisch macht mit. /sidelings feed.',
-      'Mein Napf gibt nach. Nun ist er ein Teller. /sidelings feed.',
+      'Mein Essen wurde abgespült. Per Schlauch! /sidelings feed.',
     ],
   },
   es: {
     hello: [
-      'Qué calorcito junto al servidor. Cortinas nuevas. Eran.',
+      'Qué calorcito junto al servidor. Cortinas nuevas. Lo eran.',
       '¡Pasa! El pomo brilla, se encuentra hasta de noche.',
       'Siéntate en el sofá. A la izquierda, ahí aún es sofá.',
     ],
@@ -124,7 +124,7 @@ export const LINES: Lines = {
       'Ponlo en el estante. Es ese montoncito tibio del suelo.',
     ],
     error: [
-      'La línea 40 chisporrotea. ¡Y hay quien paga por chimenea!',
+      'Línea 40 chisporrotea. ¡Y hay quien paga por una chimenea!',
       'Qué rojo tan hogareño. La lámpara se ha derretido de gusto.',
       '¿Ese golpe? La pared. Ahora tenemos vistas al parque.',
     ],
@@ -133,7 +133,7 @@ export const LINES: Lines = {
       'Las manchas amarillas, templadas. Las naranjas, nuevas.',
       'Qué gusto. Casi ni oigo crujir las vigas.',
     ],
-    sleep: ['Apagué la calefacción y cada vez más calor. ¡Qué muros!', '¿Lamparita? No hace falta. El armario alumbra de sobra.'],
+    sleep: ['Apagué la calefacción y hace más calor. ¡Qué muros!', '¿Lamparita? No hace falta. El armario alumbra de sobra.'],
     idle: [
       'Cuánta gente maja abajo, y todos con casco. ¿Un coro?',
       'También llaman salamandra a una estufa. ¡Qué casualidad!',
@@ -146,12 +146,12 @@ export const LINES: Lines = {
       'Qué bien se está en la nevera. Todo fluye. /sidelings feed.',
       'Cocino de memoria. El recetario se dora. /sidelings feed.',
       'Cena con velas. La mesa se ha animado. /sidelings feed.',
-      'Mi cuenco se ha relajado. Ya es plato. /sidelings feed.',
+      'Me han regado la cena. ¡Y con manguera! /sidelings feed.',
     ],
   },
   fr: {
     hello: [
-      'On est bien, près du serveur. Rideaux neufs. Enfin, étaient.',
+      'Il fait bon près du serveur. Rideaux neufs. Enfin, hier.',
       'Entre ! La poignée brille, on la trouve même la nuit.',
       "Prends le canapé. À gauche, c'est encore un canapé.",
     ],
@@ -162,7 +162,7 @@ export const LINES: Lines = {
     ],
     error: [
       'La ligne 40 crépite. Et des gens paient une cheminée !',
-      'Quel joli rouge, si intime. La lampe en a coulé.',
+      'Quel joli rouge, si intime. La lampe en a fondu.',
       'Ce grand bruit ? Le mur. Nous voilà avec vue sur le parc.',
     ],
     pet: [
@@ -181,14 +181,14 @@ export const LINES: Lines = {
       'Le pain est grillé. Le grille-pain aussi. /sidelings feed.',
       'La soupe a réduit. La casserole avec. /sidelings feed.',
       'Il fait doux dans le frigo. Tout se boit. /sidelings feed.',
-      'Je cuisine de tête. Les recettes fument. /sidelings feed.',
+      'Je cuisine de mémoire. Les recettes fument. /sidelings feed.',
       "Dîner aux chandelles. La table s'y met. /sidelings feed.",
-      "Mon bol s'est étalé. C'est une assiette. /sidelings feed.",
+      "On m'a arrosé le dîner. À la lance ! /sidelings feed.",
     ],
   },
   ja: {
     hello: ['サーバーのそばはぽかぽかです。カーテンは新品。でした。', 'どうぞ。ドアノブが光るので、夜でもすぐ分かります。', 'ソファへどうぞ。左側はまだソファです。'],
-    done: ['おしまいですか。天井も見に降りてきました。', '静かでいいですね。煙の警報器がやっと溶けました。', '棚に置いてください。床の、あの温かい山です。'],
+    done: ['おしまいですか。天井も見に降りてきました。', '静かでいいですね。煙感知器がやっと溶けました。', '棚に置いてください。床の、あの温かい山です。'],
     error: ['四十行目がパチパチと。暖炉を買わずに済みました。', '赤い灯りは落ち着きますね。電球もとろけました。', '今の音は壁です。おかげで公園が見えます。'],
     pet: ['ひんやりして、いい手ですね。袖はもう温かいです。', '黄色い模様はぬるめです。だいだい色のは新作です。', '気持ちよくて、柱のきしみも気になりません。'],
     sleep: ['暖房を切っても、どんどん暖かい。いい壁ですね。', '豆電球はいりません。たんすが朝まで明るいので。'],
@@ -203,8 +203,8 @@ export const LINES: Lines = {
       'スープにとろみが。お鍋の分です。/sidelings feed',
       '冷蔵庫の中は春です。全部飲めます。/sidelings feed',
       '勘で作ります。料理の本は煙なので。/sidelings feed',
-      'キャンドルで夕食を。食卓も点きました。/sidelings feed',
-      'どんぶりがくつろいで、平皿に。/sidelings feed',
+      'キャンドルで夕食を。食卓にも点きました。/sidelings feed',
+      '夕飯に水をくれました。ホースで。/sidelings feed',
     ],
   },
   pt: {
@@ -219,7 +219,7 @@ export const LINES: Lines = {
       'Põe na estante. É aquele montinho morno ali no chão.',
     ],
     error: [
-      'A linha 40 está estalando. E tem gente que paga lareira!',
+      'Linha 40 estalando. E tem gente que paga por uma lareira!',
       'Que vermelho aconchegante. A luminária até escorreu.',
       'Esse estrondo? Foi a parede. Agora temos vista pro parque.',
     ],
@@ -241,7 +241,7 @@ export const LINES: Lines = {
       'Que gostoso na geladeira. Virou tudo suco. /sidelings feed.',
       'Cozinho de cabeça. As receitas já assaram. /sidelings feed.',
       'Jantar à luz de velas. A mesa aderiu. /sidelings feed.',
-      'Minha tigela relaxou. Agora é um prato. /sidelings feed.',
+      'Regaram minha janta. E de mangueira! /sidelings feed.',
     ],
   },
 }

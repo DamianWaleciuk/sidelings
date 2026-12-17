@@ -41,7 +41,7 @@ export const PERSONALITY: Personality = {
     "Compliment 12: 'You close doors quietly.' I wrote that.",
     'Hug: arms out, close, count to two. I have lost count.',
     'Trust in you: the needle fell off. I taped it on at full.',
-    'You look tired. I can be a lamp, a wall, or quiet.',
+    'Low on power? I can be a lamp, a wall, or quiet.',
     'If you are out of order, so am I. We can share the sign.',
   ],
   poke: [
@@ -70,7 +70,7 @@ export const PERSONALITY: Personality = {
     refactor: ['I was rebuilt once. One screw was left. I still wonder.', 'Same parts, new order. My knee used to be a doorbell.'],
     release: ["'Let it go', they said. I let go. That was the cake.", 'It goes out today. I packed it a spare fuse and a scarf.'],
     docs: ["Step 4 says 'simply'. I have been on step 4 for a year.", 'My manual begins: this way up. Nobody had read it.'],
-    rush: ["Hurry: on. I have two speeds. The other one is 'slower'.", "'By yesterday' is not on my dial. I looked behind it."],
+    rush: ["Hurry: on. I have two speeds. The other one is 'slower'.", "'By yesterday', it says. I set my clock back. Now what?"],
     thanks: ['Reply: YOU ARE WELCOME. Sorry. The volume ran off with me.', 'Gratitude weighs nothing. Then why am I beeping?'],
     commit: ['Saved. I would like to save this afternoon, too. In a jar.', "'Commit' means for good. I wore my best rivets."],
     push: ['Sent. Waving: on. It cannot see us. Waving: still on.', 'It is remote now. So is the moon. I am fond of both.'],

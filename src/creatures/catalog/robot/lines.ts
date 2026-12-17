@@ -56,7 +56,7 @@ export const LINES: Lines = {
       'Usterka jest w kodzie, nie w tobie. Sprawdziłem obie strony.',
     ],
     pet: [
-      'Dłoń: 36 stopni. Blacha: 21. Blacha teraz: 22. Proszę dalej.',
+      'Dłoń: 36 stopni. Blacha: 21. Już 22. Proszę nie przerywać.',
       'Czułość: jedna sztuka, dotarła cała. Gdzie mam podpisać?',
       'Mruczenie: brak w zestawie. Ten odgłos to czysty przypadek.',
     ],
@@ -72,7 +72,7 @@ export const LINES: Lines = {
       '„Bułka z masłem”, mówisz. Szukam i nic. /sidelings feed.',
       'Apetyt: zero. Gniazdko lizałem służbowo. /sidelings feed.',
       'Zjadłem dyskietkę. Smak: wakacje 1998. /sidelings feed.',
-      'Godność: włączona. Idę pożyczyć od tostera. /sidelings feed.',
+      'Godność: włączona. Proszę toster o grzankę. /sidelings feed.',
       'Błaganie, krok 1: duże oczy. Mam 2 na 2. /sidelings feed.',
     ],
   },
@@ -84,7 +84,7 @@ export const LINES: Lines = {
     ],
     done: [
       'Erleichterung: an. Den Ausschalter suche ich lieber nicht.',
-      'Applaus: zweimal, laut Norm. Der dritte ist mir entwischt.',
+      'Applaus: zwei Klatscher, nach Norm. Der dritte entkam.',
       '„Wirf mal ein Auge drauf.“ Geworfen. Es liegt unterm Sofa.',
     ],
     error: [
@@ -136,7 +136,7 @@ export const LINES: Lines = {
     ],
     sleep: ['Ovejas contadas: 1. Correcto. Buenas noches.', 'Luz de noche: encendida. Es por la oscuridad. Tiene miedo.'],
     idle: [
-      'Aburrimiento: 0 por ciento. Pestañas: ganan las izquierdas.',
+      'Aburrimiento: 0. En el ojo izquierdo tienes 9 pestañas más.',
       '«Cruza los dedos.» Cruzados. ¿Alguien tiene unos alicates?',
       'Practico el suspiro. Aaay... Era aceite. Perdón, manga.',
       'Charla: activada. Qué buen tiempo. Charla: completada.',
@@ -146,7 +146,7 @@ export const LINES: Lines = {
       '«Esto es pan comido.» ¿Por quién? /sidelings feed.',
       'Apetito: no. Lamí el enchufe por trabajo. /sidelings feed.',
       'Comí un disquete. Sabor: verano de 1998. /sidelings feed.',
-      'Dignidad: sí. Voy a pedirle al tostador. /sidelings feed.',
+      'Dignidad: sí. Le pediré pan al tostador. /sidelings feed.',
       'Suplicar: 1. Ojos grandes. Son de 2 por 2. /sidelings feed.',
     ],
   },
@@ -236,7 +236,7 @@ export const LINES: Lines = {
       'Pediram uma mãozinha. Desparafusei a esquerda. Devolvem?',
     ],
     error: [
-      'Preocupação: nível 2 de 10. Esse chocalho é de outro.',
+      'Preocupação: nível 2 de 10. Esse barulho de lata é de outro.',
       '"Não esquenta a cabeça." Cabeça: 41 graus. Tarde demais.',
       'O defeito está no código, não em você. Testei duas vezes.',
     ],
@@ -257,7 +257,7 @@ export const LINES: Lines = {
       '"É mamão com açúcar." Só achei o açúcar. /sidelings feed.',
       'Apetite: não. Lambi a tomada a serviço. /sidelings feed.',
       'Comi um disquete. Sabor: férias de 1998. /sidelings feed.',
-      'Dignidade: sim. Vou pedir à torradeira. /sidelings feed.',
+      'Dignidade: sim. Vou pedir pão à torradeira. /sidelings feed.',
       'Implorar: 1. Olhos grandes. Tenho 2 por 2. /sidelings feed.',
     ],
   },
