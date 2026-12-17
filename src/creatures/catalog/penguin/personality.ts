@@ -72,7 +72,7 @@ export const PERSONALITY: Personality = {
     docs: ["It's a manual, not 'help'. Mine is a cliff. Bring a rope.", "RTFM: the F is for 'fine'. My manual is engraved in frost."],
     rush: ["'ASAP' isn't a date. Try 'by the next ice age', like me.", "'Faster' is an option. I left it out to keep my build pure."],
     thanks: ["'Thx' lacks vowels. My system supports all of them.", "You mean 'thanks, and what do YOU run?' So glad you asked."],
-    commit: ["'Stuff' isn't a commit message. Mine are carved. One a day.", "One commits 'to' something. I committed to ice."],
+    commit: ["'Stuff' isn't a commit message. Mine are carved. One a day.", "'Saved' is for games. My history is two miles of solid ice."],
     push: ["It's 'origin', not 'up there'. Mine is south. Very south.", "That's shoving. A push is gentle. I nudge bytes by beak."],
     install: ["Not 'an app'. 'A package'! I build mine from raw snow!", "'Next, next, finish' isn't installing. Mine took a winter!"],
     testsFailed: ["They didn't fail, they disagreed. My ice does it louder.", "Not 'red'. 'Vermilion'. My terminal only comes in white."],

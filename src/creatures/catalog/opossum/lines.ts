@@ -47,7 +47,7 @@ export const LINES: Lines = {
     hello: ['Leb wohl, Welt! ...Guten Morgen, meinte ich. Verzeihung.', 'HILFE, ein Gesicht! ...Ach, deins. Entschuldige. Sehr schön.', 'Die Tür LEBT! ...Ach, du schiebst sie. Das ist mir peinlich.'],
     done: ['Alles ist AUS! ...Nur diese Runde? Dann steh ich mal auf.', 'Ich bin erledigt! ...Ach, die Arbeit. Verhört. Traube?', 'Diese grausige Stille! ...Doch ganz nett. Pardon, Stille.'],
     error: ['Getroffen! Alles rot! ...Ach, der Bildschirm. Pardon.', 'Grüß mir den Wasserkocher! ...Verzeihung. Mach ruhig weiter.', 'Huch, ein Stacktrace! Ich falle! ...Moment, der Teppich.'],
-    pet: ['Man frisst mich! ...Streichelt. Das Wort war „streichelt“.', 'ZU HILFE! Oh, wie schön. ZU HILFE! ...Der war noch übrig.', 'Iiih, eine Hand! ...Deine? Verzeih die Zähne. Alle fünfzig.'],
+    pet: ['Man frisst mich! ...Streichelt. Das Wort war „streichelt“.', 'ZU HILFE! Oh, wie schön. ZU HILFE! ...Der war noch übrig.', 'Uaah, eine Hand! ...Deine? Verzeih die Zähne. Alle fünfzig.'],
     sleep: ['Mir wird schwarz vor Augen! ...Ach, das Licht. Gute Nacht.', 'Ich stürze ins NICHTS! ...Aus dem Bett. Bin gleich zurück.'],
     idle: [
       'O nein, NEIN! ...Schon gut. Mir fiel nur der letzte Mai ein.',
@@ -58,7 +58,7 @@ export const LINES: Lines = {
     hungry: [
       'Lest mein Testament vor! ...Es ist kurz: /sidelings feed.',
       'Adieu, Bananenschale! ...Ach, eine Socke. /sidelings feed.',
-      'Mein Magen KNURRT mich an! Ich gab auf. /sidelings feed.',
+      'Mein Magen KNURRT! ...Verzeihung, Magen. /sidelings feed.',
       'Ich sehe ein LICHT! ...Der Kühlschrank. /sidelings feed.',
       'Zu schwach zum Umfallen! ...Oh, ging doch. /sidelings feed.',
       'Ein Fass ohne Boden! ...Nein, nur Boden. /sidelings feed.',
@@ -88,7 +88,7 @@ export const LINES: Lines = {
   fr: {
     hello: ['Adieu, monde cruel ! ...Enfin, bonjour. Le trac, pardon.', "À L'AIDE, un visage ! ...Ah, le tien. Navré. Très joli.", "La porte est VIVANTE ! ...Ah, c'est toi qui pousses. Désolé."],
     done: ["C'est la FIN ! ...Du tour ? Ah. Bon, je me relève, alors.", "C'en est fait de moi ! ...Du travail ? J'ai mal compris.", 'Quel silence affreux ! ...Charmant, même. Pardon, silence.'],
-    error: ["Je suis touché ! Tout est rouge ! ...C'est l'écran. Pardon.", "Embrassez la bouilloire ! ...Fais comme si de rien n'était.", "Aïe, une trace ! Je tombe ! ...Minute, le tapis d'abord."],
+    error: ["Je suis touché ! Tout est rouge ! ...C'est l'écran. Pardon.", 'Embrasse la bouilloire pour moi ! ...Pardon. Continue.', "Aïe, une pile d'appels ! Je tombe ! ...Le tapis d'abord."],
     pet: ['On me dévore ! ...On me caresse. Je confonds toujours.', "AU SECOURS ! Oh, c'est doux. AU SECOURS ! ...Un de trop.", 'Hiii, une main ! ...La tienne ? Pardon pour les 50 dents.'],
     sleep: ["Tout s'éteint ! ...Ah, c'était la lampe. Merci. Bonne nuit.", 'Je tombe dans le VIDE ! ...Du lit. Je remonte, excuse-moi.'],
     idle: [

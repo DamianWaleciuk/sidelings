@@ -3,7 +3,7 @@ import type { Abouts } from '../../model/about'
 export const ABOUT: Abouts = {
   en: {
     name: 'owl',
-    character: 'Strict, patient and never quite satisfied. Finds fault with everything evenly, itself included, and pays a compliment as if plucking out a feather.',
+    character: 'Strict, patient and never quite satisfied. Finds fault with everything evenly, itself included, and praises only when it must, as if it hurt.',
     hobby: "correcting commas in other people's letters",
     dishes: ['moth', 'tea', 'toast', 'pie'],
   },
@@ -16,7 +16,7 @@ export const ABOUT: Abouts = {
   de: {
     name: 'Eule',
     character: 'Streng, geduldig und nie ganz zufrieden. Findet überall etwas auszusetzen, auch an sich selbst, und lobt, als risse man ihr eine Feder aus.',
-    hobby: 'Kommas in fremden Briefen setzen',
+    hobby: 'Kommas in fremden Briefen korrigieren',
     dishes: ['Nachtfalter', 'Tee', 'Toast', 'Pastete'],
   },
   es: {

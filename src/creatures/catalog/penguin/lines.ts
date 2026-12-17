@@ -105,7 +105,7 @@ export const LINES: Lines = {
     ],
     hungry: [
       'Der Napf ist nicht leer, er ist ausgehängt. /sidelings feed.',
-      'Genauer: Ich aß mein Home-Verzeichnis. /sidelings feed.',
+      'Korrektur: Mein Home ist aufgegessen. /sidelings feed.',
       'Kein Kühlschrank. Mein Server. Auch leer. /sidelings feed.',
       'Die Dose verweigert den Zugriff. Mir! Root! /sidelings feed.',
       'Keine Bitte, ein Befehl: /sidelings feed. Mit Schrägstrich.',
@@ -119,7 +119,7 @@ export const LINES: Lines = {
       'No es una mesa, es un punto de montaje. El mío flota.',
     ],
     done: [
-      'Lista está la sopa. Mi sistema sigue compilando.',
+      '«Lista» está la sopa. Mi sistema sigue compilando.',
       'El término es «finalizado». El mío se congeló. Va de lujo.',
       'En rigor, es una pausa. La mía viene de la glaciación.',
     ],
@@ -190,7 +190,7 @@ export const LINES: Lines = {
     hello: [
       '机ではなく、マウントポイントです。私のは流氷です。',
       '「つけた」ではなく「起動した」です。私のはまず霜取りから。',
-      '「おかえり」ではなく「再接続」です。私の氷は無線です。',
+      '「ただいま」は、正式には「再接続」です。私の氷は無線です。',
     ],
     done: [
       '「できた」は料理の話です。私のはまだコンパイル中です。',
@@ -203,8 +203,8 @@ export const LINES: Lines = {
       '「壊れた」は俗語です。うちでは「雪解け」と呼びます。',
     ],
     pet: [
-      '毛ではなく羽です。一枚ずつ手でコンパイルしました。',
-      '寝ぐせではなく冠羽です。一枚に一つ設定ファイルが。',
+      'それは羽です。一枚ずつ手でコンパイルしました。',
+      'それは冠羽です。寝ぐせに見えるのは設定ミスです。',
       '手ではなくフリッパーです。ドライバーは執筆中です。',
     ],
     sleep: ['「寝る」ではなく「スリープ」です。ふたは雪製です。', '正しくは「シャットダウン」です。まずオーロラから。'],
@@ -217,7 +217,7 @@ export const LINES: Lines = {
     hungry: [
       '空ではなく、未マウントです。/sidelings feed',
       '訂正します。ホームは食べました。/sidelings feed',
-      '冷蔵庫ではなくサーバーです。空です。/sidelings feed',
+      'あの冷蔵庫、実はサーバーです。空です。/sidelings feed',
       '缶が「権限なし」と。私はrootですよ。/sidelings feed',
       'お願いではなくコマンドです。/sidelings feed',
       '「お魚」ではなく「ニシン」です。/sidelings feed',
@@ -247,7 +247,7 @@ export const LINES: Lines = {
     sleep: ['Não é "dormir", é "suspender". Minha tampa é de neve.', 'O certo é "desligar". Começo pela aurora, que gasta mais.'],
     idle: [
       'Você quis dizer: "E você, usa qual sistema?" Gelo. Caseiro.',
-      'Mouse é um camundongo. Eu digito tudo. De nadadeira.',
+      'Mouse é camundongo. Eu digito tudo. De nadadeira.',
       'Janela tem vista. A minha é um buraco no gelo, com arenque.',
       'Não é preguiça, é tempo ocioso. O do meu sistema até brilha.',
     ],

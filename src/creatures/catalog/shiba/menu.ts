@@ -20,23 +20,23 @@ const BISCUIT: Dish = {
   ],
 }
 
-/** Bent, with a string at each end. */
+/** With a string at each end. */
 const SAUSAGE: Dish = {
   id: 'sausage',
   palette: { S: '#d9694f', K: '#f3dcae' },
   grid: [
-    '............',
-    'K..........K',
-    'KK........KK',
-    '.K........K.',
-    'SSS......SSS',
-    'SSSS....SSSS',
-    'S.SSSSSSSSSS',
-    'SS.SSSSSSSSS',
-    '.SS..SSSSSS.',
-    '..SSSSSSSS..',
-    '....SSSS....',
-    '............',
+    '..........KK',
+    '.......SS.K.',
+    '......SSSSK.',
+    '.....SSSSS..',
+    '....SSSSSSS.',
+    '...S.SSSSS..',
+    '..SS..SSS...',
+    '.SSSS..S....',
+    '..SSSSS.....',
+    '.KSSSS......',
+    '.K.SS.......',
+    'KK..........',
   ],
 }
 

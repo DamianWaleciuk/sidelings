@@ -8,10 +8,10 @@ import { PERSONALITY } from './personality'
 /** The near side of a head turned away: the snout has gone round to it. */
 const AWAY_NEAR: HalfRows = {
   4: '...O......',
-  5: '..OO......',
+  5: 'NNOO......',
   6: 'NN........',
   7: 'NN........',
-  8: '..OO......',
+  8: 'OOOO......',
 }
 
 /** The far side of it: all cheek, and no nose. */

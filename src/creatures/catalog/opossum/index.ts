@@ -54,11 +54,11 @@ export default createCreature({
     M: '#ee7f92', // mouth
   },
   half: [
-    '.KKK........',
-    'KKKKK.....KK',
-    'KKKKK.OOOOKK',
-    'KKKKKO......',
-    '.KKKO.......',
+    '..KK........',
+    '.KKKK.....KK',
+    '.KKKK.OOOOKK',
+    '..KKKO......',
+    '....O.......',
     '....O.......',
     '....O.......',
     '.....O......',

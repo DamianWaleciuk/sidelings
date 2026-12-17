@@ -54,8 +54,8 @@ export const PERSONALITY: Personality = {
   ],
   roast: [
     'Your desk: 31 objects, no thesis.',
-    "My red ink ran out at 'final_final_2'. Page 1 of 60.",
-    'That hair: strong opening, no conclusion.',
+    "Nine tabs, all 'Untitled'. I took a point off each.",
+    'That hair: 3 out of 10. The parting wanders off the topic.',
     '3 out of 10 on your own code. You asked who wrote it.',
     'Posture: a comma. Remark 2: a badly placed one.',
     'Your plan has 9 steps. Eight of them are coffee.',

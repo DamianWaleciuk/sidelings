@@ -84,9 +84,9 @@ export default createCreature({
   gait: 'walk',
   step: {
     16: '.OOOOORRRRRR',
-    17: 'O...O..RRRRR',
-    18: '.OOO.....RRR',
-    19: '...........R',
+    17: 'OOOO...RRRRR',
+    18: 'OOOO.....RRR',
+    19: '.OO........R',
   },
   menu: MENU,
   lines: LINES,

@@ -2,7 +2,7 @@ import type { Lines } from '../../model/lines'
 
 export const LINES: Lines = {
   en: {
-    hello: ['Seven years they thought you lost... You were making tea.', "Someone in this room has a twin... It's your left shoe.", 'A figure from the past stood in the door... You. With toast.'],
+    hello: ['Seven years they thought you lost... You were making tea.', "You must know the truth about your shoe... It's untied.", 'A figure from the past stood in the door... You. With toast.'],
     done: ['Was this the end? The music swelled... It was the fridge.', 'Rodrigo the semicolon took his place... and said nothing.', 'This was to be the last episode... There are 400 more.'],
     error: ['Line twelve has kept a secret... The error is its son.', 'The variable awoke and knew nothing... Not even its type.', "The bride waits. Rodrigo is missing... He's a semicolon."],
     pet: ['That hand... I know it from somewhere. A minute ago.', "You're stroking the wrong twin... I'm an only child.", 'My heart stopped. The whole prairie hushed... Hiccups.'],
@@ -23,7 +23,7 @@ export const LINES: Lines = {
     ],
   },
   pl: {
-    hello: ['Szukali cię aż w Argentynie... A ty tylko po herbatę.', 'Ktoś w tym pokoju ma zaginionego bliźniaka... Twój but.', 'W progu stanęła postać z przeszłości... Ty. Z kanapką.'],
+    hello: ['Szukali cię aż w Argentynie... A ty tylko po herbatę.', 'Muszę ci wyznać prawdę o twoim bucie... Rozwiązany.', 'W progu stanęła postać z przeszłości... Ty. Z kanapką.'],
     done: ['Czy to już koniec? Muzyka narasta... A nie, to lodówka.', 'Średnik Rodrigo stanął na końcu... i zamilkł. Jak zwykle.', 'To miał być ostatni odcinek... Zostało jeszcze czterysta.'],
     error: ['Linia dwunasta skrywa sekret... To ona jest matką błędu.', 'Zmienna ocknęła się i nic nie pamięta... Nawet typu.', 'Panna młoda czeka, a Rodriga nie ma... To był średnik.'],
     pet: ['Ta dłoń... Skądś ją znam. Sprzed minuty.', 'Głaszczesz niewłaściwego bliźniaka... Jestem jedynakiem.', 'Serce mi stanęło. Preria wstrzymała oddech... Czkawka.'],
@@ -44,10 +44,10 @@ export const LINES: Lines = {
     ],
   },
   de: {
-    hello: ['Man suchte dich bis Argentinien... Du warst nur Tee holen.', 'Jemand hier hat einen verschollenen Zwilling... Dein Schuh.', 'In der Tür: ein Gesicht von früher... Du. Mit Käsebrot.'],
+    hello: ['Man suchte dich bis nach Argentinien... Du warst Tee holen.', 'Du musst die Wahrheit erfahren... Dein Schuh ist offen.', 'In der Tür: ein Gesicht von früher... Du. Mit Käsebrot.'],
     done: ['Ist das das Ende? Die Musik schwillt an... Der Kühlschrank.', 'Rodrigo, das Semikolon, trat ans Ende... und schwieg.', 'Es sollte die letzte Folge sein... Es kommen noch 400.'],
     error: ['Zeile zwölf hütet ein Geheimnis... Der Fehler ist ihr Sohn.', 'Die Variable erwacht und weiß nichts... Nicht mal den Typ.', 'Die Braut wartet, Rodrigo fehlt... Er ist ein Semikolon.'],
-    pet: ['Diese Hand... Ich kenne sie. Von vor einer Minute.', 'Du streichelst den falschen Zwilling... Ich bin Einzelkind.', 'Mein Herz blieb stehen. Die Prärie schwieg... Schluckauf.'],
+    pet: ['Diese Hand... Ich kenne sie. Seit einer Minute.', 'Du streichelst den falschen Zwilling... Ich bin Einzelkind.', 'Mein Herz blieb stehen. Die Prärie schwieg... Schluckauf.'],
     sleep: ['Er schloss die Augen für immer... also bis halb sieben.', 'Wer löschte das Licht? Mehr in der nächsten Folge... Du.'],
     idle: [
       'Der Graf erbleicht am Kamin... Das WLAN ist weg.',
@@ -82,13 +82,13 @@ export const LINES: Lines = {
       'Lo devoró mi gemelo malvado... Un espejo. /sidelings feed.',
       'Dos hermanos, una raíz... Estaba rica. /sidelings feed.',
       'Hoy nadie cena en la hacienda... Ni yo. /sidelings feed.',
-      'Cascos a medianoche... Es mi barriga. /sidelings feed.',
+      'Galope a medianoche... Es mi barriga. /sidelings feed.',
     ],
   },
   fr: {
-    hello: ["Ciel, mon mari... Ah non, c'est toi. Entre, entre.", 'Vingt ans sans nouvelles... Il y avait du monde au café.', "Quelqu'un ici a un jumeau caché... Ta chaussure gauche."],
+    hello: ["Ciel, mon mari... Ah non, c'est toi. Entre, entre.", 'Vingt ans sans nouvelles... Il y avait du monde au café.', 'Il faut que tu saches la vérité... Ton lacet est défait.'],
     done: ["Est-ce la fin ? La musique monte... Ah, c'est le frigo.", 'Rodrigo le point-virgule ferma la marche... sans un mot.', 'Ce devait être le dernier épisode... Il en reste 400.'],
-    error: ["La ligne douze cache un secret... L'erreur est sa fille.", "La variable se réveille amnésique... Elle n'a plus de type.", "La mariée attend, Rodrigo manque... C'est un point-virgule."],
+    error: ["La ligne douze cache un secret... L'erreur est sa fille.", "La variable se réveille amnésique... Elle n'a plus de type.", "La mariée attend, mais Rodrigo... C'est un point-virgule."],
     pet: ['Cette main... Je la connais. Depuis une minute.', 'Tu caresses le mauvais jumeau... Je suis fils unique.', "Mon cœur s'arrête. La prairie se tait... Un hoquet."],
     sleep: ["Il ferma les yeux à jamais... enfin, jusqu'à sept heures.", "Qui a éteint ? Réponse au prochain épisode... C'est toi."],
     idle: [
@@ -99,7 +99,7 @@ export const LINES: Lines = {
     ],
     hungry: [
       'Qui a volé le dîner ? Tous fixent... moi. /sidelings feed.',
-      "Le pop-corn vit. Je l'ai vu... en rayon. /sidelings feed.",
+      'Le pop-corn est vivant. Vu... en rayon. /sidelings feed.',
       'Mon jumeau a tout mangé... Un miroir. /sidelings feed.',
       'Deux frères, une racine... Un délice. /sidelings feed.',
       'Au manoir, nul ne dîne... Moi non plus. /sidelings feed.',
@@ -107,7 +107,7 @@ export const LINES: Lines = {
     ],
   },
   ja: {
-    hello: ['二十年ぶりの再会…と思ったら、お茶をいれてただけ。', 'この部屋に、生き別れの双子がいる…あなたの靴です。', '扉の前に立つ謎の影…あなたでした。寝ぐせつきの。'],
+    hello: ['二十年ぶりの再会…と思ったら、お茶をいれてただけ。', 'ずっと言えなかったことがある…靴ひも、ほどけてます。', '扉の前に立つ謎の影…あなたでした。寝ぐせつきの。'],
     done: ['これで終わりなのか。高まる音楽…冷蔵庫の音でした。', 'セミコロンのロドリゴは最後に立ち…何も言わなかった。', '今夜が最終回のはずだった…あと四百話あります。'],
     error: ['十二行目には秘密があった…エラーの母親です。', '目覚めた変数は、すべてを忘れていた…型までも。', '花嫁は待つ。ロドリゴは来ない…セミコロンですから。'],
     pet: ['この手…どこかで会った気がする。一分前です。', 'なでる相手を間違えている…双子の兄は、いません。', '心臓が止まった。草原が息をのむ…しゃっくりです。'],
@@ -128,7 +128,7 @@ export const LINES: Lines = {
     ],
   },
   pt: {
-    hello: ['O Brasil inteiro te procurava... E era a fila do café.', 'Alguém aqui tem um gêmeo perdido... É o seu tênis esquerdo.', 'Vinte anos depois, a porta se abre... É você, de chinelo.'],
+    hello: ['O Brasil inteiro te procurava... E era a fila do café.', 'Você precisa saber a verdade... O seu cadarço desamarrou.', 'Vinte anos depois, a porta se abre... É você, de chinelo.'],
     done: ['Será o fim? A música sobe... Ah, é a geladeira.', 'Rodrigo, o ponto e vírgula, chegou ao fim... e se calou.', 'Era pra ser o último capítulo... Faltam quatrocentos.'],
     error: ['A linha doze esconde um segredo... O erro é filho dela.', 'A variável acordou sem memória... Esqueceu até o tipo.', 'A noiva espera, e nada do Rodrigo... É um ponto e vírgula.'],
     pet: ['Essa mão... Eu conheço de algum lugar. De um minuto atrás.', 'O carinho é no gêmeo errado... Que nada, sou filho único.', 'Meu coração parou. A pradaria se calou... Era soluço.'],

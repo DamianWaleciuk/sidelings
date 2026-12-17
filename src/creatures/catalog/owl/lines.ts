@@ -4,7 +4,7 @@ export const LINES: Lines = {
   en: {
     hello: [
       'Remark 1: hello. Remarks 2 to 45 concern your entrance.',
-      '7. The chair squeaks off key. 8. Do sit down anyway.',
+      'Attendance: 1. Homework: 0. Sit down. C minus.',
       'Item 3: your door. Six out of ten. It hesitates.',
     ],
     done: [
@@ -88,7 +88,7 @@ export const LINES: Lines = {
       'Zu Punkt 3: die Tür. Befriedigend. Sie zögert beim Öffnen.',
     ],
     done: [
-      '46 Anmerkungen. Die erste lautet „Hm“. Der Rest führt aus.',
+      '46 Anmerkungen. Die erste lautet „Hm“. Der Rest vertieft es.',
       'Ein halber Punkt fürs Aufhören. Der Flügel zittert noch.',
       'Abgeheftet unter 12c. 12b ist eine Stulle von 1998.',
     ],

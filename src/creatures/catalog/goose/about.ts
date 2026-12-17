@@ -3,14 +3,14 @@ import type { Abouts } from '../../model/about'
 export const ABOUT: Abouts = {
   en: {
     name: 'goose',
-    character: 'Menacing, smug and far too proud of tiny crimes. Takes what it likes, fears nobody and expects to be obeyed at once.',
+    character: 'Menacing, smug and far too proud of itself. Fears nobody, respects nothing and expects to be obeyed at once.',
     hobby: 'stealing things it has no use for',
     dishes: ['grass', 'crumbs', 'sandwich', 'picnic'],
   },
   pl: {
     name: 'gęś',
     character: 'Chuliganka, dumna z każdej drobnej kradzieży. Grozi o byle co, nikogo się nie boi i oczekuje natychmiastowego posłuchu.',
-    hobby: 'podkradanie rzeczy, które do niczego się jej nie przydadzą',
+    hobby: 'podkradanie rzeczy, które do niczego jej się nie przydadzą',
     dishes: ['trawa', 'okruszki', 'kanapka', 'piknik'],
   },
   de: {

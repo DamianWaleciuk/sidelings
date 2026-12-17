@@ -4,7 +4,7 @@ import type { Personality } from '../../model/personality'
 export const PERSONALITY: Personality = {
   hello: [
     'A stranger rode into town... on a swivel chair. Welcome.',
-    'The portrait in the hall has your face... It is a mirror.',
+    'Everyone froze as you walked in... You had let the cold in.',
     'A new season. The same cast, the same chair... A new mug.',
     'You came back for the inheritance... or for the charger.',
   ],
@@ -34,7 +34,7 @@ export const PERSONALITY: Personality = {
   sleep: [
     'And then it was all a dream... Not yet. Give me a minute.',
     "He murmured one name in his sleep... 'Popcorn.'",
-    "The doctors fear a coma... It's a nap. I've had several.",
+    'A deep sleep, from which nobody could wake him... A nap.',
     'To be continued... after breakfast.',
   ],
   kind: [
@@ -50,13 +50,13 @@ export const PERSONALITY: Personality = {
     'The cursor blinks. It wants to tell us... where it is.',
     'A long pause. The whole audience leans in... One has crisps.',
     "You're hiding something... A sneeze. I can see it coming.",
-    'The chair creaked. An old sin returns... Oil it.',
+    'The plant has wilted. One of us had a motive... Water it.',
   ],
   roast: [
     'Nobody suspected the desk... of having a surface.',
     'Your plan has a twist nobody saw coming... You included.',
     "You said you'd be brief... The child actor has a beard now.",
-    'That jumper came back from the dead... Twice. Let it go.',
+    'The room fell silent at your entrance... It was the socks.',
     'Your love letter changed nothing... They could not read it.',
     'Your inbox hides a dark secret... Nine hundred, unread.',
     'You have a double who does the dishes... Or so we hope.',
@@ -84,7 +84,7 @@ export const PERSONALITY: Personality = {
     ],
     refactor: [
       'A new name, the same actor... The family says nothing.',
-      'After nine years, they part... Now they are two files.',
+      'After a lifetime together, they part... Into two files.',
     ],
     release: [
       'Live, before the entire nation... Six users. One is me.',
