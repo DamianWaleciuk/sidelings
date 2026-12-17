@@ -1,0 +1,37 @@
+---
+paths:
+  - "src/creatures/**"
+  - "src/pet/collection.ts"
+  - "src/words/**"
+  - "src/language.ts"
+  - "src/text-width.ts"
+  - "scripts/new-creature.ts"
+  - "tests/creatures*"
+  - "tests/pets*"
+  - "tests/reactions*"
+---
+
+# Creatures and languages
+
+| To change | Go to |
+| --- | --- |
+| its own 30 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` and `pack.ts` |
+| who it is in words, in every language: name, character, hobby, dishes | `src/creatures/catalog/<id>/about.ts` |
+| how it talks in English, jokes about the work included | `src/creatures/catalog/<id>/personality.ts`; occasions are required, topics may be left out: `src/creatures/model/personality.ts` |
+| the form of its speech, for the model | `manner` in `src/creatures/catalog/<id>/index.ts` |
+| any other word: menus, buttons, names of stats, answers to commands | `src/words/<language>.ts`, the same in all seven |
+| the languages there are | `src/language.ts`; how wide their letters are and where lines break: `src/text-width.ts` |
+| the one big scene of a creature, such as breathing fire | `src/creatures/catalog/<id>/special.ts`; how it is put together: `src/creatures/model/scene.ts` |
+
+How to draw one and write its lines is in `src/creatures/CLAUDE.md`.
+
+- One language for all, chosen in the settings and English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). The pet speaks it, through Haiku and in its own 30 lines, and menus, buttons, stats and answers are written in it. Commands themselves stay English. The lines in `personality.ts`, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
+- Every creature has a personality of its own, which nobody can change.
+- Stats come from a pool, larger with every star (240 to 360 points), so that nobody has everything, plus a bonus of 40 in the one or two stats that are its character. Five stars have a weak side too.
+- Creatures from memes take the motif only: the name and the drawing are our own, as the mod is for others and some memes have owners.
+- Only the beaver swears, in Polish in every language, as that is its meme: from delight, in 3 or 4 of its 30 lines, and never at the person.
+- The name of a creature is shown with a capital letter, in every language: `petName` in `src/words/`. In `about.ts` it stays as in a sentence, for the model.
+- Creatures differ in size, and larger means wider, not higher: a higher one would be under its bubble.
+- Creatures will be collected: they hatch from eggs, and the more stars (`rarity`, 1 to 5), the smaller the chance. The stars are there, hatching is not yet: until then `meetAll` gives everybody every creature in the catalog as the session starts, with the day it was met.
+- The person chooses which of their creatures is out, or nobody: hidden, nothing is drawn, said or spent in any session. In VS Code the band goes too, so `/sidelings pets` is the way back.
+- Only the creature that is out is built: its frames are drawn when first asked for, and those of one creature are kept (`framesOf` in `src/creatures/model/recipe.ts`). `Pet.tsx` loads the whole catalog and has 1000 ms for it, which drawing all of them would take on a busy computer. So show the others by `still`, and never spread a creature: that draws its frames too.

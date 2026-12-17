@@ -1,0 +1,32 @@
+---
+paths:
+  - "src/click-rules.ts"
+  - "src/pet/clicks.ts"
+  - "src/pet/clicking.ts"
+  - "src/pet/mood.ts"
+  - "src/pet/act.ts"
+  - "src/pet/lamp.ts"
+  - "src/creatures/model/reactions.ts"
+  - "src/creatures/model/burst*.ts"
+  - "src/creatures/model/play.ts"
+  - "tests/click*"
+  - "tests/mood*"
+  - "tests/bed*"
+  - "tests/burst*"
+  - "tests/reactions*"
+  - "tests/special*"
+---
+
+# Clicks and moods
+
+| To change | Go to |
+| --- | --- |
+| what the pet does, and when | `src/pet/mood.ts`, `act.ts` for what is drawn, and `lamp.ts` for the lamp at bedtime |
+| what clicks on the pet bring | `src/click-rules.ts` has all the numbers, `src/pet/clicks.ts` counts, `src/pet/clicking.ts` does what a click brings |
+| what a creature shows when clicked: its burst, beaten pose, grave and rising | `src/creatures/catalog/<id>/reactions.ts`; how that moves: `src/creatures/model/reactions.ts`, `burst.ts` for what flies, `burst-scene.ts` for the pet in front of it |
+| what is played for a mood, whether once, and its picture for reduced motion | `src/creatures/model/play.ts`, for all surfaces |
+
+- Clicking the pet is play, and it answers with its body: joy with a burst, and at a click drawn by chance a bubble in place of the burst. Too many fast clicks in a row hurt it, and more of them bring its grave. Left alone for a while it rises by itself, says one of its two `risen` lines once it is all out, before anything else can be said, and all counts begin again; a click on the grave only makes that wait begin again. The numbers are in `src/click-rules.ts`. Only joy counts towards a bubble; one drawn while another is open comes at the next joy after that is closed. In bed a click only wakes the pet. `/sidelings pet` is a click too. It costs no tokens and is the same on all surfaces.
+- In its grave, until it has risen, the pet pays for nothing and reacts to no work. Bed, hiding it and choosing another creature end the grave; one chosen in another session neither rises from it nor tells of it.
+- With nothing happening the pet idles, is bored after a minute and naps two minutes later, but never while a turn goes on, however long. In the terminal and the desktop app it is also bored while the window has no focus, and glad when the person is back after 30 s or more. VS Code does not tell its panel about the focus, so there only time counts.
+- Every creature has one big scene of 3 to 5 seconds (`special`), drawn within its own frame, so that no bubble or layout makes room for it. It comes once in a round of idling and of work, once in a trip in VS Code, at the end of a turn of a minute or more the pet does not dislike, and for `/sidelings special`. It costs no tokens.
