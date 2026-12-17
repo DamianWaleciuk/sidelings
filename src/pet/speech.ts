@@ -29,6 +29,8 @@ const bubble = atom({ plugin: 'sidelings', key: 'bubble' } as const, null as Bub
 let closing: Timer | undefined
 /** The last lines said, the newest at the end. */
 let said: readonly string[] = []
+/** The id of the pet that said them: another one neither repeats nor remembers them. */
+let speaker: string | undefined
 /** When it last said a written line. */
 let spokeAt: number | undefined
 /** When it last began to think of words of its own, which cost tokens and so are rarer. */
@@ -98,6 +100,8 @@ export async function say($: EngineInterface, occasion: Occasion | undefined, { 
   if (settings.isAsleep || settings.isHidden || (await currentBubble($))?.stays) return
 
   const pet = await currentPet($)
+  if (speaker !== pet.id) said = []
+  speaker = pet.id
   const now = await $.clock.now()
   const pace = isHungry(bowl) ? HUNGRY_MS : paceOf(bowl.tokens) * quietOf(pet.nature)
   const isThinking = seen !== undefined && !isHungry(bowl)
@@ -141,6 +145,8 @@ export async function say($: EngineInterface, occasion: Occasion | undefined, { 
     })
     const { isAsleep, isHidden } = await loadSettings($)
     if (line === null || thoughtAt !== now || isAsleep || isHidden) return
+    // Another pet may be out by now, and these are not its words.
+    if ((await currentPet($)).id !== pet.id) return
     if (line === undefined) await sayWritten($, occasion, about, now)
     else await open($, line, true)
   }

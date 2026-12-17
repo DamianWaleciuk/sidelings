@@ -295,3 +295,63 @@ test('the prompt does not wait for the pet to think', async ($, on) => {
   expect(sent).toMatchObject({ text: 'fix the login' })
   finish()
 })
+
+/** A pet that thinks until `finish` lets the first answer come; `asked` is what the model was asked. */
+const thinkSlowly = (on: Parameters<typeof mock.clock>[0], text: string) => {
+  let finish = () => {}
+  const thinking = new Promise<void>(resolve => (finish = resolve))
+  const asked: string[] = []
+  on('model.complete', async (_, e) => {
+    asked.push(e.prompt)
+    if (asked.length === 1) await thinking
+    return answer(text)
+  })
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  return { asked, finish: () => finish() }
+}
+
+for (const [name, pet, args, isSaid] of [
+  ['go with it when another is chosen', 'beaver', 'pets rabbit', false],
+  ['go with it when it is hidden', 'beaver', 'pets hide', false],
+  ['go with it when it is put to bed', 'beaver', 'sleep', false],
+  ['are said when the same one is chosen again', 'beaver', 'pets beaver', true],
+  ['are said when the starter, out for one no longer there, is chosen', 'dodo', 'pets rabbit', true],
+] as const) {
+  test(`words a pet is still thinking of ${name}`, async ($, on) => {
+    const clock = mock.clock(on)
+    mock.store(on, { ...FED, settings: { pet }, pets: { beaver: 1, rabbit: 1 } })
+    const { asked, finish } = thinkSlowly(on, 'What a dam!')
+    const ui = await $.ui.mount(CELL)
+    await $.prompt.submit(typed('fix the login'))
+    await $.command.run(command(args))
+    finish()
+    await clock.advance(1)
+    expect(asked).toHaveLength(1)
+    const isOpen = (await ui.find({ key: 'bubble' })) !== undefined
+    expect(isOpen && wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text) === 'What a dam!').toBe(isSaid)
+    await ui.unmount()
+  })
+}
+
+test('a pet is told its own earlier lines, and none of the one before it', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on, { ...FED, settings: { pet: 'beaver' }, pets: { beaver: 1, rabbit: 1 } })
+  const { asked, finish } = thinkSlowly(on, '-')
+  finish()
+  const ui = await $.ui.mount(CELL)
+  const shown = async () => wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)
+  await $.command.run(command('pet'))
+  const petted = await shown()
+  await $.prompt.submit(typed('fix the login'))
+  await clock.advance(1)
+  await $.command.run(command('pets rabbit'))
+  const greeting = await shown()
+  await clock.advance(60 * 60_000)
+  // The prompt after a remark about one is let go.
+  await $.prompt.submit(typed('fix the login'))
+  await $.prompt.submit(typed('fix the login'))
+  await clock.advance(1)
+  expect(asked).toHaveLength(2)
+  expect([asked[0]?.includes(petted), asked[1]?.includes(petted), asked[1]?.includes(greeting)]).toEqual([true, false, true])
+  await ui.unmount()
+})
