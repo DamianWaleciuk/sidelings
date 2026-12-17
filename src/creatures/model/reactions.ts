@@ -19,7 +19,7 @@ export type Burst = {
   /** Its particles, small drawings that take turns. At most `MAX_BIT` dots wide and high, so that they do not hide the scraps, and best in one colour each. */
   bits: readonly [Grid, ...Grid[]]
   way: (typeof WAYS)[number]
-  /** How many particles fly, 3 unless told: 6 to 10 where they are the burst itself. The more there are, the fewer scraps. */
+  /** How many particles fly, 3 unless told: 5 to 8 where they are the burst itself. The more there are, the fewer scraps. */
   count?: number
   /** The particles are drawn with the nose up, and are turned to where they fly. */
   isSteered?: boolean

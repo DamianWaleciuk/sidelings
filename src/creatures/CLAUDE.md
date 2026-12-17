@@ -12,17 +12,18 @@ The types and `tests/creatures.test.ts` refuse a creature without these.
 | It gets bored (`-_-`) | `mouthRow` | flat and sideways eyes, a flat mouth, a yawn |
 | It has four idle acts | `signature`: an act no other creature has | `breathe`, `look` and `stretch`, and the order and pauses, which change |
 | It has one big scene | `special.ts`: a wind-up, the one big thing only it does, such as breathing fire, and a settling down, in 3 to 5 seconds | its frames; it plays now and then while idling and working, after a long turn and for `/sidelings special` |
+| It answers clicks | `reactions.ts`: the particles of its burst and the way they fly, a beaten pose, its grave and how it rises, with particles, a pose and a grave like no other creature's, see below | the confetti, the crossed eyes, the open mouth, the lines of pain and the shake, the fall of the grave, its joy |
 | It gets about the panel in its own way | `gait` | strides both ways, eyes on where it goes |
 | It has its own food | `menu.ts`: four dishes of 12 by 12 dots, from a bite to a feast, that look like no other creature's, in shape and not just in colour; `foodIcon`: one emoji of it that no other creature has | the menu and the button that feeds; the portions in tokens are the same for all (`src/food/foods.ts`) |
 | It is called something | `about.ts`: name (16 columns at most, and no other creature's in any language, as `/sidelings pets <name>` picks by it), character in a sentence or two, hobby and dishes, in all seven languages | its card, the menu and what the model is told (the English ones) |
-| It has something to say | `lines.ts`: 24 lines, six of them for an empty bowl, only this animal would say, in all seven languages, at most 60 columns each (a Japanese letter takes two). Jokes are retold and not translated word by word, and assume no gender of the reader but in the three forms `{he|she|no gender}` | nothing more |
+| It has something to say | `lines.ts`: 30 lines, eight of them for a person who does nothing, six for an empty bowl and two for being back from its grave, only this animal would say, in all seven languages, at most 60 columns each (a Japanese letter takes two). Jokes are retold and not translated word by word, and assume no gender of the reader but in the three forms `{he|she|no gender}` | nothing more |
 | It has a personality of its own | `personality.ts`: how it talks in English, with jokes about the work; no two creatures share one | these lines are said beside its own ones, in English only |
 | It speaks in its own form | `manner` in `index.ts`: one or two English sentences, at most 200 characters, on the form of its speech and not its subject ("Every line you say is a question."); the rabbit and the cat have none | a line in what the model is told, before its rules |
 | It eats when fed | nothing more: `mouthRow` again | chewing |
 | It is more or less rare | `rarity`: 1 to 5 stars | the stars on its card and in the gallery; later, how likely it is to hatch |
 | It is somebody | `nature`: six stats from 0 to 100 percent, out of the points its stars give, a topic it likes and one it dislikes, a favourite dish | what it says and how it behaves, see below |
 
-Every creature gets a GIF of all it does by itself, from `npm run preview`: never make one by hand. It is for people. To check a drawing read `.preview/<id>.png`, or `<id>-food.png` for the menu, and only when the drawing changed.
+Every creature gets a GIF of all it does by itself, from `npm run preview`: never make one by hand. It is for people. To check a drawing read `.preview/<id>.png`, `<id>-burst.png` for the burst or `<id>-food.png` for the menu, and only when the drawing changed.
 
 ## Nature
 
@@ -51,11 +52,11 @@ The personality is how it talks, the nature how it behaves; both belong to the c
 
 - Decide first how it sees the world and what form its speech has. A line is good when one can tell who says it without a name or a picture: a small scene with an exact detail, and the turn at the end.
 - The jokes already told are in the catalog: read the lines of the other creatures before writing.
-- One gag comes at most twice in the 24 lines, and no picture twice in `lines.ts` and `personality.ts` together.
+- One gag comes at most twice in the 30 lines, and no picture twice in `lines.ts` and `personality.ts` together.
 - Odd grammar sounds like the animal, never like a foreigner: broken verbs (German "du nix") mock people and not the pet.
 - A joke on a word works only where programmers of that language use the word: find another one there, do not translate it.
 - Read each language as a native who never saw the English: idioms, and second meanings of words such as tail or stroke, above all in the lines about petting. A plural that counts the reader in can give away a gender too.
-- End no line with the character `…`: it reads as text that was cut. Write three dots.
+- End no line with the character `…`: it reads as text that was cut. Write three dots. The lines for `risen` have none at all.
 
 ## Drawing
 
@@ -75,10 +76,24 @@ A recipe is the LEFT HALF of the sitting pose, where the eyes and the mouth are,
 - The first drawing mostly looks like something else. Say what a stranger would see, beside the other creatures, and change the one thing that misleads.
 - Draw everything ourselves. No art from asciiart.eu (personal use only) and none that copies `/buddy`.
 
+## Reactions to clicks
+
+Ask as a stranger: is it beaten, whose grave is this, is it an explosion? `tests/reactions.test.ts` refuses a shape that another creature has, in other colours too. Add the creature to `OWN` there.
+
+- **Burst.** The scraps of confetti are made by the builder, in the colours of its `palette`: at least 4, better 5, far apart in hue, as two close ones look like one. The first is the flash: take the brightest. Its keys may be those of the creature.
+- The particles are two or three small things of this creature, 3 to 5 dots wide, best in one colour each. They are told by their outline: leave a hole or a notch, as filled ones read as balls.
+- Where a thing is to be the burst itself, such as the fish of the cat, give it a `count` of 5 to 8; more melt into one. With `isSteered` it flies nose first and is also turned on its side and upside down: look at all of these.
+- `way` is the shape of the explosion (`WAYS` in `model/reactions.ts`). `swirl` looks like a round cloud on a still picture: its turning shows only from step to step.
+- **Beaten.** What only this animal would suffer, such as a bent aerial. Change the outline, and one side more than the other. Keep dots out of the characters of the crossed eyes and of the open mouth, or the colours mix. The eyes stay where they are when it sits, so the head cannot move.
+- **Grave.** One large thing that tells at once whose it is; a cross or grass only so that it reads as a grave. A plain tombstone or mound with a small sign is anybody's. It stands upright and is best symmetric: a long thing lying down reads as an animal. It is no larger than the sitting pose. A blank in it hides what is behind, so that a creature can look out over its edge.
+- **Rising.** It begins with `['grave', 0, 0]`, the grave where it stood and without the creature, and ends as the creature sits with its eyes open, after 1.2 to 2.5 seconds. Put the parts of the grave in `props` too, so that they can fly off, sink or be eaten.
+- There is a jump of 4 dots or more in it, with the eyes open: shut ones sit a dot lower, so the jump is short of one.
+- `palette` is for new colours of the grave and the rising only: those of the creature and of its special scene are there. Props of `special.ts` can be used again.
+
 ## Where in `model/`
 
-`recipe.ts` builds the frames, `scene.ts` lays the props of the special scene, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (`hop`; `walk`, which needs the rows of a raised paw in `step`; `float`, slowly up and down without a squat; `slither`, in and out along the ground, which it never leaves), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
+`recipe.ts` builds the frames, `scene.ts` lays the props of the special scene and of the rising, `reactions.ts` moves what clicks bring, `burst.ts` has the confetti fly and `burst-scene.ts` puts the creature before it, `play.ts` tells what is played for a mood, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (`hop`; `walk`, which needs the rows of a raised paw in `step`; `float`, slowly up and down without a squat; `slither`, in and out along the ground, which it never leaves), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
 
 ## Committing
 
-One commit a creature: `git add` its folder and `catalog/index.ts`, then a plain `git commit`. `git commit <paths>` leaves an old `plugin.json` staged, as the hook adds the version while committing.
+One commit a creature: `git add` its folder, `catalog/index.ts` and `tests/reactions.test.ts`, then a plain `git commit`. `git commit <paths>` leaves an old `plugin.json` staged, as the hook adds the version while committing.

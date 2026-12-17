@@ -6,10 +6,10 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 ## Commands
 
 - `npm run new -- <id>`: adds `src/creatures/catalog/<id>/` from a starter drawing and rebuilds the registry. Run it with no id after deleting a creature.
-- `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose), `.gif` (every animation) and `-food.png` (its menu), and lists colour clashes. Without an id it does every creature and opens a page with all of them. None of it is in git.
+- `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose), `.gif` (every animation), `-burst.png` and `-burst.gif` (its burst, step by step and playing) and `-food.png` (its menu), and lists colour clashes. Without an id it does every creature and opens a page with all of them. None of it is in git.
 - `npm run media [-- <scene>]`: makes the GIFs of the README again in `media/`, with the drawing code of the mod and a Chrome or Edge of the computer. `-- <scene> --at <ms>` writes one moment of it to `.preview/`. Run it after a change to how something on them looks.
 - `npm run check`: types, `claude plugin validate`, `claude plugin test`. Run it before calling anything done.
-- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | language [name] | gender [he | she | any] | happy | special | sad | bored | eat | work | idle`.
+- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | language [name] | gender [he | she | any] | happy | special | sad | bored | eat | work | idle | petted | hurt | grave | risen`.
 
 `npm run check` needs `.claude-plugin/types/`, which Claude Code writes the first time it loads the mod with `--plugin-dir`.
 
@@ -19,7 +19,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 
 | To change | Go to |
 | --- | --- |
-| the pet or bubble in the terminal and the desktop app | `src/ui/terminal/`: `beside-prompt.tsx` and `over-pane.tsx` place them, `standing-pet.tsx` puts them together, `Pet.tsx` and `Bubble.tsx` draw them, `messages.ts` is what their clicks send |
+| the pet or bubble in the terminal and the desktop app | `src/ui/terminal/`: `beside-prompt.tsx` and `over-pane.tsx` place them, `standing-pet.tsx` puts them together and tells whether there is room for a burst (`drawPet`), `Pet.tsx` and `Bubble.tsx` draw them, `messages.ts` is what their clicks send |
 | the pet, bubble or buttons in the VS Code panel | `src/ui/panel/`: `band.tsx` lays it out, `bubble.ts` draws the bubble, `click-area.tsx` makes pictures clickable, `feed.tsx` is the menu as cards, `svg.ts` turns animations into pictures, `walk.ts` and `stroll.ts` are the stroll, and `src/pet/beat.ts` has it drawn again |
 | the character card | `src/ui/panes/card.tsx` lays it out for all; `card-art.tsx` in `terminal/` and in `panel/` draws its pet and bars |
 | the list of creatures to choose from | `src/ui/panes/pets.tsx`; whose they are, since when, and which one is out: `src/pet/collection.ts` |
@@ -29,29 +29,32 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | how words are laid out in a bubble, or a still drawing in braille | `src/ui/bubble-layout.ts`, `src/ui/grid.tsx`: shared by the surfaces |
 | what `/sidelings` answers, and what buttons do | `src/command.ts` |
 | what the pet does, and when | `src/pet/mood.ts`, and `lamp.ts` for the lamp at bedtime |
+| what clicks on the pet bring | `src/click-rules.ts` has all the numbers, `src/pet/clicks.ts` counts, `src/pet/clicking.ts` does what a click brings |
 | what the bubble keeps clear of, and prompts that wait | `src/ui/terminal/`: `Lookout.tsx` sees it, `cuts.ts` finds the room, `queued.tsx` draws those prompts; `src/pet/queue.ts` knows them |
 | whether the pet is beside the prompt or in a pane | `src/pet/place.ts` |
 | what its stats, tastes and hobby do | `src/pet/nature.ts`; the values are in each creature, the list in `src/creatures/model/nature.ts` |
 | what the pet says, and when | `src/pet/speech.ts`; `line.ts` for the lines there are for it, `pack.ts` for drawing one that has not been said |
 | its own words, through Haiku | `src/pet/question.ts` is what is asked, `remark.ts` the call, paid from the bowl |
 | what it notices about the work | `src/pet/awareness/`: plain rules on prompts, commands, error streaks and files; no `$`, nothing stored |
-| its own 24 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` and `pack.ts` |
+| its own 30 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` and `pack.ts` |
 | who it is in words, in every language: name, character, hobby, dishes | `src/creatures/catalog/<id>/about.ts` |
 | how it talks in English, jokes about the work included | `src/creatures/catalog/<id>/personality.ts`; occasions are required, topics may be left out: `src/creatures/model/personality.ts` |
 | the form of its speech, for the model | `manner` in `src/creatures/catalog/<id>/index.ts` |
 | any other word: menus, buttons, names of stats, answers to commands | `src/words/<language>.ts`, the same in all seven |
 | the languages there are | `src/language.ts`; how wide their letters are and where lines break: `src/text-width.ts` |
 | the one big scene of a creature, such as breathing fire | `src/creatures/catalog/<id>/special.ts`; how it is put together: `src/creatures/model/scene.ts` |
+| what a creature shows when clicked: its burst, beaten pose, grave and rising | `src/creatures/catalog/<id>/reactions.ts`; how that moves: `src/creatures/model/reactions.ts`, `burst.ts` for what flies, `burst-scene.ts` for the pet in front of it |
+| what is played for a mood, whether once, and its picture for reduced motion | `src/creatures/model/play.ts`, for all surfaces |
 | how a creature looks and moves | `src/creatures/`, which has a `CLAUDE.md` of its own: what every creature must have, and how to draw one |
 | portions, the bowl, prices | `src/food/`: `foods.ts` (the dishes themselves are in `src/creatures/catalog/<id>/menu.ts`), `bowl.ts` (shared by all sessions, in `$.store`), `costs.ts` (the prices of Haiku) |
 | what is remembered between sessions | `src/settings.ts` |
 | what is kept in `$.state` | `types/index.d.ts` |
 
-Tests are in `tests/`, a file per area: `special` for the big scenes, `panel` for VS Code, `speech`, `mood` and `bed` for the terminal, `bubbles` for one at a time, `nature` for the stats, `card` for the card, `remark` for its own words, `creatures` for the rules of every creature and its lines, `pets` for the list, `place` for the floor and the agent rows, `food` for the bowl and the menu, `pack` for drawing lines, `awareness` for the topics, `settings` for the settings, `version` for the version.
+Tests are in `tests/`, a file per area: `special` for the big scenes, `panel` for VS Code, `speech`, `mood` and `bed` for the terminal, `bubbles` for one at a time, `speaker` for what is said as another creature is chosen, `clicks` for counting them, `clicking` for what they bring, `reactions` for the drawings of that, `burst` for how they play on each surface, `nature` for the stats, `card` for the card, `remark` for its own words, `creatures` for the rules of every creature and its lines, `pets` for the list, `place` for the floor and the agent rows, `food` for the bowl and the menu, `pack` for drawing lines, `awareness` for the topics, `settings` for the settings, `version` for the version. A test has 5 s, also on a busy computer, so what goes through all creatures is a test for each or for a few of them.
 
 Rules:
 
-- Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `settings` > `words` > `creatures` > `language`, `text-width`. The surfaces in `ui/` never import from each other.
+- Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `settings` > `words` > `creatures` > `language`, `text-width`, `click-rules`. The surfaces in `ui/` never import from each other.
 - Drawing is in `ui/` and takes what it shows and what its buttons do as arguments: no `$` there.
 - No looks in the drawing code: a colour, size, gap or sign has a name in `src/ui/styles/`, and fixed layout props come from there as one object (`{...bandStyles.band}`). Only what is worked out while drawing is set in place. The styles of one surface never import those of the other.
 - Something new is drawn with the styles there are: read `src/ui/styles/` first and take its colours, looks, gaps and layouts as they are. Where none fits, say so and ask the owner before adding one; never add a near copy of one, such as another grey or a slightly different gap. A layout that two places share gets one name, not two.
@@ -69,11 +72,11 @@ Rules:
 ## Decided
 
 - Everything is local (`$.store`). No Supabase until there is syncing, trading or a ranking; keep storage behind its own module.
-- One language for all, chosen in the settings and English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). The pet speaks it, through Haiku and in its own 24 lines, and menus, buttons, stats and answers are written in it. Commands themselves stay English. The lines in `personality.ts`, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
+- One language for all, chosen in the settings and English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). The pet speaks it, through Haiku and in its own 30 lines, and menus, buttons, stats and answers are written in it. Commands themselves stay English. The lines in `personality.ts`, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
 - Every creature has a personality of its own, which nobody can change.
 - Stats come from a pool, larger with every star (240 to 360 points), so that nobody has everything, plus a bonus of 40 in the one or two stats that are its character. Five stars have a weak side too.
 - Creatures from memes take the motif only: the name and the drawing are our own, as the mod is for others and some memes have owners.
-- Only the beaver swears, in Polish in every language, as that is its meme: from delight, in 3 or 4 of its 24 lines, and never at the person.
+- Only the beaver swears, in Polish in every language, as that is its meme: from delight, in 3 or 4 of its 30 lines, and never at the person.
 - The name of a creature is shown with a capital letter, in every language: `petName` in `src/words/`. In `about.ts` it stays as in a sentence, for the model.
 - Creatures differ in size, and larger means wider, not higher: a higher one would be under its bubble.
 - Lines come from written pools of the creature. A fed pet comments on the work in its own words instead, through Haiku (`$.model.complete`, on the account of the session); the pools stay as the fallback and for greetings and petting. Chosen over a model of our own: about 1,360 tokens a remark by estimate, so cents a month.
@@ -88,11 +91,15 @@ Rules:
 - Lines are drawn as from a shuffled pack, one for each creature, language and occasion or topic: every line comes once before any comes again, and none twice in a row, over sessions too (`said/<id>` in the store, by a short key of the line).
 - The same topic is joked about at most once in ten minutes. Never claim tests passed: a piped command exits cleanly even when they failed.
 - A bubble must never be in the way: a click on it closes it, a written line closes itself after 8 s, and unasked a full pet speaks at most once a minute. After its own words, from when they are closed, it says nothing unasked for 5 minutes, up to three times as long for one of few words: a remark at every prompt is too many. A greeting or a written line does not hold back its own words: with little in the bowl that would be for minutes after every start.
-- One bubble at a time: nothing takes the place of an open one, asked for or not. A written line is not said then, nor counted as said. Its own words, which are paid for, wait until the bubble has closed and a breath has passed, and so they do while a burst of confetti plays; after 30 s, or as the pet goes to bed, they are let go. The one place that decides is `open` in `src/pet/speech.ts`. The model is asked while a written line is open, as the moment would be lost otherwise and that line is gone after 8 s.
+- One bubble at a time: nothing takes the place of an open one, asked for or not. A written line is not said then, nor counted as said. Its own words, which are paid for, wait until the bubble has closed and a breath has passed, and so they do while a burst of confetti plays; after 30 s, or as the pet goes to bed, into its grave or out of sight, they are let go. The one place that decides is `open` in `src/pet/speech.ts`. The model is asked while a written line is open, as the moment would be lost otherwise and that line is gone after 8 s.
+- Besides a click and time, what is done to the pet closes a bubble, one that stays too: being hurt, the grave, bed, hiding it and choosing another creature. Nothing at all opens while it is hurt or in its grave; as it rises, only its line for that. During the confetti, where a bubble is easily missed, only what the person asked for opens: the line drawn for a click, the greeting of a creature just chosen.
 - What the pet says in its own words stays until clicked, so that it can be read. Until then no new remark is paid for.
 - The end of a turn is not a success: `done` lines say it is over, never that it worked.
 - The person chooses in the settings how the pet speaks to them: as he, she or with no gender, which is the default. A written line may hold the three forms, `{Wróciłeś|Wróciłaś|Jesteś}` (`speakTo` in `src/language.ts`); outside of them it assumes none. The model is told the same choice.
 - A pet may tease the person, and one with a high `roastMaster` does: their haste, habits, hours and plans, never cruelly. From 80 % it is a real roast, without mercy, looks and skills included; only origin, faith, gender, weight, health and the like stay out. A person who does nothing hears a written line, or about one time in three (`OWN_WORDS_ONE_IN` in `nature.ts`) its own words, for which nothing of the work is sent: at most one such remark for a stretch of idling, in each session, so that nobody pays for hours away. It is dropped where the person does something before it is said.
+- Clicking the pet is play, and it answers with its body: joy with a burst, and at a click drawn by chance a bubble in place of the burst. Too many fast clicks in a row hurt it, and more of them bring its grave. Left alone for a while it rises by itself, says one of its two `risen` lines, and all counts begin again; a click on the grave only makes that wait begin again. The numbers are in `src/click-rules.ts`. Only joy counts towards a bubble; one drawn while another is open comes at the next joy after that is closed. In bed a click only wakes the pet. `/sidelings pet` is a click too. It costs no tokens and is the same on all surfaces.
+- In its grave, until it has risen, the pet pays for nothing and reacts to no work. Bed, hiding it and choosing another creature end the grave; one chosen in another session neither rises from it nor tells of it.
+- A burst is an explosion of confetti and one scene with the pet: what falls goes on behind it, down to the ground. It needs three free rows over the pet and no open bubble; without them, and on the character card, there is joy alone. In the terminal and the desktop app the drawing of the pet is three rows higher while a burst plays, so meanwhile those rows take the clicks meant for what is under them, and do nothing with them.
 - With nothing happening the pet idles, is bored after a minute and naps two minutes later, but never while a turn goes on, however long. In the terminal and the desktop app it is also bored while the window has no focus, and glad when the person is back after 30 s or more. VS Code does not tell its panel about the focus, so there only time counts.
 - Every creature has one big scene of 3 to 5 seconds (`special`), drawn within its own frame, so that no bubble or layout makes room for it. It comes once in a round of idling and of work, once in a trip in VS Code, at the end of a turn of a minute or more the pet does not dislike, and for `/sidelings special`. It costs no tokens.
 - The README shows only a few creatures and tells neither the others nor how many there are: they are to be discovered.
@@ -100,6 +107,7 @@ Rules:
 - The person chooses which of their creatures is out, or nobody: hidden, nothing is drawn, said or spent in any session. In VS Code the band goes too, so `/sidelings pets` is the way back.
 - In a full window only the tiles of that list scroll, so that its title and the buttons to hide the pet and to close stay in sight; elsewhere the host scrolls all of it. The keys 1 to 9 choose the first nine, a click or `/sidelings pets <name>` any.
 - Which creature is out can change at any time: ask `currentPet($)`, never take one from the catalog.
+- Only the creature that is out is built: its frames are drawn when first asked for, and those of one creature are kept (`framesOf` in `src/creatures/model/recipe.ts`). `Pet.tsx` loads the whole catalog and has 1000 ms for it, which drawing all of them would take on a busy computer. So show the others by `still`, and never spread a creature: that draws its frames too.
 - A cell taller than the prompt is cut, so the pet floats up from a one-row cell.
 - In the terminal the pet stands on a floor, one line with the lower line of the prompt, and what is in the bowl is under it, short (`3.2k`). The line is as many rows up as the footer has: one, those of the person's own status line, and those of the list of agents Claude Code draws while any is pending, running or waiting (one for each of these, a blank row and `main`; finished ones are not drawn: `src/pet/agent-rows.ts`), which the mod only looks at (`footerRows` in `src/pet/place.ts`). The pet's floor is always level with the prompt's lower line, and the bubble rises with it.
 - In the terminal the pet keeps one free column from the edge of the window and five from the prompt's upper line (`PET_MARGIN`), none where the window is too narrow for them. The floor goes on to the edge, and bubbles use these columns: they need them for their words.
@@ -112,7 +120,7 @@ Rules:
 - In the terminal the card draws its stars and a larger pet in solid blocks (`paintSolid`), without the gaps that fonts leave between lines of braille. So the pet is 2 or 4 times as large, never 3.
 - The VS Code panel has nothing beside the prompt and runs no `Client`, so there the pet sits in the band above it (`AbovePrompt`), as pictures (SVG) that play by themselves. It strolls, and stops where it is while it speaks. The buttons for feeding and sleep are in a row at the top, those for the stats and the list of pets under them, the tokens in the bowl at the foot, and a cog for the settings in the top right corner, no higher than the buttons: the editor cuts what rises to its own caption; in the terminal the commands do that. The editor frames every band and names its plugin; that is not ours to take away.
 - The editor plays a picture from its start again whenever it likes (out of sight, another size or theme), so nothing may be told from a long one. A strolling pet is drawn again every 3 s from where it is.
-- In the panel the bubble looks as in the terminal, so it is drawn as a picture too, words and all. Its room is always kept: nothing may move when a bubble or the lamp shows.
+- In the panel the bubble looks as in the terminal, so it is drawn as a picture too, words and all. Its room is always kept: nothing may move when a bubble, the lamp or a burst shows.
 - The panel takes no click on a picture, so strips of blank links lie over the pet's whole track (petting) and over the bubble (closing). There is no button for petting.
 
 ## Proposed, not confirmed by the owner
