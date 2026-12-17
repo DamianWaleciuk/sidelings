@@ -144,17 +144,19 @@ const FIX = 'the login loops back to itself, fix it and commit'
 
 /** A whole turn: a prompt, an error, a commit it likes, and fire at the end. */
 const work = (): Scene =>
-  terminalScene('dragon', 24, 25_000, 48_200, [
+  terminalScene('dragon', 24, 25_400, 48_200, [
     [0, { say: 'Sound the fanfare! ...A paper clip fell down. It will do.' }],
     [1_800, { type: FIX }],
+    [3_400, { say: null }],
     [4_500, { typed: '', add: said(FIX), isWorking: true, say: 'Lower the drawbridge! It is a ruler. So are we.', mood: 'idle' }],
-    [8_300, { add: did('<b>Bash</b>(npm test)', '2 failed, 41 passed', 'bad'), mood: 'sad', say: 'An uprising in the logs! Our armour! The left walnut!' }],
-    [11_800, { mood: 'idle', say: null }],
-    [12_600, { add: did('<b>Update</b>(src/auth/session.ts)', 'Added 3 lines, removed 1 line') }],
-    [14_200, { add: did('<b>Bash</b>(npm test)', '43 passed') }],
-    [15_400, { add: did('<b>Bash</b>(git commit -m "fix: keep the session")', '1 file changed'), mood: 'happy', say: 'A commit! Into the hoard! We shall sleep on that one.' }],
-    [19_200, { add: told('Fixed and committed. The session was read before it was saved.'), isWorking: false, mood: 'special', say: null }],
-    [24_000, { mood: 'idle' }],
+    [7_700, { say: null }],
+    [8_700, { add: did('<b>Bash</b>(npm test)', '2 failed, 41 passed', 'bad'), mood: 'sad', say: 'An uprising in the logs! Our armour! The left walnut!' }],
+    [12_200, { mood: 'idle', say: null }],
+    [13_000, { add: did('<b>Update</b>(src/auth/session.ts)', 'Added 3 lines, removed 1 line') }],
+    [14_600, { add: did('<b>Bash</b>(npm test)', '43 passed') }],
+    [15_800, { add: did('<b>Bash</b>(git commit -m "fix: keep the session")', '1 file changed'), mood: 'happy', say: 'A commit! Into the hoard! We shall sleep on that one.' }],
+    [19_600, { add: told('Fixed and committed. The session was read before it was saved.'), isWorking: false, mood: 'special', say: null }],
+    [24_400, { mood: 'idle' }],
   ])
 
 /** The menu opens, and what is picked lands in the bowl. */
