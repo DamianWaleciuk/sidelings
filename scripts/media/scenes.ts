@@ -16,7 +16,7 @@ import { drawOnFloor, marginIn } from '../../src/ui/terminal/beside-prompt'
 import { drawCardArt } from '../../src/ui/terminal/card-art'
 import { drawOverPane } from '../../src/ui/terminal/over-pane'
 import { drawGrid } from '../../src/ui/grid'
-import { wordsIn } from '../../src/words'
+import { petName, wordsIn } from '../../src/words'
 import { Stage, panelElements, terminalElements } from './elements'
 import { CHAR } from './style'
 
@@ -273,7 +273,7 @@ const creatures = (): Scene => {
         const into = ms - GALLERY.restMs - index * GALLERY.stagger
         const isOn = into >= 0 && into < special.reduce((sum, step) => sum + step.ms, 0)
         const { grid } = isOn ? stepAtTime(special, into) : pet.acts.breathe[0]
-        return figure(stage.draw(drawGrid(terminalElements, grid, pet.palette)), pet.about.en.name, '★'.repeat(pet.rarity))
+        return figure(stage.draw(drawGrid(terminalElements, grid, pet.palette)), petName(pet, words.language), '★'.repeat(pet.rarity))
       })
       return `<div class="gallery">${figures.join('')}${riddles}</div>`
     },

@@ -17,7 +17,7 @@ import { CARD_PANE } from './ui/panes/card'
 import { PETS_PANE } from './ui/panes/pets'
 import { SETTINGS_PANE } from './ui/panes/settings'
 import { PANE_LOOK, PANE_ROWS } from './ui/styles/panes'
-import { capital, wordsIn } from './words'
+import { capital, petName, wordsIn } from './words'
 import type { Wording } from './words'
 
 /** Moods to look at by hand; going to bed has a command of its own. */
@@ -91,8 +91,7 @@ export async function openCard($: EngineInterface): Promise<string> {
   const words = await loadWords($)
   const { isPlaced } = await $.ui.open({ id: CARD_PANE, title: capital(words.statsTitle), ...DIALOG, rows: PANE_ROWS.card, placement: 'full' })
   const pet = await currentPet($)
-  const { name, character } = pet.about[words.language]
-  return isPlaced ? words.meet(name) : [character, ...tellNature(pet, words), ...(await readStats($))].join('\n')
+  return isPlaced ? words.meet(petName(pet, words.language)) : [pet.about[words.language].character, ...tellNature(pet, words), ...(await readStats($))].join('\n')
 }
 
 /** Opens the settings and answers with what to do next. */
@@ -125,12 +124,12 @@ async function runPets($: EngineInterface, chosen: string): Promise<string> {
     return words.hidden
   }
   const owned = (await loadOwned($)).map(({ creature }) => creature)
-  const names = owned.map(({ id }) => id).join(', ')
+  const nameOf = (creature: Creature) => petName(creature, words.language)
+  const names = owned.map(nameOf).join(', ')
   if (chosen === '') {
     const { isPlaced } = await $.ui.open({ id: PETS_PANE, title: capital(words.pets), ...DIALOG, rows: PANE_ROWS.pets, placement: 'full' })
     return isPlaced ? words.petsOpen : words.petsList(names)
   }
-  const nameOf = ({ about }: Creature) => about[words.language].name
   const pet = owned.find(creature => [creature.id, nameOf(creature)].some(name => name.toLowerCase() === chosen.toLowerCase()))
   if (pet === undefined) return words.noSuchPet(chosen, names)
   await choosePet($, pet.id)

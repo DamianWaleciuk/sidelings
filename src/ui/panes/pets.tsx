@@ -3,6 +3,7 @@ import type { Elements, RenderElement } from 'claude-code'
 import type { Creature } from '../../creatures/model/creature'
 import type { Owned } from '../../pet/collection'
 import { statsOf } from '../../pet/nature'
+import { petName } from '../../words'
 import type { Wording } from '../../words'
 import { TILE, petsStyles } from '../styles/panes'
 import { CHOSEN, LOOKS } from '../styles/theme'
@@ -40,12 +41,12 @@ export function drawPetsPane({ Box, Text, Button }: Parts, pets: PetsProps): Ren
       <Box key="creatures" {...(rows === undefined ? {} : petsStyles.scrolled)}>
         <Box {...petsStyles.tiles}>
           {owned.map(({ creature, since }, index) => {
-            const { id, palette, about } = creature
+            const { id, palette } = creature
             const isOut = id === chosen
             return (
               <Box key={`tile-${id}`} {...petsStyles.tile} borderColor={isOut ? palette.O : undefined} borderDimColor={!isOut}>
                 {portrait(creature)}
-                <Text {...LOOKS.title} color={palette.O}>{about[words.language].name}</Text>
+                <Text {...LOOKS.title} color={palette.O}>{petName(creature, words.language)}</Text>
                 {stars(creature)}
                 <Text {...LOOKS.faint}>{words.day(since)}</Text>
                 <Box {...petsStyles.stats}>{stats(palette.O)(statsOf(creature.nature, words), TILE.inside, TILE.spacing)}</Box>

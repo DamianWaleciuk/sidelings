@@ -1,3 +1,4 @@
+import type { Creature } from '../creatures/model/creature'
 import type { Language } from '../language'
 import { de } from './de'
 import { en } from './en'
@@ -36,3 +37,6 @@ export const wordsIn = (language: Language): Wording => ({
 
 /** With a capital first letter, for titles and the buttons of the panel. */
 export const capital = (words: string): string => words.charAt(0).toUpperCase() + words.slice(1)
+
+/** What a creature is called wherever its name is shown: with a capital letter in every language. */
+export const petName = ({ about }: Pick<Creature, 'about'>, language: Language): string => capital(about[language].name)

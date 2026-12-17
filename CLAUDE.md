@@ -74,6 +74,7 @@ Rules:
 - Stats come from a pool, larger with every star (240 to 360 points), so that nobody has everything, plus a bonus of 40 in the one or two stats that are its character. Five stars have a weak side too.
 - Creatures from memes take the motif only: the name and the drawing are our own, as the mod is for others and some memes have owners.
 - Only the beaver swears, in Polish in every language, as that is its meme: from delight, in 3 or 4 of its 24 lines, and never at the person.
+- The name of a creature is shown with a capital letter, in every language: `petName` in `src/words/`. In `about.ts` it stays as in a sentence, for the model.
 - Creatures differ in size, and larger means wider, not higher: a higher one would be under its bubble.
 - Lines come from written pools of the creature. A fed pet comments on the work in its own words instead, through Haiku (`$.model.complete`, on the account of the session); the pools stay as the fallback and for greetings and petting. Chosen over a model of our own: about 1,360 tokens a remark by estimate, so cents a month.
 - Feeding is the only switch and the only budget: the person puts tokens in the bowl, the pet spends them on remarks, and the emptier the bowl the rarer they are (1, 3, then 10 minutes). Nothing is bought: say so wherever tokens are given. Hungry, it asks no model: every other line is one of its six about the empty bowl, with how to feed it, and those between are its written ones, a greeting first. Unasked that is at most every ten minutes. No falling ill, and no XP for being fed.

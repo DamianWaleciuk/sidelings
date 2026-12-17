@@ -79,7 +79,7 @@ test('the card asks for the whole window, and is told in words where it has no r
     asked.push([e.id, e.placement, e.rows])
     return { value: isPlaced ? { isPlaced } : { isPlaced, reason: 'no room' } }
   })
-  expect((await $.command.run(command('stats')))?.text).toBe('Meet your rabbit.')
+  expect((await $.command.run(command('stats')))?.text).toBe('Meet your Rabbit.')
   expect(asked).toEqual([['stats', 'full', PANE_ROWS.card]])
   isPlaced = false
   const told = (await $.command.run(command('stat')))?.text

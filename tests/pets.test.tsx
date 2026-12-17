@@ -78,7 +78,7 @@ test('a hidden pet is nowhere, says nothing and asks no model, until one is chos
   expect(calls).toBe(0)
 
   expect((await $.command.run(command('pets dragonfly')))?.text).toContain('You have no dragonfly')
-  expect((await $.command.run(command('pets rabbit')))?.text).toBe('Your rabbit is here.')
+  expect((await $.command.run(command('pets rabbit')))?.text).toBe('Your Rabbit is here.')
   expect(await beside.find({ key: 'pet' })).toBeDefined()
   expect(await beside.find({ key: 'bubble' })).toBeDefined()
   expect(await band.find({ key: 'pets' })).toBeDefined()
@@ -161,6 +161,7 @@ test('a tile has the large stars and the stats of the card, and its button in th
   mock.store(on, { pets: PETS })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   const tile = await ui.find({ key: 'tile-dragon' })
+  expect(tile?.text).toContain('Dragon')
   expect(tile?.text.split(STAR[0])).toHaveLength(MOST_STARS + 1)
   for (const { name, percent } of statsOf(dragon.nature, wordsIn('en'))) {
     expect(tile?.text).toContain(name)

@@ -10,6 +10,7 @@ import { createIdler } from '../src/creatures/model/idle'
 import { OWN_LINES } from '../src/creatures/model/lines'
 import { GENDERS, LANGUAGE_CODES, speakTo } from '../src/language'
 import { columnsOf } from '../src/text-width'
+import { petName } from '../src/words'
 import { layoutBubble } from '../src/ui/bubble-layout'
 import { DISH_SIZE, IDLE_ACTS } from '../src/creatures/model/creature'
 import type { Animation } from '../src/creatures/model/creature'
@@ -101,6 +102,11 @@ for (const [id, creature] of Object.entries(CREATURES)) {
 test('the catalog has creatures of every rarity', () => {
   const all = Object.values(CREATURES)
   expect([1, 2, 3, 4, 5].filter(stars => !all.some(({ rarity }) => rarity === stars))).toEqual([])
+})
+
+test('the name of a creature is shown with a capital letter in every language', () => {
+  const shown = Object.values(CREATURES).flatMap(pet => LANGUAGE_CODES.map(code => petName(pet, code)))
+  expect(shown.filter(name => /^\p{Ll}/u.test(name))).toEqual([])
 })
 
 test('no two creatures share a name or an icon', () => {
