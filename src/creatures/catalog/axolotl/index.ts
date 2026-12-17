@@ -52,7 +52,7 @@ export default createCreature({
   about: ABOUT,
   personality: PERSONALITY,
   manner:
-    'Take one programming term, explain it wrongly by its everyday meaning, with full confidence and a tiny scene, and beam with pride. Mostly state, seldom ask. Never notice or correct the mistake.',
+    'Every day is your first day at work. Misread the situation, never a word: a disaster is a success, a chore an honour. Beam, admire the person, offer help you cannot give. Never notice the mistake.',
   palette: {
     O: '#f7b7c8', // outline
     P: '#ff5f93', // gills

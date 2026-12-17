@@ -1,7 +1,7 @@
 import type { BoxProps } from 'claude-code'
 
 /** The rows each pane asks for: the card as many as it likes best, the settings enough for the pet on top of them to have a bubble. */
-export const PANE_ROWS = { card: 37, feed: 15, pets: 20, settings: 12 } as const
+export const PANE_ROWS = { card: 37, feed: 15, pets: 20, settings: 15 } as const
 
 /** Without a colour of its own the terminal paints a pane grey. */
 export const PANE_LOOK = { backgroundColor: 'transparent' } as const
@@ -68,6 +68,6 @@ export const petsStyles = {
 export const settingsStyles = {
   pane: { flexDirection: 'column', rowGap: 1 },
   part: { flexDirection: 'column' },
-  languages: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 1 },
+  choices: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 1 },
   buttons: { flexDirection: 'row', columnGap: 1 },
 } as const satisfies Record<string, BoxProps>

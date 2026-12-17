@@ -34,3 +34,20 @@ test('a language is chosen by code or name, and an unknown one is refused', asyn
   expect(await run('language klingon')).toContain('klingon')
   expect(await run('language')).toContain('言語：日本語')
 })
+
+test('the person picks how the pet speaks to them, in the settings or by a command', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { settings: { language: 'pl', gender: 'xx' } })
+  const run = async (args: string) =>
+    (await $.command.run({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } }))?.text
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const labels = async () => Promise.all(['he', 'she', 'any'].map(async one => (await ui.find({ key: `gender-${one}` }))?.props.label))
+  expect(await labels()).toEqual(['on', 'ona', '✓ bez płci'])
+  await ui.press({ key: 'gender-she' })
+  expect(await labels()).toEqual(['on', '✓ ona', 'bez płci'])
+  expect(await run('gender')).toContain('Forma: ona.')
+  expect(await run('gender he')).toBe('Forma: on.')
+  expect(await labels()).toEqual(['✓ on', 'ona', 'bez płci'])
+  expect(await run('gender robot')).toContain('she (ona)')
+  await ui.unmount()
+})

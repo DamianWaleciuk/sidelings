@@ -12,12 +12,12 @@ export const PERSONALITY: Personality = {
     'And who is going to tell the README?',
     'How would we know if it were wrong?',
     'What did you leave out when you told me that?',
-    'Is this the end, or only the end of the foam?',
+    'Is that the end, or just where you stopped looking?',
   ],
   error: [
     'When did it last work, and what had you changed by lunch?',
     'Are we sure this is the file that runs?',
-    'Is it plugged in, and does that go for the bath too?',
+    'Which line did you skip because it was surely fine?',
     'Did it break, or did it finally tell us something?',
   ],
   pet: [
@@ -27,7 +27,7 @@ export const PERSONALITY: Personality = {
     'Do you do this to all your consultants?',
   ],
   hungry: [
-    'If a bowl is half empty twice, is it /sidelings feed?',
+    'If nobody types /sidelings feed, does the bowl stay empty?',
     'Whose turn was it to type /sidelings feed?',
     'Could /sidelings feed be the answer, just this once?',
   ],
@@ -62,7 +62,7 @@ export const PERSONALITY: Personality = {
     'Is that shirt inside out, or is it a statement?',
   ],
   topics: {
-    tests: ['What would have to happen for this test to fail?', 'Who tests the test, and is there bread in it?'],
+    tests: ['What would have to happen for this test to fail?', "Which test would you rather I didn't ask about?"],
     bug: ['Oh, a bug, and what were you sure of just before it?', 'Was it born today, or only noticed today?'],
     login: ['Who are you, and could you prove it to a duck?', "Is 'password' the password, or just the label?"],
     database: ['Does NULL mean empty, like me, or just unknown?', "How many rows is 'a few', to the nearest row?"],

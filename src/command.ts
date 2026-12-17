@@ -6,12 +6,12 @@ import { FULL, describeBowl, putIn, readBowl, takeBack } from './food/bowl'
 import { NOTHING, dayOf, dollarsOf, showDollars, totalOf } from './food/costs'
 import type { Tally } from './food/costs'
 import { foodsOf, parseTokens } from './food/foods'
-import { LANGUAGES, LANGUAGE_CODES, readLanguage } from './language'
+import { GENDERS, LANGUAGES, LANGUAGE_CODES, isGender, readLanguage } from './language'
 import { currentPet, loadOwned } from './pet/collection'
 import { tellNature } from './pet/nature'
 import { goToBed, petIt, react, wakeUp } from './pet/mood'
 import { hush, say } from './pet/speech'
-import { loadWords, saveSettings } from './settings'
+import { loadSettings, loadWords, saveSettings } from './settings'
 import { FEED_PANE } from './ui/panes/feed'
 import { CARD_PANE } from './ui/panes/card'
 import { PETS_PANE } from './ui/panes/pets'
@@ -23,7 +23,7 @@ import type { Wording } from './words'
 /** Moods to look at by hand; going to bed has a command of its own. */
 const MOODS: readonly Mood[] = ['idle', 'bored', 'work', 'eat', 'happy', 'sad', 'special']
 
-export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | language [name] | <mood>]'
+export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | language [name] | gender [he | she | any] | <mood>]'
 
 const isMood = (text: string): text is Mood => (MOODS as readonly string[]).includes(text)
 
@@ -153,6 +153,14 @@ export async function runLanguage($: EngineInterface, chosen: string): Promise<s
   return wordsIn(language).speaksNow(LANGUAGES[language].own)
 }
 
+/** Chooses how the pet speaks to the person; with nothing, or what there is not, tells how it does and what can be chosen. */
+export async function runGender($: EngineInterface, chosen: string): Promise<string> {
+  const words = await loadWords($)
+  if (!isGender(chosen)) return words.speaksTo(words.genders[(await loadSettings($)).gender], GENDERS.map(one => `${one} (${words.genders[one]})`).join(', '))
+  await saveSettings($, { gender: chosen })
+  return words.speaksToNow(words.genders[chosen])
+}
+
 /** Runs `/sidelings <argument>` and answers with the line to show. */
 export async function runCommand($: EngineInterface, argument: string): Promise<string> {
   const [name = '', ...typed] = argument.split(/\s+/)
@@ -163,6 +171,7 @@ export async function runCommand($: EngineInterface, argument: string): Promise<
   if (name === 'pets') return runPets($, rest)
   if (name === 'settings') return openSettings($)
   if (name === 'language') return runLanguage($, rest)
+  if (name === 'gender') return runGender($, rest)
   const words = await loadWords($)
   if (name === 'pet') {
     await petIt($)

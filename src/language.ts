@@ -18,3 +18,13 @@ export function readLanguage(text: string): Language | undefined {
   const wanted = text.trim().toLowerCase()
   return LANGUAGE_CODES.find(code => [code, LANGUAGES[code].english, LANGUAGES[code].own].some(name => name.toLowerCase() === wanted))
 }
+
+/** How the person is spoken to where the grammar asks for a gender, in the order of the forms in a line; `any` gives none away. */
+export const GENDERS = ['he', 'she', 'any'] as const
+export type Gender = (typeof GENDERS)[number]
+
+export const isGender = (text: unknown): text is Gender => (GENDERS as readonly unknown[]).includes(text)
+
+/** A line as it is said to the person: `{Wróciłeś|Wróciłaś|Jesteś}!` is one of the three. */
+export const speakTo = (gender: Gender, line: string): string =>
+  line.replace(/\{([^{}|]*)\|([^{}|]*)\|([^{}|]*)\}/g, (_, ...forms: string[]) => forms[GENDERS.indexOf(gender)] ?? '')

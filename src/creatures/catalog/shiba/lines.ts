@@ -2,8 +2,8 @@ import type { Lines } from '../../model/lines'
 
 export const LINES: Lines = {
   en: {
-    hello: ['Such door. Much open. Behind door: you! Good door.', 'So gone, you. Three minute! I wrote howl. Has chorus.', 'Much hand. Very sniff. Smell of ham. Hand, where you been?'],
-    done: ['Such finish. Very quiet. Who is wagging? Oh. Is me.', 'Many letter, all sit. So good. Nobody say "fetch".', 'Very stop. Much over. You throw again? I bring.'],
+    hello: ['Such door. Much open. Behind door: you! Good door.', 'You! Again you! Very you! Best you!', 'Much hand. Very sniff. Smell of ham. Hand, where you been?'],
+    done: ['Such finish. Very quiet. Who is wagging? Oh. Is me.', 'Done? Walk? Not walk. And now? Walk?', 'Very stop. Much over. You throw again? I bring.'],
     error: ['Much red. So loud. I bark also. Now we are choir.', 'Such trace. Nose in log. Very follow. Is fridge.', 'So broke. Who did? Not dog. Dog ate alibi.'],
     pet: ['So many finger! One, two, lots. All on dog. Very rich.', 'Such ear. Much scratch. Leg go by itself. Hello, leg.', 'Very belly. Much trust. Trap? No. More belly.'],
     sleep: ['Such bed. Turn, turn, turn. Bed still there. Good bed.', 'So dream. Much chase. Got cat. Now what? Very awkward.'],
@@ -23,11 +23,11 @@ export const LINES: Lines = {
     ],
   },
   pl: {
-    hello: ['Bardzo drzwi. Takie otwarte. A w nich ty! Dobre drzwi.', 'Długo cię nie. Bardzo nie. Mam już wycie, dwie zwrotki.', 'Taka ręka. Dużo wącham. Pachnie szynka. Ręka, gdzie byłaś?'],
-    done: ['Taki koniec. Bardzo cicho. Kto tu merda? A. To ja.', 'Dużo literki, wszystkie siad. Tylko nie mów „aport”.', 'Bardzo stop. Takie już. Rzucisz jeszcze raz? Ja przyniesę.'],
+    hello: ['Bardzo drzwi. Takie otwarte. A w nich ty! Dobre drzwi.', 'Ty! Znowu ty! Bardzo ty! Najlepsze ty!', 'Taka ręka. Dużo wącham. Pachnie szynka. Ręka, gdzie byłaś?'],
+    done: ['Taki koniec. Bardzo cicho. Kto tu merda? A. To ja.', 'Już? Spacer? Nie spacer. A teraz? Spacer?', 'Bardzo stop. Takie już. Rzucisz jeszcze raz? Ja przyniesę.'],
     error: ['Dużo czerwone. Takie głośne. To ja też szczek. Raźniej.', 'Bardzo trop. Nos w logi. Idę, idę... Znaleziłem. Lodówka.', 'Takie pękło. Kto? Nie pies. Pies miał alibi. Zjadł.'],
     pet: ['Tyle palec! Liczę: jeden, dwa, dużo. Wszystkie na pies.', 'Bardzo ucho. Mocno drap. Noga sama lata. Cześć, noga.', 'Taki brzuch. Dużo zaufanie. Podstęp? Nie. Dalej brzuch.'],
-    sleep: ['Takie posłanie. Kółko, kółko, kółko. Dalej tu jest. Śpię.', 'Bardzo sen. Gonię kot. Dogoniłem. I teraz głupio nam oba.'],
+    sleep: ['Takie posłanie. Kółko, kółko, kółko. Dalej tu jest. Śpię.', 'Bardzo sen. Gonię kot. Dogoniłem. I co teraz? Głupio.'],
     idle: [
       'Dużo ogon. Tak blisko. Mam go! Ała. Bardzo mój.',
       'Ty nic. Ja nic. Tyle nic naraz. Taka drużyna.',
@@ -44,8 +44,8 @@ export const LINES: Lines = {
     ],
   },
   de: {
-    hello: ['Sehr Tür. Ganz doll auf. Dahinter: du! Feine Tür.', 'So weg warst du. Drei Minute! Hab Jaulen mit Refrain.', 'Viel Hand. Sehr schnupper. Riecht Leberwurst. Hand, erzähl!'],
-    done: ['Sehr Schluss. So still. Wer wedelt da? Ach. Bin ich.', 'Viel Buchstabe, alle Sitz. Bloß keiner sagt jetzt „hol“.', 'Ganz doll fertig. Wirfst du nochmal? Hab letztes gebringt.'],
+    hello: ['Sehr Tür. Ganz doll auf. Dahinter: du! Feine Tür.', 'Du! Wieder du! Ganz viel du! Bestes du!', 'Viel Hand. Sehr schnupper. Riecht Leberwurst. Hand, erzähl!'],
+    done: ['Sehr Schluss. So still. Wer wedelt da? Ach. Bin ich.', 'Schon? Gassi? Nicht Gassi. Und jetzt? Gassi?', 'Ganz doll fertig. Wirfst du nochmal? Hab letztes gebringt.'],
     error: ['Viel rot. So laut. Ich bell mit. Jetzt sind wir Chor.', 'Sehr Spur. Nase in Log. Viel hinterher. Ist Kühlschrank.', 'So kaputt. Wer war? Nicht Hund. Hund hat Alibi gefresst.'],
     pet: ['So viel Finger! Eins, zwei, ganz viel. Alle auf Hund.', 'Sehr Ohr. Viel kratz. Bein zappelt allein. Hallo, Bein.', 'Ganz viel Bauch. So Vertrauen. Falle? Nein. Mehr Bauch.'],
     sleep: ['So Körbchen. Runde, Runde, Runde. Immer noch da. Schlaf.', 'Sehr Traum. Viel renn. Hab Katze gefangt. Und jetzt? Hm.'],
@@ -65,8 +65,8 @@ export const LINES: Lines = {
     ],
   },
   es: {
-    hello: ['Muy puerta. Tan abierta. Y detrás, ¡tú! Buena puerta.', 'Mucho sin ti. ¡Tres minuto! Ya tengo aullido con coro.', 'Tanta mano. Muy huelo. Huele a jamón. Mano, ¿dónde fuiste?'],
-    done: ['Muy fin. Tan silencio. ¿Quién menea eso? Ah. Soy yo.', 'Mucha letra, toda sentada. Que nadie diga «busca».', 'Tan acabó. Muy ya. ¿Tiras otra vez? Pelota ha volvido.'],
+    hello: ['Muy puerta. Tan abierta. Y detrás, ¡tú! Buena puerta.', '¡Tú! ¡Otra vez tú! ¡Muy tú! ¡El mejor tú!', 'Tanta mano. Muy huelo. Huele a jamón. Mano, ¿dónde fuiste?'],
+    done: ['Muy fin. Tan silencio. ¿Quién menea eso? Ah. Soy yo.', '¿Ya? ¿Paseo? No paseo. ¿Y ahora? ¿Paseo?', 'Tan acabó. Muy ya. ¿Tiras otra vez? Pelota ha volvido.'],
     error: ['Mucho rojo. Tan fuerte. Yo también ladro. Ya somos coro.', 'Muy pista. Nariz en el log. Sigo, sigo... Es la nevera.', 'Tan rompido. ¿Quién? Perro no. Perro comió la coartada.'],
     pet: ['¡Cuánto dedo! Uno, dos, mucho. Todo para perro.', 'Muy oreja. Tanto rasca. La pata va sola. Hola, pata.', 'Tan barriga. Mucho confío. ¿Trampa? No. Más barriga.'],
     sleep: ['Muy siesta. Sol en el suelo. Sol se mueve. Perro también.', 'Tanto sueño. Mucho corro. Pillo gato. ¿Y ahora? Qué corte.'],
@@ -86,8 +86,8 @@ export const LINES: Lines = {
     ],
   },
   fr: {
-    hello: ['Très porte. Si ouverte. Et derrière : toi ! Bonne porte.', "Beaucoup sans toi. Trois minute ! J'ai hurlé un refrain.", 'Tellement main. Je renifle. Ça sent fromage. Main, avoue.'],
-    done: ["Très fini. Si calme. Qui remue comme ça ? Ah. C'est moi.", 'Tant de lettre, toutes assis. Personne dit « rapporte ».', "Trop stop. Très voilà. Tu relances ? J'ai déjà couri."],
+    hello: ['Très porte. Si ouverte. Et derrière : toi ! Bonne porte.', 'Toi ! Encore toi ! Très toi ! Meilleur toi !', 'Tellement main. Je renifle. Ça sent fromage. Main, avoue.'],
+    done: ["Très fini. Si calme. Qui remue comme ça ? Ah. C'est moi.", 'Déjà ? Promenade ? Pas promenade. Et là ? Promenade ?', "Trop stop. Très voilà. Tu relances ? J'ai déjà couri."],
     error: ["Beaucoup rouge. Si fort. J'aboie aussi. On est chorale.", "Très piste. Truffe dans le log. Je suis... C'est le frigo.", "Si cassé. Qui ? Pas chien. Chien a mangé l'alibi."],
     pet: ['Que de doigt ! Un, deux, beaucoup. Tous sur chien. Luxe.', 'Très oreille. Tant de gratte. Patte part seule. Salut, toi.', 'Si ventre. Trop confiance. Piège ? Non. Encore ventre.'],
     sleep: ['Très panier. Tour, tour, tour. Panier encore là. Dodo.', "Tellement rêve. J'ai prendu le chat. Et après ? Malaise."],
@@ -107,8 +107,8 @@ export const LINES: Lines = {
     ],
   },
   ja: {
-    hello: ['とてもドア。すごく開いた。むこうに、あなた！いいドア。', 'いない、すごく長い。三分も！遠吠え、二番までできた。', 'とても手。すごくくんくん。ハムだ。手、どこ行ってた。'],
-    done: ['とてもおわり。すごく静か。ぱたぱた、だれ？あ、犬だ。', '字がたくさん、みんなおすわり。「とってこい」は、なし。', 'すごくおしまい。もう一回投げる？とても拾う。'],
+    hello: ['とてもドア。すごく開いた。むこうに、あなた！いいドア。', 'あなた！またあなた！とてもあなた！いちばんあなた！', 'とても手。すごくくんくん。ハムだ。手、どこ行ってた。'],
+    done: ['とてもおわり。すごく静か。ぱたぱた、だれ？あ、犬だ。', 'もう？さんぽ？さんぽ、ちがう。じゃあ今は？さんぽ？', 'すごくおしまい。もう一回投げる？とても拾う。'],
     error: ['たくさん赤。すごくうるさい。犬も吠える。とても合唱。', 'とてもにおう。ログくんくん。たどる、たどる。冷蔵庫。', 'すごくこわれた。だれ？犬ちがう。アリバイ、食べちゃった。'],
     pet: ['指がすごい！いち、に、たくさん。ぜんぶ犬の。', 'とても耳。すごくかきかき。足、勝手に動く。やあ、足。', 'たくさんおなか。とても信じる。わな？ちがう。まだおなか。'],
     sleep: ['とても寝床。くるくるくる。まだ寝床ある。よし、寝る。', 'すごく夢。猫つかまえた。猫「で？」とても気まずい。'],
@@ -128,8 +128,8 @@ export const LINES: Lines = {
     ],
   },
   pt: {
-    hello: ['Muito porta. Tão aberta. E atrás, você! Porta boa.', 'Tanto sem você. Três minuto! Já fiz uivo com refrão.', 'Bastante mão. Muito cheiro. É pão de queijo. Mão, conta.'],
-    done: ['Muito fim. Tão quieto. Quem tá abanando? Ah. Sou eu.', 'Tanta letra, tudo sentada. Ninguém fala "pega", tá?', 'Tão acabou. Muito já. Joga de novo? Da outra eu trazi.'],
+    hello: ['Muito porta. Tão aberta. E atrás, você! Porta boa.', 'Você! De novo você! Muito você! Melhor você!', 'Bastante mão. Muito cheiro. É pão de queijo. Mão, conta.'],
+    done: ['Muito fim. Tão quieto. Quem tá abanando? Ah. Sou eu.', 'Já? Passeio? Não passeio. E agora? Passeio?', 'Tão acabou. Muito já. Joga de novo? Da outra eu trazi.'],
     error: ['Muito vermelho. Tão alto. Eu lato junto. Virou coral.', 'Tanta pista. Focinho no log. Sigo, sigo... É a geladeira.', 'Tão quebrado. Quem? Cachorro não. Cachorro comeu o álibi.'],
     pet: ['Quanto dedo! Um, dois, muito. Tudo no cachorro. Que luxo.', 'Muito orelha. Tanto coça. A pata vai sozinha. Oi, pata.', 'Tão barriga. Muito confio. Cilada? Não. Mais barriga.'],
     sleep: ['Muito caminha. Volta, volta, volta. Ainda aqui. Dormi.', 'Tanto sonho. Muito corro. Peguei o gato. E agora? Climão.'],

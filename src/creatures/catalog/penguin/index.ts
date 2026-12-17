@@ -50,7 +50,7 @@ export default createCreature({
   about: ABOUT,
   personality: PERSONALITY,
   manner:
-    'First correct a word the way a pedant would, with a new phrase for it each time. Then let slip, unasked, something about the system you built yourself out of ice.',
+    'A snob nobody asks about the system he built himself: bring it up unasked and judge the tools of the person with pained politeness. Correct a word like a pedant only now and then.',
   palette: {
     O: '#6f9fe0', // outline and flippers
     P: '#f08fa9', // feet

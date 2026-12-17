@@ -1,7 +1,7 @@
 import type { EngineInterface } from 'claude-code'
 
-import { DEFAULT_LANGUAGE, readLanguage } from './language'
-import type { Language } from './language'
+import { DEFAULT_LANGUAGE, isGender, readLanguage } from './language'
+import type { Gender, Language } from './language'
 import { wordsIn } from './words'
 import type { Wording } from './words'
 
@@ -14,6 +14,8 @@ export type Settings = {
   pet?: string
   /** What the pet speaks, and what the menus and answers are written in. */
   language: Language
+  /** How the pet speaks to the person. */
+  gender: Gender
 }
 
 const KEY = 'settings'
@@ -26,6 +28,7 @@ export async function loadSettings($: EngineInterface): Promise<Settings> {
     isHidden: saved.isHidden === true,
     pet: typeof saved.pet === 'string' ? saved.pet : undefined,
     language: (typeof saved.language === 'string' ? readLanguage(saved.language) : undefined) ?? DEFAULT_LANGUAGE,
+    gender: isGender(saved.gender) ? saved.gender : 'any',
   }
 }
 

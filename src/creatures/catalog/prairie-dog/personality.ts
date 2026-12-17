@@ -64,7 +64,7 @@ export const PERSONALITY: Personality = {
   topics: {
     tests: [
       'The witness is sworn in... and asserts that true is true.',
-      'The blood test is back... Expected: father. Received: 1.',
+      'The test results are in... Nobody dares open the log.',
     ],
     bug: [
       'The culprit was in the house all along... In utils.',
@@ -108,7 +108,7 @@ export const PERSONALITY: Personality = {
     ],
     push: [
       'The train pulls out. A hand at the window... A branch.',
-      "The letter is sent. It can't be undone... Force was named.",
+      'The letter is sent. No power on earth can stop it... A typo.',
     ],
     install: [
       'A cousin from the country, with one bag... and 800 cousins.',

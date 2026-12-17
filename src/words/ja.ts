@@ -45,6 +45,8 @@ export const ja: Words = {
   takeAll: '全部戻す',
   feedOrTake: 'ごはんをあげる・戻す',
   languageTitle: '言語',
+  genderTitle: 'ペットからの呼びかけ方',
+  genders: { he: '彼', she: '彼女', any: '性別なし' },
   yourPets: 'あなたのペット',
   feedYourPet: 'ペットにごはんをあげる',
 
@@ -77,6 +79,8 @@ export const ja: Words = {
   speaks: (language, all) => `言語：${language}。次から選べます：${all}`,
   noSuchLanguage: (asked, all) => `「${asked}」はありません。次から選べます：${all}`,
   speaksNow: language => `言語を${language}にしました。`,
+  speaksTo: (gender, all) => `呼びかけ方：${gender}。次から選べます：${all}`,
+  speaksToNow: gender => `呼びかけ方：${gender}。`,
   likesThat: 'うれしそうです。',
   goodNight: 'おやすみなさい。/sidelings wake かペットのクリックまで、コメントもトークンの使用もありません。',
   goodMorning: 'おはようございます。',

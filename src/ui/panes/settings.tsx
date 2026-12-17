@@ -1,7 +1,7 @@
 import type { Elements, RenderElement } from 'claude-code'
 
-import { LANGUAGES, LANGUAGE_CODES } from '../../language'
-import type { Language } from '../../language'
+import { GENDERS, LANGUAGES, LANGUAGE_CODES } from '../../language'
+import type { Gender, Language } from '../../language'
 import type { Wording } from '../../words'
 import { settingsStyles } from '../styles/panes'
 import { CHOSEN, LOOKS } from '../styles/theme'
@@ -12,25 +12,28 @@ type Parts = Pick<Elements['terminal'], 'Box' | 'Text' | 'Button'>
 
 export type SettingsProps = {
   words: Wording
+  gender: Gender
   stats: readonly string[]
   speak: (language: Language) => Promise<unknown>
+  address: (gender: Gender) => Promise<unknown>
   feed: () => Promise<unknown>
   close: () => Promise<unknown>
 }
 
-/** The language of the pet and its menus, and what it has eaten. */
-export function drawSettingsPane({ Box, Text, Button }: Parts, { words, stats, speak, feed, close }: SettingsProps): RenderElement {
+/** The language of the pet and its menus, how it speaks to the person, and what it has eaten. */
+export function drawSettingsPane({ Box, Text, Button }: Parts, { words, gender, stats, speak, address, feed, close }: SettingsProps): RenderElement {
+  const choice = (key: string, label: string, isChosen: boolean, choose: () => Promise<unknown>) => (
+    <Button key={key} label={isChosen ? `${CHOSEN}${label}` : label} dimColor={!isChosen} onPress={choose} />
+  )
   return (
     <Box {...settingsStyles.pane}>
       <Box {...settingsStyles.part}>
         <Text {...LOOKS.title}>{words.languageTitle}</Text>
-        <Box {...settingsStyles.languages}>
-          {LANGUAGE_CODES.map(code => {
-            const { own } = LANGUAGES[code]
-            const isChosen = code === words.language
-            return <Button key={`language-${code}`} label={isChosen ? `${CHOSEN}${own}` : own} dimColor={!isChosen} onPress={() => speak(code)} />
-          })}
-        </Box>
+        <Box {...settingsStyles.choices}>{LANGUAGE_CODES.map(code => choice(`language-${code}`, LANGUAGES[code].own, code === words.language, () => speak(code)))}</Box>
+      </Box>
+      <Box {...settingsStyles.part}>
+        <Text {...LOOKS.title}>{words.genderTitle}</Text>
+        <Box {...settingsStyles.choices}>{GENDERS.map(one => choice(`gender-${one}`, words.genders[one], one === gender, () => address(one)))}</Box>
       </Box>
       <Box {...settingsStyles.part}>
         <Text {...LOOKS.title}>{words.bowl}</Text>

@@ -1,5 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 
+import { GENDERS, speakTo } from '../src/language'
 import { fillLine, linesFor, pickLine } from '../src/pet/line'
 import { quietOf } from '../src/pet/nature'
 import rabbit from '../src/creatures/catalog/rabbit'
@@ -472,7 +473,7 @@ test('in a low window the arrow stays off the eyes too, or is beside the pet', (
 test('in a window of 18 rows no line of its own is cut', () => {
   for (const pet of Object.values(CREATURES)) {
     for (const [code, own] of Object.entries(pet.lines)) {
-      const cut = Object.values(own).flat().filter(text => {
+      const cut = Object.values(own).flat().flatMap(line => GENDERS.map(gender => speakTo(gender, line))).filter(text => {
         const placed = placeBubble({ pet, bubble: { id: 1, text }, floatColumns: 40, floatRows: 6, windowRows: 18 })
         return placed === undefined || placed.speech.pages.length > 1
       })

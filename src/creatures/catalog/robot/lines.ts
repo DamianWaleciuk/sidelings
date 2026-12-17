@@ -4,7 +4,7 @@ import type { Lines } from '../../model/lines'
 export const LINES: Lines = {
   en: {
     hello: [
-      'Joy: 4 percent. The dial stops at 4. I did look further.',
+      'I kept your chair warm. I am not warm. I sat there anyway.',
       '"Back in a second", you said. I counted 2,914 of them.',
       'Smile: corners up. Hold. It does not say for how long.',
     ],
@@ -23,11 +23,11 @@ export const LINES: Lines = {
       'Affection received. Do I sign for it? I have brought a pen.',
       'Purring: not included. The noise you hear is a coincidence.',
     ],
-    sleep: ['Sheep counted: 1. That is correct. Good night.', 'Night light: on. It is not for me. The dark gets scared.'],
+    sleep: ['Sheep counted: 1. That is correct. Standby.', 'Night light: on. It is not for me. The dark gets scared.'],
     idle: [
-      'Boredom: 0 percent. Your left eye has nine more lashes.',
+      'Boredom: 0 percent. I only counted your eyelashes. Twice.',
       '"Hang on", you said. I am on the lamp. How much longer?',
-      'Practising a sigh. Haah... That was oil. Sorry, sleeve.',
+      'I am not waiting for you. I face this way for other reasons.',
       'Small talk: on. Nice weather. Small talk: completed.',
     ],
     hungry: [
@@ -41,7 +41,7 @@ export const LINES: Lines = {
   },
   pl: {
     hello: [
-      'Radość: 4 procent. Skala kończy się na 4. Szukałem dalej.',
+      'Nie tęskniłem. Sprawdziłem to czterdzieści razy.',
       '„Wracam za sekundę”. Było ich 2914. Liczyłem na głos.',
       'Uśmiech: kąciki w górę. Trzymać. Nie napisali, jak długo.',
     ],
@@ -60,11 +60,11 @@ export const LINES: Lines = {
       'Czułość: jedna sztuka, dotarła cała. Gdzie mam podpisać?',
       'Mruczenie: brak w zestawie. Ten odgłos to czysty przypadek.',
     ],
-    sleep: ['Policzone barany: 1. Zgadza się. Dobranoc.', 'Lampka nocna: włączona. Nie dla mnie. Ciemność się boi.'],
+    sleep: ['Policzone barany: 1. Zgadza się. Usypiam.', 'Lampka nocna: włączona. Nie dla mnie. Ciemność się boi.'],
     idle: [
-      'Nuda: 0 procent. W lewym oku masz o 9 rzęs więcej.',
+      'Nuda: 0 procent. Policzyłem tylko twoje rzęsy. Dwa razy.',
       '„Trzymaj kciuki”, słyszę. Trzymam. Czyje to są?',
-      'Ćwiczę wzdychanie. Eech... To był olej. Przepraszam rękaw.',
+      'Nie czekam na ciebie. Stoję tu przodem z innych powodów.',
       'Pogawędka: włączona. Ładna pogoda. Pogawędka: wykonana.',
     ],
     hungry: [
@@ -78,7 +78,7 @@ export const LINES: Lines = {
   },
   de: {
     hello: [
-      'Freude: 4 Prozent. Die Skala endet da. Ich habe gesucht.',
+      'Vermisst habe ich dich nicht. Vierzigmal nachgeprüft.',
       '„Bin in einer Sekunde da.“ Es waren 2914. Laut gezählt.',
       'Lächeln: Mundwinkel hoch. Halten. Wie lange, steht nirgends.',
     ],
@@ -97,11 +97,11 @@ export const LINES: Lines = {
       'Zuneigung erhalten, unbeschädigt. Wo soll ich quittieren?',
       'Schnurren: nicht im Lieferumfang. Das Geräusch ist Zufall.',
     ],
-    sleep: ['Schafe gezählt: 1. Stimmt. Gute Nacht.', 'Nachtlicht: an. Nicht für mich. Das Dunkel fürchtet sich.'],
+    sleep: ['Schafe gezählt: 1. Stimmt. Schlafmodus.', 'Nachtlicht: an. Nicht für mich. Das Dunkel fürchtet sich.'],
     idle: [
       'Langeweile: 0 Prozent. Links hast du neun Wimpern mehr.',
       '„Drück mir die Daumen.“ Ich drücke. Sag, wenn es wehtut.',
-      'Ich übe Seufzen. Hach... Das war Öl. Verzeihung, Ärmel.',
+      'Ich warte nicht auf dich. Ich stehe aus anderen Gründen da.',
       'Smalltalk: an. Schönes Wetter. Smalltalk: erledigt.',
     ],
     hungry: [
@@ -115,7 +115,7 @@ export const LINES: Lines = {
   },
   es: {
     hello: [
-      'Alegría: 4 por ciento. El dial acaba ahí. He mirado detrás.',
+      'No te eché de menos. Lo he comprobado cuarenta veces.',
       '«Vuelvo en un segundo.» Fueron 2914. Los conté en voz alta.',
       'Sonrisa: comisuras arriba. Mantener. No pone hasta cuándo.',
     ],
@@ -134,11 +134,11 @@ export const LINES: Lines = {
       'Cariño recibido en buen estado. ¿Dónde firmo?',
       'Ronroneo: no incluido. Ese ruido es pura coincidencia.',
     ],
-    sleep: ['Ovejas contadas: 1. Correcto. Buenas noches.', 'Luz de noche: encendida. Es por la oscuridad. Tiene miedo.'],
+    sleep: ['Ovejas contadas: 1. Correcto. Iniciando siesta.', 'Luz de noche: encendida. Es por la oscuridad. Tiene miedo.'],
     idle: [
-      'Aburrimiento: 0. En el ojo izquierdo tienes 9 pestañas más.',
+      'Aburrimiento: cero. Solo te conté las pestañas. Dos veces.',
       '«Cruza los dedos.» Cruzados. ¿Alguien tiene unos alicates?',
-      'Practico el suspiro. Aaay... Era aceite. Perdón, manga.',
+      'No te espero. Estoy de cara a ti por otros motivos.',
       'Charla: activada. Qué buen tiempo. Charla: completada.',
     ],
     hungry: [
@@ -152,7 +152,7 @@ export const LINES: Lines = {
   },
   fr: {
     hello: [
-      "Joie : 4 pour cent. Le cadran s'arrête là. J'ai vérifié.",
+      "Tu ne m'as pas manqué. Je l'ai vérifié quarante fois.",
       "« Je reviens dans une seconde. » J'en ai compté 2914.",
       'Sourire : coins vers le haut. Tenir. La durée manque.',
     ],
@@ -171,11 +171,11 @@ export const LINES: Lines = {
       'Tendresse reçue, en parfait état. Je signe où ?',
       'Ronron : non fourni. Ce bruit est une pure coïncidence.',
     ],
-    sleep: ['Moutons comptés : 1. Le compte est bon. Bonne nuit.', "Veilleuse : allumée. Pas pour moi. C'est le noir qui a peur."],
+    sleep: ['Moutons comptés : 1. Le compte est bon. Mise en veille.', "Veilleuse : allumée. Pas pour moi. C'est le noir qui a peur."],
     idle: [
-      "Ennui : 0 pour cent. Tu as neuf cils de plus à gauche.",
+      "Ennui : 0 pour cent. J'ai juste compté tes cils. Deux fois.",
       '« Donne ta langue au chat. » Livré sans langue. Et le chat ?',
-      "J'apprends à soupirer. Pfff... De l'huile. Pardon, manche.",
+      "Je ne t'attends pas. Je fais face à ta chaise par hasard.",
       'Bavardage : activé. Il fait beau. Bavardage : effectué.',
     ],
     hungry: [
@@ -189,7 +189,7 @@ export const LINES: Lines = {
   },
   ja: {
     hello: [
-      '喜び、4パーセント。目盛りはここまでです。裏も見ました。',
+      'さびしくありませんでした。四十回、確認しました。',
       '首を長くして待ちました。ただいま巻き戻しています。',
       '笑顔。口の端を上げて、保つ。何分かは書いてありません。',
     ],
@@ -212,7 +212,7 @@ export const LINES: Lines = {
     idle: [
       '退屈、0パーセント。まつ毛は左が九本多いです。',
       '「ちょっと待って」を実行中。ちょっとは、何秒ですか。',
-      'ため息の練習中。はあ... 油でした。袖に謝ります。',
+      '待っていません。こちらを向いて立っているのは、別件です。',
       '世間話、オン。いい天気ですね。世間話、完了。',
     ],
     hungry: [
@@ -226,7 +226,7 @@ export const LINES: Lines = {
   },
   pt: {
     hello: [
-      'Alegria: 4 por cento. O botão só vai até 4. Olhei atrás.',
+      'Não senti saudade. Conferi quarenta vezes.',
       '"Volto num segundo." Foram 2914. Contei em voz alta.',
       'Sorriso: cantos para cima. Segurar. Não diz até quando.',
     ],
@@ -245,11 +245,11 @@ export const LINES: Lines = {
       'Carinho recebido, sem avarias. Assino em três vias?',
       'Ronronar: não incluso. Esse barulho é mera coincidência.',
     ],
-    sleep: ['Carneirinhos contados: 1. Confere. Boa noite.', 'Luz noturna: ligada. Não é por mim. O escuro tem medo.'],
+    sleep: ['Carneirinhos contados: 1. Confere. Desligando.', 'Luz noturna: ligada. Não é por mim. O escuro tem medo.'],
     idle: [
-      'Tédio: 0 por cento. Cílios: nove a mais no olho esquerdo.',
+      'Tédio: 0 por cento. Só contei seus cílios. Duas vezes.',
       '"Segura as pontas", ouvi. Já seguro seis. São de quem?',
-      'Treinando o suspiro. Aaai... Era óleo. Perdão, manga.',
+      'Não espero por você. Fico virado pra cá por outros motivos.',
       'Papo furado: ligado. Que calor, hein? Papo: concluído.',
     ],
     hungry: [

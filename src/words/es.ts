@@ -45,6 +45,8 @@ export const es: Words = {
   takeAll: 'quitar todo',
   feedOrTake: 'alimentar o quitar',
   languageTitle: 'Idioma',
+  genderTitle: 'Cómo te habla tu mascota',
+  genders: { he: 'él', she: 'ella', any: 'sin género' },
   yourPets: 'Tus mascotas',
   feedYourPet: 'Alimenta a tu mascota',
 
@@ -77,6 +79,8 @@ export const es: Words = {
   speaks: (language, all) => `Idioma: ${language}. Elige uno: ${all}.`,
   noSuchLanguage: (asked, all) => `No existe «${asked}». Elige uno: ${all}.`,
   speaksNow: language => `Idioma elegido: ${language}.`,
+  speaksTo: (gender, all) => `Trato: ${gender}. Elige uno: ${all}.`,
+  speaksToNow: gender => `Trato: ${gender}.`,
   likesThat: 'Eso le gusta.',
   goodNight: 'Buenas noches. Sin comentarios ni gasto de tokens hasta /sidelings wake o un clic en la mascota.',
   goodMorning: 'Buenos días.',

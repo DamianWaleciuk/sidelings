@@ -1,7 +1,7 @@
 import type { Creature } from '../creatures/model/creature'
 import type { OwnOccasion } from '../creatures/model/lines'
-import { DEFAULT_LANGUAGE } from '../language'
-import type { Language } from '../language'
+import { DEFAULT_LANGUAGE, speakTo } from '../language'
+import type { Gender, Language } from '../language'
 import type { Occasion, Topic } from '../creatures/model/personality'
 
 const OWN: Record<Occasion, OwnOccasion> = {
@@ -22,10 +22,20 @@ export function linesFor({ lines, personality }: Pick<Creature, 'lines' | 'perso
   return language === DEFAULT_LANGUAGE ? [...own, ...personality[occasion]] : own
 }
 
-/** Lines that show the model how it talks, in the language it is to speak. */
-export const voiceOf = ({ lines }: Pick<Creature, 'lines'>, language: Language): readonly string[] => {
-  const { idle, done, error } = lines[language]
-  return [...idle, ...done, ...error]
+/** A line of the creature, with what it was said to. */
+export type Example = { occasion: 'done' | 'error' | 'idle'; line: string }
+
+/**
+ * Lines that show the model how it talks, in the language it is to speak: two on
+ * `done` and on `error` and one on `idle`, others each time, as said to the person. `random` is from 0 up to 1.
+ */
+export function voiceOf({ lines }: Pick<Creature, 'lines'>, language: Language, gender: Gender, random: () => number): readonly Example[] {
+  const some = (occasion: Example['occasion'], count: number) => {
+    const all = lines[language][occasion]
+    const start = Math.floor(random() * all.length)
+    return [...all.slice(start), ...all.slice(0, start)].slice(0, count).map(line => ({ occasion, line: speakTo(gender, line) }))
+  }
+  return [...some('done', 2), ...some('error', 2), ...some('idle', 1)]
 }
 
 /** Jokes about a topic, which are written in English only. */

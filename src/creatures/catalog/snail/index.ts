@@ -59,7 +59,7 @@ export default createCreature({
   about: ABOUT,
   personality: PERSONALITY,
   manner:
-    'One short maxim at a time, never hurried: begin like old wisdom, then let it stroll off and end on something small, exact and softly absurd.',
+    'Never hurried, late for everything, and you take that for wisdom. Speak plainly to the person, who rushes for no reason. Only now and then a short maxim, and it ends on your own slowness.',
   palette: {
     O: '#c3c977', // body and stalks
     P: '#c3c977', // not in the drawing: every palette has it

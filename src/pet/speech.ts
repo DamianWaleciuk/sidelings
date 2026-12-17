@@ -11,6 +11,7 @@ import { ANGLES } from './question'
 import type { Moment } from './question'
 import { thinkOfLine } from './remark'
 import { currentPet } from './collection'
+import { speakTo } from '../language'
 import { fillLine, jokesAbout, linesFor, pickLine, voiceOf } from './line'
 import { quietOf, tasteOf } from './nature'
 
@@ -29,6 +30,8 @@ const bubble = atom({ plugin: 'sidelings', key: 'bubble' } as const, null as Bub
 let closing: Timer | undefined
 /** The last lines said, the newest at the end. */
 let said: readonly string[] = []
+/** The last written line as it is in the catalog, with its forms. */
+let lastWritten: string | undefined
 /** The id of the pet that said them: another one neither repeats nor remembers them. */
 let speaker: string | undefined
 /** When it last said a written line. */
@@ -39,8 +42,8 @@ let thoughtAt: number | undefined
 let isWorkNext = false
 /** When its own words were last on the screen. */
 let seenAt: number | undefined
-/** Whether a hungry pet said last that it is, so that its other lines come in between. */
-let hasBegged = false
+/** Whether a hungry pet said last that it is, so that its other lines come in between. It starts with another one, as it greets before it begs. */
+let hasBegged = true
 const jokedAt = new Map<Topic, number>()
 
 /** The open bubble, or null; read while drawing, it redraws on a change. */
@@ -76,15 +79,16 @@ async function open($: EngineInterface, text: string, stays = false): Promise<vo
 /** Says a line written for the topic, if not joked about lately, or else for the occasion. Answers whether there was one. */
 async function sayWritten($: EngineInterface, occasion: Occasion | undefined, about: Noticed | undefined, now: number): Promise<boolean> {
   const pet = await currentPet($)
-  const { language } = await loadSettings($)
+  const { language, gender } = await loadSettings($)
   const isFresh = about !== undefined && now - (jokedAt.get(about.topic) ?? -Infinity) >= STALE_MS
-  const joke = isFresh ? pickLine(jokesAbout(pet, language, about.topic), said.at(-1), Math.random()) : undefined
-  const line = joke ?? (occasion && pickLine(linesFor(pet, language, occasion), said.at(-1), Math.random()))
+  const joke = isFresh ? pickLine(jokesAbout(pet, language, about.topic), lastWritten, Math.random()) : undefined
+  const line = joke ?? (occasion && pickLine(linesFor(pet, language, occasion), lastWritten, Math.random()))
   if (line === undefined) return false
+  lastWritten = line
 
   if (joke !== undefined && about !== undefined) jokedAt.set(about.topic, now)
   spokeAt = now
-  await open($, fillLine(line, about?.details))
+  await open($, fillLine(speakTo(gender, line), about?.details))
   return true
 }
 
@@ -130,15 +134,16 @@ export async function say($: EngineInterface, occasion: Occasion | undefined, { 
   thoughtAt = now
   const think = async () => {
     const { name, character } = pet.about.en
-    const { language } = settings
+    const { language, gender } = settings
     const line = await thinkOfLine($, {
       pet: name,
       character,
       manner: pet.manner,
       language,
+      gender,
       nature: pet.nature,
       taste: tasteOf(pet, Math.random()),
-      voice: voiceOf(pet, language),
+      voice: voiceOf(pet, language, gender, Math.random),
       angle: pickLine(ANGLES, undefined, Math.random()) ?? ANGLES[0],
       said,
       ...seen,

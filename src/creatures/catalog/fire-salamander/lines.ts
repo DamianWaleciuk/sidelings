@@ -19,10 +19,10 @@ export const LINES: Lines = {
     ],
     pet: [
       'What a nice cool hand. The sleeve, not so much.',
-      'The yellow spots are warm. The orange ones are new.',
+      'Stroke away. It only burns for the first hour.',
       'That is so soothing, I can hardly hear the beams.',
     ],
-    sleep: ["Heating's off, and it only gets warmer. What good walls!", 'No need for a night light. The wardrobe is on.'],
+    sleep: ["Heating's off, and it only gets warmer. What good walls!", "I'll shut my eyes. Such a nice crackle, like a campfire."],
     idle: [
       'Such nice people downstairs, all in helmets. A choir?',
       'I never dust. It comes down by itself here, in flakes.',
@@ -31,11 +31,11 @@ export const LINES: Lines = {
     ],
     hungry: [
       'Toast is done. So is the toaster. /sidelings feed.',
-      'The soup is so thick. It has pan in it. /sidelings feed.',
+      'Dinner was served. Briefly. Lovely flames. /sidelings feed.',
       'The fridge is so cosy. All of it pours now. /sidelings feed.',
       'I cook by heart. The cookbook cooks itself. /sidelings feed.',
-      'Dinner by candlelight. The table joined in. /sidelings feed.',
-      'A nice man hosed down my dinner. Rinsed! /sidelings feed.',
+      "I'd love something cold. For a change. /sidelings feed.",
+      "I'm peckish. It all came out as charcoal. /sidelings feed.",
     ],
   },
   pl: {
@@ -56,10 +56,10 @@ export const LINES: Lines = {
     ],
     pet: [
       'Jaka przyjemnie chłodna ręka. Rękaw już mniej.',
-      'Żółte plamki są ciepłe. Te pomarańczowe są nowe.',
+      'Głaszcz śmiało. Parzy tylko przez pierwszą godzinę.',
       'Tak mi błogo, że prawie nie słyszę belek.',
     ],
-    sleep: ['Kaloryfer zakręcony, a coraz cieplej. To są mury!', 'Lampka nocna zbędna. Mamy szafę, świeci do rana.'],
+    sleep: ['Kaloryfer zakręcony, a coraz cieplej. To są mury!', 'Przymknę oczy. Tak przyjemnie trzaska, jak przy ognisku.'],
     idle: [
       'Tylu miłych ludzi na dole, i wszyscy w kaskach. Chór?',
       'Kurzu nie wycieram. Sam tu spada, takimi płatkami.',
@@ -68,11 +68,11 @@ export const LINES: Lines = {
     ],
     hungry: [
       'Tost gotowy. Toster też. Blat dochodzi. /sidelings feed.',
-      'Zupa wyszła gęsta. Garnek się rozgotował. /sidelings feed.',
+      'Obiad był. Krótko, ale ładnie się palił. /sidelings feed.',
       'W lodówce milutko. Wszystko do picia. /sidelings feed.',
       'Gotuję z pamięci. Przepisy poszły z dymem. /sidelings feed.',
-      'Kolacja przy świecach. Stół się dołączył. /sidelings feed.',
-      'Ktoś z podwórka umył mi obiad. Wężem! /sidelings feed.',
+      'Zjadłabym coś na zimno. Dla odmiany. /sidelings feed.',
+      'Głodna jestem. Wszystko wyszło na węgiel. /sidelings feed.',
     ],
   },
   de: {
@@ -93,10 +93,10 @@ export const LINES: Lines = {
     ],
     pet: [
       'So eine angenehm kühle Hand. Der Ärmel eher nicht.',
-      'Die gelben Flecken sind warm. Die in Orange sind neu.',
+      'Streichle ruhig. Es brennt nur in der ersten Stunde.',
       'Das ist so wohlig, ich höre die Balken kaum noch.',
     ],
-    sleep: ['Heizung aus, und es wird immer wärmer. Das sind Mauern!', 'Nachtlicht brauche ich keins. Der Schrank ist an.'],
+    sleep: ['Heizung aus, und es wird immer wärmer. Das sind Mauern!', 'Ich mache kurz die Augen zu. Es knistert wie am Lagerfeuer.'],
     idle: [
       'So nette Leute da unten, und alle mit Helm. Ein Chor?',
       'Im Vertrag steht Warmmiete. Da haben sie nicht gespart!',
@@ -105,11 +105,11 @@ export const LINES: Lines = {
     ],
     hungry: [
       'Der Toast ist durch. Der Toaster auch. /sidelings feed.',
-      'Suppe schön eingekocht. Samt Topf. /sidelings feed.',
+      'Essen gab es. Kurz, aber es brannte schön. /sidelings feed.',
       'Mollig im Kühlschrank. Alles trinkbar. /sidelings feed.',
       'Ich koche frei. Das Kochbuch gart noch. /sidelings feed.',
-      'Kerzen zum Essen. Der Tisch macht mit. /sidelings feed.',
-      'Mein Essen wurde abgespült. Per Schlauch! /sidelings feed.',
+      'Ich hätte gern was Kaltes. Zur Abwechslung. /sidelings feed.',
+      'Ich hab Hunger. Alles ist Kohle geworden. /sidelings feed.',
     ],
   },
   es: {
@@ -130,23 +130,23 @@ export const LINES: Lines = {
     ],
     pet: [
       'Qué mano tan fresquita. La manga, ya no tanto.',
-      'Las manchas amarillas, templadas. Las naranjas, nuevas.',
+      'Acaricia sin miedo. Solo quema la primera hora.',
       'Qué gusto. Casi ni oigo crujir las vigas.',
     ],
-    sleep: ['Apagué la calefacción y hace más calor. ¡Qué muros!', '¿Lamparita? No hace falta. El armario alumbra de sobra.'],
+    sleep: ['Apagué la calefacción y hace más calor. ¡Qué muros!', 'Cierro un rato los ojos. Crepita todo, como en una hoguera.'],
     idle: [
       'Cuánta gente maja abajo, y todos con casco. ¿Un coro?',
-      'También llaman salamandra a una estufa. ¡Qué casualidad!',
+      'No limpio el polvo. Aquí cae solo, a copos, como nieve.',
       'Por fin todo diáfano. Esta mañana eran tres habitaciones.',
       'Aquí el café nunca se enfría. La taza está algo blanda.',
     ],
     hungry: [
       'Pan tostado. Y la tostadora, en su punto. /sidelings feed.',
-      'La sopa ha espesado. Es por el cazo. /sidelings feed.',
+      'Hubo comida. Poco rato, pero ardió bonito. /sidelings feed.',
       'Qué bien se está en la nevera. Todo fluye. /sidelings feed.',
       'Cocino de memoria. El recetario se dora. /sidelings feed.',
-      'Cena con velas. La mesa se ha animado. /sidelings feed.',
-      'Me han regado la cena. ¡Y con manguera! /sidelings feed.',
+      'Me apetece algo frío. Por variar. /sidelings feed.',
+      'Tengo hambre. Todo me ha salido carbón. /sidelings feed.',
     ],
   },
   fr: {
@@ -167,10 +167,10 @@ export const LINES: Lines = {
     ],
     pet: [
       'Quelle main bien fraîche. La manche, un peu moins.',
-      'Les taches jaunes sont tièdes. Les orange sont nouvelles.',
+      'Caresse sans crainte. Ça ne brûle que la première heure.',
       "C'est si doux que j'entends à peine les poutres.",
     ],
-    sleep: ['Chauffage coupé, et il fait encore plus chaud. Quels murs !', "Pas besoin de veilleuse. L'armoire éclaire très bien."],
+    sleep: ['Chauffage coupé, et il fait encore plus chaud. Quels murs !', "Je m'assoupis. Ça crépite si bien, on dirait un feu de camp."],
     idle: [
       'Que de gens charmants en bas, tous casqués. Une chorale ?',
       "Prends ton temps, il n'y a pas le feu. Sauf dans l'entrée.",
@@ -179,19 +179,19 @@ export const LINES: Lines = {
     ],
     hungry: [
       'Le pain est grillé. Le grille-pain aussi. /sidelings feed.',
-      'La soupe a réduit. La casserole avec. /sidelings feed.',
+      'Le dîner fut bref. Mais il a bien flambé. /sidelings feed.',
       'Il fait doux dans le frigo. Tout se boit. /sidelings feed.',
       'Je cuisine de mémoire. Les recettes fument. /sidelings feed.',
-      "Dîner aux chandelles. La table s'y met. /sidelings feed.",
-      "On m'a arrosé le dîner. À la lance ! /sidelings feed.",
+      'Je mangerais bien froid. Pour changer. /sidelings feed.',
+      "J'ai faim. Tout est sorti en charbon. /sidelings feed.",
     ],
   },
   ja: {
     hello: ['サーバーのそばはぽかぽかです。カーテンは新品。でした。', 'どうぞ。ドアノブが光るので、夜でもすぐ分かります。', 'ソファへどうぞ。左側はまだソファです。'],
     done: ['おしまいですか。天井も見に降りてきました。', '静かでいいですね。煙感知器がやっと溶けました。', '棚に置いてください。床の、あの温かい山です。'],
     error: ['四十行目がパチパチと。暖炉を買わずに済みました。', '赤い灯りは落ち着きますね。電球もとろけました。', '今の音は壁です。おかげで公園が見えます。'],
-    pet: ['ひんやりして、いい手ですね。袖はもう温かいです。', '黄色い模様はぬるめです。だいだい色のは新作です。', '気持ちよくて、柱のきしみも気になりません。'],
-    sleep: ['暖房を切っても、どんどん暖かい。いい壁ですね。', '豆電球はいりません。たんすが朝まで明るいので。'],
+    pet: ['ひんやりして、いい手ですね。袖はもう温かいです。', 'どうぞ遠慮なく。熱いのは最初の一時間だけですから。', '気持ちよくて、柱のきしみも気になりません。'],
+    sleep: ['暖房を切っても、どんどん暖かい。いい壁ですね。', '少し目を閉じます。家じゅう、たき火のいい音がするので。'],
     idle: [
       '日当たり良好、床暖房つき。どちらも今朝からです。',
       '下に感じのいい方々が。おそろいの帽子で、合唱団かな。',
@@ -200,11 +200,11 @@ export const LINES: Lines = {
     ],
     hungry: [
       'パンが焼けました。トースターもです。/sidelings feed',
-      'スープにとろみが。お鍋の分です。/sidelings feed',
+      'お昼はありました。きれいに燃えました。/sidelings feed',
       '冷蔵庫の中は春です。全部飲めます。/sidelings feed',
       '勘で作ります。料理の本は煙なので。/sidelings feed',
-      'キャンドルで夕食を。食卓にも点きました。/sidelings feed',
-      '夕飯に水をくれました。ホースで。/sidelings feed',
+      'たまには、冷たいものが食べたいですね。/sidelings feed',
+      '腹ぺこです。何を作っても炭になるので。/sidelings feed',
     ],
   },
   pt: {
@@ -225,10 +225,10 @@ export const LINES: Lines = {
     ],
     pet: [
       'Que mão mais fresquinha. A manga da blusa, nem tanto.',
-      'As manchas amarelas são mornas. As laranja são novas.',
+      'Pode fazer carinho. Só queima na primeira hora.',
       'Que delícia. Quase nem escuto as vigas.',
     ],
-    sleep: ['Desliguei o aquecedor e só esquenta. Isso é que é parede!', 'Abajur pra quê? O armário clareia até de manhã.'],
+    sleep: ['Desliguei o aquecedor e só esquenta. Isso é que é parede!', 'Vou fechar os olhos. Estala tão gostoso, parece fogueira.'],
     idle: [
       'Quanta gente simpática lá embaixo, de capacete. É um coral?',
       'A sala está num clima de festa junina. Só falta a sanfona.',
@@ -237,11 +237,11 @@ export const LINES: Lines = {
     ],
     hungry: [
       'O pão está torradinho. A torradeira também. /sidelings feed.',
-      'A sopa engrossou. Foi a panela. /sidelings feed.',
+      'Teve almoço. Foi rápido, mas queimou lindo. /sidelings feed.',
       'Que gostoso na geladeira. Virou tudo suco. /sidelings feed.',
       'Cozinho de cabeça. As receitas já assaram. /sidelings feed.',
-      'Jantar à luz de velas. A mesa aderiu. /sidelings feed.',
-      'Regaram minha janta. E de mangueira! /sidelings feed.',
+      'Eu comeria uma coisinha fria. Pra variar. /sidelings feed.',
+      'Tô com fome. A comida toda virou carvão. /sidelings feed.',
     ],
   },
 }

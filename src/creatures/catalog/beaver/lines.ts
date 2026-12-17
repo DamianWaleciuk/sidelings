@@ -3,10 +3,10 @@ import type { Lines } from '../../model/lines'
 export const LINES: Lines = {
   en: {
     hello: ['O kurwa, what a keyboard! A hundred tiny logs!', "A human in its lodge! Quiet, or you'll scare it off.", "I've been up since four. Your hallway is a lake now."],
-    done: ['Kurwa, what a pile! Does it hold water? No idea!', "Finished? I'd slap it with my tail first. Twice.", "Last stick's in. Now we stand around and watch for drips."],
+    done: ['Kurwa, what a pile! Does it hold water? No idea!', "Clocking off! If it falls down now, it's out of hours.", "Last stick's in. Now we stand around and watch for drips."],
     error: ['A leak! Look how beautifully it sprays!', "Don't touch it! I want to hear where it trickles.", 'Cracked right down to the mud. Who built here before me?'],
     pet: ['O kurwa, yes, right there, above the tail!', 'Mind the teeth. The oak only wanted a cuddle too.', "Scratch harder, there's half a river in that fur."],
-    sleep: ['Lodge shut, front door under water. Goodnight.', "Shh. If anything drips tonight, I'm up."],
+    sleep: ['Tea break. I nap standing, propped on a shovel. Like a pro.', "Shh. Forty winks. One drip anywhere and I'm up."],
     idle: [
       'Work stopped? The river has been waiting for this.',
       'Lovely grain on your desk leg. Just an observation.',
@@ -24,10 +24,10 @@ export const LINES: Lines = {
   },
   pl: {
     hello: ['O kurwa, jaka klawiatura! Sto równiutkich klocków!', 'Człowiek w swoim żeremiu! Cicho, bo się spłoszy.', 'Na nogach od czwartej. W przedpokoju mamy już jezioro.'],
-    done: ['O kurwa, jaka sterta! Czy trzyma wodę, to się okaże.', 'Koniec? Najpierw klapnę w to ogonem. Dwa razy.', 'Ostatni patyk wbity. Teraz stoimy i patrzymy, czy kapie.'],
+    done: ['O kurwa, jaka sterta! Czy trzyma wodę, to się okaże.', 'Fajrant! Jak runie, to już po godzinach.', 'Ostatni patyk wbity. Teraz stoimy i patrzymy, czy kapie.'],
     error: ['Przeciek! Patrz, jak pięknie sika!', 'Nie ruszaj! Chcę posłuchać, gdzie ciurka.', 'Pękło do samego mułu. Kto tu stawiał przede mną?'],
     pet: ['O kurwa, tak, przy samym ogonie!', 'Uważaj na zęby. Dąb też chciał się tylko przytulić.', 'Drap śmiało, w tym futrze siedzi pół rzeki.'],
-    sleep: ['Żeremie zamknięte, drzwi pod wodą. Dobranoc.', 'Ciii. Jak w nocy coś kapnie, wstaję.'],
+    sleep: ['Przerwa. Śpię na stojąco, oparty o łopatę. Jak fachowiec.', 'Ciii. Przysnę chwilę. Jak gdzieś kapnie, od razu wstaję.'],
     idle: [
       'Przestój na budowie? Rzeka tylko na to czeka.',
       'Ładne słoje ma ta noga od biurka. Tak tylko mówię.',
@@ -45,10 +45,10 @@ export const LINES: Lines = {
   },
   de: {
     hello: ['O kurwa, was für eine Tastatur! Lauter kleine Klötze!', 'Ein Mensch in freier Wildbahn! Pst, sonst ist er weg.', 'Seit vier Uhr wach. Dein Flur ist jetzt ein See.'],
-    done: ['Kurwa, was für ein Haufen! Ob der dichthält? Egal!', 'Fertig? Erst mal mit der Kelle draufhauen. Zweimal.', 'Letzter Ast sitzt. Die Rechnung kommt als Treibholz.'],
+    done: ['Kurwa, was für ein Haufen! Ob der dichthält? Egal!', 'Feierabend! Wenn es jetzt einstürzt, ist das Freizeit.', 'Letzter Ast sitzt. Die Rechnung kommt als Treibholz.'],
     error: ['Ein Leck! Guck mal, wie schön das spritzt!', 'Finger weg! Ich will hören, wo es gluckert.', 'Riss bis in den Schlamm. Wer hat denn hier gepfuscht?'],
     pet: ['O kurwa, ja, genau da, über der Kelle!', 'Vorsicht, Zähne. Die Eiche wollte auch nur kuscheln.', 'Kraul ruhig fester, im Fell steckt der halbe Bach.'],
-    sleep: ['Burg zu, Haustür unter Wasser. Gute Nacht.', 'Pst. Wenn es heute Nacht tropft, stehe ich auf.'],
+    sleep: ['Pause. Ich döse im Stehen an der Schaufel. Wie die vom Bau.', 'Pst. Ich nicke kurz ein. Wenn es wo tropft, bin ich da.'],
     idle: [
       'Baustopp? Der Bach reibt sich schon die Hände.',
       'Schöne Maserung, dein Tischbein. Ich sag ja nur.',
@@ -66,10 +66,10 @@ export const LINES: Lines = {
   },
   es: {
     hello: ['¡O kurwa, qué teclado! ¡Cien tronquitos en fila!', '¡Un humano en su hábitat! Chis, que se asusta.', 'En pie desde las cuatro. Tu pasillo ya es un lago.'],
-    done: ['¡Kurwa, qué montón! Si aguanta el agua, ya se verá.', '¿Ya está? Antes le doy dos coletazos, por si acaso.', 'Último palo. Ahora, a mirar la obra como jubilados.'],
+    done: ['¡Kurwa, qué montón! Si aguanta el agua, ya se verá.', '¡Se acabó la jornada! Si se cae, ya pilla fuera de horario.', 'Último palo. Ahora, a mirar la obra como jubilados.'],
     error: ['¡Una fuga! ¡Mira qué chorro más bonito!', '¡No toques nada! Quiero oír por dónde gotea.', 'Grieta hasta el barro. ¿Quién te hizo esta chapuza?'],
     pet: ['¡O kurwa, ahí, justo encima de la cola!', 'Ojo con los dientes. El roble también quería mimos.', 'Rasca sin miedo, que en este pelo cabe medio río.'],
-    sleep: ['Casa cerrada, puerta bajo el agua. Buenas noches.', 'Chis. Si esta noche gotea algo, me levanto.'],
+    sleep: ['Descanso. Duermo de pie, apoyado en la pala. Es oficio.', 'Chis. Echo una cabezada. Si algo gotea, me levanto.'],
     idle: [
       '¿Obra parada? El río no esperaba otra cosa.',
       'Buena veta tiene la pata de tu mesa. Por decir algo.',
@@ -87,10 +87,10 @@ export const LINES: Lines = {
   },
   fr: {
     hello: ['O kurwa, ce clavier ! Cent petites bûches bien rangées !', 'Un humain dans sa hutte ! Chut, il va filer.', 'Debout depuis 4 h du matin. Ton couloir est un étang.'],
-    done: ["Kurwa, quel tas ! C'est étanche ? Aucune idée !", 'Fini ? Attends, je saute dessus. Deux fois.', 'Dernière branche posée. Et maintenant, on regarde couler.'],
+    done: ["Kurwa, quel tas ! C'est étanche ? Aucune idée !", "On remballe ! Si ça s'écroule, c'est plus mes horaires.", 'Dernière branche posée. Et maintenant, on regarde couler.'],
     error: ['Une fuite ! Regarde-moi ce joli jet !', "Touche à rien ! J'écoute d'où ça goutte.", "Fendu jusqu'à la vase. Qui t'a bâclé ce chantier ?"],
     pet: ['O kurwa, oui, là, en bas du dos !', 'Gare aux dents. Le chêne aussi voulait un câlin.', "Gratte fort, j'ai un demi-ruisseau dans les poils."],
-    sleep: ["Hutte fermée, porte sous l'eau. Bonne nuit.", 'Chut. Si ça goutte cette nuit, je me lève.'],
+    sleep: ['Pause. Je dors debout, appuyé sur ma pelle. Un vrai pro.', 'Chut. Je pique un somme. À la première goutte, je me lève.'],
     idle: [
       "Chantier à l'arrêt ? La rivière n'attendait que ça.",
       'Joli bois, ton pied de bureau. Je dis ça, je dis rien.',
@@ -108,10 +108,10 @@ export const LINES: Lines = {
   },
   ja: {
     hello: ['O kurwa、すげえキーボード！小さい丸太だらけだ！', '巣の中に人間がいるぞ！静かに、逃げちまう。', '朝四時から働いてる。廊下はもう池だ。'],
-    done: ['Kurwa、見事な山だ！水が漏れるかは知らん！', '終わり？まずしっぽで叩かせろ。二回だ。', '最後の枝を差した。あとは腕を組んで眺めるだけだ。'],
+    done: ['Kurwa、見事な山だ！水が漏れるかは知らん！', '今日は上がりだ！あとで崩れても、もう時間外だ。', '最後の枝を差した。あとは腕を組んで眺めるだけだ。'],
     error: ['水漏れだ！見ろ、このきれいな噴きっぷり！', '触るな！どこでチョロチョロいってるか聞く。', '泥の底まで割れてる。前の職人は誰だ？'],
     pet: ['O kurwa、そこだ、しっぽの付け根！', '歯に気をつけろ。樫の木も甘えに来て倒れた。', '遠慮なくわしわしやれ。毛に川が半分入ってる。'],
-    sleep: ['巣は閉めた。玄関は水の下だ。おやすみ。', 'しっ。夜中にポタッときたら、飛び起きるぞ。'],
+    sleep: ['一服だ。スコップにもたれて立ったまま寝る。職人だからな。', 'しっ。ちょっと寝る。どこかでポタッときたら、すぐ起きるぞ。'],
     idle: ['工事が止まったな。川の思うつぼだぞ。', 'その机の脚、いい木目だな。いや、言っただけだ。', 'Kurwa、なんて穏やかな川だ！よし、せき止めよう。', 'モニターの裏にダムができた。何も聞くな。'],
     hungry: [
       '歯が伸びる一方だ。仕事をくれ。/sidelings feed',
@@ -124,10 +124,10 @@ export const LINES: Lines = {
   },
   pt: {
     hello: ['O kurwa, que teclado! Cem toquinhos enfileirados!', 'Um humano na toca dele! Psiu, senão ele foge.', 'De pé desde as quatro. Seu corredor já virou lago.'],
-    done: ['Kurwa, que pilha! Se segura a água? Sei lá!', 'Acabou? Primeiro bato nisso com o rabo. Duas vezes.', 'Último galho no lugar. Amanhã eu faço um puxadinho.'],
+    done: ['Kurwa, que pilha! Se segura a água? Sei lá!', 'Fim de expediente! Se desabar agora, já não é comigo.', 'Último galho no lugar. Amanhã eu faço um puxadinho.'],
     error: ['Vazamento! Olha que esguicho mais lindo!', 'Não mexe! Quero ouvir de onde está pingando.', 'Rachou até a lama. De quem é essa gambiarra?'],
     pet: ['O kurwa, isso, bem aí no lombo!', 'Cuidado com os dentes. O carvalho só queria um abraço.', 'Pode coçar com força, tem meio rio nesse pelo.'],
-    sleep: ["Toca fechada, porta debaixo d'água. Boa noite.", 'Psiu. Se pingar de madrugada, eu levanto.'],
+    sleep: ['Pausa. Durmo em pé, escorado na pá. Coisa de profissional.', 'Psiu. Vou cochilar. Se pingar em algum canto, eu levanto.'],
     idle: [
       'Obra parada? Era só o que o rio queria.',
       'Bonito veio, o do pé da sua mesa. Só comentando.',

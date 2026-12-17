@@ -4,6 +4,7 @@ import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { stepAtTime } from '../src/creatures/model/animation'
 import { foodsOf } from '../src/food/foods'
+import { GENDERS, speakTo } from '../src/language'
 import { drawBubble, roomForBubble } from '../src/ui/panel/bubble'
 import { toSvg } from '../src/ui/panel/svg'
 import { createWalk } from '../src/ui/panel/walk'
@@ -84,7 +85,7 @@ test('every animation fits in a picture', () => {
   expect(Math.max(...sizes)).toBeLessThan(131_072)
 })
 
-const lines = Object.values(CREATURES).flatMap(({ lines: own, personality: { topics, ...said } }) => [...Object.values(own).flatMap(inOne => Object.values(inOne)), ...Object.values(said), ...Object.values(topics)].flat())
+const lines = Object.values(CREATURES).flatMap(({ lines: own, personality: { topics, ...said } }) => [...Object.values(own).flatMap(inOne => Object.values(inOne)), ...Object.values(said), ...Object.values(topics)].flat()).flatMap(line => [...new Set(GENDERS.map(gender => speakTo(gender, line)))])
 
 for (const trackWidth of [288, 480]) {
   test(`a bubble stays on its track of ${trackWidth}, in the room kept for it`, () => {
@@ -133,6 +134,8 @@ test('in VS Code the pet strolls above the prompt, with buttons beside it', asyn
   await clock.advance(11_000 - REDRAW_MS)
   const place = stepAtTime(walk, 11_000).x ?? 0
   expect(place).toBeLessThan(HOME)
+  // Petted, it says something nice first and begs the next time.
+  await ui.press({ key: 'pet-0', link: { href: 'https://pet.invalid' } })
   await ui.press({ key: 'pet-0', link: { href: 'https://pet.invalid' } })
   expect(await source()).toBe(standing('happy', place))
   await clock.advance(5_000)

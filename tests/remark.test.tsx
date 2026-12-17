@@ -4,6 +4,9 @@ import { createWatcher } from '../src/pet/awareness/watcher'
 import grumpyCat from '../src/creatures/catalog/grumpy-cat'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { BITE } from '../src/food/bowl'
+import { speakTo } from '../src/language'
+import type { Gender } from '../src/language'
+import { voiceOf } from '../src/pet/line'
 import { quietOf } from '../src/pet/nature'
 import { buildQuestion, readReply } from '../src/pet/question'
 
@@ -31,8 +34,9 @@ test('a question holds the character, the prompt, the events and the earlier lin
     pet: 'rabbit',
     character: 'A grumpy pirate.',
     language: 'pl',
+    gender: 'any',
     nature: rabbit.nature,
-    voice: ['Shiver me ears.'],
+    voice: [{ occasion: 'error', line: 'Shiver me ears.' }],
     angle: 'Demand rum.',
     moment: 'error',
     work: { prompt: 'fix the login', events: ['edited login.ts', 'a step failed'] },
@@ -40,13 +44,13 @@ test('a question holds the character, the prompt, the events and the earlier lin
   })
   expect(system).toContain('A grumpy pirate.')
   expect(system).toContain('casual Polish')
-  expect(system).toContain('- Shiver me ears.')
+  expect(system).toContain('- a step has failed: Shiver me ears.')
   for (const part of ['fix the login', 'edited login.ts; a step failed', '- Arr.', 'Demand rum.']) expect(prompt).toContain(part)
 })
 
 test('the manner of a pet goes before the rules on speech', () => {
   const ask = (manner?: string) =>
-    buildQuestion({ pet: 'duck', character: '', language: 'en', nature: rabbit.nature, voice: [], angle: '', moment: 'prompt', work: { events: [] }, said: [], manner }).system
+    buildQuestion({ pet: 'duck', character: '', language: 'en', gender: 'any', nature: rabbit.nature, voice: [], angle: '', moment: 'prompt', work: { events: [] }, said: [], manner }).system
   const manner = 'Every line you say is a question.'
   const system = ask(manner)
   const line = `How you speak, whatever the rules below say: ${manner}`
@@ -55,12 +59,21 @@ test('the manner of a pet goes before the rules on speech', () => {
   expect(ask()).not.toContain('How you speak')
 })
 
+test('the model is shown a few of its lines, each with what it was said to', () => {
+  const voice = voiceOf(rabbit, 'pl', 'any', () => 0)
+  expect(voice.map(({ occasion }) => occasion)).toEqual(['done', 'done', 'error', 'error', 'idle'])
+  expect(new Set(voice.map(({ line }) => line)).size).toBe(5)
+  for (const { occasion, line } of voice) expect(rabbit.lines.pl[occasion].map(own => speakTo('any', own))).toContain(line)
+  expect(voiceOf(rabbit, 'pl', 'any', () => 0.99)).not.toEqual(voice)
+})
+
 test('a question on the end of a turn holds the report, and how far the pet believes it', () => {
   const ask = (creature: typeof rabbit, moment: 'done' | 'step') =>
     buildQuestion({
       pet: 'pet',
       character: '',
       language: 'en',
+      gender: 'any',
       nature: creature.nature,
       voice: [],
       angle: '',
@@ -83,6 +96,29 @@ test('a reply becomes one plain line, silence, or nothing of use', () => {
   expect(readReply(' - ')).toBeNull()
   expect(readReply('')).toBeUndefined()
   expect(readReply('x'.repeat(109))).toBeUndefined()
+})
+
+test('the model is told how to speak to the person, and shown lines that do', () => {
+  const ask = (gender: Gender) => {
+    const creature = { lines: { ...rabbit.lines, pl: { ...rabbit.lines.pl, idle: ['{Padłeś|Padłaś|Koniec sił}?'] } } }
+    return buildQuestion({ pet: 'duck', character: '', language: 'pl', gender, nature: rabbit.nature, voice: voiceOf(creature, 'pl', gender, () => 0), angle: '', moment: 'prompt', work: { events: [] }, said: [] }).system
+  }
+  for (const [gender, rule, line] of [['he', 'is masculine, as in "zrobiłeś', 'Padłeś?'], ['she', 'is feminine, as in "zrobiłaś', 'Padłaś?'], ['any', 'Assume no gender', 'Koniec sił?']] as const) {
+    const system = ask(gender)
+    expect([system.includes(rule), system.includes(`: ${line}`), system.includes('|')]).toEqual([true, true, false])
+  }
+})
+
+test('of three lines the one the model picked is said, or another where it is too long', () => {
+  const three = ['Login again.', 'The door forgot you.', 'Knock louder.']
+  const reply = (lines: string[], choice: string) => [...lines, choice].join('\n')
+  expect(readReply(reply(three, '2'))).toBe('The door forgot you.')
+  expect(readReply(reply(three.map((line, index) => `${index + 1}. ${line}`), '3'))).toBe('Knock louder.')
+  expect(readReply(three.join('\n\n'))).toBe('Login again.')
+  expect(readReply(reply(['Login again.', 'x'.repeat(200), 'Knock louder.'], '2'))).toBe('Login again.')
+  // The owl counts its remarks by itself.
+  expect(readReply(reply(['4. Behind the ear.', '46b. No ear there.', 'Sit down.'], '1'))).toBe('4. Behind the ear.')
+  expect(readReply('-\n1')).toBeNull()
 })
 
 test('the watcher tells of the work without commands, paths or a whole long prompt', () => {
@@ -220,6 +256,18 @@ test('its own words stay until clicked, nothing takes their place, and then it r
   await ui.unmount()
 })
 
+test('a hungry pet greets before it begs', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { bowl: { tokens: BITE - 1, days: {} } })
+  const ui = await $.ui.mount(CELL)
+  const shown = async () => wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)
+  await $.command.run(command('pet'))
+  expect([...rabbit.lines.en.pet, ...rabbit.personality.pet]).toContain(await shown())
+  await $.command.run(command('pet'))
+  expect([...rabbit.lines.en.hungry, ...rabbit.personality.hungry]).toContain(await shown())
+  await ui.unmount()
+})
+
 test('a hungry pet says so between its other lines, not too often, and asks no model', async ($, on) => {
   const clock = mock.clock(on)
   mock.store(on, { bowl: { tokens: BITE - 1, days: {} } })
@@ -230,7 +278,8 @@ test('a hungry pet says so between its other lines, not too often, and asks no m
   })
   on('prompt.submit', (_, e) => ({ text: e.text }))
   const ui = await $.ui.mount(CELL)
-  await $.prompt.submit(typed('fix the login'))
+  await $.command.run(command('pet'))
+  await $.command.run(command('pet'))
   expect([...rabbit.lines.en.hungry, ...rabbit.personality.hungry]).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
 
   await clock.advance(9 * 60_000)

@@ -4,9 +4,9 @@ export const LINES: Lines = {
   en: {
     hello: ["Password: 'The pear wears socks.' Reply: 'Both of them?'", 'Psst. Is that you, or somebody in your jumper? Blink.', "I'm not a hedgehog. I'm a brush. Move along."],
     done: ["It's over. You leave by the door, I leave by the rug.", 'Operation Teaspoon is closed. There never was a teaspoon.', 'Finished? Not so loud. The lamp is taking notes.'],
-    error: ["It wasn't me. I was in Vienna, under a leaf.", 'Retreat! Everybody into the ball! It seats one.', 'The red one talked. I never liked its colour.'],
+    error: ["It wasn't me. I was in Vienna, under a leaf.", 'Retreat! Everybody into the ball! It seats one.', "I don't know this error. We have never been seen together."],
     pet: ['That is my only soft spot. It was top secret.', 'With the spines, please. Against them, I come out in Morse.', 'No gloves? Now I have your fingerprints all over me.'],
-    sleep: ['I sleep under a false name. If you must, wake Gerald.', "Lights out. The moon's still on. Who is paying it?"],
+    sleep: ['I sleep under a false name. If you must, wake Gerald.', 'Closing one eye. The other stays on you. Nothing personal.'],
     idle: [
       'Not a twitch. Splendid disguise. What are you, a coat rack?',
       'That pigeon has been past twice. In grey, both times.',
@@ -15,9 +15,9 @@ export const LINES: Lines = {
     ],
     hungry: [
       "The bowl is acting empty. It's good. /sidelings feed.",
-      'The mushroom missed our meeting. /sidelings feed.',
+      'Agent Stomach reports: nothing to report. /sidelings feed.',
       "I ate the secret note. It said 'lunch'. /sidelings feed.",
-      'Agent Pear is on the inside. Of me. /sidelings feed.',
+      'Hunger has tailed me since dawn. Closely. /sidelings feed.',
       'My taster ate it all. I am my taster. /sidelings feed.',
       "Soup's code name: /sidelings feed. You never heard it here.",
     ],
@@ -25,9 +25,9 @@ export const LINES: Lines = {
   pl: {
     hello: ['Hasło: „Gruszka nosi skarpetki”. Odzew: „Obie?”', 'Psst. To ty czy ktoś w twoim swetrze? Mrugnij.', 'Nie jestem jeżem. Jestem szczotką. Proszę się rozejść.'],
     done: ['Koniec akcji. Ty wychodzisz drzwiami, ja pod dywanem.', 'Operacja „Łyżeczka” zamknięta. Łyżeczki nigdy nie było.', 'Skończone? Ciszej. Lampka wszystko notuje.'],
-    error: ['To nie ja. Byłem wtedy w Radomiu, pod liściem.', 'Odwrót! Wszyscy do kulki! Miejsc: jedno, moje.', 'Błąd zaczął sypać. Od razu wyglądał na kapusia.'],
+    error: ['To nie ja. Byłem wtedy w Radomiu, pod liściem.', 'Odwrót! Wszyscy do kulki! Miejsc: jedno, moje.', 'Nie znam tego błędu. Nigdy nas razem nie widziano.'],
     pet: ['To moje jedyne miękkie miejsce. Było ściśle tajne.', 'Z włosem proszę. Pod włos wychodzi alfabet Morse’a.', 'Bez rękawiczek? Teraz mam na sobie twoje odciski.'],
-    sleep: ['Śpię pod fałszywym nazwiskiem. Budzić tylko Krzysztofa.', 'Gaszę światło. Księżyc dalej świeci. Ciekawe, kto mu płaci.'],
+    sleep: ['Śpię pod fałszywym nazwiskiem. Budzić tylko Krzysztofa.', 'Zamykam jedno oko. Drugie mam na ciebie. Nic osobistego.'],
     idle: [
       'Ani drgniesz. Świetne przebranie. Co to, wieszak?',
       'Ten gołąb idzie tędy drugi raz. I znowu na szaro.',
@@ -36,9 +36,9 @@ export const LINES: Lines = {
     ],
     hungry: [
       'Miska udaje pustą. Dobra jest. /sidelings feed.',
-      'Grzyb nie przyszedł na spotkanie. /sidelings feed.',
+      'Głoduję od rana. Zeznam wszystko za jabłko. /sidelings feed.',
       'Zjadłem tajny liścik. Był o obiedzie. /sidelings feed.',
-      'Agent Gruszka jest już w środku. We mnie. /sidelings feed.',
+      'Głód mnie śledzi. Od rana, krok w krok. /sidelings feed.',
       'Mój degustator zjadł wszystko. To ja. /sidelings feed.',
       'Kryptonim zupy: /sidelings feed. Nie wiesz tego ode mnie.',
     ],
@@ -46,9 +46,9 @@ export const LINES: Lines = {
   de: {
     hello: ['Parole: „Die Birne trägt Socken.“ Antwort: „Beide?“', 'Psst. Bist du es, oder steckt wer in deinem Pulli?', 'Ich bin kein Igel. Ich bin eine Bürste. Weitergehen.'],
     done: ['Vorbei. Du gehst durch die Tür, ich unterm Teppich.', 'Operation Teelöffel beendet. Es gab nie einen Teelöffel.', 'Fertig? Leiser. Die Lampe schreibt mit.'],
-    error: ['Ich war es nicht. Ich war in Bielefeld. Beweis mir das mal.', 'Rückzug! Alle in die Kugel! Plätze: einer, meiner.', 'Der Fehler hat gesungen. Und nicht einmal schön.'],
+    error: ['Ich war es nicht. Ich war in Bielefeld. Beweis mir das mal.', 'Rückzug! Alle in die Kugel! Plätze: einer, meiner.', 'Den Fehler kenne ich nicht. Man sah uns nie zusammen.'],
     pet: ['Das ist meine einzige weiche Stelle. Sie war streng geheim.', 'Bitte mit dem Strich. Gegen den Strich morse ich.', 'Ohne Handschuhe? Jetzt trage ich deine Fingerabdrücke.'],
-    sleep: ['Ich schlafe unter falschem Namen. Nur Herrn Krause wecken.', 'Licht aus. Der Mond bleibt an. Wer bezahlt den eigentlich?'],
+    sleep: ['Ich schlafe unter falschem Namen. Nur Herrn Krause wecken.', 'Ein Auge schläft. Das andere bleibt auf dir. Dienstlich.'],
     idle: [
       'Du rührst dich nicht. Tolle Tarnung. Garderobenständer?',
       'Die Taube kommt zum zweiten Mal vorbei. Wieder in Grau.',
@@ -57,9 +57,9 @@ export const LINES: Lines = {
     ],
     hungry: [
       'Der Napf stellt sich leer. Er ist gut. /sidelings feed.',
-      'Der Pilz kam nicht zum Treffpunkt. /sidelings feed.',
+      'Ich hungere. Für einen Apfel packe ich aus. /sidelings feed.',
       'Geheimzettel verspeist. Es ging um Suppe. /sidelings feed.',
-      'Agent Birne ist drin. In mir. /sidelings feed.',
+      'Hunger beschattet mich. Seit heute früh. /sidelings feed.',
       'Mein Vorkoster aß alles auf. Das bin ich. /sidelings feed.',
       'Deckname Eintopf: /sidelings feed. Von mir weißt du nichts.',
     ],
@@ -67,9 +67,9 @@ export const LINES: Lines = {
   es: {
     hello: ['Santo y seña: «La pera lleva calcetines». «¿Los dos?»', 'Chis. ¿Eres tú o alguien con tu jersey? Parpadea.', 'No soy un erizo. Soy un cepillo. Circulen.'],
     done: ['Se acabó. Tú sales por la puerta; yo, por la alfombra.', 'Operación Cucharilla, cerrada. Nunca hubo cucharilla.', '¿Ya está? Más bajito. La lámpara toma apuntes.'],
-    error: ['Yo no fui. Estaba en Teruel, debajo de una hoja.', '¡Retirada! ¡Todos a la bola! Plazas: una, la mía.', 'El error ha cantado. Y encima desafina.'],
+    error: ['Yo no fui. Estaba en Teruel, debajo de una hoja.', '¡Retirada! ¡Todos a la bola! Plazas: una, la mía.', 'No conozco a ese error. Nunca nos han visto juntos.'],
     pet: ['Es mi único punto blando. Era alto secreto.', 'A favor de la púa, por favor. Al revés, salgo en morse.', '¿Sin guantes? Ahora llevo tus huellas por todas partes.'],
-    sleep: ['Duermo con nombre falso. Despertar solo a Ramón.', 'Apago la luz. La luna sigue encendida. ¿Quién le paga?'],
+    sleep: ['Duermo con nombre falso. Despertar solo a Ramón.', 'Cierro un ojo. El otro te vigila. Nada personal.'],
     idle: [
       'Ni te mueves. Qué buen disfraz. ¿De perchero?',
       'Esa paloma ya ha pasado dos veces. Las dos, de gris.',
@@ -78,9 +78,9 @@ export const LINES: Lines = {
     ],
     hungry: [
       'El cuenco finge estar vacío. Qué actor. /sidelings feed.',
-      'La seta no se presentó a la cita. /sidelings feed.',
+      'Sin probar bocado. Canto por una manzana. /sidelings feed.',
       'Me comí la nota secreta. Ponía «sopa». /sidelings feed.',
-      'El agente Pera está dentro. De mí. /sidelings feed.',
+      'Me sigue el hambre. Todo el día, pegada. /sidelings feed.',
       'Mi catador se lo comió todo. Soy yo. /sidelings feed.',
       'El guiso, en clave: /sidelings feed. Yo no he dicho nada.',
     ],
@@ -88,9 +88,9 @@ export const LINES: Lines = {
   fr: {
     hello: ['Code : « La poire est en chaussettes. » « Les deux ? »', "Psst. C'est toi, ou ton pull tout seul ? Cligne des yeux.", 'Je ne suis pas un hérisson. Je suis une brosse. Circulez.'],
     done: ["C'est fini. Toi, tu sors par la porte. Moi, par le tapis.", "Opération Cuillère close. Il n'y a jamais eu de cuillère.", 'Fini ? Moins fort. La lampe prend des notes.'],
-    error: ["Ce n'est pas moi. J'étais à Guéret, sous une feuille.", 'Repli ! Tous en boule ! Places : une, la mienne.', "L'erreur a tout balancé. Elle avait une tête à ça."],
+    error: ["Ce n'est pas moi. J'étais à Guéret, sous une feuille.", 'Repli ! Tous en boule ! Places : une, la mienne.', 'Cette erreur ? Connais pas. Personne ne nous a vus ensemble.'],
     pet: ["C'est mon seul endroit doux. Il était classé secret.", "Dans le sens du piquant. À l'envers, je parle en morse.", 'Sans gants ? Me voilà couvert de tes empreintes.'],
-    sleep: ['Je dors sous un faux nom. Ne réveiller que Gérard.', "J'éteins. La lune reste allumée. Qui la paie, au juste ?"],
+    sleep: ['Je dors sous un faux nom. Ne réveiller que Gérard.', "Je ferme un œil. L'autre te surveille. Rien de personnel."],
     idle: [
       'Tu ne bouges plus. Beau déguisement. Un portemanteau ?',
       'Ce pigeon passe pour la deuxième fois. Encore en gris.',
@@ -99,9 +99,9 @@ export const LINES: Lines = {
     ],
     hungry: [
       "Le bol fait semblant d'être vide. Doué. /sidelings feed.",
-      'Le champignon a raté le rendez-vous. /sidelings feed.',
+      "J'ai faim. Pour une pomme, je balance tout. /sidelings feed.",
       "Billet secret avalé. C'était le menu. /sidelings feed.",
-      "L'agent Poire est à l'intérieur. De moi. /sidelings feed.",
+      'La faim me file depuis ce matin. Pas à pas. /sidelings feed.',
       "Mon goûteur a tout mangé. C'est moi. /sidelings feed.",
       "Nom de code du potage : /sidelings feed. Je n'ai rien dit.",
     ],
@@ -109,9 +109,9 @@ export const LINES: Lines = {
   ja: {
     hello: ['合言葉は「梨は靴下をはく」。返事は「両方？」だ。', 'しっ。本人か、同じ服の別人か。まばたきで答えろ。', '私はハリネズミではない。ブラシだ。立ち止まるな。'],
     done: ['撤収だ。君はドアから、私はじゅうたんの下から。', '「小さじ作戦」終了。小さじなど初めからなかった。', '終わり？声が大きい。電気スタンドがメモしている。'],
-    error: ['私ではない。その時は落ち葉の下だ。証人は、葉だ。', '退避！全員、丸くなれ！定員は一匹、私だ。', '赤いのが口を割った。前から顔色が怪しかった。'],
+    error: ['私ではない。その時は落ち葉の下だ。証人は、葉だ。', '退避！全員、丸くなれ！定員は一匹、私だ。', 'そのエラーとは面識がない。一緒にいるところを見た者はいない。'],
     pet: ['そこは唯一やわらかい場所だ。極秘だったのに。', '針の向きに頼む。逆になでるとモールス信号になる。', '手袋なしか。これで私は君の指紋だらけだ。'],
-    sleep: ['偽名で寝ている。起こすなら「田中」を起こせ。', '消灯。だが月がついたままだ。誰に雇われている？'],
+    sleep: ['偽名で寝ている。起こすなら「田中」を起こせ。', '片目を閉じる。もう片方は君を見ている。他意はない。'],
     idle: [
       'ぴくりともしない。見事な変装だ。コート掛けか？',
       'あの鳩、二度目だぞ。しかも二度とも灰色の服だ。',
@@ -120,9 +120,9 @@ export const LINES: Lines = {
     ],
     hungry: [
       '皿が空のふりをしている。名優だ。/sidelings feed',
-      'きのこが待ち合わせに来ない。/sidelings feed',
+      '腹が限界だ。りんご一つで何でも白状する。/sidelings feed',
       '密書を食べた。昼食の件だった。/sidelings feed',
-      '諜報員「梨」は潜入済み。私の腹に。/sidelings feed',
+      '空腹に尾行されている。今朝からぴったりだ。/sidelings feed',
       '味見役が全部食べた。役は私だ。/sidelings feed',
       '汁物の暗号名は /sidelings feed。私は何も言っていない。',
     ],
@@ -130,9 +130,9 @@ export const LINES: Lines = {
   pt: {
     hello: ['Senha: "A pera usa meias." Resposta: "As duas?"', 'Psiu. É você ou alguém com o seu casaco? Pisque.', 'Não sou um ouriço. Sou uma escova. Circulando, gente.'],
     done: ['Acabou. Você sai pela porta, eu saio pelo tapete.', 'Operação Colherinha encerrada. Nunca houve colherinha.', 'Acabou? Fale baixo. O abajur está anotando tudo.'],
-    error: ['Não fui eu. Eu estava em Sorocaba, embaixo de uma folha.', 'Recuar! Todo mundo na bola! Vagas: uma, a minha.', 'O vermelho abriu o bico. Sempre teve cara de dedo-duro.'],
+    error: ['Não fui eu. Eu estava em Sorocaba, embaixo de uma folha.', 'Recuar! Todo mundo na bola! Vagas: uma, a minha.', 'Não conheço esse erro. Nunca nos viram juntos.'],
     pet: ['É meu único ponto macio. Era ultrassecreto.', 'A favor do espinho, por favor. Ao contrário, sai Morse.', 'Sem luvas? Agora ando coberto de digitais suas.'],
-    sleep: ['Durmo com nome falso. Se precisar, acorde o Geraldo.', 'Apago a luz. A lua continua acesa. Quem será que paga?'],
+    sleep: ['Durmo com nome falso. Se precisar, acorde o Geraldo.', 'Fecho um olho. O outro fica em você. Nada pessoal.'],
     idle: [
       'Nem se mexe. Belo disfarce. É de cabideiro?',
       'Aquele pombo já passou duas vezes. De cinza, nas duas.',
@@ -141,9 +141,9 @@ export const LINES: Lines = {
     ],
     hungry: [
       'A tigela se finge de vazia. Que atriz. /sidelings feed.',
-      'O cogumelo faltou ao encontro. /sidelings feed.',
+      'Estou com fome. Por uma maçã, conto tudo. /sidelings feed.',
       'Comi o bilhete secreto. Dizia "almoço". /sidelings feed.',
-      'O agente Pera está lá dentro. De mim. /sidelings feed.',
+      'A fome me segue desde cedo. Bem de perto. /sidelings feed.',
       'Meu provador comeu tudo. Sou eu. /sidelings feed.',
       'Codinome da sopa: /sidelings feed. Eu não disse nada.',
     ],

@@ -12,7 +12,7 @@ export const LINES: Lines = {
       "That mug with no handle, how much? I've got a handle.",
       'One sock, unique piece. I know who has the other.',
       'Somebody asked your price. I said more with the chair.',
-      "Don't bin that line! I'll throw it in with a lamp.",
+      "Is that sandwich still somebody's, or is it mine yet?",
     ],
     hungry: [
       'Bowl, as new, not a trace of food. /sidelings feed.',
@@ -33,7 +33,7 @@ export const LINES: Lines = {
       'Ten kubek bez ucha to po ile? Bo ucho już mam.',
       'Skarpeta, sztuka jedna. Znam gościa, który ma drugą.',
       'Ktoś pytał, po ile jesteś. Mówię, że z krzesłem drożej.',
-      'Nie wyrzucaj tej linijki! Dorzucę ją komuś do lampy.',
+      'Ta kanapka jest jeszcze czyjaś czy już moja?',
     ],
     hungry: [
       'Miska, stan idealny, bez śladów jedzenia. /sidelings feed.',
@@ -54,7 +54,7 @@ export const LINES: Lines = {
       'Tasse ohne Henkel? Nehme ich. Den Henkel habe ich schon.',
       'Eine Socke, Einzelstück. Ich weiß, wer die andere hat.',
       'Jemand fragte, was du kostest. Mit Sessel mehr, sage ich.',
-      'Die Zeile nicht wegwerfen! Die lege ich einer Lampe bei.',
+      'Gehört das Brötchen da noch jemandem oder schon mir?',
     ],
     hungry: [
       'Napf, neuwertig, keinerlei Essensspuren. /sidelings feed.',
@@ -75,7 +75,7 @@ export const LINES: Lines = {
       'Esa taza sin asa, ¿a cuánto? El asa ya la tengo yo.',
       'Un calcetín, pieza única. Conozco al que tiene el otro.',
       'Preguntan cuánto cuestas. Con la silla, más, les digo.',
-      '¡No tires esa línea! La regalo con una lámpara.',
+      'Ese bocadillo, ¿sigue siendo de alguien o ya es mío?',
     ],
     hungry: [
       'Cuenco impecable, sin rastro de comida. /sidelings feed.',
@@ -96,7 +96,7 @@ export const LINES: Lines = {
       "Ta tasse sans anse, combien ? L'anse, je l'ai déjà.",
       "Une chaussette, pièce unique. Je sais qui a l'autre.",
       "On m'a demandé ton prix. Avec la chaise, c'est plus cher.",
-      "Jette pas cette ligne ! Je l'offre avec une lampe.",
+      "Ce sandwich, il est encore à quelqu'un ou déjà à moi ?",
     ],
     hungry: [
       'Bol comme neuf, aucune trace de repas. /sidelings feed.',
@@ -117,7 +117,7 @@ export const LINES: Lines = {
       '取っ手のないそのカップ、いくら？取っ手ならある。',
       '靴下、片方だけの一点物。もう片方の持ち主も知ってる。',
       '「あの人いくら？」と聞かれた。椅子つきなら高いよ。',
-      'その行、捨てないで！ランプのおまけにつけるから。',
+      'そのサンドイッチ、まだ誰かの？それとも、もううちの商品？',
     ],
     hungry: [
       'お皿、新品同様。食べた跡は一切なし。/sidelings feed',
@@ -138,7 +138,7 @@ export const LINES: Lines = {
       'Essa caneca sem asa, quanto é? A asa eu já tenho.',
       'Meia avulsa, peça única. Sei quem tem o outro pé.',
       'Perguntaram o seu preço. Falei que com a cadeira é mais.',
-      'Não joga fora essa linha! Vai de brinde com um abajur.',
+      'Esse sanduíche ainda é de alguém ou já é meu?',
     ],
     hungry: [
       'Tigela seminova, sem marca de comida. /sidelings feed.',

@@ -3,7 +3,7 @@ import type { Lines } from '../../model/lines'
 export const LINES: Lines = {
   en: {
     hello: ['We rule all the land up to the mug. The mug fights on.', 'Pray kneel. It is not for the honour. You cannot see us.', 'Our people are here! All one of you. Form an orderly you.'],
-    done: ['It ended by our command. We gave it a moment later.', 'Into the royal vault! Fold it first. It is a mint tin.', 'One leaves a throne walking backwards. Ah. The bin.'],
+    done: ['It ended by our command. We gave it a moment later.', 'Into the royal vault! Fold it first. It is a mint tin.', 'Finished? We award you a medal. A small one, as deserved.'],
     error: ['We declare war upon this error! Somebody lift us up.', 'We banish it beyond the sea. The one you spilt at lunch.', 'We smote it with dragonfire! Has anybody got a hankie?'],
     pet: ['One finger, by our leave. A whole hand is an invasion.', 'This is treason. Commit it a little nearer the horns.', 'One does not stroke a dragon. One polishes it. Use a sleeve.'],
     sleep: ['We commanded the lamp to go out. It declined. See to it.', 'We sleep upon a heap of gold. Four coins. One is chocolate.'],
@@ -19,7 +19,7 @@ export const LINES: Lines = {
   },
   pl: {
     hello: ['My, smok, pan ziem aż po kubek. Kubek jeszcze się broni.', 'Racz uklęknąć. Nie dla honoru. Inaczej nas nie widać.', 'Lud przybył tłumnie! Jedna osoba. W dodatku ziewa.'],
-    done: ['Skończone na nasz rozkaz. Wydamy go za chwilę.', 'Do skarbca z tym! Zgiąć na pół, to puszka po miętówkach.', 'Od tronu odchodzi się tyłem. Uwaga, ko... Już po koszu.'],
+    done: ['Skończone na nasz rozkaz. Wydamy go za chwilę.', 'Do skarbca z tym! Zgiąć na pół, to puszka po miętówkach.', 'Skończone? Nadamy ci order. Mały, na miarę zasług.'],
     error: ['Wypowiadamy temu błędowi wojnę! Niech nas ktoś podsadzi.', 'Skazujemy go na wygnanie za morze. To rozlane, przy kubku.', 'Poraziliśmy wroga ogniem! Prosimy o chusteczkę.'],
     pet: ['Zezwalamy na jeden palec. Cała dłoń to już najazd.', 'Obraza majestatu! Prosimy obrażać bliżej rogów.', 'Smoka się nie głaszcze. Smoka się poleruje. Rękawem.'],
     sleep: ['Kazaliśmy lampce zgasnąć. Odmówiła. Pomóż koronie.', 'Śpimy na górze złota. Cztery monety. Jedna z czekolady.'],
@@ -35,7 +35,7 @@ export const LINES: Lines = {
   },
   de: {
     hello: ['Wir herrschen bis zur Tasse. Die Tasse leistet Widerstand.', 'Man knie nieder. Sonst sieht man Uns hinterm Locher nicht.', 'Unser Volk strömt herbei! Eine Person. In Socken.'],
-    done: ['Vollbracht, auf Unseren Befehl. Er ergeht in Kürze.', 'In die Schatzkammer! Aber falten, sonst klemmt der Deckel.', 'Vom Thron entfernt man sich rückwärts. Obacht, Papierkorb.'],
+    done: ['Vollbracht, auf Unseren Befehl. Er ergeht in Kürze.', 'In die Schatzkammer! Aber falten, sonst klemmt der Deckel.', 'Vorbei? Wir verleihen einen Orden. Klein, wie das Verdienst.'],
     error: ['Wir erklären diesem Fehler den Krieg! Man hebe Uns hoch.', 'Wir verbannen ihn übers Meer. Es ist Tee, aber es ist weit.', 'Unser Feuer traf den Feind! Man wünsche Uns Gesundheit.'],
     pet: ['Ein Finger sei gewährt. Die ganze Hand wäre ein Überfall.', 'Majestätsbeleidigung! Bitte etwas weiter links beleidigen.', 'Einen Drachen krault man nicht. Man poliert ihn.'],
     sleep: ['Wir befahlen der Lampe zu erlöschen. Sie erwägt es noch.', 'Wir ruhen auf Unserem Gold. Vier Taler. Einer schmilzt.'],
@@ -51,7 +51,7 @@ export const LINES: Lines = {
   },
   es: {
     hello: ['Reinamos hasta la taza. La taza aún resiste.', 'Hincad la rodilla. No es por honor: es que no se nos ve.', '¡Acude en masa nuestro pueblo! Una persona. En calcetines.'],
-    done: ['Concluido por orden nuestra. La firmaremos en un rato.', '¡Al tesoro real! Pero doblado: es una lata de sardinas.', 'Ante el trono se sale de espaldas. Vaya. La papelera.'],
+    done: ['Concluido por orden nuestra. La firmaremos en un rato.', '¡Al tesoro real! Pero doblado: es una lata de sardinas.', '¿Concluido? Os damos medalla. Pequeña, como el mérito.'],
     error: ['¡Declaramos la guerra a este error! Que alguien nos aúpe.', 'Desterrado allende los mares. Ese charco, junto al café.', '¡Lo fulminó nuestro fuego! Se dice «salud, majestad».'],
     pet: ['Concedemos un dedo. La mano entera ya es una invasión.', '¡Lesa majestad! Reincidid, pero un poco más a la izquierda.', 'A un dragón no se le acaricia. Se le saca brillo.'],
     sleep: ['Ordenamos a la lámpara apagarse. Pide verlo por escrito.', 'Dormimos sobre oro. Cuatro monedas. Una es de chocolate.'],
@@ -67,7 +67,7 @@ export const LINES: Lines = {
   },
   fr: {
     hello: ["Nous régnons jusqu'à la tasse. La tasse résiste encore.", 'Daignez vous agenouiller. Sinon, on ne Nous voit pas.', 'Notre peuple accourt en foule ! Une personne. Elle bâille.'],
-    done: ["C'est fini, sur Notre ordre. Il paraîtra tantôt.", "Au trésor ! Mais plié en deux : c'est une boîte à camembert.", 'On quitte le trône à reculons. Tiens. La corbeille.'],
+    done: ["C'est fini, sur Notre ordre. Il paraîtra tantôt.", "Au trésor ! Mais plié en deux : c'est une boîte à camembert.", 'Terminé ? Nous vous décorons. Petite médaille, au mérite.'],
     error: ["Guerre à cette erreur ! Que quelqu'un Nous porte.", "Nous l'exilons par-delà les mers. La flaque, près du café.", "Notre feu a foudroyé l'ennemi ! On dit « à vos souhaits »."],
     pet: ['Un doigt, soit. La main entière serait une invasion.', 'Crime de lèse-majesté ! Récidivez, un peu plus à gauche.', 'Un dragon ne se caresse pas. Il se lustre. Avec la manche.'],
     sleep: ['Par décret, Nous éteignons la lampe. Elle fait appel.', 'Nous dormons sur Notre or. Quatre pièces, une en chocolat.'],
@@ -83,7 +83,7 @@ export const LINES: Lines = {
   },
   ja: {
     hello: ['余の領土はマグカップまでじゃ。カップはまだ抵抗しておる。', 'ひざまずくがよい。礼儀ではない。余が見えぬからじゃ。', '民が大勢押し寄せてきたな。一人か。苦しゅうない。'],
-    done: ['余の命令どおり終わったな。命令はこれから出す。', '宝物庫に納めよ。二つに折ってな。のど飴の缶じゃ。', '玉座の前からは後ろ向きに下がれ。あ、ゴミ箱が。'],
+    done: ['余の命令どおり終わったな。命令はこれから出す。', '宝物庫に納めよ。二つに折ってな。のど飴の缶じゃ。', '終わったか。勲章を授けよう。小さいぞ。働きに見合うようにな。'],
     error: ['この間違いに宣戦布告する！誰か、余を持ち上げよ。', '海の向こうへ島流しじゃ。そこの、こぼれた茶のことじゃ。', '余の炎を浴びせてやったぞ！…ちり紙を持て。'],
     pet: ['指一本なら許す。手のひらは謀反とみなす。', '無礼者！その無礼、もう少し左で続けよ。', '竜はなでるものではない。磨くものじゃ。袖でな。'],
     sleep: ['灯りに消えよと命じたが、断られた。そなたに任せる。', '黄金の山で眠るとしよう。小判四枚。一枚はチョコじゃ。'],
@@ -96,7 +96,7 @@ export const LINES: Lines = {
   },
   pt: {
     hello: ['Reinamos até a caneca. A caneca ainda resiste.', 'Ajoelhai-vos. Não é pela honra. É que ninguém nos vê.', 'Eis que chega o nosso povo! Uma pessoa. De chinelo.'],
-    done: ['Acabou por ordem nossa. A ordem sai daqui a pouco.', 'Ao tesouro real! Mas dobrado: é uma lata de goiabada.', 'Diante do trono, sai-se de costas. Ih. A lixeira.'],
+    done: ['Acabou por ordem nossa. A ordem sai daqui a pouco.', 'Ao tesouro real! Mas dobrado: é uma lata de goiabada.', 'Acabou? Dar-vos-emos uma medalha. Pequena, como o mérito.'],
     error: ['Declaramos guerra a este erro! Alguém nos pegue no colo.', 'Fica banido para além-mar. Aquela poça, ao lado do café.', 'Nosso fogo fulminou o inimigo! Diz-se “saúde, majestade”.'],
     pet: ['Concedemos um dedo. A mão inteira já é invasão.', 'Crime de lesa-majestade! Continuai, mais para a esquerda.', 'Dragão não se acaricia. Dragão se lustra. Com flanela.'],
     sleep: ['Mandamos a lâmpada se apagar. Ela pediu um ofício.', 'Dormimos sobre ouro. Quatro moedas. Uma é de chocolate.'],

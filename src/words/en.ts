@@ -1,5 +1,6 @@
 import type { Stat } from '../creatures/model/nature'
 import type { Topic } from '../creatures/model/personality'
+import type { Gender } from '../language'
 
 /**
  * Every word of the mod but what the pet says, in English; the other languages
@@ -52,6 +53,8 @@ export const en = {
   takeAll: 'take it all back',
   feedOrTake: 'feed or take back',
   languageTitle: 'Language',
+  genderTitle: 'How your pet speaks to you',
+  genders: { he: 'he', she: 'she', any: 'no gender' } satisfies Record<Gender, string>,
   yourPets: 'Your sidelings',
   feedYourPet: 'Feed your pet',
 
@@ -86,6 +89,8 @@ export const en = {
   speaks: (language: string, all: string) => `Language: ${language}. Pick one of: ${all}.`,
   noSuchLanguage: (asked: string, all: string) => `There is no ${asked}. Pick one of: ${all}.`,
   speaksNow: (language: string) => `Language set: ${language}.`,
+  speaksTo: (gender: string, all: string) => `Spoken to as: ${gender}. Pick one of: ${all}.`,
+  speaksToNow: (gender: string) => `Spoken to as: ${gender}.`,
   likesThat: 'It likes that.',
   goodNight: 'Good night. No remarks and no tokens used until /sidelings wake or a click on the pet.',
   goodMorning: 'Good morning.',

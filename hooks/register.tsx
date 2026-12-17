@@ -1,6 +1,6 @@
 import type { EngineInterface, Register, RenderElement, RenderInput } from 'claude-code'
 
-import { ARGUMENTS, choosePet, feed, hidePet, openCard, openMenu, openPets, openSettings, punish, readStats, runCommand, runLanguage } from '../src/command'
+import { ARGUMENTS, choosePet, feed, hidePet, openCard, openMenu, openPets, openSettings, punish, readStats, runCommand, runGender, runLanguage } from '../src/command'
 import { readBowl } from '../src/food/bowl'
 import { createWatcher } from '../src/pet/awareness/watcher'
 import { beatIn, followBeat } from '../src/pet/beat'
@@ -146,7 +146,9 @@ export const register: Register = on => {
   on('ui.render', { component: 'Pane', requestId: SETTINGS_PANE }, async ($, e) => {
     const settings = drawSettingsPane($.ui.resolve(e), {
       words: await loadWords($),
+      gender: (await loadSettings($)).gender,
       stats: await readStats($),
+      address: gender => runGender($, gender),
       speak: code => runLanguage($, code),
       feed: () => openMenu($),
       close: () => closePane($, SETTINGS_PANE),

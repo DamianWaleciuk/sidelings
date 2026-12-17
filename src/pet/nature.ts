@@ -27,10 +27,10 @@ export function tasteOf({ nature, about, menu }: Pick<Creature, 'nature' | 'abou
   const { hobby, dishes } = about.en
   const dish = dishes[menu.findIndex(({ id }) => id === nature.favourite)] ?? nature.favourite
   return byFifth(random * 100, [
-    `Your hobby is ${hobby}: see what is going on through it.`,
-    `Your favourite food is ${dish}: let it come up.`,
-    `You are fond of ${en.topics[nature.likes]}: find it here, or miss it.`,
-    `You cannot stand ${en.topics[nature.dislikes]}: find it here, or be glad that there is none.`,
+    `Your hobby is ${hobby}. Use it only if it fits, or else forget it.`,
+    `Your favourite food is ${dish}. Use it only if it fits, or else forget it.`,
+    `You are fond of ${en.topics[nature.likes]}. Let it show only if this is about it.`,
+    `You cannot stand ${en.topics[nature.dislikes]}. Let it show only if this is about it.`,
     '',
   ])
 }

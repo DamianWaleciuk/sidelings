@@ -8,7 +8,7 @@ import snail from '../src/creatures/catalog/snail'
 import { GAITS, STRIDE } from '../src/creatures/model/gait'
 import { createIdler } from '../src/creatures/model/idle'
 import { OWN_LINES } from '../src/creatures/model/lines'
-import { LANGUAGE_CODES } from '../src/language'
+import { GENDERS, LANGUAGE_CODES, speakTo } from '../src/language'
 import { columnsOf } from '../src/text-width'
 import { layoutBubble } from '../src/ui/bubble-layout'
 import { DISH_SIZE, IDLE_ACTS } from '../src/creatures/model/creature'
@@ -118,10 +118,12 @@ test('every creature has 24 lines of its own in every language, short enough for
       expect(lines[code].hungry.every(line => line.includes('/sidelings feed'))).toBe(true)
       // The rows the terminal gives, see tests/speech.test.tsx.
       const rows = 8 + 4 - height / CELL_HEIGHT
-      return Object.values(lines[code]).flat().map(line => ({ line, name: `${id}, ${code}: ${line}`, rows }))
+      // Each way of speaking to the person is a line of its own here.
+      return Object.values(lines[code]).flat().map(line => ({ line, forms: GENDERS.map(gender => speakTo(gender, line)), name: `${id}, ${code}: ${line}`, rows }))
     }),
   )
-  const isBad = ({ line, rows }: (typeof all)[number]) => line.includes('TODO') || columnsOf(line) > 60 || layoutBubble(line, { columns: 40, rows }) === undefined
+  const isBad = ({ forms, rows }: (typeof all)[number]) =>
+    forms.some(line => /TODO|[{}|]/.test(line) || columnsOf(line) > 60 || layoutBubble(line, { columns: 40, rows }) === undefined)
   expect(all.filter(isBad).map(({ name }) => name)).toEqual([])
   expect(new Set(all.map(({ line }) => line)).size).toBe(all.length)
 })

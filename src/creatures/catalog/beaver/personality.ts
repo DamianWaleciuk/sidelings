@@ -70,7 +70,7 @@ export const PERSONALITY: Personality = {
     commit: ['Kurwa, what a commit! Straight as a spruce!', 'Another stick in the wall. Pack it with mud.'],
     push: ['Off downstream! Wave to it, it likes that.', 'There it floats. Somebody below gets wet.'],
     install: ['I ordered a twig. They sent the forest.', "Somebody else's sticks. Let me sniff them first."],
-    testsFailed: ['It leaks in every colour, as long as it is red.', "Red as a clay bank! I'd dig right there."],
+    testsFailed: ['Red all over! Find the wettest one and start there.', "Red as a clay bank! I'd dig right there."],
     errorStreak: ["{count} leaks! I'm out of paws, use your feet.", "{count} in a row. The river's showing off now."],
     sameFile: ["{file} again! You've worn a slide to it.", "{count} bites at {file}. Is it oak?"],
     longTurn: ['{minutes} minutes! A birch takes me five.', "{minutes} minutes. I've raised the pond by a paw."],

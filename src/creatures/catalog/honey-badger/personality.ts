@@ -75,7 +75,7 @@ export const PERSONALITY: Personality = {
     commit: ['Buried. Remember which tree.', 'You signed it. I just rub against things.'],
     push: ['Pushed a hippo once. He went.', 'Over the edge. No splash yet.'],
     install: ['A sack came. It hisses. Put it there.', 'Strangers in the burrow. One has my pillow.'],
-    testsFailed: ['All red. Like teeth. Smile back.', 'They all fell down. Step over them.'],
+    testsFailed: ['All red. I have bled redder. Keep going.', 'They all fell down. Step over them.'],
     errorStreak: ['{count} of them. One of me. Poor them.', 'Bite {count}. It only itches.'],
     sameFile: ['{file} again. It flinches now.', '{file}, round {count}. Nobody rang the bell.'],
     longTurn: ['{minutes} minutes in its jaws. I read a bit.', '{minutes} minutes. I crossed a desert. Sand.'],

@@ -9,7 +9,7 @@ const INPUT_PRICE = 0.1 / 1_000_000
 const OUTPUT_PRICE = 0.5 / 1_000_000
 
 /** One remark by estimate, until enough of them have been counted. */
-const ESTIMATE: Tally = { remarks: 1, input: 800, output: 50 }
+const ESTIMATE: Tally = { remarks: 1, input: 1_250, output: 110 }
 const ENOUGH_REMARKS = 20
 const KEPT_DAYS = 31
 

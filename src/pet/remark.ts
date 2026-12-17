@@ -7,6 +7,8 @@ import type { Question } from './question'
 const MODEL = 'haiku'
 /** A later remark would be about something already gone. */
 const TIMEOUT_MS = 8_000
+/** Room for three lines, of which the best is said, in the languages that take the most. */
+const MAX_TOKENS = 250
 
 /**
  * Asks the model for a line in the pet's own words, paid from the bowl: null
@@ -16,7 +18,7 @@ const TIMEOUT_MS = 8_000
 export async function thinkOfLine($: EngineInterface, question: Question): Promise<string | null | undefined> {
   if (!(await takeBite($))) return null
   try {
-    const reply = await $.model.complete({ model: MODEL, ...buildQuestion(question), effort: 'low', maxTokens: 100, timeoutMs: TIMEOUT_MS })
+    const reply = await $.model.complete({ model: MODEL, ...buildQuestion(question), effort: 'low', maxTokens: MAX_TOKENS, timeoutMs: TIMEOUT_MS })
     const { input_tokens, cache_read_input_tokens, cache_creation_input_tokens, output_tokens } = reply.usage
     const input = input_tokens + cache_read_input_tokens + cache_creation_input_tokens
     if (reply.isAnswered) {

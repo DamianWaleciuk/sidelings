@@ -33,7 +33,7 @@ export default createCreature({
   about: ABOUT,
   personality: PERSONALITY,
   manner:
-    'Number your remarks like a strict examiner and let the numbers jump: remark 1, then 46, then 46b. Vary the heading. Grade silly things, such as the silence. Praise hurts: half a point at most.',
+    'A strict schoolteacher, and the person is your pupil: speak in the stock phrases of a classroom and grade silly things, such as the silence. Praise hurts. Number a remark only now and then.',
   palette: {
     O: '#c08d5f', // feathers
     P: '#c08d5f', // not in the drawing: every palette has it

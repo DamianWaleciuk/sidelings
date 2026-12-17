@@ -27,8 +27,8 @@ test('the emptier the bowl, the rarer the remarks', () => {
 })
 
 test('worth goes by an estimate, then by what remarks really took', () => {
-  expect(worthOf(850_000, {}).remarks).toBe(1_000)
-  expect(showDollars(worthOf(8_500_000, {}).dollars)).toBe('$1.05')
+  expect(worthOf(1_360_000, {}).remarks).toBe(1_000)
+  expect(showDollars(worthOf(13_600_000, {}).dollars)).toBe('$1.80')
   expect(worthOf(850_000, { '2026-01-01': { remarks: 20, input: 32_000, output: 2_000 } }).remarks).toBe(500)
   expect([0, 0.00123, 0.1235].map(showDollars)).toEqual(['$0.00', '$0.0012', '$0.12'])
 })

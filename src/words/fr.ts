@@ -45,6 +45,8 @@ export const fr: Words = {
   takeAll: 'tout reprendre',
   feedOrTake: 'nourrir ou reprendre',
   languageTitle: 'Langue',
+  genderTitle: 'Comment ton animal te parle',
+  genders: { he: 'il', she: 'elle', any: 'sans genre' },
   yourPets: 'Tes animaux',
   feedYourPet: 'Nourris ton animal',
 
@@ -77,6 +79,8 @@ export const fr: Words = {
   speaks: (language, all) => `Langue : ${language}. Choisis-en une : ${all}.`,
   noSuchLanguage: (asked, all) => `« ${asked} » n'existe pas. Choisis une langue : ${all}.`,
   speaksNow: language => `Langue choisie : ${language}.`,
+  speaksTo: (gender, all) => `Forme : ${gender}. Choisis-en une : ${all}.`,
+  speaksToNow: gender => `Forme : ${gender}.`,
   likesThat: 'Il aime ça.',
   goodNight: "Bonne nuit. Ni remarques ni tokens utilisés jusqu'à /sidelings wake ou un clic sur l'animal.",
   goodMorning: 'Bonjour.',
