@@ -86,15 +86,18 @@ test('every animation fits in a picture', () => {
 
 test('a bubble stays on its track, in the room kept for it', () => {
   const lines = Object.values(CREATURES).flatMap(({ lines: own, personality: { topics, ...said } }) => [...Object.values(own).flatMap(inOne => Object.values(inOne)), ...Object.values(said), ...Object.values(topics)].flat())
-  for (const trackWidth of [288, 480]) {
-    for (const text of lines) {
-      for (const middle of [rabbit.width, trackWidth / 2, trackWidth - rabbit.width]) {
+  // One expect for all: one for each of these thousands of bubbles takes seconds.
+  const faults = [288, 480].flatMap(trackWidth => {
+    const room = roomForBubble(trackWidth)
+    return lines.flatMap(text =>
+      [rabbit.width, trackWidth / 2, trackWidth - rabbit.width].flatMap(middle => {
         const bubble = drawBubble(text, { trackWidth, middle, outline: '#000000' })
-        expect(bubble?.height).toBe(roomForBubble(trackWidth))
-        expect((bubble?.left ?? -1) >= 0 && (bubble?.left ?? 0) + (bubble?.width ?? 0) <= trackWidth).toBe(true)
-      }
-    }
-  }
+        const isRight = bubble !== undefined && bubble.height === room && bubble.left >= 0 && bubble.left + bubble.width <= trackWidth
+        return isRight ? [] : [{ text, trackWidth, middle }]
+      }),
+    )
+  })
+  expect(faults).toEqual([])
   expect(drawBubble('a < b & c', { trackWidth: 288, middle: 100, outline: '#000000' })?.source).toContain('>a &lt; b &amp; c</text>')
   expect(drawBubble('too narrow', { trackWidth: 40, middle: 20, outline: '#000000' })).toBeUndefined()
 })
