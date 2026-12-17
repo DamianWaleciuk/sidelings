@@ -69,7 +69,7 @@ export const LINES: Lines = {
     hungry: [
       'Ciasteczka? Zaakceptowałem wszystkie! /sidelings feed!',
       'Kontener jest na kanapki. Mój pusty. /sidelings feed!',
-      'Osiem bitów, a wyszedł jeden bajt. Mało! /sidelings feed!',
+      'Ziarno losowe! Posiałem, będzie chleb. /sidelings feed!',
       'Fork to widelec! Mam. Czekam na resztę. /sidelings feed!',
       'W menu Plik, Edycja i Widok. Wziąłem Widok. /sidelings feed!',
       'Kod spaghetti! Śliniak już mam. /sidelings feed!',
@@ -106,7 +106,7 @@ export const LINES: Lines = {
     hungry: [
       'Ich hab alle Cookies akzeptiert. Alle! /sidelings feed!',
       'Container heißt Brotdose. Meine ist leer. /sidelings feed!',
-      'Acht Bit, und es war nur ein Byte. /sidelings feed!',
+      'Das System hat einen Kern! Und der Apfel? /sidelings feed!',
       'Fork heißt Gabel! Hab ich. Und das Essen? /sidelings feed!',
       'Im Menü: Datei, Ansicht. Nichts Warmes. /sidelings feed!',
       'Spaghetti-Code! Mein Lätzchen sitzt. /sidelings feed!',
@@ -143,7 +143,7 @@ export const LINES: Lines = {
     hungry: [
       'Acepté todas las cookies. ¡Todas! /sidelings feed.',
       'El contenedor es la fiambrera. Está vacía. /sidelings feed.',
-      'Ocho bits, y solo era un byte. ¡Qué poco! /sidelings feed.',
+      '¡Se perdió un paquete! El de las galletas. /sidelings feed.',
       '¡Fork es tenedor! Ya lo tengo. ¿Y la cena? /sidelings feed.',
       'Menú: Archivo, Edición, Ver. Pedí Ver. /sidelings feed.',
       '¡Código espagueti! Ya llevo el babero. /sidelings feed.',
@@ -189,13 +189,13 @@ export const LINES: Lines = {
   ja: {
     hello: ['初日です！ブランチに座りました。よくしなります。', '公開鍵をもらいました！玄関に差してあります。', 'サーバーさんにごあいさつしました！お茶はまだです。'],
     done: ['スレッドが終わりました！残りの糸は巻いておきます。', 'マージは全員でハグです。あとで手袋が片方消えます。', 'ループを抜けました！輪くぐりには拍手です。'],
-    error: ['例外です！つまり、ほかの皆さんはいい子です。', 'スタックがあふれました！シロップのかけすぎです。', 'メモリが漏れてます！バケツに思い出が二つ。'],
+    error: ['例外です！つまり、ほかの皆さんはいい子です。', 'コードが切れてます！テープで巻いておきました。', 'メモリが漏れてます！バケツに思い出が二つ。'],
     pet: ['これがハンドシェイクです！頭でやるんです。', 'タッチパネルは知ってます。タッチウーパーは私です！', 'パッチは手で当てます。じんわり温かいです。'],
     sleep: ['スリープはスペースキーの上で。広いですから！', '今夜はクラウドで寝ます。少ししっとりしてます。'],
     idle: [
       'ポートを開けました！小舟が二そう、長靴が一つ。',
       'レガシーはおばあちゃんの形見です。プログラマーとは！',
-      '砂場に砂がありません！自分のを持ってきました。',
+      'サンドボックスに砂がありません！自分のを持参しました。',
       'キャッシュはためるものです！今、三百円あります。',
     ],
     hungry: [
@@ -231,14 +231,14 @@ export const LINES: Lines = {
     sleep: ['Hibernar é dormir de gorro. Trouxe o meu!', 'Durmo na nuvem. Pinga um pouco, mas que vista!'],
     idle: [
       'Abri uma porta, a 8080! Entrou um ventinho tão bom.',
-      'Código legado é herança da vovó. E eu nem sabia que codava!',
+      'Código legado é da vovó. Nem sabia que ela programava!',
       'Não tinha areia na sandbox! Trouxe a minha.',
       'Achei um nó na árvore! Já estou quase desatando.',
     ],
     hungry: [
       'Aceitei todos os cookies. Todos! /sidelings feed.',
       'Contêiner é marmita. A minha está vazia. /sidelings feed.',
-      'Oito bits, e era só um byte. Que pouco! /sidelings feed.',
+      'Perderam um pacote! O de bolacha, aposto. /sidelings feed.',
       'Fork é garfo! Ganhei um. Cadê a janta? /sidelings feed.',
       'Menu: Arquivo, Editar, Exibir. Nada quente. /sidelings feed.',
       'Código espaguete! Já estou de babador. /sidelings feed.',

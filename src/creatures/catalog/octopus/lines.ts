@@ -120,7 +120,7 @@ export const LINES: Lines = {
     ],
     done: [
       'Tema cerrado. En el cajón, con el brazo cuatro dentro. ¡Ay!',
-      '¿Ruegos y preguntas? El brazo cinco, en alto. Ah, se seca.',
+      '¿Alguna pregunta? El brazo cinco. Ah, no: se está secando.',
       'Me lo llevo bajo el brazo. Bajo el siete, que está libre.',
     ],
     error: [

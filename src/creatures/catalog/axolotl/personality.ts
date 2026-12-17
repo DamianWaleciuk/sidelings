@@ -77,7 +77,7 @@ export const PERSONALITY: Personality = {
     install: ["A dependency is when one can't sleep without the other.", "npm stands for 'nobody packs more'. Look at it all!"],
     testsFailed: ["Flaky? Wonderful! That's how you know it's pastry.", 'Red means stop, and they all did. So well behaved!'],
     errorStreak: ["{count} errors! That's an array. It looks nice on a wall.", '{count} in a streak! My aunt has those in her hair.'],
-    sameFile: ["{file}, {count} times! In git, that's dating.", "{file}! A favicon. From 'favourite'."],
+    sameFile: ["{file}, {count} times! A loop! Not dizzy yet?", "{file}! A favicon. From 'favourite'."],
     longTurn: ["{minutes} minutes! It's async. I did the dishes in it.", "{minutes} minutes of long polling! I'd vote for you too."],
     lateNight: ["If it's tomorrow, then it's not my first day any more!", 'Cron does the nights. Nice man, very punctual. To bed!'],
   },

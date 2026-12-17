@@ -5,28 +5,36 @@ import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
 
-/** All its teeth, above both paws. */
+/** All its teeth, in the lower half of its face. */
 const TEETH: HalfRows = {
-  7: 'WW..OO......NN',
-  8: 'WWO...O.FFFFFF',
-  9: 'WWOO..O.F.FF.F',
-  10: 'WWOOO.O.FF.FF.',
-  11: 'WWOOOO..FFFFFF',
+  8: 'WW.OOOOOFFFFFF',
+  9: 'WW..OOOOF.FF.F',
+  10: 'WWW..OOOFF.FF.',
+  11: 'WWWW..OOFFFFFF',
 }
 
 /** The same, with a paw up to strike. */
 const PAW_UP: HalfRows = {
   ...TEETH,
-  6: 'OOO.OO........',
+  6: 'OOO.O.........',
   7: 'OOOOOO......NN',
-  8: 'C.C.C.O.FFFFFF',
-  9: 'C.C.C.O.F.FF.F',
-  10: 'C.C.C.O.FF.FF.',
-  11: '........FFFFFF',
+  8: 'C.C.C.OOFFFFFF',
+  9: 'C.C.C.OOF.FF.F',
+  10: 'C.C.C.OOFF.FF.',
+  11: '......OOFFFFFF',
   12: '..............',
   13: '..............',
   14: '..............',
   15: '..............',
+}
+
+/** One ear folded down, as in `twitch`. */
+const EAR_DOWN: HalfRows = {
+  0: '......WWWWWWWW',
+  1: '....WWWWWWWWWW',
+  2: '.OO.WWWWWWWWWW',
+  3: 'OOOOWW........',
+  4: 'O.OOOO........',
 }
 
 /** And drawn through the ground, which flies. */
@@ -55,33 +63,33 @@ export default createCreature({
     M: '#e0707a', // mouth
   },
   half: [
-    '......WWWWWWWW',
-    '....WWWWWWWWWW',
-    '...WWWWWWWWWWW',
-    '...WWW........',
+    '..OO..WWWWWWWW',
+    '.OOOWWWWWWWWWW',
+    '.OOOWWWWWWWWWW',
+    '..OOWW........',
+    '..OOOO........',
     '..OOO.........',
     '..OOO.........',
-    '.W..OO........',
-    'WW..OO......NN',
-    'WWO..OOO....NN',
-    'WWOO..OOOO....',
-    'WWOOO...OOO...',
-    'WWOOOO....OONN',
+    '..OOOO......NN',
+    'WW.OOOO...OONN',
+    'WW..OOOOOOOO..',
+    'WWW..OOOOOOO..',
+    'WWWW...OOOOONN',
+    'WWWWOO........',
     'WWOOOO........',
-    '.C.C.C........',
-    '.C.C.C........',
-    '.C.C.C........',
+    '.OOOOO........',
+    '.O.O.O........',
   ],
   eye: { x: 8, y: 5 },
   mouthRow: 9,
   gait: 'walk',
   step: {
-    6: 'OOO.OO........',
+    6: 'OOO.O.........',
     7: 'OOOOOO......NN',
-    8: 'C.C.C.OO....NN',
-    9: 'C.C.C.OOOO....',
-    10: 'C.C.C...OOO...',
-    11: '..........OONN',
+    8: 'C.C.C.O...OONN',
+    9: 'C.C.C.OOOOOO..',
+    10: 'C.C.C.OOOOOO..',
+    11: '.......OOOOONN',
     12: '..............',
     13: '..............',
     14: '..............',
@@ -109,15 +117,14 @@ export default createCreature({
     { eyes: 'closed', ms: 900 },
   ],
   squashRow: 12,
-  // An ear folds away under the mantle.
-  twitch: { 4: '...OO.........', 5: '....O.........' },
-  // Its cheeks fall in, and the corners of its mouth.
+  // An ear folds down.
+  twitch: EAR_DOWN,
+  // Both ears down, and the corners of its mouth.
   sad: {
-    4: '...OO.........',
-    5: '....O.........',
-    8: 'WWO..OO.....NN',
-    9: 'WWOO..OO......',
-    10: 'WWOOO..O....NN',
-    11: 'WWOOOO....OO..',
+    ...EAR_DOWN,
+    8: 'WW.OOOO.....NN',
+    9: 'WW..OOOO......',
+    10: 'WWW..OOO....NN',
+    11: 'WWWW..OO..OO..',
   },
 })

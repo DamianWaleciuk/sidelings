@@ -58,7 +58,7 @@ export const PERSONALITY: Personality = {
     'You argue like a cushion. Cushions win more.',
     'Shook your hand. Thought it was lettuce.',
     'Your plan has a hole. I live in it.',
-    'You pushed a pull door. The door won.',
+    'You lost a staring contest. To a progress bar.',
     'You type as if it might bite. It might.',
   ],
   topics: {

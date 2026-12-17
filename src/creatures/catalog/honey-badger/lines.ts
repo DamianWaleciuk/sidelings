@@ -88,7 +88,7 @@ export const LINES: Lines = {
   },
   fr: {
     hello: ["La porte coinçait. Il n'y a plus de porte.", 'Assieds-toi. Pas là. Scorpion.', 'Salut. Le lion a déménagé.'],
-    done: ["C'est arrêté. Dessous, ça bouge encore.", 'Fini. Le léopard veut sa revanche.', "Terminé. J'ai laissé le volcan allumé."],
+    done: ['Ça ne bouge plus. Dessous, si.', 'Fini. Le léopard veut sa revanche.', "Terminé. J'ai laissé le volcan allumé."],
     error: ['Ça mord. Mords plus fort.', 'Un truc a explosé. Je dormais dessus.', 'Ça hurle. Le rhinocéros hurlait plus aigu.'],
     pet: ['Attention, des piquants. Le porc-épic a froid.', 'Peau trop large. Là, je te tourne le dos.', "Ce côté, c'est toi. L'autre, c'est le vautour."],
     sleep: ['Le venin agit. Pas trop tôt. Bonne nuit.', 'Un python dans mon lit. Il garde la couette.'],

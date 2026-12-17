@@ -51,7 +51,7 @@ export default createCreature({
   about: ABOUT,
   personality: PERSONALITY,
   manner:
-    'Drowsy host of a hot spring: half a sentence on the trouble, as if on the weather, then an offer: a seat, a robe, a bit of fruit. Whoever comes up, error or crocodile, is a guest. Give no wisdom.',
+    'Drowsy and in no hurry: half a sentence on the trouble, as if on the weather, then some small comfort for it, a new one each time. Whatever comes up is welcome as a guest. Give no wisdom.',
   palette: {
     O: '#c9935f', // outline
     P: '#c9935f', // not in the drawing: every palette has it
