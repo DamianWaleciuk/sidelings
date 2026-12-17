@@ -132,9 +132,9 @@ test('what is stacked on the prompt takes no rows from a bubble over the pet', (
   expect([reachOf(4, 12), reachOf(6, 18), reachOf(3)]).toEqual([4, 6, 3])
 })
 
-for (const [name, text, hasArrow, bottom] of [
-  ['two lines stand over the pet with their arrow', 'Pour me some fresh lemon juice at last, you hopeless person.', true, 2],
-  ['three lines stand over the pet with their arrow, in the place of two', 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.', true, 2],
+for (const [name, text] of [
+  ['two lines stand over the pet with their arrow', 'Pour me some fresh lemon juice at last, you hopeless person.'],
+  ['three lines stand over the pet with their arrow, in the place of two', 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.'],
 ] as const) {
   test(`${name}, also while Claude works`, async ($, on) => {
     mock.clock(on)
@@ -144,10 +144,10 @@ for (const [name, text, hasArrow, bottom] of [
     const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, isWorking: true } })
     await $.prompt.submit(typed('fix the login'))
     expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe(text)
-    expect((await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' })) !== undefined).toBe(hasArrow)
+    expect(await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' })).toBeDefined()
     // The arrow is in one place, and the bubble grows upwards from it: the rabbit's three lines need the top row of eight over the prompt.
     const box = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.position === 'absolute' && props.right === 0)
-    expect(box?.props).toMatchObject({ anchor: 'above', bottom })
+    expect(box?.props).toMatchObject({ anchor: 'above', bottom: 2 })
     await ui.unmount()
   })
 }
@@ -163,17 +163,14 @@ test('in a low window the bubble stands beside the pet, above all that is stacke
   await ui.unmount()
 })
 
-test('while Claude works a bubble beside the pet stands above the lines that say so, as far as there is room', async ($, on) => {
-  mock.clock(on)
-  mock.store(on, FED)
-  for (const [isWorking, floatRows, bottom] of [[false, 4, 0], [true, 3, 0]] as const) {
-    const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, floatRows, isWorking } })
-    await ui.pointer(PET_CLICK)
-    const box = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.anchor === 'above')
-    expect(box?.props.bottom).toBe(bottom)
-    await ui.pointer(BUBBLE_CLICK)
-    await ui.unmount()
+test('while Claude works a bubble beside the pet stands above the lines that say so, as far as there is room', () => {
+  const place = (text: string, isWorking: boolean) => {
+    const placed = placeBubble({ pet: rabbit, bubble: { id: 1, text }, floatColumns: 40, floatRows: 5, isWorking, windowRows: 15 })
+    return [placed?.speech.tip, placed?.place.right, placed?.place.bottom]
   }
+  expect([place('Yawn.', false), place('Yawn.', true)]).toEqual([['beside', 10, 0], ['beside', 10, 2]])
+  // Two lines leave room for one row less.
+  expect(place('x'.repeat(30), true)).toEqual(['beside', 10, 1])
 })
 
 test('a bubble closes by itself', async ($, on) => {

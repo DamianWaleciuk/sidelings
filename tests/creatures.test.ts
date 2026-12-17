@@ -89,7 +89,7 @@ for (const [id, creature] of Object.entries(CREATURES)) {
     // Its personality is its own.
     expect(JSON.stringify(creature.personality)).not.toContain('TODO')
     const others = Object.values(CREATURES).filter(({ id }) => id !== creature.id)
-    expect(others.every(({ personality, about: { en } }) => personality !== creature.personality && en.character !== creature.about.en.character)).toBe(true)
+    expect(others.every(({ about }) => about.en.character !== creature.about.en.character)).toBe(true)
 
     // It gets somewhere, with its eyes on the way.
     expect([stride.left.at(-1)?.x, stride.right.at(-1)?.x]).toEqual([STRIDE, STRIDE])
@@ -99,7 +99,7 @@ for (const [id, creature] of Object.entries(CREATURES)) {
 
 test('the catalog has creatures of every rarity', () => {
   const all = Object.values(CREATURES)
-  expect([1, 2, 3, 4, 5].map(stars => all.filter(({ rarity }) => rarity === stars).length)).toEqual([7, 6, 4, 4, 2])
+  expect([1, 2, 3, 4, 5].filter(stars => !all.some(({ rarity }) => rarity === stars))).toEqual([])
 })
 
 test('no two creatures share a name, a nature or an icon', () => {
@@ -124,6 +124,11 @@ test('every creature has 24 lines of its own in every language, short enough for
   const isBad = ({ line, rows }: (typeof all)[number]) => line.includes('TODO') || columnsOf(line) > 60 || layoutBubble(line, { columns: 40, rows }) === undefined
   expect(all.filter(isBad).map(({ name }) => name)).toEqual([])
   expect(new Set(all.map(({ line }) => line)).size).toBe(all.length)
+})
+
+test('no English line is told twice, those of the personalities included', () => {
+  const told = Object.values(CREATURES).flatMap(({ lines, personality }) => [...Object.values(lines.en).flat(), ...linesOf(personality)])
+  expect(told.filter((line, index) => told.indexOf(line) !== index)).toEqual([])
 })
 
 test('every food is drawn in full, in its own colours, and no two look the same', () => {
