@@ -31,6 +31,13 @@ export const GAITS = {
     { grid: lifted, ms: 320, x: (STRIDE / 4) * 3 },
     { grid: sit, ms: 260, x: STRIDE },
   ],
+  // Draws itself in and out along the ground, which it never leaves.
+  slither: ({ sit, squashed }) => [
+    { grid: squashed, ms: 320, x: STRIDE / 4 },
+    { grid: sit, ms: 320, x: STRIDE / 2 },
+    { grid: squashed, ms: 320, x: (STRIDE / 4) * 3 },
+    { grid: sit, ms: 320, x: STRIDE },
+  ],
 } satisfies Record<string, (poses: MovingPoses) => Animation>
 
 export type GaitName = keyof typeof GAITS

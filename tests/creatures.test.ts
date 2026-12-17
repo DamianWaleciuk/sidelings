@@ -179,6 +179,16 @@ test('a floating creature rises and sinks without a squat', () => {
   ])
 })
 
+test('a slithering creature never leaves the ground', () => {
+  const [sit, squashed, lifted, leftUp, rightUp] = [['s'], ['q'], ['l'], ['a'], ['b']] as const
+  expect(GAITS.slither({ sit, squashed, lifted, leftUp, rightUp })).toEqual([
+    { grid: squashed, ms: 320, x: 2 },
+    { grid: sit, ms: 320, x: 4 },
+    { grid: squashed, ms: 320, x: 6 },
+    { grid: sit, ms: 320, x: 8 },
+  ])
+})
+
 test('the rubber duck only asks', () => {
   const { lines, personality } = duck
   const spoken = [...Object.values(lines).flatMap(own => Object.values(own).flat()), ...linesOf(personality)]
