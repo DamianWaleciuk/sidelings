@@ -17,12 +17,13 @@ export type HalfRows = Readonly<Record<number, string>>
 /** Where the eyes look or how they are shut. `bored` ones are half shut. */
 export type Gaze = 'open' | 'closed' | 'smiling' | 'left' | 'right' | 'boredLeft' | 'boredRight'
 
-/** A pose of a creature's own: what changes on each side, both as LEFT halves. */
+/** A pose of a creature's own: what changes on each side, both as LEFT halves. From the side, `left` holds it all. */
 export type OwnPose = { left?: HalfRows; right?: HalfRows; eyes?: Gaze; ms: number }
 
 /**
  * All an artist supplies. Drawings are LEFT HALVES, mirrored by the builder,
  * and leave out the eyes: every expression is drawn from where the eyes are.
+ * A creature seen from the side has a `faceWidth`, and its drawings are whole.
  */
 export type Recipe = {
   id: string
@@ -36,6 +37,8 @@ export type Recipe = {
   palette: CreaturePalette
   /** The left half, sitting. Its number of rows is a multiple of 4. */
   half: Grid
+  /** Only for a creature seen from the side, facing left: the columns from the left that its face takes, an even number. The eyes and the mouth are mirrored in them alone. */
+  faceWidth?: number
   /** Top left dot of the left eye, which is 2 by 2 dots. */
   eye: { x: number; y: number }
   /** The row right under the nose. The mouth takes three rows from here, best all in one character row. */
@@ -99,12 +102,14 @@ function createBlanket(width: number): Grid {
 }
 
 /** Builds every frame and animation of a creature from its recipe. */
-export function createCreature({ id, about, personality, manner, palette, half, eye, mouthRow, gait, step, menu, lines, foodIcon, rarity, nature, signature, squashRow, sad, twitch }: Recipe): Creature {
-  const width = (half[0]?.length ?? 0) * 2
+export function createCreature({ id, about, personality, manner, palette, half, faceWidth, eye, mouthRow, gait, step, menu, lines, foodIcon, rarity, nature, signature, squashRow, sad, twitch }: Recipe): Creature {
+  const isFromSide = faceWidth !== undefined
+  const width = (half[0]?.length ?? 0) * (isFromSide ? 1 : 2)
+  const face = faceWidth ?? width
   const height = half.length + HOP
   const blank = EMPTY.repeat(width)
 
-  const mirror = ([x, y]: Dot): Dot => [width - 1 - x, y]
+  const mirror = ([x, y]: Dot): Dot => [face - 1 - x, y]
   const both = (dots: readonly Dot[]) => [...dots, ...dots.map(mirror)]
   const square = (x: number, y: number): Dot[] => [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]
 
@@ -117,19 +122,20 @@ export function createCreature({ id, about, personality, manner, palette, half, 
     smiling: both([[x, y], [x + 1, y], [x - 1, y + 1], [x + 2, y + 1]]),
     left: open.map(([ex, ey]): Dot => [ex - 1, ey]),
     right: open.map(([ex, ey]): Dot => [ex + 1, ey]),
-    boredLeft: [...lids, [x - 1, y + 1], [x, y + 1], [width - 2 - x, y + 1], [width - 1 - x, y + 1]],
-    boredRight: [...lids, [x, y + 1], [x + 1, y + 1], [width - 1 - x, y + 1], [width - x, y + 1]],
+    boredLeft: [...lids, [x - 1, y + 1], [x, y + 1], [face - 2 - x, y + 1], [face - 1 - x, y + 1]],
+    boredRight: [...lids, [x, y + 1], [x + 1, y + 1], [face - 1 - x, y + 1], [face - x, y + 1]],
   }
   // Open, the mouth is a ring closed at the top by the nose.
-  const middle = width / 2 - 1
+  const middle = face / 2 - 1
   const mouths = {
     open: both([[middle - 1, mouthRow], [middle - 1, mouthRow + 1], [middle, mouthRow + 2]]),
     flat: both([[middle, mouthRow + 1], [middle - 1, mouthRow + 1]]),
   }
 
-  const sitting = join(half, half)
-  const twitching = join(edit(half, twitch), half)
-  const drooping = join(edit(half, sad), edit(half, sad))
+  const compose = (left: Grid, right: Grid) => (isFromSide ? left : join(left, right))
+  const sitting = compose(half, half)
+  const twitching = compose(edit(half, twitch), half)
+  const drooping = compose(edit(half, sad), edit(half, sad))
   const look = (body: Grid, gaze: Gaze) => stamp(body, eyes[gaze], 'E')
 
   const speak = (gaze: Gaze, mouth: keyof typeof mouths) => stamp(look(sitting, gaze), mouths[mouth], 'M')
@@ -188,7 +194,7 @@ export function createCreature({ id, about, personality, manner, palette, half, 
       { grid: place(squash(look(sitting, 'closed'))), ms: 220 },
     ],
     signature: signature.map(({ left, right, eyes: gaze = 'open', ms }) => ({
-      grid: place(look(join(edit(half, left), edit(half, right)), gaze)),
+      grid: place(look(compose(edit(half, left), edit(half, right)), gaze)),
       ms,
     })) as [Step, ...Step[]],
   }
@@ -197,19 +203,24 @@ export function createCreature({ id, about, personality, manner, palette, half, 
     return [...next(), ...Array.from({ length: IDLE_LENGTH - 1 }, next).flat()] as [Step, ...Step[]]
   })
 
-  const stride = (gaze: 'left' | 'right'): Animation => {
+  const strideTo = (gaze: 'left' | 'right'): Animation => {
     const body = look(sitting, gaze)
     const stepping = edit(half, step)
     const [first, ...rest] = GAITS[gait]({
       sit: place(body),
       squashed: place(squash(body)),
       lifted: place(body, HOP),
-      leftUp: place(look(join(stepping, half), gaze)),
-      rightUp: place(look(join(half, stepping), gaze)),
+      leftUp: place(look(compose(stepping, half), gaze)),
+      rightUp: place(look(compose(half, stepping), gaze)),
     })
     const slow = <T extends Step>(pose: T): T => ({ ...pose, ms: Math.round(pose.ms * slownessOf(nature)) })
     return [slow(first), ...rest.map(slow)]
   }
+  // From the side it turns round to go right, or it would go backwards.
+  const turn = <T extends Step>(pose: T): T => ({ ...pose, grid: pose.grid.map(reverse) })
+  const strideLeft = strideTo('left')
+  const [firstLeft, ...restLeft] = strideLeft
+  const strideRight: Animation = isFromSide ? [turn(firstLeft), ...restLeft.map(turn)] : strideTo('right')
 
   const bored = place(speak('closed', 'flat'))
   const chew = place(speak('smiling', 'open'))
@@ -274,5 +285,5 @@ export function createCreature({ id, about, personality, manner, palette, half, 
     bed,
   }
 
-  return { id, about, personality, manner, width, height, palette: { ...FACE, ...palette }, animations, acts, idles, stride: { left: stride('left'), right: stride('right') }, menu, lines, foodIcon, rarity, nature }
+  return { id, about, personality, manner, width, height, palette: { ...FACE, ...palette }, animations, acts, idles, stride: { left: strideLeft, right: strideRight }, menu, lines, foodIcon, rarity, nature }
 }

@@ -65,6 +65,7 @@ A recipe is the LEFT HALF of the sitting pose, where the eyes and the mouth are,
 - One character is 2 by 4 dots and has ONE colour, the one most of its dots ask for: a few dots of another are drawn in the wrong one. Keep eyes, cheeks and nose in different characters; `preview` reports clashes of the eyes and tears, the rest is for your own eyes.
 - `mouthRow` is right under the nose, which closes the open mouth at the top. Give `M` the colour of the nose: they share a character.
 - The rows of `signature` are left halves on both sides, `right` ones too.
+- A creature seen from the side, such as the snail, has a `faceWidth`: its drawings are whole then, 20, 24 or 28 dots wide, and it faces left, towards the prompt. Only its eyes and mouth are mirrored, within the first `faceWidth` columns, and to go right it is turned round. `right` rows and `step` are not for it.
 - `squashRow` is left out to breathe and repeated to stretch, so pick a row of plain sides. What is above it moves down a row then, into other characters: see that no teeth or bib swallow the mouth.
 - Outlines read better than filled shapes; one solid spot of a second colour, such as teeth, a bill or a tail, tells the animal at once. Join every part to the next: loose pieces do not read.
 - The first drawing mostly looks like something else. Say what a stranger would see, beside the other creatures, and change the one thing that misleads.

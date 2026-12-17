@@ -5,71 +5,52 @@ import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
 
-/** Going in: the head is gone already, the shell comes down to the ground. */
+/** Going in: the stalks are short already. */
 const DRAWING_IN: HalfRows = {
-  0: '..............',
-  1: '..............',
-  2: '..........SSSS',
-  3: '........SS....',
-  4: '.......S......',
-  5: '......S.......',
-  6: '......S....SSS',
-  7: '......S...S...',
-  8: '..OO..S..S....',
-  9: '...O..S..S..SS',
-  10: '...O..S...S...',
-  11: '...O...S...SSS',
-  12: '..O.....S.....',
-  13: '.O.......S....',
-  14: 'O.........SSSS',
-  15: 'OOOOOOOOSSSSSS',
+  0: '.................SSSSSS.....',
+  1: '...............SS......SS...',
+  2: '..............S..........S..',
+  3: '.............S....SSSS....S.',
+  4: '..OO...OO....S..SS....SS..S.',
+  5: '..OO...OO...S..S........S..S',
 }
 
-/** All in: nothing but shell, with the eyes in the dark of it. The two sides make one spiral. */
-const SHELL_LEFT: HalfRows = {
-  0: '..............',
-  1: '........SSSSSS',
-  2: '....SSSS......',
-  3: '..SS.......SSS',
-  4: '.S.......SS...',
-  5: '.S......S.....',
-  6: 'S.......S....S',
-  7: 'S......S....S.',
-  8: 'S......S...S..',
-  9: 'S......S...S..',
-  10: 'S.......S...S.',
-  11: '.S.......S...S',
-  12: '.S........S...',
-  13: '..SS.......SSS',
-  14: '....SSSS......',
-  15: '........SSSSSS',
+/** All in: the shell comes down to the ground, with the eyes in the dark under its rim. */
+const INSIDE: HalfRows = {
+  0: '............................',
+  1: '............................',
+  2: '............................',
+  3: '............................',
+  4: '.................SSSSSS.....',
+  5: '...SSSSSSSSS...SS......SS...',
+  6: '..S...........S..........S..',
+  7: '.S...........S....SSSS....S.',
+  8: 'S............S..SS....SS..S.',
+  9: 'S...........S..S........S..S',
+  10: 'S...........S..S...SS...S..S',
+  11: 'S...........S.S...S..S...S.S',
+  12: 'S...........S.S...S..S...S.S',
+  13: 'S...........S.S...S.....S..S',
+  14: 'S...........S..S...SSSSS..SS',
+  15: 'S...........S...S........S.S',
+  16: 'S............S...SS....SS.S.',
+  17: '.S...........SS....SSSS...S.',
+  18: '..SS...........SS......SS...',
+  19: '....SSSSSSSS.....SSSSSS.....',
 }
 
-const SHELL_RIGHT: HalfRows = {
-  ...SHELL_LEFT,
-  8: 'S......S....S.',
-  9: 'S......S....S.',
-  10: 'S.......S.....',
-  11: '.S.......SSSSS',
-  12: '.S............',
-  13: '..S.....SSSSSS',
-  14: '...SSSSS......',
-  15: '....SSSSSSSSSS',
-}
-
-/** Stalks that hang over, each with its eye at the end. */
+/** Stalks that hang over, and a mouth that does too. */
 const WILTED: HalfRows = {
-  3: '..OOO.S....SSS',
-  4: '.O....S..SS...',
-  5: '.O....S..S....',
-  6: '.O....S..S..SS',
-  7: '.O....S...S...',
-  8: '.O.....S...SSS',
-  9: '.O......S.....',
-  10: '.O.......SSSSS',
-  11: '.O....OOO.....',
-  12: '..OOOO......NN',
-  13: '.O............',
+  0: '.................SSSSSS.....',
+  1: '...............SS......SS...',
+  2: '..OO....OO....S..........S..',
+  3: '.O..O..O..O..S....SSSS....S.',
+  4: 'OO..O..O..OO.S..SS....SS..S.',
+  5: 'OO..O..O..OOS..S........S..S',
+  12: 'O..........O.S...SS....SS.S.',
+  13: 'O..........O.SS....SSSS...S.',
+  16: 'O....OO....OOOOOOOOOOOOOOO..',
+  17: 'O...O..O..................O.',
 }
 
 export default createCreature({
@@ -81,29 +62,35 @@ export default createCreature({
   palette: {
     O: '#c3c977', // body and stalks
     P: '#c3c977', // not in the drawing: every palette has it
-    N: '#c3c977', // mouth: as the body, whose foot is in the same characters
+    N: '#c3c977', // mouth
     M: '#c3c977', // mouth
     S: '#d9905f', // shell
   },
+  // Seen from the side: the head with its stalks on the left, the shell on the right.
   half: [
-    '..........SSSS',
-    '........SS....',
-    '.......S......',
-    '......S....SSS',
-    '......S..SS...',
-    '......S..S....',
-    '......S..S..SS',
-    '......S...S...',
-    '..OO...S...SSS',
-    '...O....S.....',
-    '...O.....SSSSS',
-    '..OOOOOOO.....',
-    '.O..........NN',
-    'O.............',
-    'O.............',
-    '.OOOOOOOOOOOOO',
+    '..OO...OO........SSSSSS.....',
+    '..OO...OO......SS......SS...',
+    '...O....O.....S..........S..',
+    '...O....O....S....SSSS....S.',
+    '....O....O...S..SS....SS..S.',
+    '....O....O..S..S........S..S',
+    '..OOOOOOOO..S..S...SS...S..S',
+    '.O........O.S.S...S..S...S.S',
+    'O..........OS.S...S..S...S.S',
+    'O..........OS.S...S.....S..S',
+    'O..........OS..S...SSSSS..SS',
+    'O..........OS...S........S.S',
+    'O...N..N...O.S...SS....SS.S.',
+    'O....NN....O.SS....SSSS...S.',
+    'O..........O...SS......SS...',
+    'O..........O.....SSSSSS.....',
+    'O..........OOOOOOOOOOOOOOO..',
+    'O.........................O.',
+    'O..........................O',
+    '.OOOOOOOOOOOOOOOOOOOOOOOOOO.',
   ],
-  eye: { x: 3, y: 5 },
+  faceWidth: 12,
+  eye: { x: 3, y: 9 },
   mouthRow: 12,
   gait: 'slither',
   menu: MENU,
@@ -118,17 +105,20 @@ export default createCreature({
   },
   // Draws into its shell and peeps out, first to one side, then to the other.
   signature: [
-    { left: DRAWING_IN, right: DRAWING_IN, eyes: 'closed', ms: 420 },
-    { left: SHELL_LEFT, right: SHELL_RIGHT, eyes: 'closed', ms: 1800 },
-    { left: SHELL_LEFT, right: SHELL_RIGHT, eyes: 'left', ms: 700 },
-    { left: SHELL_LEFT, right: SHELL_RIGHT, eyes: 'right', ms: 700 },
-    { left: DRAWING_IN, right: DRAWING_IN, eyes: 'closed', ms: 420 },
+    { left: DRAWING_IN, eyes: 'closed', ms: 420 },
+    { left: INSIDE, eyes: 'closed', ms: 1800 },
+    { left: INSIDE, eyes: 'left', ms: 700 },
+    { left: INSIDE, eyes: 'right', ms: 700 },
+    { left: DRAWING_IN, eyes: 'closed', ms: 420 },
     { ms: 500 },
   ],
-  squashRow: 14,
+  squashRow: 17,
   twitch: {
-    8: '...OO..S...SSS',
-    9: '..OO....S.....',
+    0: '.......OO........SSSSSS.....',
+    1: '.OO....OO......SS......SS...',
+    2: '.OO.....O.....S..........S..',
+    3: '..O.....O....S....SSSS....S.',
+    4: '...O.....O...S..SS....SS..S.',
   },
   sad: WILTED,
 })

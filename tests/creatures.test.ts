@@ -4,6 +4,7 @@ import { EMPTY } from '../src/creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH, paint } from '../src/creatures/model/paint'
 import { CREATURES } from '../src/creatures/catalog'
 import duck from '../src/creatures/catalog/rubber-duck'
+import snail from '../src/creatures/catalog/snail'
 import { GAITS, STRIDE } from '../src/creatures/model/gait'
 import { createIdler } from '../src/creatures/model/idle'
 import { OWN_LINES } from '../src/creatures/model/lines'
@@ -187,6 +188,15 @@ test('a floating creature rises and sinks without a squat', () => {
     { grid: lifted, ms: 320, x: 6 },
     { grid: sit, ms: 260, x: 8 },
   ])
+})
+
+test('a creature seen from the side keeps its face on the left, and turns round to go right', () => {
+  const { acts, stride, width } = snail
+  const eyes = acts.breathe[0].grid.flatMap(row => [...row].flatMap((key, x) => (key === 'E' ? [x] : [])))
+  expect([Math.min(...eyes), Math.max(...eyes)]).toEqual([3, 8])
+  expect(Math.max(...eyes)).toBeLessThan(width / 2)
+  const turned = stride.left.map(step => ({ ...step, grid: step.grid.map(row => [...row].reverse().join('')) }))
+  expect(stride.right).toEqual(turned)
 })
 
 test('a slithering creature never leaves the ground', () => {
