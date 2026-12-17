@@ -17,14 +17,14 @@
 
 ## Features
 
-- 🐾 **Reacts to your work.** It works while Claude works, is sad about errors, gets bored when nothing happens and naps after a while.
-- 💬 **Comments in its own words.** It notices your prompts, failing tests, commits, late nights and the file you have edited for the fifth time.
-- 🎭 **Has a character.** Every creature has its own stats, tastes, hobby, food and way of speaking. Some adore you, some roast you.
-- 🔥 **Puts on a show.** Each has one big scene of its own, such as breathing fire, for when a long turn is over.
-- 🥚 **More to discover.** There is a whole catalog, from one star to five. This page shows only a few.
-- 🖥️ **Lives where you do.** Beside the prompt in the terminal and the desktop app, strolling above it in VS Code.
-- 🌍 **Speaks seven languages.** English, Polish, German, Spanish, French, Japanese and Brazilian Portuguese.
-- 🪙 **Spends only what you give it.** The bowl is its whole budget. When it is empty, it uses no tokens at all.
+- **Reacts to your work.** It works while Claude works, is sad about errors, gets bored when nothing happens and naps after a while.
+- **Comments in its own words.** It notices your prompts, failing tests, commits, late nights and the file you have edited for the fifth time.
+- **Has a character.** Every creature has its own stats, tastes, hobby, food and way of speaking. Some adore you, some roast you.
+- **Puts on a show.** Each has one big scene of its own, such as breathing fire, for when a long turn is over.
+- **More to discover.** There is a whole catalog, from one star to five. This page shows only a few.
+- **Lives where you do.** Beside the prompt in the terminal and the desktop app, strolling above it in VS Code.
+- **Speaks seven languages.** English, Polish, German, Spanish, French, Japanese and Brazilian Portuguese.
+- **Spends only what you give it.** The bowl is its whole budget. When it is empty, it uses no tokens at all.
 
 ## Install
 
