@@ -3,6 +3,7 @@ import type { Creature } from '../model/creature'
 import beaver from './beaver'
 import brokerHamster from './broker-hamster'
 import ghost from './ghost'
+import goose from './goose'
 import grumpyCat from './grumpy-cat'
 import hedgehog from './hedgehog'
 import rabbit from './rabbit'
@@ -16,6 +17,7 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   beaver,
   'broker-hamster': brokerHamster,
   ghost,
+  goose,
   'grumpy-cat': grumpyCat,
   hedgehog,
   rabbit,
