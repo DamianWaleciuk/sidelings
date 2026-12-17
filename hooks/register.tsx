@@ -11,7 +11,7 @@ import { footerRows, isPetInPane, movePet, movePetAfterDrawing, countAgents, not
 import { currentBubble, hush, say } from '../src/pet/speech'
 import { loadSettings, loadWords } from '../src/settings'
 import { drawPetBand } from '../src/ui/panel/band'
-import { drawCardPictures, drawStillPicture } from '../src/ui/panel/card-art'
+import { drawCardPictures, drawStarsPicture, drawStillPicture } from '../src/ui/panel/card-art'
 import { drawFeedCards } from '../src/ui/panel/feed'
 import { REDRAW_MS, createStroll } from '../src/ui/panel/stroll'
 import { CARD_PANE, drawCard, spacingIn } from '../src/ui/panes/card'
@@ -23,7 +23,7 @@ import { PANEL_SPACING } from '../src/ui/styles/panel'
 import { PANE_ROWS } from '../src/ui/styles/panes'
 import { drawBesideBox, drawOnFloor } from '../src/ui/terminal/beside-prompt'
 import type { BesideProps } from '../src/ui/terminal/beside-prompt'
-import { drawCardArt, drawStill } from '../src/ui/terminal/card-art'
+import { drawCardArt, drawStars, drawStill } from '../src/ui/terminal/card-art'
 import { parseMessage } from '../src/ui/terminal/messages'
 import { drawOverPane } from '../src/ui/terminal/over-pane'
 import { sizeOf } from '../src/ui/terminal/standing-pet'
@@ -185,6 +185,7 @@ export const register: Register = on => {
       words,
       chosen: isHidden ? undefined : (await currentPet($)).id,
       portrait: e.surface === 'vscode' ? drawStillPicture($.ui.resolve(e)) : drawStill($.ui.resolve(e)),
+      stars: e.surface === 'vscode' ? drawStarsPicture($.ui.resolve(e)) : drawStars($.ui.resolve(e)),
       columns: bodyColumns,
       rows: placement === 'full' ? scroll.bodyRows : undefined,
       choose: id => pick(choosePet($, id)),

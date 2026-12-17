@@ -2,10 +2,9 @@ import type { Elements, RenderElement } from 'claude-code'
 
 import type { Creature } from '../../creatures/model/creature'
 import type { Owned } from '../../pet/collection'
-import { starsOf } from '../../pet/nature'
 import type { Wording } from '../../words'
 import { petsStyles } from '../styles/panes'
-import { CHOSEN, COLOURS, LOOKS } from '../styles/theme'
+import { CHOSEN, LOOKS } from '../styles/theme'
 
 export const PETS_PANE = 'pets'
 
@@ -18,6 +17,8 @@ export type PetsProps = {
   chosen: string | undefined
   /** Draws a creature sitting still, as the surface can. */
   portrait: (creature: Creature) => RenderElement
+  /** Draws its stars, as large as on the card. */
+  stars: (creature: Creature) => RenderElement
   columns: number
   /** How high a full window is. Given, the tiles scroll, and the terminal ignores this height, as for every box around one that scrolls. */
   rows?: number
@@ -28,7 +29,7 @@ export type PetsProps = {
 
 /** The person's creatures to choose from, a tile each, or nobody at all. */
 export function drawPetsPane({ Box, Text, Button }: Parts, pets: PetsProps): RenderElement {
-  const { owned, words, chosen, portrait, columns, rows, choose, hide, close } = pets
+  const { owned, words, chosen, portrait, stars, columns, rows, choose, hide, close } = pets
   return (
     <Box {...petsStyles.pane} width={columns} minHeight={rows}>
       <Text {...LOOKS.title}>{words.yourPets}</Text>
@@ -41,9 +42,11 @@ export function drawPetsPane({ Box, Text, Button }: Parts, pets: PetsProps): Ren
               <Box key={`tile-${id}`} {...petsStyles.tile} borderColor={isOut ? palette.O : undefined} borderDimColor={!isOut}>
                 {portrait(creature)}
                 <Text {...LOOKS.title} color={palette.O}>{about[words.language].name}</Text>
-                <Text color={COLOURS.star}>{starsOf(creature)}</Text>
+                {stars(creature)}
                 <Text {...LOOKS.faint}>{words.day(since)}</Text>
-                <Button key={`pet-${id}`} hotkey={index < 9 ? String(index + 1) : undefined} label={isOut ? `${CHOSEN}${words.chosen}` : words.choose} onPress={() => choose(id)} />
+                <Box {...petsStyles.choice}>
+                  <Button key={`pet-${id}`} hotkey={index < 9 ? String(index + 1) : undefined} label={isOut ? `${CHOSEN}${words.chosen}` : words.choose} onPress={() => choose(id)} />
+                </Box>
               </Box>
             )
           })}

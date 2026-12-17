@@ -85,10 +85,15 @@ export function drawStats(stats: Details['stats'], colour: string, columns: numb
   return toPicture(parts, width, stats.length * step)
 }
 
+/** The stars of a creature as a picture. */
+export const drawStarsPicture =
+  ({ Svg }: Pick<Elements['vscode'], 'Svg'>) =>
+  (creature: Pick<Creature, 'rarity'>): RenderElement => <Svg source={drawStars(creature.rarity)} alt={starsOf(creature)} width={STARS_WIDTH} height={STAR.size} />
+
 /** The card's stars, pet and words for the VS Code panel, which draws pictures. */
 export function drawCardPictures({ Box, Svg }: Elements['vscode'], pet: Creature, act: Act): CardArt {
   return {
-    stars: <Svg source={drawStars(pet.rarity)} alt={starsOf(pet)} width={STARS_WIDTH} height={STAR.size} />,
+    stars: drawStarsPicture({ Svg })(pet),
     isAtFoot: true,
     // As wide as its place, like the tastes: so they stay as high as each other, however wide the editor's columns are.
     portrait: (columns, _rows, facts, factsColumns) => (

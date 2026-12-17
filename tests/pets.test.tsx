@@ -1,6 +1,9 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
+import { MOST_STARS } from '../src/pet/nature'
+import { STAR } from '../src/ui/styles/terminal'
+import { COLOURS } from '../src/ui/styles/theme'
 import { wordsIn } from '../src/words'
 
 const PANE = {
@@ -146,4 +149,17 @@ test('the creatures scroll and the buttons stay', async ($, on) => {
   const inline = await scrolled({ placement: 'inline' })
   expect(inline.boxes).toHaveLength(0)
   await inline.ui.unmount()
+})
+
+test('a tile has the large stars of the card, and its button in the middle', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { pets: PETS })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const tile = await ui.find({ key: 'tile-dragon' })
+  expect(tile?.text.split(STAR[0])).toHaveLength(MOST_STARS + 1)
+  const gold = (await ui.findAll({ type: 'Text', text: STAR[0] })).filter(({ props }) => props.color === COLOURS.star)
+  expect(gold).toHaveLength(Object.values(CREATURES).reduce((sum, { rarity }) => sum + rarity, 0))
+  const rows = (await ui.findAll({ type: 'Box' })).filter(({ text, props }) => /^(✓ chosen|choose)$/.test(text.trim()) && props.justifyContent === 'center')
+  expect(rows).toHaveLength(Object.keys(CREATURES).length)
+  await ui.unmount()
 })

@@ -13,6 +13,21 @@ import { COLOURS, LOOKS } from '../styles/theme'
 import type { PetProps } from './Pet'
 import { sizeOf } from './standing-pet'
 
+/** Five stars in a row, larger than a letter: gold for those it has, grey for the rest. */
+export const drawStars =
+  ({ Box, Text }: Pick<Elements['terminal'], 'Box' | 'Text'>) =>
+  ({ rarity }: Pick<Creature, 'rarity'>): RenderElement => (
+    <Box {...cardArtStyles.stars}>
+      {Array.from({ length: MOST_STARS }, (_, index) => (
+        <Box key={`star-${index}`} {...cardArtStyles.star}>
+          {STAR.map(line => (
+            <Text color={index < rarity ? COLOURS.star : COLOURS.missing}>{line}</Text>
+          ))}
+        </Box>
+      ))}
+    </Box>
+  )
+
 /** The card's stars, pet, words and bars in characters. The pet moves where drawing code runs, and stands still elsewhere. */
 export function drawCardArt(elements: Elements['terminal'] | Elements['desktop'] | Elements['mobile'], pet: Creature, act: Act): CardArt {
   const { Box, Text } = elements
@@ -23,17 +38,7 @@ export function drawCardArt(elements: Elements['terminal'] | Elements['desktop']
       const asked = picture + CARD_ART.gap + CARD_ART.name + Math.max(...facts.map(([, value]) => columnsOf(value)))
       return { inside: Math.min(CARD_ART.inside.most, Math.max(CARD_ART.inside.least, asked)), picture }
     },
-    stars: (
-      <Box {...cardArtStyles.stars}>
-        {Array.from({ length: MOST_STARS }, (_, index) => (
-          <Box key={`star-${index}`} {...cardArtStyles.star}>
-            {STAR.map(line => (
-              <Text color={index < pet.rarity ? COLOURS.star : COLOURS.missing}>{line}</Text>
-            ))}
-          </Box>
-        ))}
-      </Box>
-    ),
+    stars: drawStars(elements)(pet),
     portrait: (columns, rows) => {
       const scale = scaleIn(Math.min(columns / size.columns, rows / size.rows))
       const props: PetProps = { creature: pet.id, ...act, scale }

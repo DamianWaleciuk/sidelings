@@ -54,7 +54,9 @@ export const petsStyles = {
   tiles: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 2, rowGap: 1 },
   /** The part of a full window that scrolls, so that the buttons under it stay in sight: the host gives it the rows the rest leaves. */
   scrolled: { overflowY: 'scroll', flexShrink: 1 },
-  tile: { flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', flexShrink: 0, width: 20, borderStyle: 'round', paddingX: 1 },
+  tile: { flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', flexShrink: 0, minWidth: 20, borderStyle: 'round', paddingX: 1 },
+  /** Round the button of a tile: by itself it would stand at the left edge, whatever the tile says. */
+  choice: { flexDirection: 'row', justifyContent: 'center' },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 2 },
 } as const satisfies Record<string, BoxProps>
 
