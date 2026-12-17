@@ -1,18 +1,19 @@
 import type { BoxProps, Elements, RenderElement } from 'claude-code'
 
-import type { Act, Bubble } from '../../../types'
+import type { Act, Bubble, Cut } from '../../../types'
 import type { Creature } from '../../creatures/model/creature'
 import { isHungry } from '../../food/bowl'
 import type { Bowl } from '../../food/bowl'
 import type { Wording } from '../../words'
 import { BUBBLE_LINES } from '../../text-width'
-import { cutBubble, isCut } from '../bubble-layout'
+import { isBetterBeside } from '../bubble-layout'
 import { BORDERS, TIP_ROWS } from '../styles/bubble'
-import { ARROW_COLUMNS, CELL, FLOOR_LINE, FLOOR_REACH, ROWS, standingStyles } from '../styles/terminal'
+import { ARROW_COLUMNS, ARROW_REACH, CELL, FLOOR_LINE, FLOOR_REACH, PET_MARGIN, ROWS, standingStyles } from '../styles/terminal'
 import { COLOURS } from '../styles/theme'
 import type { BubbleProps } from './Bubble'
+import { fitBetween } from './cuts'
 import type { PetProps } from './Pet'
-import { drawLamp, drawStandingPet, sizeOf } from './standing-pet'
+import { drawLamp, drawStandingPet, sizeOf, widthOf } from './standing-pet'
 
 export type BesideProps = {
   pet: Creature
@@ -28,17 +29,27 @@ export type BesideProps = {
  * the box, so they count as room.
  */
 export function drawBesideBox(elements: Elements['desktop'], { pet, act, bubble, floatColumns, floatRows }: BesideProps): RenderElement {
-  return drawStandingPet(elements, { pet, act, bubble, room: { columns: floatColumns, rows: floatRows + ROWS.prompt - sizeOf(pet).rows } }, CELL)
+  const { rows } = sizeOf(pet)
+  const beside = { rows: floatRows, place: standingStyles.bubbleBeside, isLevel: rows - ROWS.prompt - ROWS.hop >= ARROW_REACH }
+  return drawStandingPet(elements, { pet, act, bubble, room: { columns: floatColumns, rows: floatRows + ROWS.prompt - rows }, beside }, CELL)
 }
 
+export type Margin = { left: number; right: number }
+
+/** The free columns beside the pet in a cell of at most so many, none where they would leave no room for the pet itself. */
+export const marginIn = (pet: Creature, maxColumns: number): Margin =>
+  maxColumns < PET_MARGIN.left + sizeOf(pet).columns + PET_MARGIN.right ? { left: 0, right: 0 } : PET_MARGIN
+
 export type OnFloorProps = BesideProps & {
+  margin: Margin
   bowl: Bowl
   words: Wording
   /** The rows under the prompt's lower line, at least one. */
   footerRows: number
-  isWorking: boolean
   /** How high the window is, where that is known. */
   windowRows: number | undefined
+  /** What the terminal draws over bubbles. */
+  cuts?: readonly Cut[]
 }
 
 /**
@@ -48,62 +59,48 @@ export type OnFloorProps = BesideProps & {
  */
 export const reachOf = (floatRows: number, windowRows = 0): number => Math.max(floatRows, Math.min(ROWS.float, Math.floor(windowRows * ROWS.floatShare)))
 
-export type PlaceProps = Pick<OnFloorProps, 'pet' | 'bubble' | 'floatColumns' | 'floatRows' | 'isWorking' | 'windowRows'>
+export type PlaceProps = Pick<OnFloorProps, 'pet' | 'bubble' | 'floatColumns' | 'floatRows' | 'windowRows' | 'cuts'> & { margin?: Margin }
+
+/** 0, 1 and so on, up to `last`. */
+const upTo = (last: number): number[] => Array.from({ length: last + 1 }, (_, n) => n)
 
 export type Placed = { speech: BubbleProps; place: BoxProps }
-
-/** The rows of the pet that the frame of a bubble over its head may cover, the empty one kept for a hop not counted. The arrow may cover one more. */
-const MOST_COVERED = 1
 
 /**
  * The bubble over the pet, its arrow always in one place: the row of the top of the
  * pet that shows (or lower, where three lines would not fit over that in a full
  * room), so that the bubble grows upwards from it and stands as far from the pet
- * whatever its lines. Its frame may cover the top of the pet but not its face, the
- * arrow, drawn in two characters, one row more. Like the one beside the pet, it is
- * anchored above the prompt and all that is stacked on it, so the footer does not
- * matter: it keeps its place where there is room over what is stacked, and
- * otherwise stands right over it. It never reaches over `floatRows`, coming lower
- * where it must; where the rows do not allow the arrow in its place, or only lower
- * on the pet, it is left out before any text is.
+ * whatever its lines. It is anchored above the prompt and all that is stacked on it,
+ * so the footer does not matter, and never reaches over `floatRows`.
  *
- * Where the window is so low that words would be cut, or that its frame would
- * cover more of the pet than `MOST_COVERED` rows, it goes beside the pet, above all
- * that is stacked on the prompt and, as far as there are rows, above the lines of a
- * turn; unless that would cut words that fit whole over the head.
+ * Where not all of the text fits there, it goes beside the pet if that shows more at
+ * once, above all that is stacked on the prompt. It always has its arrow and never
+ * cuts the text: what fits in neither place is shown page by page. It keeps clear of `cuts`: where they leave no
+ * room in either place it goes as much higher as it must.
  */
-export function placeBubble({ pet, bubble, floatColumns, floatRows, isWorking, windowRows }: PlaceProps): Placed | undefined {
+export function placeBubble({ pet, bubble, floatColumns, floatRows, windowRows, cuts = [], margin = PET_MARGIN }: PlaceProps): Placed | undefined {
   if (bubble === null) return undefined
   const { columns, rows } = sizeOf(pet)
   const look = { id: bubble.id, outline: pet.palette.O }
 
-  const reach = reachOf(floatRows, windowRows)
-  // What is stacked on the prompt, which the footer does not tell of, and the rows the host leaves over it.
-  const stacked = reach - floatRows
-  const above = cutBubble(bubble.text, { columns: floatColumns, rows: Math.min(reach + ROWS.box - ROWS.floor - ROWS.prompt, floatRows) })
-  const frameRows = above ? above.lines.length + BORDERS : 0
-  // The row of the arrow is the top row of the pet that shows, under the one kept for a hop, or lower where three lines would not fit
-  // over it in a full room: the same place for every number of lines, so that the bubble grows upwards from it.
+  // What is stacked on the prompt, which the footer does not tell of.
+  const stacked = reachOf(floatRows, windowRows) - floatRows
   const arrowAt = Math.max(0, Math.min(rows - ROWS.hop - ROWS.box, ROWS.float - (BUBBLE_LINES + BORDERS + TIP_ROWS)) - stacked)
-  // The arrow takes a row of its own under the frame; where the rows do not allow it, it is left out. So it is where the bubble would
-  // have to come lower than its place: the arrow would be further down the pet, where its eyes may be, and the text keeps priority.
-  const hasTip = above !== undefined && arrowAt + frameRows + TIP_ROWS <= floatRows
-  const tipRows = hasTip ? TIP_ROWS : 0
-  // Where the window is so low that the bubble would not stand there, it comes lower, as far as it must.
-  const bottom = Math.max(0, Math.min(arrowAt + TIP_ROWS - tipRows, floatRows - frameRows - tipRows))
-  // The rows of the pet, from its top, that the frame covers: the head is this far over the anchor.
-  const covered = Math.max(0, rows - ROWS.box + ROWS.floor - stacked - (bottom + tipRows))
-  const onHead = above && {
-    speech: { ...above, ...look, ...(hasTip && { tip: columns / 2 }) },
-    place: { ...standingStyles.bubbleOverHead, bottom },
-  }
-  const isWhole = above !== undefined && !isCut(above)
-  if (onHead && isWhole && covered - ROWS.hop <= MOST_COVERED) return onHead
+  const overHead = { right: 0, columns: floatColumns, tipRows: TIP_ROWS, tipColumns: 0, most: floatRows }
+  const petRight = margin.right + columns
+  const atSide = { right: petRight, columns: floatColumns - petRight, tipRows: 0, tipColumns: ARROW_COLUMNS, most: floatRows }
+  const over = fitBetween(bubble.text, cuts, { ...overHead, bottoms: [arrowAt] })
 
-  const beside = cutBubble(bubble.text, { columns: floatColumns - columns - ARROW_COLUMNS, rows: floatRows })
-  if (beside === undefined || (onHead && isWhole && isCut(beside))) return onHead
-  const lift = isWorking ? Math.max(0, Math.min(ROWS.working, floatRows - BORDERS - beside.lines.length)) : 0
-  return { speech: { ...beside, ...look, tip: 'beside' }, place: { ...standingStyles.bubbleBeside, bottom: lift, right: columns } }
+  // The rows of the pet over what is stacked: the arrow of a bubble beside it must not point over its head.
+  const highest = rows - ROWS.box + ROWS.floor - ROWS.hop - stacked - ARROW_REACH
+  const beside = highest >= 0 || over === undefined ? fitBetween(bubble.text, cuts, { ...atSide, bottoms: upTo(Math.max(0, highest)) }) : undefined
+
+  if (isBetterBeside(over?.layout, beside?.layout) && beside) {
+    const { layout, bottom } = beside
+    return { speech: { ...layout, ...look, tip: 'beside' }, place: { ...standingStyles.bubbleBeside, bottom, right: petRight } }
+  }
+  const head = over ?? fitBetween(bubble.text, cuts, { ...overHead, bottoms: upTo(floatRows).slice(arrowAt) })
+  return head && { speech: { ...head.layout, ...look, tip: margin.right + columns / 2 }, place: { ...standingStyles.bubbleOverHead, bottom: head.bottom } }
 }
 
 /**
@@ -112,29 +109,33 @@ export function placeBubble({ pet, bubble, floatColumns, floatRows, isWorking, w
  * taller than the prompt is cut.
  */
 export function drawOnFloor(elements: Elements['terminal'], props: OnFloorProps): RenderElement {
-  const { pet, act, floatRows, bowl, words, footerRows } = props
+  const { pet, act, floatColumns, floatRows, bowl, words, footerRows, margin } = props
   const { Box, Text, Client } = elements
   const { columns, rows } = sizeOf(pet)
   const playing: PetProps = { creature: pet.id, mood: act.mood, id: act.id }
   const feet = footerRows + ROWS.floor
 
+  const cellColumns = margin.left + columns + margin.right
   const placed = placeBubble(props)
 
   return (
-    <Box {...CELL} width={columns}>
-      <Box key="bowl" {...standingStyles.bowl} bottom={footerRows - 1} width={columns}>
+    <Box {...CELL} width={cellColumns}>
+      <Box {...standingStyles.lookout}>
+        <Client key="lookout" module="./Lookout.tsx" props={{}} width={floatColumns} height={floatRows} />
+      </Box>
+      <Box key="bowl" {...standingStyles.bowl} bottom={footerRows - 1} left={margin.left} width={columns}>
         <Text dimColor={!isHungry(bowl)}>{`${pet.foodIcon} ${words.shortCount(bowl.tokens)}`}</Text>
       </Box>
       <Box key="floor" {...standingStyles.floor} bottom={footerRows}>
-        <Text color={COLOURS.floor}>{FLOOR_LINE.repeat(columns + FLOOR_REACH)}</Text>
+        <Text color={COLOURS.floor}>{FLOOR_LINE.repeat(cellColumns + FLOOR_REACH)}</Text>
       </Box>
-      <Box {...standingStyles.onFloor} bottom={feet}>
+      <Box {...standingStyles.onFloor} bottom={feet} left={margin.left}>
         <Client key="pet" module="./Pet.tsx" props={playing} width={columns} height={rows} />
       </Box>
-      {drawLamp(elements, act, { columns, bottom: feet + rows, rows: floatRows + ROWS.box + footerRows - feet - rows })}
+      {drawLamp(elements, act, { columns, left: margin.left, bottom: feet + rows, rows: floatRows + ROWS.box + footerRows - feet - rows })}
       {placed && (
         <Box {...placed.place}>
-          <Client key="bubble" module="./Bubble.tsx" props={placed.speech} width={placed.speech.width + (placed.speech.tip === 'beside' ? ARROW_COLUMNS : 0)} />
+          <Client key="bubble" module="./Bubble.tsx" props={placed.speech} width={widthOf(placed.speech)} />
         </Box>
       )}
     </Box>

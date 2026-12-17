@@ -1,7 +1,9 @@
 import { BUBBLE_COLUMNS, columnsOf, wrap } from '../text-width'
-import { BORDERS, CUT, FRAME, MIN_TEXT, SIDES, TIP_ROWS } from './styles/bubble'
+import { BORDERS, FRAME, MIN_TEXT, SIDES, TIP_ROWS } from './styles/bubble'
 
 export type BubbleLayout = { width: number; lines: string[] }
+/** A text in pages of as many lines each, shown one after another; one page wherever there is room for all of it. */
+export type PagedBubble = { width: number; pages: string[][] }
 
 /** Lays a line out for the room there is, or answers undefined where it does not fit. */
 export function layoutBubble(text: string, room: { columns: number; rows: number }): BubbleLayout | undefined {
@@ -15,29 +17,33 @@ export function layoutBubble(text: string, room: { columns: number; rows: number
   return { width: longest + SIDES, lines }
 }
 
-/** Lays a line out between two borders, without a row for an arrow, and cuts the end of the text where the rows are too few. */
-export function cutBubble(text: string, room: { columns: number; rows: number }): BubbleLayout | undefined {
-  const whole = layoutBubble(text, { columns: room.columns, rows: Infinity })
-  const most = room.rows - BORDERS
-  if (whole === undefined || most < 1) return undefined
-  const { width, lines } = whole
-  if (lines.length <= most) return whole
+/**
+ * Lays a text out between two borders, without a row for an arrow, and never cuts it: where
+ * the rows are too few its lines get longer than usual, as far as there are columns, and
+ * what still does not fit goes on further pages.
+ */
+export function pageBubble(text: string, room: { columns: number; rows: number }): PagedBubble | undefined {
+  const most = Math.floor(room.rows) - BORDERS
+  const widest = Math.floor(room.columns) - SIDES
+  if (most < 1 || widest < MIN_TEXT) return undefined
 
-  let last = lines[most - 1] ?? ''
-  while (columnsOf(`${last}${CUT}`) > width - SIDES) last = last.slice(0, -1)
-  return { width, lines: [...lines.slice(0, most - 1), `${last}${CUT}`] }
+  let columns = Math.min(BUBBLE_COLUMNS, widest)
+  let lines = wrap(text, columns)
+  while (lines.length > most && columns < widest) lines = wrap(text, ++columns)
+
+  const perPage = Math.min(most, lines.length)
+  const pages: string[][] = []
+  for (let at = 0; at < lines.length; at += perPage) {
+    const page = lines.slice(at, at + perPage)
+    // As high as the others, so that nothing moves when the page turns.
+    pages.push([...page, ...Array<string>(perPage - page.length).fill('')])
+  }
+  return { width: Math.max(MIN_TEXT, ...lines.map(columnsOf)) + SIDES, pages }
 }
 
-/** Whether the end of the text was cut. */
-export const isCut = ({ lines }: BubbleLayout): boolean => lines.at(-1)?.endsWith(CUT) === true
-
-/** As `layoutBubble`, but where the room is too small the arrow goes first, and then the end of the text. */
-export function squeezeBubble(text: string, room: { columns: number; rows: number }): (BubbleLayout & { hasTip: boolean }) | undefined {
-  const whole = layoutBubble(text, room)
-  if (whole) return { ...whole, hasTip: true }
-  const cut = cutBubble(text, room)
-  return cut && { ...cut, hasTip: false }
-}
+/** Whether a bubble goes beside the pet: only where that takes fewer pages than over its head. */
+export const isBetterBeside = (over: PagedBubble | undefined, beside: PagedBubble | undefined): beside is PagedBubble =>
+  beside !== undefined && (over === undefined || beside.pages.length < over.pages.length)
 
 /**
  * The bottom border and the arrow it runs down into, as one unbroken line:

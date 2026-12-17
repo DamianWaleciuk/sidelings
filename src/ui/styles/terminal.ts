@@ -13,8 +13,6 @@ export const ROWS = {
   box: 3,
   /** The row at the top of every pet that is kept empty for a hop, and is not the pet. */
   hop: 1,
-  /** What tells that Claude works: the line that moves and a tip under it. The terminal draws them over all that floats. */
-  working: 2,
   /** The most that floats above the prompt, what is stacked on it included, and the share of a low window it is. */
   float: 8,
   floatShare: 1 / 3,
@@ -22,6 +20,23 @@ export const ROWS = {
 
 /** The column the arrow of a bubble beside the pet takes. */
 export const ARROW_COLUMNS = 1
+/** The rows from the foot of that bubble up to its arrow, which the pet must reach to be pointed at. */
+export const ARROW_REACH = 2
+
+/** What floats beside the prompt has this many columns, however wide the window is; lines of the terminal drawn by us end left of them. */
+export const FLOAT_COLUMNS = 40
+/** The columns the terminal keeps for the prompt: with fewer left for the pet it is not drawn. */
+export const PROMPT_COLUMNS = 61
+
+/** Before a prompt, as the terminal has it. */
+export const PROMPT_SIGN = '❯ '
+/** A prompt that waits, in the terminal's own colour for prompts. */
+export const queuedStyles = {
+  row: { marginTop: 1, paddingRight: FLOAT_COLUMNS },
+  prompt: { flexDirection: 'row', flexGrow: 1, backgroundColor: 'userMessageBackground' },
+  sign: { flexShrink: 0 },
+  text: { flexShrink: 1 },
+} as const satisfies Record<string, BoxProps>
 
 /** What the four foods of the menu take side by side: no narrower for the pet's sake, so that they stay in one row. */
 export const PANE_CONTENT_COLUMNS = 66
@@ -31,22 +46,27 @@ export const PANE_GAP = 1
 /** The cell beside the prompt: one row, as the prompt cuts what is taller. */
 export const CELL = { height: 1 } as const satisfies BoxProps
 
+/** The free columns beside the pet; on the left the terminal leaves one more before the prompt's lines. With more than these five the widest pets would lose them in a window of 80 columns. */
+export const PET_MARGIN = { left: 4, right: 1 } as const
+
 const FLOATING = { position: 'absolute' } as const
 /** How far the floor reaches to the left of the pet: over the blank column before the cell, so that it is one line with the prompt's. */
 export const FLOOR_REACH = 1
 export const FLOOR_LINE = '─'
 
 export const standingStyles = {
-  bowl: { ...FLOATING, left: 0, justifyContent: 'center' },
+  bowl: { ...FLOATING, justifyContent: 'center' },
   floor: { ...FLOATING, left: -FLOOR_REACH },
-  onFloor: { ...FLOATING, left: 0 },
+  onFloor: FLOATING,
   pet: { ...FLOATING, bottom: 0, left: 0 },
   lamp: FLOATING,
   bubbleAbove: { ...FLOATING, right: 0 },
   /** Over the pet's head beside the prompt, where the host keeps its distance from all that is stacked on it. */
   bubbleOverHead: { ...FLOATING, anchor: 'above', right: 0 },
   bubbleBeside: { ...FLOATING, anchor: 'above' },
-  overPane: { ...FLOATING, right: 0 },
+  /** All the room for bubbles. */
+  lookout: { ...FLOATING, anchor: 'above', right: 0, bottom: 0 },
+  overPane: { ...FLOATING, right: PET_MARGIN.right },
 } as const satisfies Record<string, BoxProps>
 
 export const paneStyles = {

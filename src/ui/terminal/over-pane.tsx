@@ -2,7 +2,7 @@ import type { Elements, RenderElement } from 'claude-code'
 
 import type { Act, Bubble } from '../../../types'
 import type { Creature } from '../../creatures/model/creature'
-import { PANE_CONTENT_COLUMNS, PANE_GAP, paneStyles, standingStyles } from '../styles/terminal'
+import { PANE_CONTENT_COLUMNS, PANE_GAP, PET_MARGIN, paneStyles, standingStyles } from '../styles/terminal'
 import { drawStandingPet, sizeOf } from './standing-pet'
 
 export type OverPaneProps = {
@@ -24,13 +24,15 @@ export function drawOverPane(elements: Elements['terminal'], content: RenderElem
   const { Box } = elements
   const size = sizeOf(pet)
   const isCut = scroll.bodyRows < rows
-  const room = { columns: bodyColumns, rows: Math.min(rows, scroll.bodyRows) - size.rows }
+  const shownRows = Math.min(rows, scroll.bodyRows)
+  const room = { columns: bodyColumns - PET_MARGIN.right, rows: shownRows - size.rows }
+  const beside = { rows: shownRows, place: standingStyles.bubbleAbove, isLevel: true }
   return (
-    <Box {...paneStyles.pane} width={bodyColumns} minHeight={Math.min(rows, scroll.bodyRows)}>
-      <Box {...paneStyles.content} width={Math.max(Math.min(bodyColumns, PANE_CONTENT_COLUMNS), bodyColumns - size.columns - PANE_GAP)}>
+    <Box {...paneStyles.pane} width={bodyColumns} minHeight={shownRows}>
+      <Box {...paneStyles.content} width={Math.max(Math.min(bodyColumns, PANE_CONTENT_COLUMNS), bodyColumns - size.columns - PET_MARGIN.right - PANE_GAP)}>
         {content}
       </Box>
-      {drawStandingPet(elements, { pet, act, bubble, room }, {
+      {drawStandingPet(elements, { pet, act, bubble, room, beside }, {
         ...standingStyles.overPane,
         height: size.rows,
         // Where the pane is cut, at the foot of what shows and not of the whole.

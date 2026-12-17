@@ -2,26 +2,29 @@ import type { ClientModule } from 'claude-code'
 
 import { columnsOf } from '../../text-width'
 import { bottomEdge } from '../bubble-layout'
-import type { BubbleLayout } from '../bubble-layout'
-import { FRAME, SIDES } from '../styles/bubble'
+import type { PagedBubble } from '../bubble-layout'
+import { FRAME, PAGE_MS, SIDES } from '../styles/bubble'
 import { ARROW_COLUMNS, bubbleStyles } from '../styles/terminal'
 import type { UiMessage } from './messages'
 
-export type BubbleProps = BubbleLayout & {
+export type BubbleProps = PagedBubble & {
   id: number
   /**
    * Where the arrow is: so many columns from the right edge, down to the pet under
-   * the bubble; `beside`, in a column of its own on the right, to a pet there; or none.
+   * the bubble; or `beside`, in a column of its own on the right, to a pet there.
    */
-  tip?: number | 'beside'
+  tip: number | 'beside'
   /** The pet's own colour, so the two read as one drawing. */
   outline: string
 }
 
+/** The page that shows, of how many, and how long each stays. */
+type Turning = { id: number; count: number; ms: number; page: number }
+
 const { topLeft, topRight, bottomLeft, bottomRight, across, down } = FRAME
 
-/** A speech bubble above the pet or beside it; a click anywhere on it closes it. Its frame is drawn in characters, so the arrow is part of the line. */
-const SpeechBubble: ClientModule<BubbleProps> = ({ id, width, lines, tip, outline }, surface) => {
+/** A speech bubble above the pet or beside it; a click anywhere on it closes it. A text too long for the room turns its pages by itself, round and round. Its frame is drawn in characters, so the arrow is part of the line. */
+const SpeechBubble: ClientModule<BubbleProps, Turning> = ({ id, width, pages, tip, outline }, surface) => {
   const { Box, Text } = surface.elements
   const isBeside = tip === 'beside'
   const [border, arrow] = typeof tip === 'number' ? bottomEdge(width, tip) : [`${bottomLeft}${across.repeat(isBeside ? width - 1 : width - 2)}${bottomRight}`]
@@ -31,6 +34,25 @@ const SpeechBubble: ClientModule<BubbleProps> = ({ id, width, lines, tip, outlin
     const message: UiMessage = { type: 'close', id }
     if (event.type === 'down') surface.post(message)
   })
+
+  const turning = surface.state
+  if (turning === undefined) {
+    let shown = ''
+    let heldMs = 0
+    surface.every(PAGE_MS, () => {
+      const now = surface.state
+      if (now === undefined || now.count < 2) return
+      const page = `${now.id}:${now.page}`
+      heldMs = page === shown ? heldMs + PAGE_MS : PAGE_MS
+      shown = page
+      if (heldMs >= now.ms) surface.setState({ ...now, page: (now.page + 1) % now.count })
+    })
+  }
+  const count = pages.length
+  const ms = PAGE_MS * (1 + (pages[0]?.length ?? 0))
+  const isCurrent = turning?.id === id && turning.count === count && turning.ms === ms
+  if (!isCurrent) surface.setState({ id, count, ms, page: 0 })
+  const lines = pages[isCurrent ? turning.page : 0] ?? []
 
   // Hard spaces keep the conversation behind from showing through; a fill would stick out around the frame.
   return (

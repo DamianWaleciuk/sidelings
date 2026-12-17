@@ -7,8 +7,11 @@ export type Act = { mood: Mood; id: number }
 /** What the pet is saying. `id` tells one bubble from the next, so a late click closes only its own. One that `stays` waits for a click. */
 export type Bubble = { text: string; id: number; stays?: boolean }
 
+/** A part of the room for bubbles that the terminal draws over: from the right edge, and up from what is stacked on the prompt. */
+export type Cut = { right: number; columns: number; bottom: number; rows: number }
+
 declare module 'claude-code' {
   interface PluginState {
-    sidelings: { act: Act; bubble: Bubble | null; isInPane: boolean; statusRows: number; agentRows: number; beat: number }
+    sidelings: { act: Act; bubble: Bubble | null; isInPane: boolean; statusRows: number; agentRows: number; beat: number; cuts: Cut[] }
   }
 }

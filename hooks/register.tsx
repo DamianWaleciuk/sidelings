@@ -7,7 +7,8 @@ import { beatIn, followBeat } from '../src/pet/beat'
 import { currentPet, loadOwned, meetAll } from '../src/pet/collection'
 import { currentAct, goToBed, petIt, react, rest, stir, wakeUp } from '../src/pet/mood'
 import { moodAbout } from '../src/pet/nature'
-import { footerRows, isPetInPane, movePet, movePetAfterDrawing, countAgents, noteAgentRow, noteStatusLine } from '../src/pet/place'
+import { bubbleCuts, footerRows, isPetInPane, noteCuts, movePet, movePetAfterDrawing, countAgents, noteAgentRow, noteStatusLine } from '../src/pet/place'
+import { isQueued } from '../src/pet/queue'
 import { currentBubble, hush, say } from '../src/pet/speech'
 import { loadSettings, loadWords } from '../src/settings'
 import { drawPetBand } from '../src/ui/panel/band'
@@ -21,11 +22,13 @@ import { PETS_PANE, drawPetsPane } from '../src/ui/panes/pets'
 import { SETTINGS_PANE, drawSettingsPane } from '../src/ui/panes/settings'
 import { PANEL_SPACING } from '../src/ui/styles/panel'
 import { PANE_ROWS } from '../src/ui/styles/panes'
-import { drawBesideBox, drawOnFloor } from '../src/ui/terminal/beside-prompt'
+import { PROMPT_COLUMNS } from '../src/ui/styles/terminal'
+import { drawBesideBox, drawOnFloor, marginIn } from '../src/ui/terminal/beside-prompt'
 import type { BesideProps } from '../src/ui/terminal/beside-prompt'
 import { drawCardArt, drawStars, drawStats, drawStill } from '../src/ui/terminal/card-art'
 import { parseMessage } from '../src/ui/terminal/messages'
 import { drawOverPane } from '../src/ui/terminal/over-pane'
+import { drawQueued } from '../src/ui/terminal/queued'
 import { sizeOf } from '../src/ui/terminal/standing-pet'
 import type { Mood } from '../types'
 
@@ -122,6 +125,7 @@ export const register: Register = on => {
     if (message?.type === 'close') await hush($, message.id)
     if (message?.type === 'pet') await petIt($)
     if (message?.type === 'back') await react($, 'happy')
+    if (message?.type === 'cuts') await noteCuts($, message.cuts)
     return next(e)
   })
 
@@ -247,6 +251,16 @@ export const register: Register = on => {
     return next(e)
   })
 
+  // The terminal draws prompts that wait at full width, over the pet and its bubble.
+  on('ui.render', { component: 'UserMessage', surface: 'terminal' }, async ($, e, next) => {
+    const { origin, isExpanded, text } = e.props
+    if (origin.kind !== 'composer' || isExpanded) return next(e)
+    // Where there is no pet beside the prompt there is nothing to make room for.
+    if (e.viewport?.isFullscreen !== true || e.viewport.columns - PROMPT_COLUMNS < sizeOf(await currentPet($)).columns) return next(e)
+    if ((await loadSettings($)).isHidden || !(await isQueued($, e.requestId))) return next(e)
+    return drawQueued($.ui.resolve(e), text)
+  })
+
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
     const pet = await currentPet($)
     if (e.props.maxColumns < sizeOf(pet).columns || (await loadSettings($)).isHidden) return next(e)
@@ -261,6 +275,6 @@ export const register: Register = on => {
     }
     if (e.surface === 'desktop') return drawBesideBox($.ui.resolve(e), beside)
     if (e.surface !== 'terminal' || (await isPetInPane($))) return next(e)
-    return drawOnFloor($.ui.resolve(e), { ...beside, bowl: await readBowl($), words: await loadWords($), footerRows: await footerRows($), isWorking: e.props.isWorking, windowRows: e.viewport?.rows })
+    return drawOnFloor($.ui.resolve(e), { ...beside, margin: marginIn(pet, e.props.maxColumns), bowl: await readBowl($), words: await loadWords($), footerRows: await footerRows($), windowRows: e.viewport?.rows, cuts: await bubbleCuts($) })
   })
 }

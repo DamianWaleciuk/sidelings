@@ -1,6 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Timer } from 'claude-code'
 
+import type { Cut } from '../../types'
 import { AGENT_RECHECK_MS, agentRowsOf } from './agent-rows'
 
 const isInPane = atom({ plugin: 'sidelings', key: 'isInPane' } as const, false as boolean)
@@ -22,6 +23,17 @@ export async function movePetAfterDrawing($: EngineInterface, toPane: boolean): 
 const statusRows = atom({ plugin: 'sidelings', key: 'statusRows' } as const, 0 as number)
 
 const agentRows = atom({ plugin: 'sidelings', key: 'agentRows' } as const, 0 as number)
+
+/** What the terminal draws over the room for bubbles, as the drawing last told. */
+const cuts = atom({ plugin: 'sidelings', key: 'cuts' } as const, [] as Cut[])
+
+export async function bubbleCuts($: EngineInterface): Promise<Cut[]> {
+  return read($, cuts)
+}
+
+export async function noteCuts($: EngineInterface, now: Cut[]): Promise<void> {
+  await update($, cuts, () => now)
+}
 
 let recheck: Timer | undefined
 

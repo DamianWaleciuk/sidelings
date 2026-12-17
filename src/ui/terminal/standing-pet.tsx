@@ -4,10 +4,10 @@ import type { Act, Bubble } from '../../../types'
 import type { Creature } from '../../creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH } from '../../creatures/model/paint'
 import { LAMPS, LAMP_PALETTE } from '../../pet/lamp'
-import { squeezeBubble } from '../bubble-layout'
+import { isBetterBeside, pageBubble } from '../bubble-layout'
 import { drawGrid } from '../grid'
 import { BORDERS, TIP_ROWS } from '../styles/bubble'
-import { ROWS, standingStyles } from '../styles/terminal'
+import { ARROW_COLUMNS, ROWS, standingStyles } from '../styles/terminal'
 import type { BubbleProps } from './Bubble'
 import type { PetProps } from './Pet'
 
@@ -20,31 +20,50 @@ export type StandingPet = {
   bubble: Bubble | null
   /** What there is for the bubble or the lamp, above the pet. */
   room: { columns: number; rows: number }
+  /** What there is for a bubble beside the pet, where it would stand, and whether its arrow would point at the pet there. */
+  beside: { rows: number; place: BoxProps; isLevel: boolean }
 }
 
 /** The lamp at bedtime, over a pet this wide whose head is at `bottom`, where there are rows for it. */
-export function drawLamp(elements: Elements['terminal'] | Elements['desktop'], act: Act, { columns, bottom, rows }: { columns: number; bottom: number; rows: number }): RenderElement | undefined {
+export function drawLamp(elements: Elements['terminal'] | Elements['desktop'], act: Act, { columns, left = 0, bottom, rows }: { columns: number; left?: number; bottom: number; rows: number }): RenderElement | undefined {
   const lamp = LAMPS[act.mood]
   if (lamp === undefined || lamp.length / CELL_HEIGHT > rows) return undefined
   const { Box } = elements
   return (
-    <Box {...standingStyles.lamp} bottom={bottom} left={(columns - (lamp[0]?.length ?? 0) / CELL_WIDTH) / 2}>
+    <Box {...standingStyles.lamp} bottom={bottom} left={left + (columns - (lamp[0]?.length ?? 0) / CELL_WIDTH) / 2}>
       {drawGrid(elements, lamp, LAMP_PALETTE)}
     </Box>
   )
 }
 
+/** How wide a bubble is, with the column of its arrow. */
+export const widthOf = ({ width, tip }: BubbleProps): number => width + (tip === 'beside' ? ARROW_COLUMNS : 0)
+
+/**
+ * The bubble over the pet, coming down over the empty row kept for a hop where the rows
+ * are few, or beside it where that shows more of the text at once.
+ */
+export function placeAround({ pet, bubble, room, beside }: Omit<StandingPet, 'act'>): { speech: BubbleProps; place: BoxProps } | undefined {
+  if (bubble === null) return undefined
+  const { columns, rows } = sizeOf(pet)
+  const look = { id: bubble.id, outline: pet.palette.O }
+
+  const over = pageBubble(bubble.text, { columns: room.columns, rows: room.rows + ROWS.hop - TIP_ROWS })
+  const next = beside.isLevel || over === undefined ? pageBubble(bubble.text, { columns: room.columns - columns - ARROW_COLUMNS, rows: beside.rows }) : undefined
+  if (isBetterBeside(over, next)) return { speech: { ...next, ...look, tip: 'beside' }, place: { ...beside.place, bottom: 0, right: columns } }
+
+  if (over === undefined) return undefined
+  const lowered = Math.max(0, (over.pages[0]?.length ?? 0) + BORDERS + TIP_ROWS - room.rows)
+  return { speech: { ...over, ...look, tip: columns / 2 }, place: { ...standingStyles.bubbleAbove, bottom: rows - lowered } }
+}
+
 /** The pet at the foot of a box, with its lamp or bubble above it, all floating up from there. */
-export function drawStandingPet(elements: Elements['terminal'] | Elements['desktop'], { pet, act, bubble, room }: StandingPet, box: BoxProps): RenderElement {
+export function drawStandingPet(elements: Elements['terminal'] | Elements['desktop'], { pet, act, bubble, room, beside }: StandingPet, box: BoxProps): RenderElement {
   const { Box, Client } = elements
   const { columns, rows } = sizeOf(pet)
   const playing: PetProps = { creature: pet.id, mood: act.mood, id: act.id }
 
-  // Where the rows above are too few the bubble comes down: over the empty row kept for a hop, then over the top of the pet.
-  const layout = bubble === null ? undefined : squeezeBubble(bubble.text, { columns: room.columns, rows: room.rows + rows - ROWS.prompt })
-  const lowered = layout === undefined ? 0 : Math.max(0, layout.lines.length + BORDERS + (layout.hasTip ? TIP_ROWS : 0) - room.rows)
-  const speech: BubbleProps | undefined =
-    bubble !== null && layout !== undefined ? { width: layout.width, lines: layout.lines, id: bubble.id, ...(layout.hasTip && { tip: columns / 2 }), outline: pet.palette.O } : undefined
+  const placed = placeAround({ pet, bubble, room, beside })
 
   return (
     <Box width={columns} {...box}>
@@ -52,9 +71,9 @@ export function drawStandingPet(elements: Elements['terminal'] | Elements['deskt
         <Client key="pet" module="./Pet.tsx" props={playing} width={columns} height={rows} />
       </Box>
       {drawLamp(elements, act, { columns, bottom: rows, rows: room.rows })}
-      {speech && (
-        <Box {...standingStyles.bubbleAbove} bottom={rows - lowered}>
-          <Client key="bubble" module="./Bubble.tsx" props={speech} width={speech.width} />
+      {placed && (
+        <Box {...placed.place}>
+          <Client key="bubble" module="./Bubble.tsx" props={placed.speech} width={widthOf(placed.speech)} />
         </Box>
       )}
     </Box>

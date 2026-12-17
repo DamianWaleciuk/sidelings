@@ -6,8 +6,8 @@ export const SIDES = 4
 export const BORDERS = 2
 /** The tip of the arrow under the bubble. */
 export const TIP_ROWS = 1
-/** Where the end of the text was cut. */
-export const CUT = '…'
+/** How long a page of a text too long for the room stays: a second to find it, and one for each of its lines. */
+export const PAGE_MS = 1_000
 
 /** The round frame in characters. */
 export const FRAME = { topLeft: '╭', topRight: '╮', bottomLeft: '╰', bottomRight: '╯', across: '─', down: '│' } as const
