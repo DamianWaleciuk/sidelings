@@ -7,6 +7,7 @@ import goose from './goose'
 import grumpyCat from './grumpy-cat'
 import hedgehog from './hedgehog'
 import opossum from './opossum'
+import penguin from './penguin'
 import prairieDog from './prairie-dog'
 import rabbit from './rabbit'
 import raccoon from './raccoon'
@@ -23,6 +24,7 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   'grumpy-cat': grumpyCat,
   hedgehog,
   opossum,
+  penguin,
   'prairie-dog': prairieDog,
   rabbit,
   raccoon,
