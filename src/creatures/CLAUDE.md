@@ -11,15 +11,16 @@ The types and `tests/creatures.test.ts` refuse a creature without these.
 | --- | --- | --- |
 | It gets bored (`-_-`) | `mouthRow` | flat and sideways eyes, a flat mouth, a yawn |
 | It has four idle acts | `signature`: an act no other creature has | `breathe`, `look` and `stretch`, and the order and pauses, which change |
+| It has one big scene | `special.ts`: a wind-up, the one big thing only it does, such as breathing fire, and a settling down, in 3 to 5 seconds | its frames; it plays now and then while idling and working, after a long turn and for `/sidelings special` |
 | It gets about the panel in its own way | `gait` | strides both ways, eyes on where it goes |
 | It has its own food | `menu.ts`: four dishes of 12 by 12 dots, from a bite to a feast, that look like no other creature's, in shape and not just in colour; `foodIcon`: one emoji of it that no other creature has | the menu and the button that feeds; the portions in tokens are the same for all (`src/food/foods.ts`) |
 | It is called something | `about.ts`: name (16 columns at most, and no other creature's in any language, as `/sidelings pets <name>` picks by it), character in a sentence or two, hobby and dishes, in all seven languages | its card, the menu and what the model is told (the English ones) |
-| It has something to say | `lines.ts`: 24 lines, six of them for an empty bowl, only this animal would say, in all seven languages, at most 60 columns each (a Japanese letter takes two). Jokes are retold and not translated word by word, and assume no gender of the reader | nothing more |
+| It has something to say | `lines.ts`: 24 lines, six of them for an empty bowl, only this animal would say, in all seven languages, at most 60 columns each (a Japanese letter takes two). Jokes are retold and not translated word by word, and assume no gender of the reader but in the three forms `{he|she|no gender}` | nothing more |
 | It has a personality of its own | `personality.ts`: how it talks in English, with jokes about the work; no two creatures share one | these lines are said beside its own ones, in English only |
 | It speaks in its own form | `manner` in `index.ts`: one or two English sentences, at most 200 characters, on the form of its speech and not its subject ("Every line you say is a question."); the rabbit and the cat have none | a line in what the model is told, before its rules |
 | It eats when fed | nothing more: `mouthRow` again | chewing |
 | It is more or less rare | `rarity`: 1 to 5 stars | the stars on its card and in the gallery; later, how likely it is to hatch |
-| It is somebody | `nature`: six stats from 0 to 100 percent, a topic it likes and one it dislikes, a favourite dish | what it says and how it behaves, see below |
+| It is somebody | `nature`: six stats from 0 to 100 percent, out of the points its stars give, a topic it likes and one it dislikes, a favourite dish | what it says and how it behaves, see below |
 
 Every creature gets a GIF of all it does by itself, from `npm run preview`: never make one by hand. It is for people. To check a drawing read `.preview/<id>.png`, or `<id>-food.png` for the menu, and only when the drawing changed.
 
@@ -39,7 +40,9 @@ The personality is how it talks, the nature how it behaves; both belong to the c
 - A liked topic makes it happy and a disliked one grumpy, at no cost in tokens.
 - The hobby, the favourite dish, the `likes` and the `dislikes` each come up in one of five remarks of its own words, by chance (`tasteOf`). So the character tells how it is and names no chore or thing, or every remark is about that. The same goes for `manner`: the form alone, without the props of its jokes. Write the hobby to follow "Your hobby is", without a full stop.
 - After its favourite dish it is happy for a while longer.
-- Spread the points: a creature that is high in everything is nobody.
+- Spread the points of its stars, to the last one (`POOL` in `model/nature.ts`): 240, 270, 300, 330 or 360 of 600. On top come 40 more, the same for all, as a `bonus` in the one or two stats that make it who it is. `stats` are what shows, with the bonus in them.
+- Only those one or two go over 75, and every creature has a weak side, a stat of 15 at most, five stars or not. Any two creatures are at least 80 points apart, all stats together. `tests/nature.test.tsx` refuses the rest.
+- Points are how strongly a trait shows, not how good it is. See that each fits the character: 80 in `motivation` pushes people on, 80 in `roastMaster` is without mercy.
 - Speed, pauses and chances follow every percent; what it says changes with each fifth of the scale (0, 20, 40, 60, 80), and the middle one says nothing.
 
 `signature` is what tells creatures apart: make it something only this animal would do.
@@ -52,7 +55,7 @@ The personality is how it talks, the nature how it behaves; both belong to the c
 - Odd grammar sounds like the animal, never like a foreigner: broken verbs (German "du nix") mock people and not the pet.
 - A joke on a word works only where programmers of that language use the word: find another one there, do not translate it.
 - Read each language as a native who never saw the English: idioms, and second meanings of words such as tail or stroke, above all in the lines about petting. A plural that counts the reader in can give away a gender too.
-- End no line with the character `…`: the bubble takes it for text that was cut. Write three dots.
+- End no line with the character `…`: it reads as text that was cut. Write three dots.
 
 ## Drawing
 
@@ -66,6 +69,7 @@ A recipe is the LEFT HALF of the sitting pose, where the eyes and the mouth are,
 - `mouthRow` is right under the nose, which closes the open mouth at the top. Give `M` the colour of the nose: they share a character.
 - The rows of `signature` are left halves on both sides, `right` ones too.
 - A creature seen from the side, such as the snail, has a `faceWidth`: its drawings are whole then, 20, 24 or 28 dots wide, and it faces left, towards the prompt. Only its eyes and mouth are mirrored, within the first `faceWidth` columns, and to go right it is turned round. `right` rows and `step` are not for it.
+- A scene (`special.ts`) is made of steps: the creature in a pose, moved by `x` dots (even) and `lift` (best by 4), with props from `props` behind or over it, at dots of the whole frame, the four rows of the hop included. It must not need more room than that frame, so the creature moves aside, sinks or is gone (`isGone`). In a prop `.` lets through and a blank wipes out. Its `palette` holds only keys the creature does not use. Place props on whole characters (even `x`, `y` by 4) where their colour matters.
 - `squashRow` is left out to breathe and repeated to stretch, so pick a row of plain sides. What is above it moves down a row then, into other characters: see that no teeth or bib swallow the mouth.
 - Outlines read better than filled shapes; one solid spot of a second colour, such as teeth, a bill or a tail, tells the animal at once. Join every part to the next: loose pieces do not read.
 - The first drawing mostly looks like something else. Say what a stranger would see, beside the other creatures, and change the one thing that misleads.
@@ -73,7 +77,7 @@ A recipe is the LEFT HALF of the sitting pose, where the eyes and the mouth are,
 
 ## Where in `model/`
 
-`recipe.ts` builds the frames, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (`hop`; `walk`, which needs the rows of a raised paw in `step`; `float`, slowly up and down without a squat; `slither`, in and out along the ground, which it never leaves), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
+`recipe.ts` builds the frames, `scene.ts` lays the props of the special scene, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (`hop`; `walk`, which needs the rows of a raised paw in `step`; `float`, slowly up and down without a squat; `slither`, in and out along the ground, which it never leaves), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
 
 ## Committing
 
