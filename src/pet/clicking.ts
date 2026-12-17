@@ -63,8 +63,7 @@ export async function bury($: EngineInterface): Promise<void> {
 }
 
 async function riseFrom($: EngineInterface, standing: Playing, dead: string): Promise<void> {
-  // The next try, should one of these reads fail: else it would stay there for good. Coming out or leaving takes its place.
-  waitToRise($)
+  // Should one of these reads fail, `playFor` tries again.
   const ms = await lengthOf($, 'risen')
   const isComing = (await isAround($)) && (await currentPet($)).id === dead
   // It may have been put to bed, or another chosen, meanwhile.

@@ -603,10 +603,61 @@ for (const mood of ['grave', 'hurt', 'petted'] as const) {
     await shown()
     await clock.advance(1)
     expect(act()).toEqual({ mood: 'idle', id: 8 })
-    await clock.advance(BORED)
-    expect(act().mood).toBe('bored')
   })
 }
+
+/** Draws the pet while its bowl is read for longer than it takes a timer to end. */
+async function drawSlowly({ clock, holdStore, shown }: ReturnType<typeof start>, ms: number): Promise<void> {
+  const letGo = holdStore('bowl')
+  const drawn = shown()
+  await clock.settle()
+  await clock.advance(ms)
+  letGo()
+  await drawn
+  await clock.settle()
+}
+
+for (const mood of ['grave', 'hurt', 'risen'] as const) {
+  test(`what a reload left ${mood} is over too where its time ends in the middle of a drawing`, async (...args) => {
+    const pet = start(args)
+    pet.leaveDoing(mood)
+    await drawSlowly(pet, 5)
+    await pet.clock.advance(2_000)
+    expect(pet.act().mood).toBe('idle')
+    await pet.greet()
+    expect(pet.said()).toBeDefined()
+  })
+}
+
+for (const isLost of [false, true]) {
+  test(`a bubble ${isLost ? 'that a reload left ' : ''}whose time ends in the middle of a drawing closes after it`, async (...args) => {
+    const pet = start(args)
+    if (isLost) pet.leaveOver(WRITTEN_MS - 3, false)
+    else {
+      await pet.greet()
+      await pet.clock.advance(WRITTEN_MS - 3)
+    }
+    expect(pet.said()).toBeDefined()
+    await drawSlowly(pet, 5)
+    await pet.clock.advance(2_000)
+    expect(pet.said()).toBeUndefined()
+  })
+}
+
+test('after a reload Claude may be at work, so the pet is not bored until a turn has ended', async (...args) => {
+  const { clock, leaveDoing, shown, fail, stopTurn, act, musings } = start(args)
+  leaveDoing('hurt')
+  await shown()
+  for (let count = 0; count < MANY / 2; count += 1) {
+    await fail()
+    await clock.advance(BORED)
+    expect(act().mood).toBe('idle')
+  }
+  expect(musings()).toHaveLength(0)
+  await stopTurn()
+  await clock.advance(BORED)
+  expect(act().mood).toBe('bored')
+})
 
 test('what has just begun is not taken for what a reload left', async (...args) => {
   const { clock, leaveDoing, shown, click, act } = start(args)

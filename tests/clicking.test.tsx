@@ -589,6 +589,19 @@ test('what happens in the very moment the pet is back neither swallows its line 
   expect(RISEN).toContain(said())
 })
 
+for (const mood of ['hurt', 'risen'] as const) {
+  for (const skip of [0, 1, 2, 3]) {
+    test(`with a store that fails at read ${skip + 1} of the settings as ${mood} ends, the pet idles a little later`, async ($, on) => {
+      const { run, clock, act, failRead } = watch($, on)
+      await run(mood)
+      failRead('settings', skip)
+      await clock.advance(lengthOf(dragon.animations[mood]))
+      await clock.advance(2_000)
+      expect(act().mood).toBe('idle')
+    })
+  }
+}
+
 test('with a store that fails as the pet is back it is in no grave', async ($, on) => {
   const { run, clock, act, click, failRead } = watch($, on)
   await run('risen')

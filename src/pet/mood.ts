@@ -16,6 +16,8 @@ const NAP_AFTER_MS = 2 * 60_000
 const LONG_TURN_MS = 60_000
 /** How long the lamp is lit, and then dark, on the way to bed. */
 const LAMP_MS = 1_800
+/** What failed is tried again after this long: the store may fail, and the engine refuses what a timer set while drawing writes before that drawing is done. */
+const AGAIN_MS = 1_000
 
 /**
  * What the pet is at: `rest` gives way to anything, `reaction` is let to its end by
@@ -30,8 +32,8 @@ const BEFORE: Playing = { kind: 'rest' }
 let playing = BEFORE
 /** What comes after it. */
 let settling: Timer | undefined
-/** Whether a turn is going on: then time tells nothing about the person. */
-let isTurnOn = false
+/** Whether a turn is going on: then time tells nothing about the person. Not known until the first mood is shown or a turn is heard of. */
+let isTurnOn: boolean | undefined
 
 /** What the pet is doing; read while drawing, it redraws on a change. What a reload left without its timer, such as a grave, is over: the pet rests. */
 export async function currentAct($: EngineInterface): Promise<Act> {
@@ -56,18 +58,30 @@ export const isInGrave = (): boolean => playing.kind === 'grave'
 
 /** Shows a mood, unless something else has begun since `mine`. */
 export async function show($: EngineInterface, mine: Playing, mood: Mood, hasBurst = false): Promise<void> {
-  await changeAct($, now => {
+  await orRest($, mine, changeAct($, now => {
+    // Something shown before this code was loaded: that may have been in the middle of a turn, so only the next one tells.
+    isTurnOn ??= now.id > 0
     if (!isPlaying(mine) || (mood === 'bed' && now.mood === 'bed')) return now
     return { mood, id: now.id + 1, ...(hasBurst && { hasBurst }) }
-  })
+  }))
 }
 
-/** Has `next` come in `ms`, in place of what was to come, unless something else begins before. One that fails, as the store may, is let go. */
+/** Waits for a step of what has begun. Where it fails the pet rests a little later, as nothing else would end what is drawn. */
+async function orRest<T>($: EngineInterface, mine: Playing, step: Promise<T>): Promise<T> {
+  try {
+    return await step
+  } catch (error) {
+    playFor($, mine, AGAIN_MS, () => rest($))
+    throw error
+  }
+}
+
+/** Has `next` come in `ms`, in place of what was to come, unless something else begins before. One that fails before it has begun anything is tried again. */
 export function playFor($: EngineInterface, mine: Playing, ms: number, next: () => Promise<void>): void {
   if (!isPlaying(mine)) return
   settling?.cancel()
   settling = $.clock.after(ms, () => {
-    if (isPlaying(mine)) next().catch(() => undefined)
+    if (isPlaying(mine)) next().catch(() => playFor($, mine, AGAIN_MS, next))
   })
 }
 
@@ -89,7 +103,7 @@ async function getBored($: EngineInterface): Promise<void> {
 /** Back to idling, whatever it was at, and to boredom and a nap when nothing happens for a while and Claude is not at work; in bed, it stays there. */
 export async function rest($: EngineInterface): Promise<void> {
   const mine = begin('rest')
-  if ((await loadSettings($)).isAsleep) return show($, mine, 'bed')
+  if ((await orRest($, mine, loadSettings($))).isAsleep) return show($, mine, 'bed')
   await show($, mine, 'idle')
   if (!isTurnOn) playFor($, mine, BORED_AFTER_MS, () => getBored($))
 }
@@ -128,7 +142,7 @@ export async function react($: EngineInterface, mood: Mood, { then, hasBurst }: 
   const mine = begin('reaction')
   if (hasBurst) holdTongue($, ms)
   // It has no mind to talk, and a bubble would hide what was done to it.
-  if (mood === 'hurt') await clamUp($, ms)
+  if (mood === 'hurt') await orRest($, mine, clamUp($, ms))
   await show($, mine, mood, hasBurst)
   playFor($, mine, ms, () => (then === undefined ? rest($) : react($, then)))
 }
@@ -150,7 +164,7 @@ export async function goToBed($: EngineInterface): Promise<void> {
   if ((await loadSettings($)).isAsleep) return leaveGrave($)
   await saveSettings($, { isAsleep: true })
   const mine = begin('rest')
-  await forgetWords($)
+  await orRest($, mine, forgetWords($))
   await show($, mine, 'bedtime')
   playFor($, mine, LAMP_MS, () => lightsOut($))
 }

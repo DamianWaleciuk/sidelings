@@ -74,10 +74,10 @@ let breath: Timer | undefined
 /** Whether the time of a bubble is over, even if it was never closed: a reload of the code leaves it in the state and takes its timer. */
 const isOver = ({ id, stays }: Bubble, now: number): boolean => stays !== true && now - id >= BUBBLE_MS
 
-/** Closes the bubble of that id in `ms`. A timer for an older one does no harm, as it closes only its own. */
+/** Closes the bubble of that id in `ms`, or a little later where that is refused, as in the middle of a drawing. A timer for an older one does no harm, as it closes only its own. */
 function closeIn($: EngineInterface, id: number, ms: number): void {
   timed = id
-  $.clock.after(ms, () => void hush($, id))
+  $.clock.after(ms, () => void hush($, id).catch(() => closeIn($, id, BREATH_MS)))
 }
 
 /**
