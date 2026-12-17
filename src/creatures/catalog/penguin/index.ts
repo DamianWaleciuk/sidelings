@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** Flippers straight out to the sides, the body drawn in between them. */
 const FLIPPERS_OUT: HalfRows = {
@@ -107,6 +108,7 @@ export default createCreature({
     { left: BOWING, right: BOWING, eyes: 'closed', ms: 1200 },
     { left: FLIPPERS_OUT, right: FLIPPERS_OUT, ms: 260 },
   ],
+  special: SPECIAL,
   squashRow: 16,
   twitch: { 0: 'Y.....OOOO', 1: '.YYYYY....', 2: 'YYYYYY....', 3: '..........' },
   sad: DROOPING,

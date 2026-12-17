@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** All its teeth, in the lower half of its face. */
 const TEETH: HalfRows = {
@@ -117,6 +118,7 @@ export default createCreature({
     { left: TEETH, right: PAW_DOWN, eyes: 'right', ms: 260 },
     { eyes: 'closed', ms: 900 },
   ],
+  special: SPECIAL,
   squashRow: 12,
   // An ear folds down.
   twitch: EAR_DOWN,

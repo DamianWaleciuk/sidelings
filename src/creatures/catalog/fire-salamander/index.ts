@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** The end of its tail swings out from under it and up. */
 const TAIL_UP: HalfRows = {
@@ -167,6 +168,7 @@ export default createCreature({
     { left: SIP, right: SIP_RIGHT, eyes: 'closed', ms: 700 },
     { left: BLAZE, right: BLAZE_RIGHT, eyes: 'smiling', ms: 900 },
   ],
+  special: SPECIAL,
   squashRow: 10,
   twitch: TAIL_UP,
   // The face hangs, and the corners of the mouth with it.

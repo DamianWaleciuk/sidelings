@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** Its curled tail beside the body, curling in, and its tongue out. */
 const TAIL_IN: HalfRows = {
@@ -110,6 +111,7 @@ export default createCreature({
     { left: TONGUE, right: TAIL_OUT, eyes: 'smiling', ms: 200 },
     { left: TONGUE, right: TAIL_IN, eyes: 'smiling', ms: 600 },
   ],
+  special: SPECIAL,
   squashRow: 17,
   twitch: EAR_DOWN,
   sad: { ...EAR_DOWN, 12: 'WWW.....WW.M', 13: 'WWWW....WWM.', 14: '.WWW....WW..' },

@@ -144,7 +144,9 @@ function preview(id: string, creature: Creature): string[] {
   writeFileSync(join(PREVIEW_DIR, `${id}-food.png`), drawMenu(creature.menu))
 
   console.log(`.preview/${id}.png, ${id}.gif, ${id}-food.png`)
-  for (const clash of clashesIn(shown)) console.log(`colour clash, ${clash}`)
+  // In the special scene props cover the pet on purpose, and work has that scene in it.
+  const { special: _scene, work: _work, ...plain } = shown
+  for (const clash of clashesIn(plain)) console.log(`colour clash, ${clash}`)
   return Object.keys(shown)
 }
 

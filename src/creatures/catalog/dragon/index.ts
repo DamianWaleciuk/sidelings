@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** Its tail comes round where the wing was, spiked down its back and with a point like an arrow's. */
 const TAIL_UP: HalfRows = {
@@ -141,6 +142,7 @@ export default createCreature({
     { left: DRIFT, right: DRIFT, ms: 500 },
     { left: DRIFT, right: DRIFT, eyes: 'boredLeft', ms: 700 },
   ],
+  special: SPECIAL,
   squashRow: 15,
   twitch: TAIL_UP,
   // The horns hang, the wings trail and the chin is on the belly.

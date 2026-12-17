@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** Going in: the stalks are short already. */
 const DRAWING_IN: HalfRows = {
@@ -113,6 +114,7 @@ export default createCreature({
     { left: DRAWING_IN, eyes: 'closed', ms: 420 },
     { ms: 500 },
   ],
+  special: SPECIAL,
   squashRow: 17,
   twitch: {
     0: '.......OO........SSSSSS.....',

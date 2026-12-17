@@ -13,6 +13,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 export default createCreature({
   id: '${id}',
@@ -63,6 +64,7 @@ export default createCreature({
     { eyes: 'left', ms: 400 },
     { eyes: 'closed', left: { 8: '..O.PP.P.N' }, ms: 600 },
   ],
+  special: SPECIAL,
   squashRow: 12,
 })
 `
@@ -88,6 +90,25 @@ const starterMenu = () => `import type { Menu } from '../../model/creature'
 /** From a bite to a feast. Draw what only this creature eats, and name it. */
 export const MENU: Menu = [
 ${[dish('bite', 4), dish('snack', 7), dish('meal', 9), dish('feast', 12)].join('')}]
+`
+
+const starterSpecial = () => `import type { Special } from '../../model/scene'
+
+const props = {
+  star: ['..S..', '.SSS.', 'SSSSS', '.SSS.', '..S..'],
+} satisfies Special['props']
+
+/** TODO: the one big thing only this creature does. It winds up, does it and settles, in 3 to 5 seconds. */
+export const SPECIAL: Special = {
+  palette: { S: '#ffd24a' },
+  props,
+  steps: [
+    { eyes: 'left', ms: 500 },
+    { eyes: 'closed', lift: -4, ms: 300 },
+    { eyes: 'smiling', lift: 4, over: [['star', 0, 0], ['star', 15, 0]], ms: 900 },
+    { eyes: 'smiling', mouth: 'open', ms: 1300 },
+  ],
+}
 `
 
 const todo = (occasion: string, count: number) =>
@@ -125,10 +146,11 @@ if (id !== undefined) {
   if (existsSync(folder)) throw new Error(`${folder} is there already`)
   mkdirSync(folder)
   writeFileSync(join(folder, 'index.ts'), starter(id))
+  writeFileSync(join(folder, 'special.ts'), starterSpecial())
   writeFileSync(join(folder, 'menu.ts'), starterMenu())
   writeFileSync(join(folder, 'lines.ts'), starterLines())
   writeFileSync(join(folder, 'about.ts'), starterAbout())
   writeFileSync(join(folder, 'personality.ts'), starterPersonality())
 }
 writeRegistry()
-console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts, its food in menu.ts and its words in about.ts, lines.ts and personality.ts, then: npm run preview -- ${id}`)
+console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts, its special scene in special.ts, its food in menu.ts and its words in about.ts, lines.ts and personality.ts, then: npm run preview -- ${id}`)

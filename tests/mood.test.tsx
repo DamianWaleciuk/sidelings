@@ -52,6 +52,24 @@ test('a failed tool makes the rabbit sad, then it settles', async ($, on) => {
   await ui.unmount()
 })
 
+test('however long Claude works, the pet is not bored and says nothing about a person who does nothing', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  on('turn.start', (_, e) => ({ turnId: e.turnId }))
+  on('turn.complete', (_, e) => ({ text: e.answer }))
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  await $.turn.start({ text: 'build it', turnId: 'turn' })
+  await clock.advance(10 * 60_000)
+  expect(await shown(ui)).toBe(frame('idle', 0))
+  expect(await ui.find({ key: 'bubble' })).toBeUndefined()
+
+  // Stopped by the person, so nothing is celebrated, and from then on time counts again.
+  await $.turn.complete({ answer: '', durationMs: 1_000, isAborted: true, turnId: 'turn', reason: 'aborted' })
+  await clock.advance(60_000)
+  expect(await shown(ui)).toBe(frame('bored', 0))
+  await ui.unmount()
+})
+
 test('with nobody looking the rabbit is bored, and glad when the person is back after a while', async ($, on) => {
   const clock = mock.clock(on)
   mock.store(on)

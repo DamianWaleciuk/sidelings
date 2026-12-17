@@ -1,0 +1,61 @@
+import type { Special } from '../../model/scene'
+
+const props = {
+  cobra: [
+    '..VVVV....',
+    '.VVVVVV...',
+    'VV VV VV..',
+    'VV VV VV..',
+    'VV.YY.VV..',
+    'VVVYYVVV..',
+    '.VVYYVV...',
+    '..VYYV....',
+    '...VVV....',
+    '...VVV....',
+    '..VVV.....',
+    '..VVV.....',
+    '.VVVVVVVV.',
+    'VVVVVVVVVV',
+    'VVVVVVVVVV',
+    '.VVVVVVVV.',
+  ],
+  strike: [
+    '.....VVVVV....',
+    '....VVVV VVV..',
+    '...VVVVVVVVVVV',
+    '...VVV.VRRRRRR',
+    '...VV..VRR.W.W',
+    '..VVV..VVVVV..',
+    '..VVV..VVVVVV.',
+    '..VVV.........',
+    '..VVV.........',
+    '.VVVVVVVV.....',
+    'VVVVVVVVVV....',
+    'VVVVVVVVVV....',
+    '.VVVVVVVV.....',
+  ],
+  claws: ['F....F....F.', 'FF...FF...FF', '.FF...FF...F', '..FF...FF...', '..FF...FF...', '...FF...FF..', '....F....F..'],
+  hit: ['.F...F...F.', '..F..F..F..', '...........', 'FFF.....FFF', '...........', '..F..F..F..', '.F...F...F.'],
+  noodle: ['.VVVVVVVVVVVVVVVV.', 'VVVVVVVVVVVVVVVVVV', 'VV..............VV', 'VV..............VV', 'VVVV............VV', 'V VV............V.', '.RR...............'],
+  tail: ['VV', 'VV', '.V', 'VV', 'V.'],
+} satisfies Special['props']
+
+/** Meets a cobra and is bitten, which it does not mind. Then it has lunch. */
+export const SPECIAL: Special = {
+  palette: { V: '#6fb84a', Y: '#e6d36a', R: '#ff5d6c' },
+  props,
+  steps: [
+    { eyes: 'left', x: 8, over: [['cobra', 0, 4]], ms: 450 },
+    { eyes: 'left', x: 8, over: [['cobra', 2, 4]], ms: 250 },
+    { eyes: 'closed', x: 10, over: [['strike', 0, 6]], ms: 260 },
+    { eyes: 'boredLeft', x: 8, over: [['cobra', 0, 4]], ms: 650 },
+    { eyes: 'open', mouth: 'open', x: 4, over: [['cobra', 0, 4], ['claws', 0, 5]], ms: 160 },
+    { eyes: 'open', mouth: 'open', x: 2, lift: 4, over: [['claws', 1, 8, 'flip'], ['hit', 0, 4]], ms: 160 },
+    { eyes: 'closed', over: [['hit', 0, 10], ['hit', 17, 4]], ms: 200 },
+    { eyes: 'left', over: [['noodle', 5, 12]], ms: 600 },
+    { eyes: 'smiling', mouth: 'open', over: [['tail', 13, 15]], ms: 200 },
+    { eyes: 'smiling', mouth: 'flat', over: [['tail', 13, 15, 'flip']], ms: 200 },
+    { eyes: 'smiling', mouth: 'open', over: [['tail', 13, 16]], ms: 200 },
+    { eyes: 'smiling', mouth: 'flat', ms: 700 },
+  ],
+}

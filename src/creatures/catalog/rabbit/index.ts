@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** An ear hanging down beside the face. */
 const EAR_DOWN: HalfRows = {
@@ -105,6 +106,7 @@ export default createCreature({
     { left: PAW_LOW, eyes: 'closed', ms: 260 },
     { left: EAR_DOWN, ms: 400 },
   ],
+  special: SPECIAL,
   squashRow: 20,
   twitch: {
     0: '..........',

@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** Wings up beside the neck, the bill wide open and a tongue in it. */
 const WINGS_UP: HalfRows = {
@@ -110,6 +111,7 @@ export default createCreature({
     { left: WINGS_HALF, right: WINGS_HALF, ms: 160 },
     { left: WINGS_UP, right: WINGS_UP, ms: 900 },
   ],
+  special: SPECIAL,
   squashRow: 12,
   twitch: { 0: '....OO..OOOO' },
   sad: DROOPING,

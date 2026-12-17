@@ -21,7 +21,7 @@ import { capital, wordsIn } from './words'
 import type { Wording } from './words'
 
 /** Moods to look at by hand; going to bed has a command of its own. */
-const MOODS: readonly Mood[] = ['idle', 'bored', 'work', 'eat', 'happy', 'sad']
+const MOODS: readonly Mood[] = ['idle', 'bored', 'work', 'eat', 'happy', 'sad', 'special']
 
 export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | language [name] | <mood>]'
 

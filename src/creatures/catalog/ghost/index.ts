@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** A limp hand hangs all the way down. */
 const HAND_DOWN: HalfRows = {
@@ -120,6 +121,7 @@ export default createCreature({
     { left: FADING, right: FADING, eyes: 'right', ms: 350 },
     { left: FRAYED, right: FRAYED, ms: 350 },
   ],
+  special: SPECIAL,
   squashRow: 14,
   twitch: HAND_DOWN,
   sad: HAND_DOWN,

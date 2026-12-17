@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** The scream before the fall: all mouth. */
 const SCREAM: HalfRows = {
@@ -104,6 +105,7 @@ export default createCreature({
     { eyes: 'left', ms: 500 },
     { eyes: 'right', ms: 500 },
   ],
+  special: SPECIAL,
   squashRow: 13,
   // Its ears hang down, and its chin.
   sad: {

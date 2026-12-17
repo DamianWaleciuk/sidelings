@@ -11,6 +11,8 @@ const REACTION_MS = 4_000
 /** With nothing happening it is bored first, and then takes a nap. */
 const BORED_AFTER_MS = 60_000
 const NAP_AFTER_MS = 2 * 60_000
+/** A turn at least this long ends with its special scene. */
+const LONG_TURN_MS = 60_000
 /** How long the lamp is lit, and then dark, on the way to bed. */
 const LAMP_MS = 1_800
 
@@ -18,6 +20,8 @@ const act = atom({ plugin: 'sidelings', key: 'act' } as const, { mood: 'idle', i
 
 let settling: Timer | undefined
 let isReacting = false
+/** Whether a turn is going on: then time tells nothing about the person. */
+let isTurnOn = false
 
 /** What the pet is doing; read while drawing, it redraws on a change. */
 export async function currentAct($: EngineInterface): Promise<Act> {
@@ -40,18 +44,31 @@ async function getBored($: EngineInterface): Promise<void> {
   if (isReachingOut(nature, Math.random())) await say($, reachingOutOf(nature))
 }
 
-/** Back to idling, and to boredom and a nap when nothing happens for a while; in bed, it stays there. */
+/** Back to idling, and to boredom and a nap when nothing happens for a while and Claude is not at work; in bed, it stays there. */
 export async function rest($: EngineInterface): Promise<void> {
   settling?.cancel()
   isReacting = false
   if ((await loadSettings($)).isAsleep) return show($, 'bed')
   await show($, 'idle')
-  settling = $.clock.after(BORED_AFTER_MS, () => void getBored($))
+  if (!isTurnOn) settling = $.clock.after(BORED_AFTER_MS, () => void getBored($))
 }
 
 /** Has a pet that was bored or napping idle again, but lets it finish what it plays. */
 export async function stir($: EngineInterface): Promise<void> {
   if (!isReacting) await rest($)
+}
+
+/** A turn begins or ends, however it does. */
+export async function noteTurn($: EngineInterface, isOn: boolean): Promise<void> {
+  isTurnOn = isOn
+  await stir($)
+}
+
+/** How long a mood is shown: the special scene once, to its end. */
+async function lengthOf($: EngineInterface, mood: Mood): Promise<number> {
+  const { nature, animations } = await currentPet($)
+  if (mood === 'special') return animations.special.reduce((sum, { ms }) => sum + ms, 0)
+  return mood === 'sad' ? sadMsOf(nature) : REACTION_MS
 }
 
 /** Plays a mood for a moment, and `then` another, then rests. Nothing moves a pet that is in bed. */
@@ -60,8 +77,13 @@ export async function react($: EngineInterface, mood: Mood, then?: Mood): Promis
   settling?.cancel()
   isReacting = true
   await show($, mood)
-  const ms = mood === 'sad' ? sadMsOf((await currentPet($)).nature) : REACTION_MS
+  const ms = await lengthOf($, mood)
   settling = $.clock.after(ms, () => void (then === undefined ? rest($) : react($, then)))
+}
+
+/** The end of an answer: what it feels about the work, or joy, and its special scene where the turn was long and not disliked. */
+export async function celebrate($: EngineInterface, durationMs: number, felt: Mood = 'happy'): Promise<void> {
+  await react($, durationMs >= LONG_TURN_MS && felt !== 'grumpy' ? 'special' : felt)
 }
 
 async function lightsOut($: EngineInterface): Promise<void> {

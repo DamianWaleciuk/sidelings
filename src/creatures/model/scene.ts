@@ -1,0 +1,68 @@
+import { EMPTY } from './creature'
+import type { Grid, Palette } from './creature'
+import type { Gaze, HalfRows } from './recipe'
+
+/** A prop by name, with the dots from the left and from the top to put it at; they may be outside of the frame. `flip` mirrors it. */
+export type Placed = readonly [prop: string, x: number, y: number, flip?: 'flip']
+
+/** One step of a scene: the creature, if it is there, moved by `x` dots to the right and `lift` up, with props behind and over it. */
+export type SceneStep = {
+  left?: HalfRows
+  right?: HalfRows
+  eyes?: Gaze | 'none'
+  mouth?: 'open' | 'flat'
+  isGone?: boolean
+  /** Even, so that its colours stay in their characters. */
+  x?: number
+  /** Best a multiple of 4, for the same reason. Below 0 it sinks into the ground. */
+  lift?: number
+  behind?: readonly Placed[]
+  over?: readonly Placed[]
+  ms: number
+}
+
+/** The one big thing a creature does, drawn in its own frame. */
+export type Special = {
+  /** Colours of the props, with keys the creature does not use itself. */
+  palette?: Palette
+  /** Rows may be of any length. `.` lets through what is under it, a blank wipes it out. */
+  props: Readonly<Record<string, Grid>>
+  steps: readonly [SceneStep, ...SceneStep[]]
+}
+
+const CLEAR = ' '
+
+/** A whole prop from its left half. */
+export function mirrored(half: Grid): Grid {
+  const width = Math.max(...half.map(row => row.length))
+  return half.map(row => {
+    const full = row.padEnd(width, EMPTY)
+    return full + [...full].reverse().join('')
+  })
+}
+
+/** Lays a drawing over another, with its top left dot at `x`, `y`; what is outside is cut. */
+export function lay(under: Grid, over: Grid, x: number, y: number): Grid {
+  return under.map((row, at) => {
+    const top = over[at - y]
+    if (top === undefined) return row
+    // Run by run and not dot by dot: every scene of every creature is put together as the mod starts.
+    let laid = row
+    for (const { 0: run, index } of top.matchAll(/[^.]+/g)) {
+      const from = Math.max(0, x + index)
+      const to = Math.min(row.length, x + index + run.length)
+      if (from < to) laid = laid.slice(0, from) + run.slice(from - x - index, to - x - index).replaceAll(CLEAR, EMPTY) + laid.slice(to)
+    }
+    return laid
+  })
+}
+
+/** Lays the props of a step, one over the other. */
+export function layProps(under: Grid, props: Special['props'], placed: readonly Placed[] = []): Grid {
+  return placed.reduce((grid, [name, x, y, flip]) => {
+    const prop = props[name]
+    if (prop === undefined) throw new Error(`There is no prop "${name}"`)
+    const width = Math.max(...prop.map(row => row.length))
+    return lay(grid, flip ? prop.map(row => [...row.padEnd(width, EMPTY)].reverse().join('')) : prop, x, y)
+  }, under)
+}

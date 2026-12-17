@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** The lamp on its antenna, not lit. */
 const LAMP_OFF: HalfRows = {
@@ -101,6 +102,7 @@ export default createCreature({
     { eyes: 'right', ms: 300 },
     { eyes: 'smiling', ms: 700 },
   ],
+  special: SPECIAL,
   squashRow: 2, // the antenna: the rest is made of tin
   // It receives something.
   twitch: {

@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** Air going in: the throat swells under the mouth. */
 const FILLING: HalfRows = {
@@ -90,6 +91,7 @@ export default createCreature({
     { left: FILLING, right: FILLING, ms: 240 },
     { ms: 500 },
   ],
+  special: SPECIAL,
   squashRow: 10,
   twitch: {
     0: '....OOOO....',

@@ -1,5 +1,5 @@
-/** `bored` comes before `sleep`, a nap, when nothing happens; `grumpy` is about work it dislikes; `eat` is being fed; `bedtime`, `lightsOut` and `bed` follow when the person puts the pet to bed. */
-export type Mood = 'idle' | 'bored' | 'grumpy' | 'work' | 'eat' | 'happy' | 'sad' | 'sleep' | 'bedtime' | 'lightsOut' | 'bed'
+/** `bored` comes before `sleep`, a nap, when nothing happens; `grumpy` is about work it dislikes; `eat` is being fed; `special` is its one big scene; `bedtime`, `lightsOut` and `bed` follow when the person puts the pet to bed. */
+export type Mood = 'idle' | 'bored' | 'grumpy' | 'work' | 'eat' | 'happy' | 'special' | 'sad' | 'sleep' | 'bedtime' | 'lightsOut' | 'bed'
 
 /** What the pet is doing. `id` grows with every change, so a repeated mood restarts its animation. */
 export type Act = { mood: Mood; id: number }

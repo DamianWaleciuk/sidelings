@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** Pressed flat by an unseen hand, with the squeak it makes. */
 const SQUEEZED: HalfRows = {
@@ -108,6 +109,7 @@ export default createCreature({
     { left: POPPED, right: POPPED, ms: 160 },
     { eyes: 'smiling', ms: 900 },
   ],
+  special: SPECIAL,
   squashRow: 11,
   twitch: { 7: 'O.O.......', 8: 'OOO.N..NNN' },
   sad: DROOPING,

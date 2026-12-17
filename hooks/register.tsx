@@ -5,7 +5,7 @@ import { readBowl } from '../src/food/bowl'
 import { createWatcher } from '../src/pet/awareness/watcher'
 import { beatIn, followBeat } from '../src/pet/beat'
 import { currentPet, loadOwned, meetAll } from '../src/pet/collection'
-import { currentAct, goToBed, petIt, react, rest, stir, wakeUp } from '../src/pet/mood'
+import { celebrate, currentAct, goToBed, noteTurn, petIt, react, rest, wakeUp } from '../src/pet/mood'
 import { moodAbout } from '../src/pet/nature'
 import { bubbleCuts, footerRows, isPetInPane, noteCuts, movePet, movePetAfterDrawing, countAgents, noteAgentRow, noteStatusLine } from '../src/pet/place'
 import { isQueued } from '../src/pet/queue'
@@ -86,7 +86,7 @@ export const register: Register = on => {
   })
 
   on('turn.start', async ($, e, next) => {
-    if (e.agentId === undefined) await stir($)
+    if (e.agentId === undefined) await noteTurn($, true)
     return next(e)
   })
 
@@ -109,9 +109,10 @@ export const register: Register = on => {
   })
 
   on('turn.complete', async ($, e, next) => {
+    if (e.agentId === undefined) await noteTurn($, false)
     if (e.agentId === undefined && e.reason === 'answer') {
       const about = watcher.sawTurnEnd(e.durationMs, e.answer)
-      await react($, moodAbout((await currentPet($)).nature, about?.topic) ?? 'happy')
+      await celebrate($, e.durationMs, moodAbout((await currentPet($)).nature, about?.topic))
       await say($, 'done', { about, seen: { moment: 'done', work: watcher.work() } })
     }
     const done = await next(e)

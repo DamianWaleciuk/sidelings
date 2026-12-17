@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** Sitting up, a paw under the chin, rubbing up along the other one. */
 const PAW_HIGH: HalfRows = {
@@ -117,6 +118,7 @@ export default createCreature({
     { left: PAW_HIGH, right: PAW_STILL, eyes: 'smiling', ms: 220 },
     { left: PAW_LOW, right: PAW_STILL, eyes: 'smiling', ms: 500 },
   ],
+  special: SPECIAL,
   squashRow: 14,
   twitch: EAR_DOWN,
   sad: { ...EAR_DOWN, 12: 'O...KK......' },

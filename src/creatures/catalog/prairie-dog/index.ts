@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** The near side of a head turned away: the snout has gone round to it. */
 const AWAY_NEAR: HalfRows = {
@@ -93,6 +94,7 @@ export default createCreature({
     { left: STARE, right: STARE, ms: 2400 },
     { eyes: 'closed', ms: 160 },
   ],
+  special: SPECIAL,
   squashRow: 17,
   // Its ears hang, and so does its chin.
   sad: {

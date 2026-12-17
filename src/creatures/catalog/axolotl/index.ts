@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** The gills folded down along the cheek. */
 const FOLDED: HalfRows = {
@@ -98,6 +99,7 @@ export default createCreature({
     { ms: 200 },
     { left: SPREAD, right: SPREAD, eyes: 'smiling', ms: 900 },
   ],
+  special: SPECIAL,
   squashRow: 11,
   twitch: FOLDED,
   sad: DOWNCAST,

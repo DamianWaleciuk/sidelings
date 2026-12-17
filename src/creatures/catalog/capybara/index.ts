@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** Up to the chin in hot water. */
 const WATER: HalfRows = {
@@ -110,6 +111,7 @@ export default createCreature({
     { left: BATH, right: BATH, eyes: 'closed', ms: 1200 },
     { left: BATH_LATER, right: BATH_LATER, eyes: 'closed', ms: 1200 },
   ],
+  special: SPECIAL,
   squashRow: 14,
   twitch: EARS_DOWN,
   sad: {

@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { SPECIAL } from './special'
 
 /** The raised arm lies down along the others. */
 const ARM_LOW: HalfRows = {
@@ -128,6 +129,7 @@ export default createCreature({
     { left: ARM_LOW, right: THIRD_UP, eyes: 'right', ms: 300 },
     { left: THIRD_UP, right: THIRD_UP, eyes: 'smiling', ms: 800 },
   ],
+  special: SPECIAL,
   squashRow: 10,
   twitch: ARM_UP,
   sad: DROOPING,

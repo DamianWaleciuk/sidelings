@@ -1,0 +1,63 @@
+import type { Special } from '../../model/scene'
+
+const props = {
+  squirt: ['...KKKKKK...', '.KKKKKKKKKK.', 'KKKKKKKKKKKK', '.KKKKKKKKKK.', '...KKKKKK...'],
+  cloud: [
+    '........KKKKKK......',
+    '....KKKKKKKKKKKKK...',
+    '..KKKKKKKKKKKKKKKKK.',
+    '.KKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKK',
+    '.KKKKKKKKKKKKKKKKKK.',
+    '...KKKKKKKKKKKKKKK..',
+    '......KKKKKKKKK.....',
+  ],
+  dark: [
+    '......KKKKK.....KKKKKKK.....',
+    '...KKKKKKKKKKKKKKKKKKKKKK...',
+    '.KKKKKKKKKKKKKKKKKKKKKKKKKK.',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKK.',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    'KKKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    '.KKKKKKKKKKKKKKKKKKKKKKKKKKK',
+    '..KKKKKKKKKKKKKKKKKKKKKKKKK.',
+    '...KKKKKKKKKKKKKKKKKKKKKK...',
+    '......KKKKKKKK..KKKKKK......',
+  ],
+  eyes: ['        ......        ', '  EE    ......  EE    ', '  EE    ......  EE    ', '        ......        '],
+  shut: ['        ......        ', '        ......        ', ' EEEE   ...... EEEE   ', '        ......        '],
+  blots: ['.KKK.............KK.........', 'KKKKK...........KKKK...KK...', '.KKK.............KK...KKKK..', '.......................KK...', '', '...................KKK......', '..KK..............KKKKK.....', '.KKKK..............KKK......', '..KK...................K....', '......................KKK...'],
+} satisfies Special['props']
+
+/** Takes fright, hides in a cloud of ink, and is rather proud of it when it clears. */
+export const SPECIAL: Special = {
+  palette: { K: '#5a55b8' },
+  props,
+  steps: [
+    { eyes: 'left', ms: 300 },
+    { eyes: 'open', mouth: 'open', lift: 4, ms: 300 },
+    { eyes: 'closed', over: [['squirt', 8, 18]], ms: 140 },
+    { eyes: 'closed', lift: 4, over: [['cloud', 4, 14]], ms: 140 },
+    { isGone: true, over: [['dark', 0, 1]], ms: 500 },
+    { isGone: true, over: [['dark', 0, 1], ['eyes', 4, 8]], ms: 500 },
+    { isGone: true, over: [['dark', 0, 1], ['shut', 4, 8]], ms: 140 },
+    { isGone: true, over: [['dark', 0, 1], ['eyes', 6, 8]], ms: 600 },
+    { eyes: 'closed', over: [['cloud', -8, 4], ['cloud', 16, 12]], ms: 200 },
+    { eyes: 'open', over: [['blots', 0, 2], ['blots', 0, 14, 'flip']], ms: 350 },
+    { eyes: 'smiling', mouth: 'open', over: [['blots', 0, 14]], ms: 900 },
+  ],
+}

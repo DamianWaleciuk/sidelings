@@ -1,6 +1,6 @@
 {
   "name": "sidelings",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "description": "Little pets drawn in dots that sit beside your prompt and react to your work.",
   "types": "./types/index.d.ts"
 }
