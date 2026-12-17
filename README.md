@@ -157,4 +157,4 @@ To remove one, delete its folder, run `npm run new` without a name and take it o
 
 </details>
 
-The layout of the code, the rules and the decisions are in [CLAUDE.md](CLAUDE.md).
+The layout of the code and the rules are in [CLAUDE.md](CLAUDE.md), the decisions behind it in [.claude/rules](.claude/rules).
