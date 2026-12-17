@@ -21,6 +21,7 @@
 - **Comments in its own words.** It notices your prompts, failing tests, commits, late nights and the file you have edited for the fifth time.
 - **Has a character.** Every creature has its own stats, tastes, hobby, food and way of speaking. Some adore you, some roast you.
 - **Puts on a show.** Each has one big scene of its own, such as breathing fire, for when a long turn is over.
+- **Answers every click.** Pet it and confetti flies. Overdo it and it ends up in a grave, but never for long.
 - **More to discover.** There is a whole catalog, from one star to five. This page shows only a few.
 - **Lives where you do.** Beside the prompt in the terminal and the desktop app, strolling above it in VS Code.
 - **Speaks seven languages.** English, Polish, German, Spanish, French, Japanese and Brazilian Portuguese.
@@ -62,10 +63,11 @@ There is nothing to set up and nothing to look after. You work as always, and th
 | Claude works | works too |
 | a command fails | is sad, or panics, or enjoys it: that depends on who it is |
 | a turn ends | is glad, and after a minute or more of work plays its big scene |
-| nothing happens | idles, is bored after a minute and naps two minutes later |
-| you click it | likes being petted |
+| nothing happens | idles, is bored after a minute, when it may nudge you, and naps two minutes later |
+| you click it | is glad, in a burst of confetti of its own, and now and then says something |
+| you click it far too fast | gets hurt, then lies in a grave of its own, from which it rises by itself |
 
-It stays out of the way: a click closes a bubble, a written line closes by itself, and no hook ever waits for the pet to think.
+It stays out of the way: there is one bubble at a time, a click closes it, a written line closes by itself, and no hook ever waits for the pet to think.
 
 ### In VS Code
 
@@ -120,7 +122,7 @@ Each one has a character card, with what it likes, what it cannot stand and how 
 | --- | --- |
 | `/sidelings language [name]` | the language of the pet and its menus |
 | `/sidelings gender [he \| she \| any]` | how the pet speaks to you in languages whose grammar asks for it; `any`, the default, gives no gender away |
-| `/sidelings happy`, `sad`, `bored`, `eat`, `work`, `idle` | plays an animation |
+| `/sidelings happy`, `sad`, `bored`, `eat`, `work`, `idle`, `petted`, `hurt`, `grave`, `risen` | plays an animation |
 
 </details>
 
