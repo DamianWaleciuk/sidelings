@@ -1,8 +1,9 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import rabbit from '../src/creatures/catalog/rabbit'
+import { dayOf } from '../src/day'
 import { BITE, FULL } from '../src/food/bowl'
-import { addToDay, dayOf, paceOf, showDollars, totalOf, worthOf } from '../src/food/costs'
+import { addToDay, paceOf, showDollars, totalOf, worthOf } from '../src/food/costs'
 import { foodsOf, parseTokens } from '../src/food/foods'
 import { wordsIn } from '../src/words'
 

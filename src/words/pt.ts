@@ -10,6 +10,7 @@ export const pt: Words = {
     courage: 'Coragem',
   },
   facts: { rarity: 'Raridade', likes: 'Gosta de', dislikes: 'Não gosta de', hobby: 'Hobby', favourite: 'Adora comer', since: 'Seu desde' },
+  you: { pet: 'Pet favorito', pets: 'Pets', streak: 'Sequência', best: 'Dia recorde', work: 'Trabalho', since: 'Desde' },
   topics: {
     tests: 'escrever testes',
     bug: 'caçar bugs',
@@ -33,6 +34,7 @@ export const pt: Words = {
 
   feed: 'alimentar',
   statsTitle: 'dados',
+  profile: 'perfil',
   pets: 'pets',
   settings: 'configurações',
   sleep: 'dormir',
@@ -61,6 +63,17 @@ export const pt: Words = {
   lastDays: 'Últimos 31 dias ativos',
   tally: (remarks, input, output, dollars) => `${remarks} comentários, ${input} tokens de entrada, ${output} de saída, cerca de ${dollars}`,
 
+  profileTitle: 'Seu perfil',
+  clear: { use: 'apagar alimentação e mensagens', together: 'apagar tempo com os pets' },
+  clearSure: 'certeza? clique de novo',
+  level: level => `Nível ${level}`,
+  periods: { week: 'Esta semana', month: 'Este mês', lastMonth: 'Mês passado' },
+  used: { tokens: 'servidos', messages: 'mensagens' },
+  usedInWords: (tokens, messages) => `servidos: ${tokens}, mensagens: ${messages}`,
+  unlocked: count => `desbloqueados: ${count}`,
+  record: days => `recorde: ${days}`,
+  thisMonth: span => `${span} este mês`,
+
   pickFood: 'Escolha algo para comer.',
   noRoomForMenu: 'Não há espaço para o menu: use /sidelings feed com uma quantidade.',
   amounts: dishes => `Informe uma quantidade, como 50k, ou um destes: ${dishes}.`,
@@ -69,6 +82,7 @@ export const pt: Words = {
   mayUse: 'Ele pode usar essa quantidade da sua própria conta, com o Haiku.',
   gaveBack: tokens => `O pet devolveu ${tokens} tokens.`,
   meet: name => `Este é o seu pet: ${name}.`,
+  profileOpen: 'Aqui está seu perfil.',
   settingsOpen: 'Aqui estão as configurações.',
   noRoomForSettings: 'Não há espaço para as configurações. Tente /sidelings language.',
   hidden: 'Nenhum pet aparece e nenhum token é usado. /sidelings pets traz um de volta.',

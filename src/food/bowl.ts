@@ -1,6 +1,8 @@
 import type { EngineInterface } from 'claude-code'
 
-import { NOTHING, addToDay, dayOf, showDollars, worthOf } from './costs'
+import { dayOf } from '../day'
+import { changeStored } from '../stored'
+import { NOTHING, addToDay, showDollars, worthOf } from './costs'
 import type { Days, Tally } from './costs'
 import type { Wording } from '../words'
 
@@ -11,7 +13,6 @@ import type { Wording } from '../words'
 export type Bowl = { tokens: number; days: Days }
 
 const KEY = 'bowl'
-const TRIES = 5
 /** More does not fit, so that a slip of the finger cannot give away much. */
 export const FULL = 10_000_000
 /** Set aside before each remark, so that sessions speaking at once cannot overspend: what an ordinary one takes (`ESTIMATE` in `costs.ts`) and a little more. With less the pet is hungry. */
@@ -36,25 +37,14 @@ export async function readBowl($: EngineInterface): Promise<Bowl> {
 }
 
 /** Changes the bowl, safe with other sessions changing it too, and answers what it was. Undefined where `change` refused or they never let go. */
-async function changeBowl($: EngineInterface, change: (bowl: Bowl) => Bowl | undefined): Promise<Bowl | undefined> {
-  for (let i = 0; i < TRIES; i += 1) {
-    const { value, version } = await $.store.get(KEY, { isVersioned: true })
-    const before = bowlOf(value)
-    const after = change(before)
-    if (after === undefined) return undefined
-    const { isSet } = await $.store.set(KEY, after, { ifVersion: version })
-    if (isSet) {
-      $.ui.invalidate('ui.render')
-      return before
-    }
-  }
-  return undefined
+function changeBowl($: EngineInterface, change: (bowl: Bowl) => Bowl | undefined): Promise<Bowl | undefined> {
+  return changeStored($, KEY, bowlOf, change)
 }
 
-/** Adds tokens, up to a full bowl. Answers whether it could. */
-export async function putIn($: EngineInterface, tokens: number): Promise<boolean> {
+/** Adds tokens, up to a full bowl. Answers how many went in, or undefined where it could not. */
+export async function putIn($: EngineInterface, tokens: number): Promise<number | undefined> {
   const before = await changeBowl($, bowl => ({ ...bowl, tokens: Math.min(FULL, bowl.tokens + tokens) }))
-  return before !== undefined
+  return before === undefined ? undefined : Math.min(FULL, before.tokens + tokens) - before.tokens
 }
 
 /** Takes tokens back, all of them unless told how many, and answers how many that was. */

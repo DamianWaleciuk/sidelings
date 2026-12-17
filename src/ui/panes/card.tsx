@@ -26,6 +26,12 @@ export type Details = {
 export type CardArt = {
   /** How wide the card is inside and its picture are, where the card is only as wide as what is on it. */
   fit?: (facts: Details['facts']) => { inside: number; picture: number }
+  /** How wide the tastes are with each on one line. */
+  factsWidth: (facts: Details['facts']) => number
+  /** How large `portrait` draws the pet in this room, which it may outgrow where it can be no smaller. */
+  size: (columns: number, rows: number, facts: Details['facts'], factsColumns: number) => { columns: number; rows: number }
+  /** The columns before the bar of a stat and after it. */
+  besideBar: { left: number; right: number }
   stars: RenderElement
   /** Whether the pet and the tastes beside it stand on one line, and not in the middle of each other. */
   isAtFoot?: boolean

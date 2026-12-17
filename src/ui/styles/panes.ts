@@ -1,7 +1,7 @@
 import type { BoxProps } from 'claude-code'
 
-/** The rows each pane asks for: the card as many as it likes best, the settings enough for the pet on top of them to have a bubble. */
-export const PANE_ROWS = { card: 37, feed: 15, pets: 20, settings: 15 } as const
+/** The rows each pane asks for: the cards as many as they like best, the settings enough for the pet on top of them to have a bubble. */
+export const PANE_ROWS = { card: 37, feed: 15, pets: 20, profile: 27, settings: 18 } as const
 
 /** Without a colour of its own the terminal paints a pane grey. */
 export const PANE_LOOK = { backgroundColor: 'transparent' } as const
@@ -63,6 +63,34 @@ export const petsStyles = {
   /** Round the button of a tile: by itself it would stand at the left edge, whatever the tile says. */
   choice: { flexDirection: 'row', justifyContent: 'center' },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 2 },
+} as const satisfies Record<string, BoxProps>
+
+/** The card of the person. */
+export const PROFILE = {
+  /** Between its parts, where there are the rows. */
+  spacing: { parts: 1, stats: 0 },
+  /** The least between two columns of its table, where there is room. */
+  tableGap: 3,
+  /** Rows beside its body: the border, the title, the level with its EXP, and the buttons. */
+  otherRows: 6,
+  /** How many times there is room between these. */
+  partGaps: 3,
+} as const satisfies { spacing: Spacing; [size: string]: unknown }
+
+/** What a row of the table has to spare goes between the columns. */
+export const profileStyles = {
+  part: { flexDirection: 'column' },
+  /** What is under the level. */
+  body: { flexDirection: 'column', alignItems: 'center' },
+  /** The pet between what was used and the facts. */
+  sides: { flexDirection: 'row', flexWrap: 'nowrap', alignItems: 'center', justifyContent: 'center', columnGap: CARD.gap },
+  side: { flexDirection: 'row', flexShrink: 0, justifyContent: 'center' },
+  /** The pet under what was used: the row kept for its hop is room enough between them. */
+  stacked: { flexDirection: 'column', alignItems: 'center' },
+  underBar: { flexDirection: 'row', justifyContent: 'center' },
+  row: { flexDirection: 'row', flexWrap: 'nowrap', justifyContent: 'space-between' },
+  name: { flexShrink: 0 },
+  amount: { flexDirection: 'row', flexShrink: 0, justifyContent: 'flex-end' },
 } as const satisfies Record<string, BoxProps>
 
 export const settingsStyles = {

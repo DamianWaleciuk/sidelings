@@ -10,6 +10,7 @@ export const es: Words = {
     courage: 'Valor',
   },
   facts: { rarity: 'Rareza', likes: 'Le gusta', dislikes: 'No le gusta', hobby: 'Afición', favourite: 'Le encanta', since: 'Contigo desde' },
+  you: { pet: 'Mascota n.º 1', pets: 'Mascotas', streak: 'Racha', best: 'Día récord', work: 'Trabajo', since: 'Desde' },
   topics: {
     tests: 'escribir tests',
     bug: 'cazar bugs',
@@ -33,6 +34,7 @@ export const es: Words = {
 
   feed: 'alimentar',
   statsTitle: 'datos',
+  profile: 'perfil',
   pets: 'mascotas',
   settings: 'ajustes',
   sleep: 'dormir',
@@ -61,6 +63,17 @@ export const es: Words = {
   lastDays: 'Últimos 31 días activos',
   tally: (remarks, input, output, dollars) => `${remarks} comentarios, ${input} tokens de entrada, ${output} de salida, unos ${dollars}`,
 
+  profileTitle: 'Tu perfil',
+  clear: { use: 'borrar alimentación y mensajes', together: 'borrar tiempo con las mascotas' },
+  clearSure: '¿confirmas? haz clic otra vez',
+  level: level => `Nivel ${level}`,
+  periods: { week: 'Esta semana', month: 'Este mes', lastMonth: 'Mes pasado' },
+  used: { tokens: 'al cuenco', messages: 'mensajes' },
+  usedInWords: (tokens, messages) => `al cuenco: ${tokens}, mensajes: ${messages}`,
+  unlocked: count => `desbloqueadas: ${count}`,
+  record: days => `récord: ${days}`,
+  thisMonth: span => `${span} este mes`,
+
   pickFood: 'Elige algo de comer.',
   noRoomForMenu: 'No hay sitio para el menú: usa /sidelings feed con una cantidad.',
   amounts: dishes => `Indica una cantidad, como 50k, o uno de estos: ${dishes}.`,
@@ -69,6 +82,7 @@ export const es: Words = {
   mayUse: 'Puede usar esa cantidad de tu propia cuenta, con Haiku.',
   gaveBack: tokens => `La mascota devolvió ${tokens} tokens.`,
   meet: name => `Esta es tu mascota: ${name}.`,
+  profileOpen: 'Aquí está tu perfil.',
   settingsOpen: 'Aquí están los ajustes.',
   noRoomForSettings: 'No hay sitio para los ajustes. Prueba /sidelings language.',
   hidden: 'No se muestra ninguna mascota ni se gastan tokens. /sidelings pets trae una de vuelta.',

@@ -10,6 +10,7 @@ export const pl: Words = {
     courage: 'Odwaga',
   },
   facts: { rarity: 'Rzadkość', likes: 'Lubi', dislikes: 'Nie lubi', hobby: 'Hobby', favourite: 'Uwielbia jeść', since: 'U ciebie od' },
+  you: { pet: 'Ulubieniec', pets: 'Zwierzaki', streak: 'Seria', best: 'Rekord dnia', work: 'Czas pracy', since: 'Razem od' },
   topics: {
     tests: 'pisanie testów',
     bug: 'polowanie na bugi',
@@ -33,6 +34,7 @@ export const pl: Words = {
 
   feed: 'nakarm',
   statsTitle: 'statystyki',
+  profile: 'profil',
   pets: 'zwierzaki',
   settings: 'ustawienia',
   sleep: 'uśpij',
@@ -61,6 +63,17 @@ export const pl: Words = {
   lastDays: 'Ostatnie 31 aktywnych dni',
   tally: (remarks, input, output, dollars) => `komentarze: ${remarks}, tokeny na wejściu: ${input}, na wyjściu: ${output}, około ${dollars}`,
 
+  profileTitle: 'Twój profil',
+  clear: { use: 'wyczyść historię karmienia i wiadomości', together: 'wyczyść czas ze zwierzakami' },
+  clearSure: 'na pewno? kliknij jeszcze raz',
+  level: level => `Poziom ${level}`,
+  periods: { week: 'Ten tydzień', month: 'Ten miesiąc', lastMonth: 'Poprzedni' },
+  used: { tokens: 'do miski', messages: 'wiadomości' },
+  usedInWords: (tokens, messages) => `do miski: ${tokens}, wiadomości: ${messages}`,
+  unlocked: count => `odblokowane: ${count}`,
+  record: days => `rekord: ${days}`,
+  thisMonth: span => `${span} w tym miesiącu`,
+
   pickFood: 'Wybierz coś do jedzenia.',
   noRoomForMenu: 'Nie ma miejsca na menu: wpisz /sidelings feed z liczbą.',
   amounts: dishes => `Podaj liczbę, np. 50k, albo jedno z: ${dishes}.`,
@@ -69,6 +82,7 @@ export const pl: Words = {
   mayUse: 'Tyle może zużyć z twojego konta, na Haiku.',
   gaveBack: tokens => `Tokeny oddane przez zwierzaka: ${tokens}.`,
   meet: name => `Oto twój zwierzak: ${name}.`,
+  profileOpen: 'Oto twój profil.',
   settingsOpen: 'Oto ustawienia.',
   noRoomForSettings: 'Nie ma miejsca na ustawienia. Spróbuj /sidelings language.',
   hidden: 'Nikogo nie widać i tokeny się nie zużywają. Zwierzaka przywróci /sidelings pets.',

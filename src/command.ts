@@ -1,9 +1,11 @@
 import type { EngineInterface } from 'claude-code'
 
 import type { Mood } from '../types'
+import { CREATURES } from './creatures/catalog'
 import type { Creature } from './creatures/model/creature'
+import { dayOf } from './day'
 import { FULL, describeBowl, putIn, readBowl, takeBack } from './food/bowl'
-import { NOTHING, dayOf, dollarsOf, showDollars, totalOf } from './food/costs'
+import { NOTHING, dollarsOf, showDollars, totalOf } from './food/costs'
 import type { Tally } from './food/costs'
 import { foodsOf, parseTokens } from './food/foods'
 import { GENDERS, LANGUAGES, LANGUAGE_CODES, isGender, readLanguage } from './language'
@@ -12,10 +14,14 @@ import { tellNature } from './pet/nature'
 import { bury, petIt, rise } from './pet/clicking'
 import { goToBed, leaveGrave, react, wakeUp } from './pet/mood'
 import { forgetWords, hush, say } from './pet/speech'
+import { forgetClearing } from './profile/clearing'
+import { logFed, logTaken, readTogether, readUse } from './profile/log'
 import { loadSettings, loadWords, saveSettings } from './settings'
 import { FEED_PANE } from './ui/panes/feed'
 import { CARD_PANE } from './ui/panes/card'
 import { PETS_PANE } from './ui/panes/pets'
+import { PROFILE_PANE, profileOf, tellProfile } from './ui/panes/profile'
+import type { ProfileDetails } from './ui/panes/profile'
 import { SETTINGS_PANE } from './ui/panes/settings'
 import { PANE_LOOK, PANE_ROWS } from './ui/styles/panes'
 import { capital, petName, wordsIn } from './words'
@@ -24,14 +30,17 @@ import type { Wording } from './words'
 /** Moods to look at by hand; going to bed has a command of its own. */
 const MOODS: readonly Mood[] = ['idle', 'bored', 'work', 'eat', 'happy', 'sad', 'special', 'petted', 'hurt', 'grave', 'risen']
 
-export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | language [name] | gender [he | she | any] | <mood>]'
+export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | profile | pets [name | hide] | settings | pet | sleep | wake | language [name] | gender [he | she | any] | <mood>]'
 
 const isMood = (text: string): text is Mood => (MOODS as readonly string[]).includes(text)
 
 /** Puts tokens in the bowl and shows that the pet likes it, and its favourite dish even more. Answers whether it could. */
 export async function feed($: EngineInterface, tokens: number): Promise<boolean> {
   const pet = await currentPet($)
-  const isFed = await putIn($, tokens)
+  const put = await putIn($, tokens)
+  const isFed = put !== undefined
+  // Those a full bowl would not take are not counted.
+  if (isFed) await logFed($, put)
   const isFavourite = foodsOf(pet).some(food => food.id === pet.nature.favourite && food.tokens === tokens)
   if (isFed) await react($, 'eat', { then: isFavourite ? 'happy' : undefined })
   return isFed
@@ -40,6 +49,7 @@ export async function feed($: EngineInterface, tokens: number): Promise<boolean>
 /** Takes tokens back, which the pet does not like, and answers how many. */
 export async function punish($: EngineInterface, tokens?: number): Promise<number> {
   const taken = await takeBack($, tokens)
+  await logTaken($, taken)
   if (taken > 0) await react($, 'sad')
   return taken
 }
@@ -95,8 +105,27 @@ export async function openCard($: EngineInterface): Promise<string> {
   return isPlaced ? words.meet(petName(pet, words.language)) : [pet.about[words.language].character, ...tellNature(pet, words), ...(await readStats($))].join('\n')
 }
 
+/** What the card of the person shows. A creature no longer in the catalog has kept its time, but is nobody to name. */
+export async function readProfile($: EngineInterface): Promise<ProfileDetails> {
+  const words = await loadWords($)
+  const pets = Object.entries(await readTogether($)).flatMap(([id, ms]) => {
+    // What every object inherits, such as `constructor`, is no creature.
+    const creature = Object.hasOwn(CREATURES, id) ? CREATURES[id] : undefined
+    return creature ? [{ name: petName(creature, words.language), ms }] : []
+  })
+  return profileOf(await readUse($), pets, (await loadOwned($)).length, await $.clock.now(), words)
+}
+
+/** Opens the card of the person, over the whole window where there is one, and answers with what to do next. */
+export async function openProfile($: EngineInterface): Promise<string> {
+  const words = await loadWords($)
+  const { isPlaced } = await $.ui.open({ id: PROFILE_PANE, title: capital(words.profile), ...DIALOG, rows: PANE_ROWS.profile, placement: 'full' })
+  return isPlaced ? words.profileOpen : tellProfile(await readProfile($), words).join('\n')
+}
+
 /** Opens the settings and answers with what to do next. */
 export async function openSettings($: EngineInterface): Promise<string> {
+  await forgetClearing($)
   const words = await loadWords($)
   const { isPlaced } = await $.ui.open({ id: SETTINGS_PANE, title: capital(words.settings), ...DIALOG, rows: PANE_ROWS.settings })
   return isPlaced ? words.settingsOpen : words.noRoomForSettings
@@ -170,6 +199,7 @@ export async function runCommand($: EngineInterface, argument: string): Promise<
   if (name === 'feed') return runFeed($, rest)
   if (name === 'punish') return runPunish($, rest)
   if (name === 'stats' || name === 'stat') return openCard($)
+  if (name === 'profile') return openProfile($)
   if (name === 'pets') return runPets($, rest)
   if (name === 'settings') return openSettings($)
   if (name === 'language') return runLanguage($, rest)

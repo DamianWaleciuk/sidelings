@@ -10,6 +10,7 @@ export const ja: Words = {
     courage: '勇気',
   },
   facts: { rarity: 'レア度', likes: '好き', dislikes: '苦手', hobby: '趣味', favourite: '大好物', since: '出会った日' },
+  you: { pet: 'お気に入り', pets: 'ペット', streak: '連続日数', best: '最高記録日', work: '作業時間', since: '開始日' },
   topics: {
     tests: 'テストを書くこと',
     bug: 'バグ探し',
@@ -33,6 +34,7 @@ export const ja: Words = {
 
   feed: 'ごはん',
   statsTitle: 'ステータス',
+  profile: 'プロフィール',
   pets: 'ペット',
   settings: '設定',
   sleep: '寝かせる',
@@ -61,6 +63,17 @@ export const ja: Words = {
   lastDays: '直近の稼働31日',
   tally: (remarks, input, output, dollars) => `コメント${remarks}回、入力${input}トークン、出力${output}トークン、約${dollars}`,
 
+  profileTitle: 'あなたのプロフィール',
+  clear: { use: 'ごはんの記録とメッセージを消す', together: 'ペットと過ごした時間を消す' },
+  clearSure: '本当に？もう一度押す',
+  level: level => `レベル${level}`,
+  periods: { week: '今週', month: '今月', lastMonth: '先月' },
+  used: { tokens: 'あげた量', messages: 'メッセージ' },
+  usedInWords: (tokens, messages) => `あげた量：${tokens}、メッセージ：${messages}`,
+  unlocked: count => `解放済み：${count}`,
+  record: days => `最長：${days}`,
+  thisMonth: span => `今月${span}`,
+
   pickFood: 'ごはんを選んでください。',
   noRoomForMenu: 'メニューを開く場所がありません。/sidelings feed に量を付けてください。',
   amounts: dishes => `50k のような量か、次のどれかを指定してください：${dishes}`,
@@ -69,6 +82,7 @@ export const ja: Words = {
   mayUse: 'この量まで、あなたのアカウントのトークンを Haiku で使えます。',
   gaveBack: tokens => `ペットが${tokens}トークンを返しました。`,
   meet: name => `あなたのペット：${name}`,
+  profileOpen: 'プロフィールを開きました。',
   settingsOpen: '設定を開きました。',
   noRoomForSettings: '設定を開く場所がありません。/sidelings language を試してください。',
   hidden: 'ペットは非表示で、トークンも使いません。/sidelings pets で戻せます。',

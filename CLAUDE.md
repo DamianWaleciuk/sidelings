@@ -9,7 +9,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 - `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose), `.gif` (every animation), `-burst.png` and `-burst.gif` (its burst, step by step and playing) and `-food.png` (its menu), and lists colour clashes. Without an id it does every creature and opens a page with all of them. None of it is in git.
 - `npm run media [-- <scene>]`: makes the GIFs of the README again in `media/`, with the drawing code of the mod and a Chrome or Edge of the computer. `-- <scene> --at <ms>` writes one moment of it to `.preview/`. Run it after a change to how something on them looks.
 - `npm run check`: types, `claude plugin validate`, `claude plugin test`. Run it before calling anything done.
-- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | language [name] | gender [he | she | any] | happy | special | sad | bored | eat | work | idle | petted | hurt | grave | risen`.
+- Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | profile | pets [name | hide] | settings | pet | sleep | wake | language [name] | gender [he | she | any] | happy | special | sad | bored | eat | work | idle | petted | hurt | grave | risen`.
 
 `npm run check` needs `.claude-plugin/types/`, which Claude Code writes the first time it loads the mod with `--plugin-dir`.
 
@@ -20,10 +20,11 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | Folder | What is in it |
 | --- | --- |
 | `src/command.ts` | what `/sidelings` answers, and what buttons do |
-| `src/ui/` | drawing: `terminal/` (and the desktop app), `panel/` (VS Code), `panes/` (menu, settings, card, list), `styles/` for all looks |
+| `src/ui/` | drawing: `terminal/` (and the desktop app), `panel/` (VS Code), `panes/` (menu, settings, card, profile, list), `styles/` for all looks |
 | `src/pet/` | what the pet does (`mood.ts`, `clicking.ts`), says (`speech.ts`, `question.ts`, `remark.ts`) and notices (`awareness/`), and which one is out (`collection.ts`) |
 | `src/click-rules.ts` | all numbers of clicking |
 | `src/food/`, `src/settings.ts` | the bowl, portions and prices; what is remembered between sessions |
+| `src/profile/`, `src/stored.ts`, `src/day.ts` | what the person did with Claude, for `/sidelings profile`; a safe change of a stored value; local days |
 | `src/creatures/` | `model/` is how they are built, `catalog/<id>/` each creature: drawing, lines, menu, scenes |
 | `src/words/`, `src/language.ts` | menus and answers in seven languages |
 | `types/index.d.ts` | what is kept in `$.state` |
@@ -33,7 +34,7 @@ Why things are as they are, what the owner decided and which file does what is i
 
 Rules:
 
-- Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `settings` > `words` > `creatures` > `language`, `text-width`, `click-rules`. The surfaces in `ui/` never import from each other.
+- Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `profile`, `settings`, `stored`, `day` > `words` > `creatures` > `language`, `text-width`, `click-rules`. The surfaces in `ui/` never import from each other.
 - Drawing (`ui/`) takes what it shows and what its buttons do as arguments: no `$` there. No looks in the drawing code either: they have a name in `src/ui/styles/`. Where none there fits, ask the owner before adding one.
 - Logic that needs no `$` goes in a file of its own, with a test. Only code that must touches `$`.
 - Functions that take `$` must be top-level declarations, and each `$.state` value is declared and read in the file that owns it: `validate` refuses the rest.

@@ -15,8 +15,9 @@ const CLOSING = '、。！？」』）ーぁぃぅぇぉっゃゅょァィゥェ
 /** What stays on one line: a wide letter, as Japanese has no blanks, or a word; with what closes it. Or the blanks between. */
 const UNITS = new RegExp(`\\s+|(?:[${WIDE}]|[^\\s${WIDE}]+)[${CLOSING}]*`, 'g')
 
-/** Breaks text between words, and inside a word only where it fills a line by itself. */
-export function wrap(text: string, columns: number): string[] {
+/** Breaks text between words, and inside a word only where it fills a line by itself. With less than a column of room it goes by one, as no line can be shorter. */
+export function wrap(text: string, room: number): string[] {
+  const columns = Math.max(1, Math.floor(room))
   const lines: string[] = []
   let line = ''
   let gap = ''

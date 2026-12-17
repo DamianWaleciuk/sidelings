@@ -10,6 +10,7 @@ export const de: Words = {
     courage: 'Mut',
   },
   facts: { rarity: 'Seltenheit', likes: 'Mag', dislikes: 'Mag nicht', hobby: 'Hobby', favourite: 'Leibgericht', since: 'Bei dir seit' },
+  you: { pet: 'Lieblingstier', pets: 'Tiere', streak: 'Serie', best: 'Rekordtag', work: 'Arbeitszeit', since: 'Dabei seit' },
   topics: {
     tests: 'Tests schreiben',
     bug: 'Bugs jagen',
@@ -33,6 +34,7 @@ export const de: Words = {
 
   feed: 'füttern',
   statsTitle: 'werte',
+  profile: 'profil',
   pets: 'tiere',
   settings: 'einstellungen',
   sleep: 'schlafen',
@@ -61,6 +63,17 @@ export const de: Words = {
   lastDays: 'Letzte 31 aktive Tage',
   tally: (remarks, input, output, dollars) => `${remarks} Kommentare, ${input} Tokens Eingabe, ${output} Ausgabe, etwa ${dollars}`,
 
+  profileTitle: 'Dein Profil',
+  clear: { use: 'Fütterungen und Nachrichten löschen', together: 'Zeit mit den Tieren löschen' },
+  clearSure: 'sicher? nochmal klicken',
+  level: level => `Level ${level}`,
+  periods: { week: 'Diese Woche', month: 'Dieser Monat', lastMonth: 'Vormonat' },
+  used: { tokens: 'gefüttert', messages: 'Nachrichten' },
+  usedInWords: (tokens, messages) => `gefüttert: ${tokens}, Nachrichten: ${messages}`,
+  unlocked: count => `freigeschaltet: ${count}`,
+  record: days => `Rekord: ${days}`,
+  thisMonth: span => `${span} diesen Monat`,
+
   pickFood: 'Such etwas zu essen aus.',
   noRoomForMenu: 'Für das Menü ist kein Platz: Nutze /sidelings feed mit einer Menge.',
   amounts: dishes => `Gib eine Menge an, etwa 50k, oder eins davon: ${dishes}.`,
@@ -69,6 +82,7 @@ export const de: Words = {
   mayUse: 'So viel darf es von deinem eigenen Konto nutzen, mit Haiku.',
   gaveBack: tokens => `Das Tier hat ${tokens} Tokens zurückgegeben.`,
   meet: name => `Das ist dein Tier: ${name}.`,
+  profileOpen: 'Hier ist dein Profil.',
   settingsOpen: 'Hier sind die Einstellungen.',
   noRoomForSettings: 'Für die Einstellungen ist kein Platz. Versuch /sidelings language.',
   hidden: 'Kein Tier ist zu sehen und keine Tokens werden verbraucht. /sidelings pets holt eins zurück.',

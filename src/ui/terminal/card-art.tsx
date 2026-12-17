@@ -60,15 +60,23 @@ export const drawStats =
 export function drawCardArt(elements: Elements['terminal'] | Elements['desktop'] | Elements['mobile'], pet: Creature, { mood, id }: Act): CardArt {
   const { Box, Text } = elements
   const size = sizeOf(pet)
+  const scaleFor = (columns: number, rows: number) => scaleIn(Math.min(columns / size.columns, rows / size.rows))
+  const factsWidth: CardArt['factsWidth'] = facts => CARD_ART.name + Math.max(...facts.map(([, value]) => columnsOf(value)))
   return {
     fit: facts => {
       const picture = CARD_ART.petScale * size.columns
-      const asked = picture + CARD_ART.gap + CARD_ART.name + Math.max(...facts.map(([, value]) => columnsOf(value)))
+      const asked = picture + CARD_ART.gap + factsWidth(facts)
       return { inside: Math.min(CARD_ART.inside.most, Math.max(CARD_ART.inside.least, asked)), picture }
     },
+    factsWidth,
+    size: (columns, rows) => {
+      const scale = scaleFor(columns, rows)
+      return { columns: size.columns * scale, rows: size.rows * scale }
+    },
+    besideBar: { left: CARD_ART.name, right: CARD_ART.percent },
     stars: drawStars(elements)(pet),
     portrait: (columns, rows) => {
-      const scale = scaleIn(Math.min(columns / size.columns, rows / size.rows))
+      const scale = scaleFor(columns, rows)
       // There is no room for a burst.
       const props: PetProps = { creature: pet.id, mood, id, scale }
       return 'Client' in elements ? (

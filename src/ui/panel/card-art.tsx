@@ -5,9 +5,9 @@ import { playOf } from '../../creatures/model/play'
 import { CELL_HEIGHT } from '../../creatures/model/paint'
 import type { Creature } from '../../creatures/model/creature'
 import { MOST_STARS, starsOf } from '../../pet/nature'
-import { wrap } from '../../text-width'
+import { columnsOf, wrap } from '../../text-width'
 import type { CardArt, Details } from '../panes/card'
-import { CARD_ART, COLUMN, LIST_DOT, STILL_MS, cardArtStyles, cardMarks } from '../styles/panel'
+import { CARD_ART, COLUMN, LINE, LIST_DOT, STILL_MS, cardArtStyles, cardMarks } from '../styles/panel'
 import type { Spacing } from '../styles/panes'
 import { escape } from './bubble'
 import { playing, toSvg } from './svg'
@@ -99,12 +99,21 @@ export const drawStatsPicture =
 export function drawCardPictures({ Box, Svg }: Elements['vscode'], pet: Creature, { mood, id }: Act): CardArt {
   // There is no room for a burst.
   const play = playOf(pet, { mood, id })
+  // As high as the tastes, or smaller where there are not the columns for that: the narrower it is, the more lines they take.
+  const size: CardArt['size'] = (columns, _rows, facts, factsColumns) => {
+    const wanted = portraitColumns(pet, facts, factsColumns)
+    const width = Math.min(columns, wanted)
+    return { columns: width, rows: (heightOfFacts(facts, factsColumns) / LINE) * (width / wanted) }
+  }
   return {
     stars: drawStarsPicture({ Svg })(pet),
     isAtFoot: true,
+    factsWidth: facts => Math.ceil((NAME_WIDTH + Math.max(...facts.map(([, value]) => columnsOf(value))) * WORDS.letter) / COLUMN),
+    size,
+    besideBar: { left: NAME_WIDTH / COLUMN, right: PERCENT_WIDTH / COLUMN },
     // As wide as its place, like the tastes: so they stay as high as each other, however wide the editor's columns are.
-    portrait: (columns, _rows, facts, factsColumns) => (
-      <Box {...cardArtStyles.portrait} width={Math.min(columns, portraitColumns(pet, facts, factsColumns))}>
+    portrait: (columns, rows, facts, factsColumns) => (
+      <Box {...cardArtStyles.portrait} width={size(columns, rows, facts, factsColumns).columns}>
         <Svg source={toSvg(play.animation, play.palette, playing(play, id))} alt={pet.id} />
       </Box>
     ),

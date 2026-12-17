@@ -132,6 +132,10 @@ export function tastesOf({ nature, about, menu }: Pick<Creature, 'nature' | 'abo
 /** How wide the names of stats and facts are, at most, with the blank after them. */
 const NAME_COLUMNS = 14
 
+/** Names with what stands after them, as plain lines with the values under each other. */
+export const tellFacts = (facts: ReadonlyArray<readonly [name: string, value: string]>): string[] =>
+  facts.map(([name, value]) => name + ' '.repeat(Math.max(1, NAME_COLUMNS - columnsOf(name))) + value)
+
 /** Who it is, as plain lines for where the card has no room. */
 export function tellNature(creature: Pick<Creature, 'rarity' | 'nature' | 'about' | 'menu'>, words: Wording): string[] {
   const bars = statsOf(creature.nature, words).map(({ name, percent }) => {
@@ -140,5 +144,5 @@ export function tellNature(creature: Pick<Creature, 'rarity' | 'nature' | 'about
     return [name, `${done}${left} ${percent}%`] as const
   })
   const facts = [[words.facts.rarity, starsOf(creature)] as const, ...bars, ...tastesOf(creature, words)]
-  return facts.map(([name, value]) => name + ' '.repeat(Math.max(1, NAME_COLUMNS - columnsOf(name))) + value)
+  return tellFacts(facts)
 }

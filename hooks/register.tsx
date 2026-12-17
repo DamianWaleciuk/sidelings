@@ -1,6 +1,6 @@
 import type { EngineInterface, Register, RenderElement, RenderInput } from 'claude-code'
 
-import { ARGUMENTS, choosePet, feed, hidePet, openCard, openMenu, openPets, openSettings, punish, readStats, runCommand, runGender, runLanguage } from '../src/command'
+import { ARGUMENTS, choosePet, feed, hidePet, openCard, openMenu, openPets, openSettings, punish, readProfile, readStats, runCommand, runGender, runLanguage } from '../src/command'
 import { readBowl } from '../src/food/bowl'
 import { createWatcher } from '../src/pet/awareness/watcher'
 import { beatIn, followBeat } from '../src/pet/beat'
@@ -11,6 +11,8 @@ import { moodAbout } from '../src/pet/nature'
 import { bubbleCuts, footerRows, isPetInPane, noteCuts, movePet, movePetAfterDrawing, countAgents, noteAgentRow, noteStatusLine } from '../src/pet/place'
 import { isQueued } from '../src/pet/queue'
 import { currentBubble, hush, notePerson, say } from '../src/pet/speech'
+import { askedToClear, pressClear } from '../src/profile/clearing'
+import { logMessage, logTurn } from '../src/profile/log'
 import { loadSettings, loadWords } from '../src/settings'
 import { drawPetBand } from '../src/ui/panel/band'
 import { drawCardPictures, drawStarsPicture, drawStatsPicture, drawStillPicture } from '../src/ui/panel/card-art'
@@ -20,9 +22,10 @@ import { CARD_PANE, drawCard, spacingIn } from '../src/ui/panes/card'
 import { FEED_PANE, drawFeedPane } from '../src/ui/panes/feed'
 import type { FeedActions } from '../src/ui/panes/feed'
 import { PETS_PANE, drawPetsPane } from '../src/ui/panes/pets'
+import { PROFILE_PANE, drawProfile } from '../src/ui/panes/profile'
 import { SETTINGS_PANE, drawSettingsPane } from '../src/ui/panes/settings'
 import { PANEL_SPACING } from '../src/ui/styles/panel'
-import { PANE_ROWS } from '../src/ui/styles/panes'
+import { PANE_ROWS, PROFILE } from '../src/ui/styles/panes'
 import { PROMPT_COLUMNS } from '../src/ui/styles/terminal'
 import { drawBesideBox, drawOnFloor, marginIn } from '../src/ui/terminal/beside-prompt'
 import type { BesideProps } from '../src/ui/terminal/beside-prompt'
@@ -64,6 +67,15 @@ async function returnPet($: EngineInterface): Promise<void> {
   if (!(await $.ui.panes()).some(({ isPlaced }) => isPlaced)) await movePet($, false)
 }
 
+/** The id of the pet out as a turn ends, or none where it is hidden or cannot be told: that loses its time, not the turn. */
+async function petOut($: EngineInterface): Promise<string | undefined> {
+  try {
+    return (await loadSettings($)).isHidden ? undefined : (await currentPet($)).id
+  } catch {
+    return undefined
+  }
+}
+
 async function closePane($: EngineInterface, id: string): Promise<void> {
   await $.ui.close({ id })
   await returnPet($)
@@ -91,6 +103,7 @@ export const register: Register = on => {
   on('prompt.submit', async ($, e, next) => {
     if (PERSONAL.includes(e.origin.kind)) notePerson()
     if (e.command === undefined && e.isMeta !== true) {
+      if (PERSONAL.includes(e.origin.kind)) await logMessage($)
       const hour = new Date(await $.clock.now()).getHours()
       const about = watcher.sawPrompt(e.text, hour)
       const felt = moodAbout((await currentPet($)).nature, about?.topic)
@@ -124,15 +137,17 @@ export const register: Register = on => {
   })
 
   on('turn.complete', async ($, e, next) => {
-    if (e.agentId === undefined) await noteTurn($, false)
-    if (e.agentId === undefined && e.reason === 'answer') {
+    const isMain = e.agentId === undefined
+    if (isMain) await logTurn($, { ms: e.durationMs, pet: await petOut($) })
+    if (isMain) await noteTurn($, false)
+    if (isMain && e.reason === 'answer') {
       const about = watcher.sawTurnEnd(e.durationMs, e.answer)
       await celebrate($, e.durationMs, moodAbout((await currentPet($)).nature, about?.topic))
       await say($, 'done', { about, seen: { moment: 'done', work: watcher.work() } })
     }
     const done = await next(e)
     // After the others, as the status of the agent may not be final before.
-    if (e.agentId !== undefined) await countAgents($)
+    if (!isMain) await countAgents($)
     return done
   })
 
@@ -164,8 +179,10 @@ export const register: Register = on => {
       words: await loadWords($),
       gender: (await loadSettings($)).gender,
       stats: await readStats($),
+      clearing: await askedToClear($),
       address: gender => runGender($, gender),
       speak: code => runLanguage($, code),
+      clear: what => pressClear($, what),
       feed: () => openMenu($),
       close: () => closePane($, SETTINGS_PANE),
     })
@@ -220,6 +237,30 @@ export const register: Register = on => {
       close: () => closePane($, PETS_PANE),
     })
     return withPet($, e, PANE_ROWS.pets, pets)
+  })
+
+  on('ui.render', { component: 'Pane', requestId: PROFILE_PANE }, async ($, e) => {
+    const { placement, bodyColumns, scroll } = e.props
+    // As on the card of the pet, the one it would cover beside the prompt goes.
+    if (e.surface === 'terminal') await movePetAfterDrawing($, placement === 'inline')
+    const act = await currentAct($)
+    const pet = await currentPet($)
+    return drawProfile($.ui.resolve(e), {
+      words: await loadWords($),
+      details: await readProfile($),
+      colour: pet.palette.O,
+      art: e.surface === 'vscode' ? drawCardPictures($.ui.resolve(e), pet, act) : drawCardArt($.ui.resolve(e), pet, act),
+      columns: bodyColumns,
+      // The panel is as high as what is on it, and scrolls.
+      rows: placement === 'full' && e.surface !== 'vscode' ? scroll.bodyRows : undefined,
+      limit: e.surface === 'vscode' ? undefined : scroll.bodyRows,
+      spacing: e.surface === 'vscode' ? PANEL_SPACING : PROFILE.spacing,
+      settings: async () => {
+        await closePane($, PROFILE_PANE)
+        await openSettings($)
+      },
+      close: () => closePane($, PROFILE_PANE),
+    })
   })
 
   // Closed by the person; what the mod closes itself, its own hooks do not hear.

@@ -95,8 +95,8 @@ test('the card is written in the language chosen, with names that leave room for
   }
   await ui.unmount()
   for (const code of LANGUAGE_CODES) {
-    const { stats, facts } = wordsIn(code)
-    const names = [...Object.values(stats), ...Object.values(facts)]
+    const { stats, facts, you, level } = wordsIn(code)
+    const names = [...Object.values(stats), ...Object.values(facts), ...Object.values(you), level('99')]
     expect(names.filter(name => columnsOf(name) > 13)).toEqual([])
   }
 })

@@ -17,6 +17,7 @@ export const en = {
     courage: 'Courage',
   } satisfies Record<Stat, string>,
   facts: { rarity: 'Rarity', likes: 'Likes', dislikes: 'Dislikes', hobby: 'Hobby', favourite: 'Loves to eat', since: 'Yours since' },
+  you: { pet: 'Favourite pet', pets: 'Pets', streak: 'Streak', best: 'Biggest day', work: 'Work time', since: 'Since' },
   topics: {
     tests: 'writing tests',
     bug: 'hunting bugs',
@@ -41,6 +42,7 @@ export const en = {
   // Titles and buttons.
   feed: 'feed',
   statsTitle: 'stats',
+  profile: 'profile',
   pets: 'pets',
   settings: 'settings',
   sleep: 'sleep',
@@ -70,6 +72,18 @@ export const en = {
   lastDays: 'Last 31 active days',
   tally: (remarks: string, input: string, output: string, dollars: string) => `${remarks} remarks, ${input} tokens in, ${output} out, about ${dollars}`,
 
+  // The card of the person.
+  profileTitle: 'Your profile',
+  clear: { use: 'clear feeding and messages', together: 'clear time with pets' },
+  clearSure: 'sure? click again',
+  level: (level: string) => `Level ${level}`,
+  periods: { week: 'This week', month: 'This month', lastMonth: 'Last month' },
+  used: { tokens: 'tokens fed', messages: 'messages' },
+  usedInWords: (tokens: string, messages: string) => `tokens fed: ${tokens}, messages: ${messages}`,
+  unlocked: (count: string) => `unlocked: ${count}`,
+  record: (days: string) => `best: ${days}`,
+  thisMonth: (span: string) => `${span} this month`,
+
   // Answers to commands.
   pickFood: 'Pick something to eat.',
   noRoomForMenu: 'There is no room for the menu: use /sidelings feed with an amount.',
@@ -79,6 +93,7 @@ export const en = {
   mayUse: 'It may use that much of your own account, on Haiku.',
   gaveBack: (tokens: string) => `The pet gave back ${tokens} tokens.`,
   meet: (name: string) => `Meet your ${name}.`,
+  profileOpen: 'Here is your profile.',
   settingsOpen: 'Here are the settings.',
   noRoomForSettings: 'There is no room for the settings. Try /sidelings language.',
   hidden: 'Nobody is shown and no tokens are used. /sidelings pets brings one back.',

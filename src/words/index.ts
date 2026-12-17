@@ -21,7 +21,17 @@ export type Wording = Words & {
   shortCount: (number: number) => string
   /** A day as people write it: 16 Dec 2026. */
   day: (ms: number) => string
+  /** Whole hours, or whole minutes where there is not one hour: 41 hrs. */
+  span: (ms: number) => string
+  days: (count: number) => string
 }
+
+const MINUTE = 60_000
+const HOUR = 60 * MINUTE
+
+/** An amount with its unit, in the form that goes with the number. */
+const inUnits = (amount: number, unit: 'day' | 'hour' | 'minute', unitDisplay: 'short' | 'long', language: Language) =>
+  amount.toLocaleString(LOCALES[language], { style: 'unit', unit, unitDisplay })
 
 export const wordsIn = (language: Language): Wording => ({
   ...WORDS[language],
@@ -33,6 +43,8 @@ export const wordsIn = (language: Language): Wording => ({
     return `${(Math.floor(number / 10_000) / 100).toLocaleString(LOCALES[language])}M`
   },
   day: ms => new Date(ms).toLocaleDateString(LOCALES[language], { day: 'numeric', month: 'short', year: 'numeric' }),
+  span: ms => (ms >= HOUR ? inUnits(Math.floor(ms / HOUR), 'hour', 'short', language) : inUnits(Math.floor(ms / MINUTE), 'minute', 'short', language)),
+  days: count => inUnits(count, 'day', 'long', language),
 })
 
 /** With a capital first letter, for titles and the buttons of the panel. */

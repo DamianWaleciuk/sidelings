@@ -112,12 +112,13 @@ Each one has a character card, with what it likes, what it cannot stand and how 
 | --- | --- |
 | `/sidelings pets` | your creatures, to choose who is out; also `pets <name>`, and `pets hide` for nobody |
 | `/sidelings stats` | the character card |
+| `/sidelings profile` | your own card: the tokens you fed, your messages, the pet you spend most time with and your streak |
 | `/sidelings feed [amount]` | puts tokens in the bowl, such as `50k`; without an amount it opens the menu |
 | `/sidelings punish [amount]` | takes tokens back, all of them without an amount |
 | `/sidelings pet` | pets it; a click does the same |
 | `/sidelings sleep`, `wake` | no remarks and no tokens used until you wake it |
 | `/sidelings special` | plays its big scene |
-| `/sidelings settings` | the language, how it speaks to you, what is in the bowl and what was used |
+| `/sidelings settings` | the language, how it speaks to you, what is in the bowl and what was used, and clearing your profile |
 
 <details>
 <summary>More commands</summary>

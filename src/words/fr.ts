@@ -10,6 +10,7 @@ export const fr: Words = {
     courage: 'Courage',
   },
   facts: { rarity: 'Rareté', likes: 'Aime', dislikes: "N'aime pas", hobby: 'Loisir', favourite: 'Plat préféré', since: 'À toi depuis' },
+  you: { pet: 'Chouchou', pets: 'Animaux', streak: 'Série', best: 'Jour record', work: 'Travail', since: 'Depuis' },
   topics: {
     tests: 'écrire des tests',
     bug: 'chasser les bugs',
@@ -33,6 +34,7 @@ export const fr: Words = {
 
   feed: 'nourrir',
   statsTitle: 'stats',
+  profile: 'profil',
   pets: 'animaux',
   settings: 'réglages',
   sleep: 'coucher',
@@ -61,6 +63,17 @@ export const fr: Words = {
   lastDays: '31 derniers jours actifs',
   tally: (remarks, input, output, dollars) => `${remarks} remarques, ${input} tokens en entrée, ${output} en sortie, environ ${dollars}`,
 
+  profileTitle: 'Ton profil',
+  clear: { use: "effacer l'historique des repas et messages", together: 'effacer le temps avec les animaux' },
+  clearSure: 'tu confirmes ? clique encore',
+  level: level => `Niveau ${level}`,
+  periods: { week: 'Cette semaine', month: 'Ce mois-ci', lastMonth: 'Mois dernier' },
+  used: { tokens: 'servis', messages: 'messages' },
+  usedInWords: (tokens, messages) => `servis : ${tokens}, messages : ${messages}`,
+  unlocked: count => `débloqués : ${count}`,
+  record: days => `record : ${days}`,
+  thisMonth: span => `${span} ce mois-ci`,
+
   pickFood: 'Choisis quelque chose à manger.',
   noRoomForMenu: "Il n'y a pas de place pour le menu : utilise /sidelings feed avec une quantité.",
   amounts: dishes => `Donne une quantité, comme 50k, ou l'un de ces plats : ${dishes}.`,
@@ -69,6 +82,7 @@ export const fr: Words = {
   mayUse: 'Il peut en utiliser autant sur ton propre compte, avec Haiku.',
   gaveBack: tokens => `L'animal a rendu ${tokens} tokens.`,
   meet: name => `Voici ton animal : ${name}.`,
+  profileOpen: 'Voici ton profil.',
   settingsOpen: 'Voici les réglages.',
   noRoomForSettings: "Il n'y a pas de place pour les réglages. Essaie /sidelings language.",
   hidden: "Aucun animal n'est affiché et aucun token n'est utilisé. /sidelings pets en ramène un.",

@@ -25,13 +25,6 @@ export function paceOf(tokens: number): number {
   return tokens >= 10_000 ? 3 * MINUTE : 10 * MINUTE
 }
 
-/** The local day as `2026-01-31`, which also sorts by time. */
-export function dayOf(now: number): string {
-  const date = new Date(now)
-  const two = (part: number) => String(part).padStart(2, '0')
-  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`
-}
-
 export const add = (a: Tally, b: Tally): Tally => ({ remarks: a.remarks + b.remarks, input: a.input + b.input, output: a.output + b.output })
 
 /** The days with `more` added to one of them, less those too old to keep. */
