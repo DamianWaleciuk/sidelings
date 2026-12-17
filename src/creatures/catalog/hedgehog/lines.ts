@@ -11,7 +11,7 @@ export const LINES: Lines = {
       'Not a twitch. Splendid disguise. What are you, a coat rack?',
       'That pigeon has been past twice. In grey, both times.',
       "I changed my password. Now my leaf won't let me in.",
-      'Somebody is breathing on this line. Oh. Me.',
+      "I've bugged the kettle. So far it has only confessed to tea.",
     ],
     hungry: [
       "The bowl is acting empty. It's good. /sidelings feed.",
@@ -32,7 +32,7 @@ export const LINES: Lines = {
       'Ani drgniesz. Świetne przebranie. Co to, wieszak?',
       'Ten gołąb idzie tędy drugi raz. I znowu na szaro.',
       'Zmieniłem hasło. Teraz mój liść nie chce mnie wpuścić.',
-      'Ktoś sapie na linii. Cicho... A nie, to ja.',
+      'Podsłuchuję czajnik. Na razie przyznał się tylko do herbaty.',
     ],
     hungry: [
       'Miska udaje pustą. Dobra jest. /sidelings feed.',
@@ -53,7 +53,7 @@ export const LINES: Lines = {
       'Du rührst dich nicht. Tolle Tarnung. Garderobenständer?',
       'Die Taube kommt zum zweiten Mal vorbei. Wieder in Grau.',
       'Passwort geändert. Jetzt lässt mich mein Laub nicht rein.',
-      'Da schnauft wer in der Leitung. Ach so. Ich.',
+      'Ich höre den Wasserkocher ab. Bisher gesteht er nur Tee.',
     ],
     hungry: [
       'Der Napf stellt sich leer. Er ist gut. /sidelings feed.',
@@ -74,7 +74,7 @@ export const LINES: Lines = {
       'Ni te mueves. Qué buen disfraz. ¿De perchero?',
       'Esa paloma ya ha pasado dos veces. Las dos, de gris.',
       'Cambié la contraseña. Ahora mi hoja no me deja entrar.',
-      'Alguien resopla en la línea. Ah, no. Soy yo.',
+      'He pinchado la tetera. De momento solo confiesa el té.',
     ],
     hungry: [
       'El cuenco finge estar vacío. Qué actor. /sidelings feed.',
@@ -95,7 +95,7 @@ export const LINES: Lines = {
       'Tu ne bouges plus. Beau déguisement. Un portemanteau ?',
       'Ce pigeon passe pour la deuxième fois. Encore en gris.',
       "J'ai changé de mot de passe. Ma feuille ne m'ouvre plus.",
-      "Quelqu'un souffle sur la ligne. Ah. C'est moi.",
+      "J'ai mis la bouilloire sur écoute. Elle n'avoue que le thé.",
     ],
     hungry: [
       "Le bol fait semblant d'être vide. Doué. /sidelings feed.",
@@ -116,7 +116,7 @@ export const LINES: Lines = {
       'ぴくりともしない。見事な変装だ。コート掛けか？',
       'あの鳩、二度目だぞ。しかも二度とも灰色の服だ。',
       'パスワードを変えた。自分の落ち葉に入れない。',
-      '回線で誰かの鼻息がする。待て。私だ。',
+      'やかんを盗聴中だ。今のところ、お茶の件しか吐かない。',
     ],
     hungry: [
       '皿が空のふりをしている。名優だ。/sidelings feed',
@@ -137,7 +137,7 @@ export const LINES: Lines = {
       'Nem se mexe. Belo disfarce. É de cabideiro?',
       'Aquele pombo já passou duas vezes. De cinza, nas duas.',
       'Troquei a senha. Agora minha folha não me deixa entrar.',
-      'Tem alguém bufando na linha. Ah. Sou eu.',
+      'Grampeei a chaleira. Por enquanto, só confessou o chá.',
     ],
     hungry: [
       'A tigela se finge de vazia. Que atriz. /sidelings feed.',

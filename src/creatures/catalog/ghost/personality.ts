@@ -78,7 +78,7 @@ export const PERSONALITY: Personality = {
     testsFailed: ['They fell one by one. It was almost a dance.', 'Everything went red. I looked so pale beside it.'],
     errorStreak: ['That made {count}. I had begun to name them.', '{count} in a row. I had rattled my chains for less.'],
     sameFile: ['{file}. And they called me the haunter.', '{file} got {count} visits. I got none.'],
-    longTurn: ['{minutes} minutes passed. I had known them all.', 'It took {minutes} minutes. I had waited longer for a review.'],
+    longTurn: ['{minutes} minutes passed. I had known them all.', 'In {minutes} minutes I had haunted the house, shed included.'],
     lateNight: ['It got late. This used to be my shift.', 'Everybody had gone home. I never found out where that was.'],
   },
 }

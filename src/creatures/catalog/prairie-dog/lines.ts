@@ -16,7 +16,7 @@ export const LINES: Lines = {
     hungry: [
       'Who took supper? All eyes turn... to me. /sidelings feed.',
       'The popcorn lives. Last seen... in a shop. /sidelings feed.',
-      'My evil twin ate it all... A mirror. /sidelings feed.',
+      'Lunch eloped at dawn... with my spoon. /sidelings feed.',
       'Two brothers, one root... It was tasty. /sidelings feed.',
       'Nobody dines at the manor... Me neither. /sidelings feed.',
       "Hoofbeats at midnight... It's my stomach. /sidelings feed.",
@@ -37,7 +37,7 @@ export const LINES: Lines = {
     hungry: [
       'Kto zjadł obiad? Wszyscy patrzą... na mnie. /sidelings feed.',
       'Popcorn żyje. Widziano go... w sklepie. /sidelings feed.',
-      'Zjadł to mój zły bliźniak... Ten z lustra. /sidelings feed.',
+      'Obiad uciekł o świcie... z moją łyżką. /sidelings feed.',
       'Dwaj bracia, jeden korzonek... Był pyszny. /sidelings feed.',
       'W tym odcinku nikt nie je... To powtórka. /sidelings feed.',
       'Tętent koni o północy... To mój brzuch. /sidelings feed.',
@@ -58,7 +58,7 @@ export const LINES: Lines = {
     hungry: [
       'Wer stahl das Essen? Alle sehen... mich an. /sidelings feed.',
       'Das Popcorn lebt. Man sah es... im Laden. /sidelings feed.',
-      'Alles aß mein böser Zwilling... im Spiegel. /sidelings feed.',
+      'Mein Essen brannte durch... mit dem Löffel. /sidelings feed.',
       'Zwei Brüder, eine Rübe... Sie war köstlich. /sidelings feed.',
       'Heute isst niemand... Eine Wiederholung. /sidelings feed.',
       'Hufschlag um Mitternacht... Mein Magen. /sidelings feed.',
@@ -79,7 +79,7 @@ export const LINES: Lines = {
     hungry: [
       '¿Y la cena? Todos se vuelven... hacia mí. /sidelings feed.',
       'Las palomitas viven. Las vi... en el súper. /sidelings feed.',
-      'Lo devoró mi gemelo malvado... Un espejo. /sidelings feed.',
+      'La cena se fugó al alba... con mi cuchara. /sidelings feed.',
       'Dos hermanos, una raíz... Estaba rica. /sidelings feed.',
       'Hoy nadie cena en la hacienda... Ni yo. /sidelings feed.',
       'Galope a medianoche... Es mi barriga. /sidelings feed.',
@@ -100,7 +100,7 @@ export const LINES: Lines = {
     hungry: [
       'Qui a volé le dîner ? Tous fixent... moi. /sidelings feed.',
       'Le pop-corn est vivant. Vu... en rayon. /sidelings feed.',
-      'Mon jumeau a tout mangé... Un miroir. /sidelings feed.',
+      "Le dîner s'est enfui... avec ma cuillère. /sidelings feed.",
       'Deux frères, une racine... Un délice. /sidelings feed.',
       'Au manoir, nul ne dîne... Moi non plus. /sidelings feed.',
       "Un galop dans la nuit... C'est mon ventre. /sidelings feed.",
@@ -121,7 +121,7 @@ export const LINES: Lines = {
     hungry: [
       '夕食を盗んだのは誰だ…全員が私を見た。/sidelings feed',
       'ポップコーンは生きていた…売り場で。/sidelings feed',
-      '悪い双子が全部食べた…鏡でした。/sidelings feed',
+      '夕飯が夜明けに駆け落ち…スプーンと。/sidelings feed',
       '兄弟が一本の根を争った…美味でした。/sidelings feed',
       '今夜、屋敷では誰も食べない…再放送です。/sidelings feed',
       '夜ふけに響くひづめの音…私のお腹です。/sidelings feed',
@@ -142,7 +142,7 @@ export const LINES: Lines = {
     hungry: [
       'Quem jantou tudo? Todos olham... pra mim. /sidelings feed.',
       'A pipoca tá viva. Foi vista... no mercado. /sidelings feed.',
-      'Meu gêmeo malvado comeu tudo... Um espelho. /sidelings feed.',
+      'A janta fugiu de madrugada... com a colher. /sidelings feed.',
       'Dois irmãos, uma raiz... Tava uma delícia. /sidelings feed.',
       'Hoje ninguém janta na mansão... Nem eu. /sidelings feed.',
       'Cavalos à meia-noite... É a minha barriga. /sidelings feed.',

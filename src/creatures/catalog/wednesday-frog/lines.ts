@@ -7,7 +7,7 @@ export const LINES: Lines = {
     done: ['Proclaimed: it has stopped! Nobody told the frog what.', 'Filed under W for Wednesday. I only own the one drawer.', 'The work has left the pond! Mind the wet floor.'],
     error: ['Splash! Something fell in. A Thursday was seen running.', 'This error is hereby banned! ...It did not leave.', 'Lost: one semicolon. The finder gets a fly.'],
     pet: ["There's no prince in here! I put up a sign and all.", "Careful, I'm full of announcements. One may slip out.", 'People of the pond, I am being patted! No pushing!'],
-    sleep: ['The pond is closed! Leave your Mondays at the gate.', 'Silence in the reeds! ...Who croaked? Ah. Me.'],
+    sleep: ['The pond is closed! Leave your Mondays at the gate.', 'Quiet hours begin! ...I have just woken the whole pond.'],
     idle: [
       'Monday is a rumour spread by alarm clocks.',
       'A week is six days of queueing for a Wednesday.',
@@ -28,7 +28,7 @@ export const LINES: Lines = {
     done: ['Ogłaszam koniec! Czego, tego mi nie przekazano.', 'Do akt, pod literę Ś. Innych liter nie prowadzę.', 'Robota wyszła ze stawu! Uwaga, ślisko.'],
     error: ['Chlup! Coś wpadło do stawu. W okolicy widziano czwartek.', 'Zakazuje się tego błędu! ...Nie posłuchał.', 'Zaginął średnik. Na uczciwego znalazcę czeka mucha.'],
     pet: ['Księcia w środku nie ma! Wisi o tym kartka na trzcinie.', 'Ostrożnie, jestem pełna komunikatów. Któryś się wymsknie.', 'Mieszkańcy stawu, głaszczą mnie! Proszę się nie pchać!'],
-    sleep: ['Staw zamknięty! Poniedziałki proszę zostawić za bramą.', 'Cisza w szuwarach! ...Kto kumkał? A, to ja.'],
+    sleep: ['Staw zamknięty! Poniedziałki proszę zostawić za bramą.', 'Ogłaszam ciszę nocną! ...No i obudziłam cały staw.'],
     idle: [
       'Poniedziałek to plotka rozpuszczana przez budziki.',
       'Tydzień to sześć dni stania w kolejce po środę.',
@@ -49,7 +49,7 @@ export const LINES: Lines = {
     done: ['Amtlich: Es ist vorbei! Was genau, sagt mir ja keiner.', 'Kommt in die Akte M wie Mittwoch. Ich führe nur die eine.', 'Die Arbeit hat den Teich verlassen! Vorsicht, nass.'],
     error: ['Platsch! Da fiel was rein. Ein Donnerstag lief davon.', 'Dieser Fehler hat ab sofort Hausverbot! ... Er bleibt.', 'Semikolon entlaufen! Finderlohn: eine Fliege.'],
     pet: ['Hier drin wohnt kein Prinz! Das steht auch am Schilf.', 'Vorsicht, ich bin voller Durchsagen. Gleich kommt eine.', 'Volk vom Teich, ich werde gestreichelt! Nicht drängeln!'],
-    sleep: ['Der Teich schließt! Montage bitte draußen abstellen.', 'Ruhe im Schilf! ... Wer quakt da? Ach so. Ich.'],
+    sleep: ['Der Teich schließt! Montage bitte draußen abstellen.', 'Ab jetzt herrscht Nachtruhe! ... Nun ist der Teich wach.'],
     idle: [
       'Der Montag ist ein Gerücht. Die Wecker streuen es.',
       'Eine Woche, das sind sechs Tage Anstehen für Mittwoch.',
@@ -70,7 +70,7 @@ export const LINES: Lines = {
     done: ['¡Se hace saber que se acabó! El qué, no me lo han dicho.', 'Archivado en la M de miércoles. La de martes la tiré.', '¡El trabajo ha salido de la charca! Ojo, suelo mojado.'],
     error: ['¡Chof! Algo cayó al agua. Vieron correr a un jueves.', '¡Queda prohibido este error! ...Ni caso.', 'Se ha perdido un punto y coma. Se gratifica con mosca.'],
     pet: ['¡Aquí dentro no hay príncipe! Lo pone en el cartel.', 'Cuidado, voy llena de avisos. Si aprietas, sale uno.', '¡Vecinos de la charca, me acarician! ¡No empujen!'],
-    sleep: ['¡La charca cierra! Los lunes se dejan en la entrada.', '¡Silencio en los juncos! ...¿Quién croa? Ah. Yo.'],
+    sleep: ['¡La charca cierra! Los lunes se dejan en la entrada.', '¡Empieza el silencio! ...Acabo de despertar a la charca.'],
     idle: [
       'El lunes es un bulo que difunden los despertadores.',
       'Una semana son seis días de cola para un miércoles.',
@@ -91,7 +91,7 @@ export const LINES: Lines = {
     done: ["Avis à la mare : c'est fini ! Quoi, on ne m'a rien dit.", "Classé à M comme mercredi. Mardi n'a pas eu de tiroir.", 'Le travail a quitté la mare ! Attention, sol mouillé.'],
     error: ["Plouf ! Un truc est tombé à l'eau. Un jeudi s'est enfui.", 'Cette erreur est bannie de la mare ! ... Elle reste.', 'Perdu : un point-virgule. Récompense : une mouche.'],
     pet: ["Pas de prince là-dedans ! C'est affiché sur le roseau.", "Doucement, je suis pleine d'annonces. Ça peut partir.", 'Peuple de la mare, on me caresse ! Ne poussez pas !'],
-    sleep: ["La mare ferme ! Les lundis se laissent à l'entrée.", 'Silence dans les roseaux ! ... Qui coasse ? Ah. Moi.'],
+    sleep: ["La mare ferme ! Les lundis se laissent à l'entrée.", 'Le silence commence ! ... Toute la mare est réveillée.'],
     idle: [
       'Le lundi est une rumeur lancée par les réveils.',
       "Une semaine, c'est six jours de queue pour un mercredi.",
@@ -112,7 +112,7 @@ export const LINES: Lines = {
     done: ['終わったと布告する！何がかは、聞いておらぬ。', '水の棚に納める。火の棚は、木の棚ごと燃えた。', '仕事が池から上がったぞ！足もと注意、ぬれておる。'],
     error: ['どぼん！何か落ちた。木曜が走って逃げたぞ。', 'この不具合、池への立入を禁ずる！…まだおる。', '迷子のセミコロンあり。見つけた方にハエ一匹。'],
     pet: ['中に王子はおらぬ！葦に張り紙もしてある。', '押すでない。お知らせが一つ、もれてしまう。', '池の衆、なでなで開催中！割り込み禁止！'],
-    sleep: ['池は閉門！月曜は門の外に置いてくること。', '静粛に！…今鳴いたのは誰だ。…わしか。'],
+    sleep: ['池は閉門！月曜は門の外に置いてくること。', 'これより静粛に！…今の声で、池じゅうが起きた。'],
     idle: [
       '月曜とは、目覚まし時計が流したうわさである。',
       '一週間とは、水曜を待つ六日分の行列である。',
@@ -133,7 +133,7 @@ export const LINES: Lines = {
     done: ['Comunico à lagoa que acabou! O quê, ninguém me contou.', 'Arquivado na gaveta da quarta. As outras são enfeite.', 'O serviço saiu da lagoa! Cuidado, piso molhado.'],
     error: ['Tchibum! Caiu algo na água. Uma quinta saiu correndo.', 'Este erro está expulso do brejo! ...Ele ficou.', 'Perdeu-se um ponto e vírgula. Recompensa: uma mosca.'],
     pet: ['Aqui dentro não tem príncipe! Tem até placa avisando.', 'Devagar, estou cheio de avisos. Se apertar, sai um.', 'Nota oficial: eu lavo o pé, sim! A música é calúnia!'],
-    sleep: ['A lagoa fechou! Deixem as segundas do lado de fora.', 'Silêncio no brejo! ...Quem coaxou? Ah. Fui eu.'],
+    sleep: ['A lagoa fechou! Deixem as segundas do lado de fora.', 'Começou o silêncio! ...Acabei de acordar o brejo todo.'],
     idle: [
       'Segunda-feira é boato espalhado por despertador.',
       'Uma semana são seis dias de fila para uma quarta.',
