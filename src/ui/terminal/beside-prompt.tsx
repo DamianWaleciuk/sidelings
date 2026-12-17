@@ -112,8 +112,11 @@ export function drawOnFloor(elements: Elements['terminal'], props: OnFloorProps)
   const { Box, Text, Client } = elements
   const { columns, rows } = sizeOf(pet)
   const feet = footerRows + ROWS.floor
-  // Not anchored above what is stacked on the prompt, the pet reaches over it, and so does what is over the pet.
-  const rowsOver = reachOf(floatRows, windowRows) + ROWS.box + footerRows - feet - rows
+  const reach = reachOf(floatRows, windowRows)
+  /** How far the pet is over the prompt's upper line. */
+  const head = feet + rows - ROWS.box - footerRows
+  // Not anchored above what is stacked on the prompt, the pet reaches over it, and so does what is over the pet. Where that is the higher one, it cuts what is right over the head.
+  const rowsOver = reach - floatRows > head ? 0 : reach - head
 
   const cellColumns = margin.left + columns + margin.right
   const placed = placeBubble(props)

@@ -7,6 +7,7 @@ import { TICK_MS, momentAt, stepAtTime } from '../src/creatures/model/animation'
 import { BURST_STILL_MS } from '../src/creatures/model/burst-scene'
 import { CELL_HEIGHT, CELL_WIDTH, paint } from '../src/creatures/model/paint'
 import type { Animation, Grid, Palette } from '../src/creatures/model/creature'
+import { LAMPS, LAMP_PALETTE } from '../src/pet/lamp'
 import { toSvg } from '../src/ui/panel/svg'
 import type { Mood } from '../types'
 
@@ -174,6 +175,22 @@ test('the notice of an update, stacked on the prompt, takes no room from a burst
   await run('petted')
   expect(await sizeOf(ui)).toEqual([COLUMNS, ROWS + BURST_ROWS])
   await ui.unmount()
+})
+
+test('a burst or a lamp is drawn under a notice no higher than the pet, and not where a higher one would cut it', async ($, on) => {
+  const { clock, run } = setUp($, on)
+  const lamp = paint(LAMPS.bedtime!, LAMP_PALETTE)[1]!.map(({ text }) => text).join('')
+  // The head is so many rows over the upper line of the prompt.
+  for (const [stacked, hasRoom] of [[0, true], [ROWS - 2, true], [ROWS - 1, false]] as const) {
+    const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, floatRows: 8 - stacked }, viewport: { columns: 120, rows: 50, isFullscreen: true } as never })
+    await run('petted')
+    expect([stacked, await sizeOf(ui)]).toEqual([stacked, [COLUMNS, ROWS + (hasRoom ? BURST_ROWS : 0)]])
+    await run('sleep')
+    expect([stacked, (await ui.find({ type: 'Text', text: lamp })) !== undefined]).toEqual([stacked, hasRoom])
+    await run('wake')
+    await clock.advance(10_000)
+    await ui.unmount()
+  }
 })
 
 test('a burst that loses its room goes, and the pet plays on from where it was', async ($, on) => {
