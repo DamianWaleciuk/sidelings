@@ -55,24 +55,37 @@ function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, reply = ()
   /** What a test put in the state, until something else is written there. */
   let left: SpokenBubble | undefined
   let leftAct: Act | undefined
+  /** What was open while the pet was hurt, in its grave or on its way out of it. */
+  const overlaps: string[] = []
+  const look = () => {
+    if (bubble !== null && ['hurt', 'grave', 'risen'].includes(act.mood)) overlaps.push(`${act.mood}: ${bubble.text}`)
+  }
+  let heldMood: { mood: Mood; until: Promise<void> } | undefined
   on('state.get', async (_, e, next) => {
     const read = await next(e)
     if (e.key === 'act' && leftAct !== undefined && read.value !== undefined) return { value: { ...read.value, value: leftAct } }
     return e.key === 'bubble' && left !== undefined && read.value !== undefined ? { value: { ...read.value, value: left } } : read
   })
   on('state.set', async (_, e, next) => {
+    if (e.key === 'act' && heldMood?.mood === (e.value as Act).mood) {
+      const { until } = heldMood
+      heldMood = undefined
+      await until
+    }
     const written = await next(e)
     // Something else was written in between, so it is tried again.
     if (written.value?.isSet === false) return written
     if (e.key === 'act') {
       act = e.value as Act
       leftAct = undefined
+      look()
     }
     if (e.key !== 'bubble') return written
     left = undefined
     const now = e.value as Bubble | null
     if (now !== null && now.text !== bubble?.text) opened.push(now.text)
     bubble = now
+    look()
     return written
   })
   const questions: string[] = []
@@ -95,6 +108,13 @@ function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, reply = ()
     run,
     opened,
     said: () => bubble?.text,
+    overlaps,
+    /** Has the next time the mood is written wait until it is let go. */
+    holdMood: (mood: Mood) => {
+      const { thinking, finish } = gate()
+      heldMood = { mood, until: thinking() }
+      return finish
+    },
     /** Leaves a bubble in the state as the code before a reload had opened it, so long ago, of which no timer knows. */
     leaveOver: (ago: number, stays: boolean) => {
       left = { text: 'From before.', id: clock.now() - ago, stays, pet: 'dragon' }
@@ -135,6 +155,21 @@ function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, reply = ()
     click: async (gap: number) => {
       await clock.advance(gap)
       await run('pet')
+    },
+    /** Closes whatever is open. */
+    hush: async () => {
+      const ui = await $.ui.mount(CELL)
+      if (await ui.find({ key: 'bubble' })) await ui.pointer({ type: 'down', x: 3, y: 1, button: 'left', in: 'bubble' })
+      await ui.unmount()
+    },
+    /** The window has the focus again after a while. */
+    comeBack: async () => {
+      const ui = await $.ui.mount(CELL)
+      await ui.setWindowFocused(false)
+      await ui.advance(30_000)
+      await ui.setWindowFocused(true)
+      await ui.advance(40)
+      await ui.unmount()
     },
     /** Closes the bubble as a person does. */
     close: async () => {
@@ -427,7 +462,8 @@ test('out of boredom the model is told only of lines said while nothing happened
   await clock.advance(HOUR)
   reply = `${aboutWork}\nOur cave echoes.\nWe are never alone.\n1`
   await muse(1)
-  expect([said(), musings()[0]?.includes('login.ts')]).toEqual(['Our cave echoes.', false])
+  // Not again, as far back as it remembers.
+  expect([opened.slice(-6, -1).includes(said()!), musings()[0]?.includes('login.ts')]).toEqual([false, false])
   await close()
   await clock.advance(HOUR)
   await muse(2)
@@ -535,6 +571,71 @@ test('a pet left in bed by a reload stays there', async (...args) => {
   await shown()
   await clock.advance(HOUR)
   expect(act().mood).toBe('bed')
+})
+
+/** Every way the pet comes to say something. */
+const WAYS_TO_SPEAK: Array<[string, (pet: ReturnType<typeof start>) => Promise<unknown>]> = [
+  ['a prompt', ({ submit }) => submit()],
+  ['an error', ({ fail }) => fail()],
+  ['the end of a turn', ({ endTurn }) => endTurn()],
+  ['the start of a session', ({ startSession }) => startSession()],
+  ['a greeting', ({ greet }) => greet()],
+  ['waking', ({ run }) => run('wake')],
+  ['a click', ({ click }) => click(0)],
+  ['the person being back', ({ comeBack }) => comeBack()],
+  ['boredom', ({ clock }) => clock.advance(BORED)],
+]
+for (const mood of ['hurt', 'grave', 'risen'] as const) {
+  for (const isLost of [false, true]) {
+    for (const tokens of [0, 1_000_000]) {
+      test(`nothing opens over a ${tokens > 0 ? 'fed' : 'hungry'} pet that is ${mood}${isLost ? ', also after a reload' : ''}, and then it speaks again`, async (...args) => {
+        const pet = start(args, { tokens })
+        const { clock, run, hush, leaveDoing, overlaps, greet, said } = pet
+        for (const [name, speak] of WAYS_TO_SPEAK) {
+          await hush()
+          await clock.advance(HOUR)
+          await hush()
+          if (isLost) leaveDoing(mood)
+          else await run(mood)
+          await speak(pet)
+          await clock.settle()
+          expect([name, overlaps]).toEqual([name, []])
+        }
+        await hush()
+        await clock.advance(HOUR)
+        await hush()
+        await greet()
+        expect(said()).toBeDefined()
+      })
+    }
+  }
+}
+
+test('a pet whose pain was drawn late says nothing until it is over', async (...args) => {
+  const { clock, holdMood, run, submit, act, said, overlaps } = start(args, { tokens: 0 })
+  const letGo = holdMood('hurt')
+  const hurting = run('hurt')
+  await clock.advance(100)
+  letGo()
+  await hurting
+  await clock.advance(HURT_MS - 50)
+  expect(act().mood).toBe('hurt')
+  await submit()
+  expect([said(), overlaps]).toEqual([undefined, []])
+  await clock.advance(50)
+  await submit()
+  expect([act().mood, said() !== undefined]).toEqual(['idle', true])
+})
+
+test('own words that come over what a reload left are said once it is gone', async (...args) => {
+  const { clock, leaveDoing, submit, shown, said, overlaps } = start(args)
+  leaveDoing('hurt')
+  await submit()
+  await clock.settle()
+  expect([said(), overlaps]).toEqual([undefined, []])
+  await shown()
+  await clock.advance(2 * BREATH_MS)
+  expect([said(), overlaps]).toEqual([OWN, []])
 })
 
 test('words that stay are there after a reload too, until clicked', async (...args) => {

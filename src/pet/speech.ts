@@ -11,6 +11,7 @@ import { loadSettings } from '../settings'
 import { anglesFor } from './question'
 import type { Moment } from './question'
 import { thinkOfLine } from './remark'
+import { isSpeechless } from './act'
 import { currentPet } from './collection'
 import { speakTo } from '../language'
 import { fillLine, isIdling, jokesAbout, linesFor, pickFrom, voiceOf } from './line'
@@ -81,7 +82,8 @@ function closeIn($: EngineInterface, id: number, ms: number): void {
 /**
  * The open bubble, or null, also where its time is over or it is of a creature that is
  * out no more: another session may have chosen one. Read while drawing, it redraws on a
- * change, and a bubble whose timer was lost gets another.
+ * change, and a bubble whose timer was lost gets another. Nor is one over a pet that is
+ * drawn beaten or buried, whatever is in the state.
  */
 export async function currentBubble($: EngineInterface): Promise<Bubble | null> {
   const open = await read($, bubble)
@@ -90,7 +92,7 @@ export async function currentBubble($: EngineInterface): Promise<Bubble | null> 
     if (timed !== open.id) closeIn($, open.id, Math.max(1, open.id + BUBBLE_MS - now))
     if (isOver(open, now)) return null
   }
-  return open !== null && open.pet === (await currentPet($)).id ? open : null
+  return open !== null && open.pet === (await currentPet($)).id && !(await isSpeechless($)) ? open : null
 }
 
 /** Closes the bubble; given an `id`, only if that bubble is still the one open. Without one the pet turns to something else, so nothing it was at keeps bubbles back. */
@@ -184,11 +186,12 @@ type Opening = {
 /**
  * Opens a bubble, which closes by itself unless it `stays` until clicked, and answers
  * whether it did. The one place that tells whether now is a time for it: the creature
- * is out, is in no grave, and nothing it says is open or is being kept back.
+ * is out, is in no grave, and nothing it says is open or is being kept back. What is
+ * drawn counts beside what is remembered here, as a reload of the code forgets the grave.
  */
 async function open($: EngineInterface, { pet, text, isIdle, since, stays = false, isAsked = false, isWanted = () => true }: Opening): Promise<boolean> {
   const id = await $.clock.now()
-  if ((await currentPet($)).id !== pet.id) return false
+  if ((await currentPet($)).id !== pet.id || (await isSpeechless($))) return false
   let isOpen = false
   // Looked at as it is written, so that of two things said at once only one is.
   await update($, bubble, shown => {
@@ -219,6 +222,8 @@ async function sayWaiting($: EngineInterface): Promise<void> {
   const isOut = !isAsleep && !isHidden && (await currentPet($)).id === words.pet.id
   if (waiting !== words) return
   const isLost = !isOut || !maySay(words.pet, words.since) || now - words.at > PATIENCE_MS
+  // Where no timer ends what is drawn, nothing else tells when there is room.
+  if (!isLost && (await isSpeechless($))) return takeBreath($)
   if (!isLost && !(await open($, { ...words, stays: true, isWanted: () => waiting === words }))) return
   if (waiting !== words) return
   waiting = undefined

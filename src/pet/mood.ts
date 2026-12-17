@@ -1,9 +1,9 @@
-import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Timer } from 'claude-code'
 
 import type { Act, Mood } from '../../types'
 import { burstMsOf } from '../creatures/model/burst-scene'
 import { loadSettings, saveSettings } from '../settings'
+import { changeAct, readAct } from './act'
 import { currentPet } from './collection'
 import { isInOwnWords, isReachingOut, reachingOutOf, sadMsOf } from './nature'
 import { clamUp, forgetWords, holdTongue, say, speakAgain } from './speech'
@@ -16,8 +16,6 @@ const NAP_AFTER_MS = 2 * 60_000
 const LONG_TURN_MS = 60_000
 /** How long the lamp is lit, and then dark, on the way to bed. */
 const LAMP_MS = 1_800
-
-const act = atom({ plugin: 'sidelings', key: 'act' } as const, { mood: 'idle', id: 0 } as Act)
 
 /**
  * What the pet is at: `rest` gives way to anything, `reaction` is let to its end by
@@ -37,7 +35,7 @@ let isTurnOn = false
 
 /** What the pet is doing; read while drawing, it redraws on a change. What a reload left without its timer, such as a grave, is over: the pet rests. */
 export async function currentAct($: EngineInterface): Promise<Act> {
-  const now = await read($, act)
+  const now = await readAct($)
   // After the drawing, which changes nothing itself.
   if (now.mood !== 'idle' && isPlaying(BEFORE)) playFor($, BEFORE, 1, () => rest($))
   return now
@@ -58,7 +56,7 @@ export const isInGrave = (): boolean => playing.kind === 'grave'
 
 /** Shows a mood, unless something else has begun since `mine`. */
 export async function show($: EngineInterface, mine: Playing, mood: Mood, hasBurst = false): Promise<void> {
-  await update($, act, now => {
+  await changeAct($, now => {
     if (!isPlaying(mine) || (mood === 'bed' && now.mood === 'bed')) return now
     return { mood, id: now.id + 1, ...(hasBurst && { hasBurst }) }
   })
