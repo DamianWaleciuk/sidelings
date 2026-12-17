@@ -153,7 +153,7 @@ The GIFs here are drawn by the mod's own code, in a made-up conversation that go
 3. `npm run preview -- red-panda` draws only this one: every pose, every animation and its food, in `.preview/`.
 4. `npm run check` tells whether it keeps the rules.
 
-To remove one, delete its folder and run `npm run new` without a name.
+To remove one, delete its folder, run `npm run new` without a name and take it out of `tests/reactions.test.ts`.
 
 </details>
 

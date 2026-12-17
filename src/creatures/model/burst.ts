@@ -29,6 +29,10 @@ const LAST_SPARKS_FROM = 0.75
 /** How far behind a scrap its trail is, and until when, in parts of the whole time, it has one. */
 const TRAIL_MS = 60
 const TRAILS_TO = 0.6
+/** From when on, in parts of the whole time, things fall in a `ring`, a `swirl` and, those that sink, a `float`; in the other ways from the bang on. A larger number keeps the shape for longer. */
+const RING_FALLS_FROM = 0.1
+const SWIRL_FALLS_FROM = 0.15
+const FLOAT_SINKS_FROM = 0.1
 /** In how much of the whole time the pieces of `rain` begin to fall, one after the other. */
 const RAIN_BEGINS_IN = 0.2
 /** In how much of the whole time many particles are shot off. */
@@ -76,7 +80,7 @@ const PATHS: Record<Burst['way'], Path> = {
   // One even ring that grows as it leaves the head, with a few pieces inside of it.
   ring: ({ share, luck }, { out, time }) => {
     const reach = (luck > 0.85 ? 0.4 : 1) * out
-    return { x: cos(share * 2 * PI) * reach, y: 0.52 * out + sin(share * 2 * PI) * 0.48 * reach - fallen(time, 0.1) }
+    return { x: cos(share * 2 * PI) * reach, y: 0.52 * out + sin(share * 2 * PI) * 0.48 * reach - fallen(time, RING_FALLS_FROM) }
   },
   // Up at once, and then straight down, each when its turn comes.
   rain: (piece, { out, time }) => ({
@@ -88,7 +92,7 @@ const PATHS: Record<Burst['way'], Path> = {
     const along = (share * ARMS) % 1
     const reach = (0.2 + 0.8 * along) * out
     const angle = (floor(share * ARMS) / ARMS + 0.5 * along - 0.4 * out - 0.8 * time) * 2 * PI
-    return { x: cos(angle) * reach, y: 0.5 * out + sin(angle) * 0.5 * reach - fallen(time, 0.15) }
+    return { x: cos(angle) * reach, y: 0.5 * out + sin(angle) * 0.5 * reach - fallen(time, SWIRL_FALLS_FROM) }
   },
   // Straight rays out of the head, that bend to the ground.
   fan: (piece, { out, time }) => {
@@ -99,7 +103,7 @@ const PATHS: Record<Burst['way'], Path> = {
   // A pop, after which most hang and drift up, from side to side, and the others sink.
   float: (piece, { out, time }) => ({
     x: sideOf(piece) * (0.9 * out) + sin((time * 1.2 + piece.luck) * 2 * PI) * 0.1 * time,
-    y: (0.05 + 0.7 * piece.chance) * out + (piece.luck > 0.4 ? 0.45 * time : -fallen(time, 0.1)),
+    y: (0.05 + 0.7 * piece.chance) * out + (piece.luck > 0.4 ? 0.45 * time : -fallen(time, FLOAT_SINKS_FROM)),
   }),
 }
 
@@ -315,6 +319,7 @@ export function createBurst({ palette, bits, way, count = FEW, isSteered = false
     return { piece, key, sides: SCRAPS[index % SCRAPS.length]!, states: statesOf(piece, FLASH.length, sparksAt), lying: () => inKey(FLAT, key) }
   })
 
+  /** To be called for one step after the other: where a thing has come to lie is kept in it for the steps after. And what is drawn first takes the room, so in each of them the order of things tells which must be seen. */
   const drawStep = (step: number): Grid => {
     const sky = createSky(width, height)
     const flash = FLASH[step]
