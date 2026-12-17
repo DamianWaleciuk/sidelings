@@ -15,6 +15,11 @@ declare module 'gifenc' {
     finish(): void
     bytes(): Uint8Array
   }
-  const gifenc: { GIFEncoder(): Encoder }
+  const gifenc: {
+    GIFEncoder(): Encoder
+    /** The colours, at most so many, that stand best for these pixels of four bytes each. */
+    quantize(rgba: Uint8Array, maxColors: number): number[][]
+    nearestColorIndex(palette: number[][], pixel: number[]): number
+  }
   export default gifenc
 }

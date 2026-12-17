@@ -1,58 +1,158 @@
+<div align="center">
+
 # Sidelings
 
-A mod for Claude Code: a little pet drawn in braille dots that keeps you company while you work.
-It sits beside the prompt in the terminal and the desktop app, and strolls above it in the VS Code panel.
+**A small pet that lives beside your Claude Code prompt, watches you work and has opinions about it.**
 
-It works while Claude works, is sad about errors, gets bored when nothing happens and naps after a while.
-Feed it, and it comments on your work in its own words.
-There are 23 creatures, from a rubber duck that only asks questions to a small, vain dragon, and all of them are yours to choose from.
-Every creature has its own stats, tastes, hobby and food, and they show in what it says and does.
+![Mod for Claude Code](https://img.shields.io/badge/mod_for-Claude_Code-d97757)
+![Terminal, desktop app and VS Code](https://img.shields.io/badge/runs_in-terminal_·_desktop_·_VS_Code-5b8def)
+![7 languages](https://img.shields.io/badge/speaks-7_languages-7fc98b)
+![Everything stays on your computer](https://img.shields.io/badge/storage-local_only-8e8e99)
 
-## Try it
+<img src="media/terminal.gif" width="850" alt="A dragon beside the terminal prompt: it greets, works along, panics at failing tests, cheers a commit and breathes fire when the work is done">
+
+[Features](#features) · [Install](#install) · [How it works](#how-it-works) · [Feeding](#feeding) · [Creatures](#creatures) · [Commands](#commands) · [Privacy](#tokens-and-privacy)
+
+</div>
+
+## Features
+
+- 🐾 **Reacts to your work.** It works while Claude works, is sad about errors, gets bored when nothing happens and naps after a while.
+- 💬 **Comments in its own words.** It notices your prompts, failing tests, commits, late nights and the file you have edited for the fifth time.
+- 🎭 **Has a character.** Every creature has its own stats, tastes, hobby, food and way of speaking. Some adore you, some roast you.
+- 🔥 **Puts on a show.** Each has one big scene of its own, such as breathing fire, for when a long turn is over.
+- 🥚 **More to discover.** There is a whole catalog, from one star to five. This page shows only a few.
+- 🖥️ **Lives where you do.** Beside the prompt in the terminal and the desktop app, strolling above it in VS Code.
+- 🌍 **Speaks seven languages.** English, Polish, German, Spanish, French, Japanese and Brazilian Portuguese.
+- 🪙 **Spends only what you give it.** The bowl is its whole budget. When it is empty, it uses no tokens at all.
+
+## Install
+
+Sidelings is not in a marketplace yet, so get the code and point Claude Code at it:
 
 ```
-claude --plugin-dir .
+git clone https://github.com/DamianWaleciuk/sidelings.git
+claude --plugin-dir ./sidelings
 ```
+
+To have it in every session, VS Code included, put the folder in `~/.claude/settings.json` instead:
+
+```json
+{
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "/path/to/sidelings"
+  }
+}
+```
+
+Then say hello:
+
+```
+/sidelings pets       choose who keeps you company
+/sidelings feed 50k   let it speak its own mind
+```
+
+## How it works
+
+There is nothing to set up and nothing to look after. You work as always, and the pet follows along:
+
+| When | The pet |
+| --- | --- |
+| you send a prompt | may comment on what you are up to |
+| Claude works | works too |
+| a command fails | is sad, or panics, or enjoys it: that depends on who it is |
+| a turn ends | is glad, and after a minute or more of work plays its big scene |
+| nothing happens | idles, is bored after a minute and naps two minutes later |
+| you click it | likes being petted |
+
+It stays out of the way: a click closes a bubble, a written line closes by itself, and no hook ever waits for the pet to think.
+
+### In VS Code
+
+The panel has no room beside the prompt, so there the pet strolls above it, with buttons for everything you would otherwise type.
+
+<div align="center">
+<img src="media/panel.gif" width="640" alt="A goose strolling above the prompt of the VS Code panel, stopping to comment on a failed test">
+</div>
+
+## Feeding
+
+Out of the box a pet says lines written for it. Feed it, and it comments on your work **in its own words**, through Haiku on your own Claude account.
+
+<div align="center">
+<img src="media/feed.gif" width="850" alt="The menu of a beaver: twig, bark, birch and log, each with its tokens and its estimated price">
+</div>
+
+**Nothing is bought.** A dish is leave to use up to that many tokens. A remark takes about 1,360 of them by estimate, so 50,000 tokens are about 36 remarks and well under a cent.
+The emptier the bowl, the rarer the remarks, and `/sidelings punish` takes tokens back at any time.
+
+## Creatures
+
+Some are common and some are very rare. Here are four of them. The others you will have to meet yourself.
+
+<div align="center">
+<img src="media/creatures.gif" width="720" alt="A rubber duck, a beaver, a grumpy cat and a dragon, each in its big scene, above four question marks">
+</div>
+
+Each one has a character card, with what it likes, what it cannot stand and how much mercy you can expect:
+
+<div align="center">
+<img src="media/card.gif" width="480" alt="The character card of the grumpy cat: four stars, likes failing tests, dislikes being thanked, roast master 100%">
+</div>
+
+## Commands
 
 | Command | What it does |
 | --- | --- |
+| `/sidelings pets` | your creatures, to choose who is out; also `pets <name>`, and `pets hide` for nobody |
+| `/sidelings stats` | the character card |
 | `/sidelings feed [amount]` | puts tokens in the bowl, such as `50k`; without an amount it opens the menu |
-| `/sidelings punish [amount]` | takes tokens back |
-| `/sidelings stats` | the character card of your pet, over the whole window: its picture, stats and tastes |
-| `/sidelings pets` | your creatures, to choose which one keeps you company, or nobody; also `pets <name>` and `pets hide` |
-| `/sidelings settings` | the language, what is in the bowl and what was used |
-| `/sidelings language [name]` | the language of the pet and its menus: English, Polish, German, Spanish, French, Japanese or Portuguese |
-| `/sidelings pet` | pets it; a click on the pet does the same |
+| `/sidelings punish [amount]` | takes tokens back, all of them without an amount |
+| `/sidelings pet` | pets it; a click does the same |
 | `/sidelings sleep`, `wake` | no remarks and no tokens used until you wake it |
+| `/sidelings special` | plays its big scene |
+| `/sidelings settings` | the language, how it speaks to you, what is in the bowl and what was used |
+
+<details>
+<summary>More commands</summary>
+
+| Command | What it does |
+| --- | --- |
+| `/sidelings language [name]` | the language of the pet and its menus |
+| `/sidelings gender [he \| she \| any]` | how the pet speaks to you in languages whose grammar asks for it; `any`, the default, gives no gender away |
 | `/sidelings happy`, `sad`, `bored`, `eat`, `work`, `idle` | plays an animation |
 
-**Tokens:** nothing is bought. The bowl is how much of your own Claude account the pet may use for its remarks, on Haiku.
-An empty bowl means it uses none.
+</details>
 
-**Privacy:** for a remark it sends the model the start of your prompt, short notes of what happened, with file names, and the start of Claude's answer without its blocks of code.
-Never the commands that ran, their output or your files themselves. Everything it remembers stays on your computer.
+## Tokens and privacy
 
-## See the creatures
+- **The bowl is the limit.** The pet uses only tokens you gave it, shared by all your sessions. Empty, hidden or asleep, it uses none.
+- **What is sent for a remark:** the start of your prompt, short notes of what happened, with file names, and the start of Claude's answer without its blocks of code.
+- **What is never sent:** the commands that ran, their output and the contents of your files.
+- **What is remembered** stays on your computer. There is no server and no account of ours.
+
+## Develop
 
 ```
 npm install
-npm run preview
+npm run check      # types, validation and tests
+npm run preview    # draws every creature and opens a page with them: spoilers!
+npm run media      # makes the pictures of this page again, with Chrome or Edge
 ```
 
-This draws every creature and opens a page with a GIF of each, showing all it can do.
-The files are in `.preview/`, which is not in git, so run it again after a fresh clone or a change to a drawing.
+`npm run check` needs `.claude-plugin/types/`, which Claude Code writes the first time it loads the mod with `--plugin-dir`.
+The GIFs here are drawn by the mod's own code, in a made-up conversation that goes faster than a real one. They are not recordings of a session.
 
-## Add a creature
+<details>
+<summary>Add a creature</summary>
 
-1. `npm run new -- red-panda` makes `src/creatures/catalog/red-panda/index.ts` from a starter drawing, with `menu.ts`, `about.ts`, `lines.ts` and `personality.ts` beside it.
-2. Draw the left half of it there, from which all frames are built, and say in `manner` how it speaks. Its own four foods go in `menu.ts` and its words in the other three. What every creature must have is in [src/creatures/CLAUDE.md](src/creatures/CLAUDE.md).
-3. `npm run preview -- red-panda` draws only this one: `.preview/red-panda.png` has every pose, `.preview/red-panda.gif` every animation, `.preview/red-panda-food.png` its food.
+1. `npm run new -- red-panda` makes `src/creatures/catalog/red-panda/` from a starter drawing.
+2. Draw its left half in `index.ts`, from which all frames are built, and say in `manner` how it speaks. Its four foods go in `menu.ts`, its big scene in `special.ts` and its words in `about.ts`, `lines.ts` and `personality.ts`. What every creature must have is in [src/creatures/CLAUDE.md](src/creatures/CLAUDE.md).
+3. `npm run preview -- red-panda` draws only this one: every pose, every animation and its food, in `.preview/`.
 4. `npm run check` tells whether it keeps the rules.
 
 To remove one, delete its folder and run `npm run new` without a name.
 
-## Develop
-
-`npm run check` runs the types, the validation and the tests. It needs `.claude-plugin/types/`, which Claude Code writes the first time it loads the mod with `--plugin-dir`.
+</details>
 
 The layout of the code, the rules and the decisions are in [CLAUDE.md](CLAUDE.md).

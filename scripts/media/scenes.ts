@@ -1,0 +1,283 @@
+/** The scenes of the README: what is typed, done and said, and when. The pets, bubbles, panes and their lines are the mod's own; the conversation around them is made up. */
+import type { Elements } from 'claude-code'
+
+import type { Act, Bubble, Mood } from '../../types'
+import { CREATURES } from '../../src/creatures/catalog'
+import { stepAtTime } from '../../src/creatures/model/animation'
+import type { Creature } from '../../src/creatures/model/creature'
+import type { Bowl } from '../../src/food/bowl'
+import { drawPetBand } from '../../src/ui/panel/band'
+import { createStroll } from '../../src/ui/panel/stroll'
+import { drawCard, spacingIn } from '../../src/ui/panes/card'
+import { drawFeedPane } from '../../src/ui/panes/feed'
+import { PANE_ROWS } from '../../src/ui/styles/panes'
+import { ROWS } from '../../src/ui/styles/terminal'
+import { drawOnFloor, marginIn } from '../../src/ui/terminal/beside-prompt'
+import { drawCardArt } from '../../src/ui/terminal/card-art'
+import { drawOverPane } from '../../src/ui/terminal/over-pane'
+import { drawGrid } from '../../src/ui/grid'
+import { wordsIn } from '../../src/words'
+import { Stage, panelElements, terminalElements } from './elements'
+import { CHAR } from './style'
+
+export type Scene = {
+  width: number
+  height: number
+  /** A scene of no length is a still picture. */
+  lengthMs: number
+  /** The page at a moment; it is asked for one after the other. */
+  draw: (ms: number) => string
+}
+
+const words = wordsIn('en')
+const nothing = async () => undefined
+const creature = (id: string): Creature => {
+  const found = CREATURES[id]
+  if (found === undefined) throw new Error(`No creature "${id}"`)
+  return found
+}
+
+/** What a scene shows at a moment, changed by its cues. */
+type Show = { act: Act; bubble: Bubble | null; tokens: number; typed: string; isWorking: boolean; pane: boolean; talk: string[] }
+type Cue = readonly [ms: number, change: Partial<Omit<Show, 'act' | 'bubble' | 'talk'>> & { mood?: Mood; say?: string | null; add?: string; type?: string }]
+
+const KEY_MS = 45
+
+/** Plays cues in order, with what is typed letter by letter, and tells since when the mood shown is on. */
+function play(cues: readonly Cue[], tokens: number) {
+  const show: Show = { act: { mood: 'idle', id: 0 }, bubble: null, tokens, typed: '', isWorking: false, pane: false, talk: [] }
+  let next = 0
+  let since = 0
+  let typing: { text: string; from: number } | undefined
+  return (ms: number): Show & { since: number } => {
+    for (let cue = cues[next]; cue !== undefined && cue[0] <= ms; cue = cues[next]) {
+      const { mood, say, add, type, ...rest } = cue[1]
+      next += 1
+      Object.assign(show, rest)
+      if (mood !== undefined) {
+        show.act = { mood, id: next }
+        since = ms
+      }
+      if (say !== undefined) show.bubble = say === null ? null : { text: say, id: next }
+      if (add !== undefined) show.talk.push(add)
+      if (type !== undefined) typing = { text: type, from: ms }
+      if (rest.typed !== undefined) typing = undefined
+    }
+    if (typing) show.typed = typing.text.slice(0, Math.floor((ms - typing.from) / KEY_MS))
+    return { ...show, since }
+  }
+}
+
+const TITLE = 30
+const COLUMNS = 104
+const FOOTER = 1
+const FLOAT_COLUMNS = 40
+
+const px = (columns: number, rows: number) => ({ x: columns * CHAR.width, y: rows * CHAR.height })
+const titled = (body: string) =>
+  `<div class="title"><i style="left:12px;background:#ff5f57"></i><i style="left:28px;background:#febc2e"></i><i style="left:44px;background:#28c840"></i>claude</div>${body}`
+
+/** A window of the terminal with its prompt, the pet beside it or on top of the pane, whichever is open. */
+function terminalScene(id: string, rows: number, lengthMs: number, tokens: number, cues: readonly Cue[]): Scene {
+  const pet = creature(id)
+  const stage = new Stage('terminal', FOOTER + ROWS.box)
+  const at = play(cues, tokens)
+  const elements = terminalElements
+  const margin = marginIn(pet, COLUMNS)
+  const size = px(COLUMNS, rows)
+  const working = ['✻', '✽', '✢', '·', '✢', '✽']
+  const line = '─'
+  let before = 0
+  return {
+    width: size.x + 2 * CHAR.width,
+    height: size.y + TITLE + CHAR.height / 2,
+    lengthMs,
+    draw(ms) {
+      const { act: asked, bubble, tokens: inBowl, typed, isWorking, pane, talk } = at(ms)
+      stage.advance(ms - before)
+      before = ms
+      const act: Act = isWorking && asked.mood === 'idle' ? { ...asked, mood: 'work' } : asked
+      const bowl: Bowl = { tokens: inBowl, days: {} }
+      const cell = pane ? 0 : margin.left + pet.width / 2 + margin.right + 1
+      const promptColumns = COLUMNS - cell
+      const rule = stage.draw({ type: 'Text', props: { color: 'promptBorder' }, children: [line.repeat(promptColumns)] })
+      const spinner = isWorking ? `<div class="row"> </div><div class="row accent">${working[Math.floor(ms / 160) % working.length]} Working… <span class="faint">(esc to interrupt)</span></div>` : ''
+      const prompt = [
+        rule,
+        `❯ ${typed}<span class="cursor"> </span>`,
+        rule,
+        '<span class="faint">  ? for shortcuts</span>',
+      ].map(row => `<div class="row">${row}</div>`)
+      const actions = { feed: nothing, take: nothing, close: nothing }
+      const beside = pane
+        ? ''
+        : `<div style="position:absolute;right:0;bottom:0">${stage.draw(
+            drawOnFloor(elements, { pet, act, bubble, floatColumns: FLOAT_COLUMNS, floatRows: ROWS.float, margin, bowl, words, footerRows: FOOTER, windowRows: rows }),
+          )}</div>`
+      const open = pane
+        ? stage.draw(
+            drawOverPane(elements, drawFeedPane(elements, pet, bowl, words, actions), {
+              pet,
+              act,
+              bubble,
+              bodyColumns: COLUMNS,
+              rows: PANE_ROWS.feed,
+              scroll: { offset: 0, bodyRows: PANE_ROWS.feed },
+            }),
+          )
+        : ''
+      const body = `${talk.join('')}${spinner}<div class="row"> </div>${open}${prompt.join('')}`
+      return titled(
+        `<div class="terminal" style="height:${size.y}px;margin:0 ${CHAR.width}px"><div style="position:absolute;bottom:0;left:0;right:0">${body}</div>${beside}</div>`,
+      )
+    },
+  }
+}
+
+const blank = '<div class="row"> </div>'
+const said = (text: string) => `${blank}<div class="row"><span class="said">❯ ${text} </span></div>`
+const did = (what: string, result: string, look: 'good' | 'bad' = 'good') =>
+  `${blank}<div class="row"><span class="${look}">●</span> ${what}</div><div class="row"><span class="faint">  ⎿  </span>${look === 'bad' ? `<span class="bad">${result}</span>` : `<span class="faint">${result}</span>`}</div>`
+const told = (text: string) => `${blank}<div class="row">● ${text}</div>`
+
+const FIX = 'the login loops back to itself, fix it and commit'
+
+/** A whole turn: a prompt, an error, a commit it likes, and fire at the end. */
+const work = (): Scene =>
+  terminalScene('dragon', 24, 25_000, 48_200, [
+    [0, { say: 'Sound the fanfare! ...A paper clip fell down. It will do.' }],
+    [1_800, { type: FIX }],
+    [4_500, { typed: '', add: said(FIX), isWorking: true, say: 'Lower the drawbridge! It is a ruler. So are we.', mood: 'idle' }],
+    [8_300, { add: did('<b>Bash</b>(npm test)', '2 failed, 41 passed', 'bad'), mood: 'sad', say: 'An uprising in the logs! Our armour! The left walnut!' }],
+    [11_800, { mood: 'idle', say: null }],
+    [12_600, { add: did('<b>Update</b>(src/auth/session.ts)', 'Added 3 lines, removed 1 line') }],
+    [14_200, { add: did('<b>Bash</b>(npm test)', '43 passed') }],
+    [15_400, { add: did('<b>Bash</b>(git commit -m "fix: keep the session")', '1 file changed'), mood: 'happy', say: 'A commit! Into the hoard! We shall sleep on that one.' }],
+    [19_200, { add: told('Fixed and committed. The session was read before it was saved.'), isWorking: false, mood: 'special', say: null }],
+    [24_000, { mood: 'idle' }],
+  ])
+
+/** The menu opens, and what is picked lands in the bowl. */
+const feed = (): Scene =>
+  terminalScene('beaver', 23, 12_000, 3_000, [
+    [600, { type: '/sidelings feed' }],
+    [2_000, { typed: '', pane: true }],
+    [5_200, { tokens: 53_000, mood: 'eat' }],
+    [8_200, { pane: false, mood: 'happy', add: said('/sidelings feed') + `<div class="row"><span class="faint">  ⎿  ${words.pickFood}</span></div>` }],
+    [10_400, { mood: 'idle' }],
+  ])
+
+const CARD_COLUMNS = 72
+/** The character card, with the pet idling on it. */
+const card = (): Scene => {
+  const pet = creature('grumpy-cat')
+  const stage = new Stage('terminal')
+  const elements = terminalElements
+  const size = px(CARD_COLUMNS, PANE_ROWS.card)
+  let before = 0
+  return {
+    width: size.x,
+    height: size.y,
+    lengthMs: 8_000,
+    draw(ms) {
+      stage.advance(ms - before)
+      before = ms
+      const since = Date.UTC(2026, 11, 16)
+      const drawn = drawCard(elements, {
+        pet,
+        words,
+        since,
+        art: drawCardArt(elements, pet, { mood: 'idle', id: 0 }),
+        columns: CARD_COLUMNS,
+        rows: PANE_ROWS.card,
+        limit: PANE_ROWS.card,
+        spacing: spacingIn(PANE_ROWS.card),
+        feed: nothing,
+        close: nothing,
+      })
+      return `<div class="terminal" style="height:${size.y}px">${stage.draw(drawn)}</div>`
+    },
+  }
+}
+
+const PANEL = { width: 640, height: 480, columns: 84 } as const
+/** Into its walk, where the goose is just setting off. */
+const WALKED_MS = 12_600
+const RENAME = 'rename the button and run the tests'
+
+/** The pet strolls above the prompt of the editor, stops to speak and goes on. */
+const panel = (): Scene => {
+  const pet = creature('goose')
+  const elements = panelElements as Elements['vscode']
+  const stage = new Stage('panel')
+  const stroll = createStroll()
+  const at = play([
+    [0, { add: `<div class="asked">${RENAME}</div>`, isWorking: true }],
+    [1_500, { add: '<div class="step"><b>Edit</b> <code>src/ui/SaveButton.tsx</code></div>' }],
+    [4_200, { add: '<div class="step bad"><b>Bash</b> <code>npm test</code><br><span class="bad">1 failed, 17 passed</span></div>', mood: 'sad', say: "Shout at it. I'll hold its coat." }],
+    [8_800, { mood: 'idle', say: null }],
+    [11_000, { add: '<div class="step"><b>Bash</b> <code>npm test</code><br><span class="faint">18 passed</span></div>' }],
+    [12_600, { add: '<div>Renamed, and the tests pass again.</div>', isWorking: false, mood: 'special' }],
+    [17_100, { mood: 'happy', say: "Clap. Once. That's plenty. Now tip the goose." }],
+  ], 48_200)
+  const actions = { feed: nothing, stats: nothing, pets: nothing, pet: nothing, sleep: nothing, wake: nothing, settings: nothing, hush: nothing }
+  // It has walked already when the scene begins.
+  drawPetBand(elements, { pet, mood: 'idle', bubble: null, bowl: { tokens: 0, days: {} }, words, columns: PANEL.columns, stroll, now: 0, actions })
+  return {
+    width: PANEL.width,
+    height: PANEL.height,
+    lengthMs: 21_000,
+    draw(ms) {
+      const { act, bubble, tokens, talk, since } = at(ms)
+      stage.pictureMs = ms - since
+      const band = drawPetBand(elements, { pet, mood: act.mood, bubble, bowl: { tokens, days: {} }, words, columns: PANEL.columns, stroll, now: WALKED_MS + ms, actions })
+      return `<div class="panel" style="height:${PANEL.height}px"><div class="tab">Claude Code</div><div class="talk">${talk.join('')}</div><div class="band">${stage.draw(band)}</div><div class="ask faint">Ask Claude…</div></div>`
+    },
+  }
+}
+
+const GALLERY = { width: 720, height: 320, /** From one creature's big scene to the next one's. */ stagger: 350, restMs: 700 } as const
+/** Those shown in the README. The rest are for the person to find, so there are as many question marks. */
+const KNOWN = ['rubber-duck', 'beaver', 'grumpy-cat', 'dragon'] as const
+const UNKNOWN = [
+  '....AAAAAA....',
+  '..AAAAAAAAAA..',
+  '..AAA....AAA..',
+  '..AA......AA..',
+  '..........AA..',
+  '.........AAA..',
+  '.......AAAA...',
+  '......AAA.....',
+  '......AA......',
+  '......AA......',
+  '..............',
+  '......AA......',
+  '......AA......',
+  '..............',
+  '..............',
+  '..............',
+]
+/** A few creatures with their big scenes, and the rest as a riddle. */
+const creatures = (): Scene => {
+  const stage = new Stage('terminal')
+  const figure = (drawing: string, name: string, stars: string, look = '') => `<figure class="${look}"><div class="terminal">${drawing}</div><b>${name}</b><span>${stars}</span></figure>`
+  const riddles = KNOWN.map(() => figure(stage.draw(drawGrid(terminalElements, UNKNOWN, { A: '#5a5a68' })), '???', '&nbsp;', 'riddle')).join('')
+  return {
+    width: GALLERY.width,
+    height: GALLERY.height,
+    lengthMs: 7_200,
+    draw(ms) {
+      const figures = KNOWN.map((id, index) => {
+        const pet = creature(id)
+        const { special } = pet.animations
+        const into = ms - GALLERY.restMs - index * GALLERY.stagger
+        const isOn = into >= 0 && into < special.reduce((sum, step) => sum + step.ms, 0)
+        const { grid } = isOn ? stepAtTime(special, into) : pet.acts.breathe[0]
+        return figure(stage.draw(drawGrid(terminalElements, grid, pet.palette)), pet.about.en.name, '★'.repeat(pet.rarity))
+      })
+      return `<div class="gallery">${figures.join('')}${riddles}</div>`
+    },
+  }
+}
+
+export const SCENES: Readonly<Record<string, () => Scene>> = { terminal: work, feed, card, panel, creatures }
