@@ -97,6 +97,11 @@ for (const [id, creature] of Object.entries(CREATURES)) {
   })
 }
 
+test('the catalog has creatures of every rarity', () => {
+  const all = Object.values(CREATURES)
+  expect([1, 2, 3, 4, 5].map(stars => all.filter(({ rarity }) => rarity === stars).length)).toEqual([7, 6, 4, 4, 2])
+})
+
 test('no two creatures share a name, a nature or an icon', () => {
   const all = Object.values(CREATURES)
   for (const code of LANGUAGE_CODES) expect(new Set(all.map(({ about }) => about[code].name.toLowerCase())).size).toBe(all.length)

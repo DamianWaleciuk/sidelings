@@ -66,6 +66,9 @@ Rules:
 - Everything is local (`$.store`). No Supabase until there is syncing, trading or a ranking; keep storage behind its own module.
 - One language for all, chosen in the settings and English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). The pet speaks it, through Haiku and in its own 24 lines, and menus, buttons, stats and answers are written in it. Commands themselves stay English. The lines in `personality.ts`, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
 - Every creature has a personality of its own, which nobody can change.
+- Creatures from memes take the motif only: the name and the drawing are our own, as the mod is for others and some memes have owners.
+- Only the beaver swears, in Polish in every language, as that is its meme: from delight, in 3 or 4 of its 24 lines, and never at the person.
+- Creatures differ in size, and larger means wider, not higher: a higher one would be under its bubble.
 - Lines come from written pools of the creature. A fed pet comments on the work in its own words instead, through Haiku (`$.model.complete`, on the account of the session); the pools stay as the fallback and for greetings and petting. Chosen over a model of our own: about 850 tokens a remark by estimate, so cents a month.
 - Feeding is the only switch and the only budget: the person puts tokens in the bowl, the pet spends them on remarks, and the emptier the bowl the rarer they are (1, 3, then 10 minutes). Nothing is bought: say so wherever tokens are given. Hungry, it asks no model: every other line is one of its six about the empty bowl, with how to feed it, and those between are its written ones. Unasked that is at most every ten minutes. No falling ill, and no XP for being fed.
 - `punish` takes tokens back. `sleep` puts the pet to bed until woken, in every session: no remarks, nothing spent.
@@ -83,6 +86,7 @@ Rules:
 - With nothing happening the pet idles, is bored after a minute and naps two minutes later. In the terminal and the desktop app it is also bored while the window has no focus, and glad when the person is back after 30 s or more. VS Code does not tell its panel about the focus, so there only time counts.
 - Creatures will be collected: they hatch from eggs, and the more stars (`rarity`, 1 to 5), the smaller the chance. The stars are there, hatching is not yet: until then `meetAll` gives everybody every creature in the catalog as the session starts, with the day it was met.
 - The person chooses which of their creatures is out, or nobody: hidden, nothing is drawn, said or spent in any session. In VS Code the band goes too, so `/sidelings pets` is the way back.
+- In a full window only the tiles of that list scroll, so that its title and the buttons to hide the pet and to close stay in sight; elsewhere the host scrolls all of it. The keys 1 to 9 choose the first nine, a click or `/sidelings pets <name>` any.
 - Which creature is out can change at any time: ask `currentPet($)`, never take one from the catalog.
 - A cell taller than the prompt is cut, so the pet floats up from a one-row cell.
 - In the terminal the pet stands on a floor, one line with the lower line of the prompt, and what is in the bowl is under it, short (`3.2k`). The line is as many rows up as the footer has: one, those of the person's own status line, and those of the list of agents Claude Code draws while any runs (one a running agent, a blank row and `main`; finished ones are not drawn: `src/pet/agent-rows.ts`), which the mod only looks at (`footerRows` in `src/pet/place.ts`). The pet's floor is always level with the prompt's lower line, and the bubble rises with it.
@@ -106,6 +110,6 @@ Rules:
 1. Measure own words for real: tokens and cost a remark and a day, from the tally (`/sidelings settings`), and the estimate in `costs.ts` set by it.
 2. Buttons beside the pet in the terminal, if commands are not enough.
 3. XP and levels, safe with several sessions writing at once (`ifVersion`).
-4. Eggs and rolling, once there are five creatures, one per rarity.
+4. Eggs and rolling.
 5. Messages from other sessions.
 6. A recording in the README, licence, publishing.

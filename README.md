@@ -5,6 +5,7 @@ It sits beside the prompt in the terminal and the desktop app, and strolls above
 
 It works while Claude works, is sad about errors, gets bored when nothing happens and naps after a while.
 Feed it, and it comments on your work in its own words.
+There are 23 creatures, from a rubber duck that only asks questions to a small, vain dragon, and all of them are yours to choose from.
 Every creature has its own stats, tastes, hobby and food, and they show in what it says and does.
 
 ## Try it

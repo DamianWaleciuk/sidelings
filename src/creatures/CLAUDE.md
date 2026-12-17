@@ -12,8 +12,8 @@ The types and `tests/creatures.test.ts` refuse a creature without these.
 | It gets bored (`-_-`) | `mouthRow` | flat and sideways eyes, a flat mouth, a yawn |
 | It has four idle acts | `signature`: an act no other creature has | `breathe`, `look` and `stretch`, and the order and pauses, which change |
 | It gets about the panel in its own way | `gait` | strides both ways, eyes on where it goes |
-| It has its own food | `menu.ts`: four dishes of 12 by 12 dots, from a bite to a feast, that look like no other creature's, in shape and not just in colour; `foodIcon`: one emoji of it | the menu and the button that feeds; the portions in tokens are the same for all (`src/food/foods.ts`) |
-| It is called something | `about.ts`: name (16 columns at most), character in a sentence or two, hobby and dishes, in all seven languages | its card, the menu and what the model is told (the English ones) |
+| It has its own food | `menu.ts`: four dishes of 12 by 12 dots, from a bite to a feast, that look like no other creature's, in shape and not just in colour; `foodIcon`: one emoji of it that no other creature has | the menu and the button that feeds; the portions in tokens are the same for all (`src/food/foods.ts`) |
+| It is called something | `about.ts`: name (16 columns at most, and no other creature's in any language, as `/sidelings pets <name>` picks by it), character in a sentence or two, hobby and dishes, in all seven languages | its card, the menu and what the model is told (the English ones) |
 | It has something to say | `lines.ts`: 24 lines, six of them for an empty bowl, only this animal would say, in all seven languages, at most 60 columns each (a Japanese letter takes two). Jokes are retold and not translated word by word, and assume no gender of the reader | nothing more |
 | It has a personality of its own | `personality.ts`: how it talks in English, with jokes about the work; no two creatures share one | these lines are said beside its own ones, in English only |
 | It speaks in its own form | `manner` in `index.ts`: one or two English sentences, at most 200 characters, on the form of its speech and not its subject ("Every line you say is a question."); the rabbit and the cat have none | a line in what the model is told, before its rules |
@@ -37,25 +37,43 @@ The personality is how it talks, the nature how it behaves; both belong to the c
 | `courage` | errors terrify it, sad for longer | shrugs errors off |
 
 - A liked topic makes it happy and a disliked one grumpy, at no cost in tokens.
-- The hobby, the favourite dish, the `likes` and the `dislikes` each come up in one of five remarks of its own words, by chance (`tasteOf`). So the character tells how it is and names no chore or thing, or every remark is about that. Write the hobby to follow "Your hobby is", without a full stop.
+- The hobby, the favourite dish, the `likes` and the `dislikes` each come up in one of five remarks of its own words, by chance (`tasteOf`). So the character tells how it is and names no chore or thing, or every remark is about that. The same goes for `manner`: the form alone, without the props of its jokes. Write the hobby to follow "Your hobby is", without a full stop.
 - After its favourite dish it is happy for a while longer.
 - Spread the points: a creature that is high in everything is nobody.
 - Speed, pauses and chances follow every percent; what it says changes with each fifth of the scale (0, 20, 40, 60, 80), and the middle one says nothing.
 
 `signature` is what tells creatures apart: make it something only this animal would do.
 
+## Words
+
+- Decide first how it sees the world and what form its speech has. A line is good when one can tell who says it without a name or a picture: a small scene with an exact detail, and the turn at the end.
+- The jokes already told are in the catalog: read the lines of the other creatures before writing.
+- One gag comes at most twice in the 24 lines, and no picture twice in `lines.ts` and `personality.ts` together.
+- Odd grammar sounds like the animal, never like a foreigner: broken verbs (German "du nix") mock people and not the pet.
+- A joke on a word works only where programmers of that language use the word: find another one there, do not translate it.
+- Read each language as a native who never saw the English: idioms, and second meanings of words such as tail or stroke, above all in the lines about petting. A plural that counts the reader in can give away a gender too.
+- End no line with the character `…`: the bubble takes it for text that was cut. Write three dots.
+
 ## Drawing
 
 A recipe is the LEFT HALF of the sitting pose, where the eyes and the mouth are, and, if wanted, rows for `sad` and `twitch`.
 
-- The standard size is a half of 10 dots by 16 to 24 rows; the row count is a multiple of 4. The builder adds 4 rows for the hop and the stretch.
-- One character is 2 by 4 dots and has ONE colour. Keep eyes, cheeks and nose in different characters; `preview` reports clashes of the eyes and tears, the rest is for your own eyes.
+- The half is 10, 12 or 14 dots wide and 16 or 20 rows high. The builder adds 4 rows for the hop and the stretch.
+- Larger means wider, not higher: the terminal shows 10 rows of characters over the floor and a bubble of three lines takes 5, so 5 are left for the pet, which is 20 dots. The rabbit, with 24, came before the rule and is the only exception: a bubble covers the tips of its ears.
+- The eyes are under the first four rows of the half, which the arrow of a bubble may cover, and over the last four, which are under the blanket in bed.
+- A creature that floats has the last two rows of its half empty, so that it hangs over the floor in the terminal too, where nobody sees it move about.
+- One character is 2 by 4 dots and has ONE colour, the one most of its dots ask for: a few dots of another are drawn in the wrong one. Keep eyes, cheeks and nose in different characters; `preview` reports clashes of the eyes and tears, the rest is for your own eyes.
 - `mouthRow` is right under the nose, which closes the open mouth at the top. Give `M` the colour of the nose: they share a character.
 - The rows of `signature` are left halves on both sides, `right` ones too.
-- `squashRow` is left out to breathe and repeated to stretch, so pick a row of plain sides.
-- Outlines read better than filled shapes.
+- `squashRow` is left out to breathe and repeated to stretch, so pick a row of plain sides. What is above it moves down a row then, into other characters: see that no teeth or bib swallow the mouth.
+- Outlines read better than filled shapes; one solid spot of a second colour, such as teeth, a bill or a tail, tells the animal at once. Join every part to the next: loose pieces do not read.
+- The first drawing mostly looks like something else. Say what a stranger would see, beside the other creatures, and change the one thing that misleads.
 - Draw everything ourselves. No art from asciiart.eu (personal use only) and none that copies `/buddy`.
 
 ## Where in `model/`
 
-`recipe.ts` builds the frames, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (`hop`, and `walk`, which needs the rows of a raised paw in `step`: add `float` or `slither` with the first creature that needs it), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
+`recipe.ts` builds the frames, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (`hop`; `walk`, which needs the rows of a raised paw in `step`; `float`, slowly up and down without a squat; `slither`, in and out along the ground, which it never leaves), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
+
+## Committing
+
+One commit a creature: `git add` its folder and `catalog/index.ts`, then a plain `git commit`. `git commit <paths>` leaves an old `plugin.json` staged, as the hook adds the version while committing.
