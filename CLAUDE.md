@@ -79,7 +79,7 @@ Rules:
 - Only the beaver swears, in Polish in every language, as that is its meme: from delight, in 3 or 4 of its 30 lines, and never at the person.
 - The name of a creature is shown with a capital letter, in every language: `petName` in `src/words/`. In `about.ts` it stays as in a sentence, for the model.
 - Creatures differ in size, and larger means wider, not higher: a higher one would be under its bubble.
-- Lines come from written pools of the creature. A fed pet comments on the work in its own words instead, through Haiku (`$.model.complete`, on the account of the session); the pools stay as the fallback and for greetings and petting. Chosen over a model of our own: about 1,360 tokens a remark by estimate, so cents a month.
+- Lines come from written pools of the creature. A fed pet comments on the work in its own words instead, through Haiku (`$.model.complete`, on the account of the session); the pools stay as the fallback and for greetings and petting. Chosen over a model of our own: about 2,200 tokens a remark, measured over 470 of them (1,460 in and 720 out), which is $0.0005, so 30 to 60 cents a month at 20 to 40 remarks a day.
 - Feeding is the only switch and the only budget: the person puts tokens in the bowl, the pet spends them on remarks, and the emptier the bowl the rarer they are (1, 3, then 10 minutes). Nothing is bought: say so wherever tokens are given. Hungry, it asks no model: every other line is one of its six about the empty bowl, with how to feed it, and those between are its written ones, a greeting first. Unasked that is at most every ten minutes. No falling ill, and no XP for being fed.
 - `punish` takes tokens back. `sleep` puts the pet to bed until woken, in every session: no remarks, nothing spent.
 - No hook waits for a remark. Only the start of the prompt, short notes of events with file names and, at the end of a turn, the start of Claude's answer without its blocks of code are sent: never commands, output or file contents.
@@ -130,9 +130,8 @@ Rules:
 
 ## Next
 
-1. Measure own words for real: tokens and cost a remark and a day, from the tally (`/sidelings settings`), and the estimate in `costs.ts` set by it.
-2. Buttons beside the pet in the terminal, if commands are not enough.
-3. XP and levels, safe with several sessions writing at once (`ifVersion`).
-4. Eggs and rolling.
-5. Messages from other sessions.
-6. Licence, publishing.
+1. Buttons beside the pet in the terminal, if commands are not enough.
+2. XP and levels, safe with several sessions writing at once (`ifVersion`).
+3. Eggs and rolling.
+4. Messages from other sessions.
+5. Licence, publishing.

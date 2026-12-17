@@ -85,7 +85,7 @@ Out of the box a pet says lines written for it. Feed it, and it comments on your
 <img src="media/feed.gif" width="850" alt="The menu of a beaver: twig, bark, birch and log, each with its tokens and its estimated price">
 </div>
 
-**Nothing is bought.** A dish is leave to use up to that many tokens. A remark takes about 1,360 of them by estimate, so 50,000 tokens are about 36 remarks and well under a cent.
+**Nothing is bought.** A dish is leave to use up to that many tokens. A remark takes about 2,200 of them, measured, so 50,000 tokens are about 22 remarks and about a cent.
 The emptier the bowl, the rarer the remarks, and `/sidelings punish` takes tokens back at any time.
 
 ## Creatures

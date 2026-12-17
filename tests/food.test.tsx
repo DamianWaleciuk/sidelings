@@ -1,7 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import rabbit from '../src/creatures/catalog/rabbit'
-import { FULL } from '../src/food/bowl'
+import { BITE, FULL } from '../src/food/bowl'
 import { addToDay, dayOf, paceOf, showDollars, totalOf, worthOf } from '../src/food/costs'
 import { foodsOf, parseTokens } from '../src/food/foods'
 import { wordsIn } from '../src/words'
@@ -26,11 +26,19 @@ test('the emptier the bowl, the rarer the remarks', () => {
   expect([1_000_000, 50_000, 49_999, 10_000, 9_999].map(paceOf)).toEqual([60_000, 60_000, 180_000, 180_000, 600_000])
 })
 
-test('worth goes by an estimate, then by what remarks really took', () => {
-  expect(worthOf(1_360_000, {}).remarks).toBe(1_000)
-  expect(showDollars(worthOf(13_600_000, {}).dollars)).toBe('$1.80')
+test('worth goes by what was measured, then by what remarks really took', () => {
+  expect(worthOf(2_180_000, {}).remarks).toBe(1_000)
+  expect(showDollars(worthOf(21_800_000, {}).dollars)).toBe('$5.06')
+  // What the README says of 50,000 tokens.
+  const { remarks, dollars } = worthOf(50_000, {})
+  expect([remarks, showDollars(dollars)]).toEqual([22, '$0.01'])
   expect(worthOf(850_000, { '2026-01-01': { remarks: 20, input: 32_000, output: 2_000 } }).remarks).toBe(500)
   expect([0, 0.00123, 0.1235].map(showDollars)).toEqual(['$0.00', '$0.0012', '$0.12'])
+})
+
+test('a bite holds an ordinary remark, and the smallest dish at least one', () => {
+  expect(BITE * worthOf(2_180_000, {}).remarks).toBeGreaterThan(2_180_000)
+  expect(Math.min(...foodsOf(rabbit).map(({ tokens }) => tokens))).toBeGreaterThan(BITE)
 })
 
 test('a day adds up, and the last 31 days are kept', () => {

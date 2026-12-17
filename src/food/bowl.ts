@@ -14,8 +14,8 @@ const KEY = 'bowl'
 const TRIES = 5
 /** More does not fit, so that a slip of the finger cannot give away much. */
 export const FULL = 10_000_000
-/** Set aside before each remark, so that sessions speaking at once cannot overspend. With less the pet is hungry. */
-export const BITE = 1_500
+/** Set aside before each remark, so that sessions speaking at once cannot overspend: what an ordinary one takes (`ESTIMATE` in `costs.ts`) and a little more. With less the pet is hungry. */
+export const BITE = 2_200
 
 export const isHungry = ({ tokens }: Bowl): boolean => tokens < BITE
 
