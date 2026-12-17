@@ -4,7 +4,7 @@ import { GAITS } from './gait'
 import { createIdler } from './idle'
 import { slownessOf } from './nature'
 import { CELL_HEIGHT } from './paint'
-import { createJoy, createReactions, MAX_BIT, MIN_COLOURS, PAIN, STARTER } from './reactions'
+import { createJoy, createReactions, MAX_BIT, MIN_COLOURS, PAIN } from './reactions'
 import type { Animation, Creature, CreaturePalette, Grid, Menu, Palette, Rarity, Step } from './creature'
 import type { GaitName } from './gait'
 import type { Reactions } from './reactions'
@@ -54,7 +54,7 @@ export type Recipe = {
   step?: HalfRows
   /** Its own foods, from a bite to a feast; no other creature may have the same drawing. */
   menu: Menu
-  /** Its own 24 lines, in every language. */
+  /** Its own 30 lines, in every language. */
   lines: Lines
   /** One emoji of what it eats, for the button that feeds it. */
   foodIcon: string
@@ -66,8 +66,8 @@ export type Recipe = {
   signature: readonly [OwnPose, OwnPose, ...OwnPose[]]
   /** Its one big scene, such as breathing fire, which it plays now and then. */
   special: Special
-  /** What it does when clicked: its burst of joy, its beaten pose, its grave and how it rises. Without them it has plain ones. */
-  reactions?: Reactions
+  /** What it does when clicked: its burst of joy, its beaten pose, its grave and how it rises. */
+  reactions: Reactions
   /** The row left out to breathe out, and repeated to stretch, best in the belly. */
   squashRow: number
   /** Rows that change when sad, on both sides. */
@@ -117,11 +117,11 @@ function createBlanket(width: number): Grid {
 
 const sizeOf = ({ half, faceWidth }: Recipe) => ({ width: (half[0]?.length ?? 0) * (faceWidth === undefined ? 2 : 1), height: half.length + HOP })
 
-const coloursOf = ({ palette, special, reactions = STARTER }: Recipe): CreaturePalette => ({ ...FACE, ...palette, ...special.palette, ...reactions.palette })
+const coloursOf = ({ palette, special, reactions }: Recipe): CreaturePalette => ({ ...FACE, ...palette, ...special.palette, ...reactions.palette })
 
 /** Refuses what no drawing shows at once: a colour that is taken, a prop that is not there, a burst that is no confetti, or a grave that does not fit. */
 function refuseMistakes(recipe: Recipe): void {
-  const { id, palette, special, reactions = STARTER } = recipe
+  const { id, palette, special, reactions } = recipe
   const refuseTaken = (added: Palette = {}, what: string, used: Palette) => {
     const taken = Object.keys(added).find(key => key in FACE || key in used)
     if (taken !== undefined) throw new Error(`${id}: the colour ${taken} of its ${what} is taken`)
@@ -232,7 +232,7 @@ function createPoser(recipe: Recipe) {
 
 /** Builds every frame and animation of a creature. */
 function drawFrames(recipe: Recipe): Frames {
-  const { half, eye: { x, y }, gait, step, nature, signature, special, reactions = STARTER, squashRow, sad, twitch } = recipe
+  const { half, eye: { x, y }, gait, step, nature, signature, special, reactions, squashRow, sad, twitch } = recipe
   const { isFromSide, width, height, blank, mouths, compose, sitting, look, place, sit } = createPoser(recipe)
 
   const twitching = compose(edit(half, twitch), half)

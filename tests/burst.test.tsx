@@ -320,10 +320,12 @@ test('in VS Code an open bubble and a burst never show together', async ($, on) 
   await ui.unmount()
 })
 
-test('every burst fits in pictures', () => {
-  const sizes = Object.values(CREATURES).flatMap(({ burst: { animation, palette }, width }) => {
-    const { above, pet } = partsOf(animation, 240 - width, 60)
-    return [above, pet].map(part => toSvg(part, palette, { width: 240, isOnce: true }).length)
+// A test for each creature, as all in one take seconds.
+for (const creature of Object.values(CREATURES)) {
+  test(`the burst of ${creature.id} fits in pictures`, () => {
+    const { animation, palette } = creature.burst
+    const { above, pet } = partsOf(animation, 240 - creature.width, 60)
+    const sizes = [above, pet].map(part => toSvg(part, palette, { width: 240, isOnce: true }).length)
+    expect(Math.max(...sizes)).toBeLessThan(131_072)
   })
-  expect(Math.max(...sizes)).toBeLessThan(131_072)
-})
+}

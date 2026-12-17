@@ -21,7 +21,7 @@ export type Spoken = Occasion | 'risen'
 
 /** What can be said on an occasion: the creature's own lines, and in English those of its personality too. */
 export function linesFor({ lines, personality }: Pick<Creature, 'lines' | 'personality'>, language: Language, occasion: Spoken): readonly string[] {
-  if (occasion === 'risen') return lines[language].risen ?? []
+  if (occasion === 'risen') return lines[language].risen
   const own = lines[language][OWN[occasion]]
   return language === DEFAULT_LANGUAGE ? [...own, ...personality[occasion]] : own
 }

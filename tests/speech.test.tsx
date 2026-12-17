@@ -476,14 +476,15 @@ test('in a low window the arrow stays off the eyes too, or is beside the pet', (
   }
 })
 
-test('in a window of 18 rows no line of its own is cut', () => {
-  for (const pet of Object.values(CREATURES)) {
+// A test for each creature, as all in one take seconds.
+for (const pet of Object.values(CREATURES)) {
+  test(`in a window of 18 rows no line of ${pet.id} is cut`, () => {
     for (const [code, own] of Object.entries(pet.lines)) {
       const cut = Object.values(own).flat().flatMap(line => GENDERS.map(gender => speakTo(gender, line))).filter(text => {
         const placed = placeBubble({ pet, bubble: { id: 1, text }, floatColumns: 40, floatRows: 6, windowRows: 18 })
         return placed === undefined || placed.speech.pages.length > 1
       })
-      expect([pet.id, code, cut]).toEqual([pet.id, code, []])
+      expect([code, cut]).toEqual([code, []])
     }
-  }
-})
+  })
+}

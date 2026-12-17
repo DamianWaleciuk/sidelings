@@ -26,7 +26,7 @@ const FAST = Math.floor(FAST_MS / 5)
 const CALM = FAST_MS + HURT_MS
 const FULL_BOWL = { tokens: 1_000_000, days: {} }
 const USAGE = { input_tokens: 700, output_tokens: 20, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }
-const RISEN = dragon.lines.en.risen ?? []
+const RISEN = dragon.lines.en.risen
 
 const lengthOf = (animation: Animation) => animation.reduce((sum, { ms }) => sum + ms, 0)
 const RISING_MS = lengthOf(dragon.animations.risen)

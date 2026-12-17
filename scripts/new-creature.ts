@@ -13,6 +13,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 export default createCreature({
@@ -65,6 +66,7 @@ export default createCreature({
     { eyes: 'closed', left: { 8: '..O.PP.P.N' }, ms: 600 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 12,
 })
 `
@@ -111,6 +113,41 @@ export const SPECIAL: Special = {
 }
 `
 
+const starterReactions = () => `import type { Reactions } from '../../model/reactions'
+
+/** What it does when clicked. TODO: particles, a beaten pose and a grave that only this creature could have, and how it comes back. */
+export const REACTIONS: Reactions = {
+  palette: { G: '#8d93a6' },
+  burst: {
+    // The first is the flash, best the brightest.
+    palette: { S: '#ffd24a', R: '#ff6b7e', G: '#7bd88f', B: '#5cc8ff' },
+    bits: [['S.S', '.S.', 'S.S'], ['RRR', 'R.R', 'RRR']],
+    way: 'fountain',
+  },
+  // As left halves; the crossed eyes and the open mouth are added.
+  hurt: { left: { 0: '...OO.....', 1: '..O..OOOOO' } },
+  grave: [
+    '...GGGGGG...',
+    '.GG      GG.',
+    'G    GG    G',
+    'G  GGGGGG  G',
+    'G    GG    G',
+    'G    GG    G',
+    'G          G',
+    'GGGGGGGGGGGG',
+  ],
+  // From its grave, with a jump, to itself with its eyes open, in 1.2 to 2.5 seconds.
+  risen: [
+    { isGone: true, over: [['grave', 0, 0]], ms: 400 },
+    { isGone: true, over: [['grave', 2, 0]], ms: 100 },
+    { isGone: true, over: [['grave', -2, 0]], ms: 100 },
+    { lift: 4, ms: 300 },
+    { eyes: 'smiling', ms: 200 },
+    { ms: 300 },
+  ],
+}
+`
+
 const todo = (occasion: string, count: number) =>
   `    ${occasion}: [${Array.from({ length: count }, (_, index) => `'TODO ${occasion} ${index + 1}'`).join(', ')}],`
 
@@ -147,10 +184,11 @@ if (id !== undefined) {
   mkdirSync(folder)
   writeFileSync(join(folder, 'index.ts'), starter(id))
   writeFileSync(join(folder, 'special.ts'), starterSpecial())
+  writeFileSync(join(folder, 'reactions.ts'), starterReactions())
   writeFileSync(join(folder, 'menu.ts'), starterMenu())
   writeFileSync(join(folder, 'lines.ts'), starterLines())
   writeFileSync(join(folder, 'about.ts'), starterAbout())
   writeFileSync(join(folder, 'personality.ts'), starterPersonality())
 }
 writeRegistry()
-console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts, its special scene in special.ts, its food in menu.ts and its words in about.ts, lines.ts and personality.ts, then: npm run preview -- ${id}`)
+console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts, its special scene in special.ts, what it does when clicked in reactions.ts, its food in menu.ts and its words in about.ts, lines.ts and personality.ts, then: npm run preview -- ${id}\nIts reactions go into OWN in tests/reactions.test.ts too, as a test cannot find them by itself.`)

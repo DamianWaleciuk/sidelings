@@ -31,14 +31,12 @@ import { createBurst } from '../src/creatures/model/burst'
 import { burstMsOf, createBurstScene } from '../src/creatures/model/burst-scene'
 import { EMPTY } from '../src/creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH } from '../src/creatures/model/paint'
-import { MAX_BIT, MIN_COLOURS, STARTER, WAYS } from '../src/creatures/model/reactions'
+import { MAX_BIT, MIN_COLOURS, WAYS } from '../src/creatures/model/reactions'
 import { createCreature } from '../src/creatures/model/recipe'
-import { GENDERS, LANGUAGE_CODES, speakTo } from '../src/language'
-import { columnsOf } from '../src/text-width'
-import type { Animation, Creature, Grid, Palette } from '../src/creatures/model/creature'
+import type { Animation, Grid, Palette } from '../src/creatures/model/creature'
 import type { Burst, Reactions } from '../src/creatures/model/reactions'
 
-/** Those with reactions of their own; the rest have the starter's. */
+/** What the artists drew, of which a creature shows only the frames. A test cannot import by a name it works out, so each is named here. */
 const OWN: Readonly<Record<string, Reactions>> = {
   axolotl: AXOLOTL,
   beaver: BEAVER,
@@ -65,6 +63,26 @@ const OWN: Readonly<Record<string, Reactions>> = {
   'wednesday-frog': WEDNESDAY_FROG,
 }
 const REACTING = ['petted', 'hurt', 'grave', 'risen'] as const
+
+function reactionsOf(id: string): Reactions {
+  const own = OWN[id]
+  if (own === undefined) throw new Error(`add the reactions of ${id} to OWN, at the top of this file`)
+  return own
+}
+
+/** Plain ones, for what only a recipe can show. */
+const PLAIN_REACTIONS: Reactions = {
+  palette: { '#': '#8d93a6' },
+  burst: {
+    palette: { S: '#ffd24a', R: '#ff6b7e', G: '#7bd88f', B: '#5cc8ff' },
+    bits: [['.S.', 'SSS', 'S.S'], ['.R.', 'RRR', '.R.']],
+    way: 'fountain',
+  },
+  hurt: {},
+  grave: ['.####.', '#    #', '######', '######'],
+  risen: [{ isGone: true, over: [['grave', 0, 0]], ms: 100 }, { ms: 100 }],
+}
+
 /** The key of the lines around a hurt pet. */
 const PAIN = '*'
 
@@ -237,7 +255,7 @@ for (const [id, { animations, palette, width, height, burst }] of Object.entries
   })
 
   test(`${id} has a burst that is an explosion and falls to the ground`, () => {
-    const own = (OWN[id] ?? STARTER).burst
+    const { burst: own } = reactionsOf(id)
     // Many particles are fewer and larger pieces than scraps.
     const pieces = own.count === undefined ? 14 : 10
     const flight = createBurst(own, { width, height: skyOver(height) })
@@ -255,7 +273,7 @@ for (const [id, { animations, palette, width, height, burst }] of Object.entries
     // The keys of the creature keep their colours, and those of the burst are others.
     expect(Object.entries(palette).filter(([key, colour]) => colours[key] !== colour)).toEqual([])
     const confetti = Object.keys(colours).filter(key => !(key in palette))
-    expect(confetti.map(key => colours[key]).sort()).toEqual(Object.values((OWN[id] ?? STARTER).burst.palette).sort())
+    expect(confetti.map(key => colours[key]).sort()).toEqual(Object.values(reactionsOf(id).burst.palette).sort())
 
     const isConfetti = (key: string) => confetti.includes(key)
     const isPet = (key: string) => key !== EMPTY && !isConfetti(key)
@@ -286,15 +304,15 @@ for (const [id, { animations, palette, width, height, burst }] of Object.entries
   })
 }
 
-test('every way is an explosion at every width, and no two are the same', () => {
-  const { palette, bits } = STARTER.burst
-  for (const width of [20, 24, 28]) {
+for (const width of [20, 24, 28]) {
+  test(`every way is an explosion at a width of ${width}, and no two are the same`, () => {
+    const { palette, bits } = PLAIN_REACTIONS.burst
     const height = skyOver(24)
     const flights = WAYS.map(way => ({ way, flight: createBurst({ palette, bits, way }, { width, height }) }))
     expect(flights.flatMap(({ way, flight }) => [...faultsOf(flight, palette, width, height), ...dullnessOf(flight, width)].map(fault => `${way}, ${width}: ${fault}`))).toEqual([])
     expect(new Set(flights.map(({ flight }) => flight.map(({ grid }) => textOf(grid)).join())).size).toBe(WAYS.length)
-  }
-})
+  })
+}
 
 /** Whether a drawing is there, over anything that shows through it. */
 const holds = (grid: Grid, bit: Grid) =>
@@ -330,7 +348,7 @@ test('nothing vanishes in the air: a thing ends on the ground or with a spark', 
 const JAR: Grid = [...Array<string>(4).fill(EMPTY.repeat(16)), 'OOOOO..OOOOO....', ...Array<string>(10).fill('O..........O....'), 'OOOOOOOOOOOO....']
 
 test('the burst is behind the pet, and does not get in by a gap in its outline', () => {
-  const burst: Burst = { ...STARTER.burst, palette: { O: '#111111', S: '#222222', R: '#333333', G: '#444444' } }
+  const burst: Burst = { ...PLAIN_REACTIONS.burst, palette: { O: '#111111', S: '#222222', R: '#333333', G: '#444444' } }
   // Moved to the left it loses a side to the edge, and is no more open for that.
   const places = [0, -2, 2]
   const [first, ...rest] = places.map(x => ({ pose: JAR, x, ms: 400 }))
@@ -358,7 +376,7 @@ test('the scene of the burst is as long as the longer of the burst and the joy',
 const FISH: Grid = ['.S.', 'SSS', 'SSS', '.R.', 'R.R']
 
 test('particles that are steered fly nose first: up, and down again', () => {
-  const { palette } = STARTER.burst
+  const { palette } = PLAIN_REACTIONS.burst
   const grids = (isSteered: boolean) => createBurst({ palette, bits: [FISH], way: 'fountain', count: 8, isSteered }, { width: 24, height: skyOver(24) }).map(({ grid }) => grid)
   const down = [...FISH].reverse()
   const steered = grids(true)
@@ -384,6 +402,7 @@ const PLAIN = {
   mouthRow: 8,
   gait: 'hop',
   squashRow: 12,
+  reactions: PLAIN_REACTIONS,
   signature: [{ ms: 100 }, { ms: 100 }],
   special: { palette: { S: '#444444' }, props: {}, steps: [{ ms: 100 }] },
 } as const
@@ -391,7 +410,7 @@ const PLAIN = {
 test('a grave stands at the foot in the middle, and rising finds it at 0, 0', () => {
   const pet = createCreature({
     ...PLAIN,
-    reactions: { ...STARTER, palette: { G: '#333333' }, grave: ['GG', 'G ', 'GG', 'GG'], risen: [{ isGone: true, over: [['grave', 0, 0]], ms: 100 }] },
+    reactions: { ...PLAIN_REACTIONS, palette: { G: '#333333' }, grave: ['GG', 'G ', 'GG', 'GG'], risen: [{ isGone: true, over: [['grave', 0, 0]], ms: 100 }] },
   })
   const standing = pet.animations.grave.at(-1)!.grid
   // On whole characters, so one this narrow is a dot off the middle.
@@ -400,7 +419,7 @@ test('a grave stands at the foot in the middle, and rising finds it at 0, 0', ()
 })
 
 test('colours of the grave may not be taken by the creature, its face or its special scene', () => {
-  const withKey = (key: string) => () => createCreature({ ...PLAIN, reactions: { ...STARTER, palette: { ...STARTER.palette, [key]: '#333333' } } })
+  const withKey = (key: string) => () => createCreature({ ...PLAIN, reactions: { ...PLAIN_REACTIONS, palette: { ...PLAIN_REACTIONS.palette, [key]: '#333333' } } })
   for (const key of ['O', 'E', PAIN, 'S']) expect(withKey(key)).toThrow()
   expect(withKey('Z')).not.toThrow()
   // Its own palette would win over the pain, so its lines would come in another colour.
@@ -409,7 +428,7 @@ test('colours of the grave may not be taken by the creature, its face or its spe
 
 test('a grave may not be larger than its creature', () => {
   const withGrave = (width: number, height: number) => () =>
-    createCreature({ ...PLAIN, reactions: { ...STARTER, palette: { G: '#333333' }, grave: Array<string>(height).fill('G'.repeat(width)) } })
+    createCreature({ ...PLAIN, reactions: { ...PLAIN_REACTIONS, palette: { G: '#333333' }, grave: Array<string>(height).fill('G'.repeat(width)) } })
   expect(withGrave(20, 16)).not.toThrow()
   expect(withGrave(21, 16)).toThrow(/dragon/)
   expect(withGrave(20, 17)).toThrow(/dragon/)
@@ -417,15 +436,15 @@ test('a grave may not be larger than its creature', () => {
 
 test('a burst may have the keys of its creature in other colours', () => {
   const confetti = { O: '#aaaaaa', P: '#bbbbbb', E: '#cccccc', S: '#dddddd' }
-  const { burst, palette } = createCreature({ ...PLAIN, reactions: { ...STARTER, burst: { ...STARTER.burst, palette: confetti, bits: [['PP', 'PP']] } } })
+  const { burst, palette } = createCreature({ ...PLAIN, reactions: { ...PLAIN_REACTIONS, burst: { ...PLAIN_REACTIONS.burst, palette: confetti, bits: [['PP', 'PP']] } } })
   expect(Object.entries(palette).filter(([key, colour]) => burst.palette[key] !== colour)).toEqual([])
   const shown = new Set(burst.animation.flatMap(({ grid }) => grid.slice(0, BURST_HEIGHT).flatMap(row => [...row])).filter(key => key !== EMPTY).map(key => burst.palette[key]))
   expect([...shown].sort()).toEqual(Object.values(confetti))
 })
 
 test('a burst with too few colours, or with particles that are large or of no colour, is refused', () => {
-  const withBurst = (burst: Partial<Burst>) => () => createCreature({ ...PLAIN, reactions: { ...STARTER, burst: { ...STARTER.burst, ...burst } } })
-  const colours = Object.entries(STARTER.burst.palette)
+  const withBurst = (burst: Partial<Burst>) => () => createCreature({ ...PLAIN, reactions: { ...PLAIN_REACTIONS, burst: { ...PLAIN_REACTIONS.burst, ...burst } } })
+  const colours = Object.entries(PLAIN_REACTIONS.burst.palette)
   expect(colours.length).toBeGreaterThan(MIN_COLOURS - 1)
   expect(withBurst({})).not.toThrow()
   expect(withBurst({ palette: Object.fromEntries(colours.slice(0, MIN_COLOURS - 1)), bits: [['S']] })).toThrow(/dragon/)
@@ -434,16 +453,10 @@ test('a burst with too few colours, or with particles that are large or of no co
   expect(withBurst({ bits: [['S?']] })).toThrow(/dragon/)
 })
 
-test('every creature with reactions of its own is in the list of this file', () => {
-  const starters = Object.values(STARTER.burst.palette)
-  const isOwn = ({ burst, lines }: Creature) => !starters.every(colour => Object.values(burst.palette).includes(colour)) || LANGUAGE_CODES.some(code => lines[code].risen !== undefined)
-  expect(Object.values(CREATURES).filter(isOwn).map(({ id }) => id).sort()).toEqual(Object.keys(OWN).sort())
-})
-
 test('a scene may not name a prop that is not there', () => {
   const steps = [{ over: [['none', 0, 0]], ms: 100 }] as const
   expect(() => createCreature({ ...PLAIN, special: { props: {}, steps } })).toThrow()
-  expect(() => createCreature({ ...PLAIN, reactions: { ...STARTER, risen: steps } })).toThrow()
+  expect(() => createCreature({ ...PLAIN, reactions: { ...PLAIN_REACTIONS, risen: steps } })).toThrow()
 })
 
 /** A plain creature that tells how many times it was drawn. */
@@ -501,18 +514,4 @@ test('no two creatures share a particle, a grave or a beaten pose', () => {
   )
   expect(twins).toEqual([])
   expect(all.filter(([, { hurt }]) => Object.keys({ ...hurt.left, ...hurt.right }).length === 0)).toEqual([])
-})
-
-test('a creature with a grave of its own has two lines for having risen, in every language', () => {
-  const told = Object.values(CREATURES).flatMap(({ lines }) => LANGUAGE_CODES.flatMap(code => Object.values(lines[code]).flat()))
-  for (const id of Object.keys(OWN)) {
-    for (const code of LANGUAGE_CODES) {
-      const { risen = [] } = CREATURES[id]!.lines[code]
-      expect([id, code, risen.length]).toEqual([id, code, 2])
-      const bad = risen.filter(
-        line => line.includes('…') || GENDERS.some(gender => /TODO|[{}|]/.test(speakTo(gender, line)) || columnsOf(speakTo(gender, line)) > 60) || told.filter(other => other === line).length > 1,
-      )
-      expect([id, code, bad]).toEqual([id, code, []])
-    }
-  }
 })

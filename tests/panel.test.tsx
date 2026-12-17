@@ -9,6 +9,7 @@ import { drawBubble, roomForBubble } from '../src/ui/panel/bubble'
 import { toSvg } from '../src/ui/panel/svg'
 import { createWalk } from '../src/ui/panel/walk'
 import { REDRAW_MS, createStroll, pieceAt } from '../src/ui/panel/stroll'
+import type { Creature } from '../src/creatures/model/creature'
 import type { Mood } from '../types'
 
 /** What 80 columns leave for the stroll, in dots. */
@@ -78,26 +79,32 @@ test('a stroll stays on its track and ends where it began', () => {
   }
 })
 
-test('every animation fits in a picture', () => {
-  const sizes = Object.values(CREATURES).flatMap(creature =>
-    [...Object.values(creature.animations), createWalk(creature, 240)].map(animation => toSvg(animation, creature.palette, { width: 240 }).length),
-  )
-  expect(Math.max(...sizes)).toBeLessThan(131_072)
-})
+// A test for each creature, as all in one take seconds.
+for (const creature of Object.values(CREATURES)) {
+  test(`every animation of ${creature.id} fits in a picture`, () => {
+    const sizes = [...Object.values(creature.animations), createWalk(creature, 240)].map(animation => toSvg(animation, creature.palette, { width: 240 }).length)
+    expect(Math.max(...sizes)).toBeLessThan(131_072)
+  })
+}
 
-const lines = Object.values(CREATURES).flatMap(({ lines: own, personality: { topics, ...said } }) => [...Object.values(own).flatMap(inOne => Object.values(inOne)), ...Object.values(said), ...Object.values(topics)].flat()).flatMap(line => [...new Set(GENDERS.map(gender => speakTo(gender, line)))])
+/** All that a creature may say, in every language and every way of speaking to the person. */
+const linesOf = ({ lines, personality: { topics, ...said } }: Creature) =>
+  [...Object.values(lines).flatMap(inOne => Object.values(inOne)), ...Object.values(said), ...Object.values(topics)].flat().flatMap(line => [...new Set(GENDERS.map(gender => speakTo(gender, line)))])
 
-for (const trackWidth of [288, 480]) {
-  test(`a bubble stays on its track of ${trackWidth}, in the room kept for it`, () => {
-    const room = roomForBubble(trackWidth)
+for (const creature of Object.values(CREATURES)) {
+  test(`every bubble of ${creature.id} stays on its track, in the room kept for it`, () => {
+    const lines = linesOf(creature)
     // One expect for all: one for each of these thousands of bubbles takes seconds.
-    const faults = lines.flatMap(text =>
-      [rabbit.width, trackWidth / 2, trackWidth - rabbit.width].flatMap(middle => {
-        const bubble = drawBubble(text, { trackWidth, middle, outline: '#000000' })
-        const isRight = bubble !== undefined && bubble.height === room && bubble.left >= 0 && bubble.left + bubble.width <= trackWidth
-        return isRight ? [] : [{ text, trackWidth, middle }]
-      }),
-    )
+    const faults = [288, 480].flatMap(trackWidth => {
+      const room = roomForBubble(trackWidth)
+      return lines.flatMap(text =>
+        [rabbit.width, trackWidth / 2, trackWidth - rabbit.width].flatMap(middle => {
+          const bubble = drawBubble(text, { trackWidth, middle, outline: '#000000' })
+          const isRight = bubble !== undefined && bubble.height === room && bubble.left >= 0 && bubble.left + bubble.width <= trackWidth
+          return isRight ? [] : [{ text, trackWidth, middle }]
+        }),
+      )
+    })
     expect(faults).toEqual([])
   })
 }

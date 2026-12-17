@@ -45,40 +45,6 @@ export type Reactions = {
 /** The lines around a hurt pet. No creature may use the key. */
 export const PAIN: Palette = { '*': '#ff5c5c' }
 
-/** For a creature with no reactions of its own yet. */
-export const STARTER: Reactions = {
-  palette: { '#': '#8d93a6' },
-  burst: {
-    palette: { S: '#ffd24a', R: '#ff6b7e', G: '#7bd88f', B: '#5cc8ff' },
-    bits: [['.S.', 'SSS', 'S.S'], ['.R.', 'RRR', '.R.']],
-    way: 'fountain',
-  },
-  hurt: {},
-  grave: [
-    '...######...',
-    '.##      ##.',
-    '#          #',
-    '#    ##    #',
-    '#    ##    #',
-    '#  ######  #',
-    '#    ##    #',
-    '#    ##    #',
-    '#    ##    #',
-    '#          #',
-    '#          #',
-    '############',
-  ],
-  risen: [
-    { isGone: true, over: [['grave', 0, 0]], ms: 350 },
-    { isGone: true, over: [['grave', 2, 0]], ms: 90 },
-    { isGone: true, over: [['grave', -2, 0]], ms: 90 },
-    { eyes: 'closed', lift: -12, ms: 120 },
-    { mouth: 'open', lift: 4, ms: 260 },
-    { eyes: 'smiling', ms: 160 },
-    { ms: 330 },
-  ],
-}
-
 /** What the reactions are made of: whole frames of the creature, and the player of its scenes. */
 type Poses = {
   smile: Grid

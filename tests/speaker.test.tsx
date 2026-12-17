@@ -23,12 +23,12 @@ const HOUR = 60 * 60_000
 const linesOf = ({ lines, personality: { topics, ...said } }: Creature) =>
   [...Object.values(lines.en), ...Object.values(said), ...Object.values(topics)].flat().map(line => speakTo('any', line))
 
-/** A dragon that is out, with the store it shares with other sessions and a model that answers `reply`, or nothing of use, once `thinking` is over. */
-function start($: Engine, on: On, { tokens = 1_000_000, reply = (): string | undefined => undefined, thinking = Promise.resolve() } = {}) {
+/** The dragon, or another `pet`, that is out, with the store it shares with other sessions and a model that answers `reply`, or nothing of use, once `thinking` is over. */
+function start($: Engine, on: On, { pet = 'dragon', tokens = 1_000_000, reply = (): string | undefined => undefined, thinking = Promise.resolve() } = {}) {
   const clock = mock.clock(on, { now: 1_000_000 })
   const entries = new Map<string, { value: unknown; version: number }>(
     Object.entries({
-      settings: { pet: 'dragon' },
+      settings: { pet },
       pets: Object.fromEntries(Object.keys(CREATURES).map((id, at) => [id, at + 1])),
       bowl: { tokens, days: {} },
     }).map(([key, value]) => [key, { value, version: 1 }]),
@@ -145,29 +145,34 @@ for (const skip of [0, 1, 2, 3, 4, 5]) {
   })
 }
 
-test('every creature that is chosen speaks as itself, and the model is told of nobody else', async ($, on) => {
-  let name = ''
-  const { clock, run, submit, shown, asked } = start($, on, { reply: () => `Words of the ${name}.` })
-  const all = Object.values(CREATURES)
-  let former = dragon
-  for (const creature of [...all.filter(({ id }) => id !== 'dragon'), dragon]) {
-    name = creature.id
-    await run(`pets ${creature.id}`)
-    expect([creature.id, linesOf(creature).includes((await shown()) ?? '')]).toEqual([creature.id, true])
+/** They are chosen one after the other, all round. In parts, as all in one take seconds. */
+const ROUND = Object.values(CREATURES)
+const PART = 6
+for (let from = 0; from < ROUND.length; from += PART) {
+  const part = ROUND.slice(from, from + PART)
+  test(`${part.map(({ id }) => id).join(', ')}: each that is chosen speaks as itself, and the model is told of nobody else`, async ($, on) => {
+    let name = ''
+    let former = ROUND.at(from - 1)!
+    const { clock, run, submit, shown, asked } = start($, on, { pet: former.id, reply: () => `Words of the ${name}.` })
+    for (const creature of part) {
+      name = creature.id
+      await run(`pets ${creature.id}`)
+      expect([creature.id, linesOf(creature).includes((await shown()) ?? '')]).toEqual([creature.id, true])
 
-    // The prompt after a remark about one is let go.
-    await clock.advance(HOUR)
-    const before = asked.length
-    for (let tries = 0; tries < 2 && asked.length === before; tries += 1) {
-      await submit()
-      await clock.settle()
+      // The prompt after a remark about one is let go.
+      await clock.advance(HOUR)
+      const before = asked.length
+      for (let tries = 0; tries < 2 && asked.length === before; tries += 1) {
+        await submit()
+        await clock.settle()
+      }
+      expect([creature.id, await shown()]).toEqual([creature.id, `Words of the ${creature.id}.`])
+      const question = asked.at(-1) ?? ''
+      const { about, manner = '' } = creature
+      expect([about.en.name, about.en.character, manner].filter(one => !question.includes(one))).toEqual([])
+      expect([`Words of the ${former.id}.`, ...linesOf(former)].filter(line => question.includes(line))).toEqual([])
+      former = creature
     }
-    expect([creature.id, await shown()]).toEqual([creature.id, `Words of the ${creature.id}.`])
-    const question = asked.at(-1) ?? ''
-    const { about, manner = '' } = creature
-    expect([about.en.name, about.en.character, manner].filter(part => !question.includes(part))).toEqual([])
-    expect([`Words of the ${former.id}.`, ...linesOf(former)].filter(line => question.includes(line))).toEqual([])
-    former = creature
-  }
-  expect(asked).toHaveLength(all.length)
-})
+    expect(asked).toHaveLength(part.length)
+  })
+}
