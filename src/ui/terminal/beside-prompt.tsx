@@ -11,6 +11,7 @@ import { BORDERS, TIP_ROWS } from '../styles/bubble'
 import { ARROW_COLUMNS, ARROW_REACH, CELL, FLOOR_LINE, FLOOR_REACH, PET_MARGIN, ROWS, standingStyles } from '../styles/terminal'
 import { COLOURS } from '../styles/theme'
 import type { BubbleProps } from './Bubble'
+import type { ShieldProps } from './Shield'
 import { fitBetween } from './cuts'
 import { drawLamp, drawPet, drawStandingPet, sizeOf, widthOf } from './standing-pet'
 
@@ -109,7 +110,7 @@ export function placeBubble({ pet, bubble, floatColumns, floatRows, windowRows, 
  */
 export function drawOnFloor(elements: Elements['terminal'], props: OnFloorProps): RenderElement {
   const { pet, act, floatColumns, floatRows, windowRows, bowl, words, footerRows, margin } = props
-  const { Box, Text, Client } = elements
+  const { Box, Client } = elements
   const { columns, rows } = sizeOf(pet)
   const feet = footerRows + ROWS.floor
   const reach = reachOf(floatRows, windowRows)
@@ -121,16 +122,24 @@ export function drawOnFloor(elements: Elements['terminal'], props: OnFloorProps)
   const cellColumns = margin.left + columns + margin.right
   const placed = placeBubble(props)
 
+  const groundRows = footerRows + ROWS.box
+  const ground: ShieldProps = { lines: Array.from({ length: groundRows }, () => ' '.repeat(cellColumns)) }
+  const bowlLine: ShieldProps = { lines: [`${pet.foodIcon} ${words.shortCount(bowl.tokens)}`], dimColor: !isHungry(bowl) }
+  const floorLine: ShieldProps = { lines: [FLOOR_LINE.repeat(cellColumns + FLOOR_REACH)], color: COLOURS.floor }
+
   return (
     <Box {...CELL} width={cellColumns}>
       <Box {...standingStyles.lookout}>
         <Client key="lookout" module="./Lookout.tsx" props={{}} width={floatColumns} height={floatRows} />
       </Box>
+      <Box {...standingStyles.ground}>
+        <Client key="ground" module="./Shield.tsx" props={ground} width={cellColumns} height={groundRows} />
+      </Box>
       <Box key="bowl" {...standingStyles.bowl} bottom={footerRows - 1} left={margin.left} width={columns}>
-        <Text dimColor={!isHungry(bowl)}>{`${pet.foodIcon} ${words.shortCount(bowl.tokens)}`}</Text>
+        <Client key="bowl-line" module="./Shield.tsx" props={bowlLine} width={columns} height={ROWS.bowl} />
       </Box>
       <Box key="floor" {...standingStyles.floor} bottom={footerRows}>
-        <Text color={COLOURS.floor}>{FLOOR_LINE.repeat(cellColumns + FLOOR_REACH)}</Text>
+        <Client key="floor-line" module="./Shield.tsx" props={floorLine} width={cellColumns + FLOOR_REACH} height={ROWS.floor} />
       </Box>
       <Box {...standingStyles.onFloor} bottom={feet} left={margin.left}>
         {drawPet(elements, props, rowsOver)}

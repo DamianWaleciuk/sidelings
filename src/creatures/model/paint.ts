@@ -1,3 +1,4 @@
+import { HARD_SPACE } from '../../text-width'
 import { EMPTY } from './creature'
 import type { Grid, Palette } from './creature'
 
@@ -37,8 +38,8 @@ function cellAt(grid: Grid, palette: Palette, left: number, top: number): Run {
     }),
   )
   const key = mostCommon(keys)
-  // A plain space, not an empty braille cell: some fonts draw that one as faint circles.
-  return key === undefined ? { text: ' ' } : { text: String.fromCharCode(BRAILLE_BASE + bits), color: palette[key] }
+  // Not an empty braille cell: some fonts draw that one as faint circles.
+  return key === undefined ? { text: HARD_SPACE } : { text: String.fromCharCode(BRAILLE_BASE + bits), color: palette[key] }
 }
 
 /** Turns a grid of dots into lines of coloured braille characters. */
@@ -59,7 +60,7 @@ export function paint(grid: Grid, palette: Palette): Run[][] {
 
 /** One character for two dots above each other: half blocks, which leave no gaps between lines as braille does in most fonts. */
 function blockAt(upper: string | undefined, lower: string | undefined): Run {
-  if (upper === undefined) return lower === undefined ? { text: ' ' } : { text: '▄', color: lower }
+  if (upper === undefined) return lower === undefined ? { text: HARD_SPACE } : { text: '▄', color: lower }
   if (upper === lower) return { text: '█', color: upper }
   return lower === undefined ? { text: '▀', color: upper } : { text: '▀', color: upper, background: lower }
 }

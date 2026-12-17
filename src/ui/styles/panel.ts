@@ -13,7 +13,7 @@ export const LINE = 18
 /** How long a picture that does not move shows its only step. Any time does. */
 export const STILL_MS = 1_000
 
-export const ICONS = { wake: '☀️', sleep: '🌙', stats: '📊', pets: '🐾', settings: '⚙️', takeHalf: '🥄', takeAll: '🥣', close: '✕' } as const
+export const ICONS = { wake: '☀️', sleep: '🌙', stats: '📊', pets: '🐾', profile: '👤', settings: '⚙️', takeHalf: '🥄', takeAll: '🥣', close: '✕' } as const
 
 /** The band above the prompt. */
 export const BAND = {
@@ -37,7 +37,7 @@ export const bandStyles = {
   band: { flexDirection: 'row', flexWrap: 'nowrap', alignItems: 'stretch', justifyContent: 'space-between', columnGap: 1 },
   controls: { flexDirection: 'column', justifyContent: 'space-between', flexShrink: 1, flexGrow: 1, minWidth: BAND.buttonColumns },
   buttons: BUTTON_ROW,
-  /** On a line of its own, under the first two. */
+  /** On a line of their own, under those before. */
   moreButtons: { ...BUTTON_ROW, width: '100%' },
   track: { flexDirection: 'column', justifyContent: 'flex-end', flexShrink: 0 },
   corner: { flexShrink: 0, width: BAND.iconColumns },

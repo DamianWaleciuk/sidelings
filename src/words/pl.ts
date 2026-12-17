@@ -45,7 +45,6 @@ export const pl: Words = {
   hide: 'Nie pokazuj zwierzaka',
   takeHalf: 'zabierz połowę',
   takeAll: 'zabierz wszystko',
-  feedOrTake: 'nakarm albo zabierz',
   languageTitle: 'Język',
   genderTitle: 'Jak zwierzak się do ciebie zwraca',
   genders: { he: 'on', she: 'ona', any: 'bez płci' },
@@ -60,8 +59,7 @@ export const pl: Words = {
   remarks: remarks => `~${remarks} komentarzy`,
   nothingBought: 'Nic tu nie kupujesz: pozwalasz zwierzakowi zużyć do tylu tokenów z twojego konta, na Haiku.',
   today: 'Dzisiaj',
-  lastDays: 'Ostatnie 31 aktywnych dni',
-  tally: (remarks, input, output, dollars) => `komentarze: ${remarks}, tokeny na wejściu: ${input}, na wyjściu: ${output}, około ${dollars}`,
+  lastDays: '31 dni',
 
   profileTitle: 'Twój profil',
   clear: { use: 'wyczyść historię karmienia i wiadomości', together: 'wyczyść czas ze zwierzakami' },
@@ -70,7 +68,8 @@ export const pl: Words = {
   periods: { week: 'Ten tydzień', month: 'Ten miesiąc', lastMonth: 'Poprzedni' },
   used: { tokens: 'do miski', messages: 'wiadomości' },
   usedInWords: (tokens, messages) => `do miski: ${tokens}, wiadomości: ${messages}`,
-  unlocked: count => `odblokowane: ${count}`,
+  eaten: { tokens: 'tokeny', remarks: 'komentarze', cost: 'koszt' },
+  eatenInWords: (tokens, remarks, cost) => `tokeny: ${tokens}, komentarze: ${remarks}, koszt: ${cost}`,
   record: days => `rekord: ${days}`,
   thisMonth: span => `${span} w tym miesiącu`,
 

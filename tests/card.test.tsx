@@ -83,7 +83,7 @@ test('the card asks for the whole window, and is told in words where it has no r
   expect(asked).toEqual([['stats', 'full', PANE_ROWS.card]])
   isPlaced = false
   const told = (await $.command.run(command('stat')))?.text
-  for (const part of ['Debugger', '25%', 'The bowl is empty.']) expect(told).toContain(part)
+  for (const part of ['Debugger', '25%', 'cake']) expect(told).toContain(part)
 })
 
 test('the card is written in the language chosen, with names that leave room for the bars', async ($, on) => {

@@ -15,11 +15,12 @@ for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
     const shows = async (text: string | RegExp) => (await ui.find({ type: 'Text', text })) !== undefined
     const label = async (key: string) => (await ui.find({ key }))?.props.label
     expect([await label('language-en'), await label('language-pl'), await label('close')]).toEqual(['✓ English', 'Polski', 'close'])
-    expect([await shows('Language'), await shows(/In the bowl: 50,000 tokens/)]).toEqual([true, true])
+    // What is in the bowl is on the profile.
+    expect([await shows('Language'), await shows('Bowl'), await shows(/tokens/)]).toEqual([true, false, false])
 
     await ui.press({ key: 'language-pl' })
     expect([await label('language-en'), await label('language-pl'), await label('close')]).toEqual(['English', '✓ Polski', 'zamknij'])
-    expect([await shows('Język'), await shows(/W misce: 50\s000 tokenów/)]).toEqual([true, true])
+    expect(await shows('Język')).toBe(true)
     await ui.unmount()
   })
 }

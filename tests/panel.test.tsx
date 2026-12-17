@@ -131,7 +131,8 @@ test('in VS Code the pet strolls above the prompt, with buttons beside it', asyn
 
   await ui.press({ key: 'feed' })
   await ui.press({ key: 'settings', link: { href: 'https://settings.invalid' } })
-  expect(opened).toEqual(['feed', 'settings'])
+  await ui.press({ key: 'profile' })
+  expect(opened).toEqual(['feed', 'settings', 'profile'])
 
   // Drawn again and again from where it is, as the editor may have played the picture from its start.
   await clock.advance(REDRAW_MS)

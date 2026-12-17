@@ -298,7 +298,7 @@ test('the pet has free columns beside it, but not where they would leave no room
   expect(marginIn(rabbit, roomy - 1)).toEqual({ left: 0, right: 0 })
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
   // The floor goes on to the edge of the window, as the line of the prompt it carries on.
-  expect(await ui.find({ type: 'Text', text: '─'.repeat(1 + PET_MARGIN.left + columns + PET_MARGIN.right) })).toBeDefined()
+  expect(await ui.find({ type: 'Text', in: 'floor-line', text: '─'.repeat(1 + PET_MARGIN.left + columns + PET_MARGIN.right) })).toBeDefined()
   await ui.unmount()
 })
 

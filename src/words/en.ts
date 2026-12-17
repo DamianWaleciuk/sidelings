@@ -53,7 +53,6 @@ export const en = {
   hide: "Don't show a sideling",
   takeHalf: 'take half back',
   takeAll: 'take it all back',
-  feedOrTake: 'feed or take back',
   languageTitle: 'Language',
   genderTitle: 'How your pet speaks to you',
   genders: { he: 'he', she: 'she', any: 'no gender' } satisfies Record<Gender, string>,
@@ -69,8 +68,7 @@ export const en = {
   remarks: (remarks: string) => `~${remarks} remarks`,
   nothingBought: 'Nothing is bought here: you let the pet use up to this many tokens of your own account, on Haiku.',
   today: 'Today',
-  lastDays: 'Last 31 active days',
-  tally: (remarks: string, input: string, output: string, dollars: string) => `${remarks} remarks, ${input} tokens in, ${output} out, about ${dollars}`,
+  lastDays: '31 days',
 
   // The card of the person.
   profileTitle: 'Your profile',
@@ -80,7 +78,8 @@ export const en = {
   periods: { week: 'This week', month: 'This month', lastMonth: 'Last month' },
   used: { tokens: 'tokens fed', messages: 'messages' },
   usedInWords: (tokens: string, messages: string) => `tokens fed: ${tokens}, messages: ${messages}`,
-  unlocked: (count: string) => `unlocked: ${count}`,
+  eaten: { tokens: 'tokens', remarks: 'remarks', cost: 'cost' },
+  eatenInWords: (tokens: string, remarks: string, cost: string) => `tokens: ${tokens}, remarks: ${remarks}, cost: ${cost}`,
   record: (days: string) => `best: ${days}`,
   thisMonth: (span: string) => `${span} this month`,
 

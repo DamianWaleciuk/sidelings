@@ -6,7 +6,9 @@ import dragon from '../src/creatures/catalog/dragon'
 import ghost from '../src/creatures/catalog/ghost'
 import { burstMsOf } from '../src/creatures/model/burst-scene'
 import type { Animation } from '../src/creatures/model/creature'
+import { CELL_WIDTH } from '../src/creatures/model/paint'
 import { linesFor } from '../src/pet/line'
+import { PET_MARGIN, ROWS } from '../src/ui/styles/terminal'
 import type { Act, Bubble, Mood } from '../types'
 
 const CELL = {
@@ -189,6 +191,22 @@ test('the grave closes the bubble, waits from the last click on it, and the pet 
   // All counts start again.
   for (let count = 1; count < HURT_FROM; count += 1) expect((await click(FAST)).mood).toBe('petted')
   expect((await click(FAST)).mood).toBe('hurt')
+})
+
+test('no click beside the pet or on a blank of it goes through to the line of text under it', async ($, on) => {
+  const { act } = watch($, on)
+  const ui = await $.ui.mount(CELL)
+  const before = act()
+  // The host gives a click on a plain blank, or on a text in no `Client`, to what is under it, and the third in a row marks that line.
+  const drawn = async (key: string) => (await ui.find({ type: 'Box', in: key }))?.text
+  for (const key of ['pet', 'ground', 'floor-line', 'bowl-line']) {
+    expect([key, await drawn(key)]).toEqual([key, expect.stringMatching(/^[^ ]+$/)])
+  }
+  const { props } = (await ui.find({ type: 'Client', key: 'ground' }))!
+  expect([props['width'], props['height']]).toEqual([dragon.width / CELL_WIDTH + PET_MARGIN.left + PET_MARGIN.right, ROWS.box + 1])
+  for (const key of ['ground', 'floor-line', 'bowl-line']) await ui.pointer({ type: 'down', x: 1, y: 0, button: 'left', in: key })
+  expect(act()).toEqual(before)
+  await ui.unmount()
 })
 
 test('clicks on the pet itself bring the same', async ($, on) => {

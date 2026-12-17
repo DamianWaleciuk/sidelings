@@ -326,6 +326,7 @@ export async function say($: EngineInterface, occasion: Spoken | undefined, { is
       angle: pickFrom(anglesFor(seen.moment), Math.random()),
       // What it said about the work would tell of it.
       said: said.filter(one => one.isIdle || !isIdle).map(({ text }) => text),
+      at: new Date(now),
       ...seen,
     }
     let isPaid = true

@@ -16,18 +16,16 @@ type Parts = Pick<Elements['terminal'], 'Box' | 'Text' | 'Button'>
 export type SettingsProps = {
   words: Wording
   gender: Gender
-  stats: readonly string[]
   /** What waits for a second click. */
   clearing: Clearable | null
   speak: (language: Language) => Promise<unknown>
   address: (gender: Gender) => Promise<unknown>
   clear: (what: Clearable) => Promise<unknown>
-  feed: () => Promise<unknown>
   close: () => Promise<unknown>
 }
 
-/** The language of the pet and its menus, how it speaks to the person, what it has eaten, and what of the profile to clear. */
-export function drawSettingsPane({ Box, Text, Button }: Parts, { words, gender, stats, clearing, speak, address, clear, feed, close }: SettingsProps): RenderElement {
+/** The language of the pet and its menus, how it speaks to the person, and what of the profile to clear. */
+export function drawSettingsPane({ Box, Text, Button }: Parts, { words, gender, clearing, speak, address, clear, close }: SettingsProps): RenderElement {
   const choice = (key: string, label: string, isChosen: boolean, choose: () => Promise<unknown>) => (
     <Button key={key} label={isChosen ? `${CHOSEN}${label}` : label} dimColor={!isChosen} onPress={choose} />
   )
@@ -42,12 +40,6 @@ export function drawSettingsPane({ Box, Text, Button }: Parts, { words, gender, 
         <Box {...settingsStyles.choices}>{GENDERS.map(one => choice(`gender-${one}`, words.genders[one], one === gender, () => address(one)))}</Box>
       </Box>
       <Box {...settingsStyles.part}>
-        <Text {...LOOKS.title}>{words.bowl}</Text>
-        {stats.map(line => (
-          <Text>{line}</Text>
-        ))}
-      </Box>
-      <Box {...settingsStyles.part}>
         <Text {...LOOKS.title}>{words.profileTitle}</Text>
         <Box {...settingsStyles.choices}>
           {CLEARABLE.map(what => (
@@ -56,7 +48,6 @@ export function drawSettingsPane({ Box, Text, Button }: Parts, { words, gender, 
         </Box>
       </Box>
       <Box {...settingsStyles.buttons}>
-        <Button key="settings-feed" label={words.feedOrTake} {...LOOKS.faint} onPress={feed} />
         <Button key="close" label={words.close} role="dismiss" onPress={close} />
       </Box>
     </Box>

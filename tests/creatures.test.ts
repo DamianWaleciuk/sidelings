@@ -166,7 +166,7 @@ test('a block of 2 by 4 dots becomes one braille character', () => {
   const palette = { A: '#111111', B: '#222222' }
 
   expect(paint(['A...BB', 'A...BB', 'A...BB', 'A...BA'], palette)).toEqual([
-    [{ text: '⡇', color: '#111111' }, { text: ' ' }, { text: '⣿', color: '#222222' }],
+    [{ text: '⡇', color: '#111111' }, { text: '\u00a0' }, { text: '⣿', color: '#222222' }],
   ])
 })
 

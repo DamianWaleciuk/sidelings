@@ -4,6 +4,7 @@ import type { Elements } from 'claude-code'
 import { DOT_BITS, BRAILLE_BASE } from '../../src/creatures/model/paint'
 import Bubble from '../../src/ui/terminal/Bubble'
 import Pet from '../../src/ui/terminal/Pet'
+import Shield from '../../src/ui/terminal/Shield'
 import { COLUMN, LINE } from '../../src/ui/styles/panel'
 import { CHAR, THEME } from './style'
 
@@ -170,7 +171,7 @@ export class Stage {
   }
 
   private client({ key, module, props, width, height }: Props): string {
-    const modules: Record<string, unknown> = { './Pet.tsx': Pet, './Bubble.tsx': Bubble }
+    const modules: Record<string, unknown> = { './Pet.tsx': Pet, './Bubble.tsx': Bubble, './Shield.tsx': Shield }
     const draw = modules[String(module)] as ((props: unknown, surface: unknown) => unknown) | undefined
     // The lookout only looks, and has nothing to show.
     if (draw === undefined) return ''

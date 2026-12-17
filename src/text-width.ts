@@ -3,6 +3,9 @@ export const WIDE = '\\u1100-\\u115f\\u2e80-\\u303e\\u3041-\\ua4cf\\uac00-\\ud7a
 
 const WIDE_ONES = new RegExp(`[${WIDE}]`, 'g')
 
+/** A blank that is part of a drawing: a plain one shows what is under it, and gives it the clicks. */
+export const HARD_SPACE = '\u00a0'
+
 /** How many columns a text takes in a terminal. */
 export const columnsOf = (text: string): number => text.length + (text.match(WIDE_ONES)?.length ?? 0)
 

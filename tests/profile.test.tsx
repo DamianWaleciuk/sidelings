@@ -273,6 +273,7 @@ const PANE = {
   requestId: 'profile',
   props: { title: 'Profile', isFocused: true, bodyColumns: 100, placement: 'full', scroll: { offset: 0, bodyRows: 40 }, view: {} },
 } as const
+const NO_BOWL = { tokens: 0, days: {} }
 const command = (args: string) =>
   ({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } }) as const
 const SAVED = {
@@ -286,7 +287,9 @@ const SAVED = {
   together: { owl: 60_000, rabbit: 41 * 3_600_000 },
   // One of them is no longer there.
   pets: { rabbit: 1, beaver: 2, nosuch: 3 },
+  bowl: { tokens: 50_000, days: { '2026-12-16': { remarks: 2, input: 3_000, output: 1_000 }, '2026-12-17': { remarks: 1, input: 1_000, output: 500 } } },
 }
+const EATEN = ['tokens', 'remarks', 'cost', 'Bowl', '50k', '22', '$0.01', 'Today', '1.5k', '1', '$0.0003', '31 days', '5.5k', '3', '$0.0011']
 /** Two parts of a value do not break inside, so their blanks are hard ones. */
 const soft = (text: unknown) => String(text).replace(/[\u00a0\u202f]/g, ' ')
 
@@ -304,16 +307,17 @@ for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
     for (const text of ['Your profile', '0 / 100 EXP']) expect(texts).toContain(text)
     const facts = [
       ['Favourite pet', 'Rabbit · 41 hrs'],
-      ['Pets', 'unlocked: 2'],
+      ['Pets', '2'],
       ['Streak', '0 days · best: 1 day'],
       ['Biggest day', '14 Dec 2026 · 1.25M tokens'],
       ['Work time', '23 hrs this month'],
       ['Since', '30 Nov 2026'],
     ]
+    expect(texts.slice(texts.indexOf('tokens'), texts.indexOf('$0.0011') + 1)).toEqual(EATEN)
     if (surface === 'vscode') expect(pictures).toEqual(['Level 1: 0%', 'rabbit', facts.map(([name, value]) => `${name}: ${value}`).join('\n')])
     else {
       expect(texts).toContain('Level 1')
-      expect(texts.slice(texts.indexOf('Favourite pet'))).toEqual(facts.flat())
+      expect(texts.slice(texts.indexOf('Favourite pet'), texts.indexOf('tokens') - 1)).toEqual(facts.flat())
     }
     await ui.unmount()
   })
@@ -324,8 +328,8 @@ test('a profile with nothing in it yet', async ($, on) => {
   mock.store(on)
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   const texts = (await ui.findAll({ type: 'Text' })).map(({ text }) => text)
-  // Two amounts in three periods, and all facts but the number of pets.
-  expect(texts.filter(text => text === '–')).toHaveLength(11)
+  // Two amounts in three periods, all facts but the number of pets, and three amounts for the bowl, today and the last days.
+  expect(texts.filter(text => text === '–')).toHaveLength(20)
   expect(texts.join()).not.toMatch(/NaN|undefined|Invalid/)
   await ui.unmount()
 })
@@ -367,11 +371,14 @@ test('where it has no room it is told in words', async ($, on) => {
     'This month    tokens fed: 1.25M, messages: 42',
     'Last month    tokens fed: 80k, messages: 7',
     'Favourite pet Rabbit · 41 hrs',
-    'Pets          unlocked: 2',
+    'Pets          2',
     'Streak        0 days · best: 1 day',
     'Biggest day   14 Dec 2026 · 1.25M tokens',
     'Work time     23 hrs this month',
     'Since         30 Nov 2026',
+    'Bowl          tokens: 50k, remarks: 22, cost: $0.01',
+    'Today         tokens: 1.5k, remarks: 1, cost: $0.0003',
+    '31 days       tokens: 5.5k, remarks: 3, cost: $0.0011',
   ])
 })
 
@@ -422,28 +429,31 @@ const offCentre = (one: Placed, from: number, to: number) => Math.abs(one.x - fr
 const bottomOf = ({ y, height }: Placed) => y + height
 
 for (const surface of ['terminal', 'desktop'] as const) {
-  test(`the profile fills the window, with the pet in the middle, on ${surface}`, async ($, on) => {
+  test(`the profile fills the window, with the pet on one side and the numbers on the other, on ${surface}`, async ($, on) => {
     mock.clock(on, { now: NOW })
     mock.store(on, SAVED)
-    for (const [columns, rows] of [[120, 40], [121, 40], [200, 50], [80, 30], [80, 24]] as const) {
+    for (const [columns, rows] of [[120, 40], [121, 40], [200, 50], [80, 30], [80, 24], [50, 40], [50, 31]] as const) {
       const { all, get } = await placed($, surface, columns, rows)
-      const [frame, pet, used, facts, close] = [get('frame'), get('portrait'), get('used'), get('facts'), get('close')]
+      const [frame, pet, used, facts, eaten, close] = [get('frame'), get('portrait'), get('used'), get('facts'), get('eaten'), get('close')]
       expect([frame.x, frame.y, frame.width]).toEqual([0, 0, columns])
       // The buttons stand under the frame, on the last row.
       expect([bottomOf(frame) <= close.y, bottomOf(close), all[0]?.height]).toEqual([true, rows, rows])
-      expect(offCentre(pet, 0, columns)).toBeLessThanOrEqual(1)
-      if (columns >= 120) {
-        expect(used.x + used.width).toBeLessThan(pet.x)
-        expect(facts.x).toBeGreaterThan(pet.x + pet.width)
-        // The same room on both sides, whatever is in them.
-        expect(Math.abs(used.x - (columns - facts.x - facts.width))).toBeLessThanOrEqual(1)
-        expect(Math.abs(pet.y + pet.height / 2 - frame.height / 2)).toBeLessThanOrEqual(3)
+      // The facts are under the table, and what was eaten under them, all as wide.
+      expect([eaten.x, eaten.width, eaten.y > bottomOf(facts) - 1]).toEqual([used.x, used.width, true])
+      expect([facts.x, facts.width, facts.y > bottomOf(used) - 1]).toEqual([used.x, used.width, true])
+      if (columns >= 80) {
+        expect(pet.x + pet.width).toBeLessThan(used.x)
+        // The same room at both sides, and the two in the middle of each other.
+        expect(Math.abs(pet.x - (columns - used.x - used.width))).toBeLessThanOrEqual(2)
+        expect(Math.abs(pet.y + pet.height / 2 - (used.y + bottomOf(eaten)) / 2)).toBeLessThanOrEqual(1)
       } else {
-        expect(bottomOf(used)).toBeLessThanOrEqual(pet.y)
-        expect(bottomOf(pet)).toBeLessThanOrEqual(facts.y)
-        // Rows left over are not all under the words.
-        expect(bottomOf(frame) - 1 - bottomOf(facts)).toBeLessThanOrEqual(2)
+        expect(offCentre(pet, 0, columns)).toBeLessThanOrEqual(1)
+        expect(bottomOf(pet)).toBeLessThanOrEqual(used.y)
       }
+      // Rows left over are as many over them as under them.
+      const exp = all.find(({ type, text }) => type === 'Text' && text.includes('EXP'))
+      const [top, bottom] = [Math.min(pet.y, used.y), Math.max(bottomOf(pet), bottomOf(eaten))]
+      expect(Math.abs(top - bottomOf(exp ?? frame) - (bottomOf(frame) - 1 - bottom))).toBeLessThanOrEqual(1)
     }
   })
 }
@@ -454,20 +464,20 @@ test('a wide window does not tear the table apart', async ($, on) => {
   for (const columns of [120, 200, 300]) expect((await placed($, 'terminal', columns)).get('used').width).toBeLessThanOrEqual(45)
 })
 
-test('the panel has the pet in the middle too', async ($, on) => {
+test('the panel has the pet beside the numbers too', async ($, on) => {
   mock.clock(on, { now: NOW })
   mock.store(on, SAVED)
   for (const columns of [100, 60, 40]) {
     const { get } = await placed($, 'vscode', columns)
     const [frame, pet, used, facts] = [get('frame'), get('portrait'), get('used'), get('facts')]
     expect([frame.x, frame.width]).toEqual([0, columns])
-    expect(offCentre(pet, 0, columns)).toBeLessThanOrEqual(1)
-    if (columns === 100) {
-      expect(used.x + used.width).toBeLessThan(pet.x)
-      expect(facts.x).toBeGreaterThan(pet.x + pet.width)
+    expect(bottomOf(used)).toBeLessThanOrEqual(facts.y)
+    if (columns >= 60) {
+      expect(pet.x + pet.width).toBeLessThan(used.x)
+      expect(facts.x).toBe(used.x)
     } else {
-      expect(bottomOf(used)).toBeLessThanOrEqual(pet.y)
-      expect(bottomOf(pet)).toBeLessThanOrEqual(facts.y)
+      expect(offCentre(pet, 0, columns)).toBeLessThanOrEqual(1)
+      expect(bottomOf(pet)).toBeLessThanOrEqual(used.y)
     }
   }
 })
@@ -476,14 +486,15 @@ test('a low window takes the pet before the words', async ($, on) => {
   mock.clock(on, { now: NOW })
   mock.store(on, SAVED)
   const rowsOfPet: number[] = []
-  for (const rows of [60, 24, 18, 16]) {
-    const { all, find, texts } = await placed($, 'terminal', 80, rows)
+  for (const [columns, rows] of [[80, 60], [80, 24], [80, 18], [80, 16], [50, 60], [50, 28], [50, 26]] as const) {
+    const { all, find, texts } = await placed($, 'terminal', columns, rows)
     rowsOfPet.push(find('portrait')?.height ?? 0)
     for (const text of ['This week', 'This month', 'Last month', 'Favourite pet', 'Pets', 'Streak', 'Biggest day', 'Work time', 'Since']) expect(texts).toContain(text)
-    expect(all[0]?.height).toBe(rows)
+    // All of the words take 20 rows; a lower window scrolls.
+    expect(all[0]?.height).toBe(Math.max(rows, 20))
   }
-  // Four times as large, as it is, and gone.
-  expect(rowsOfPet).toEqual([28, 7, 0, 0])
+  // Twice as large and no more, then as it is, and over the words gone in the end.
+  expect(rowsOfPet).toEqual([14, 14, 7, 7, 14, 7, 0])
 })
 
 for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
@@ -556,17 +567,17 @@ test('the EXP stands in the middle under the bar', async ($, on) => {
 })
 
 test('of two pets with one name the time of the larger is told, and under a minute none', () => {
-  const { facts } = profileOf({ days: { [TODAY]: use({ ms: 59_999 }) } }, [{ name: 'Rex', ms: 3_600_000 }, { name: 'Rex', ms: 60_000 }], 2, NOW, wordsIn('en'))
-  expect(facts.slice(0, 2).map(fact => fact.map(soft))).toEqual([['Favourite pet', 'Rex · 1 hr'], ['Pets', 'unlocked: 2']])
+  const { facts } = profileOf({ days: { [TODAY]: use({ ms: 59_999 }) } }, [{ name: 'Rex', ms: 3_600_000 }, { name: 'Rex', ms: 60_000 }], 2, NO_BOWL, NOW, wordsIn('en'))
+  expect(facts.slice(0, 2).map(fact => fact.map(soft))).toEqual([['Favourite pet', 'Rex · 1 hr'], ['Pets', '2']])
   expect(facts.find(([name]) => name === 'Work time')?.[1]).toBe('–')
-  const [favourite] = profileOf({ days: {} }, [{ name: 'Rex', ms: 59_999 }], 1, NOW, wordsIn('en')).facts
+  const [favourite] = profileOf({ days: {} }, [{ name: 'Rex', ms: 59_999 }], 1, NO_BOWL, NOW, wordsIn('en')).facts
   expect(soft(favourite?.[1])).toBe('Rex · –')
 })
 
 test('what was used is told with the signs of the language', () => {
   const told = (['en', 'fr', 'ja'] as const).map(language => {
     const words = wordsIn(language)
-    return tellProfile(profileOf({ days: { [TODAY]: use({ tokens: 500, messages: 7 }) } }, [], 0, NOW, words), words)[1]
+    return tellProfile(profileOf({ days: { [TODAY]: use({ tokens: 500, messages: 7 }) } }, [], 0, NO_BOWL, NOW, words), words)[1]
   })
   expect(told).toEqual(['This week     tokens fed: 500, messages: 7', 'Cette semaine servis : 500, messages : 7', '今週          あげた量：500、メッセージ：7'])
 })
@@ -576,7 +587,7 @@ for (const language of LANGUAGE_CODES) {
     mock.clock(on, { now: NOW })
     // More than anybody uses, so that the amounts are as wide as they get.
     const most = use({ messages: 998_700, tokens: 99_876_000, ms: 1 })
-    mock.store(on, { settings: { language }, use: { since: 1, days: { '2026-11-30': most, '2026-12-14': most } } })
+    mock.store(on, { settings: { language }, use: { since: 1, days: { '2026-11-30': most, '2026-12-14': most } }, bowl: { tokens: 10_000_000, days: { [TODAY]: { remarks: 9_999, input: 14_000_000, output: 7_000_000 } } } })
     for (const bodyColumns of [40, 80, 120]) {
       const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, bodyColumns } })
       const boxes = await ui.findAll({ type: 'Box' })
@@ -587,12 +598,12 @@ for (const language of LANGUAGE_CODES) {
       expect(all.filter(({ x, width, type }) => type === 'Text' && (x < 3 || x + width > bodyColumns - 3))).toEqual([])
       expect(all.find(({ key }) => key === 'portrait')).toBeDefined()
       expect(inside).toBeLessThanOrEqual(bodyColumns - 6)
-      const cells = boxes.filter(({ key }) => /^used-\d-\d$/.test(String(key)))
+      const cells = boxes.filter(({ key }) => /^(used|eaten)-\d-\d$/.test(String(key)))
       const wrapped = cells.filter(({ text, props }) => columnsOf(text) > Number(props.width))
       expect(wrapped).toEqual([])
-      for (const row of [0, 1, 2, 3]) {
-        const widths = cells.filter(({ key }) => key?.startsWith(`used-${row}-`)).map(({ props }) => Number(props.width))
-        expect(widths).toHaveLength(3)
+      for (const row of ['used-0', 'used-1', 'used-2', 'used-3', 'eaten-0', 'eaten-1', 'eaten-2', 'eaten-3']) {
+        const widths = cells.filter(({ key }) => key?.startsWith(`${row}-`)).map(({ props }) => Number(props.width))
+        expect(widths).toHaveLength(row.startsWith('used') ? 3 : 4)
         // At least one free column between two of them.
         expect(widths.reduce((sum, width) => sum + width + 1, -1)).toBeLessThanOrEqual(inside)
       }
@@ -611,8 +622,11 @@ for (const language of LANGUAGE_CODES) {
       const { get } = await placed($, 'vscode', columns)
       const pet = get('portrait')
       expect([columns, pet.width > 0, pet.x >= 3, pet.x + pet.width <= columns - 3]).toEqual([columns, true, true, true])
-      expect(bottomOf(get('used'))).toBeLessThanOrEqual(pet.y)
-      expect(offCentre(pet, 0, columns)).toBeLessThanOrEqual(1)
+      const used = get('used')
+      if (pet.x + pet.width > used.x) {
+        expect(bottomOf(pet)).toBeLessThanOrEqual(used.y)
+        expect(offCentre(pet, 0, columns)).toBeLessThanOrEqual(1)
+      }
     }
   })
 }

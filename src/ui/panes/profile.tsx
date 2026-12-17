@@ -1,6 +1,9 @@
 import type { Elements, RenderElement } from 'claude-code'
 
-import { msOf } from '../../day'
+import { dayOf, msOf } from '../../day'
+import type { Bowl } from '../../food/bowl'
+import { NOTHING as NOT_EATEN, dollarsOf, showDollars, totalOf, worthOf } from '../../food/costs'
+import type { Tally } from '../../food/costs'
 import { tellFacts } from '../../pet/nature'
 import { LEVEL } from '../../profile/level'
 import type { Use } from '../../profile/log'
@@ -20,6 +23,8 @@ export type ProfileDetails = {
   /** A period in each row. */
   table: ReadonlyArray<readonly [name: string, tokens: string, messages: string]>
   facts: Details['facts']
+  /** What is in the bowl and what the pet has eaten, each in a row. */
+  eaten: ReadonlyArray<readonly [name: string, tokens: string, remarks: string, cost: string]>
 }
 
 export type ProfileProps = {
@@ -47,8 +52,17 @@ const both = (one: string, other: string) => [one, other].map(part => part.repla
 
 const MINUTE = 60_000
 
+/** The bowl, with what it is worth, and what was eaten today and in all the days there are. */
+function eatenOf({ tokens, days }: Bowl, now: number, words: Wording): ProfileDetails['eaten'] {
+  const row = (name: string, { input, output, remarks }: Tally, dollars: number) =>
+    [name, input + output === 0 ? NOTHING : words.shortCount(input + output), remarks === 0 ? NOTHING : words.shortCount(remarks), dollars === 0 ? NOTHING : showDollars(dollars)] as const
+  const eaten = (name: string, tally: Tally) => row(name, tally, dollarsOf(tally))
+  const { remarks, dollars } = worthOf(tokens, days)
+  return [row(words.bowl, { input: tokens, output: 0, remarks }, dollars), eaten(words.today, days[dayOf(now)] ?? NOT_EATEN), eaten(words.lastDays, totalOf(days))]
+}
+
 /** What the person has done with Claude, in words; `pets` are those that are still there, with their time, and `owned` how many the person has. */
-export function profileOf(use: Use, pets: ReadonlyArray<{ name: string; ms: number }>, owned: number, now: number, words: Wording): ProfileDetails {
+export function profileOf(use: Use, pets: ReadonlyArray<{ name: string; ms: number }>, owned: number, bowl: Bowl, now: number, words: Wording): ProfileDetails {
   const { periods, you } = words
   const { week, month, lastMonth, best, streak } = summarize(use.days, now)
   const pet = pets.reduce<(typeof pets)[number] | undefined>((most, one) => (one.ms > (most?.ms ?? 0) ? one : most), undefined)
@@ -58,44 +72,47 @@ export function profileOf(use: Use, pets: ReadonlyArray<{ name: string; ms: numb
     table: [row(periods.week, week), row(periods.month, month), row(periods.lastMonth, lastMonth)],
     facts: [
       [you.pet, pet === undefined ? NOTHING : both(pet.name, pet.ms < MINUTE ? NOTHING : words.span(pet.ms))],
-      [you.pets, words.unlocked(words.count(owned))],
+      [you.pets, words.count(owned)],
       [you.streak, streak.record === 0 ? NOTHING : both(words.days(streak.now), words.record(words.days(streak.record)))],
       [you.best, best === undefined ? NOTHING : both(words.day(msOf(best.day)), words.tokens(words.shortCount(best.tokens)))],
       [you.work, month.ms < MINUTE ? NOTHING : words.thisMonth(words.span(month.ms))],
       [you.since, use.since === undefined ? NOTHING : words.day(use.since)],
     ],
+    eaten: eatenOf(bowl, now, words),
   }
 }
 
 const expOf = ({ count }: Wording) => `${count(LEVEL.exp)} / ${count(LEVEL.needed)} EXP`
 
 /** The same as plain lines, for where the card has no room. */
-export function tellProfile({ table, facts }: ProfileDetails, words: Wording): string[] {
+export function tellProfile({ table, facts, eaten }: ProfileDetails, words: Wording): string[] {
   const periods = table.map(([name, tokens, messages]) => [name, words.usedInWords(tokens, messages)] as const)
-  return tellFacts([[words.level(words.count(LEVEL.level)), expOf(words)], ...periods, ...facts])
+  const meals = eaten.map(([name, ...amounts]) => [name, words.eatenInWords(...amounts)] as const)
+  return tellFacts([[words.level(words.count(LEVEL.level)), expOf(words)], ...periods, ...facts, ...meals])
 }
 
-type Rows = ReadonlyArray<readonly [name: string, tokens: string, messages: string]>
+/** A table: the names of its amounts, and under them a name and its amounts in each row. */
+type Rows = ReadonlyArray<readonly [name: string, ...amounts: string[]]>
 
-const widthOf = (rows: Rows, column: 0 | 1 | 2) => Math.max(...rows.map(row => columnsOf(row[column])))
+const widthOf = (rows: Rows, column: number) => Math.max(...rows.map(row => columnsOf(row[column] ?? '')))
+/** How wide a table is with the least between its columns. */
+const tableWidth = (rows: Rows) => (rows[0] ?? []).reduce((sum, _, column) => sum + widthOf(rows, column) + (column === 0 ? 0 : PROFILE.tableGap), 0)
 
-/** What was used in each period, under the names of the amounts. */
-function drawTable({ Box, Text }: Omit<Parts, 'Button'>, rows: Rows, columns: number): RenderElement {
+function drawTable({ Box, Text }: Omit<Parts, 'Button'>, id: string, rows: Rows, columns: number): RenderElement {
   return (
-    <Box key="used" {...profileStyles.part} width={columns}>
-      {rows.map(([name, tokens, messages], row) => {
+    <Box key={id} {...profileStyles.part} width={columns}>
+      {rows.map(([name, ...amounts], row) => {
         const look = row === 0 ? LOOKS.faint : {}
         return (
-          <Box key={`used-${row}`} {...profileStyles.row} width={columns}>
-            <Box key={`used-${row}-0`} {...profileStyles.name} width={widthOf(rows, 0)}>
+          <Box key={`${id}-${row}`} {...profileStyles.row} width={columns}>
+            <Box key={`${id}-${row}-0`} {...profileStyles.name} width={widthOf(rows, 0)}>
               <Text {...LOOKS.faint}>{name}</Text>
             </Box>
-            <Box key={`used-${row}-1`} {...profileStyles.amount} width={widthOf(rows, 1)}>
-              <Text {...look}>{tokens}</Text>
-            </Box>
-            <Box key={`used-${row}-2`} {...profileStyles.amount} width={widthOf(rows, 2)}>
-              <Text {...look}>{messages}</Text>
-            </Box>
+            {amounts.map((amount, index) => (
+              <Box key={`${id}-${row}-${index + 1}`} {...profileStyles.amount} width={widthOf(rows, index + 1)}>
+                <Text {...look}>{amount}</Text>
+              </Box>
+            ))}
           </Box>
         )
       })}
@@ -108,61 +125,50 @@ const linesOf = (facts: ProfileDetails['facts'], columns: number) =>
   facts.reduce((sum, [, value]) => sum + wrap(value.replace(/[\u00a0\u202f]/g, '_'), columns).length, 0)
 
 type Plan = {
-  /** Whether the pet stands between the table and the facts, and not under the one and over the other. */
-  isWide: boolean
-  /** The columns of the table, and of the facts. */
+  /** Whether the pet stands beside the words, and not over them. */
+  isSplit: boolean
+  /** The columns of the words: of the tables, and of the facts between them. */
   block: number
   /** What there is for the pet, and how large it is there, or not at all where it would take the room of the words. */
   room: { columns: number; rows: number }
   pet: { columns: number; rows: number } | undefined
   /** The empty lines between the parts. */
   parts: number
-  /** The rows nothing needs. */
-  spare: number
 }
 
 /** Shares out the room inside the frame. Where it is short the pet gets smaller, then the empty lines go, then the pet. */
-function planIn(inside: number, limit: number, table: Rows, { facts }: ProfileDetails, art: ProfileProps['art'], spacing: Spacing): Plan {
-  const tableWidth = widthOf(table, 0) + widthOf(table, 1) + widthOf(table, 2) + 2 * PROFILE.tableGap
-  const block = Math.min(inside, Math.max(tableWidth, art.factsWidth(facts)))
+function planIn(inside: number, limit: number, tables: readonly Rows[], { facts }: ProfileDetails, art: ProfileProps['art'], spacing: Spacing): Plan {
+  const block = Math.min(inside, Math.max(...tables.map(tableWidth), art.factsWidth(facts)))
   // With no rows to grow into; the panel, which has as many as it likes, goes by the columns alone.
-  const smallest = art.size(inside, 0, facts, block)
-  const isWide = 2 * (block + CARD.gap) + smallest.columns <= inside
-  const factRows = linesOf(facts, block - art.besideBar.left)
-  const beside = isWide ? Math.max(table.length, factRows) : 0
+  const smallestIn = (columns: number) => art.size(columns, 0, facts, block)
+  const beside = inside - block - CARD.gap
+  const isSplit = beside >= PROFILE.petColumns && smallestIn(beside).columns <= beside
+  const columns = isSplit ? beside : inside
+  const smallest = smallestIn(columns)
+  const wordRows = tables.reduce((sum, table) => sum + table.length, 0) + linesOf(facts, block - art.besideBar.left)
   // What the rest leaves for the pet, and for the words beside it, with this much between the parts.
-  const left = (parts: number) => limit - PROFILE.otherRows - PROFILE.partGaps * parts - (isWide ? 0 : table.length + factRows + parts)
-  const hasPet = smallest.columns <= inside && smallest.rows <= left(0)
-  const parts = left(spacing.parts) >= Math.max(beside, hasPet ? smallest.rows : 0) ? spacing.parts : 0
-  const room = { columns: isWide ? inside - 2 * (block + CARD.gap) : inside, rows: left(parts) }
-  const pet = hasPet ? art.size(room.columns, room.rows, facts, block) : undefined
-  return { isWide, block, room, pet, parts, spare: Math.max(0, room.rows - Math.max(beside, pet?.rows ?? 0)) }
+  const left = (parts: number) => limit - PROFILE.otherRows - PROFILE.partGaps * parts - (isSplit ? 0 : wordRows + (PROFILE.wordGaps + 1) * parts)
+  const hasPet = smallest.columns <= columns && smallest.rows <= left(0)
+  const needed = Math.max(isSplit ? wordRows + PROFILE.wordGaps * spacing.parts : 0, hasPet ? smallest.rows : 0)
+  const parts = left(spacing.parts) >= needed ? spacing.parts : 0
+  const room = { columns: Math.min(columns, PROFILE.petScale * smallest.columns), rows: Math.min(left(parts), PROFILE.petScale * smallest.rows) }
+  return { isSplit, block, room, pet: hasPet ? art.size(room.columns, room.rows, facts, block) : undefined, parts }
 }
 
-/** The person as a card of their own over the whole window: the level on top, and under it the pet in the middle of what was used and the facts. */
+/** The person as a card of their own over the whole window: the level on top, and under it the pet on one side and the numbers on the other. */
 export function drawProfile({ Box, Text, Button }: Parts, { words, details, colour, art, columns, rows, limit = Infinity, spacing, settings, close }: ProfileProps): RenderElement {
   const { facts } = details
   const inside = Math.max(1, columns - CARD.edges)
   const table: Rows = [['', words.used.tokens, words.used.messages], ...details.table]
-  const { isWide, block, room, pet, parts, spare } = planIn(inside, limit, table, details, art, spacing)
-  // In a full window the rows left over go above, between and under the words, in whole ones. A third of them
-  // above also puts a pet between its words in the middle of the frame, as the title and the level are over it.
-  const isFull = rows !== undefined
-  const above = isFull ? Math.ceil(spare / 3) : 0
-  const between = isFull && !isWide ? Math.ceil((spare - above) / 2) : 0
+  const eaten: Rows = [['', words.eaten.tokens, words.eaten.remarks, words.eaten.cost], ...details.eaten]
+  const { isSplit, block, room, pet, parts } = planIn(inside, limit, [table, eaten], details, art, spacing)
   const portrait = pet && (
     <Box key="portrait" {...cardStyles.portrait} width={pet.columns}>
       {art.portrait(room.columns, room.rows, facts, block)}
     </Box>
   )
-  // As wide as each other, so that the pet is in the middle whatever is on them.
-  const side = Math.floor((inside - (pet ? pet.columns + 2 * CARD.gap : CARD.gap)) / 2)
-  const used = drawTable({ Box, Text }, table, block)
-  const about = (
-    <Box key="facts" {...profileStyles.part} width={block}>
-      {art.facts(facts, block)}
-    </Box>
-  )
+  // As much room between the two as at their sides.
+  const gap = Math.max(CARD.gap, Math.floor((inside - block - (pet?.columns ?? 0)) / 3))
   const level = { name: words.level(words.count(LEVEL.level)), percent: Math.floor((100 * LEVEL.exp) / LEVEL.needed) }
   const exp = expOf(words)
   const { left, right } = art.besideBar
@@ -181,22 +187,17 @@ export function drawProfile({ Box, Text, Button }: Parts, { words, details, colo
             <Text {...LOOKS.faint}>{exp}</Text>
           </Box>
         </Box>
-        <Box {...profileStyles.body} marginTop={above} minHeight={isFull ? Math.max(0, rows - PROFILE.otherRows - PROFILE.partGaps * parts - above) : undefined} rowGap={parts + between}>
-          {isWide ? (
-            <Box {...profileStyles.sides} width={inside}>
-              <Box {...profileStyles.side} width={side}>{used}</Box>
-              {portrait}
-              <Box {...profileStyles.side} width={side}>{about}</Box>
+        <Box {...profileStyles.body} minHeight={rows === undefined ? undefined : Math.max(0, rows - PROFILE.otherRows - PROFILE.partGaps * parts)}>
+          <Box {...(isSplit ? profileStyles.split : profileStyles.stacked)} {...(isSplit ? { columnGap: gap } : { rowGap: parts })}>
+            {portrait}
+            <Box key="words" {...profileStyles.part} width={block} rowGap={parts}>
+              {drawTable({ Box, Text }, 'used', table, block)}
+              <Box key="facts" {...profileStyles.part} width={block}>
+                {art.facts(facts, block)}
+              </Box>
+              {drawTable({ Box, Text }, 'eaten', eaten, block)}
             </Box>
-          ) : (
-            [
-              <Box {...profileStyles.stacked}>
-                {used}
-                {portrait}
-              </Box>,
-              about,
-            ]
-          )}
+          </Box>
         </Box>
       </Box>
       <Box {...cardStyles.buttons}>

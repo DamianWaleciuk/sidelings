@@ -12,6 +12,8 @@ export const ROWS = {
   prompt: 4,
   /** The line under the pet. */
   floor: 1,
+  /** What is in the bowl, under that line. */
+  bowl: 1,
   /** The rows of the prompt from its lower line up, with one line of text. */
   box: 3,
   /** The row at the top of every pet that is kept empty for a hop, and is not the pet. */
@@ -63,6 +65,8 @@ export const standingStyles = {
   bowl: { ...FLOATING, justifyContent: 'center' },
   floor: { ...FLOATING, left: -FLOOR_REACH },
   onFloor: FLOATING,
+  /** The cell of the pet from the prompt's upper line down, under all that stands in it. */
+  ground: { ...FLOATING, bottom: 0, left: 0 },
   pet: { ...FLOATING, bottom: 0, left: 0 },
   lamp: FLOATING,
   bubbleAbove: { ...FLOATING, right: 0 },
@@ -82,6 +86,11 @@ export const standingStyles = {
 export const petStyles = {
   region: { flexDirection: 'column', justifyContent: 'flex-end', height: '100%' },
   drawing: { flexShrink: 0 },
+} as const satisfies Record<string, BoxProps>
+
+/** Lines in the middle of their region. */
+export const shieldStyles = {
+  lines: { flexDirection: 'column', alignItems: 'center', width: '100%' },
 } as const satisfies Record<string, BoxProps>
 
 export const paneStyles = {

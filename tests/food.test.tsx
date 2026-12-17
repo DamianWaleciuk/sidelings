@@ -5,6 +5,7 @@ import { dayOf } from '../src/day'
 import { BITE, FULL } from '../src/food/bowl'
 import { addToDay, paceOf, showDollars, totalOf, worthOf } from '../src/food/costs'
 import { foodsOf, parseTokens } from '../src/food/foods'
+import { HARD_SPACE } from '../src/text-width'
 import { wordsIn } from '../src/words'
 
 const PANE = {
@@ -122,9 +123,9 @@ test('the terminal tells what is in the bowl under the floor, which goes on from
   const props = { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} } as const
   const ui = await $.ui.mount({ plugin: 'sidelings', component: 'BesidePrompt', surface: 'terminal', props })
   const heights = async () => [(await ui.find({ key: 'bowl' }))?.props.bottom, (await ui.find({ key: 'floor' }))?.props.bottom]
-  expect(await ui.find({ type: 'Text', text: `${rabbit.foodIcon} 0` })).toBeDefined()
+  expect(await ui.find({ type: 'Text', in: 'bowl-line', text: `${rabbit.foodIcon}${HARD_SPACE}0` })).toBeDefined()
   await $.command.run(command('feed 50k'))
-  expect(await ui.find({ type: 'Text', text: `${rabbit.foodIcon} 50k` })).toBeDefined()
+  expect(await ui.find({ type: 'Text', in: 'bowl-line', text: `${rabbit.foodIcon}${HARD_SPACE}50k` })).toBeDefined()
   expect(await heights()).toEqual([0, 1])
 
   // A status line of the person's own puts the prompt higher, and so the floor.

@@ -4,6 +4,7 @@ import { createWatcher } from '../src/pet/awareness/watcher'
 import { BUBBLE_RANGE, FAST_MS } from '../src/click-rules'
 import grumpyCat from '../src/creatures/catalog/grumpy-cat'
 import rabbit from '../src/creatures/catalog/rabbit'
+import { wordsIn } from '../src/words'
 import { BITE } from '../src/food/bowl'
 import { speakTo } from '../src/language'
 import type { Gender } from '../src/language'
@@ -32,6 +33,7 @@ const FED = { bowl: { tokens: 1_000_000, days: {} } }
 const NO_ROOM = { value: { isPlaced: false, reason: 'no room' } } as const
 /** Three lines of a bubble. */
 const LONG = 'Client angry again? I would hide under the desk and wait there until somebody brings carrots.'
+const NOON = new Date(2026, 11, 17, 12)
 const answer = (text: string) => ({ value: { isAnswered: true, text, usage } }) as const
 
 test('a question holds the character, the prompt, the events and the earlier lines', () => {
@@ -46,6 +48,7 @@ test('a question holds the character, the prompt, the events and the earlier lin
     moment: 'error',
     work: { prompt: 'fix the login', events: ['edited login.ts', 'a step failed'] },
     said: ['Arr.'],
+    at: NOON,
   })
   expect(system).toContain('A grumpy pirate.')
   expect(system).toContain('casual Polish')
@@ -53,9 +56,18 @@ test('a question holds the character, the prompt, the events and the earlier lin
   for (const part of ['fix the login', 'edited login.ts; a step failed', '- Arr.', 'Demand rum.']) expect(prompt).toContain(part)
 })
 
+test('a question tells the local day and time, so that the pet makes up no other', () => {
+  const ask = (at: Date) =>
+    buildQuestion({ pet: 'duck', character: '', language: 'en', gender: 'any', nature: rabbit.nature, voice: [], angle: '', moment: 'idle', work: { events: [] }, said: [], at }).prompt
+  expect(ask(new Date(2026, 11, 17, 14, 5))).toContain('It is Thursday, 14:05, afternoon')
+  for (const [hour, part] of [[0, 'night'], [4, 'night'], [5, 'morning'], [12, 'afternoon'], [18, 'evening'], [22, 'night']] as const) {
+    expect(ask(new Date(2026, 11, 18, hour))).toContain(`It is Friday, ${String(hour).padStart(2, '0')}:00, ${part}`)
+  }
+})
+
 test('a question on nothing speaks of nothing, and wants no silence', () => {
   const ask = (moment: 'idle' | 'prompt') => {
-    const { system, prompt } = buildQuestion({ pet: 'duck', character: 'Asks back.', language: 'en', gender: 'any', nature: rabbit.nature, voice: [], angle: anglesFor(moment)[0], moment, work: { events: [] }, said: ['Arr.'] })
+    const { system, prompt } = buildQuestion({ pet: 'duck', character: 'Asks back.', language: 'en', gender: 'any', nature: rabbit.nature, voice: [], angle: anglesFor(moment)[0], moment, work: { events: [] }, said: ['Arr.'], at: NOON })
     return `${system}\n${prompt}`
   }
   for (const part of ['Asks back.', 'Nothing happens', '- Arr.', anglesFor('idle')[0]]) expect(ask('idle')).toContain(part)
@@ -65,7 +77,7 @@ test('a question on nothing speaks of nothing, and wants no silence', () => {
 
 test('the manner of a pet goes before the rules on speech', () => {
   const ask = (manner?: string) =>
-    buildQuestion({ pet: 'duck', character: '', language: 'en', gender: 'any', nature: rabbit.nature, voice: [], angle: '', moment: 'prompt', work: { events: [] }, said: [], manner }).system
+    buildQuestion({ pet: 'duck', character: '', language: 'en', gender: 'any', nature: rabbit.nature, voice: [], angle: '', moment: 'prompt', work: { events: [] }, said: [], at: NOON, manner }).system
   const manner = 'Every line you say is a question.'
   const system = ask(manner)
   const line = `How you speak, whatever the rules below say: ${manner}`
@@ -97,6 +109,7 @@ test('a question on the end of a turn holds the report, and how far the pet beli
       moment,
       work: { prompt: 'fix the login', answer: 'The login works now.', events: [] },
       said: [],
+      at: NOON,
     }).prompt
   expect(ask(grumpyCat, 'done')).toContain('The login works now.')
   expect(ask(grumpyCat, 'done')).toContain('Do not believe a word')
@@ -118,7 +131,7 @@ test('a reply becomes one plain line, silence, or nothing of use', () => {
 test('the model is told how to speak to the person, and shown lines that do', () => {
   const ask = (gender: Gender) => {
     const creature = { lines: { ...rabbit.lines, pl: { ...rabbit.lines.pl, idle: ['{Padłeś|Padłaś|Koniec sił}?'] } } }
-    return buildQuestion({ pet: 'duck', character: '', language: 'pl', gender, nature: rabbit.nature, voice: voiceOf(creature, 'pl', gender, () => 0), angle: '', moment: 'prompt', work: { events: [] }, said: [] }).system
+    return buildQuestion({ pet: 'duck', character: '', language: 'pl', gender, nature: rabbit.nature, voice: voiceOf(creature, 'pl', gender, () => 0), angle: '', moment: 'prompt', work: { events: [] }, said: [], at: NOON }).system
   }
   for (const [gender, rule, line] of [['he', 'is masculine, as in "zrobiłeś', 'Padłeś?'], ['she', 'is feminine, as in "zrobiłaś', 'Padłaś?'], ['any', 'Assume no gender', 'Koniec sił?']] as const) {
     const system = ask(gender)
@@ -237,7 +250,7 @@ test('after words about a prompt the next are about what Claude answered', async
 })
 
 test('a fed pet says what the model answers, in its own character', async ($, on) => {
-  mock.clock(on)
+  mock.clock(on, { now: new Date(2026, 11, 17, 14, 5).getTime() })
   mock.store(on, { bowl: { tokens: 100_000, days: {} } })
   on('ui.open', () => NO_ROOM)
   const asked: Array<{ system?: string; prompt: string }> = []
@@ -253,11 +266,12 @@ test('a fed pet says what the model answers, in its own character', async ($, on
   expect(asked).toHaveLength(1)
   expect(asked[0]?.system).toContain(rabbit.about.en.character)
   expect(asked[0]?.prompt).toContain('the client is angry')
+  expect(asked[0]?.prompt).toContain('It is Thursday, 14:05')
 
   // What the remark took is gone from the bowl and counted.
-  const stats = (await $.command.run(command('stats')))?.text
-  expect(stats).toContain('In the bowl: 99,280 tokens')
-  expect(stats).toContain('Today: 1 remarks, 700 tokens in, 20 out')
+  const profile = (await $.command.run(command('profile')))?.text
+  expect(profile).toMatch(/Bowl +tokens: 99\.2k,/)
+  expect(profile).toMatch(/Today +tokens: 720, remarks: 1,/)
   await ui.unmount()
 })
 
@@ -395,7 +409,7 @@ for (const [reason, left] of [
     const ui = await $.ui.mount(CELL)
     await $.prompt.submit(typed('fix the login'))
     expect(rabbit.personality.topics.login).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
-    expect((await $.command.run(command('stats')))?.text).toContain(`${left.toLocaleString('en-US')} tokens`)
+    expect((await $.command.run(command('profile')))?.text).toContain(`tokens: ${wordsIn('en').shortCount(left)},`)
     await ui.unmount()
   })
 }

@@ -45,7 +45,6 @@ export const pt: Words = {
   hide: 'Não mostrar nenhum pet',
   takeHalf: 'retirar metade',
   takeAll: 'retirar tudo',
-  feedOrTake: 'alimentar ou retirar',
   languageTitle: 'Idioma',
   genderTitle: 'Como seu bichinho fala com você',
   genders: { he: 'ele', she: 'ela', any: 'sem gênero' },
@@ -60,8 +59,7 @@ export const pt: Words = {
   remarks: remarks => `~${remarks} comentários`,
   nothingBought: 'Nada é comprado aqui: você deixa o pet usar até essa quantidade de tokens da sua própria conta, com o Haiku.',
   today: 'Hoje',
-  lastDays: 'Últimos 31 dias ativos',
-  tally: (remarks, input, output, dollars) => `${remarks} comentários, ${input} tokens de entrada, ${output} de saída, cerca de ${dollars}`,
+  lastDays: '31 dias',
 
   profileTitle: 'Seu perfil',
   clear: { use: 'apagar alimentação e mensagens', together: 'apagar tempo com os pets' },
@@ -70,7 +68,8 @@ export const pt: Words = {
   periods: { week: 'Esta semana', month: 'Este mês', lastMonth: 'Mês passado' },
   used: { tokens: 'servidos', messages: 'mensagens' },
   usedInWords: (tokens, messages) => `servidos: ${tokens}, mensagens: ${messages}`,
-  unlocked: count => `desbloqueados: ${count}`,
+  eaten: { tokens: 'tokens', remarks: 'comentários', cost: 'custo' },
+  eatenInWords: (tokens, remarks, cost) => `tokens: ${tokens}, comentários: ${remarks}, custo: ${cost}`,
   record: days => `recorde: ${days}`,
   thisMonth: span => `${span} este mês`,
 

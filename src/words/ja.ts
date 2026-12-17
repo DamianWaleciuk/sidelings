@@ -45,7 +45,6 @@ export const ja: Words = {
   hide: 'ペットを表示しない',
   takeHalf: '半分戻す',
   takeAll: '全部戻す',
-  feedOrTake: 'ごはんをあげる・戻す',
   languageTitle: '言語',
   genderTitle: 'ペットからの呼びかけ方',
   genders: { he: '彼', she: '彼女', any: '性別なし' },
@@ -60,8 +59,7 @@ export const ja: Words = {
   remarks: remarks => `約${remarks}コメント`,
   nothingBought: '購入ではありません。あなたのアカウントのトークンを、この量までペットが Haiku で使えるようにします。',
   today: '今日',
-  lastDays: '直近の稼働31日',
-  tally: (remarks, input, output, dollars) => `コメント${remarks}回、入力${input}トークン、出力${output}トークン、約${dollars}`,
+  lastDays: '31日間',
 
   profileTitle: 'あなたのプロフィール',
   clear: { use: 'ごはんの記録とメッセージを消す', together: 'ペットと過ごした時間を消す' },
@@ -70,7 +68,8 @@ export const ja: Words = {
   periods: { week: '今週', month: '今月', lastMonth: '先月' },
   used: { tokens: 'あげた量', messages: 'メッセージ' },
   usedInWords: (tokens, messages) => `あげた量：${tokens}、メッセージ：${messages}`,
-  unlocked: count => `解放済み：${count}`,
+  eaten: { tokens: 'トークン', remarks: 'コメント', cost: '費用' },
+  eatenInWords: (tokens, remarks, cost) => `トークン：${tokens}、コメント：${remarks}、費用：${cost}`,
   record: days => `最長：${days}`,
   thisMonth: span => `今月${span}`,
 

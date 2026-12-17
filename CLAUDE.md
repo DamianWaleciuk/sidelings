@@ -41,7 +41,7 @@ Rules:
 - Everything is local (`$.store`). No Supabase until there is syncing, trading or a ranking; keep storage behind its own module.
 - The README shows only a few creatures and tells neither the others nor how many there are: they are to be discovered.
 - Which creature is out can change at any time: ask `currentPet($)`, never take one from the catalog.
-- Only the start of the prompt, short notes of events with file names and the start of Claude's answer without its code ever go to the model: never commands, output or file contents. No token is spent but from the bowl.
+- Only the start of the prompt, short notes of events with file names, the start of Claude's answer without its code and the local day and time ever go to the model: never commands, output or file contents. No token is spent but from the bowl.
 
 ## Versions and commits
 

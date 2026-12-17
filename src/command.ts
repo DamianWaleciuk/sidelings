@@ -3,10 +3,7 @@ import type { EngineInterface } from 'claude-code'
 import type { Mood } from '../types'
 import { CREATURES } from './creatures/catalog'
 import type { Creature } from './creatures/model/creature'
-import { dayOf } from './day'
 import { FULL, describeBowl, putIn, readBowl, takeBack } from './food/bowl'
-import { NOTHING, dollarsOf, showDollars, totalOf } from './food/costs'
-import type { Tally } from './food/costs'
 import { foodsOf, parseTokens } from './food/foods'
 import { GENDERS, LANGUAGES, LANGUAGE_CODES, isGender, readLanguage } from './language'
 import { currentPet, loadOwned } from './pet/collection'
@@ -86,23 +83,12 @@ async function runPunish($: EngineInterface, amount: string): Promise<string> {
   return `${words.gaveBack(words.count(await punish($, tokens)))} ${describeBowl(await readBowl($), words)}`
 }
 
-const tell = (when: string, tally: Tally, { count, tally: inWords }: Wording) =>
-  `${when}: ${inWords(count(tally.remarks), count(tally.input), count(tally.output), showDollars(dollarsOf(tally)))}`
-
-/** What is in the bowl and what was eaten, a line each. */
-export async function readStats($: EngineInterface): Promise<string[]> {
-  const bowl = await readBowl($)
-  const words = await loadWords($)
-  const today = bowl.days[dayOf(await $.clock.now())] ?? NOTHING
-  return [describeBowl(bowl, words), tell(words.today, today, words), tell(words.lastDays, totalOf(bowl.days), words)]
-}
-
 /** Opens the card of the pet, over the whole window where there is one, and answers with what to do next. */
 export async function openCard($: EngineInterface): Promise<string> {
   const words = await loadWords($)
   const { isPlaced } = await $.ui.open({ id: CARD_PANE, title: capital(words.statsTitle), ...DIALOG, rows: PANE_ROWS.card, placement: 'full' })
   const pet = await currentPet($)
-  return isPlaced ? words.meet(petName(pet, words.language)) : [pet.about[words.language].character, ...tellNature(pet, words), ...(await readStats($))].join('\n')
+  return isPlaced ? words.meet(petName(pet, words.language)) : [pet.about[words.language].character, ...tellNature(pet, words)].join('\n')
 }
 
 /** What the card of the person shows. A creature no longer in the catalog has kept its time, but is nobody to name. */
@@ -113,7 +99,7 @@ export async function readProfile($: EngineInterface): Promise<ProfileDetails> {
     const creature = Object.hasOwn(CREATURES, id) ? CREATURES[id] : undefined
     return creature ? [{ name: petName(creature, words.language), ms }] : []
   })
-  return profileOf(await readUse($), pets, (await loadOwned($)).length, await $.clock.now(), words)
+  return profileOf(await readUse($), pets, (await loadOwned($)).length, await readBowl($), await $.clock.now(), words)
 }
 
 /** Opens the card of the person, over the whole window where there is one, and answers with what to do next. */

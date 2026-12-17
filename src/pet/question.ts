@@ -30,6 +30,8 @@ export type Question = {
   work: Work
   /** The last lines it said, so that it does not repeat itself. For `idle` only those said while nothing happened, as the others may tell of the work. */
   said: readonly string[]
+  /** Now, told in the local time of the person. */
+  at: Date
 }
 
 const MOMENTS: Record<Moment, string> = {
@@ -87,8 +89,24 @@ const IDLE_ANGLES = [
 
 export const anglesFor = (moment: Moment) => (moment === 'idle' ? IDLE_ANGLES : ANGLES)
 
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as const
+
+/** The part of the day an hour is in. */
+function partOfDay(hour: number): string {
+  if (hour < 5 || hour >= 22) return 'night'
+  if (hour < 12) return 'morning'
+  return hour < 18 ? 'afternoon' : 'evening'
+}
+
+/** The day and time where the person is. Untold, the model makes them up: a Friday on a Thursday, an evening at noon. */
+function tellTime(at: Date): string {
+  const [hour, minute] = [at.getHours(), at.getMinutes()]
+  const time = [hour, minute].map(part => String(part).padStart(2, '0')).join(':')
+  return `It is ${DAYS[at.getDay()]}, ${time}, ${partOfDay(hour)}. That is no topic, only there so that you never speak as if it were another day or time of day.`
+}
+
 /** The system prompt and the message that ask the model for one line. */
-export function buildQuestion({ pet, character, manner, language, gender, nature, taste = '', voice, angle, moment, work, said }: Question): { system: string; prompt: string } {
+export function buildQuestion({ pet, character, manner, language, gender, nature, taste = '', voice, angle, moment, work, said, at }: Question): { system: string; prompt: string } {
   const isIdle = moment === 'idle'
   const system = [
     `You are a small ${pet} sitting beside the prompt of a programmer who works with a coding assistant. You are no programmer and no helper: ${
@@ -125,6 +143,7 @@ export function buildQuestion({ pet, character, manner, language, gender, nature
 
   const prompt = [
     MOMENTS[moment],
+    tellTime(at),
     work.prompt === undefined ? '' : `<prompt>\n${work.prompt}\n</prompt>`,
     work.events.length === 0 ? '' : `Lately: ${work.events.join('; ')}.`,
     moment === 'done' && work.answer !== undefined ? `<report>\n${work.answer}\n</report>\n\nYour line is about the report, not the prompt. ${trustOf(nature)}` : '',

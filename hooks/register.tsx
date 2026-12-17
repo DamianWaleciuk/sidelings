@@ -1,6 +1,6 @@
 import type { EngineInterface, Register, RenderElement, RenderInput } from 'claude-code'
 
-import { ARGUMENTS, choosePet, feed, hidePet, openCard, openMenu, openPets, openSettings, punish, readProfile, readStats, runCommand, runGender, runLanguage } from '../src/command'
+import { ARGUMENTS, choosePet, feed, hidePet, openCard, openMenu, openPets, openProfile, openSettings, punish, readProfile, runCommand, runGender, runLanguage } from '../src/command'
 import { readBowl } from '../src/food/bowl'
 import { createWatcher } from '../src/pet/awareness/watcher'
 import { beatIn, followBeat } from '../src/pet/beat'
@@ -178,12 +178,10 @@ export const register: Register = on => {
     const settings = drawSettingsPane($.ui.resolve(e), {
       words: await loadWords($),
       gender: (await loadSettings($)).gender,
-      stats: await readStats($),
       clearing: await askedToClear($),
       address: gender => runGender($, gender),
       speak: code => runLanguage($, code),
       clear: what => pressClear($, what),
-      feed: () => openMenu($),
       close: () => closePane($, SETTINGS_PANE),
     })
     return withPet($, e, PANE_ROWS.settings, settings)
@@ -289,6 +287,7 @@ export const register: Register = on => {
         feed: byPerson(() => openMenu($)),
         stats: byPerson(() => openCard($)),
         pets: byPerson(() => openPets($)),
+        profile: byPerson(() => openProfile($)),
         pet: () => petIt($),
         sleep: byPerson(() => goToBed($)),
         wake: byPerson(() => wakeUp($)),

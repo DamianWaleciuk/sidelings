@@ -19,7 +19,7 @@ import type { Stroll } from './stroll'
 import { playing, toSvg } from './svg'
 import { createWalk } from './walk'
 
-export type BandActions = Record<'feed' | 'stats' | 'pets' | 'pet' | 'sleep' | 'wake' | 'settings' | 'hush', () => Promise<unknown>>
+export type BandActions = Record<'feed' | 'stats' | 'pets' | 'profile' | 'pet' | 'sleep' | 'wake' | 'settings' | 'hush', () => Promise<unknown>>
 export type BandProps = {
   pet: Creature
   act: Act
@@ -44,7 +44,7 @@ const atFoot = (grid: Grid, rows: number): Grid => [...Array.from({ length: rows
 
 /**
  * The pet for the VS Code panel, which has no room beside the prompt and runs
- * no drawing code: pictures in the band above it. The buttons are in a row at the
+ * no drawing code: pictures in the band above it. The buttons are in rows at the
  * top, what is in the bowl at the foot, the pet strolls on the right, and the
  * settings are in the corner. The room
  * for its bubble, lamp and burst is always kept, so that nothing moves when they show.
@@ -99,6 +99,9 @@ export function drawPetBand(elements: Elements['vscode'], band: BandProps): Rend
           <Box {...bandStyles.moreButtons}>
             <Button key="stats" label={label(ICONS.stats, capital(words.statsTitle))} {...LOOKS.faint} onPress={actions.stats} />
             <Button key="pets" label={label(ICONS.pets, capital(words.pets))} {...LOOKS.faint} onPress={actions.pets} />
+          </Box>
+          <Box {...bandStyles.moreButtons}>
+            <Button key="profile" label={label(ICONS.profile, capital(words.profile))} {...LOOKS.faint} onPress={actions.profile} />
           </Box>
         </Box>
         <Text {...LOOKS.faint}>{isEmpty ? words.bowlEmpty : words.inBowl(words.count(bowl.tokens))}</Text>
