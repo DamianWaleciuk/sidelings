@@ -202,6 +202,20 @@ test('what is shown once does not begin again where the mood ends late', async (
   await ui.unmount()
 })
 
+test('the last step of the pain and of the rising is seen before the mood ends', async ($, on) => {
+  const { clock, run } = setUp($, on)
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  for (const mood of ['hurt', 'risen'] as const) {
+    await run(mood)
+    const ms = lengthOf(dragon.animations[mood]) - TICK_MS
+    await ui.advance(ms)
+    await clock.advance(ms)
+    expect([mood, await shown(ui)]).toEqual([mood, ofMood(mood, Infinity)])
+    await clock.advance(5_000)
+  }
+  await ui.unmount()
+})
+
 test('another creature chosen in the middle of a burst greets in a drawing of its own size', async ($, on) => {
   const { run } = setUp($, on)
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })

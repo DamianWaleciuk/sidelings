@@ -26,7 +26,7 @@ import { REACTIONS as RUBBER_DUCK } from '../src/creatures/catalog/rubber-duck/r
 import { REACTIONS as SHIBA } from '../src/creatures/catalog/shiba/reactions'
 import { REACTIONS as SNAIL } from '../src/creatures/catalog/snail/reactions'
 import { REACTIONS as WEDNESDAY_FROG } from '../src/creatures/catalog/wednesday-frog/reactions'
-import { TICK_MS } from '../src/creatures/model/animation'
+import { TICK_MS, inTicks } from '../src/creatures/model/animation'
 import { createBurst } from '../src/creatures/model/burst'
 import { burstMsOf, createBurstScene } from '../src/creatures/model/burst-scene'
 import { EMPTY } from '../src/creatures/model/creature'
@@ -234,6 +234,14 @@ for (const [id, { animations, palette, width, height, burst }] of Object.entries
     }
   })
 
+  test(`${id} is hurt and rises on the terminal for as long as the mood lasts`, () => {
+    for (const mood of ['petted', 'hurt', 'risen'] as const) {
+      // Each step stays until the tick at which its time is over.
+      const played = animations[mood].reduce((sum, { ms }) => sum + Math.ceil(ms / TICK_MS) * TICK_MS, 0)
+      expect([mood, played]).toEqual([mood, lengthOf(animations[mood])])
+    }
+  })
+
   test(`${id} has a grave that drops and stays`, () => {
     const { grave } = animations
     expect(grave.flatMap(({ grid }) => dotsOf(grid, 'E'))).toEqual([])
@@ -342,6 +350,13 @@ test('nothing vanishes in the air: a thing ends on the ground or with a spark', 
       }
     }
   }
+})
+
+test('steps in whole ticks end at the last one before they would have, and none is lost', () => {
+  const inMs = (...all: number[]) => inTicks(all.map(ms => ({ grid: ['.'], ms })) as unknown as Animation).map(({ ms }) => ms)
+  expect(inMs(100, 100, 100, 100)).toEqual([80, 120, 80, 120])
+  expect(inMs(80, 120)).toEqual([80, 120])
+  expect(inMs(10, 100)).toEqual([40, 40])
 })
 
 /** An outline at the left edge of 16 by 16 dots, with a gap of two dots at the top. */

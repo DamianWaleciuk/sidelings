@@ -5,7 +5,7 @@ import dragon from '../src/creatures/catalog/dragon'
 import { burstMsOf } from '../src/creatures/model/burst-scene'
 import { linesFor } from '../src/pet/line'
 import { BREATH_MS, PATIENCE_MS } from '../src/pet/speech'
-import type { Act, Bubble, SpokenBubble } from '../types'
+import type { Act, Bubble, Mood, SpokenBubble } from '../types'
 
 const CELL = {
   plugin: 'sidelings',
@@ -33,10 +33,10 @@ const BAND = {
 } as const
 
 /** A dragon that is out, with what opens over it, the store, and a model that answers `reply`, or nothing of use, once `thinking` is over. */
-function start([$, on]: Test, { tokens = 1_000_000, reply = (): string | undefined => OWN, thinking = () => Promise.resolve() } = {}) {
+function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, reply = (): string | undefined => OWN, thinking = () => Promise.resolve() } = {}) {
   const clock = mock.clock(on, { now: 1_000_000 })
   const entries = new Map<string, { value: unknown; version: number }>(
-    Object.entries({ settings: { pet: 'dragon' }, pets: { dragon: 1, beaver: 2 }, bowl: { tokens, days: {} } }).map(([key, value]) => [key, { value, version: 1 }]),
+    Object.entries({ settings: { pet: 'dragon', isAsleep }, pets: { dragon: 1, beaver: 2 }, bowl: { tokens, days: {} } }).map(([key, value]) => [key, { value, version: 1 }]),
   )
   let held: { key: string; until: Promise<void> } | undefined
   on('store.get', async (_, e) => {
@@ -54,15 +54,20 @@ function start([$, on]: Test, { tokens = 1_000_000, reply = (): string | undefin
   let act: Act = { mood: 'idle', id: 0 }
   /** What a test put in the state, until something else is written there. */
   let left: SpokenBubble | undefined
+  let leftAct: Act | undefined
   on('state.get', async (_, e, next) => {
     const read = await next(e)
+    if (e.key === 'act' && leftAct !== undefined && read.value !== undefined) return { value: { ...read.value, value: leftAct } }
     return e.key === 'bubble' && left !== undefined && read.value !== undefined ? { value: { ...read.value, value: left } } : read
   })
   on('state.set', async (_, e, next) => {
     const written = await next(e)
     // Something else was written in between, so it is tried again.
     if (written.value?.isSet === false) return written
-    if (e.key === 'act') act = e.value as Act
+    if (e.key === 'act') {
+      act = e.value as Act
+      leftAct = undefined
+    }
     if (e.key !== 'bubble') return written
     left = undefined
     const now = e.value as Bubble | null
@@ -94,6 +99,11 @@ function start([$, on]: Test, { tokens = 1_000_000, reply = (): string | undefin
     leaveOver: (ago: number, stays: boolean) => {
       left = { text: 'From before.', id: clock.now() - ago, stays, pet: 'dragon' }
       bubble = left
+    },
+    /** The same of what the pet does. */
+    leaveDoing: (mood: Mood) => {
+      leftAct = { mood, id: 7 }
+      act = leftAct
     },
     /** What is in the bubble on the screen. */
     shown: async () => {
@@ -403,7 +413,7 @@ test('a bored pet speaks its own words now and then, with no word of the work in
 test('out of boredom the model is told only of lines said while nothing happened, and repeats none of the others', async (...args) => {
   const aboutWork = 'Your login.ts again?'
   let reply = aboutWork
-  const { clock, run, submit, close, said, musings } = start(args, { reply: () => reply })
+  const { clock, run, submit, close, said, opened, musings } = start(args, { reply: () => reply })
   const muse = async (times: number) => {
     for (let count = 0; count < MANY && musings().length < times; count += 1) {
       await run('happy')
@@ -421,7 +431,8 @@ test('out of boredom the model is told only of lines said while nothing happened
   await close()
   await clock.advance(HOUR)
   await muse(2)
-  expect([musings()[1]?.includes('- Our cave echoes.'), musings()[1]?.includes('login.ts')]).toEqual([true, false])
+  // By chance it has said some written lines since.
+  expect([musings()[1]?.includes(`- ${opened.at(-2)}`), musings()[1]?.includes('login.ts')]).toEqual([true, false])
 })
 
 test('what it says in its own words out of boredom stays, and nothing more is paid for', async (...args) => {
@@ -494,6 +505,36 @@ test('a bubble whose timer was lost goes from the screen when its time is over, 
   expect([said(), await shown()]).toEqual([undefined, undefined])
   leaveOver(HOUR, false)
   expect(await shown()).toBeUndefined()
+})
+
+for (const mood of ['grave', 'hurt', 'petted'] as const) {
+  test(`what was ${mood} as its timer was lost is over once it is drawn`, async (...args) => {
+    const { clock, leaveDoing, shown, act } = start(args)
+    leaveDoing(mood)
+    await shown()
+    await shown()
+    await clock.advance(1)
+    expect(act()).toEqual({ mood: 'idle', id: 8 })
+    await clock.advance(BORED)
+    expect(act().mood).toBe('bored')
+  })
+}
+
+test('what has just begun is not taken for what a reload left', async (...args) => {
+  const { clock, leaveDoing, shown, click, act } = start(args)
+  leaveDoing('grave')
+  await shown()
+  await click(0)
+  await clock.advance(1)
+  expect(act().mood).toBe('petted')
+})
+
+test('a pet left in bed by a reload stays there', async (...args) => {
+  const { clock, leaveDoing, shown, act } = start(args, { isAsleep: true })
+  leaveDoing('bed')
+  await shown()
+  await clock.advance(HOUR)
+  expect(act().mood).toBe('bed')
 })
 
 test('words that stay are there after a reload too, until clicked', async (...args) => {

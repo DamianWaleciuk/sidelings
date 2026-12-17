@@ -8,8 +8,8 @@ export const FAST_MS = 500
 /** The fast click of a row from which the pet is hurt; a smaller number hurts it sooner. */
 export const HURT_FROM = 11
 
-/** How many ms the pet plays `hurt`, and the row goes on for that long once it is hurt; a larger number is a longer beating. */
-export const HURT_MS = 900
+/** How many ms the pet plays `hurt`, and the row goes on for that long once it is hurt; a larger number is a longer beating. Only multiples of 40, the tick of the terminal: the tests refuse others. */
+export const HURT_MS = 920
 
 /** The bubble comes at a number of joyful clicks drawn from this range, from the last bubble; the range moves how often it speaks. */
 export const BUBBLE_RANGE = [4, 15] as const

@@ -1,4 +1,5 @@
 import { HURT_MS } from '../../click-rules'
+import { inTicks } from './animation'
 import { EMPTY } from './creature'
 import { CELL_HEIGHT, CELL_WIDTH } from './paint'
 import { CLEAR } from './scene'
@@ -117,7 +118,7 @@ const SHAKES = [0, -1, 1, -1, 1, -1, 1, -1, 1, 0] as const
 function createHurt({ beaten }: Poses): Animation {
   // The lines flicker: in one half of the shake they are between those of the other.
   const frames = { '-1': addPain(moved(beaten, -CELL_WIDTH), 0), '0': addPain(beaten, 0), '1': addPain(moved(beaten, CELL_WIDTH), 0.5) }
-  return SHAKES.map(side => ({ grid: frames[side], ms: HURT_MS / SHAKES.length })) as unknown as Animation
+  return inTicks(SHAKES.map(side => ({ grid: frames[side], ms: HURT_MS / SHAKES.length })) as unknown as Animation)
 }
 
 /** Until the pet has risen. No longer, as the panel times its pictures in thousandths of a percent and the fall would be lost. */
@@ -152,6 +153,6 @@ export function createReactions({ grave, props, risen }: Reactions, poses: Poses
     petted: createPetted(createJoy(poses)),
     hurt: createHurt(poses),
     grave: createGrave(standing.map(row => row.replaceAll(CLEAR, EMPTY)), standing.length - grave.length),
-    risen: poses.play(risen, { ...props, grave: standing }),
+    risen: inTicks(poses.play(risen, { ...props, grave: standing })),
   }
 }

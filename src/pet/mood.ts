@@ -27,15 +27,20 @@ const act = atom({ plugin: 'sidelings', key: 'act' } as const, { mood: 'idle', i
  */
 export type Playing = { readonly kind: 'rest' | 'reaction' | 'grave' }
 
-let playing: Playing = { kind: 'rest' }
+/** What it is at before anything has begun here: what the state says then is from before a reload of the code, which took its timer. */
+const BEFORE: Playing = { kind: 'rest' }
+let playing = BEFORE
 /** What comes after it. */
 let settling: Timer | undefined
 /** Whether a turn is going on: then time tells nothing about the person. */
 let isTurnOn = false
 
-/** What the pet is doing; read while drawing, it redraws on a change. */
+/** What the pet is doing; read while drawing, it redraws on a change. What a reload left without its timer, such as a grave, is over: the pet rests. */
 export async function currentAct($: EngineInterface): Promise<Act> {
-  return read($, act)
+  const now = await read($, act)
+  // After the drawing, which changes nothing itself.
+  if (now.mood !== 'idle' && isPlaying(BEFORE)) playFor($, BEFORE, 1, () => rest($))
+  return now
 }
 
 /** Takes the pet over from whatever it is at, at once. Only a grave keeps it silent. */
@@ -97,7 +102,7 @@ export async function leaveGrave($: EngineInterface): Promise<void> {
 }
 
 /** Has a pet that was bored or napping idle again, but lets it finish what it plays. */
-export async function stir($: EngineInterface): Promise<void> {
+async function stir($: EngineInterface): Promise<void> {
   if (playing.kind === 'rest') await rest($)
 }
 
