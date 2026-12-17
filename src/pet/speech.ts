@@ -13,7 +13,7 @@ import type { Moment } from './question'
 import { thinkOfLine } from './remark'
 import { currentPet } from './collection'
 import { speakTo } from '../language'
-import { fillLine, jokesAbout, linesFor, pickFrom, voiceOf } from './line'
+import { fillLine, isIdling, jokesAbout, linesFor, pickFrom, voiceOf } from './line'
 import type { Spoken } from './line'
 import { quietOf, tasteOf } from './nature'
 import { drawLine, putAside } from './pack'
@@ -37,8 +37,8 @@ const bubble = atom({ plugin: 'sidelings', key: 'bubble' } as const, null as Spo
 
 /** The id of the last bubble that a timer here closes. */
 let timed: number | undefined
-/** The last lines said, the newest at the end. */
-let said: readonly string[] = []
+/** The last lines said, the newest at the end, and whether nothing happened then. */
+let said: readonly { text: string; isIdle: boolean }[] = []
 /** The id of the pet that said them: another one neither repeats nor remembers them. */
 let speaker: string | undefined
 /** When it last said a written line. */
@@ -65,7 +65,7 @@ const jokedAt = new Map<Topic, number>()
 /** Runs while something plays that a bubble must not open in; one that `isFirm` keeps back also what the person asked for. */
 let holding: { timer: Timer; isFirm: boolean } | undefined
 /** Its own words, which are paid for, until there is room for them. */
-let waiting: { pet: Creature; text: string; since: number; at: number } | undefined
+let waiting: { pet: Creature; text: string; isIdle: boolean; since: number; at: number } | undefined
 /** The breath before they are tried again. */
 let breath: Timer | undefined
 
@@ -170,6 +170,8 @@ const maySay = (pet: Creature, since: number): boolean => silences === since && 
 type Opening = {
   pet: Creature
   text: string
+  /** Whether it is said while nothing happens. */
+  isIdle: boolean
   /** The count of silences as it began to speak. */
   since: number
   stays?: boolean
@@ -184,7 +186,7 @@ type Opening = {
  * whether it did. The one place that tells whether now is a time for it: the creature
  * is out, is in no grave, and nothing it says is open or is being kept back.
  */
-async function open($: EngineInterface, { pet, text, since, stays = false, isAsked = false, isWanted = () => true }: Opening): Promise<boolean> {
+async function open($: EngineInterface, { pet, text, isIdle, since, stays = false, isAsked = false, isWanted = () => true }: Opening): Promise<boolean> {
   const id = await $.clock.now()
   if ((await currentPet($)).id !== pet.id) return false
   let isOpen = false
@@ -195,7 +197,7 @@ async function open($: EngineInterface, { pet, text, since, stays = false, isAsk
     return isOpen ? { text, id, stays, pet: pet.id } : shown
   })
   if (!isOpen) return false
-  said = [...said, text].slice(-MEMORY)
+  said = [...said, { text, isIdle }].slice(-MEMORY)
   if (!stays) closeIn($, id, BUBBLE_MS)
   return true
 }
@@ -236,7 +238,7 @@ async function sayWritten($: EngineInterface, { pet, occasion, about, now, since
   if (pack === undefined) return false
   const line = await drawLine($, pack, Math.random())
   if (line === undefined) return false
-  if (!(await open($, { pet, text: fillLine(speakTo(gender, line), about?.details), since, isAsked }))) return false
+  if (!(await open($, { pet, text: fillLine(speakTo(gender, line), about?.details), isIdle: isIdling(occasion), since, isAsked }))) return false
   if (topic !== undefined) jokedAt.set(topic, now)
   spokeAt = now
   await putAside($, pack, line)
@@ -299,7 +301,7 @@ export async function say($: EngineInterface, occasion: Spoken | undefined, { is
   const think = async () => {
     const { name, character } = pet.about.en
     const { language, gender } = settings
-    const line = await thinkOfLine($, {
+    const question = {
       pet: name,
       character,
       manner: pet.manner,
@@ -307,11 +309,13 @@ export async function say($: EngineInterface, occasion: Spoken | undefined, { is
       gender,
       nature: pet.nature,
       taste: tasteOf(pet, Math.random(), isIdle),
-      voice: voiceOf(pet, language, gender, Math.random, seen.moment === 'idle'),
+      voice: voiceOf(pet, language, gender, Math.random, isIdle),
       angle: pickFrom(anglesFor(seen.moment), Math.random()),
-      said,
+      // What it said about the work would tell of it.
+      said: said.filter(one => one.isIdle || !isIdle).map(({ text }) => text),
       ...seen,
-    })
+    }
+    const line = await thinkOfLine($, question, said.map(({ text }) => text))
     const { isAsleep, isHidden } = await loadSettings($)
     const at = await $.clock.now()
     // Another thought has begun, or the person is back from doing nothing. Nothing is awaited from here until the words wait, where `notePerson` finds them.
@@ -324,7 +328,7 @@ export async function say($: EngineInterface, occasion: Spoken | undefined, { is
       if (!isLost) await sayWritten($, writing)
     } else {
       // Set before it is tried, so that what closes meanwhile gives it another try.
-      waiting = { pet, text: line, since, at }
+      waiting = { pet, text: line, isIdle, since, at }
       await sayWaiting($)
     }
   }

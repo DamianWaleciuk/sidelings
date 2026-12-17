@@ -28,7 +28,7 @@ export type Question = {
   angle: string
   moment: Moment
   work: Work
-  /** The last lines it said, so that it does not repeat itself. */
+  /** The last lines it said, so that it does not repeat itself. For `idle` only those said while nothing happened, as the others may tell of the work. */
   said: readonly string[]
 }
 
@@ -66,7 +66,7 @@ const SEEN: Record<Example['occasion'], string> = {
 }
 
 /** Ways to be funny. Each remark is given one, as left alone the model makes the same joke about everything. */
-export const ANGLES = [
+const ANGLES = [
   'Take the side of the person against whatever is in the way.',
   'Foretell what happens next, oddly specific and with a straight face.',
   'Confess something you did, or were about to do, because of this.',
@@ -156,19 +156,27 @@ function withoutNumbers(rows: readonly string[]): readonly string[] {
 /** How many lines the model is asked for. */
 const LINES = 3
 
+/** A row without the signs for a heading, and without those for bold, italic or speech where they are around all of it. */
+function undress(row: string): string {
+  const [, mark = '', inner = ''] = /^([*_]+)([^\s*_].*)\1$/.exec(row) ?? []
+  // A line may begin with one such word and end with another.
+  const bare = (mark !== '' && !inner.includes(mark) ? inner : row).replace(/^#+ /, '').replace(/^"(.*)"$/, '$1').trim()
+  return bare === row ? row : undress(bare)
+}
+
 /** The number of a line alone in its row, dressed up or after a word for it: `2.`, `**2**`, `Number: 2`. */
 const CHOICE = /^[^\p{L}\p{N}]*(?:[\p{L} ]+[:：][^\p{L}\p{N}]*)?([1-3])[^\p{L}\p{N}]*$/u
-/** The same with a remark after it. */
-const REMARKED_CHOICE = /^[^\p{L}\p{N}]*([1-3])(?![\p{L}\p{N}])/u
+/** The same with a remark after it, or after a word or two with no colon: `2 - the shortest`, `Line 2`. */
+const LOOSE_CHOICE = /^[^\p{L}\p{N}]*(?:[\p{L} ]+[:：][^\p{L}\p{N}]*|(?:\p{L}+ ){1,2}(?=[1-3][^\p{L}\p{N}]*$))?([1-3])(?![\p{L}\p{N}])/u
 
-/** The number in the last of the rows, if it is one that chooses: with a remark after it only as the row after all the lines, and not where it goes on counting them. */
+/** The number in the last of the rows, if it is one that chooses: a loose one only as the row after all the lines, and not where it goes on counting them. */
 function readChoice(rows: readonly string[]): string | undefined {
   const last = rows.at(-1) ?? ''
   if (rows.length < 2) return undefined
   const alone = CHOICE.exec(last)?.[1]
   if (alone !== undefined || rows.length !== LINES + 1) return alone
-  const number = REMARKED_CHOICE.exec(last)?.[1]
-  const isCounting = number !== undefined && REMARKED_CHOICE.exec(rows.at(-2) ?? '')?.[1] === String(Number(number) - 1)
+  const number = LOOSE_CHOICE.exec(last)?.[1]
+  const isCounting = number !== undefined && LOOSE_CHOICE.exec(rows.at(-2) ?? '')?.[1] === String(Number(number) - 1)
   return isCounting ? undefined : number
 }
 
@@ -184,10 +192,10 @@ const wordsIn = (line: string) => line.toLowerCase().replace(/[^\p{L}\p{N}]/gu, 
  */
 export function readReply(reply: string, said: readonly string[] = []): string | null | undefined {
   const old = said.map(wordsIn)
-  const rows = reply.split('\n').map(row => toPlain(row).replace(/\s+/g, ' ').trim()).filter(row => row !== '' && !/[:：]$/.test(row))
+  const rows = reply.split('\n').map(row => undress(toPlain(row).replace(/\s+/g, ' ').trim())).filter(row => row !== '' && !/[:：]$/.test(row))
   const choice = readChoice(rows)
   if (choice === undefined && rows.length > LINES) return undefined
-  const lines = withoutNumbers(choice === undefined ? rows : rows.slice(0, -1).slice(-LINES)).map(row => row.replace(/^"(.*)"$/, '$1'))
+  const lines = withoutNumbers(choice === undefined ? rows : rows.slice(0, -1).slice(-LINES)).map(undress)
   const chosen = lines[Number(choice ?? 1) - 1]
   if (chosen === '-' || lines[0] === '-') return null
   return [chosen, ...lines].find(line => line !== undefined && line !== '' && wrap(line, BUBBLE_COLUMNS).length <= BUBBLE_LINES && !old.includes(wordsIn(line)))

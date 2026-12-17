@@ -400,6 +400,30 @@ test('a bored pet speaks its own words now and then, with no word of the work in
   expect(said()).toBe(reply)
 })
 
+test('out of boredom the model is told only of lines said while nothing happened, and repeats none of the others', async (...args) => {
+  const aboutWork = 'Your login.ts again?'
+  let reply = aboutWork
+  const { clock, run, submit, close, said, musings } = start(args, { reply: () => reply })
+  const muse = async (times: number) => {
+    for (let count = 0; count < MANY && musings().length < times; count += 1) {
+      await run('happy')
+      await clock.advance(BORED)
+    }
+  }
+  await submit()
+  await clock.settle()
+  expect(said()).toBe(aboutWork)
+  await close()
+  await clock.advance(HOUR)
+  reply = `${aboutWork}\nOur cave echoes.\nWe are never alone.\n1`
+  await muse(1)
+  expect([said(), musings()[0]?.includes('login.ts')]).toEqual(['Our cave echoes.', false])
+  await close()
+  await clock.advance(HOUR)
+  await muse(2)
+  expect([musings()[1]?.includes('- Our cave echoes.'), musings()[1]?.includes('login.ts')]).toEqual([true, false])
+})
+
 test('what it says in its own words out of boredom stays, and nothing more is paid for', async (...args) => {
   const { clock, run, said, musings, asked } = start(args)
   for (let count = 0; count < MANY && musings().length === 0; count += 1) {

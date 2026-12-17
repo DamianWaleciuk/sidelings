@@ -13,9 +13,10 @@ const MAX_TOKENS = 250
 /**
  * Asks the model for a line in the pet's own words, paid from the bowl: null
  * where it would rather keep quiet or has nothing to eat, undefined where there
- * is no answer and a written line should do.
+ * is no answer and a written line should do. It is none of those `said`, which
+ * may be more than the question tells of.
  */
-export async function thinkOfLine($: EngineInterface, question: Question): Promise<string | null | undefined> {
+export async function thinkOfLine($: EngineInterface, question: Question, said: readonly string[]): Promise<string | null | undefined> {
   if (!(await takeBite($))) return null
   try {
     const reply = await $.model.complete({ model: MODEL, ...buildQuestion(question), effort: 'low', maxTokens: MAX_TOKENS, timeoutMs: TIMEOUT_MS })
@@ -23,7 +24,7 @@ export async function thinkOfLine($: EngineInterface, question: Question): Promi
     const input = input_tokens + cache_read_input_tokens + cache_creation_input_tokens
     if (reply.isAnswered) {
       await finishBite($, { remarks: 1, input, output: output_tokens })
-      return readReply(reply.text, question.said)
+      return readReply(reply.text, said)
     }
     // A request cut short tells no usage but may have been paid for, so the whole bite counts.
     const isCut = reply.reason === 'aborted'

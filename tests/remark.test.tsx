@@ -155,7 +155,7 @@ test('of a model that thinks aloud only the three lines before the number count'
   expect(readReply(`${thoughts}${three}`)).toBeUndefined()
 })
 
-for (const choice of ['**2**', '(2)', 'Number: 2', 'Numer: **2**', '番号：2', '2.', '2 - a stranger gets it', '2. The door is the joke.', '2 because of the door', '(2) it is the shortest']) {
+for (const choice of ['**2**', '(2)', 'Number: 2', 'Numer: **2**', '番号：2', '2.', '2 - a stranger gets it', '2. The door is the joke.', '2 because of the door', '(2) it is the shortest', 'Line 2', 'I pick 2.', 'Number: 2 - shortest']) {
   test(`a choice written as "${choice}" is understood`, () => {
     expect(readReply(`Login again.\nThe door forgot you.\nKnock louder.\n${choice}`)).toBe('The door forgot you.')
   })
@@ -164,6 +164,16 @@ for (const choice of ['**2**', '(2)', 'Number: 2', 'Numer: **2**', '番号：2',
 test('a line with a number in it is no choice', () => {
   expect(readReply('Login again.\nThe door forgot you.\n2 doors, no key.')).toBe('Login again.')
   expect(readReply('One more thought.\n1. Login again.\n2. The door forgot you.\n3. Knock louder.')).toBeUndefined()
+  expect(readReply('One more thought.\nLogin again.\nThe door forgot you.\nI have told you that 2 times.')).toBeUndefined()
+})
+
+test('a heading is no line however it is dressed up, and a line is said without its dress', () => {
+  expect(readReply('**Ideas:**\nMy cave echoes.\nYou snore.')).toBe('My cave echoes.')
+  expect(readReply('"Ideas:"\nA one.\nB two.')).toBe('A one.')
+  expect(readReply('**My cave echoes.**\nB.\nC.\n1')).toBe('My cave echoes.')
+  expect(readReply('## _Ideas:_\n1. **"My cave echoes."**\n2. *You snore.*\n2')).toBe('You snore.')
+  // Signs of the line itself stay.
+  for (const line of ['*yawns* Login again.', '*yawns* Login *again*', 'I call __init__ that.', 'They say it is "done"', 'I would rather write C#']) expect(readReply(line)).toBe(line)
 })
 
 test('a row that ends in a colon is no line', () => {
