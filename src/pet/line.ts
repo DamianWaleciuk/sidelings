@@ -31,26 +31,24 @@ export type Example = { occasion: 'done' | 'error' | 'idle'; line: string }
 
 /**
  * Lines that show the model how it talks, in the language it is to speak: two on
- * `done` and on `error` and one on `idle`, others each time, as said to the person. `random` is from 0 up to 1.
+ * `done` and on `error` and one on `idle`, or the other way round for a moment that
+ * `isIdle`, others each time, as said to the person. `random` is from 0 up to 1.
  */
-export function voiceOf({ lines }: Pick<Creature, 'lines'>, language: Language, gender: Gender, random: () => number): readonly Example[] {
+export function voiceOf({ lines }: Pick<Creature, 'lines'>, language: Language, gender: Gender, random: () => number, isIdle = false): readonly Example[] {
   const some = (occasion: Example['occasion'], count: number) => {
     const all = lines[language][occasion]
     const start = Math.floor(random() * all.length)
     return [...all.slice(start), ...all.slice(0, start)].slice(0, count).map(line => ({ occasion, line: speakTo(gender, line) }))
   }
-  return [...some('done', 2), ...some('error', 2), ...some('idle', 1)]
+  return isIdle ? [...some('done', 1), ...some('error', 1), ...some('idle', 3)] : [...some('done', 2), ...some('error', 2), ...some('idle', 1)]
 }
 
 /** Jokes about a topic, which are written in English only. */
 export const jokesAbout = ({ personality }: Pick<Creature, 'personality'>, language: Language, topic: Topic): readonly string[] =>
   language === DEFAULT_LANGUAGE ? (personality.topics[topic] ?? []) : []
 
-/** Picks a line other than the last one said. `roll` is from 0 up to 1. */
-export function pickLine(lines: readonly string[], last: string | undefined, roll: number): string | undefined {
-  const fresh = lines.length > 1 ? lines.filter(line => line !== last) : lines
-  return fresh[Math.floor(roll * fresh.length)]
-}
+/** Any of them. `roll` is from 0 up to 1. */
+export const pickFrom = <T>(all: readonly [T, ...T[]], roll: number): T => all[Math.floor(roll * all.length)] ?? all[0]
 
 /** Puts details into a line: `{file} again?` with `{ file: 'a.ts' }` is `a.ts again?`. */
 export function fillLine(line: string, details: Readonly<Record<string, string>> = {}): string {

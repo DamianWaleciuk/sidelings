@@ -10,9 +10,11 @@ const between = ([low, high]: readonly [number, number], roll: number) => low + 
  * Counts the clicks on the pet and says what each one brings. A row starts with
  * the first fast click and is counted from it. Only joy counts towards a bubble,
  * the drawn click being the bubble. After `grave` the caller calls `reset()`, and
- * counts no click until the pet has risen. `random` is from 0 up to 1.
+ * counts no click until the pet has risen. A bubble due while the pet `isSpeaking` is
+ * joy, and comes at the first joy after that; so does one that was drawn and could not
+ * be opened, for which the caller calls `owe()`. `random` is from 0 up to 1.
  */
-export function createClicks(random: () => number): { click(now: number): Answer; reset(): void } {
+export function createClicks(random: () => number): { click(now: number, isSpeaking?: boolean): Answer; owe(): void; reset(): void } {
   let last: number | undefined
   let row = 0
   let hurting = false
@@ -30,7 +32,7 @@ export function createClicks(random: () => number): { click(now: number): Answer
   reset()
 
   return {
-    click(now) {
+    click(now, isSpeaking = false) {
       // Once hurt, the row goes on for as long as `hurt` plays.
       const within = hurting ? HURT_MS : FAST_MS
       if (last !== undefined && now - last <= within) row += 1
@@ -46,10 +48,13 @@ export function createClicks(random: () => number): { click(now: number): Answer
         return 'hurt'
       }
       joys += 1
-      if (joys < bubbleAt) return 'joy'
+      if (joys < bubbleAt || isSpeaking) return 'joy'
       joys = 0
       bubbleAt = between(BUBBLE_RANGE, random())
       return 'bubble'
+    },
+    owe() {
+      joys = bubbleAt
     },
     reset,
   }

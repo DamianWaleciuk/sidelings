@@ -6,7 +6,7 @@ import { createClicks } from './clicks'
 import { currentPet } from './collection'
 import { begin, isInGrave, isPlaying, leaveGrave, lengthOf, playFor, react, rest, show, wakeUp } from './mood'
 import type { Playing } from './mood'
-import { currentBubble, fallSilent, say } from './speech'
+import { currentBubble, fallSilent, notePerson, say } from './speech'
 
 const clicks = createClicks(() => Math.random())
 /** The id of the creature they were on: another one, chosen here or in another session, begins anew. */
@@ -17,6 +17,7 @@ let grave: { standing: Playing; dead: string } | undefined
 
 /** What a click on the pet does: it wakes it in bed, and is joy, hurt or the grave otherwise. The numbers are in `src/click-rules.ts`. */
 export async function petIt($: EngineInterface): Promise<void> {
+  notePerson()
   // All that is waited for comes before the click is counted, so that clicks in a row cannot overtake each other.
   const { isHidden } = await loadSettings($)
   if (!isInGrave() && (await wakeUp($))) return
@@ -28,11 +29,12 @@ export async function petIt($: EngineInterface): Promise<void> {
 
   if (clicked !== id) clicks.reset()
   clicked = id
-  const answer = clicks.click(now)
+  const answer = clicks.click(now, hasBubble)
   if (answer === 'grave') return bury($)
   if (answer === 'hurt') return react($, 'hurt')
   await react($, 'petted', { hasBurst: answer === 'joy' && !hasBubble })
-  if (answer === 'bubble') await say($, 'pet', { isAsked: true })
+  // Something else may have opened just before.
+  if (answer === 'bubble' && !(await say($, 'pet', { isAsked: true })) && clicked === id && !isInGrave()) clicks.owe()
 }
 
 /** Has the pet rise once it is left alone for a while from now. Does nothing where it is rising already. */

@@ -5,7 +5,7 @@ import rabbit from '../src/creatures/catalog/rabbit'
 import { BONUS, MOST_PLAIN, POOL, STATS, WEAK, restOf, slownessOf, stopChanceOf } from '../src/creatures/model/nature'
 import type { Nature, Stat } from '../src/creatures/model/nature'
 import { wordsIn } from '../src/words'
-import { barOf, describeNature, isReachingOut, mannersOf, moodAbout, quietOf, reachingOutOf, sadMsOf, tasteOf, tellNature } from '../src/pet/nature'
+import { barOf, describeNature, isInOwnWords, isReachingOut, mannersOf, moodAbout, quietOf, reachingOutOf, sadMsOf, tasteOf, tellNature } from '../src/pet/nature'
 
 const withStat = (stat: Stat, level: number): Nature => ({ ...rabbit.nature, stats: { ...rabbit.nature.stats, [stat]: level } })
 /** One of each fifth of the scale, its ends included. */
@@ -44,6 +44,8 @@ test('every stat changes something', () => {
     const values = LEVELS.map(level => effect(withStat(stat, level)))
     expect(values).toEqual([...new Set(values)].sort((a, b) => b - a))
   }
+  const share = Array.from({ length: 300 }, (_, at) => at / 300).filter(isInOwnWords).length / 300
+  expect([share > 0.25, share < 0.4]).toEqual([true, true])
   expect(LEVELS.map(level => isReachingOut(withStat('roastMaster', level), 0.5))).toEqual([false, false, false, true, true])
 })
 
@@ -66,6 +68,8 @@ test('each of its tastes comes up in its turn, and now and then none', () => {
   const named = [rabbit.about.en.hobby, 'cake', topics[likes], topics[dislikes]]
   named.forEach((name, index) => expect(tasteOf(rabbit, index / 5 + 0.1)).toContain(name))
   expect(tasteOf(rabbit, 0.99)).toBe('')
+  // With nothing going on there is nothing to be about what it likes.
+  expect([0, 0.2, 0.4, 0.6, 0.8].map(random => /Your hobby|Your favourite food/.test(tasteOf(rabbit, random, true)))).toEqual([true, true, true, false, false])
   expect([moodAbout(rabbit.nature, 'longTurn'), moodAbout(rabbit.nature, 'rush'), moodAbout(rabbit.nature, 'docs'), moodAbout(rabbit.nature, undefined)]).toEqual(['happy', 'grumpy', undefined, undefined])
   expect(tellNature(rabbit, wordsIn('en')).every(line => line.length <= 66)).toBe(true)
   expect(tellNature({ ...rabbit, rarity: 4 }, wordsIn('en'))[0]).toBe('Rarity        ★★★★☆')

@@ -32,10 +32,10 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | what the bubble keeps clear of, and prompts that wait | `src/ui/terminal/`: `Lookout.tsx` sees it, `cuts.ts` finds the room, `queued.tsx` draws those prompts; `src/pet/queue.ts` knows them |
 | whether the pet is beside the prompt or in a pane | `src/pet/place.ts` |
 | what its stats, tastes and hobby do | `src/pet/nature.ts`; the values are in each creature, the list in `src/creatures/model/nature.ts` |
-| what the pet says, and when | `src/pet/speech.ts`, and `line.ts` for picking a written line |
+| what the pet says, and when | `src/pet/speech.ts`; `line.ts` for the lines there are for it, `pack.ts` for drawing one that has not been said |
 | its own words, through Haiku | `src/pet/question.ts` is what is asked, `remark.ts` the call, paid from the bowl |
 | what it notices about the work | `src/pet/awareness/`: plain rules on prompts, commands, error streaks and files; no `$`, nothing stored |
-| its own 24 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` |
+| its own 24 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` and `pack.ts` |
 | who it is in words, in every language: name, character, hobby, dishes | `src/creatures/catalog/<id>/about.ts` |
 | how it talks in English, jokes about the work included | `src/creatures/catalog/<id>/personality.ts`; occasions are required, topics may be left out: `src/creatures/model/personality.ts` |
 | the form of its speech, for the model | `manner` in `src/creatures/catalog/<id>/index.ts` |
@@ -47,7 +47,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | what is remembered between sessions | `src/settings.ts` |
 | what is kept in `$.state` | `types/index.d.ts` |
 
-Tests are in `tests/`, a file per area: `special` for the big scenes, `panel` for VS Code, `speech`, `mood` and `bed` for the terminal, `nature` for the stats, `card` for the card, `remark` for its own words, `creatures` for the rules of every creature and its lines, `pets` for the list, `place` for the floor and the agent rows, `food` for the bowl and the menu, `awareness` for the topics, `settings` for the settings, `version` for the version.
+Tests are in `tests/`, a file per area: `special` for the big scenes, `panel` for VS Code, `speech`, `mood` and `bed` for the terminal, `bubbles` for one at a time, `nature` for the stats, `card` for the card, `remark` for its own words, `creatures` for the rules of every creature and its lines, `pets` for the list, `place` for the floor and the agent rows, `food` for the bowl and the menu, `pack` for drawing lines, `awareness` for the topics, `settings` for the settings, `version` for the version.
 
 Rules:
 
@@ -85,12 +85,14 @@ Rules:
 - The model writes three lines and picks one, as its first idea is the flattest (`readReply` in `question.ts`). To try a change of the prompt, ask the real Haiku for the same moments before and after it, with thinking off as in the mod.
 - The model is shown five of the pet's own lines in its language, each with what it was said to, so that it learns to react, and is given one way to be funny at a time (`ANGLES` in `question.ts`) and, four times out of five, one of its tastes: hobby, favourite dish, what it likes or dislikes (`tasteOf` in `nature.ts`). What its character or several of its lines name, such as a litter box, comes back in every remark, so they name no thing twice. Without them it sighs about the prompt in the same way every time. It is told to use the taste only where it fits.
 - Where the model gives no answer, jokes about the work come from rules. To add one: a topic in `src/creatures/model/personality.ts`, a rule in `src/pet/awareness/`, lines in each creature, its name in `src/words/`.
+- Lines are drawn as from a shuffled pack, one for each creature, language and occasion or topic: every line comes once before any comes again, and none twice in a row, over sessions too (`said/<id>` in the store, by a short key of the line).
 - The same topic is joked about at most once in ten minutes. Never claim tests passed: a piped command exits cleanly even when they failed.
 - A bubble must never be in the way: a click on it closes it, a written line closes itself after 8 s, and unasked a full pet speaks at most once a minute. After its own words, from when they are closed, it says nothing unasked for 5 minutes, up to three times as long for one of few words: a remark at every prompt is too many. A greeting or a written line does not hold back its own words: with little in the bowl that would be for minutes after every start.
-- What the pet says in its own words stays until clicked, so that it can be read. Until then nothing takes its place and no new remark is paid for.
+- One bubble at a time: nothing takes the place of an open one, asked for or not. A written line is not said then, nor counted as said. Its own words, which are paid for, wait until the bubble has closed and a breath has passed, and so they do while a burst of confetti plays; after 30 s, or as the pet goes to bed, they are let go. The one place that decides is `open` in `src/pet/speech.ts`. The model is asked while a written line is open, as the moment would be lost otherwise and that line is gone after 8 s.
+- What the pet says in its own words stays until clicked, so that it can be read. Until then no new remark is paid for.
 - The end of a turn is not a success: `done` lines say it is over, never that it worked.
 - The person chooses in the settings how the pet speaks to them: as he, she or with no gender, which is the default. A written line may hold the three forms, `{Wróciłeś|Wróciłaś|Jesteś}` (`speakTo` in `src/language.ts`); outside of them it assumes none. The model is told the same choice.
-- A pet may tease the person, and one with a high `roastMaster` does: their haste, habits, hours and plans, never cruelly. From 80 % it is a real roast, without mercy, looks and skills included; only origin, faith, gender, weight, health and the like stay out. Poking a person who does nothing is a written line, so it costs no tokens.
+- A pet may tease the person, and one with a high `roastMaster` does: their haste, habits, hours and plans, never cruelly. From 80 % it is a real roast, without mercy, looks and skills included; only origin, faith, gender, weight, health and the like stay out. A person who does nothing hears a written line, or about one time in three (`OWN_WORDS_ONE_IN` in `nature.ts`) its own words, for which nothing of the work is sent: at most one such remark for a stretch of idling, in each session, so that nobody pays for hours away. It is dropped where the person does something before it is said.
 - With nothing happening the pet idles, is bored after a minute and naps two minutes later, but never while a turn goes on, however long. In the terminal and the desktop app it is also bored while the window has no focus, and glad when the person is back after 30 s or more. VS Code does not tell its panel about the focus, so there only time counts.
 - Every creature has one big scene of 3 to 5 seconds (`special`), drawn within its own frame, so that no bubble or layout makes room for it. It comes once in a round of idling and of work, once in a trip in VS Code, at the end of a turn of a minute or more the pet does not dislike, and for `/sidelings special`. It costs no tokens.
 - The README shows only a few creatures and tells neither the others nor how many there are: they are to be discovered.

@@ -155,9 +155,8 @@ test('joy is played to its end, then the pet idles', async ($, on) => {
 test('a fast row hurts, with no bubble and no burst, and the pet gets over it', async ($, on) => {
   const { click, clock, act, said } = watch($, on)
   for (let count = 1; count < HURT_FROM; count += 1) expect((await click(FAST)).mood).toBe('petted')
-  const before = said()
   const { mood, hasBurst = false } = await click(FAST)
-  expect([mood, hasBurst, said()]).toEqual(['hurt', false, before])
+  expect([mood, hasBurst, said()]).toEqual(['hurt', false, undefined])
   await clock.advance(HURT_MS - 1)
   expect(act().mood).toBe('hurt')
   await clock.advance(1)

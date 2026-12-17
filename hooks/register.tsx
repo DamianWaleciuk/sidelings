@@ -10,7 +10,7 @@ import { celebrate, currentAct, goToBed, noteTurn, react, rest, wakeUp } from '.
 import { moodAbout } from '../src/pet/nature'
 import { bubbleCuts, footerRows, isPetInPane, noteCuts, movePet, movePetAfterDrawing, countAgents, noteAgentRow, noteStatusLine } from '../src/pet/place'
 import { isQueued } from '../src/pet/queue'
-import { currentBubble, hush, say } from '../src/pet/speech'
+import { currentBubble, hush, notePerson, say } from '../src/pet/speech'
 import { loadSettings, loadWords } from '../src/settings'
 import { drawPetBand } from '../src/ui/panel/band'
 import { drawCardPictures, drawStarsPicture, drawStatsPicture, drawStillPicture } from '../src/ui/panel/card-art'
@@ -35,6 +35,16 @@ import type { Mood } from '../types'
 
 /** How long the way back stays on the screen after the pet was hidden. */
 const HIDDEN_MS = 12_000
+/** Prompts that come from the person; the others, such as those on a schedule, come also with nobody there. */
+const PERSONAL: readonly string[] = ['composer', 'bridge', 'sdk']
+
+/** What a button does, as something the person has done. */
+const byPerson =
+  <T,>(act: () => T) =>
+  (): T => {
+    notePerson()
+    return act()
+  }
 
 /** A pet with nothing else to do works along while Claude does. */
 const moodToShow = (mood: Mood, isWorking: boolean): Mood => (isWorking && (mood === 'idle' || mood === 'bored' || mood === 'sleep') ? 'work' : mood)
@@ -73,9 +83,13 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('command.run', { command: 'sidelings' }, async ($, e) => ({ text: await runCommand($, e.args.trim()) }))
+  on('command.run', { command: 'sidelings' }, async ($, e) => {
+    notePerson()
+    return { text: await runCommand($, e.args.trim()) }
+  })
 
   on('prompt.submit', async ($, e, next) => {
+    if (PERSONAL.includes(e.origin.kind)) notePerson()
     if (e.command === undefined && e.isMeta !== true) {
       const hour = new Date(await $.clock.now()).getHours()
       const about = watcher.sawPrompt(e.text, hour)
@@ -124,6 +138,7 @@ export const register: Register = on => {
 
   on('ui.message', async ($, e, next) => {
     const message = parseMessage(e.data)
+    if (message !== undefined && message.type !== 'cuts') notePerson()
     if (message?.type === 'close') await hush($, message.id)
     if (message?.type === 'pet') await petIt($)
     if (message?.type === 'back') await react($, 'happy')
@@ -218,25 +233,26 @@ export const register: Register = on => {
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.surface !== 'vscode' || e.props.hasSurvey || e.props.isCollapsed || (await loadSettings($)).isHidden) return next(e)
     const act = await currentAct($)
+    const bubble = await currentBubble($)
     await followBeat($)
     const band = drawPetBand($.ui.resolve(e), {
       pet: await currentPet($),
       act: { ...act, mood: moodToShow(act.mood, e.props.isWorking) },
-      bubble: await currentBubble($),
+      bubble,
       bowl: await readBowl($),
       words: await loadWords($),
       columns: e.props.bodyColumns,
       stroll,
       now: await $.clock.now(),
       actions: {
-        feed: () => openMenu($),
-        stats: () => openCard($),
-        pets: () => openPets($),
+        feed: byPerson(() => openMenu($)),
+        stats: byPerson(() => openCard($)),
+        pets: byPerson(() => openPets($)),
         pet: () => petIt($),
-        sleep: () => goToBed($),
-        wake: () => wakeUp($),
-        settings: () => openSettings($),
-        hush: () => hush($),
+        sleep: byPerson(() => goToBed($)),
+        wake: byPerson(() => wakeUp($)),
+        settings: byPerson(() => openSettings($)),
+        hush: byPerson(() => hush($, bubble?.id)),
       },
     })
     beatIn($, stroll.isGoing() ? REDRAW_MS : undefined)

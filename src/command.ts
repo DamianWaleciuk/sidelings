@@ -11,7 +11,7 @@ import { currentPet, loadOwned } from './pet/collection'
 import { tellNature } from './pet/nature'
 import { bury, petIt, rise } from './pet/clicking'
 import { goToBed, leaveGrave, react, wakeUp } from './pet/mood'
-import { hush, say } from './pet/speech'
+import { forgetWords, hush, say } from './pet/speech'
 import { loadSettings, loadWords, saveSettings } from './settings'
 import { FEED_PANE } from './ui/panes/feed'
 import { CARD_PANE } from './ui/panes/card'
@@ -116,7 +116,7 @@ export async function choosePet($: EngineInterface, id: string): Promise<void> {
 export async function hidePet($: EngineInterface): Promise<void> {
   await saveSettings($, { isHidden: true })
   await leaveGrave($)
-  await hush($)
+  await forgetWords($)
 }
 
 /** Opens the list of creatures, or chooses one by id or name, or with `hide` none. */

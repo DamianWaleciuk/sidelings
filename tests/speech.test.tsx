@@ -2,7 +2,7 @@ import { expect, mock, test } from 'claude-code/testing'
 
 import { BUBBLE_RANGE, FAST_MS } from '../src/click-rules'
 import { GENDERS, speakTo } from '../src/language'
-import { fillLine, linesFor, pickLine } from '../src/pet/line'
+import { fillLine, linesFor } from '../src/pet/line'
 import { quietOf } from '../src/pet/nature'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { CREATURES } from '../src/creatures/catalog'
@@ -66,12 +66,6 @@ for (const [name, { personality }] of Object.entries(CREATURES)) {
     for (const occasion of OCCASIONS) expect(personality[occasion].length).toBeGreaterThan(1)
   })
 }
-
-test('a line is not said twice in a row', () => {
-  expect(pickLine(['a', 'b'], 'a', 0)).toBe('b')
-  expect(pickLine(['a', 'b'], 'b', 0.99)).toBe('a')
-  expect(pickLine(['a'], 'a', 0.5)).toBe('a')
-})
 
 test('a bubble fits its line, and gives up where the room is too small', () => {
   expect(layoutBubble('Zzz...', { columns: 80, rows: 13 })).toEqual({ width: 14, lines: ['Zzz...'] })

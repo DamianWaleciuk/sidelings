@@ -40,6 +40,23 @@ test('calm clicks bring joy, and a bubble at the drawn one', () => {
   }
 })
 
+test('a bubble drawn while one is open waits for the first joy after that', () => {
+  const clicks = createClicks(LOW)
+  let now = 0
+  const click = (gap: number, isSpeaking: boolean) => clicks.click((now += gap), isSpeaking)
+  expect(every(CALM, BUBBLE_RANGE[1]).map(gap => click(gap, true))).toEqual(Array(BUBBLE_RANGE[1]).fill('joy'))
+  expect([click(CALM, false), click(CALM, false)]).toEqual(['bubble', 'joy'])
+})
+
+test('a bubble that could not be opened comes at the next joy', () => {
+  const clicks = createClicks(LOW)
+  let now = 0
+  const click = () => clicks.click((now += CALM))
+  const answers = every(CALM, BUBBLE_RANGE[0]).map(click)
+  clicks.owe()
+  expect([answers.at(-1), click(), click()]).toEqual(['bubble', 'bubble', 'joy'])
+})
+
 test('a fast row hurts from its number on, until the drawn one brings the grave', () => {
   for (const [random, drawn] of [[LOW, GRAVE_RANGE[0]], [HIGH, GRAVE_RANGE[1]]] as const) {
     const answers = run(random, every(FAST, drawn))

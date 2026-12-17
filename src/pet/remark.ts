@@ -23,7 +23,7 @@ export async function thinkOfLine($: EngineInterface, question: Question): Promi
     const input = input_tokens + cache_read_input_tokens + cache_creation_input_tokens
     if (reply.isAnswered) {
       await finishBite($, { remarks: 1, input, output: output_tokens })
-      return readReply(reply.text)
+      return readReply(reply.text, question.said)
     }
     // A request cut short tells no usage but may have been paid for, so the whole bite counts.
     const isCut = reply.reason === 'aborted'

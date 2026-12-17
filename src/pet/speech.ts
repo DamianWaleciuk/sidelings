@@ -8,14 +8,16 @@ import { paceOf } from '../food/costs'
 import type { Creature } from '../creatures/model/creature'
 import type { Topic } from '../creatures/model/personality'
 import { loadSettings } from '../settings'
-import { ANGLES } from './question'
+import { anglesFor } from './question'
 import type { Moment } from './question'
 import { thinkOfLine } from './remark'
 import { currentPet } from './collection'
 import { speakTo } from '../language'
-import { fillLine, jokesAbout, linesFor, pickLine, voiceOf } from './line'
+import { fillLine, jokesAbout, linesFor, pickFrom, voiceOf } from './line'
 import type { Spoken } from './line'
 import { quietOf, tasteOf } from './nature'
+import { drawLine, putAside } from './pack'
+import type { Pack } from './pack'
 
 const BUBBLE_MS = 8_000
 /** The same topic is not joked about again for this long. */
@@ -24,16 +26,19 @@ const STALE_MS = 10 * 60_000
 const HUNGRY_MS = 10 * 60_000
 /** After its own words, from when they are closed, it says nothing unasked for this long, and longer if it is a quiet one. */
 const REST_MS = 5 * 60_000
+/** A bubble follows another, or a burst, no sooner than this. */
+export const BREATH_MS = 1_000
+/** Its own words wait this long for their turn; later they would be about something already gone. */
+export const PATIENCE_MS = 30_000
 /** How many of its last lines the pet is reminded of, to not repeat itself. */
 const MEMORY = 5
 
 const bubble = atom({ plugin: 'sidelings', key: 'bubble' } as const, null as SpokenBubble | null)
 
-let closing: Timer | undefined
+/** The id of the last bubble that a timer here closes. */
+let timed: number | undefined
 /** The last lines said, the newest at the end. */
 let said: readonly string[] = []
-/** The last written line as it is in the catalog, with its forms. */
-let lastWritten: string | undefined
 /** The id of the pet that said them: another one neither repeats nor remembers them. */
 let speaker: string | undefined
 /** When it last said a written line. */
@@ -42,34 +47,105 @@ let spokeAt: number | undefined
 let thoughtAt: number | undefined
 /** Whether its last own words were about a prompt, so that the next prompt is let go and the work that follows gets its turn. */
 let isWorkNext = false
+/** Grows with all that the person does. */
+let deeds = 0
+/** How many deeds there were as it last began to think of words of its own out of boredom: idling, until the next, pays for one remark, however long. */
+let musedAt: number | undefined
+/** What was known of its own words before those it thinks of out of boredom, until they are said: they are nothing to a person who is back. */
+let musing: { thoughtAt: number | undefined; isWorkNext: boolean } | undefined
 /** When its own words were last on the screen. */
 let seenAt: number | undefined
 /** Whether a hungry pet said last that it is, so that its other lines come in between. It starts with another one, as it greets before it begs. */
 let hasBegged = true
 /** Whether the pet is in its grave: then it says nothing but that it has risen. */
 let isSilent = false
-/** Grows as silence falls and as it ends, so that what the pet was about to say before either is not said after it. */
+/** Grows as silence falls and as it ends, and as the pet goes to bed or out of sight, so that what it was about to say before is not said after. */
 let silences = 0
 const jokedAt = new Map<Topic, number>()
+/** Runs while something plays that a bubble must not open in; one that `isFirm` keeps back also what the person asked for. */
+let holding: { timer: Timer; isFirm: boolean } | undefined
+/** Its own words, which are paid for, until there is room for them. */
+let waiting: { pet: Creature; text: string; since: number; at: number } | undefined
+/** The breath before they are tried again. */
+let breath: Timer | undefined
 
-/** The open bubble, or null, also where it is of a creature that is out no more: another session may have chosen one. Read while drawing, it redraws on a change. */
+/** Whether the time of a bubble is over, even if it was never closed: a reload of the code leaves it in the state and takes its timer. */
+const isOver = ({ id, stays }: Bubble, now: number): boolean => stays !== true && now - id >= BUBBLE_MS
+
+/** Closes the bubble of that id in `ms`. A timer for an older one does no harm, as it closes only its own. */
+function closeIn($: EngineInterface, id: number, ms: number): void {
+  timed = id
+  $.clock.after(ms, () => void hush($, id))
+}
+
+/**
+ * The open bubble, or null, also where its time is over or it is of a creature that is
+ * out no more: another session may have chosen one. Read while drawing, it redraws on a
+ * change, and a bubble whose timer was lost gets another.
+ */
 export async function currentBubble($: EngineInterface): Promise<Bubble | null> {
   const open = await read($, bubble)
+  if (open !== null && !open.stays) {
+    const now = await $.clock.now()
+    if (timed !== open.id) closeIn($, open.id, Math.max(1, open.id + BUBBLE_MS - now))
+    if (isOver(open, now)) return null
+  }
   return open !== null && open.pet === (await currentPet($)).id ? open : null
 }
 
-/** Closes the bubble; given an `id`, only if that bubble is still the one open. */
+/** Closes the bubble; given an `id`, only if that bubble is still the one open. Without one the pet turns to something else, so nothing it was at keeps bubbles back. */
 export async function hush($: EngineInterface, id?: number): Promise<void> {
+  if (id === undefined) letGo()
   const closed = await read($, bubble)
   if (closed?.stays && (id === undefined || closed.id === id)) seenAt = await $.clock.now()
   await update($, bubble, open => (id === undefined || open?.id === id ? null : open))
+  takeBreath($)
+}
+
+/** The person does something, so that idling after it is another one. What the pet was thinking of out of boredom is let go, as if it had never begun. */
+export function notePerson(): void {
+  deeds += 1
+  if (musing === undefined) return
+  thoughtAt = musing.thoughtAt
+  isWorkNext = musing.isWorkNext
+  musing = undefined
+  waiting = undefined
+}
+
+function letGo(): void {
+  holding?.timer.cancel()
+  holding = undefined
+}
+
+/** Has nothing unasked open for so long, as a burst over the pet plays. Each call begins the time again. */
+export function holdTongue($: EngineInterface, ms: number, isFirm = false): void {
+  letGo()
+  const timer = $.clock.after(ms, () => {
+    holding = undefined
+    takeBreath($)
+  })
+  holding = { timer, isFirm }
+}
+
+/** Closes the bubble, one that stays too, and has nothing open for so long, asked for or not, as the pet is hurt. */
+export async function clamUp($: EngineInterface, ms: number): Promise<void> {
+  const closed = hush($)
+  // Before anything is waited for, so that no line on its way comes first.
+  holdTongue($, ms, true)
+  await closed
+}
+
+/** Closes the bubble and lets go of all the pet was about to say, as it goes to bed or out of sight. */
+export async function forgetWords($: EngineInterface): Promise<void> {
+  silences += 1
+  waiting = undefined
+  await hush($)
 }
 
 /** Closes the bubble, one that stays too, and has the pet say nothing and pay for nothing until `speakAgain`. */
 export async function fallSilent($: EngineInterface): Promise<void> {
   isSilent = true
-  silences += 1
-  await hush($)
+  await forgetWords($)
 }
 
 /** Ends the silence; what was to be said before it is gone. */
@@ -88,83 +164,138 @@ type Speech = {
   seen?: { moment: Moment; work: Work }
 }
 
-/** Whether the creature may still say what it began to: no silence fell or ended after `since`, and no other has begun to speak. */
+/** Whether the creature may still say what it began to: `silences` has not grown after `since`, and no other has begun to speak. */
 const maySay = (pet: Creature, since: number): boolean => silences === since && speaker === pet.id
 
-/** Opens a bubble of the creature, if it is still out and may say it, which closes by itself unless it `stays` until clicked. */
-async function open($: EngineInterface, pet: Creature, text: string, since: number, stays = false): Promise<void> {
-  const id = await $.clock.now()
-  if ((await currentPet($)).id !== pet.id || !maySay(pet, since)) return
-  said = [...said, text].slice(-MEMORY)
-  closing?.cancel()
-  await update($, bubble, now => (maySay(pet, since) ? { text, id, stays, pet: pet.id } : now))
-  if (!stays) closing = $.clock.after(BUBBLE_MS, () => void hush($, id))
+type Opening = {
+  pet: Creature
+  text: string
+  /** The count of silences as it began to speak. */
+  since: number
+  stays?: boolean
+  /** What the person asked for is what the pet turns to, whatever was playing. */
+  isAsked?: boolean
+  /** Whether it is still to be said, where that may change on the way. */
+  isWanted?: () => boolean
 }
 
-/** Says a line written for the topic, if not joked about lately, or else for the occasion. Answers whether there was one. */
-async function sayWritten($: EngineInterface, pet: Creature, occasion: Spoken | undefined, about: Noticed | undefined, now: number, since: number): Promise<boolean> {
-  const { language, gender } = await loadSettings($)
-  if (!maySay(pet, since)) return false
-  const isFresh = about !== undefined && now - (jokedAt.get(about.topic) ?? -Infinity) >= STALE_MS
-  const joke = isFresh ? pickLine(jokesAbout(pet, language, about.topic), lastWritten, Math.random()) : undefined
-  const line = joke ?? (occasion && pickLine(linesFor(pet, language, occasion), lastWritten, Math.random()))
-  if (line === undefined) return false
-  lastWritten = line
+/**
+ * Opens a bubble, which closes by itself unless it `stays` until clicked, and answers
+ * whether it did. The one place that tells whether now is a time for it: the creature
+ * is out, is in no grave, and nothing it says is open or is being kept back.
+ */
+async function open($: EngineInterface, { pet, text, since, stays = false, isAsked = false, isWanted = () => true }: Opening): Promise<boolean> {
+  const id = await $.clock.now()
+  if ((await currentPet($)).id !== pet.id) return false
+  let isOpen = false
+  // Looked at as it is written, so that of two things said at once only one is.
+  await update($, bubble, shown => {
+    const isFree = shown === null || shown.pet !== pet.id || isOver(shown, id)
+    isOpen = isFree && maySay(pet, since) && isWanted() && (holding === undefined || (isAsked && !holding.isFirm))
+    return isOpen ? { text, id, stays, pet: pet.id } : shown
+  })
+  if (!isOpen) return false
+  said = [...said, text].slice(-MEMORY)
+  if (!stays) closeIn($, id, BUBBLE_MS)
+  return true
+}
 
-  if (joke !== undefined && about !== undefined) jokedAt.set(about.topic, now)
+/** Has the words that wait tried in a moment, in place of any moment before. */
+function takeBreath($: EngineInterface): void {
+  if (waiting === undefined) return
+  breath?.cancel()
+  // With a store that fails nobody knows who is out; the next closing tries again.
+  breath = $.clock.after(BREATH_MS, () => void sayWaiting($).catch(() => undefined))
+}
+
+/** Says the words that wait, if there is room. They are let go once they are too old, or the pet is in bed or not out. */
+async function sayWaiting($: EngineInterface): Promise<void> {
+  const words = waiting
+  if (words === undefined) return
+  const { isAsleep, isHidden } = await loadSettings($)
+  const now = await $.clock.now()
+  const isOut = !isAsleep && !isHidden && (await currentPet($)).id === words.pet.id
+  if (waiting !== words) return
+  const isLost = !isOut || !maySay(words.pet, words.since) || now - words.at > PATIENCE_MS
+  if (!isLost && !(await open($, { ...words, stays: true, isWanted: () => waiting === words }))) return
+  if (waiting !== words) return
+  waiting = undefined
+  musing = undefined
+}
+
+type Writing = { pet: Creature; occasion: Spoken | undefined; about?: Noticed; now: number; since: number; isAsked: boolean }
+
+/** Says a line written for the topic, if not joked about lately, or else for the occasion. Answers whether it did: only then it counts as said. */
+async function sayWritten($: EngineInterface, { pet, occasion, about, now, since, isAsked }: Writing): Promise<boolean> {
+  const { language, gender } = await loadSettings($)
+  const isFresh = about !== undefined && now - (jokedAt.get(about.topic) ?? -Infinity) >= STALE_MS
+  const jokes = isFresh ? jokesAbout(pet, language, about.topic) : []
+  const topic = jokes.length > 0 ? about?.topic : undefined
+  const packOf = (name: string, lines: readonly string[]): Pack => ({ pet: pet.id, name: `${language}/${name}`, lines })
+  const pack = topic !== undefined ? packOf(topic, jokes) : occasion && packOf(occasion, linesFor(pet, language, occasion))
+  if (pack === undefined) return false
+  const line = await drawLine($, pack, Math.random())
+  if (line === undefined) return false
+  if (!(await open($, { pet, text: fillLine(speakTo(gender, line), about?.details), since, isAsked }))) return false
+  if (topic !== undefined) jokedAt.set(topic, now)
   spokeAt = now
-  await open($, pet, fillLine(speakTo(gender, line), about?.details), since)
+  await putAside($, pack, line)
   return true
 }
 
 /**
  * Says a line, unless in bed, hidden, too soon after the last one, or with nothing to
- * say. A hungry pet says its written lines, and between them that it is hungry. Never
- * waits for the model. Its own words stay until clicked, and until then it says
- * nothing else. In its grave it says nothing at all, and back from there only that,
+ * say, and answers whether a written one was said. A hungry pet says its written lines,
+ * and between them that it is hungry. Never waits for the model. What is open is never
+ * replaced: a written line is not said then, and its own words, which stay until
+ * clicked, wait. In its grave it says nothing at all, and back from there only that,
  * however hungry.
  */
-export async function say($: EngineInterface, occasion: Spoken | undefined, { isAsked = false, about, seen }: Speech = {}): Promise<void> {
-  if (isSilent && occasion !== 'risen') return
+export async function say($: EngineInterface, occasion: Spoken | undefined, { isAsked = false, about, seen }: Speech = {}): Promise<boolean> {
+  if (isSilent && occasion !== 'risen') return false
   const since = silences
+  const before = deeds
   const settings = await loadSettings($)
   const bowl = await readBowl($)
-  if (settings.isAsleep || settings.isHidden || (await currentBubble($))?.stays) return
+  const isIdle = seen?.moment === 'idle'
+  const isThinking = seen !== undefined && !isHungry(bowl) && !(isIdle && musedAt === deeds)
+  const shown = await currentBubble($)
+  // The model is asked while a written line is open: this moment would be lost, and the answer, which takes a while, waits at most as long as that line. What stays may stay for hours.
+  if (settings.isAsleep || settings.isHidden || (shown !== null && (shown.stays || !isThinking))) return false
 
   const pet = await currentPet($)
   const now = await $.clock.now()
-  if (silences !== since) return
+  if (silences !== since || (isIdle && deeds !== before)) return false
   if (speaker !== pet.id) said = []
   speaker = pet.id
   const pace = isHungry(bowl) ? HUNGRY_MS : paceOf(bowl.tokens) * quietOf(pet.nature)
-  const isThinking = seen !== undefined && !isHungry(bowl)
   // A greeting or a petting must not hold back its own words: at the start of a session that would be for minutes.
   const lastAt = Math.max(thoughtAt ?? -Infinity, isThinking ? -Infinity : (spokeAt ?? -Infinity))
-  if (!isAsked && (now - lastAt < pace || (seenAt !== undefined && now - seenAt < REST_MS * quietOf(pet.nature)))) return
+  if (!isAsked && (now - lastAt < pace || (seenAt !== undefined && now - seenAt < REST_MS * quietOf(pet.nature)))) return false
 
-  if (occasion === 'risen') {
-    await sayWritten($, pet, occasion, undefined, now, since)
-    return
+  const writing: Writing = { pet, occasion, about, now, since, isAsked }
+  if (occasion !== 'risen' && isHungry(bowl)) {
+    if (hasBegged && (await sayWritten($, writing))) {
+      hasBegged = false
+      return true
+    }
+    const isBegging = await sayWritten($, { ...writing, occasion: 'hungry', about: undefined })
+    hasBegged ||= isBegging
+    return isBegging
   }
-  if (isHungry(bowl)) {
-    hasBegged = !(hasBegged && (await sayWritten($, pet, occasion, about, now, since)))
-    if (hasBegged) await sayWritten($, pet, 'hungry', undefined, now, since)
-    return
-  }
-  if (!isThinking) {
-    await sayWritten($, pet, occasion, about, now, since)
-    return
-  }
+  if (!isThinking) return sayWritten($, writing)
 
   const isAboutPrompt = seen.moment === 'prompt'
   if (isAboutPrompt && isWorkNext) {
     isWorkNext = false
-    return
+    return false
   }
+  musing = isIdle ? { thoughtAt, isWorkNext } : undefined
   isWorkNext = isAboutPrompt
 
   // Taken before the answer comes, so that nothing else is asked meanwhile.
   thoughtAt = now
+  if (isIdle) musedAt = deeds
   const think = async () => {
     const { name, character } = pet.about.en
     const { language, gender } = settings
@@ -175,19 +306,29 @@ export async function say($: EngineInterface, occasion: Spoken | undefined, { is
       language,
       gender,
       nature: pet.nature,
-      taste: tasteOf(pet, Math.random()),
-      voice: voiceOf(pet, language, gender, Math.random),
-      angle: pickLine(ANGLES, undefined, Math.random()) ?? ANGLES[0],
+      taste: tasteOf(pet, Math.random(), isIdle),
+      voice: voiceOf(pet, language, gender, Math.random, seen.moment === 'idle'),
+      angle: pickFrom(anglesFor(seen.moment), Math.random()),
       said,
       ...seen,
     })
     const { isAsleep, isHidden } = await loadSettings($)
-    if (line === null || thoughtAt !== now || isAsleep || isHidden) return
-    // Another pet may be out by now, and these are not its words.
-    if ((await currentPet($)).id !== pet.id) return
-    if (line === undefined) await sayWritten($, pet, occasion, about, now, since)
-    else await open($, pet, line, since, true)
+    const at = await $.clock.now()
+    // Another thought has begun, or the person is back from doing nothing. Nothing is awaited from here until the words wait, where `notePerson` finds them.
+    if (thoughtAt !== now) return
+    // Work may be a matter for silence; that nothing happens is not.
+    const isSilence = line === null && !isIdle
+    const isLost = isSilence || isAsleep || isHidden || !maySay(pet, since)
+    if (isLost || line === undefined || line === null) {
+      musing = undefined
+      if (!isLost) await sayWritten($, writing)
+    } else {
+      // Set before it is tried, so that what closes meanwhile gives it another try.
+      waiting = { pet, text: line, since, at }
+      await sayWaiting($)
+    }
   }
   // The session may end while the pet still thinks; then there is nobody to tell.
   think().catch(() => undefined)
+  return false
 }

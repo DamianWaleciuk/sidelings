@@ -5,8 +5,8 @@ import type { Act, Mood } from '../../types'
 import { burstMsOf } from '../creatures/model/burst-scene'
 import { loadSettings, saveSettings } from '../settings'
 import { currentPet } from './collection'
-import { isReachingOut, reachingOutOf, sadMsOf } from './nature'
-import { hush, say, speakAgain } from './speech'
+import { isInOwnWords, isReachingOut, reachingOutOf, sadMsOf } from './nature'
+import { clamUp, forgetWords, holdTongue, say, speakAgain } from './speech'
 
 const REACTION_MS = 4_000
 /** With nothing happening it is bored first, and then takes a nap. */
@@ -78,7 +78,9 @@ async function getBored($: EngineInterface): Promise<void> {
   await show($, mine, 'bored')
   playFor($, mine, NAP_AFTER_MS, () => nap($))
   const { nature } = await currentPet($)
-  if (isReachingOut(nature, Math.random())) await say($, reachingOutOf(nature))
+  // Work may have begun by now.
+  if (!isReachingOut(nature, Math.random()) || !isPlaying(mine)) return
+  await say($, reachingOutOf(nature), isInOwnWords(Math.random()) ? { seen: { moment: 'idle', work: { events: [] } } } : {})
 }
 
 /** Back to idling, whatever it was at, and to boredom and a nap when nothing happens for a while and Claude is not at work; in bed, it stays there. */
@@ -118,10 +120,14 @@ export async function lengthOf($: EngineInterface, mood: Mood, hasBurst = false)
 
 /** Plays a mood for a moment, and `then` another, then rests. Nothing moves a pet that is in bed or in its grave. */
 export async function react($: EngineInterface, mood: Mood, { then, hasBurst }: { then?: Mood; hasBurst?: boolean } = {}): Promise<void> {
+  const ms = await lengthOf($, mood, hasBurst)
   if ((await loadSettings($)).isAsleep || isInGrave()) return
   const mine = begin('reaction')
+  if (hasBurst) holdTongue($, ms)
+  // It has no mind to talk, and a bubble would hide what was done to it.
+  if (mood === 'hurt') await clamUp($, ms)
   await show($, mine, mood, hasBurst)
-  playFor($, mine, await lengthOf($, mood, hasBurst), () => (then === undefined ? rest($) : react($, then)))
+  playFor($, mine, ms, () => (then === undefined ? rest($) : react($, then)))
 }
 
 /** The end of an answer: what it feels about the work, or joy, and its special scene where the turn was long and not disliked. */
@@ -141,7 +147,7 @@ export async function goToBed($: EngineInterface): Promise<void> {
   if ((await loadSettings($)).isAsleep) return leaveGrave($)
   await saveSettings($, { isAsleep: true })
   const mine = begin('rest')
-  await hush($)
+  await forgetWords($)
   await show($, mine, 'bedtime')
   playFor($, mine, LAMP_MS, () => lightsOut($))
 }

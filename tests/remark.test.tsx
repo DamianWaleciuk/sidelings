@@ -9,7 +9,8 @@ import { speakTo } from '../src/language'
 import type { Gender } from '../src/language'
 import { voiceOf } from '../src/pet/line'
 import { quietOf } from '../src/pet/nature'
-import { buildQuestion, readReply } from '../src/pet/question'
+import { anglesFor, buildQuestion, readReply } from '../src/pet/question'
+import { BREATH_MS } from '../src/pet/speech'
 
 const CELL = {
   plugin: 'sidelings',
@@ -52,6 +53,16 @@ test('a question holds the character, the prompt, the events and the earlier lin
   for (const part of ['fix the login', 'edited login.ts; a step failed', '- Arr.', 'Demand rum.']) expect(prompt).toContain(part)
 })
 
+test('a question on nothing speaks of nothing, and wants no silence', () => {
+  const ask = (moment: 'idle' | 'prompt') => {
+    const { system, prompt } = buildQuestion({ pet: 'duck', character: 'Asks back.', language: 'en', gender: 'any', nature: rabbit.nature, voice: [], angle: anglesFor(moment)[0], moment, work: { events: [] }, said: ['Arr.'] })
+    return `${system}\n${prompt}`
+  }
+  for (const part of ['Asks back.', 'Nothing happens', '- Arr.', anglesFor('idle')[0]]) expect(ask('idle')).toContain(part)
+  for (const part of ['dark mode', 'single dash', 'failed tests', '<prompt>']) expect([part, ask('idle').includes(part), part !== '<prompt>' && !ask('prompt').includes(part)]).toEqual([part, false, false])
+  expect(anglesFor('idle')).not.toEqual(anglesFor('prompt'))
+})
+
 test('the manner of a pet goes before the rules on speech', () => {
   const ask = (manner?: string) =>
     buildQuestion({ pet: 'duck', character: '', language: 'en', gender: 'any', nature: rabbit.nature, voice: [], angle: '', moment: 'prompt', work: { events: [] }, said: [], manner }).system
@@ -69,6 +80,8 @@ test('the model is shown a few of its lines, each with what it was said to', () 
   expect(new Set(voice.map(({ line }) => line)).size).toBe(5)
   for (const { occasion, line } of voice) expect(rabbit.lines.pl[occasion].map(own => speakTo('any', own))).toContain(line)
   expect(voiceOf(rabbit, 'pl', 'any', () => 0.99)).not.toEqual(voice)
+  // With nothing to react to, mostly those for that.
+  expect(voiceOf(rabbit, 'pl', 'any', () => 0, true).map(({ occasion }) => occasion)).toEqual(['done', 'error', 'idle', 'idle', 'idle'])
 })
 
 test('a question on the end of a turn holds the report, and how far the pet believes it', () => {
@@ -123,6 +136,41 @@ test('of three lines the one the model picked is said, or another where it is to
   // The owl counts its remarks by itself.
   expect(readReply(reply(['4. Behind the ear.', '46b. No ear there.', 'Sit down.'], '1'))).toBe('4. Behind the ear.')
   expect(readReply('-\n1')).toBeNull()
+})
+
+test('a line the pet has said is not picked again, however it is written', () => {
+  const three = 'Login again.\nThe door forgot you.\nKnock louder.\n1'
+  expect(readReply(three, ['login AGAIN'])).toBe('The door forgot you.')
+  expect(readReply(three, ['Login again.', 'The door forgot you.'])).toBe('Knock louder.')
+  expect(readReply(three, ['Login again.', 'The door forgot you.', 'Knock louder!'])).toBeUndefined()
+  expect(readReply('眠い！\n寝る。\n1', ['眠い'])).toBe('寝る。')
+})
+
+test('of a model that thinks aloud only the three lines before the number count', () => {
+  const thoughts = 'Nudge the person. Under 12 words.\n\nIdeas:\n1. Paste something.\n\nCheck: line 2 is clearer.\n'
+  const three = 'Paste something.\nNo tests, no fun.\nRun it. Slip a little.'
+  expect(readReply(`${thoughts}${three}\n2`)).toBe('No tests, no fun.')
+  expect(readReply(`${thoughts}${three}\n2`, ['No tests, no fun.'])).toBe('Paste something.')
+  // Cut short, nobody can tell a line from a thought.
+  expect(readReply(`${thoughts}${three}`)).toBeUndefined()
+})
+
+for (const choice of ['**2**', '(2)', 'Number: 2', 'Numer: **2**', '番号：2', '2.', '2 - a stranger gets it', '2. The door is the joke.', '2 because of the door', '(2) it is the shortest']) {
+  test(`a choice written as "${choice}" is understood`, () => {
+    expect(readReply(`Login again.\nThe door forgot you.\nKnock louder.\n${choice}`)).toBe('The door forgot you.')
+  })
+}
+
+test('a line with a number in it is no choice', () => {
+  expect(readReply('Login again.\nThe door forgot you.\n2 doors, no key.')).toBe('Login again.')
+  expect(readReply('One more thought.\n1. Login again.\n2. The door forgot you.\n3. Knock louder.')).toBeUndefined()
+})
+
+test('a row that ends in a colon is no line', () => {
+  expect(readReply('Ideas:\nLogin again.')).toBe('Login again.')
+  expect(readReply('Ideas:')).toBeUndefined()
+  expect(readReply('Here they are:\nLogin again.\nThe door forgot you.\n2')).toBe('The door forgot you.')
+  expect(readReply('考え：\n眠い！\n寝る。\n2')).toBe('寝る。')
 })
 
 test('the watcher tells of the work without commands, paths or a whole long prompt', () => {
@@ -217,6 +265,10 @@ test('a greeting does not hold back its own words, however little is in the bowl
   expect(await ui.find({ key: 'bubble' })).toBeDefined()
   await clock.advance(2_000)
   await $.prompt.submit(typed('fix the login'))
+  await clock.settle()
+  expect(calls).toBe(1)
+  // They come once the greeting has closed.
+  await clock.advance(6_000 + BREATH_MS)
   expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe('Login again.')
 
   // The next one waits as long as so few tokens ask for.
@@ -382,7 +434,9 @@ for (const [name, pet, args, isSaid] of [
     await $.prompt.submit(typed('fix the login'))
     await $.command.run(command(args))
     finish()
-    await clock.advance(1)
+    // Past the greeting.
+    await clock.advance(8_000)
+    await clock.advance(BREATH_MS)
     expect(asked).toHaveLength(1)
     const isOpen = (await ui.find({ key: 'bubble' })) !== undefined
     expect(isOpen && wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text) === 'What a dam!').toBe(isSaid)

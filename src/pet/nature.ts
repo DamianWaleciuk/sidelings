@@ -22,13 +22,22 @@ export const quietOf = ({ stats }: Nature): number => between(stats.talker, 3, 1
 /** Whether it says something to a person who does nothing: a roast master hardly ever misses the chance. `random` is from 0 up to 1. */
 export const isReachingOut = ({ stats }: Nature, random: number): boolean => random < 0.35 + Math.max(0, stats.roastMaster - 50) / 100
 
-/** What it has in mind this time, for the model: its hobby, its favourite dish, what it likes or what it dislikes, and now and then none of them, which is empty. `random` is from 0 up to 1. */
-export function tasteOf({ nature, about, menu }: Pick<Creature, 'nature' | 'about' | 'menu'>, random: number): string {
+/** Out of how many times that it says something to a person who does nothing one is in its own words; a larger number costs fewer tokens. */
+const OWN_WORDS_ONE_IN = 3
+
+/** Whether that is in its own words this time. `random` is from 0 up to 1. */
+export const isInOwnWords = (random: number): boolean => random * OWN_WORDS_ONE_IN < 1
+
+/** What it has in mind this time, for the model: its hobby, its favourite dish, what it likes or what it dislikes, and now and then none of them, which is empty. Where nothing happens, and so nothing is about what it likes, only of the first two. `random` is from 0 up to 1. */
+export function tasteOf({ nature, about, menu }: Pick<Creature, 'nature' | 'about' | 'menu'>, random: number, isIdle = false): string {
   const { hobby, dishes } = about.en
   const dish = dishes[menu.findIndex(({ id }) => id === nature.favourite)] ?? nature.favourite
+  const hobbies = `Your hobby is ${hobby}. Use it only if it fits, or else forget it.`
+  const food = `Your favourite food is ${dish}. Use it only if it fits, or else forget it.`
+  if (isIdle) return byFifth(random * 100, [hobbies, hobbies, food, '', ''])
   return byFifth(random * 100, [
-    `Your hobby is ${hobby}. Use it only if it fits, or else forget it.`,
-    `Your favourite food is ${dish}. Use it only if it fits, or else forget it.`,
+    hobbies,
+    food,
     `You are fond of ${en.topics[nature.likes]}. Let it show only if this is about it.`,
     `You cannot stand ${en.topics[nature.dislikes]}. Let it show only if this is about it.`,
     '',
