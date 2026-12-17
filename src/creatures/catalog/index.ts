@@ -18,6 +18,7 @@ import penguin from './penguin'
 import prairieDog from './prairie-dog'
 import rabbit from './rabbit'
 import raccoon from './raccoon'
+import robot from './robot'
 import rubberDuck from './rubber-duck'
 import shiba from './shiba'
 import snail from './snail'
@@ -42,6 +43,7 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   'prairie-dog': prairieDog,
   rabbit,
   raccoon,
+  robot,
   'rubber-duck': rubberDuck,
   shiba,
   snail,
