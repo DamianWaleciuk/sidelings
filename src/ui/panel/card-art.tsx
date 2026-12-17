@@ -90,6 +90,11 @@ export const drawStarsPicture =
   ({ Svg }: Pick<Elements['vscode'], 'Svg'>) =>
   (creature: Pick<Creature, 'rarity'>): RenderElement => <Svg source={drawStars(creature.rarity)} alt={starsOf(creature)} width={STARS_WIDTH} height={STAR.size} />
 
+/** The stats as a picture, and as a text for who cannot see it. */
+export const drawStatsPicture =
+  ({ Svg }: Pick<Elements['vscode'], 'Svg'>, colour: string): CardArt['stats'] =>
+  (stats, columns, spacing) => <Svg source={drawStats(stats, colour, columns, spacing)} alt={stats.map(({ name, percent }) => `${name}: ${percent}%`).join('\n')} />
+
 /** The card's stars, pet and words for the VS Code panel, which draws pictures. */
 export function drawCardPictures({ Box, Svg }: Elements['vscode'], pet: Creature, act: Act): CardArt {
   return {
@@ -103,9 +108,7 @@ export function drawCardPictures({ Box, Svg }: Elements['vscode'], pet: Creature
     ),
     // The words again as a text, for who cannot see the pictures.
     facts: (facts, columns) => <Svg source={drawFacts(facts, columns)} alt={facts.map(([name, value]) => `${name}: ${value}`).join('\n')} />,
-    stats: (stats, columns, spacing) => (
-      <Svg source={drawStats(stats, pet.palette.O, columns, spacing)} alt={stats.map(({ name, percent }) => `${name}: ${percent}%`).join('\n')} />
-    ),
+    stats: drawStatsPicture({ Svg }, pet.palette.O),
   }
 }
 

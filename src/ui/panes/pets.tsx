@@ -2,9 +2,11 @@ import type { Elements, RenderElement } from 'claude-code'
 
 import type { Creature } from '../../creatures/model/creature'
 import type { Owned } from '../../pet/collection'
+import { statsOf } from '../../pet/nature'
 import type { Wording } from '../../words'
-import { petsStyles } from '../styles/panes'
+import { TILE, petsStyles } from '../styles/panes'
 import { CHOSEN, LOOKS } from '../styles/theme'
+import type { CardArt } from './card'
 
 export const PETS_PANE = 'pets'
 
@@ -19,6 +21,8 @@ export type PetsProps = {
   portrait: (creature: Creature) => RenderElement
   /** Draws its stars, as large as on the card. */
   stars: (creature: Creature) => RenderElement
+  /** Draws stats with bars of this colour, as on the card. */
+  stats: (colour: string) => CardArt['stats']
   columns: number
   /** How high a full window is. Given, the tiles scroll, and the terminal ignores this height, as for every box around one that scrolls. */
   rows?: number
@@ -29,7 +33,7 @@ export type PetsProps = {
 
 /** The person's creatures to choose from, a tile each, or nobody at all. */
 export function drawPetsPane({ Box, Text, Button }: Parts, pets: PetsProps): RenderElement {
-  const { owned, words, chosen, portrait, stars, columns, rows, choose, hide, close } = pets
+  const { owned, words, chosen, portrait, stars, stats, columns, rows, choose, hide, close } = pets
   return (
     <Box {...petsStyles.pane} width={columns} minHeight={rows}>
       <Text {...LOOKS.title}>{words.yourPets}</Text>
@@ -44,6 +48,7 @@ export function drawPetsPane({ Box, Text, Button }: Parts, pets: PetsProps): Ren
                 <Text {...LOOKS.title} color={palette.O}>{about[words.language].name}</Text>
                 {stars(creature)}
                 <Text {...LOOKS.faint}>{words.day(since)}</Text>
+                <Box {...petsStyles.stats}>{stats(palette.O)(statsOf(creature.nature, words), TILE.inside, TILE.spacing)}</Box>
                 <Box {...petsStyles.choice}>
                   <Button key={`pet-${id}`} hotkey={index < 9 ? String(index + 1) : undefined} label={isOut ? `${CHOSEN}${words.chosen}` : words.choose} onPress={() => choose(id)} />
                 </Box>

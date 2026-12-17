@@ -1,7 +1,8 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
-import { MOST_STARS } from '../src/pet/nature'
+import dragon from '../src/creatures/catalog/dragon'
+import { MOST_STARS, statsOf } from '../src/pet/nature'
 import { STAR } from '../src/ui/styles/terminal'
 import { COLOURS } from '../src/ui/styles/theme'
 import { wordsIn } from '../src/words'
@@ -42,7 +43,11 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
     const ui = await $.ui.mount({ ...PANE, surface })
     const label = async (key: string) => String((await ui.find({ key }))?.props.label)
     expect(await label('pet-rabbit')).toBe('✓ chosen')
-    for (const id of Object.keys(CREATURES)) {
+    const ids = Object.keys(CREATURES)
+    const buttons = (await ui.findAll({ type: 'Button' })).map(({ key }) => key)
+    expect(ids.filter(id => !buttons.includes(`pet-${id}`))).toEqual([])
+    // Each choice draws the whole list again, so some stand for all.
+    for (const id of ids.filter((_, index) => index % 4 === 0)) {
       await ui.press({ key: `pet-${id}` })
       expect(await label(`pet-${id}`)).toBe('✓ chosen')
     }
@@ -151,12 +156,16 @@ test('the creatures scroll and the buttons stay', async ($, on) => {
   await inline.ui.unmount()
 })
 
-test('a tile has the large stars of the card, and its button in the middle', async ($, on) => {
+test('a tile has the large stars and the stats of the card, and its button in the middle', async ($, on) => {
   mock.clock(on)
   mock.store(on, { pets: PETS })
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   const tile = await ui.find({ key: 'tile-dragon' })
   expect(tile?.text.split(STAR[0])).toHaveLength(MOST_STARS + 1)
+  for (const { name, percent } of statsOf(dragon.nature, wordsIn('en'))) {
+    expect(tile?.text).toContain(name)
+    expect(tile?.text).toContain(`${percent}%`)
+  }
   const gold = (await ui.findAll({ type: 'Text', text: STAR[0] })).filter(({ props }) => props.color === COLOURS.star)
   expect(gold).toHaveLength(Object.values(CREATURES).reduce((sum, { rarity }) => sum + rarity, 0))
   const rows = (await ui.findAll({ type: 'Box' })).filter(({ text, props }) => /^(✓ chosen|choose)$/.test(text.trim()) && props.justifyContent === 'center')

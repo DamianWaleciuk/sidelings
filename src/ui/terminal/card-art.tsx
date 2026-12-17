@@ -28,6 +28,34 @@ export const drawStars =
     </Box>
   )
 
+/** The stats under each other, each with its bar and percentage, across all of `columns`. */
+export const drawStats =
+  ({ Box, Text }: Pick<Elements['terminal'], 'Box' | 'Text'>, colour: string): CardArt['stats'] =>
+  (stats, columns, spacing) => {
+    const barColumns = Math.max(1, columns - CARD_ART.name - CARD_ART.percent)
+    return (
+      <Box {...cardArtStyles.list} width={columns} rowGap={spacing.stats}>
+        {stats.map(({ name, percent }) => {
+          const { done, left } = barOf(percent, barColumns, [BAR, BAR])
+          return (
+            <Box key={`stat-${name}`} {...cardArtStyles.line}>
+              <Box {...cardArtStyles.name}>
+                <Text>{name}</Text>
+              </Box>
+              <Box {...cardArtStyles.bar} width={barColumns}>
+                <Text color={colour}>{done}</Text>
+                <Text color={COLOURS.missing}>{left}</Text>
+              </Box>
+              <Box {...cardArtStyles.percent}>
+                <Text {...LOOKS.title}>{`${percent}%`}</Text>
+              </Box>
+            </Box>
+          )
+        })}
+      </Box>
+    )
+  }
+
 /** The card's stars, pet, words and bars in characters. The pet moves where drawing code runs, and stands still elsewhere. */
 export function drawCardArt(elements: Elements['terminal'] | Elements['desktop'] | Elements['mobile'], pet: Creature, act: Act): CardArt {
   const { Box, Text } = elements
@@ -62,30 +90,7 @@ export function drawCardArt(elements: Elements['terminal'] | Elements['desktop']
         ))}
       </Box>
     ),
-    stats: (stats, columns, spacing) => {
-      const barColumns = Math.max(1, columns - CARD_ART.name - CARD_ART.percent)
-      return (
-        <Box {...cardArtStyles.list} width={columns} rowGap={spacing.stats}>
-          {stats.map(({ name, percent }) => {
-            const { done, left } = barOf(percent, barColumns, [BAR, BAR])
-            return (
-              <Box key={`stat-${name}`} {...cardArtStyles.line}>
-                <Box {...cardArtStyles.name}>
-                  <Text>{name}</Text>
-                </Box>
-                <Box {...cardArtStyles.bar} width={barColumns}>
-                  <Text color={pet.palette.O}>{done}</Text>
-                  <Text color={COLOURS.missing}>{left}</Text>
-                </Box>
-                <Box {...cardArtStyles.percent}>
-                  <Text {...LOOKS.title}>{`${percent}%`}</Text>
-                </Box>
-              </Box>
-            )
-          })}
-        </Box>
-      )
-    },
+    stats: drawStats(elements, pet.palette.O),
   }
 }
 
