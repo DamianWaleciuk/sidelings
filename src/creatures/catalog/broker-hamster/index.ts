@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** Both paws at the mouth, with a seed between them. */
@@ -112,6 +113,7 @@ export default createCreature({
     { left: CHEEKS_BURSTING, right: CHEEKS_BURSTING, eyes: 'right', ms: 350 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 13,
   twitch: EAR_FLAT,
   sad: CHEEKS_EMPTY,

@@ -12,6 +12,10 @@ export const LINES: Lines = {
       'Behind the leaf there is more leaf. It took me a day.',
       'I stand still like that too. With me, they call it speed.',
       "You're slowing down. A bit more and we walk side by side.",
+      'It began to rain, so I ran for cover. The sun is out now.',
+      "My shell is growing a new ring. Do stay, it's thrilling.",
+      'Rest is half the work. I always start with that half.',
+      "Someone waved at me in spring. I'm just raising a stalk.",
     ],
     hungry: [
       "I got hungry yesterday. I've just arrived. /sidelings feed.",
@@ -21,6 +25,7 @@ export const LINES: Lines = {
       'I left for the fridge in May. I see it now. /sidelings feed.',
       'The wise share the last leaf. I was alone. /sidelings feed.',
     ],
+    risen: ['I was dead. By the time I noticed, it was over.', 'Risen. I set off back before the funeral, to be on time.'],
   },
   pl: {
     hello: ['Wyszedłem cię przywitać wczoraj. Jestem punktualnie.', 'Witaj. A na twoje wczorajsze pytanie odpowiadam: chyba tak.', 'Kto nosi dom, zawsze jest u siebie. Proszę wytrzeć nogi.'],
@@ -33,6 +38,10 @@ export const LINES: Lines = {
       'Po drugiej stronie liścia też jest liść. Szedłem tam dzień.',
       'Też tak stoję. U mnie to się nazywa pęd.',
       'Zwalniasz. Jeszcze trochę i pójdziemy ramię w ramię.',
+      'Zaczęło padać, więc pobiegłem się schować. Już po deszczu.',
+      'Rośnie mi nowy zwój na skorupie. Zostań, będzie się działo.',
+      'Odpoczynek to połowa pracy. Zawsze zaczynam od tej połowy.',
+      'Wiosną ktoś mi pomachał. Właśnie podnoszę czułek.',
     ],
     hungry: [
       'Zgłodniałem wczoraj. Właśnie doszedłem. /sidelings feed.',
@@ -42,6 +51,7 @@ export const LINES: Lines = {
       'W maju ruszyłem do lodówki. Już ją widzę. /sidelings feed.',
       'Ostatni liść dzieli się równo. Byłem sam. /sidelings feed.',
     ],
+    risen: ['Nie żyłem. Zanim to do mnie dotarło, było po wszystkim.', 'Zmartwychwstałem. Wyruszyłem jeszcze przed pogrzebem.'],
   },
   de: {
     hello: ['Gestern losgekrochen, um dich zu begrüßen. Pünktlich da.', 'Hallo. Und zu deiner Frage von gestern: ich glaube, ja.', 'Wer sein Haus trägt, ist immer daheim. Schuhe bitte aus.'],
@@ -54,6 +64,10 @@ export const LINES: Lines = {
       'Hinter dem Blatt ist wieder Blatt. Ich war einen Tag dort.',
       'So stehe ich auch. Bei mir nennt man das Vollgas.',
       'Du wirst langsamer. Bald gehen wir Seite an Seite.',
+      'Es fing an zu regnen, also rannte ich. Jetzt ist es trocken.',
+      'Mein Haus bekommt eine neue Windung. Bleib, es wird wild.',
+      'Pause ist die halbe Arbeit. Mit der Hälfte fange ich an.',
+      'Im Frühling winkte mir wer. Ich hebe gerade den Fühler.',
     ],
     hungry: [
       'Hungrig wurde ich gestern. Eben angekommen. /sidelings feed.',
@@ -63,6 +77,7 @@ export const LINES: Lines = {
       'Im Mai brach ich zum Kühlschrank auf. Bald. /sidelings feed.',
       'Das letzte Blatt teilt man. Ich war allein. /sidelings feed.',
     ],
+    risen: ['Ich war tot. Bis ich es merkte, war es schon vorbei.', 'Auferstanden. Losgekrochen bin ich vor der Beerdigung.'],
   },
   es: {
     hello: ['Salí ayer a recibirte. Llego justo a tiempo.', 'Hola. Y a tu pregunta de ayer respondo: creo que sí.', 'Con la casa a cuestas siempre se está en casa. No cabes.'],
@@ -75,6 +90,10 @@ export const LINES: Lines = {
       'Detrás de la hoja hay más hoja. Tardé un día en saberlo.',
       'Yo también me quedo así. En mi caso se llama ir lanzado.',
       'Vas frenando. Un poco más y vamos a la par.',
+      'Empezó a llover y corrí a cubierto. Ya ha salido el sol.',
+      'Me sale otra vuelta en el caparazón. Quédate, hay acción.',
+      'Descansar es medio trabajo. Siempre empiezo por esa mitad.',
+      'En primavera alguien me saludó. Ya voy alzando la antena.',
     ],
     hungry: [
       'Me entró hambre ayer. Acabo de llegar. /sidelings feed.',
@@ -84,6 +103,7 @@ export const LINES: Lines = {
       'En mayo salí hacia la nevera. Ya la veo. /sidelings feed.',
       'La última hoja se comparte. Estaba solo. /sidelings feed.',
     ],
+    risen: ['Estuve muerto. Cuando me di cuenta, ya se me había pasado.', 'He resucitado. Salí para acá antes del entierro.'],
   },
   fr: {
     hello: ["Parti hier pour t'accueillir. J'arrive pile à l'heure.", "Bonjour. Pour ta question d'hier, la réponse : plutôt oui.", 'Qui porte son toit est partout chez soi. Essuie tes pieds.'],
@@ -96,6 +116,10 @@ export const LINES: Lines = {
       "Derrière la feuille, encore la feuille. J'y suis allé.",
       "Moi aussi, je reste comme ça. Chez moi, ça s'appelle foncer.",
       'Tu ralentis. Encore un peu et on avance côte à côte.',
+      "Il s'est mis à pleuvoir, j'ai couru. Là, il fait grand beau.",
+      'Ma coquille prend un tour de plus. Reste, ça va déménager.',
+      'Le repos est la moitié du travail. Je commence par là.',
+      "On m'a fait signe au printemps. Je lève juste l'antenne.",
     ],
     hungry: [
       "J'ai eu faim hier. J'arrive tout juste. /sidelings feed.",
@@ -105,6 +129,7 @@ export const LINES: Lines = {
       'Parti en mai vers le frigo. Je le vois. /sidelings feed.',
       'La dernière feuille se partage. Entre moi. /sidelings feed.',
     ],
+    risen: ["J'étais mort. Le temps de m'en apercevoir, c'était fini.", "Ressuscité. Je m'étais mis en route avant l'enterrement."],
   },
   ja: {
     hello: ['お出迎えに、昨日出発しました。今、着きました。', 'ようこそ。先週のご質問にお答えします。「たぶん、はい」です。', '家を背負えば、どこでも自宅。足はふいてください。'],
@@ -117,6 +142,10 @@ export const LINES: Lines = {
       '葉の裏も、やはり葉でした。着くまでに一日。',
       '私もよくそうして止まっています。私の場合、それが全速力です。',
       '遅くなってきましたね。もう少しで、並んで歩けますよ。',
+      '雨が降りだしたので走りました。もう晴れています。',
+      '殻の渦が、一巻き増えるところです。手に汗握りますよ。',
+      '休みも仕事の半分。私はいつも、その半分から始めます。',
+      '春に手を振ってくれた方へ。今、触角を上げています。',
     ],
     hungry: [
       '空腹は昨日からです。やっとお皿に着きました。/sidelings feed',
@@ -126,6 +155,7 @@ export const LINES: Lines = {
       '五月に冷蔵庫へ出発。やっと見えました。/sidelings feed',
       '最後の一葉は分け合うもの。一人でした。/sidelings feed',
     ],
+    risen: ['死んでいました。気づいたころには、終わっていました。', 'よみがえりました。お葬式の前に出発しておいたのです。'],
   },
   pt: {
     hello: ['Saí ontem para te receber. Cheguei na hora.', 'Olá. E sobre a sua pergunta de ontem: acho que sim.', 'Quem carrega a casa está sempre em casa. Limpe os pés.'],
@@ -138,6 +168,10 @@ export const LINES: Lines = {
       'Atrás da folha tem mais folha. Levei um dia para saber.',
       'Eu também fico assim. No meu caso, isso é estar correndo.',
       'Você está desacelerando. Mais um pouco e vamos lado a lado.',
+      'Começou a chover e corri para o abrigo. Já abriu o sol.',
+      'Minha concha ganha mais uma volta. Fica, vai ser agitado.',
+      'Descansar é metade do trabalho. Sempre começo por ela.',
+      'Na primavera me deram tchau. Já estou erguendo a antena.',
     ],
     hungry: [
       'Fiquei com fome ontem. Acabei de chegar. /sidelings feed.',
@@ -147,5 +181,6 @@ export const LINES: Lines = {
       'Em maio saí rumo à geladeira. Já a vejo. /sidelings feed.',
       'A última folha se divide. Dividi comigo. /sidelings feed.',
     ],
+    risen: ['Morri. Quando me dei conta, já tinha passado.', 'Ressuscitei. Saí de lá antes do enterro, por garantia.'],
   },
 }

@@ -4,8 +4,9 @@ import { ARGUMENTS, choosePet, feed, hidePet, openCard, openMenu, openPets, open
 import { readBowl } from '../src/food/bowl'
 import { createWatcher } from '../src/pet/awareness/watcher'
 import { beatIn, followBeat } from '../src/pet/beat'
+import { petIt } from '../src/pet/clicking'
 import { currentPet, loadOwned, meetAll } from '../src/pet/collection'
-import { celebrate, currentAct, goToBed, noteTurn, petIt, react, rest, wakeUp } from '../src/pet/mood'
+import { celebrate, currentAct, goToBed, noteTurn, react, rest, wakeUp } from '../src/pet/mood'
 import { moodAbout } from '../src/pet/nature'
 import { bubbleCuts, footerRows, isPetInPane, noteCuts, movePet, movePetAfterDrawing, countAgents, noteAgentRow, noteStatusLine } from '../src/pet/place'
 import { isQueued } from '../src/pet/queue'
@@ -216,11 +217,11 @@ export const register: Register = on => {
   // VS Code has no room beside the prompt; the terminal and the desktop app do.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.surface !== 'vscode' || e.props.hasSurvey || e.props.isCollapsed || (await loadSettings($)).isHidden) return next(e)
-    const { mood } = await currentAct($)
+    const act = await currentAct($)
     await followBeat($)
     const band = drawPetBand($.ui.resolve(e), {
       pet: await currentPet($),
-      mood: moodToShow(mood, e.props.isWorking),
+      act: { ...act, mood: moodToShow(act.mood, e.props.isWorking) },
       bubble: await currentBubble($),
       bowl: await readBowl($),
       words: await loadWords($),
@@ -268,10 +269,10 @@ export const register: Register = on => {
     const pet = await currentPet($)
     if (e.props.maxColumns < sizeOf(pet).columns || (await loadSettings($)).isHidden) return next(e)
 
-    const { mood, id } = await currentAct($)
+    const act = await currentAct($)
     const beside: BesideProps = {
       pet,
-      act: { mood: moodToShow(mood, e.props.isWorking), id },
+      act: { ...act, mood: moodToShow(act.mood, e.props.isWorking) },
       bubble: await currentBubble($),
       floatColumns: e.props.floatColumns,
       floatRows: e.props.floatRows,

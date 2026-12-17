@@ -1,0 +1,91 @@
+import type { EngineInterface } from 'claude-code'
+
+import { RISE_AFTER_MS } from '../click-rules'
+import { loadSettings } from '../settings'
+import { createClicks } from './clicks'
+import { currentPet } from './collection'
+import { begin, isInGrave, isPlaying, leaveGrave, lengthOf, playFor, react, rest, show, wakeUp } from './mood'
+import type { Playing } from './mood'
+import { currentBubble, fallSilent, say } from './speech'
+
+const clicks = createClicks(() => Math.random())
+/** The id of the creature they were on: another one, chosen here or in another session, begins anew. */
+let clicked: string | undefined
+
+/** The grave that stands, or stood last, and the id of the creature in it: another one, chosen in another session, has no death to tell of. */
+let grave: { standing: Playing; dead: string } | undefined
+
+/** What a click on the pet does: it wakes it in bed, and is joy, hurt or the grave otherwise. The numbers are in `src/click-rules.ts`. */
+export async function petIt($: EngineInterface): Promise<void> {
+  // All that is waited for comes before the click is counted, so that clicks in a row cannot overtake each other.
+  const { isHidden } = await loadSettings($)
+  if (!isInGrave() && (await wakeUp($))) return
+  const { id } = await currentPet($)
+  const hasBubble = (await currentBubble($)) !== null
+  const now = await $.clock.now()
+  if (isInGrave()) return waitToRise($)
+  if (isHidden) return
+
+  if (clicked !== id) clicks.reset()
+  clicked = id
+  const answer = clicks.click(now)
+  if (answer === 'grave') return bury($)
+  if (answer === 'hurt') return react($, 'hurt')
+  await react($, 'petted', { hasBurst: answer === 'joy' && !hasBubble })
+  if (answer === 'bubble') await say($, 'pet', { isAsked: true })
+}
+
+/** Has the pet rise once it is left alone for a while from now. Does nothing where it is rising already. */
+function waitToRise($: EngineInterface): void {
+  if (!grave) return
+  const { standing, dead } = grave
+  playFor($, standing, RISE_AFTER_MS, () => riseFrom($, standing, dead))
+}
+
+/** Whether there is a pet to play with: in no bed, and shown. Both may come from another session. */
+async function isAround($: EngineInterface): Promise<boolean> {
+  const { isAsleep, isHidden } = await loadSettings($)
+  return !isAsleep && !isHidden
+}
+
+/** Puts the pet in its grave, from which it rises by itself. All counts start again. */
+export async function bury($: EngineInterface): Promise<void> {
+  const { id: dead } = await currentPet($)
+  if (!(await isAround($)) || isInGrave()) return
+  clicks.reset()
+  const standing = begin('grave')
+  grave = { standing, dead }
+  waitToRise($)
+  await fallSilent($)
+  await show($, standing, 'grave')
+}
+
+async function riseFrom($: EngineInterface, standing: Playing, dead: string): Promise<void> {
+  // The next try, should one of these reads fail: else it would stay there for good. Coming out or leaving takes its place.
+  waitToRise($)
+  const ms = await lengthOf($, 'risen')
+  const isComing = (await isAround($)) && (await currentPet($)).id === dead
+  // It may have been put to bed, or another chosen, meanwhile.
+  if (!isPlaying(standing)) return
+  await (isComing ? comeOut($, dead, ms) : leaveGrave($))
+}
+
+/** Has the pet come out of the ground, also where it was in no grave. */
+export async function rise($: EngineInterface): Promise<void> {
+  const { id } = await currentPet($)
+  const ms = await lengthOf($, 'risen')
+  if ((await isAround($)) && !isInGrave()) await comeOut($, id, ms)
+}
+
+/** Until `dead` is all out, in `ms`, it counts as in its grave. */
+async function comeOut($: EngineInterface, dead: string, ms: number): Promise<void> {
+  const rising = begin('grave')
+  // Before anything that may fail, so that it cannot stay there for good.
+  playFor($, rising, ms, () => rest($))
+  await fallSilent($)
+  await show($, rising, 'risen')
+  // Another may be out by now, which was in no grave.
+  const { id } = await currentPet($)
+  if (!isPlaying(rising)) return
+  await (id === dead ? say($, 'risen', { isAsked: true }) : leaveGrave($))
+}

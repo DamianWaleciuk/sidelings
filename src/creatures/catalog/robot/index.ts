@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** The lamp on its antenna, not lit. */
@@ -103,6 +104,7 @@ export default createCreature({
     { eyes: 'smiling', ms: 700 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 2, // the antenna: the rest is made of tin
   // It receives something.
   twitch: {

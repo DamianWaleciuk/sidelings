@@ -31,6 +31,10 @@ export const LINES: Lines = {
       "Next door's love letter: 61 commas short. Love: noted.",
       'No volunteers? Then perhaps the person at the keyboard.',
       'The answer is not on the ceiling. I have looked. Often.',
+      'Dictation. The clock says: tick, tock. Your page is blank.',
+      "School trip to the window. In pairs, please. I'll take me.",
+      'That calendar still says May. It will be repeating the year.',
+      'Your shopping list: well argued, right up to the parsley.',
     ],
     hungry: [
       'The bowl: 0 out of 10. Handed in blank. /sidelings feed.',
@@ -39,6 +43,10 @@ export const LINES: Lines = {
       'A hungry teacher marks harder. Be warned. /sidelings feed.',
       'For apple pie, I can stretch a C to a B. /sidelings feed.',
       'That rumbling was the back row. Not me. /sidelings feed.',
+    ],
+    risen: [
+      'Absent, with good reason: dead. The note is in the book.',
+      "'RIP', it said on my grave. No full stops. I had to get up.",
     ],
   },
   pl: {
@@ -71,6 +79,10 @@ export const LINES: Lines = {
       'List miłosny sąsiada: brak 61 przecinków. Miłość: śladowa.',
       'Nikt się nie zgłasza? To może osoba przy klawiaturze.',
       'Patrzenie w sufit to nie praca. Sprawdzałam. Wielokrotnie.',
+      'Dyktando. Zegar mówi: tik, tak. A u ciebie pusta kartka.',
+      'Wycieczka klasowa do okna. Parami. Ja idę ze sobą.',
+      'Kalendarz dalej pokazuje maj. Zostaje na drugi rok.',
+      'Lista zakupów: wstęp dobry, pietruszka nie na temat.',
     ],
     hungry: [
       'Miska: 0 na 10. Oddano czystą kartkę. /sidelings feed.',
@@ -79,6 +91,10 @@ export const LINES: Lines = {
       'Kto nie je, ten ostrzej ocenia. Ostrzegam. /sidelings feed.',
       'Za szarlotkę naciągnę na czwórkę. /sidelings feed.',
       'To burczenie to nie ja. To ostatnia ławka. /sidelings feed.',
+    ],
+    risen: [
+      'Nieobecność usprawiedliwiona: zgon. Kartka jest w książce.',
+      'Na grobie napisali „RIP”. Bez kropek. Musiałam wstać.',
     ],
   },
   de: {
@@ -111,6 +127,10 @@ export const LINES: Lines = {
       'Liebesbrief von nebenan: 61 Kommas fehlen. Liebe: liegt bei.',
       'Keiner meldet sich? Dann eben die Person an der Tastatur.',
       'An die Decke starren ist keine Arbeit. Oft genug geprüft.',
+      'Diktat. Die Uhr sagt: tick, tack. Und dein Blatt ist leer.',
+      'Wandertag zum Fenster. Zu zweit, bitte. Ich gehe mit mir.',
+      'Der Kalender zeigt noch Mai. Er ist sitzen geblieben.',
+      'Einkaufszettel: guter Anfang, ab Petersilie Thema verfehlt.',
     ],
     hungry: [
       'Der Napf: ungenügend. Leer abgegeben. /sidelings feed.',
@@ -119,6 +139,10 @@ export const LINES: Lines = {
       'Wer hungert, benotet strenger. Als Warnung. /sidelings feed.',
       'Für Pastete runde ich auf. Mit Gabel. /sidelings feed.',
       'Das Knurren? Die letzte Reihe, nicht ich. /sidelings feed.',
+    ],
+    risen: [
+      'Entschuldigt gefehlt. Grund: tot. Das Attest liegt im Buch.',
+      'Auf dem Grab stand „RIP“. Ohne Punkte. Ich musste aufstehen.',
     ],
   },
   es: {
@@ -151,6 +175,10 @@ export const LINES: Lines = {
       'Carta de amor del vecino: faltan 61 comas. Amor, sobra.',
       '¿Nadie sale voluntario? Pues quien esté al teclado.',
       'Mirar al techo no es trabajar. Lo he comprobado. Mucho.',
+      'Dictado. El reloj dice: tic, tac. Y tu hoja, en blanco.',
+      'Excursión a la ventana. De dos en dos. Yo voy conmigo.',
+      'El calendario sigue en mayo. Tendrá que repetir curso.',
+      'La lista de la compra va bien. El perejil no viene a cuento.',
     ],
     hungry: [
       'El cuenco: un cero. Entregado en blanco. /sidelings feed.',
@@ -159,6 +187,10 @@ export const LINES: Lines = {
       'Quien no come corrige más duro. Aviso. /sidelings feed.',
       'Por una empanada subo la nota. Y bajo yo. /sidelings feed.',
       'Ese rugido no es mío. Es de la última fila. /sidelings feed.',
+    ],
+    risen: [
+      'Falta justificada: defunción. El justificante, en el libro.',
+      'En mi tumba ponía «RIP». Sin puntos. Tuve que levantarme.',
     ],
   },
   fr: {
@@ -191,6 +223,10 @@ export const LINES: Lines = {
       "Lettre d'amour du voisin : 61 virgules manquent. Amour : vu.",
       'Aucun volontaire ? Alors la personne au clavier. Au tableau.',
       "Fixer le plafond n'est pas travailler. J'ai essayé. Souvent.",
+      "Dictée. L'horloge dit : tic, tac. Et ta feuille est blanche.",
+      'Sortie scolaire à la fenêtre. Deux par deux. Moi, avec moi.',
+      'Le calendrier en est resté à mai. Il va redoubler.',
+      'Liste de courses : bon début, mais le persil est hors sujet.',
     ],
     hungry: [
       'Le bol : zéro. Copie blanche. /sidelings feed.',
@@ -199,6 +235,10 @@ export const LINES: Lines = {
       'À jeun, je note plus sec. À bon entendeur. /sidelings feed.',
       "Pour une tourte, j'arrondis. Largement. /sidelings feed.",
       "Ça gargouille ? C'est le fond de la classe. /sidelings feed.",
+    ],
+    risen: [
+      'Absence justifiée : décès. Le mot est dans le livre.',
+      "Sur ma tombe : « RIP ». Sans les points. J'ai dû me lever.",
     ],
   },
   ja: {
@@ -231,6 +271,10 @@ export const LINES: Lines = {
       '隣の家の恋文、読点が61個不足。恋は採点対象外。',
       '手が挙がらない。では、キーボードの前の人。',
       '天井を見るのは作業ではない。私も確認した。何度も。',
+      '書き取りである。時計は「チクタク」と言った。用紙が白い。',
+      '窓まで遠足。二人一組になりなさい。先生は先生と組む。',
+      'カレンダーがまだ五月である。留年とする。',
+      '買い物メモを採点。出だしは良いが、パセリが唐突である。',
     ],
     hungry: [
       'お皿：0点。白紙で提出。/sidelings feed',
@@ -239,6 +283,10 @@ export const LINES: Lines = {
       '空腹の教師は採点が辛い。警告しておく。/sidelings feed',
       'パイが出れば、端数は切り上げる。/sidelings feed',
       '今の腹の音は私ではない。後ろの席である。/sidelings feed',
+    ],
+    risen: [
+      '欠席理由：死亡。届けは本にはさんである。授業を続ける。',
+      '墓に「RIP」とあった。点が三つ足りない。寝てはいられない。',
     ],
   },
   pt: {
@@ -271,6 +319,10 @@ export const LINES: Lines = {
       'Carta de amor do vizinho: faltam 61 vírgulas. O amor passa.',
       'Ninguém se oferece? Então vem quem está no teclado.',
       'Olhar para o teto não é trabalho. Já testei. Muitas vezes.',
+      'Ditado. O relógio diz: tique, taque. E a sua folha, vazia.',
+      'Excursão até a janela. Em duplas. Eu vou comigo mesma.',
+      'O calendário ainda está em maio. Vai repetir de ano.',
+      'Lista de compras: começa bem, mas a salsinha foge do tema.',
     ],
     hungry: [
       'A tigela: zero. Entregue em branco. /sidelings feed.',
@@ -279,6 +331,10 @@ export const LINES: Lines = {
       'Quem não come corrige com mais rigor. /sidelings feed.',
       'Por uma torta de maçã, arredondo a nota. /sidelings feed.',
       'Esse ronco não fui eu. Foi o fundão. /sidelings feed.',
+    ],
+    risen: [
+      'Falta justificada: óbito. O atestado está no livro.',
+      'No meu túmulo, "RIP". Sem os pontos. Tive que levantar.',
     ],
   },
 }

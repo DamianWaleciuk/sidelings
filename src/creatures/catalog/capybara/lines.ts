@@ -28,6 +28,10 @@ export const LINES: Lines = {
       'The crocodile would like to know if you bite.',
       "A deadline ran past. I gave it a seat. It's still here.",
       "You're good at sitting. A bit more and you get a towel.",
+      "A duck sat down on me an hour ago. I think we're a raft.",
+      "It's raining. The pool is topping itself up. So thoughtful.",
+      'On Tuesday I felt like getting up. Luckily, it passed.',
+      "Somebody left a suitcase by the pool. It's been snoring.",
     ],
     hungry: [
       'The bowl is empty. It does float better. /sidelings feed.',
@@ -36,6 +40,10 @@ export const LINES: Lines = {
       "I'm hungry. No rush at all, but still. /sidelings feed.",
       'I tasted the pool, in case of soup. No. /sidelings feed.',
       "Dinner's at seven. No word on the day. /sidelings feed.",
+    ],
+    risen: [
+      "I was dead for a bit. Never mind. The water's still warm.",
+      'They sent me back. I said, after my nap. So, here I am.',
     ],
   },
   pl: {
@@ -65,6 +73,10 @@ export const LINES: Lines = {
       'Krokodyl pyta, czy gryziesz.',
       'Biegł tędy termin. Zaprosiłam go na chwilę. Dalej siedzi.',
       'Dobrze ci idzie to siedzenie. Jeszcze trochę i dam ręcznik.',
+      'Godzinę temu usiadła na mnie kaczka. Chyba jesteśmy tratwą.',
+      'Pada. Basen sam się dolewa. Jaki uczynny.',
+      'We wtorek chciałam wstać. Na szczęście samo przeszło.',
+      'Ktoś zostawił przy basenie walizkę. Od wczoraj chrapie.',
     ],
     hungry: [
       'Miska pusta. Za to jak pływa! /sidelings feed.',
@@ -73,6 +85,10 @@ export const LINES: Lines = {
       'Głodna jestem. Bez pośpiechu, ale jednak. /sidelings feed.',
       'Spróbowałam basenu. To jednak nie rosół. /sidelings feed.',
       'Obiad o drugiej. Nie mówili, którego dnia. /sidelings feed.',
+    ],
+    risen: [
+      'Nie żyłam przez chwilę. Nic nie szkodzi, woda nie wystygła.',
+      'Kazali mi wracać. Mówię: po drzemce. No i jestem.',
     ],
   },
   de: {
@@ -102,6 +118,10 @@ export const LINES: Lines = {
       'Das Krokodil lässt fragen, ob du beißt.',
       'Eine Frist kam angerannt. Jetzt döst sie neben mir.',
       'Du sitzt schon sehr schön. Bald bekommst du ein Handtuch.',
+      'Seit einer Stunde sitzt eine Ente auf mir. Nun ja, Floß.',
+      'Es regnet. Das Becken füllt sich von selbst. Wie aufmerksam.',
+      'Am Dienstag wollte ich aufstehen. Das gab sich zum Glück.',
+      'Am Becken steht ein Koffer. Er schnarcht seit gestern.',
     ],
     hungry: [
       'Napf leer. Dafür schwimmt er schön. /sidelings feed.',
@@ -110,6 +130,10 @@ export const LINES: Lines = {
       'Hunger hätte ich. Ohne Eile, aber doch. /sidelings feed.',
       'Vom Becken gekostet. Doch keine Brühe. /sidelings feed.',
       'Essen um sieben. Der Tag stand nicht dabei. /sidelings feed.',
+    ],
+    risen: [
+      'Ich war kurz tot. Macht nichts, das Wasser ist noch warm.',
+      'Man schickte mich zurück. Nach dem Nickerchen, sagte ich.',
     ],
   },
   es: {
@@ -139,6 +163,10 @@ export const LINES: Lines = {
       'El cocodrilo pregunta si muerdes.',
       'Pasó corriendo un plazo. Le ofrecí asiento. Ahí sigue.',
       'Qué bien se te da estar ahí. Un rato más y te doy toalla.',
+      'Hace una hora se me sentó un pato. Creo que somos una balsa.',
+      'Llueve. La piscina se rellena sola. Qué detalle.',
+      'El martes me dieron ganas de levantarme. Ya se me pasó.',
+      'Alguien dejó una maleta junto al agua. Ronca desde ayer.',
     ],
     hungry: [
       'El cuenco está vacío. Flota de maravilla. /sidelings feed.',
@@ -147,6 +175,10 @@ export const LINES: Lines = {
       'Tengo hambre. Sin prisa, pero tengo. /sidelings feed.',
       'He probado la piscina. No es caldo. /sidelings feed.',
       'Se cena a las nueve. No pone qué día. /sidelings feed.',
+    ],
+    risen: [
+      'Estuve muerta un ratito. No pasa nada, el agua sigue tibia.',
+      'Me mandaron volver. Tras la siesta, dije. Pues aquí estoy.',
     ],
   },
   fr: {
@@ -176,6 +208,10 @@ export const LINES: Lines = {
       'Le crocodile demande si tu mords.',
       'Une échéance passait en courant. Elle finit sa tisane.',
       'Tu restes assis très bien. Bientôt, tu auras ta serviette.',
+      "Un canard s'est posé sur moi. Je crois qu'on est un radeau.",
+      "Il pleut. Le bassin se remplit tout seul. C'est gentil.",
+      "Mardi, j'ai eu envie de me lever. Heureusement, c'est passé.",
+      'On a oublié une valise au bord du bain. Elle ronfle.',
     ],
     hungry: [
       'Le bol est vide. Il flotte très bien. /sidelings feed.',
@@ -184,6 +220,10 @@ export const LINES: Lines = {
       "J'ai faim. Rien ne presse, mais quand même. /sidelings feed.",
       "J'ai goûté le bassin. Pas un bouillon. /sidelings feed.",
       'Dîner à huit heures. Le jour reste flou. /sidelings feed.',
+    ],
+    risen: [
+      "J'ai été mort un moment. Pas grave, l'eau est encore tiède.",
+      "On m'a dit de rentrer. J'ai d'abord fini ma sieste. Voilà.",
     ],
   },
   ja: {
@@ -197,6 +237,10 @@ export const LINES: Lines = {
       'ワニさんが「あの人、かみますか」と。',
       '締め切りが走ってきたので、湯に通しました。長湯です。',
       '座るのがお上手ですね。もう少ししたら、タオルをお持ちします。',
+      '一時間前から鴨が乗ってます。もう、いかだですね、私。',
+      '雨ですね。お湯が勝手に足されていきます。ご親切に。',
+      '火曜に、立ちたくなりました。幸い、すぐ治まりました。',
+      '湯船のそばに鞄の忘れ物が。昨日からいびきをかいてます。',
     ],
     hungry: [
       'お皿が空です。よく浮きますよ。/sidelings feed',
@@ -205,6 +249,10 @@ export const LINES: Lines = {
       'おなかがすきました。急ぎはしませんが、一応。/sidelings feed',
       'お湯を味見しました。だしは薄めです。/sidelings feed',
       'お食事は七時です。何日かは未定で。/sidelings feed',
+    ],
+    risen: [
+      '少しのあいだ死んでました。お湯が冷めてなくて何よりです。',
+      '「お帰りください」と言われて、ひと眠りしてから来ました。',
     ],
   },
   pt: {
@@ -234,6 +282,10 @@ export const LINES: Lines = {
       'O jacaré quer saber se você morde.',
       'Um prazo passou correndo. Dei uma boia pra ele. Ficou.',
       'Tá indo bem aí, sem fazer nada. Já, já eu trago uma toalha.',
+      'Um pato sentou em mim faz uma hora. Acho que virei balsa.',
+      'Está chovendo. A piscina se enche sozinha. Que gentileza.',
+      'Na terça me deu vontade de levantar. Ainda bem que passou.',
+      'Esqueceram uma mala na beira da água. Ronca desde ontem.',
     ],
     hungry: [
       'A tigela está vazia. Boia que é uma beleza. /sidelings feed.',
@@ -242,6 +294,10 @@ export const LINES: Lines = {
       'Estou com fome. Sem pressa, mas estou. /sidelings feed.',
       'Provei a piscina. Não era canja. /sidelings feed.',
       'O jantar é às oito. Só não dizem o dia. /sidelings feed.',
+    ],
+    risen: [
+      'Fiquei morta um pouquinho. Tudo bem, a água não esfriou.',
+      'Me mandaram voltar. Falei: depois do cochilo. Pronto, vim.',
     ],
   },
 }

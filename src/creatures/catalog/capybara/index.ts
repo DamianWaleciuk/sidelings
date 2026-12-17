@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** Up to the chin in hot water. */
@@ -112,6 +113,7 @@ export default createCreature({
     { left: BATH_LATER, right: BATH_LATER, eyes: 'closed', ms: 1200 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 14,
   twitch: EARS_DOWN,
   sad: {

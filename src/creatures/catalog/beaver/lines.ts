@@ -12,6 +12,10 @@ export const LINES: Lines = {
       'Lovely grain on your desk leg. Just an observation.',
       "Kurwa, what a peaceful river! Come on, let's block it.",
       "There's a dam behind your monitor now. Don't ask.",
+      "Tapped your chair. Hollow. I wouldn't lean back.",
+      'I measured your desk. Fourteen bites long. Well, thirteen.',
+      'An inspector came about the dam. A carp. He only gaped.',
+      "There's a vine under your desk, with a plug on it. Spicy!",
     ],
     hungry: [
       'My teeth keep growing. Give them a job. /sidelings feed.',
@@ -20,6 +24,10 @@ export const LINES: Lines = {
       "A dry bowl. A beaver's bowl! Dry! /sidelings feed.",
       "One log and I'll stop any river you like. /sidelings feed.",
       'Found your toothpicks. Nice starter. /sidelings feed.',
+    ],
+    risen: [
+      'Good coffin, that. Dry, tight joints. I ate the lid.',
+      "Who buries a beaver in wood? That's a packed lunch!",
     ],
   },
   pl: {
@@ -33,6 +41,10 @@ export const LINES: Lines = {
       'Ładne słoje ma ta noga od biurka. Tak tylko mówię.',
       'Kurwa, jaka spokojna rzeka! Chodź, zatkamy ją.',
       'Za twoim monitorem stoi teraz tama. Nie pytaj.',
+      'Opukałem twoje krzesło. Głucho. Lepiej się nie opieraj.',
+      'Zmierzyłem biurko. Czternaście gryzów. No, już trzynaście.',
+      'Był odbiór tamy. Przysłali karpia. Milczał jak ryba.',
+      'Pod biurkiem rośnie liana z wtyczką. Jaka pikantna!',
     ],
     hungry: [
       'Zęby rosną, a gryźć nie ma czego. /sidelings feed.',
@@ -41,6 +53,10 @@ export const LINES: Lines = {
       'Sucho w misce. U bobra! Sucho! /sidelings feed.',
       'Za jedną kłodę zatkam ci Wisłę. /sidelings feed.',
       'Wykałaczki zjadłem. To była przystawka. /sidelings feed.',
+    ],
+    risen: [
+      'Porządna trumna, sucha, żadnych szpar. Wieko zjadłem.',
+      'Kto chowa bobra w drewnie? Przecież to prowiant na drogę!',
     ],
   },
   de: {
@@ -54,6 +70,10 @@ export const LINES: Lines = {
       'Schöne Maserung, dein Tischbein. Ich sag ja nur.',
       'Kurwa, so ein friedlicher Fluss! Komm, wir stauen ihn.',
       'Hinter deinem Monitor ist jetzt ein Damm. Frag nicht.',
+      'Deinen Stuhl abgeklopft. Hohl. Lehn dich lieber nicht an.',
+      'Schreibtisch vermessen. Vierzehn Bissen. Gut, dreizehn.',
+      'Bauabnahme am Damm. Der Prüfer war ein Karpfen. Sprachlos.',
+      'Unterm Tisch wächst eine Liane mit Stecker. Die kribbelt!',
     ],
     hungry: [
       'Die Zähne wachsen, und kein Holz da. /sidelings feed.',
@@ -62,6 +82,10 @@ export const LINES: Lines = {
       'Trockener Napf. Und das beim Biber! /sidelings feed.',
       'Für einen Stamm staue ich dir den Rhein. /sidelings feed.',
       'Zahnstocher gefunden. Gute Vorspeise. /sidelings feed.',
+    ],
+    risen: [
+      'Solider Sarg, sauber gezimmert. Der Deckel war köstlich.',
+      'Wer begräbt einen Biber in Holz? Das ist doch Proviant!',
     ],
   },
   es: {
@@ -75,6 +99,10 @@ export const LINES: Lines = {
       'Buena veta tiene la pata de tu mesa. Por decir algo.',
       '¡Kurwa, qué río tan tranquilo! Venga, a taponarlo.',
       'Hay una presa detrás de tu monitor. Tú, como si nada.',
+      'Di unos golpecitos a tu silla. Suena a hueco. Tú, derechito.',
+      'He medido tu mesa. Catorce mordiscos. Bueno, ya trece.',
+      'Vino el inspector de presas. Una carpa. Se quedó sin habla.',
+      'Bajo tu mesa crece una liana con enchufe. ¡Cómo pica!',
     ],
     hungry: [
       'Me crecen los dientes y no hay madera. /sidelings feed.',
@@ -83,6 +111,10 @@ export const LINES: Lines = {
       'Cuenco seco. ¡El de un castor! /sidelings feed.',
       'Por un tronco te tapo hasta el Ebro. /sidelings feed.',
       'Encontré tus palillos. Buen aperitivo. /sidelings feed.',
+    ],
+    risen: [
+      'Buen ataúd: seco y sin rendijas. La tapa me la comí.',
+      '¿Quién entierra a un castor entre tablas? ¡Eso es un bufé!',
     ],
   },
   fr: {
@@ -96,6 +128,10 @@ export const LINES: Lines = {
       'Joli bois, ton pied de bureau. Je dis ça, je dis rien.',
       'Kurwa, quelle rivière paisible ! Viens, on la bouche.',
       'Il y a un barrage derrière ton écran. Pas de questions.',
+      "J'ai tapoté ta chaise. Ça sonne creux. Évite le dossier.",
+      "J'ai mesuré ton bureau. Quatorze bouchées. Enfin, treize.",
+      "L'inspecteur du barrage est passé. Une carpe. Muette.",
+      'Sous ton bureau pousse une liane avec une prise. Ça pique !',
     ],
     hungry: [
       'Mes dents poussent et rien à ronger. /sidelings feed.',
@@ -105,6 +141,10 @@ export const LINES: Lines = {
       'Pour une bûche, je te bouche la Loire. /sidelings feed.',
       "Trouvé tes cure-dents. C'était l'apéro. /sidelings feed.",
     ],
+    risen: [
+      "Beau cercueil, sec, bien ajusté. J'ai mangé le couvercle.",
+      "Enterrer un castor dans du bois ? C'est un panier-repas !",
+    ],
   },
   ja: {
     hello: ['O kurwa、すげえキーボード！小さい丸太だらけだ！', '巣の中に人間がいるぞ！静かに、逃げちまう。', '朝四時から働いてる。廊下はもう池だ。'],
@@ -112,7 +152,16 @@ export const LINES: Lines = {
     error: ['水漏れだ！見ろ、このきれいな噴きっぷり！', '触るな！どこでチョロチョロいってるか聞く。', '泥の底まで割れてる。前の職人は誰だ？'],
     pet: ['O kurwa、そこだ、しっぽの付け根！', '歯に気をつけろ。樫の木も甘えに来て倒れた。', '遠慮なくわしわしやれ。毛に川が半分入ってる。'],
     sleep: ['一服だ。スコップにもたれて立ったまま寝る。職人だからな。', 'しっ。ちょっと寝る。どこかでポタッときたら、すぐ起きるぞ。'],
-    idle: ['工事が止まったな。川の思うつぼだぞ。', 'その机の脚、いい木目だな。いや、言っただけだ。', 'Kurwa、なんて穏やかな川だ！よし、せき止めよう。', 'モニターの裏にダムができた。何も聞くな。'],
+    idle: [
+      '工事が止まったな。川の思うつぼだぞ。',
+      'その机の脚、いい木目だな。いや、言っただけだ。',
+      'Kurwa、なんて穏やかな川だ！よし、せき止めよう。',
+      'モニターの裏にダムができた。何も聞くな。',
+      'その椅子、叩いてみた。中は空洞だ。もたれるなよ。',
+      '机を測った。十四かじり分だ。いや、今は十三だ。',
+      'ダムの検査に鯉が来た。口をパクパクさせて帰った。',
+      '机の下に、プラグのついたつるが生えてる。ピリッとうまい！',
+    ],
     hungry: [
       '歯が伸びる一方だ。仕事をくれ。/sidelings feed',
       '壁を一枚食った。風通しがいい。/sidelings feed',
@@ -120,6 +169,10 @@ export const LINES: Lines = {
       '皿が干上がった。ビーバーの皿が！/sidelings feed',
       '丸太一本で信濃川も止めてやる。/sidelings feed',
       'つまようじを食った。前菜だな。/sidelings feed',
+    ],
+    risen: [
+      'いい棺桶だった。乾いてて、すき間もない。ふたは食った。',
+      'ビーバーを木の墓に埋めるやつがあるか！弁当じゃねえか！',
     ],
   },
   pt: {
@@ -133,6 +186,10 @@ export const LINES: Lines = {
       'Bonito veio, o do pé da sua mesa. Só comentando.',
       'Kurwa, que rio sossegado! Bora tapar?',
       'Tem uma represa atrás do seu monitor. Nem pergunte.',
+      'Bati na sua cadeira. Tá oca. Melhor não encostar.',
+      'Medi sua mesa. Catorze mordidas. Quer dizer, treze.',
+      'Veio o fiscal ver a represa. Uma carpa. Ficou sem palavras.',
+      'Tem um cipó com tomada debaixo da mesa. Dá um choquinho!',
     ],
     hungry: [
       'Meus dentes crescem e cadê a lenha? /sidelings feed.',
@@ -141,6 +198,10 @@ export const LINES: Lines = {
       'Tigela seca. Logo a do castor! /sidelings feed.',
       'Por uma tora eu tapo até o Tietê. /sidelings feed.',
       'Achei seus palitos de dente. Boa entrada. /sidelings feed.',
+    ],
+    risen: [
+      'Caixão de primeira, sequinho, sem fresta. Comi a tampa.',
+      'Quem enterra castor em madeira? Isso aí é marmita!',
     ],
   },
 }

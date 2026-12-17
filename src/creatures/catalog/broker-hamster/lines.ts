@@ -13,6 +13,10 @@ export const LINES: Lines = {
       'I joined two crumbs with a line! The trend is the fridge!',
       'A bear told me to sell! He sleeps half the year!',
       'All of it in one nut! My adviser wept! For joy!',
+      'CHAIR +20%! Then you sat down! Crash of the century!',
+      'I flipped a peanut for advice! Then I ate the adviser!',
+      'SILENCE at an all-time high! I cheered, and it crashed!',
+      "DUST +4%! It's really settling in! NOBODY SNEEZE!",
     ],
     hungry: [
       'BOWL -100%! It can only go up! /sidelings feed!',
@@ -21,6 +25,10 @@ export const LINES: Lines = {
       "Buy low, eat high! I can't reach! /sidelings feed!",
       'Belly at rock bottom! Analysts say feed! /sidelings feed!',
       'HUNGER +200%! Only thing of mine going up! /sidelings feed!',
+    ],
+    risen: [
+      'ME -100%! Then +100%! So I broke even! What a trade!',
+      "Dead cat bounce? I'm a hamster! We go much higher!",
     ],
   },
   pl: {
@@ -34,6 +42,10 @@ export const LINES: Lines = {
       'Połączyłem dwa okruszki kreską! Trend idzie do lodówki!',
       'Niedźwiedź każe sprzedawać! Gość przesypia pół roku!',
       'Wszystko w jednym orzechu! Doradca płakał! Ze szczęścia!',
+      'KRZESŁO +20%! I nagle siadasz! Krach stulecia!',
+      'Rzuciłem orzeszkiem, kupić czy nie! I zjadłem eksperta!',
+      'CISZA na rekordowym szczycie! Krzyknąłem z radości i spadła!',
+      'KURZ +4%! Pięknie się odkłada! Tylko niech nikt nie kicha!',
     ],
     hungry: [
       'MISKA -100%! Teraz może już tylko rosnąć! /sidelings feed!',
@@ -42,6 +54,10 @@ export const LINES: Lines = {
       'Kupuj nisko, jedz wysoko! Nie sięgam! /sidelings feed!',
       'Brzuch notuje dno! Analitycy: karmić! /sidelings feed!',
       'GŁÓD +200%! Jedyne, co mi dziś rośnie! /sidelings feed!',
+    ],
+    risen: [
+      'JA -100%! Potem +100%! Czyli wyszedłem na zero! Sukces!',
+      'Odbicie zdechłego kota? Jestem chomikiem! Lecę wyżej!',
     ],
   },
   de: {
@@ -55,6 +71,10 @@ export const LINES: Lines = {
       'Zwei Krümel, eine Linie! Der Trend zeigt zum Kühlschrank!',
       'Ein Bär rät zum Verkauf! Der verschläft das halbe Jahr!',
       'Alles in einer Nuss! Mein Berater hat geweint! Vor Glück!',
+      'STUHL +20%! Dann setzt du dich! Crash des Jahrhunderts!',
+      'Eine Erdnuss geworfen! Sie riet zum Kauf! Experte verputzt!',
+      'STILLE auf Rekordhoch! Ich hab gejubelt! Jetzt ist sie weg!',
+      'STAUB +4%! Der legt einfach immer zu! Bitte KEINER niesen!',
     ],
     hungry: [
       'NAPF -100%! Das ist der Boden! Rein da! /sidelings feed!',
@@ -63,6 +83,10 @@ export const LINES: Lines = {
       'Tief kaufen, hoch essen! Zu hoch! Hilfe! /sidelings feed!',
       'Magen am Tiefpunkt! Analysten: füttern! /sidelings feed!',
       'HUNGER +200%! Sonst steigt heute nichts! /sidelings feed!',
+    ],
+    risen: [
+      'ICH -100%! Dann +100%! Macht plus minus null! Was ein Deal!',
+      'Totgesagte steigen länger! Den Sarg hab ich mit Gewinn weg!',
     ],
   },
   es: {
@@ -76,6 +100,10 @@ export const LINES: Lines = {
       '¡Uní dos migas con una raya! ¡La tendencia es la nevera!',
       '¡Un oso me dice que venda! ¡Si se pasa medio año durmiendo!',
       '¡Todo en una sola nuez! ¡Mi asesor lloró! ¡De alegría!',
+      '¡SILLA +20%! ¡Y vas y te sientas! ¡El desplome del siglo!',
+      '¡Lancé un cacahuete para decidir! ¡Y me comí al experto!',
+      '¡SILENCIO en máximos! ¡Grité de alegría y se hundió!',
+      '¡POLVO +4%! ¡Qué manera de acumular! ¡Que NADIE estornude!',
     ],
     hungry: [
       '¡CUENCO -100%! ¡Ya solo puede subir! /sidelings feed.',
@@ -84,6 +112,10 @@ export const LINES: Lines = {
       '¡Comprar bajo, comer alto! ¡No llego! /sidelings feed.',
       '¡Tripa en mínimos! ¡Analistas: alimentar! /sidelings feed.',
       '¡HAMBRE +200%! ¡Lo único que me sube hoy! /sidelings feed.',
+    ],
+    risen: [
+      '¡YO -100%! ¡Luego +100%! ¡Ni gano ni pierdo! ¡Qué jugada!',
+      '¿Rebote del gato muerto? ¡Soy un hámster! ¡Subo más alto!',
     ],
   },
   fr: {
@@ -97,6 +129,10 @@ export const LINES: Lines = {
       "J'ai relié deux miettes ! La tendance mène au frigo !",
       "Un ours me dit de vendre ! Il dort la moitié de l'année !",
       'Tout dans une seule noix ! Mon conseiller a pleuré de joie !',
+      "CHAISE +20% ! Et là, tu t'assois ! Le krach du siècle !",
+      "Une cacahuète à pile ou face ! Puis j'ai mangé l'expert !",
+      "SILENCE au plus haut ! J'ai crié de joie ! Tout a chuté !",
+      "POUSSIÈRE +4% ! Belle épargne ! Que PERSONNE n'éternue !",
     ],
     hungry: [
       'BOL -100% ! Ça ne peut que monter ! /sidelings feed !',
@@ -105,6 +141,10 @@ export const LINES: Lines = {
       'Acheter bas, manger haut ! Trop haut ! /sidelings feed !',
       'VENTRE au plus bas ! Consigne : nourrir ! /sidelings feed !',
       'FAIM +200% ! Ma seule hausse du jour ! /sidelings feed !',
+    ],
+    risen: [
+      'MOI -100% ! Puis +100% ! Opération blanche ! Quel génie !',
+      'Rebond du chat mort ? Je suis un hamster ! Moi, je grimpe !',
     ],
   },
   ja: {
@@ -118,6 +158,10 @@ export const LINES: Lines = {
       'パンくず二つを線で結んだ！行き先は冷蔵庫だ！',
       'クマが「売れ」だと！半年寝てるやつがだぞ！',
       '全財産をナッツ一粒に！顧問が泣いた！うれし泣き！',
+      '「椅子」+20%！そこへあなたが座った！世紀の大暴落！',
+      'ピーナッツを投げて占った！そのあと占い師を食べた！',
+      '「静けさ」が史上最高値！バンザイと叫んだら消えた！',
+      '「ほこり」+4%！こつこつ積み立て中！くしゃみ厳禁！',
     ],
     hungry: [
       'お皿-100%！あとは上がるだけ！/sidelings feed',
@@ -126,6 +170,10 @@ export const LINES: Lines = {
       '安値で買って高値で食う！高くて届かん！/sidelings feed',
       '腹が底値を更新！専門家の予想は「食わせろ」！/sidelings feed',
       '「空腹」+200%！今日上がってるのはこれだけ！/sidelings feed',
+    ],
+    risen: [
+      '「自分」-100%！そのあと+100%！差し引きゼロ！大勝利！',
+      '底を打ったと思ったら墓の底！さあ、ここから反発だ！',
     ],
   },
   pt: {
@@ -139,6 +187,10 @@ export const LINES: Lines = {
       'Liguei duas migalhas! A tendência aponta pra geladeira!',
       'Um urso mandou vender! Logo ele, que dorme meio ano!',
       'Tudo numa noz só! Meu consultor chorou! De alegria!',
+      'CADEIRA +20%! Aí você sentou! O tombo do século!',
+      'Joguei um amendoim pra decidir! Depois comi o especialista!',
+      'SILÊNCIO na máxima histórica! Gritei de alegria e despencou!',
+      'POEIRA +4%! Isso é que é acumular! NINGUÉM ESPIRRA!',
     ],
     hungry: [
       'TIGELA -100%! Daqui só pode subir! /sidelings feed!',
@@ -147,6 +199,10 @@ export const LINES: Lines = {
       'Compre na baixa, coma no alto! Não alcanço! /sidelings feed!',
       'Barriga no fundo do poço! Analistas: comer! /sidelings feed!',
       'FOME +200%! Só ela sobe aqui hoje! /sidelings feed!',
+    ],
+    risen: [
+      'EU -100%! Depois +100%! Saí no zero a zero! Que negócio!',
+      'Repique do gato morto? Eu sou hamster! Subo muito mais!',
     ],
   },
 }

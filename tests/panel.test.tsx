@@ -109,7 +109,7 @@ test('a bubble is escaped and left out where the track is too narrow', () => {
 
 test('in VS Code the pet strolls above the prompt, with buttons beside it', async ($, on) => {
   const clock = mock.clock(on)
-  mock.store(on)
+  mock.store(on, { pets: { rabbit: 1 } })
   const opened: string[] = []
   on('ui.open', (_, e) => {
     opened.push(e.id)
@@ -134,9 +134,13 @@ test('in VS Code the pet strolls above the prompt, with buttons beside it', asyn
   await clock.advance(11_000 - REDRAW_MS)
   const place = stepAtTime(walk, 11_000).x ?? 0
   expect(place).toBeLessThan(HOME)
-  // Petted, it says something nice first and begs the next time.
   await ui.press({ key: 'pet-0', link: { href: 'https://pet.invalid' } })
-  await ui.press({ key: 'pet-0', link: { href: 'https://pet.invalid' } })
+  // Its joy, with the burst, is in `burst.test.tsx`.
+  expect(await source()).toContain(`transform:translate(${place}px)`)
+  // Greeting the person, it says something nice first and begs the next time.
+  const greet = () => $.command.run({ command: 'sidelings', args: 'pets rabbit', origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } })
+  await greet()
+  await greet()
   expect(await source()).toBe(standing('happy', place))
   await clock.advance(5_000)
   expect(await source()).toBe(standing('idle', place))

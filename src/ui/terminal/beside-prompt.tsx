@@ -12,8 +12,7 @@ import { ARROW_COLUMNS, ARROW_REACH, CELL, FLOOR_LINE, FLOOR_REACH, PET_MARGIN, 
 import { COLOURS } from '../styles/theme'
 import type { BubbleProps } from './Bubble'
 import { fitBetween } from './cuts'
-import type { PetProps } from './Pet'
-import { drawLamp, drawStandingPet, sizeOf, widthOf } from './standing-pet'
+import { drawLamp, drawPet, drawStandingPet, sizeOf, widthOf } from './standing-pet'
 
 export type BesideProps = {
   pet: Creature
@@ -109,11 +108,12 @@ export function placeBubble({ pet, bubble, floatColumns, floatRows, windowRows, 
  * taller than the prompt is cut.
  */
 export function drawOnFloor(elements: Elements['terminal'], props: OnFloorProps): RenderElement {
-  const { pet, act, floatColumns, floatRows, bowl, words, footerRows, margin } = props
+  const { pet, act, floatColumns, floatRows, windowRows, bowl, words, footerRows, margin } = props
   const { Box, Text, Client } = elements
   const { columns, rows } = sizeOf(pet)
-  const playing: PetProps = { creature: pet.id, mood: act.mood, id: act.id }
   const feet = footerRows + ROWS.floor
+  // Not anchored above what is stacked on the prompt, the pet reaches over it, and so does what is over the pet.
+  const rowsOver = reachOf(floatRows, windowRows) + ROWS.box + footerRows - feet - rows
 
   const cellColumns = margin.left + columns + margin.right
   const placed = placeBubble(props)
@@ -130,9 +130,9 @@ export function drawOnFloor(elements: Elements['terminal'], props: OnFloorProps)
         <Text color={COLOURS.floor}>{FLOOR_LINE.repeat(cellColumns + FLOOR_REACH)}</Text>
       </Box>
       <Box {...standingStyles.onFloor} bottom={feet} left={margin.left}>
-        <Client key="pet" module="./Pet.tsx" props={playing} width={columns} height={rows} />
+        {drawPet(elements, props, rowsOver)}
       </Box>
-      {drawLamp(elements, act, { columns, left: margin.left, bottom: feet + rows, rows: floatRows + ROWS.box + footerRows - feet - rows })}
+      {drawLamp(elements, act, { columns, left: margin.left, bottom: feet + rows, rows: rowsOver })}
       {placed && (
         <Box {...placed.place}>
           <Client key="bubble" module="./Bubble.tsx" props={placed.speech} width={widthOf(placed.speech)} />

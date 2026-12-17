@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** The near side of a head turned away: the snout has gone round to it. */
@@ -95,6 +96,7 @@ export default createCreature({
     { eyes: 'closed', ms: 160 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 17,
   // Its ears hang, and so does its chin.
   sad: {

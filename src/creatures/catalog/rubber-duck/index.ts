@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** Pressed flat by an unseen hand, with the squeak it makes. */
@@ -110,6 +111,7 @@ export default createCreature({
     { eyes: 'smiling', ms: 900 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 11,
   twitch: { 7: 'O.O.......', 8: 'OOO.N..NNN' },
   sad: DROOPING,

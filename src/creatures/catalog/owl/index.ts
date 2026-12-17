@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** The ear tuft lies flat, out to the side. */
@@ -87,6 +88,7 @@ export default createCreature({
     { left: TUFT_UP, right: TUFT_UP, ms: 600 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 14,
   twitch: TUFT_DOWN,
   sad: DROOPING,

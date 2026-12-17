@@ -12,6 +12,10 @@ export const LINES: Lines = {
       'The cursor blinked. It was the liveliest of us.',
       'I found a comment: "just for now". It outlived us all.',
       'Somebody left a cup of tea here in 2019. We grew close.',
+      'I rattled my chains a little. Somebody turned the music up.',
+      'I had tried on your jacket. It looked better empty.',
+      'I told the fern my life story. It had wilted by chapter two.',
+      'I walked through that wall all morning. The door was hurt.',
     ],
     hungry: [
       'Somebody once typed /sidelings feed. What a night it was.',
@@ -21,6 +25,7 @@ export const LINES: Lines = {
       'I dined by candle. Then I dined on it. /sidelings feed.',
       'I starved to death once. It was dull. /sidelings feed.',
     ],
+    risen: ['I died again. It went quicker, now that I knew the way.', 'I had been dead already. This was mostly paperwork.'],
   },
   pl: {
     hello: ['{Wróciłeś|Wróciłaś|Wróciło tu życie}. Nie do mnie, ale miło było popatrzeć.', 'Znałem to stukanie. Zawsze zaczynało się od literówki.', 'Byłem w zestawie z repozytorium. Nikt nie czytał umowy.'],
@@ -33,6 +38,10 @@ export const LINES: Lines = {
       'Kursor mrugał. Był z nas wszystkich najżywszy.',
       'Był tu komentarz „tymczasowo”. Przeżył nas wszystkich.',
       'Ktoś zostawił tu herbatę w 2019. Zdążyliśmy się zżyć.',
+      'Pobrzękałem trochę łańcuchem. Ktoś podgłośnił muzykę.',
+      'Przymierzyłem twoją kurtkę. Lepiej leżała pusta.',
+      'Opowiedziałem fikusowi swoje życie. Zwiądł przy przedszkolu.',
+      'Cały ranek chodziłem przez ścianę. Drzwiom było przykro.',
     ],
     hungry: [
       'Ktoś kiedyś wpisał /sidelings feed. To był wieczór!',
@@ -42,6 +51,7 @@ export const LINES: Lines = {
       'Jadłem przy świecy. Świeca była niezła. /sidelings feed.',
       'Raz już umarłem z głodu. Dłużyło się. /sidelings feed.',
     ],
+    risen: ['Umarłem drugi raz. Za pierwszym miałem większą tremę.', 'Wróciłem po prześcieradło. Zdążyło wyschnąć.'],
   },
   de: {
     hello: ['Du kamst zurück. Nicht zu mir, aber es war schön anzusehen.', 'Dieses Tippen kannte ich. Zuerst kam immer ein Vertipper.', 'Ich war im Repo inbegriffen. Stand im Kleingedruckten.'],
@@ -54,6 +64,10 @@ export const LINES: Lines = {
       'Der Cursor blinkte. Er war der Lebendigste von uns.',
       'Da stand „nur vorläufig“. Es hat uns alle überlebt.',
       'Seit 2019 stand hier ein Tee. Wir waren schon per Du.',
+      'Ich rasselte mit den Ketten. Jemand drehte die Musik lauter.',
+      'Ich hatte deine Jacke anprobiert. Leer saß sie besser.',
+      'Ich erzählte dem Ficus mein Leben. Bei Kapitel 2 welkte er.',
+      'Ich ging ständig durch die Wand. Die Tür war gekränkt.',
     ],
     hungry: [
       'Einst tippte jemand /sidelings feed. War das ein Abend!',
@@ -63,6 +77,7 @@ export const LINES: Lines = {
       'Ich aß bei Kerzenlicht. Dann nur Kerze. /sidelings feed.',
       'Verhungert war ich schon mal. Zog sich. /sidelings feed.',
     ],
+    risen: ['Ich starb noch einmal. Beim ersten Mal kam mehr Besuch.', 'Ich war ja schon tot. Es war eher eine Formsache.'],
   },
   es: {
     hello: ['Volviste. No fue por mí, pero dio gusto verlo.', 'Yo conocía ese tecleo. Siempre empezaba con una errata.', 'Yo venía con el repositorio. Lo ponía en la letra pequeña.'],
@@ -75,6 +90,10 @@ export const LINES: Lines = {
       'El cursor parpadeaba. Era el más vivo de la sala.',
       'Un comentario decía «provisional». Vivió más que nadie.',
       'Hubo un becario aquí. Dejó una taza y un if enorme.',
+      'Arrastré un poco las cadenas. Alguien subió la música.',
+      'Me probé tu chaqueta. Vacía quedaba mejor.',
+      'Le conté mi vida al ficus. Se secó en el segundo capítulo.',
+      'Pasé la mañana cruzando la pared. La puerta se ofendió.',
     ],
     hungry: [
       'Una vez escribieron /sidelings feed. ¡Qué noche aquella!',
@@ -84,6 +103,7 @@ export const LINES: Lines = {
       'Cené con velas. Con dos, y sin pan. /sidelings feed.',
       'Ya morí de hambre una vez. Qué largo. /sidelings feed.',
     ],
+    risen: ['Morí otra vez. La primera me puse más nervioso.', 'Volví a por la sábana. Ya estaba casi seca.'],
   },
   fr: {
     hello: ["{Tu étais revenu|Tu étais revenue|Tu étais là}. Pas pour moi, mais c'était beau à voir.", 'Je connaissais ta frappe. La coquille venait en premier.', "J'étais fourni avec le dépôt. C'était dans le contrat."],
@@ -96,6 +116,10 @@ export const LINES: Lines = {
       "Le curseur clignotait. C'était le plus vivant de nous.",
       'Un commentaire disait « provisoire ». Il nous a survécu.',
       "Ici, on prenait le café. C'était avant l'open space.",
+      "J'ai agité mes chaînes. Quelqu'un a monté le son.",
+      "J'avais essayé ta veste. Vide, elle tombait mieux.",
+      "J'ai raconté ma vie au ficus. Il a fané au chapitre deux.",
+      "J'ai traversé ce mur toute la matinée. La porte boudait.",
     ],
     hungry: [
       'Un jour, on a tapé /sidelings feed. Quelle soirée !',
@@ -105,6 +129,7 @@ export const LINES: Lines = {
       "Dîner aux chandelles : j'en ai pris deux. /sidelings feed.",
       "La faim m'a déjà tué. C'était long. /sidelings feed.",
     ],
+    risen: ['Je suis mort une deuxième fois. On y prenait goût.', "J'étais déjà mort. Ce ne fut qu'une formalité."],
   },
   ja: {
     hello: ['この部屋に生気が戻った。わたしには戻らなかったが。', 'その打ち方、覚えていた。いつも誤字から始まった。', 'このリポジトリは事故物件だった。告知義務はあった。'],
@@ -117,6 +142,10 @@ export const LINES: Lines = {
       'カーソルが点滅していた。この部屋で一番元気だった。',
       '「とりあえず」と書いてあった。全員より長生きした。',
       '2019年からお茶が置いてあった。もう親友だった。',
+      '鎖を少し鳴らしてみた。音楽の音量が上がった。',
+      '上着を借りて着てみた。空のほうが似合っていた。',
+      '観葉植物に身の上話をした。第二章で枯れた。',
+      '朝から壁を通り抜けていた。ドアがすねていた。',
     ],
     hungry: [
       '昔、誰かが /sidelings feed と打った。いい夜だった。',
@@ -126,6 +155,7 @@ export const LINES: Lines = {
       '夕食はろうそくの灯で。主菜もそれだった。/sidelings feed',
       '餓死なら前にした。退屈だった。/sidelings feed',
     ],
+    risen: ['また死んだ。二度目は、道に迷わなかった。', '戻ってきた。干してあったシーツは、よく乾いていた。'],
   },
   pt: {
     hello: ['Você voltou. Não por mim, mas foi bonito de ver.', 'Eu conhecia essa digitação. Sempre abria com um erro.', 'Eu vim junto com o repositório. Estava no contrato.'],
@@ -138,6 +168,10 @@ export const LINES: Lines = {
       'O cursor piscava. Era o mais vivo de nós.',
       'Achei um comentário: "provisório". Enterrou todo mundo.',
       'Teve bolo de despedida aqui. Eu guardei a velinha.',
+      'Arrastei um pouco as correntes. Alguém aumentou a música.',
+      'Experimentei sua jaqueta. Vazia, ela caía melhor.',
+      'Contei minha vida para a orquídea. Murchou no capítulo dois.',
+      'Passei a manhã atravessando a parede. A porta ficou sentida.',
     ],
     hungry: [
       'Um dia digitaram /sidelings feed. Que noite foi aquela!',
@@ -147,5 +181,6 @@ export const LINES: Lines = {
       'Jantei à luz de vela. A sobremesa foi ela. /sidelings feed.',
       'Já morri de fome uma vez. Achei parado. /sidelings feed.',
     ],
+    risen: ['Morri de novo. Da primeira vez veio mais gente.', 'Eu já estava morto. Foi só renovar o cadastro.'],
   },
 }

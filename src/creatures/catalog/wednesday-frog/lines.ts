@@ -13,6 +13,10 @@ export const LINES: Lines = {
       'A week is six days of queueing for a Wednesday.',
       'Hear ye! Nothing is happening! ...I shall keep you posted.',
       'Census of the pond: one frog, six flies. Five.',
+      'Weather for the pond: wet! Below the surface: also wet.',
+      'Lost and found! One boot, handed in. It is occupied.',
+      'I unveil my own statue! It is a stone. It has my eyes.',
+      'And now, the pond orchestra! ...The cricket is off sick.',
     ],
     hungry: [
       'Wanted: one fly, alive or crunchy. /sidelings feed!',
@@ -22,6 +26,7 @@ export const LINES: Lines = {
       'I asked the flies to dinner. "As what?" /sidelings feed!',
       'A state of hunger! Until further notice! /sidelings feed!',
     ],
+    risen: ['Correction! The late mayor was only late!', 'The mourning is cancelled! Flies, put that cake away.'],
   },
   pl: {
     hello: ['Przemawia sołtys tego liścia! Frekwencja: jedna żaba.', 'Obwieszcza się, że klawiatura jest czynna do odwołania.', 'Muchy, baczność! Mamy gościa. Zjem was później.'],
@@ -34,6 +39,10 @@ export const LINES: Lines = {
       'Tydzień to sześć dni stania w kolejce po środę.',
       'Minuta ciszy! ...Za co, ustalimy w trakcie.',
       'Spis powszechny stawu: jedna żaba, sześć much. Pięć.',
+      'Pogoda dla stawu: mokro! Pod wodą: również mokro.',
+      'Biuro rzeczy znalezionych! Jest but. But jest zajęty.',
+      'Odsłaniam własny pomnik! To kamień. Ale oczy ma moje.',
+      'A teraz orkiestra stawu! ...Świerszcz przysłał zwolnienie.',
     ],
     hungry: [
       'Poszukiwana mucha, żywa lub chrupiąca. /sidelings feed!',
@@ -43,6 +52,7 @@ export const LINES: Lines = {
       'Proszę muchy na obiad. Pytają, jako kto. /sidelings feed!',
       'Ogłaszam stan głodu! Do odwołania! /sidelings feed!',
     ],
+    risen: ['Sprostowanie! Sołtys żyje! Wieniec zatrzymuję.', 'Żałoba odwołana! Muchy, proszę odstawić tort.'],
   },
   de: {
     hello: ['Es spricht der Bürgermeister vom Seerosenblatt! Ich.', 'Hiermit erkläre ich die Tastatur für eröffnet!', 'Fliegen, stillgestanden! Wir haben Besuch. Essen später.'],
@@ -55,6 +65,10 @@ export const LINES: Lines = {
       'Eine Woche, das sind sechs Tage Anstehen für Mittwoch.',
       'Eine Schweigeminute! ...Wofür, klären wir währenddessen.',
       'Volkszählung im Teich: ein Frosch, sechs Fliegen. Fünf.',
+      'Das Teichwetter: nass! Unter Wasser: ebenfalls nass.',
+      'Fundbüro! Abgegeben wurde ein Stiefel. Er ist bewohnt.',
+      'Ich enthülle mein Denkmal! Ein Stein. Aber meine Augen.',
+      'Es spielt das Teichorchester! ...Die Grille ist krank.',
     ],
     hungry: [
       'Gesucht: Fliege, lebend oder knusprig. /sidelings feed!',
@@ -64,6 +78,7 @@ export const LINES: Lines = {
       'Fliegen zum Essen geladen. „Als was?“ /sidelings feed!',
       'Hungernotstand! Gilt bis auf Weiteres! /sidelings feed!',
     ],
+    risen: ['Berichtigung! Der Bürgermeister lebt! Den Kranz behält er.', 'Die Trauerfeier fällt aus! Fliegen, stellt den Sekt weg.'],
   },
   es: {
     hello: ['¡Habla la alcaldesa de este nenúfar! Votó una rana.', '¡Queda inaugurado el teclado! Que alguien corte la cinta.', '¡Moscas, firmes! Tenemos visita. Ya comeré luego.'],
@@ -76,6 +91,10 @@ export const LINES: Lines = {
       'Una semana son seis días de cola para un miércoles.',
       '¡Un minuto de silencio! ...El motivo, sobre la marcha.',
       'Censo de la charca: una rana y seis moscas. Cinco.',
+      '¡El tiempo en la charca: mojado! Bajo el agua, también.',
+      '¡Objetos perdidos! Hay una bota. Dentro vive alguien.',
+      '¡Descubro mi propia estatua! Es una piedra. Tiene mis ojos.',
+      '¡Y ahora, la orquesta! ...El grillo está de baja.',
     ],
     hungry: [
       'Se busca mosca, viva o crujiente. /sidelings feed.',
@@ -85,6 +104,7 @@ export const LINES: Lines = {
       'Cena con moscas. «¿De invitadas?» No. /sidelings feed.',
       '¡Estado de hambre! ¡Hasta nuevo aviso! /sidelings feed.',
     ],
+    risen: ['¡Fe de erratas! ¡La alcaldesa vive! La corona me la quedo.', '¡Se suspende el luto! Moscas, guarden esa tarta.'],
   },
   fr: {
     hello: ['Oyez ! Ici la maire du nénuphar ! Une voix : la mienne.', "Je déclare ce clavier ouvert ! Qu'on coupe le ruban !", 'Mouches, garde à vous ! De la visite. Je dînerai après.'],
@@ -97,6 +117,10 @@ export const LINES: Lines = {
       "Une semaine, c'est six jours de queue pour un mercredi.",
       'Une minute de silence ! ... Pour quoi, on verra en route.',
       'Recensement : une grenouille, six mouches. Cinq.',
+      'Météo de la mare : humide ! Sous la surface : pareil.',
+      "Objets trouvés ! Une botte. Il y a quelqu'un dedans.",
+      "J'inaugure ma statue ! C'est un caillou. Il a mes yeux.",
+      "Place à l'orchestre ! ... Le grillon est en arrêt maladie.",
     ],
     hungry: [
       'On recherche mouche, vive ou croquante. /sidelings feed !',
@@ -106,6 +130,7 @@ export const LINES: Lines = {
       'Mouches invitées à dîner. « En entrée ? » /sidelings feed !',
       "Faim décrétée ! Jusqu'à nouvel ordre ! /sidelings feed !",
     ],
+    risen: ['Rectificatif ! La maire est en vie ! Je garde la couronne.', 'Le deuil est annulé ! Mouches, rangez-moi ce gâteau.'],
   },
   ja: {
     hello: ['この葉の村長より一言！なお、有権者は一匹。', 'キーボードの開場を宣言する！押さないで！', 'ハエ一同、気をつけ！客人だ。食事は後にする。'],
@@ -118,6 +143,10 @@ export const LINES: Lines = {
       '一週間とは、水曜を待つ六日分の行列である。',
       '一分間の黙とう！…何のためかは、やりながら決める。',
       '池の国勢調査。カエル一匹、ハエ六匹。…五匹。',
+      '池の天気！水の上、湿っておる。水の中も、湿っておる。',
+      '落とし物！長靴が片方。なお、中には住人がおる。',
+      'わが銅像の除幕である！ただの石だが、目元は似ておる。',
+      '続いて池の楽団！えー、コオロギは病欠とのこと。',
     ],
     hungry: [
       '尋ねバエ。生きたまま、またはカリカリ。/sidelings feed',
@@ -127,6 +156,7 @@ export const LINES: Lines = {
       'ハエを夕食に招いた。「何の役で？」/sidelings feed',
       '腹ぺこ非常事態を宣言する！解除は未定！/sidelings feed',
     ],
+    risen: ['訂正！村長は健在である！なお、花輪は返さぬ。', '喪は取りやめ！ハエ一同、その祝い酒をしまうように。'],
   },
   pt: {
     hello: ['Aqui fala o prefeito desta folha! Eleito com um voto.', 'Declaro aberto este teclado! Alguém corta a fita!', 'Moscas, sentido! Temos visita. Eu almoço depois.'],
@@ -139,6 +169,10 @@ export const LINES: Lines = {
       'Uma semana são seis dias de fila para uma quarta.',
       'Um minuto de silêncio! ...O motivo a gente vê depois.',
       'Censo da lagoa: um sapo, seis moscas. Cinco.',
+      "Tempo na lagoa: molhado! Debaixo d'água: idem.",
+      'Achados e perdidos! Uma bota. Já tem gente morando.',
+      'Inauguro a minha estátua! É uma pedra. Tem os meus olhos.',
+      'E agora, a orquestra! ...O grilo mandou atestado.',
     ],
     hungry: [
       'Procura-se mosca, viva ou crocante. /sidelings feed!',
@@ -148,5 +182,6 @@ export const LINES: Lines = {
       'Chamei as moscas pra jantar. "Como o quê?" /sidelings feed!',
       'Decreto estado de fome! Até segunda ordem! /sidelings feed!',
     ],
+    risen: ['Errata! O prefeito está vivo! A coroa de flores é minha.', 'Luto cancelado! Moscas, podem guardar esse bolo.'],
   },
 }

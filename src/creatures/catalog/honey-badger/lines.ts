@@ -13,6 +13,10 @@ export const LINES: Lines = {
       'A buffalo stared at me. He has apologised.',
       'You stopped moving. The vultures are asking.',
       'Sat on a cactus. The cactus complained.',
+      'Swam the river. The crocodiles got out.',
+      'Fell into quicksand. Slow. Had a nap.',
+      'An eagle took me. It brought me back.',
+      'Ate a chilli. The chilli cried.',
     ],
     hungry: [
       'Ate the bowl. There was nothing in it. /sidelings feed.',
@@ -22,6 +26,7 @@ export const LINES: Lines = {
       'Expected honey. Got wasps. Spicy. /sidelings feed.',
       'The lion wants his dinner. I burped. /sidelings feed.',
     ],
+    risen: ['Was dead. Too quiet. Came back.', 'Met Death. He limps now.'],
   },
   pl: {
     hello: ['Drzwi się zacięły. Nie ma już drzwi.', 'Siadaj. Nie tu. Tu siedzi skorpion.', 'Dzień dobry. Lew się wyprowadził.'],
@@ -34,6 +39,10 @@ export const LINES: Lines = {
       'Bawół się na mnie gapił. Już przeprosił.',
       'Siedzisz bez ruchu. Sępy pytały, czy już.',
       'Usiadłem na kaktusie. Kaktus ma żal.',
+      'Przepłynąłem rzekę. Krokodyle wyszły na brzeg.',
+      'Wpadłem w ruchome piaski. Wolno szło. Zasnąłem.',
+      'Porwał mnie orzeł. Potem odniósł.',
+      'Zjadłem ostrą papryczkę. Popłakała się.',
     ],
     hungry: [
       'Zjadłem miskę. Nic w niej nie było. /sidelings feed.',
@@ -43,6 +52,7 @@ export const LINES: Lines = {
       'Miał być miód. Były osy. Ostre. /sidelings feed.',
       'Lew szuka swojego obiadu. Odbiło mi się. /sidelings feed.',
     ],
+    risen: ['Byłem martwy. Nudy. Wróciłem.', 'Spotkałem Śmierć. Teraz kuleje.'],
   },
   de: {
     hello: ['Die Tür klemmte. Jetzt ist da keine Tür.', 'Setz dich. Nicht da. Skorpion.', 'Morgen. Der Löwe ist ausgezogen.'],
@@ -55,6 +65,10 @@ export const LINES: Lines = {
       'Ein Büffel hat gestarrt. Jetzt grüßt er.',
       'Du sitzt reglos. Die Geier fragen schon.',
       'Saß auf einem Kaktus. Er jammert noch.',
+      'Fluss durchschwommen. Die Krokodile gingen raus.',
+      'Im Treibsand versunken. Dauerte. Bin eingenickt.',
+      'Ein Adler nahm mich mit. Er brachte mich zurück.',
+      'Chili gegessen. Die Chili hat geweint.',
     ],
     hungry: [
       'Napf gegessen. War nichts drin. /sidelings feed.',
@@ -64,6 +78,7 @@ export const LINES: Lines = {
       'Honig erwartet. Wespen bekommen. Scharf. /sidelings feed.',
       'Der Löwe sucht sein Essen. Ich rülpse. /sidelings feed.',
     ],
+    risen: ['War tot. Zu ruhig da. Bin zurück.', 'Den Tod getroffen. Er hinkt jetzt.'],
   },
   es: {
     hello: ['La puerta no abría. Ya no hay puerta.', 'Siéntate. Ahí no. Escorpión.', 'Buenas. El león se ha mudado.'],
@@ -76,6 +91,10 @@ export const LINES: Lines = {
       'Un búfalo me miró mal. Ya pidió perdón.',
       'No te mueves. Los buitres ya preguntan.',
       'Me senté en un cactus. El cactus se queja.',
+      'Crucé el río a nado. Los cocodrilos se salieron.',
+      'Caí en arenas movedizas. Lentas. Eché una siesta.',
+      'Un águila me llevó. Me trajo de vuelta.',
+      'Me comí una guindilla. Lloró ella.',
     ],
     hungry: [
       'Me comí el cuenco. Estaba vacío. /sidelings feed.',
@@ -85,6 +104,7 @@ export const LINES: Lines = {
       'Quería miel. Eran avispas. Pican bien. /sidelings feed.',
       'El león busca su cena. Yo eructo. /sidelings feed.',
     ],
+    risen: ['Estuve muerto. Mucho silencio. Volví.', 'Me crucé con la Muerte. Ahora cojea.'],
   },
   fr: {
     hello: ["La porte coinçait. Il n'y a plus de porte.", 'Assieds-toi. Pas là. Scorpion.', 'Salut. Le lion a déménagé.'],
@@ -97,6 +117,10 @@ export const LINES: Lines = {
       "Un buffle m'a fixé. Il s'est excusé.",
       'Tu ne bouges plus. Les vautours se renseignent.',
       'Assis sur un cactus. Il boude.',
+      "J'ai traversé le fleuve. Les crocodiles sont sortis.",
+      "Tombé dans des sables mouvants. Lent. J'ai dormi.",
+      "Un aigle m'a emporté. Il m'a rapporté.",
+      "J'ai mangé un piment. Il a pleuré.",
     ],
     hungry: [
       "J'ai mangé le bol. Rien dedans. /sidelings feed.",
@@ -106,6 +130,7 @@ export const LINES: Lines = {
       'Miel prévu. Guêpes servies. Bien relevé. /sidelings feed.',
       'Le lion cherche son dîner. Je rote. /sidelings feed.',
     ],
+    risen: ["J'étais mort. Trop calme. Je suis revenu.", "J'ai croisé la Mort. Elle boite."],
   },
   ja: {
     hello: ['ドアが開かなかった。もうドアはない。', '座れ。そこはだめだ。サソリがいる。', 'おう。ライオンなら引っ越した。'],
@@ -118,6 +143,10 @@ export const LINES: Lines = {
       '水牛ににらまれた。今は敬語で来る。',
       '動かないな。ハゲワシが「もういいか」と聞いている。',
       'サボテンに座った。サボテンが泣いた。',
+      '川を泳いだ。ワニが全員、岸に上がった。',
+      '流砂にはまった。遅い。途中で寝た。',
+      'ワシにさらわれた。すぐ返された。',
+      '唐辛子を食べた。汗をかいたのは唐辛子だ。',
     ],
     hungry: [
       '皿を食べた。中身はなかった。/sidelings feed',
@@ -127,6 +156,7 @@ export const LINES: Lines = {
       '蜜のはずがハチだった。辛口。/sidelings feed',
       'ライオンが夕飯を探している。げっぷ。/sidelings feed',
     ],
+    risen: ['死んでいた。静かすぎた。戻った。', '死神に会った。今は足を引きずっている。'],
   },
   pt: {
     hello: ['A porta emperrou. Não tem mais porta.', 'Senta. Aí não. Escorpião.', 'Oi. O leão se mudou.'],
@@ -139,6 +169,10 @@ export const LINES: Lines = {
       'Um búfalo me encarou. Já pediu desculpa.',
       'Você não se mexe. Os urubus perguntaram se já pode.',
       'Sentei num cacto. O cacto reclamou.',
+      'Atravessei o rio. Os jacarés saíram da água.',
+      'Caí na areia movediça. Lenta. Cochilei.',
+      'Um gavião me levou. Trouxe de volta.',
+      'Comi uma pimenta. Ela chorou.',
     ],
     hungry: [
       'Comi a tigela. Não tinha nada dentro. /sidelings feed.',
@@ -148,5 +182,6 @@ export const LINES: Lines = {
       'Era pra ser mel. Era marimbondo. Ardido. /sidelings feed.',
       'O leão procura a janta dele. Arrotei. /sidelings feed.',
     ],
+    risen: ['Eu estava morto. Parado demais. Voltei.', 'Encontrei a Morte. Agora ela manca.'],
   },
 }

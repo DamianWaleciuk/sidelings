@@ -12,6 +12,10 @@ export const LINES: Lines = {
       'Who blinks first, given that my eyes are painted on?',
       "Has 'in a minute' been and gone yet?",
       'Is this still thinking, or is it only looking by now?',
+      'Did that tap stop dripping, or did we stop listening?',
+      'What was the final count on those ceiling stains?',
+      'What did you sit down to do, originally?',
+      'Which of your feet fell asleep first?',
     ],
     hungry: [
       "Guess who hasn't eaten today and knows /sidelings feed?",
@@ -21,6 +25,7 @@ export const LINES: Lines = {
       'How hungry must I get before you type /sidelings feed?',
       'Has that bread over there heard of /sidelings feed?',
     ],
+    risen: ['Is it still drowning if I come back up every time?', 'And what was that last click supposed to do?'],
   },
   pl: {
     hello: ['Od czego zaczynamy: od kodu czy od prawdy?', 'W środku mam samo powietrze, więc opowiesz mi wszystko?', 'To co dzisiaj udajemy, że rozumiemy?'],
@@ -33,6 +38,10 @@ export const LINES: Lines = {
       'Kto pierwszy mrugnie, skoro ja mam oczy namalowane?',
       'Czy „zaraz” już minęło?',
       'To jest jeszcze myślenie czy już tylko patrzenie?',
+      'Ten kran przestał kapać czy już go tylko nie słychać?',
+      'To ile w końcu wyszło tych plam na suficie?',
+      'Pamiętasz jeszcze, po co było to siadanie do biurka?',
+      'Która noga zdrętwiała pierwsza, lewa czy prawa?',
     ],
     hungry: [
       'Zgadniesz, kto dziś nic nie jadł i zna /sidelings feed?',
@@ -42,6 +51,7 @@ export const LINES: Lines = {
       'Ile jeszcze mam być głodna, zanim padnie /sidelings feed?',
       'Czy ten chleb na blacie słyszał o /sidelings feed?',
     ],
+    risen: ['Czy to jeszcze utonięcie, skoro za każdym razem wypływam?', 'A co właściwie miało się stać po tym ostatnim kliknięciu?'],
   },
   de: {
     hello: ['Fangen wir mit dem Code an oder mit der Wahrheit?', 'Innen bin ich nur Luft, erzählst du mir trotzdem alles?', 'Was tun wir heute so, als hätten wir es verstanden?'],
@@ -54,6 +64,10 @@ export const LINES: Lines = {
       'Wer blinzelt zuerst, wo meine Augen doch aufgemalt sind?',
       'Ist „gleich“ eigentlich schon vorbei?',
       'Ist das noch Nachdenken oder schon bloß Hinschauen?',
+      'Tropft der Hahn nicht mehr, oder hören wir nur weg?',
+      'Auf wie viele Flecken an der Decke kommst du jetzt?',
+      'Was wolltest du noch mal, als du dich hingesetzt hast?',
+      'Welcher Fuß ist zuerst eingeschlafen?',
     ],
     hungry: [
       'Rätst du, wer Hunger hat und /sidelings feed kennt?',
@@ -63,6 +77,7 @@ export const LINES: Lines = {
       'Wie lange hungere ich noch, bis /sidelings feed fällt?',
       'Ob das Brot da drüben schon von /sidelings feed weiß?',
     ],
+    risen: ['Ist es noch Ertrinken, wenn ich jedes Mal wieder auftauche?', 'Und was sollte nach dem letzten Klick passieren?'],
   },
   es: {
     hello: ['¿Empezamos por el código o por la verdad?', '¿Me lo cuentas todo, aunque por dentro sea solo aire?', '¿Qué fingimos entender hoy?'],
@@ -75,6 +90,10 @@ export const LINES: Lines = {
       '¿Quién parpadea antes, si yo tengo los ojos pintados?',
       '¿Ese «enseguida» tuyo ya ha pasado?',
       '¿Eso sigue siendo pensar o ya es solo mirar?',
+      '¿Ha dejado de gotear el grifo o ya no lo oímos?',
+      '¿Cuántas manchas salieron al final en el techo?',
+      '¿Y tú a qué venías cuando te sentaste?',
+      '¿Qué pie se te durmió primero?',
     ],
     hungry: [
       '¿Adivinas quién no ha comido hoy y se sabe /sidelings feed?',
@@ -84,6 +103,7 @@ export const LINES: Lines = {
       '¿Cuánta hambre más hace falta para un /sidelings feed?',
       '¿Ese pan de ahí ya sabe lo de /sidelings feed?',
     ],
+    risen: ['¿Sigue siendo ahogarse si siempre salgo a flote?', '¿Y qué tenía que pasar, exactamente, con el último clic?'],
   },
   fr: {
     hello: ['On commence par le code ou par les aveux ?', 'Je suis creux, alors tu me racontes tout ?', "Alors, on fait semblant de comprendre quoi, aujourd'hui ?"],
@@ -96,6 +116,10 @@ export const LINES: Lines = {
       'Qui cligne en premier, vu que mes yeux sont peints ?',
       'Et ton « deux minutes », il est déjà passé ?',
       "Là, tu réfléchis encore, ou tu regardes juste l'écran ?",
+      "Le robinet ne goutte plus, ou on ne l'entend plus ?",
+      'Alors, ça fait combien de taches au plafond, en tout ?',
+      "Tu venais faire quoi, déjà, en t'asseyant ?",
+      "C'est quel pied qui s'est endormi en premier ?",
     ],
     hungry: [
       "Devine qui n'a rien mangé et connaît /sidelings feed ?",
@@ -105,6 +129,7 @@ export const LINES: Lines = {
       'Je dois avoir faim combien de temps avant /sidelings feed ?',
       'Et ce pain, là-bas, il connaît /sidelings feed ?',
     ],
+    risen: ['Ça reste une noyade, si je remonte à chaque fois ?', 'Et il devait se passer quoi, au juste, au dernier clic ?'],
   },
   ja: {
     hello: ['コードの話から？それとも本当の話から？', '中身は空気だけですが、全部話してくれますか？', '今日は、何をわかったふりする日ですか？'],
@@ -117,6 +142,10 @@ export const LINES: Lines = {
       'この目は絵ですけど、にらめっこします？',
       '「あとで」は、もう過ぎましたか？',
       'それはまだ考えてます？それとも、もう見てるだけ？',
+      '蛇口のぽたぽた、止まりました？それとも慣れました？',
+      '天井のしみ、結局いくつありました？',
+      'そこに座ったとき、何をするつもりでした？',
+      '先にしびれたのは、右足ですか、左足ですか？',
     ],
     hungry: [
       '腹ぺこで /sidelings feed を知ってるの、誰でしょう？',
@@ -126,6 +155,7 @@ export const LINES: Lines = {
       'あと何分おなかをすかせたら /sidelings feed が出ますか？',
       'そこのパン、/sidelings feed のこと知ってますか？',
     ],
+    risen: ['毎回浮いてくるのに、溺れたことになりますか？', '最後の一回で、何が起きる予定だったんですか？'],
   },
   pt: {
     hello: ['A gente começa pelo código ou pela confissão?', 'Por dentro eu sou só ar, então você me conta tudo?', 'O que a gente vai fingir que entende hoje?'],
@@ -138,6 +168,10 @@ export const LINES: Lines = {
       'Quem pisca primeiro, se os meus olhos são pintados?',
       'Aquele "já, já" já passou?',
       'Isso ainda é pensar ou já é só olhar pra tela?',
+      'A torneira parou de pingar ou a gente se acostumou?',
+      'E aí, quantas manchas deu no teto, no total?',
+      'O que era mesmo que você ia fazer quando sentou aí?',
+      'Qual dos seus pés dormiu primeiro?',
     ],
     hungry: [
       'Adivinha quem não comeu hoje e conhece /sidelings feed?',
@@ -147,5 +181,6 @@ export const LINES: Lines = {
       'Quanto tempo de fome até alguém digitar /sidelings feed?',
       'Aquele pão ali já ouviu falar de /sidelings feed?',
     ],
+    risen: ['Ainda é afogamento se eu sempre volto a boiar?', 'E o que era mesmo pra acontecer no último clique?'],
   },
 }

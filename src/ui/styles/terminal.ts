@@ -1,5 +1,8 @@
 import type { BoxProps } from 'claude-code'
 
+import { BURST_HEIGHT } from '../../click-rules'
+import { CELL_HEIGHT } from '../../creatures/model/paint'
+
 /** Rows of the prompt and what is around it. */
 export const ROWS = {
   /**
@@ -13,6 +16,8 @@ export const ROWS = {
   box: 3,
   /** The row at the top of every pet that is kept empty for a hop, and is not the pet. */
   hop: 1,
+  /** What a burst goes up over the pet. */
+  burst: BURST_HEIGHT / CELL_HEIGHT,
   /** The most that floats above the prompt, what is stacked on it included, and the share of a low window it is. */
   float: 8,
   floatShare: 1 / 3,
@@ -67,6 +72,16 @@ export const standingStyles = {
   /** All the room for bubbles. */
   lookout: { ...FLOATING, anchor: 'above', right: 0, bottom: 0 },
   overPane: { ...FLOATING, right: PET_MARGIN.right },
+} as const satisfies Record<string, BoxProps>
+
+/**
+ * The drawing stands at the foot of its region. The host may lay the region out higher
+ * or lower a frame before it is drawn anew, as a burst begins or ends, and from the top
+ * the pet would jump then.
+ */
+export const petStyles = {
+  region: { flexDirection: 'column', justifyContent: 'flex-end', height: '100%' },
+  drawing: { flexShrink: 0 },
 } as const satisfies Record<string, BoxProps>
 
 export const paneStyles = {

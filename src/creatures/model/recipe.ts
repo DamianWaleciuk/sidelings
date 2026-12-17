@@ -1,10 +1,13 @@
+import { createBurstScene } from './burst-scene'
 import { EMPTY } from './creature'
 import { GAITS } from './gait'
 import { createIdler } from './idle'
 import { slownessOf } from './nature'
 import { CELL_HEIGHT } from './paint'
+import { createJoy, createReactions, MAX_BIT, MIN_COLOURS, PAIN, STARTER } from './reactions'
 import type { Animation, Creature, CreaturePalette, Grid, Menu, Palette, Rarity, Step } from './creature'
 import type { GaitName } from './gait'
+import type { Reactions } from './reactions'
 import type { Lines } from './lines'
 import type { Nature } from './nature'
 import type { Mood } from '../../../types'
@@ -16,8 +19,8 @@ import type { Special } from './scene'
 /** Rows to replace in a drawing, by row number. */
 export type HalfRows = Readonly<Record<number, string>>
 
-/** Where the eyes look or how they are shut. `bored` ones are half shut. */
-export type Gaze = 'open' | 'closed' | 'smiling' | 'left' | 'right' | 'boredLeft' | 'boredRight'
+/** Where the eyes look or how they are shut. `bored` ones are half shut, `crossed` ones an X each. */
+export type Gaze = 'open' | 'closed' | 'smiling' | 'left' | 'right' | 'boredLeft' | 'boredRight' | 'crossed'
 
 /** A pose of a creature's own: what changes on each side, both as LEFT halves. From the side, `left` holds it all. */
 export type OwnPose = { left?: HalfRows; right?: HalfRows; eyes?: Gaze; ms: number }
@@ -63,6 +66,8 @@ export type Recipe = {
   signature: readonly [OwnPose, OwnPose, ...OwnPose[]]
   /** Its one big scene, such as breathing fire, which it plays now and then. */
   special: Special
+  /** What it does when clicked: its burst of joy, its beaten pose, its grave and how it rises. Without them it has plain ones. */
+  reactions?: Reactions
   /** The row left out to breathe out, and repeated to stretch, best in the belly. */
   squashRow: number
   /** Rows that change when sad, on both sides. */
@@ -71,7 +76,7 @@ export type Recipe = {
   twitch?: HalfRows
 }
 
-const FACE: Palette = { E: 'text', T: '#5cc8ff', M: '#f08fa9', B: '#6f8fdc' }
+const FACE: Palette = { E: 'text', T: '#5cc8ff', M: '#f08fa9', B: '#6f8fdc', ...PAIN }
 /** Dots the pet rises when it hops: one whole character row, so colours stay in their cells. */
 const HOP = CELL_HEIGHT
 
@@ -93,12 +98,13 @@ const edit = (half: Grid, rows: HalfRows = {}): Grid => half.map((row, y) => row
 const join = (left: Grid, right: Grid): Grid => left.map((row, y) => row + reverse(right[y] ?? ''))
 
 function stamp(grid: Grid, dots: readonly Dot[], key: string): Grid {
-  const rows = grid.map(row => [...row])
+  // Only the rows it touches, as a creature has hundreds of frames and they are built at once.
+  const rows = [...grid]
   for (const [x, y] of dots) {
     const row = rows[y]
-    if (row && x >= 0 && x < row.length) row[x] = key
+    if (row !== undefined && x >= 0 && x < row.length) rows[y] = row.slice(0, x) + key + row.slice(x + 1)
   }
-  return rows.map(row => row.join(''))
+  return rows
 }
 
 /** A blanket as wide as the pet: a rounded top, a folded hem and dots. */
@@ -109,15 +115,81 @@ function createBlanket(width: number): Grid {
   return [`.${filled}.`, side, `B${filled}B`, side, dots, side, side, `.${filled}.`]
 }
 
-/** Builds every frame and animation of a creature from its recipe. */
-export function createCreature({ id, about, personality, manner, palette, half, faceWidth, eye, mouthRow, gait, step, menu, lines, foodIcon, rarity, nature, signature, special, squashRow, sad, twitch }: Recipe): Creature {
-  const taken = Object.keys(special.palette ?? {}).find(key => key in FACE || key in palette)
-  if (taken !== undefined) throw new Error(`${id}: the colour ${taken} of its special scene is taken`)
+const sizeOf = ({ half, faceWidth }: Recipe) => ({ width: (half[0]?.length ?? 0) * (faceWidth === undefined ? 2 : 1), height: half.length + HOP })
 
+const coloursOf = ({ palette, special, reactions = STARTER }: Recipe): CreaturePalette => ({ ...FACE, ...palette, ...special.palette, ...reactions.palette })
+
+/** Refuses what no drawing shows at once: a colour that is taken, a prop that is not there, a burst that is no confetti, or a grave that does not fit. */
+function refuseMistakes(recipe: Recipe): void {
+  const { id, palette, special, reactions = STARTER } = recipe
+  const refuseTaken = (added: Palette = {}, what: string, used: Palette) => {
+    const taken = Object.keys(added).find(key => key in FACE || key in used)
+    if (taken !== undefined) throw new Error(`${id}: the colour ${taken} of its ${what} is taken`)
+  }
+  // It may change the colours of its face, but pain looks the same on all.
+  const pain = Object.keys(PAIN).find(key => key in palette)
+  if (pain !== undefined) throw new Error(`${id}: the colour ${pain} is for pain`)
+  refuseTaken(special.palette, 'special scene', palette)
+  refuseTaken(reactions.palette, 'reactions', { ...palette, ...special.palette })
+
+  const refuseMissing = (steps: Special['steps'], names: readonly string[]) => {
+    const missing = steps.flatMap(({ behind = [], over = [] }) => [...behind, ...over]).find(([name]) => !names.includes(name))
+    if (missing !== undefined) throw new Error(`${id}: there is no prop "${missing[0]}"`)
+  }
+  refuseMissing(special.steps, Object.keys(special.props))
+  refuseMissing(reactions.risen, ['grave', ...Object.keys(reactions.props ?? {})])
+
+  const { palette: confetti, bits } = reactions.burst
+  if (Object.keys(confetti).length < MIN_COLOURS) throw new Error(`${id}: its burst has fewer than ${MIN_COLOURS} colours`)
+  if (bits.some(bit => bit.length > MAX_BIT || bit.some(row => row.length > MAX_BIT))) throw new Error(`${id}: a particle of its burst is larger than ${MAX_BIT} x ${MAX_BIT} dots`)
+  const unknown = bits.flatMap(bit => [...bit.join('')]).find(key => key !== EMPTY && !(key in confetti))
+  if (unknown !== undefined) throw new Error(`${id}: its burst has no colour ${unknown}`)
+
+  const { width, height } = sizeOf(recipe)
+  const { grave } = reactions
+  // Without the rows for the hop, it would have no room to drop from.
+  if (grave.length > height - HOP || grave.some(row => row.length > width)) throw new Error(`${id}: its grave is larger than ${width} x ${height - HOP} dots`)
+}
+
+/** What takes time to build. */
+type Frames = Pick<Creature, 'animations' | 'acts' | 'idles' | 'stride' | 'burst'>
+
+/** The frames last asked for. Those of one creature only, so that choosing another frees them. */
+let kept: { recipe: Recipe; frames: Frames } | undefined
+
+function framesOf(recipe: Recipe): Frames {
+  if (kept?.recipe !== recipe) kept = { recipe, frames: drawFrames(recipe) }
+  return kept.frames
+}
+
+/**
+ * A creature from its recipe. Its frames are built when the first of them is asked for, so only the creature
+ * that is out is drawn in full: the host gives `Pet.tsx` 1000 ms to load, with the whole catalog, and on a busy
+ * computer drawing all of it takes longer. They are kept until those of another are asked for, so code that
+ * shows several creatures in turn must hold on to what it read. Spreading a creature asks for its frames too.
+ */
+export function createCreature(recipe: Recipe): Creature {
+  refuseMistakes(recipe)
+  const { id, about, personality, manner, menu, lines, foodIcon, rarity, nature } = recipe
+  let still: Grid | undefined
+  return {
+    id, about, personality, manner, ...sizeOf(recipe), menu, lines, foodIcon, rarity, nature,
+    palette: coloursOf(recipe),
+    get still() { return (still ??= createPoser(recipe).sit) },
+    get animations() { return framesOf(recipe).animations },
+    get acts() { return framesOf(recipe).acts },
+    get idles() { return framesOf(recipe).idles },
+    get stride() { return framesOf(recipe).stride },
+    get burst() { return framesOf(recipe).burst },
+  }
+}
+
+/** The means to put a creature into a pose, and the first one: it sits with its eyes open. */
+function createPoser(recipe: Recipe) {
+  const { half, faceWidth, eye, mouthRow } = recipe
+  const { width, height } = sizeOf(recipe)
   const isFromSide = faceWidth !== undefined
-  const width = (half[0]?.length ?? 0) * (isFromSide ? 1 : 2)
   const face = faceWidth ?? width
-  const height = half.length + HOP
   const blank = EMPTY.repeat(width)
 
   const mirror = ([x, y]: Dot): Dot => [face - 1 - x, y]
@@ -125,6 +197,9 @@ export function createCreature({ id, about, personality, manner, palette, half, 
   const square = (x: number, y: number): Dot[] => [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]
 
   const { x, y } = eye
+  // In one row of characters with nothing else in it, or the outline near it takes half of it.
+  const crossRow = Math.min(y, Math.floor(y / CELL_HEIGHT) * CELL_HEIGHT + CELL_HEIGHT - 3)
+  const socket = both([0, 1, 2].flatMap((row): Dot[] => [[x - 1, crossRow + row], [x, crossRow + row], [x + 1, crossRow + row]]))
   const open = both(square(x, y))
   const lids = both([[x - 1, y], [x, y], [x + 1, y]])
   const eyes: Record<Gaze, readonly Dot[]> = {
@@ -135,6 +210,7 @@ export function createCreature({ id, about, personality, manner, palette, half, 
     right: open.map(([ex, ey]): Dot => [ex + 1, ey]),
     boredLeft: [...lids, [x - 1, y + 1], [x, y + 1], [face - 2 - x, y + 1], [face - 1 - x, y + 1]],
     boredRight: [...lids, [x, y + 1], [x + 1, y + 1], [face - 1 - x, y + 1], [face - x, y + 1]],
+    crossed: both([[x - 1, crossRow], [x + 1, crossRow], [x, crossRow + 1], [x - 1, crossRow + 2], [x + 1, crossRow + 2]]),
   }
   // Open, the mouth is a ring closed at the top by the nose.
   const middle = face / 2 - 1
@@ -145,26 +221,32 @@ export function createCreature({ id, about, personality, manner, palette, half, 
 
   const compose = (left: Grid, right: Grid) => (isFromSide ? left : join(left, right))
   const sitting = compose(half, half)
-  const twitching = compose(edit(half, twitch), half)
-  const drooping = compose(edit(half, sad), edit(half, sad))
-  const look = (body: Grid, gaze: Gaze) => stamp(body, eyes[gaze], 'E')
-
-  const speak = (gaze: Gaze, mouth: keyof typeof mouths) => stamp(look(sitting, gaze), mouths[mouth], 'M')
-
-  const squash = (body: Grid) => body.filter((_, row) => row !== squashRow)
-  // Taller by the row of characters left for the hop, so colours stay in their cells.
-  const stretch = (body: Grid, by = HOP) => body.flatMap((row, at) => (at === squashRow ? Array<string>(by + 1).fill(row) : [row]))
+  const look = (body: Grid, gaze: Gaze) => stamp(gaze === 'crossed' ? stamp(body, socket, EMPTY) : body, eyes[gaze], 'E')
   const place = (body: Grid, lift = 0): Grid => [
     ...Array<string>(height - body.length - lift).fill(blank),
     ...body,
     ...Array<string>(lift).fill(blank),
   ]
+  return { isFromSide, width, height, blank, mouths, compose, sitting, look, place, sit: place(look(sitting, 'open')) }
+}
+
+/** Builds every frame and animation of a creature. */
+function drawFrames(recipe: Recipe): Frames {
+  const { half, eye: { x, y }, gait, step, nature, signature, special, reactions = STARTER, squashRow, sad, twitch } = recipe
+  const { isFromSide, width, height, blank, mouths, compose, sitting, look, place, sit } = createPoser(recipe)
+
+  const twitching = compose(edit(half, twitch), half)
+  const drooping = compose(edit(half, sad), edit(half, sad))
+  const speak = (gaze: Gaze, mouth: keyof typeof mouths) => stamp(look(sitting, gaze), mouths[mouth], 'M')
+
+  const squash = (body: Grid) => body.filter((_, row) => row !== squashRow)
+  // Taller by the row of characters left for the hop, so colours stay in their cells.
+  const stretch = (body: Grid, by = HOP) => body.flatMap((row, at) => (at === squashRow ? Array<string>(by + 1).fill(row) : [row]))
 
   // The tear starts in the character row under the eye: one character has one colour.
   const tearRow = Math.ceil((y + 2) / CELL_HEIGHT) * CELL_HEIGHT
   const tear = (row: number) => stamp(look(drooping, 'open'), [[x, row], [x + 1, row]], 'T')
 
-  const sit = place(look(sitting, 'open'))
   const breathe = place(squash(look(sitting, 'open')))
   const blink = place(look(sitting, 'closed'))
   const perk = place(look(twitching, 'open'))
@@ -215,13 +297,14 @@ export function createCreature({ id, about, personality, manner, palette, half, 
   }
 
   const ground = Array<string>(height).fill(blank)
-  const scene = special.steps.map(({ left, right, eyes: gaze = 'open', mouth, isGone, x: aside = 0, lift = 0, behind, over, ms }): Step => {
+  const play = (steps: Special['steps'], props: Special['props']) => steps.map(({ left, right, eyes: gaze = 'open', mouth, isGone, x: aside = 0, lift = 0, behind, over, ms }): Step => {
     const body = compose(edit(half, left), edit(half, right))
     const eyed = gaze === 'none' ? body : look(body, gaze)
     const posed = mouth === undefined ? eyed : stamp(eyed, mouths[mouth], 'M')
-    const back = layProps(ground, special.props, behind)
-    return { grid: layProps(isGone ? back : lay(back, posed, aside, HOP - lift), special.props, over), ms }
+    const back = layProps(ground, props, behind)
+    return { grid: layProps(isGone ? back : lay(back, posed, aside, HOP - lift), props, over), ms }
   }) as [Step, ...Step[]]
+  const scene = play(special.steps, special.props)
 
   const idles = Array.from({ length: IDLES }, (_, seed): Animation => {
     const next = createIdler({ acts, nature }, seed)
@@ -273,6 +356,9 @@ export function createCreature({ id, about, personality, manner, palette, half, 
     { grid: swallow, ms: 150 },
   ]
 
+  let burst: Creature['burst'] | undefined
+  const joyful = { smile: place(smile), laugh: chew, squat: place(squash(speak('smiling', 'open'))) }
+  const { hurt } = reactions
   const animations: Record<Mood, Animation> = {
     special: scene,
     idle: idles[0] ?? acts.breathe,
@@ -331,7 +417,19 @@ export function createCreature({ id, about, personality, manner, palette, half, 
     ],
     lightsOut: bed,
     bed,
+    ...createReactions(reactions, {
+      ...joyful,
+      beaten: place(stamp(look(compose(edit(half, hurt.left), edit(half, hurt.right)), 'crossed'), mouths.open, 'M')),
+      play,
+    }),
   }
 
-  return { id, about, personality, manner, width, height, palette: { ...FACE, ...palette, ...special.palette }, animations, acts, idles, stride: { left: strideLeft, right: strideRight }, menu, lines, foodIcon, rarity, nature }
+  return {
+    animations,
+    // Only a click asks for it, so the start does not wait for it.
+    get burst() { return (burst ??= createBurstScene(reactions.burst, createJoy(joyful), coloursOf(recipe))) },
+    acts,
+    idles,
+    stride: { left: strideLeft, right: strideRight },
+  }
 }

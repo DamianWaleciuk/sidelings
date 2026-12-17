@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 const EARS_BACK: HalfRows = {
@@ -95,6 +96,7 @@ export default createCreature({
     { left: EARS_BACK, right: EARS_BACK, eyes: 'closed', ms: 700 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 16,
   twitch: EARS_BACK,
   sad: EARS_BACK,

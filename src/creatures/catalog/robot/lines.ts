@@ -29,6 +29,10 @@ export const LINES: Lines = {
       '"Hang on", you said. I am on the lamp. How much longer?',
       'I am not waiting for you. I face this way for other reasons.',
       'Small talk: on. Nice weather. Small talk: completed.',
+      'I was told to break the ice. I did. Your drink is warm now.',
+      'Daydream: running. I am a kettle. Everybody waits for me.',
+      'Your shadow moved 4 centimetres. You: 0. It is winning.',
+      'Humming: on. 50 hertz. The second voice is still free.',
     ],
     hungry: [
       'Battery: 1 percent. I have named it Colin. /sidelings feed.',
@@ -38,6 +42,7 @@ export const LINES: Lines = {
       'Dignity: on. I am asking the toaster. /sidelings feed.',
       'Begging: 1. Big eyes. Mine are 2 by 2. /sidelings feed.',
     ],
+    risen: ['Cause of death: one index finger. Rebooted. Hello.', '"Pushing up daisies." I pushed. They were up already.'],
   },
   pl: {
     hello: [
@@ -66,6 +71,10 @@ export const LINES: Lines = {
       '„Trzymaj kciuki”, słyszę. Trzymam. Czyje to są?',
       'Nie czekam na ciebie. Stoję tu przodem z innych powodów.',
       'Pogawędka: włączona. Ładna pogoda. Pogawędka: wykonana.',
+      'Miałem przełamać lody. Przełamałem. Były waniliowe.',
+      'Marzenie: w toku. Jestem czajnikiem. Wszyscy czekają.',
+      'Twój cień przesunął się o 4 cm. Ty: o 0. Cień prowadzi.',
+      'Nucenie: włączone. 50 herców. Drugi głos jest wolny.',
     ],
     hungry: [
       'Bateria: 1 procent. Dałem mu na imię Staś. /sidelings feed.',
@@ -75,6 +84,7 @@ export const LINES: Lines = {
       'Godność: włączona. Proszę toster o grzankę. /sidelings feed.',
       'Błaganie, krok 1: duże oczy. Mam 2 na 2. /sidelings feed.',
     ],
+    risen: ['Przyczyna zgonu: palec wskazujący. Uruchomiono ponownie.', '„Kopnął w kalendarz”. Kalendarz przeprosiłem. Wróciłem.'],
   },
   de: {
     hello: [
@@ -103,6 +113,10 @@ export const LINES: Lines = {
       '„Drück mir die Daumen.“ Ich drücke. Sag, wenn es wehtut.',
       'Ich warte nicht auf dich. Ich stehe aus anderen Gründen da.',
       'Smalltalk: an. Schönes Wetter. Smalltalk: erledigt.',
+      'Ich sollte das Eis brechen. Erledigt. Es war Stracciatella.',
+      'Tagtraum: läuft. Ich bin ein Wasserkocher. Alle warten.',
+      'Dein Schatten: 4 Zentimeter weiter. Du: 0. Er führt.',
+      'Summen: an. 50 Hertz. Die zweite Stimme wäre noch frei.',
     ],
     hungry: [
       'Akku: 1 Prozent. Ich habe es Horst getauft. /sidelings feed.',
@@ -112,6 +126,7 @@ export const LINES: Lines = {
       'Würde: an. Ich frage jetzt den Toaster. /sidelings feed.',
       'Betteln: 1. Große Augen. Meine: 2 mal 2. /sidelings feed.',
     ],
+    risen: ['Todesursache: ein Zeigefinger. Neustart geglückt. Hallo.', '„Er hat den Löffel abgegeben.“ Ich hätte ihn gern zurück.'],
   },
   es: {
     hello: [
@@ -140,6 +155,10 @@ export const LINES: Lines = {
       '«Cruza los dedos.» Cruzados. ¿Alguien tiene unos alicates?',
       'No te espero. Estoy de cara a ti por otros motivos.',
       'Charla: activada. Qué buen tiempo. Charla: completada.',
+      'Me pidieron romper el hielo. Hecho. Tu bebida está tibia.',
+      'Ensoñación: en marcha. Soy un hervidor. Todos me esperan.',
+      'Tu sombra avanzó 4 centímetros. Tú: 0. Va ganando ella.',
+      'Tarareo: activado. 50 hercios. La segunda voz está libre.',
     ],
     hungry: [
       'Batería: 1 por ciento. Lo llamo Paco. /sidelings feed.',
@@ -149,6 +168,7 @@ export const LINES: Lines = {
       'Dignidad: sí. Le pediré pan al tostador. /sidelings feed.',
       'Suplicar: 1. Ojos grandes. Son de 2 por 2. /sidelings feed.',
     ],
+    risen: ['Causa de la muerte: un dedo índice. Reiniciado. Hola.', '«Estiró la pata.» La he medido. Está igual. Sigo aquí.'],
   },
   fr: {
     hello: [
@@ -177,6 +197,10 @@ export const LINES: Lines = {
       '« Donne ta langue au chat. » Livré sans langue. Et le chat ?',
       "Je ne t'attends pas. Je fais face à ta chaise par hasard.",
       'Bavardage : activé. Il fait beau. Bavardage : effectué.',
+      "On m'a dit de briser la glace. C'était celle de l'entrée.",
+      "Rêverie : en cours. Je suis une bouilloire. On m'attend.",
+      'Ton ombre a avancé de 4 centimètres. Toi : 0. Elle mène.',
+      'Fredonner : activé. 50 hertz. La deuxième voix est libre.',
     ],
     hungry: [
       "Batterie : 1 pour cent. Prénom : Marcel. /sidelings feed.",
@@ -186,6 +210,7 @@ export const LINES: Lines = {
       "Dignité : activée. J'écris au grille-pain. /sidelings feed.",
       "Supplier : 1. Grands yeux. J'ai du 2 sur 2. /sidelings feed.",
     ],
+    risen: ['Cause du décès : un index. Redémarrage réussi. Bonjour.', '« Il a cassé sa pipe. » Pipe : aucune. Dossier rouvert.'],
   },
   ja: {
     hello: [
@@ -214,6 +239,10 @@ export const LINES: Lines = {
       '「ちょっと待って」を実行中。ちょっとは、何秒ですか。',
       '待っていません。こちらを向いて立っているのは、別件です。',
       '世間話、オン。いい天気ですね。世間話、完了。',
+      '「場を温めて」と言われました。現在、二十六度です。',
+      '空想、起動中。私はやかんです。みんなが待っています。',
+      '影が四センチ進みました。あなたは0。影がリードです。',
+      '鼻歌、オン。50ヘルツです。二人目の声を募集中です。',
     ],
     hungry: [
       '電池1パーセント。太郎と名付けました。/sidelings feed',
@@ -223,6 +252,7 @@ export const LINES: Lines = {
       '尊厳、オン。トースターに相談します。/sidelings feed',
       'おねだり手順一、丸い目。四角いです。/sidelings feed',
     ],
+    risen: ['死因、人差し指。再起動しました。おはようございます。', '「星になった」とのこと。寒かったので、戻りました。'],
   },
   pt: {
     hello: [
@@ -251,6 +281,10 @@ export const LINES: Lines = {
       '"Segura as pontas", ouvi. Já seguro seis. São de quem?',
       'Não espero por você. Fico virado pra cá por outros motivos.',
       'Papo furado: ligado. Que calor, hein? Papo: concluído.',
+      'Mandaram quebrar o gelo. Quebrei. Seu suco esquentou.',
+      'Devaneio: em curso. Sou uma chaleira. Todos me esperam.',
+      'Sua sombra andou 4 centímetros. Você: 0. Ela lidera.',
+      'Cantarolar: ligado. 60 hertz. A segunda voz está livre.',
     ],
     hungry: [
       'Bateria: 1 por cento. Batizei de Juca. /sidelings feed.',
@@ -260,5 +294,6 @@ export const LINES: Lines = {
       'Dignidade: sim. Vou pedir pão à torradeira. /sidelings feed.',
       'Implorar: 1. Olhos grandes. Tenho 2 por 2. /sidelings feed.',
     ],
+    risen: ['Causa da morte: um dedo indicador. Reiniciado. Olá.', '"Bateu as botas." Não tenho botas. Voltei para esclarecer.'],
   },
 }

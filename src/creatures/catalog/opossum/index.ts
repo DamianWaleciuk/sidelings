@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** The scream before the fall: all mouth. */
@@ -106,6 +107,7 @@ export default createCreature({
     { eyes: 'right', ms: 500 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 13,
   // Its ears hang down, and its chin.
   sad: {

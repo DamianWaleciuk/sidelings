@@ -3,7 +3,7 @@ import { mirrored } from '../../model/scene'
 import type { Special } from '../../model/scene'
 
 /** Its gills are laid back, so that it fits in a bubble. */
-const TUCKED: HalfRows = {
+export const TUCKED: HalfRows = {
   0: '..............',
   1: '.........OOOOO',
   2: '......OOO.....',
@@ -16,7 +16,7 @@ const TUCKED: HalfRows = {
   10: '......OOO.....',
 }
 
-const props = {
+export const PROPS = {
   big: ['.SSSS.', 'S....S', 'S.V..S', 'S....S', 'S....S', '.SSSS.'],
   mid: ['.SS.', 'S.VS', 'S..S', '.SS.'],
   small: ['SS', 'SS'],
@@ -48,7 +48,7 @@ const props = {
 /** Stirs up a whirl of bubbles, sits in the largest and is glad when it pops. */
 export const SPECIAL: Special = {
   palette: { S: '#6ccff0', V: '#e4f8ff' },
-  props,
+  props: PROPS,
   steps: [
     { eyes: 'left', over: [['small', 2, 16], ['small', 22, 14]], ms: 250 },
     ...[0, 1].flatMap(() => [

@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** The flat tail behind its back, held up to strike. */
@@ -130,6 +131,7 @@ export default createCreature({
     { left: TAIL_GONE, right: TAIL_DOWN, eyes: 'smiling', ms: 800 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 15,
   twitch: {
     1: '.......OO.....',

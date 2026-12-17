@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** Air going in: the throat swells under the mouth. */
@@ -92,6 +93,7 @@ export default createCreature({
     { ms: 500 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 10,
   twitch: {
     0: '....OOOO....',

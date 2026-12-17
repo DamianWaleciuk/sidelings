@@ -1,7 +1,7 @@
 import type { Elements, RenderElement } from 'claude-code'
 
 import type { Act } from '../../../types'
-import { animationOf } from '../../creatures/model/animation'
+import { playOf } from '../../creatures/model/play'
 import { CELL_HEIGHT } from '../../creatures/model/paint'
 import type { Creature } from '../../creatures/model/creature'
 import { MOST_STARS, starsOf } from '../../pet/nature'
@@ -10,7 +10,7 @@ import type { CardArt, Details } from '../panes/card'
 import { CARD_ART, COLUMN, LIST_DOT, STILL_MS, cardArtStyles, cardMarks } from '../styles/panel'
 import type { Spacing } from '../styles/panes'
 import { escape } from './bubble'
-import { toSvg } from './svg'
+import { playing, toSvg } from './svg'
 
 const { star: STAR, words: WORDS, nameWidth: NAME_WIDTH, percentWidth: PERCENT_WIDTH, barHeight: BAR_HEIGHT } = CARD_ART
 const STARS_WIDTH = MOST_STARS * STAR.size + (MOST_STARS - 1) * STAR.gap
@@ -96,14 +96,16 @@ export const drawStatsPicture =
   (stats, columns, spacing) => <Svg source={drawStats(stats, colour, columns, spacing)} alt={stats.map(({ name, percent }) => `${name}: ${percent}%`).join('\n')} />
 
 /** The card's stars, pet and words for the VS Code panel, which draws pictures. */
-export function drawCardPictures({ Box, Svg }: Elements['vscode'], pet: Creature, act: Act): CardArt {
+export function drawCardPictures({ Box, Svg }: Elements['vscode'], pet: Creature, { mood, id }: Act): CardArt {
+  // There is no room for a burst.
+  const play = playOf(pet, { mood, id })
   return {
     stars: drawStarsPicture({ Svg })(pet),
     isAtFoot: true,
     // As wide as its place, like the tastes: so they stay as high as each other, however wide the editor's columns are.
     portrait: (columns, _rows, facts, factsColumns) => (
       <Box {...cardArtStyles.portrait} width={Math.min(columns, portraitColumns(pet, facts, factsColumns))}>
-        <Svg source={toSvg(animationOf(pet, act), pet.palette)} alt={pet.id} />
+        <Svg source={toSvg(play.animation, play.palette, playing(play, id))} alt={pet.id} />
       </Box>
     ),
     // The words again as a text, for who cannot see the pictures.
@@ -115,6 +117,6 @@ export function drawCardPictures({ Box, Svg }: Elements['vscode'], pet: Creature
 /** Draws a creature sitting still, without the free row above it. */
 export const drawStillPicture =
   ({ Svg }: Elements['vscode']) =>
-  ({ id, animations, palette, width, height }: Creature): RenderElement => (
-    <Svg source={toSvg([{ grid: animations.idle[0].grid.slice(CELL_HEIGHT), ms: STILL_MS }], palette)} alt={id} width={width * LIST_DOT} height={(height - CELL_HEIGHT) * LIST_DOT} />
+  ({ id, still, palette, width, height }: Creature): RenderElement => (
+    <Svg source={toSvg([{ grid: still.slice(CELL_HEIGHT), ms: STILL_MS }], palette)} alt={id} width={width * LIST_DOT} height={(height - CELL_HEIGHT) * LIST_DOT} />
   )

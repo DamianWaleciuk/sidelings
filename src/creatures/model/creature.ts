@@ -44,12 +44,16 @@ export type Creature = {
   width: number
   height: number
   palette: CreaturePalette
+  /** It just sits: the one picture of it where it does not move, such as the list. Asking for anything below builds all of its frames. */
+  still: Grid
   animations: Readonly<Record<Mood, Animation>>
   acts: Readonly<Record<IdleAct, Animation>>
   /** Ways to idle: its acts in different orders, the first one being `animations.idle`. */
   idles: readonly Animation[]
   /** One stride each way, `x` counting forward in dots. */
   stride: Readonly<Record<'left' | 'right', Animation>>
+  /** `petted` with the burst behind it, as one scene: `BURST_HEIGHT` rows over the head, and then the whole frame of the creature. The palette has the colours of both. */
+  burst: { palette: Palette; animation: Animation }
   /** Its own foods, which look like no other creature's. */
   menu: Menu
   /** What only this creature says, in every language. */

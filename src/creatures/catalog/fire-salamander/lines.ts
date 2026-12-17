@@ -28,6 +28,10 @@ export const LINES: Lines = {
       'I never dust. It comes down by itself here, in flakes.',
       'Open-plan at last. It was three rooms at breakfast.',
       'My coffee never goes cold here. The mug is a bit soft.',
+      'The neighbours are all in the street, in pyjamas. A party?',
+      'The washing dried in a second. The next, no more washing.',
+      "A fireman left a ladder at my window. I've put a fern on it.",
+      'The clock has slid down the wall. It says half past floor.',
     ],
     hungry: [
       'Toast is done. So is the toaster. /sidelings feed.',
@@ -36,6 +40,10 @@ export const LINES: Lines = {
       'I cook by heart. The cookbook cooks itself. /sidelings feed.',
       "I'd love something cold. For a change. /sidelings feed.",
       "I'm peckish. It all came out as charcoal. /sidelings feed.",
+    ],
+    risen: [
+      'I was ashes for a while. So light! Better than a spa.',
+      'Somebody put me out. No harm done, there was a spark left.',
     ],
   },
   pl: {
@@ -65,6 +73,10 @@ export const LINES: Lines = {
       'Kurzu nie wycieram. Sam tu spada, takimi płatkami.',
       'Nareszcie otwarta przestrzeń. Rano były tu trzy pokoje.',
       'Kawa mi tu nigdy nie stygnie. Tylko kubek jakiś miękki.',
+      'Wszyscy sąsiedzi na ulicy, i to w piżamach. Jaka zabawa!',
+      'Pranie wyschło w sekundę. W następnej nie było już prania.',
+      'Strażak zostawił mi w oknie drabinę. Postawiłam paprotkę.',
+      'Zegar spłynął po ścianie. Pokazuje wpół do podłogi.',
     ],
     hungry: [
       'Tost gotowy. Toster też. Blat dochodzi. /sidelings feed.',
@@ -73,6 +85,10 @@ export const LINES: Lines = {
       'Gotuję z pamięci. Przepisy poszły z dymem. /sidelings feed.',
       'Zjadłabym coś na zimno. Dla odmiany. /sidelings feed.',
       'Głodna jestem. Wszystko wyszło na węgiel. /sidelings feed.',
+    ],
+    risen: [
+      'Byłam przez chwilę popiołem. Tak lekko mi dawno nie było.',
+      'Ktoś mnie zgasił. Nic nie szkodzi, jedna iskra została.',
     ],
   },
   de: {
@@ -102,6 +118,10 @@ export const LINES: Lines = {
       'Im Vertrag steht Warmmiete. Da haben sie nicht gespart!',
       'Endlich offen geschnitten. Heute früh waren es drei Zimmer.',
       'Mein Kaffee wird hier nie kalt. Nur die Tasse wird weich.',
+      'Alle Nachbarn stehen im Pyjama auf der Straße. Ein Fest?',
+      'Die Wäsche war in einer Sekunde trocken. Und in zwei weg.',
+      'Da lehnt eine Leiter am Fenster. Ideal für meine Geranien.',
+      'Die Uhr ist die Wand hinuntergelaufen. Jetzt geht sie nach.',
     ],
     hungry: [
       'Der Toast ist durch. Der Toaster auch. /sidelings feed.',
@@ -110,6 +130,10 @@ export const LINES: Lines = {
       'Ich koche frei. Das Kochbuch gart noch. /sidelings feed.',
       'Ich hätte gern was Kaltes. Zur Abwechslung. /sidelings feed.',
       'Ich hab Hunger. Alles ist Kohle geworden. /sidelings feed.',
+    ],
+    risen: [
+      'Ich war kurz Asche. Herrlich, so leicht war mir noch nie.',
+      'Jemand hat mich gelöscht. Nicht schlimm, ein Funke blieb.',
     ],
   },
   es: {
@@ -139,6 +163,10 @@ export const LINES: Lines = {
       'No limpio el polvo. Aquí cae solo, a copos, como nieve.',
       'Por fin todo diáfano. Esta mañana eran tres habitaciones.',
       'Aquí el café nunca se enfría. La taza está algo blanda.',
+      'Todos los vecinos en la calle, y en pijama. ¡Qué verbena!',
+      'La ropa se secó en un segundo. Al otro, ya no había ropa.',
+      'Un bombero me dejó una escalera. Le he puesto geranios.',
+      'El reloj ha escurrido por la pared. Marca las suelo y media.',
     ],
     hungry: [
       'Pan tostado. Y la tostadora, en su punto. /sidelings feed.',
@@ -147,6 +175,10 @@ export const LINES: Lines = {
       'Cocino de memoria. El recetario se dora. /sidelings feed.',
       'Me apetece algo frío. Por variar. /sidelings feed.',
       'Tengo hambre. Todo me ha salido carbón. /sidelings feed.',
+    ],
+    risen: [
+      'Fui ceniza un ratito. Nunca me había sentido tan ligera.',
+      'Alguien me apagó. No pasa nada, quedaba una chispa.',
     ],
   },
   fr: {
@@ -176,6 +208,10 @@ export const LINES: Lines = {
       "Prends ton temps, il n'y a pas le feu. Sauf dans l'entrée.",
       "Enfin une grande pièce. Ce matin, il y en avait trois.",
       "Ici, le café reste chaud. C'est la tasse qui ramollit.",
+      'Tous les voisins sont dehors, en pyjama. Une fête, sûrement.',
+      'Le linge a séché en une seconde. La suivante, plus de linge.',
+      "Un pompier a laissé son échelle. J'y ai mis des géraniums.",
+      "L'horloge a coulé du mur. Il est plancher et demie.",
     ],
     hungry: [
       'Le pain est grillé. Le grille-pain aussi. /sidelings feed.',
@@ -184,6 +220,10 @@ export const LINES: Lines = {
       'Je cuisine de mémoire. Les recettes fument. /sidelings feed.',
       'Je mangerais bien froid. Pour changer. /sidelings feed.',
       "J'ai faim. Tout est sorti en charbon. /sidelings feed.",
+    ],
+    risen: [
+      "J'ai été un petit tas de cendres. On se sent si léger !",
+      "On m'a soufflée comme une bougie. Il restait une braise.",
     ],
   },
   ja: {
@@ -197,6 +237,10 @@ export const LINES: Lines = {
       '下に感じのいい方々が。おそろいの帽子で、合唱団かな。',
       '朝は三部屋、今は広い一部屋。開放感が違います。',
       'ここではコーヒーが冷めません。カップは柔らかめです。',
+      'ご近所の皆さんが、寝間着で外に。盆踊りでしょうか。',
+      '洗濯物は一秒で乾きました。二秒目には、もうなくて。',
+      '消防の方が窓にはしごを。朝顔をはわせてみました。',
+      '時計が壁を流れ落ちました。今、床を十分すぎたところです。',
     ],
     hungry: [
       'パンが焼けました。トースターもです。/sidelings feed',
@@ -205,6 +249,10 @@ export const LINES: Lines = {
       '勘で作ります。料理の本は煙なので。/sidelings feed',
       'たまには、冷たいものが食べたいですね。/sidelings feed',
       '腹ぺこです。何を作っても炭になるので。/sidelings feed',
+    ],
+    risen: [
+      'しばらく灰でした。あんなに身軽だったのは初めてです。',
+      'どなたかに消されました。大丈夫、火種が残ってましたから。',
     ],
   },
   pt: {
@@ -234,6 +282,10 @@ export const LINES: Lines = {
       'A sala está num clima de festa junina. Só falta a sanfona.',
       'Enfim, conceito aberto. Hoje cedo eram três cômodos.',
       'Aqui o café nunca esfria. A xícara é que ficou molinha.',
+      'Os vizinhos estão todos na rua, de pijama. Será serenata?',
+      'A roupa secou em um segundo. No outro, cadê a roupa?',
+      'Um bombeiro esqueceu a escada aqui. Pus uma samambaia nela.',
+      'O relógio escorreu pela parede. Está marcando chão e meia.',
     ],
     hungry: [
       'O pão está torradinho. A torradeira também. /sidelings feed.',
@@ -242,6 +294,10 @@ export const LINES: Lines = {
       'Cozinho de cabeça. As receitas já assaram. /sidelings feed.',
       'Eu comeria uma coisinha fria. Pra variar. /sidelings feed.',
       'Tô com fome. A comida toda virou carvão. /sidelings feed.',
+    ],
+    risen: [
+      'Virei cinza por um tempinho. Nunca me senti tão leve.',
+      'Alguém me apagou. Não faz mal, sobrou uma faísca.',
     ],
   },
 }

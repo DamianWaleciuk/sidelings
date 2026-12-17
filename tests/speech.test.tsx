@@ -1,5 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 
+import { BUBBLE_RANGE, FAST_MS } from '../src/click-rules'
 import { GENDERS, speakTo } from '../src/language'
 import { fillLine, linesFor, pickLine } from '../src/pet/line'
 import { quietOf } from '../src/pet/nature'
@@ -20,7 +21,7 @@ const CELL = {
 } as const
 
 /** Enough to eat for the pet to speak at its quickest. */
-const FED = { bowl: { tokens: 1_000_000, days: {} } }
+const FED = { bowl: { tokens: 1_000_000, days: {} }, pets: { rabbit: 1 } }
 /** A model that does not answer, so that the written lines are said. */
 const NO_ANSWER = {
   value: {
@@ -36,7 +37,18 @@ const wordsOf = (drawn = '') => drawn.replace(/[│╭╮╰╯─\s]+/g, ' ').t
 const isOneOf = (drawn: string | undefined, pool: readonly string[]) => pool.includes(wordsOf(drawn))
 
 const PET_CLICK = { type: 'down', x: 4, y: 4, button: 'left', in: 'pet' } as const
+/** Has the pet greet: a bubble at once, where petting brings one only now and then. */
+const GREET = { command: 'sidelings', args: 'pets rabbit', origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } } as const
 const BUBBLE_CLICK = { type: 'down', x: 3, y: 1, button: 'left', in: 'bubble' } as const
+
+type Petted = { find: (query: { key: string }) => Promise<unknown>; pointer: (event: typeof PET_CLICK) => Promise<unknown> }
+/** Clicks calmly on the pet until it speaks, which is at a click drawn by chance. */
+const petUntilItSpeaks = async (ui: Petted, clock: { advance: (ms: number) => Promise<void> }) => {
+  for (let count = 0; count < BUBBLE_RANGE[1] && (await ui.find({ key: 'bubble' })) === undefined; count += 1) {
+    await clock.advance(FAST_MS + 1)
+    await ui.pointer(PET_CLICK)
+  }
+}
 
 /** The longest details the watcher gives. */
 const DETAILS = { file: 'x'.repeat(24), count: '12', minutes: '120' }
@@ -134,11 +146,11 @@ test('the arrow is one line with the border', () => {
 })
 
 test('petting the rabbit opens a bubble and a click on it closes it', async ($, on) => {
-  mock.clock(on)
+  const clock = mock.clock(on)
   mock.store(on, FED)
   for (const surface of ['terminal', 'desktop'] as const) {
     const ui = await $.ui.mount({ ...CELL, surface })
-    await ui.pointer(PET_CLICK)
+    await petUntilItSpeaks(ui, clock)
     const said = (await ui.find({ type: 'Box', in: 'bubble' }))?.text
     expect(isOneOf(said, lines('pet'))).toBe(true)
 
@@ -167,7 +179,7 @@ test('a low or narrow window keeps the bubble', async ($, on) => {
   const rooms = [{ floatRows: 6 }, { floatRows: 4 }, { floatRows: 3 }, { floatColumns: 25 }]
   for (const [surface, room] of rooms.flatMap(room => [['terminal', room], ['desktop', room]] as const)) {
     const ui = await $.ui.mount({ ...CELL, surface, props: { ...CELL.props, ...room } })
-    await ui.pointer(PET_CLICK)
+    await $.command.run(GREET)
     expect(await ui.find({ key: 'pet' })).toBeDefined()
     expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).not.toBe('')
     await ui.pointer(BUBBLE_CLICK)
@@ -205,7 +217,7 @@ test('in a low window the bubble stands beside the pet, above all that is stacke
   mock.clock(on)
   mock.store(on, FED)
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, floatRows: 3 } })
-  await ui.pointer(PET_CLICK)
+  await $.command.run(GREET)
   const boxes = (await ui.findAll({ type: 'Box' })).filter(({ props }) => props.anchor === 'above' && props.right !== 0)
   expect(boxes).toHaveLength(1)
   expect(Number(boxes[0]?.props.bottom)).toBeGreaterThan(-1)
@@ -242,7 +254,7 @@ test('the drawing tells what the terminal draws over bubbles, and the bubble mov
   mock.store(on, FED)
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
   await ui.resize({ columns: 40, rows: 8, in: 'lookout' })
-  await ui.pointer(PET_CLICK)
+  await $.command.run(GREET)
   const bubbleAt = async () => (await ui.findAll({ type: 'Box' })).find(({ props }) => props.anchor === 'above' && props.bottom !== 0)?.props
   const before = await bubbleAt()
   expect(before).toMatchObject({ right: 0, bottom: 2 })
@@ -300,7 +312,7 @@ test('a bubble closes by itself', async ($, on) => {
   const clock = mock.clock(on)
   mock.store(on, FED)
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
-  await ui.pointer(PET_CLICK)
+  await $.command.run(GREET)
   await clock.advance(7_900)
   expect(await ui.find({ key: 'bubble' })).toBeDefined()
   await clock.advance(200)
@@ -334,7 +346,7 @@ test('unasked, the rabbit speaks once and then keeps quiet for a while', async (
 const typed = (text: string) => ({ text, wait: false, origin: { kind: 'composer' } }) as const
 
 test('in another language the pet says only lines written in it', async ($, on) => {
-  mock.clock(on)
+  const clock = mock.clock(on)
   mock.store(on, { ...FED, settings: { language: 'ja' } })
   on('prompt.submit', (_, e) => ({ text: e.text }))
   on('model.complete', () => NO_ANSWER)
@@ -342,7 +354,7 @@ test('in another language the pet says only lines written in it', async ($, on) 
   // The jokes about the work are in English.
   await $.prompt.submit(typed('fix the login'))
   expect(await ui.find({ key: 'bubble' })).toBeUndefined()
-  await ui.pointer(PET_CLICK)
+  await petUntilItSpeaks(ui, clock)
   const said = wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text).replaceAll(' ', '')
   expect(rabbit.lines.ja.pet).toContain(said)
   await ui.unmount()

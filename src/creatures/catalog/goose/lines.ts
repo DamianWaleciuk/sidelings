@@ -12,6 +12,10 @@ export const LINES: Lines = {
       'Stop looking for the spoon. Look for the drawer.',
       "Hold still. I'm working out what fits under one wing.",
       'List the things you love most. Lightest first.',
+      "Count the wheels on your chair. Slowly. Don't lean back.",
+      "Say 'cheese'. Good. Now hand over the cheese.",
+      "Water the fern. Not that one. That one's me.",
+      'Ring your own phone. If my belly hums, say nothing.',
     ],
     hungry: [
       'Type /sidelings feed or never see Enter again.',
@@ -21,6 +25,7 @@ export const LINES: Lines = {
       "Don't call the police. I ate there too. /sidelings feed.",
       'Make yourself dinner. Now step back. /sidelings feed.',
     ],
+    risen: ['Put those flowers down. I stole them myself.', 'Hand back the shovel. Fine, your shovel. Hand it back.'],
   },
   pl: {
     hello: ['Mam twoją lewą skarpetkę. Prawą zostaw na wycieraczce.', 'Powiedz „cześć”, ale bez „ć”. „Ć” mam ja.', 'Nie wstawaj. Sama sobie otworzyłam. Deszczowi też.'],
@@ -33,6 +38,10 @@ export const LINES: Lines = {
       'Nie szukaj łyżeczki. Szukaj szuflady.',
       'Nie ruszaj się. Liczę, co mi się zmieści pod skrzydło.',
       'Spisz, co kochasz najbardziej. Zacznij od rzeczy lekkich.',
+      'Policz kółka w swoim fotelu. Powoli. I nie opieraj się.',
+      'Zamów pizzę. Otwórz drzwi. Dostawcę zostaw mnie.',
+      'Podlej paprotkę. Nie tę. Ta druga to ja.',
+      'Zadzwoń na swój telefon. Jak mi zabrzęczy brzuch, milcz.',
     ],
     hungry: [
       'Wpisz /sidelings feed albo pożegnaj się z Enterem.',
@@ -42,6 +51,7 @@ export const LINES: Lines = {
       'Nie dzwoń na policję. Im też zjadłam obiad. /sidelings feed.',
       'Zrób sobie kolację. I odejdź od stołu. /sidelings feed.',
     ],
+    risen: ['Odłóż te kwiatki. Są kradzione. Przeze mnie.', 'Oddaj łopatę. No dobra, twoją łopatę. Ale oddaj.'],
   },
   de: {
     hello: ['Ich habe deine linke Socke. Bring die rechte. Komm allein.', 'Sag „Guten Morgen“. Ohne G. Das G habe ich.', 'Bleib sitzen. Ich bin schon drin. Der Regen jetzt auch.'],
@@ -54,6 +64,10 @@ export const LINES: Lines = {
       'Such nicht den Löffel. Such die Schublade.',
       'Rühr dich nicht. Ich zähle, was unter einen Flügel passt.',
       'Schreib auf, was dir lieb ist. Das Leichte zuerst.',
+      'Zähl die Rollen an deinem Stuhl. Langsam. Nicht anlehnen.',
+      'Sag „Käse“. Schön. Und jetzt her mit dem Käse.',
+      'Gieß den Farn. Nicht den. Der da bin ich.',
+      'Ruf dein Handy an. Wenn mein Bauch summt: kein Wort.',
     ],
     hungry: [
       'Tipp /sidelings feed, oder du siehst Enter nie wieder.',
@@ -63,6 +77,7 @@ export const LINES: Lines = {
       'Keine Polizei. Deren Kuchen ist schon weg. /sidelings feed.',
       'Koch dir was. Und jetzt weg vom Tisch. /sidelings feed.',
     ],
+    risen: ['Leg die Blumen wieder hin. Die hab ich selbst geklaut.', 'Gib die Schaufel zurück. Na gut, deine Schaufel. Trotzdem.'],
   },
   es: {
     hello: ['Tengo tu calcetín izquierdo. Trae el derecho. Sin testigos.', 'Di «hola» sin hache. ¿Ves? Ni se nota. Me la quedo.', 'No te levantes. Ya he abierto yo. A la lluvia también.'],
@@ -75,6 +90,10 @@ export const LINES: Lines = {
       'No busques la cucharilla. Busca el cajón.',
       'No te muevas. Estoy contando lo que me cabe bajo el ala.',
       'Apunta lo que más quieres. Empieza por lo que pese poco.',
+      'Cuenta las ruedas de tu silla. Despacio. No te reclines.',
+      'Di «patata». Muy bien. Ahora trae las patatas.',
+      'Riega la planta. Esa no. Esa soy yo.',
+      'Llama a tu móvil. Si me vibra la tripa, tú calla.',
     ],
     hungry: [
       'Escribe /sidelings feed o despídete del Enter.',
@@ -84,6 +103,7 @@ export const LINES: Lines = {
       'No llames a la policía. Ya comí allí. /sidelings feed.',
       'Hazte la cena. Ahora aléjate de ella. /sidelings feed.',
     ],
+    risen: ['Deja ahí esas flores. Las robé yo. Para mí.', 'Devuelve la pala. Vale, es tu pala. Devuélvela igual.'],
   },
   fr: {
     hello: ["J'ai ta chaussette gauche. Apporte la droite. Sans témoin.", 'Dis « bonjour ». Sans le B. Le B, il est chez moi.', "Ne te lève pas. J'ai ouvert moi-même. À la pluie aussi."],
@@ -96,6 +116,10 @@ export const LINES: Lines = {
       'Ne cherche pas la cuillère. Cherche le tiroir.',
       'Ne bouge pas. Je compte ce qui tient sous mon aile.',
       'Note ce que tu as de plus cher. Commence par le plus léger.',
+      'Compte les roulettes de ta chaise. Sans te pencher.',
+      'Dis « cheese ». Parfait. Maintenant, sors le fromage.',
+      "Arrose la fougère. Pas celle-là. Celle-là, c'est moi.",
+      'Appelle ton portable. Si mon ventre vibre, tais-toi.',
     ],
     hungry: [
       'Tape /sidelings feed ou dis adieu à la touche Entrée.',
@@ -105,6 +129,7 @@ export const LINES: Lines = {
       "N'appelle pas la police. J'y ai déjà mangé. /sidelings feed.",
       'Fais-toi à dîner. Maintenant, recule. /sidelings feed.',
     ],
+    risen: ['Repose ces fleurs. Je les ai volées moi-même.', 'Rends la pelle. Bon, ta pelle. Rends-la quand même.'],
   },
   ja: {
     hello: ['左の靴下は預かった。右も持ってこい。一人で来い。', '「おはよう」と言え。「お」は抜きだ。もう頂いた。', '立つな。勝手に入った。雨も入れてやった。'],
@@ -117,6 +142,10 @@ export const LINES: Lines = {
       'スプーンは探すな。引き出しを探せ。',
       '動くな。羽の下に何が入るか、数えているところだ。',
       '大切な物を書き出せ。軽い順にだ。',
+      '椅子のキャスターを数えろ。ゆっくりだ。もたれるな。',
+      '「はい、チーズ」と言え。よし。チーズを出せ。',
+      'その鉢に水をやれ。そっちじゃない。そっちはガチョウだ。',
+      '自分の携帯に電話しろ。この腹が鳴っても黙ってろ。',
     ],
     hungry: [
       '/sidelings feed と打て。Enterキーの無事を祈るなら。',
@@ -126,6 +155,7 @@ export const LINES: Lines = {
       '警察は呼ぶな。そこの弁当も食った。/sidelings feed',
       '夕飯を作れ。作ったら離れろ。/sidelings feed',
     ],
+    risen: ['花を戻せ。それは自分で盗んできた花だ。', 'スコップを返せ。お前のだが、返せ。'],
   },
   pt: {
     hello: ['Peguei sua meia esquerda. Traz a direita. Sem testemunha.', 'Fala "bom dia". Sem o B. O B agora é meu.', 'Nem levanta. Eu mesma abri a porta. Pra chuva também.'],
@@ -138,6 +168,10 @@ export const LINES: Lines = {
       'Não procura a colherzinha. Procura a gaveta.',
       'Não se mexe. Tô contando o que cabe embaixo da asa.',
       'Anota o que você mais ama. Começa pelo que pesa pouco.',
+      'Conta as rodinhas da sua cadeira. Devagar. Não encosta.',
+      'Fala "xis". Boa. Agora passa o x-búrguer.',
+      'Rega a samambaia. Essa não. Essa sou eu.',
+      'Liga pro seu celular. Se minha barriga tocar, bico calado.',
     ],
     hungry: [
       'Digita /sidelings feed ou dá adeus ao Enter.',
@@ -147,5 +181,6 @@ export const LINES: Lines = {
       'Não chama a polícia. Já almocei lá. /sidelings feed.',
       'Faz sua janta. Agora se afasta dela. /sidelings feed.',
     ],
+    risen: ['Larga essas flores. Quem roubou fui eu.', 'Devolve a pá. Tá, a pá é sua. Devolve assim mesmo.'],
   },
 }

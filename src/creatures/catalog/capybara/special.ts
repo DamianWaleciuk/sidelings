@@ -6,7 +6,7 @@ import type { Special } from '../../model/scene'
 const HEAD: HalfRows = { 0: '..............', 1: '..OO..........', 2: '..OOOOOOOOOOOO', 3: '..O.O.........' }
 const BARE = { left: HEAD, right: HEAD }
 
-const props = {
+export const PROPS = {
   orange: ['.AAAAAA.', 'AAAAAAAA', 'AAAAAAAA', '.AAAAAA.'],
   bubbles: ['.W......W.....W........W....', 'WWW..W.WWW...WWW..W...WWW.W.', '.W......W.....W........W....'],
   low: mirrored(['W..W....WWWW.W', '.WWW..WWWWWWWW', 'WWWWWWWWWWWWWW', '.WWWWWWWWWWWWW']),
@@ -27,7 +27,7 @@ const props = {
 /** A geyser goes off under it. It does not so much as open its eyes. */
 export const SPECIAL: Special = {
   palette: { V: '#d8f2fb' },
-  props,
+  props: PROPS,
   steps: [
     { eyes: 'closed', ms: 500 },
     { eyes: 'closed', over: [['bubbles', 0, 17]], ms: 220 },

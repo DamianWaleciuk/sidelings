@@ -9,7 +9,8 @@ import { foodsOf, parseTokens } from './food/foods'
 import { GENDERS, LANGUAGES, LANGUAGE_CODES, isGender, readLanguage } from './language'
 import { currentPet, loadOwned } from './pet/collection'
 import { tellNature } from './pet/nature'
-import { goToBed, petIt, react, wakeUp } from './pet/mood'
+import { bury, petIt, rise } from './pet/clicking'
+import { goToBed, leaveGrave, react, wakeUp } from './pet/mood'
 import { hush, say } from './pet/speech'
 import { loadSettings, loadWords, saveSettings } from './settings'
 import { FEED_PANE } from './ui/panes/feed'
@@ -21,7 +22,7 @@ import { capital, petName, wordsIn } from './words'
 import type { Wording } from './words'
 
 /** Moods to look at by hand; going to bed has a command of its own. */
-const MOODS: readonly Mood[] = ['idle', 'bored', 'work', 'eat', 'happy', 'sad', 'special']
+const MOODS: readonly Mood[] = ['idle', 'bored', 'work', 'eat', 'happy', 'sad', 'special', 'petted', 'hurt', 'grave', 'risen']
 
 export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | pets [name | hide] | settings | pet | sleep | wake | language [name] | gender [he | she | any] | <mood>]'
 
@@ -32,7 +33,7 @@ export async function feed($: EngineInterface, tokens: number): Promise<boolean>
   const pet = await currentPet($)
   const isFed = await putIn($, tokens)
   const isFavourite = foodsOf(pet).some(food => food.id === pet.nature.favourite && food.tokens === tokens)
-  if (isFed) await react($, 'eat', isFavourite ? 'happy' : undefined)
+  if (isFed) await react($, 'eat', { then: isFavourite ? 'happy' : undefined })
   return isFed
 }
 
@@ -104,7 +105,8 @@ export async function openSettings($: EngineInterface): Promise<string> {
 /** Brings a creature out in place of the one there is, also where nobody was shown. */
 export async function choosePet($: EngineInterface, id: string): Promise<void> {
   await saveSettings($, { pet: id, isHidden: false })
-  // What the last one was saying goes with it.
+  // What the last one was saying goes with it, and so does its grave.
+  await leaveGrave($)
   await hush($)
   await react($, 'happy')
   await say($, 'hello', { isAsked: true })
@@ -113,6 +115,7 @@ export async function choosePet($: EngineInterface, id: string): Promise<void> {
 /** Shows nobody, in any session: no pet, no remarks and no tokens used. */
 export async function hidePet($: EngineInterface): Promise<void> {
   await saveSettings($, { isHidden: true })
+  await leaveGrave($)
   await hush($)
 }
 
@@ -182,7 +185,9 @@ export async function runCommand($: EngineInterface, argument: string): Promise<
   }
   if (name === 'wake') return (await wakeUp($)) ? words.goodMorning : words.alreadyUp
   if (isMood(argument)) {
-    await react($, argument)
+    if (argument === 'grave') await bury($)
+    else if (argument === 'risen') await rise($)
+    else await react($, argument, { hasBurst: argument === 'petted' })
     return words.playing(argument)
   }
   return words.usage(ARGUMENTS, MOODS.join(', '))

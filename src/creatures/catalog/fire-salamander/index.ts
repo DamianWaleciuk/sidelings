@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** The end of its tail swings out from under it and up. */
@@ -169,6 +170,7 @@ export default createCreature({
     { left: BLAZE, right: BLAZE_RIGHT, eyes: 'smiling', ms: 900 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 10,
   twitch: TAIL_UP,
   // The face hangs, and the corners of the mouth with it.

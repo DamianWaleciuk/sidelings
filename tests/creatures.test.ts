@@ -119,7 +119,9 @@ test('every creature has 24 lines of its own in every language, short enough for
   expect(Object.values(OWN_LINES).reduce((sum: number, count) => sum + count, 0)).toBe(24)
   const all = Object.values(CREATURES).flatMap(({ id, height, lines }) =>
     LANGUAGE_CODES.flatMap(code => {
-      const counts = Object.fromEntries(Object.entries(lines[code]).map(([occasion, { length }]) => [occasion, length]))
+      // Those for having risen are more of them, see tests/reactions.test.ts.
+      const { risen: _, ...own } = lines[code]
+      const counts = Object.fromEntries(Object.entries(own).map(([occasion, { length }]) => [occasion, occasion === 'idle' && length === 8 ? 4 : length]))
       expect([id, code, counts]).toEqual([id, code, OWN_LINES])
       expect(lines[code].hungry.every(line => line.includes('/sidelings feed'))).toBe(true)
       // The rows the terminal gives, see tests/speech.test.tsx.

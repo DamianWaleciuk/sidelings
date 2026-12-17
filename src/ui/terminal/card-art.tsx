@@ -1,7 +1,7 @@
 import type { Elements, RenderElement } from 'claude-code'
 
 import type { Act } from '../../../types'
-import { animationOf } from '../../creatures/model/animation'
+import { playOf } from '../../creatures/model/play'
 import { CELL_HEIGHT } from '../../creatures/model/paint'
 import type { Creature } from '../../creatures/model/creature'
 import { MOST_STARS, barOf } from '../../pet/nature'
@@ -57,7 +57,7 @@ export const drawStats =
   }
 
 /** The card's stars, pet, words and bars in characters. The pet moves where drawing code runs, and stands still elsewhere. */
-export function drawCardArt(elements: Elements['terminal'] | Elements['desktop'] | Elements['mobile'], pet: Creature, act: Act): CardArt {
+export function drawCardArt(elements: Elements['terminal'] | Elements['desktop'] | Elements['mobile'], pet: Creature, { mood, id }: Act): CardArt {
   const { Box, Text } = elements
   const size = sizeOf(pet)
   return {
@@ -69,11 +69,12 @@ export function drawCardArt(elements: Elements['terminal'] | Elements['desktop']
     stars: drawStars(elements)(pet),
     portrait: (columns, rows) => {
       const scale = scaleIn(Math.min(columns / size.columns, rows / size.rows))
-      const props: PetProps = { creature: pet.id, ...act, scale }
+      // There is no room for a burst.
+      const props: PetProps = { creature: pet.id, mood, id, scale }
       return 'Client' in elements ? (
         <elements.Client key="pet" module="./Pet.tsx" props={props} width={size.columns * scale} height={size.rows * scale} />
       ) : (
-        drawScaled(elements, animationOf(pet, act)[0].grid, pet.palette, scale)
+        drawScaled(elements, playOf(pet, { mood, id }).still.grid, pet.palette, scale)
       )
     },
     facts: (facts, columns) => (
@@ -97,5 +98,5 @@ export function drawCardArt(elements: Elements['terminal'] | Elements['desktop']
 /** Draws a creature sitting still, without the free row above it. */
 export const drawStill =
   (elements: Pick<Elements['terminal'], 'Box' | 'Text'>) =>
-  ({ animations, palette }: Creature): RenderElement =>
-    drawGrid(elements, animations.idle[0].grid.slice(CELL_HEIGHT), palette)
+  ({ still, palette }: Creature): RenderElement =>
+    drawGrid(elements, still.slice(CELL_HEIGHT), palette)

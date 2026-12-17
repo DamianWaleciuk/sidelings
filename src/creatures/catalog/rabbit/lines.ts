@@ -12,6 +12,10 @@ export const LINES: Lines = {
       "You're not moving either. Any rabbits in the family?",
       'I counted my paws. Still four. Your turn.',
       'You do nothing so well. You have to be born with it.',
+      "The sunny patch moved on. I'll wait. It's back tomorrow.",
+      "I started this yawn on Tuesday. I'll finish it after a nap.",
+      "A hare raced the tortoise, not me. I'd never have entered.",
+      'The rug: 9 out of 10. One point off, I had to walk there.',
     ],
     hungry: [
       'My bowl has an echo. /sidelings feed?', 'Hungry. And the fridge is three hops away. /sidelings feed.',
@@ -19,6 +23,10 @@ export const LINES: Lines = {
       'I nibbled your notes. Too dry. /sidelings feed.',
       'My tummy hopped. I did not. /sidelings feed.',
       'Dreamt of lunch. Woke up too soon. /sidelings feed.',
+    ],
+    risen: [
+      'I ate my own cross. It was a carrot. Worth getting up for.',
+      'Dark, quiet, no alarm clock. I only came up for my pillow.',
     ],
   },
   pl: {
@@ -32,6 +40,10 @@ export const LINES: Lines = {
       'Też się nie ruszasz. Masz w rodzinie króliki?',
       'Policzyłem łapy. Dalej cztery. Twoja kolej.',
       'Świetnie nic nie robisz. Z tym się trzeba urodzić.',
+      'Plama słońca poszła dalej. Nie gonię. Jutro tu wróci.',
+      'We wtorek zacząłem ziewać. Dokończę po drzemce.',
+      'Z żółwiem ścigał się zając. Ja bym się nawet nie zapisał.',
+      'Dywan: 9 na 10. Punkt w dół, bo trzeba było tam dojść.',
     ],
     hungry: [
       'W misce słychać echo. /sidelings feed?', 'Głodny jestem. A do lodówki trzy kicnięcia. /sidelings feed.',
@@ -39,6 +51,10 @@ export const LINES: Lines = {
       'Skubnąłem twoje notatki. Suche. /sidelings feed.',
       'Burczy mi w brzuchu i budzi mnie. /sidelings feed.',
       'Śnił mi się obiad. Nie zdążyłem zjeść. /sidelings feed.',
+    ],
+    risen: [
+      'Zjadłem własny krzyż. Był z marchewki. Warto było wstać.',
+      'Ciemno, cicho, żadnych budzików. Wstałem tylko po poduszkę.',
     ],
   },
   de: {
@@ -52,6 +68,10 @@ export const LINES: Lines = {
       'Du rührst dich auch nicht. Hasen in der Familie?',
       'Pfoten gezählt. Immer noch vier. Du bist dran.',
       'Du machst sehr gut nichts. Das muss man im Blut haben.',
+      'Der Sonnenfleck ist weg. Ich warte. Morgen kommt er wieder.',
+      'Am Dienstag fing ich an zu gähnen. Der Rest folgt.',
+      'Das Rennen mit dem Igel? Nicht verloren. Nur gut geschlafen.',
+      'Der Teppich: 9 von 10. Punktabzug, ich musste hinlaufen.',
     ],
     hungry: [
       'In meinem Napf hallt es. /sidelings feed?', 'Hunger. Kühlschrank: drei Hopser. Zu viel. /sidelings feed.',
@@ -59,6 +79,10 @@ export const LINES: Lines = {
       'Deine Notizen angeknabbert. Trocken. /sidelings feed.',
       'Mein Bauch knurrt und weckt mich. /sidelings feed.',
       'Vom Essen geträumt. Zu früh aufgewacht. /sidelings feed.',
+    ],
+    risen: [
+      'Ich habe mein Grabkreuz gegessen. Möhre. Das war es wert.',
+      'Dunkel, still, kein Wecker. Ich hole nur eben mein Kissen.',
     ],
   },
   es: {
@@ -72,6 +96,10 @@ export const LINES: Lines = {
       'Tampoco te mueves. ¿Hay conejos en tu familia?',
       'Conté mis patas. Siguen siendo cuatro. Te toca.',
       'Qué bien se te da no hacer nada. Con eso se nace.',
+      'La mancha de sol se ha ido. No la sigo. Mañana vuelve.',
+      'El martes empecé a bostezar. Termino después de la siesta.',
+      'Con la tortuga corrió una liebre. Yo ni me habría apuntado.',
+      'La alfombra: 9 de 10. Un punto menos: hubo que andar.',
     ],
     hungry: [
       'Mi cuenco tiene eco. ¿/sidelings feed?', 'Tengo hambre. Y la nevera, a tres saltos. /sidelings feed.',
@@ -79,6 +107,10 @@ export const LINES: Lines = {
       'Mordisqueé tus notas. Muy secas. /sidelings feed.',
       'Me rugen las tripas y me despiertan. /sidelings feed.',
       'Soñé con la comida. Desperté antes. /sidelings feed.',
+    ],
+    risen: [
+      'Me comí mi propia cruz. Era de zanahoria. Valió la pena.',
+      'Oscuro, sin ruido ni despertador. Solo subo por la almohada.',
     ],
   },
   fr: {
@@ -92,6 +124,10 @@ export const LINES: Lines = {
       'Tu ne bouges pas non plus. Des lapins en famille ?',
       "J'ai compté mes pattes. Toujours quatre. À toi.",
       'Tu ne fais rien, et très bien. Il faut être né pour ça.',
+      "Le carré de soleil a bougé. J'attends. Il repasse demain.",
+      "J'ai commencé à bâiller mardi. Je finis après la sieste.",
+      "La course avec la tortue ? Un lièvre. Moi, j'étais couché.",
+      "Le tapis : 9 sur 10. Un point en moins, j'ai dû y aller.",
     ],
     hungry: [
       "Il y a de l'écho dans mon bol. /sidelings feed ?", "J'ai faim. Et le frigo est à trois bonds. /sidelings feed.",
@@ -100,6 +136,10 @@ export const LINES: Lines = {
       'Mon ventre gargouille et me réveille. /sidelings feed.',
       "J'ai rêvé du repas. Réveillé trop tôt. /sidelings feed.",
     ],
+    risen: [
+      "J'ai mangé ma croix. En carottes. Ça valait de se lever.",
+      "Noir, calme, sans réveil. Je viens juste prendre l'oreiller.",
+    ],
   },
   ja: {
     hello: ['両耳を立てたよ。今日の努力はここまで。', 'ひと跳ねで来た。もう横になりたい。', 'もう来たの？ぼくもすぐ起きるつもりだったよ。あした。'],
@@ -107,13 +147,26 @@ export const LINES: Lines = {
     error: ['ほっとけば自然に治るかも。ぼくの働く気も自然に消えたし。', 'エラー？起きないよ。赤いのは、ここからでも見えるし。', 'ひと晩寝て考えたら？ぼくは何でも寝て考えることにしてる。'],
     pet: ['左の耳もお願い。やきもち焼くから。', 'うれしいと鼻がひくひくするよ。よく見て。', 'うん、そこ。その間、ぼくは何もしないでおくね。得意なんだ。'],
     sleep: ['耳をたたんで、ひと眠り。これだけは真面目にやるよ。', 'とてもおそいにんじんの夢を見てる。'],
-    idle: ['足がしびれて寝ちゃった。えらい足だ。', 'そっちも動かないね。親戚にうさぎいる？', '足を数えたら、まだ四本。次はそっちの番。', '何もしないの、上手だね。それは生まれつきの才能だよ。'],
+    idle: [
+      '足がしびれて寝ちゃった。えらい足だ。',
+      'そっちも動かないね。親戚にうさぎいる？',
+      '足を数えたら、まだ四本。次はそっちの番。',
+      '何もしないの、上手だね。それは生まれつきの才能だよ。',
+      '日だまりが動いちゃった。追わないよ。あしたまた来るから。',
+      'このあくび、火曜に始めたんだ。続きは昼寝のあとでね。',
+      'かめに負けたんじゃないよ。あの昼寝がよすぎただけ。',
+      'じゅうたんは10点中9点。そこまで歩いたから、一点引いた。',
+    ],
     hungry: [
       'お皿がからっぽ。/sidelings feed して？', 'おなかすいた。冷蔵庫までは三跳ねもある。/sidelings feed',
       'お皿をなめたら、お皿の味。/sidelings feed',
       'メモをかじった。ぱさぱさ。/sidelings feed',
       'おなかが鳴って眠れないよ。/sidelings feed',
       'ごはんの夢、食べる前に起きた。/sidelings feed',
+    ],
+    risen: [
+      'お墓の十字架、にんじんだった。食べたよ。起きてよかった。',
+      '暗くて静かで、目覚ましもない。枕を取りに来ただけだよ。',
     ],
   },
   pt: {
@@ -127,6 +180,10 @@ export const LINES: Lines = {
       'Você também não se mexe. Tem coelho na família?',
       'Contei minhas patas. Ainda são quatro. Sua vez.',
       'Que talento pra não fazer nada. Isso vem de berço.',
+      'A manchinha de sol andou. Não vou atrás. Amanhã ela volta.',
+      'Comecei a bocejar na terça. Termino depois da soneca.',
+      'Quem correu com a tartaruga foi a lebre. Eu nem fui ver.',
+      'O tapete: nota 9. Perdeu um ponto, tive que andar até lá.',
     ],
     hungry: [
       'Minha tigela faz eco. /sidelings feed?', 'Com fome. E a geladeira fica a três pulos. /sidelings feed.',
@@ -134,6 +191,10 @@ export const LINES: Lines = {
       'Mordisquei suas notas. Secas demais. /sidelings feed.',
       'Minha barriga ronca e me acorda. /sidelings feed.',
       'Sonhei com o almoço. Acordei antes. /sidelings feed.',
+    ],
+    risen: [
+      'Comi a minha própria cruz. Era de cenoura. Valeu levantar.',
+      'Escuro, quieto, sem despertador. Só vim pegar o travesseiro.',
     ],
   },
 }

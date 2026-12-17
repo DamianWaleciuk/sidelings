@@ -1,5 +1,6 @@
 import { EMPTY } from '../../creatures/model/creature'
 import type { Animation, Grid, Palette, Step } from '../../creatures/model/creature'
+import type { Play } from '../../creatures/model/play'
 import { COLOURS } from '../styles/theme'
 
 /** One path for each colour, a rectangle for each run of dots. The theme's `text` becomes a grey, as an image knows no theme. */
@@ -14,17 +15,22 @@ function pathsOf(grid: Grid, palette: Palette): string {
   return [...paths].map(([key, d]) => `<path fill="${palette[key] === 'text' ? COLOURS.grey : palette[key]}" d="${d}"/>`).join('')
 }
 
-export type PictureOptions = { width?: number; isOnce?: boolean; still?: Step }
+export type PictureOptions = { width?: number; isOnce?: boolean; still?: Step; play?: number }
+
+/** How a picture plays what the creature does in the act with this id. */
+export const playing = ({ isOnce, still }: Play, id: number): PictureOptions => ({ isOnce, still, ...(isOnce && { play: id }) })
 
 /**
  * An animation as one picture that plays by itself, for a surface that draws
  * images but runs no code of ours: each pose is drawn once and shown in its
  * turns, and the whole moves to the `x` of each step. The picture is as wide as
  * the pose unless told how wide. Played once, it stays on its last step. With
- * reduced motion it shows the `still` step, the first one unless told.
+ * reduced motion it shows the `still` step, the first one unless told. The
+ * editor leaves a picture as it is while its source is the same, so each `play`
+ * has a number in it: another one begins from the start.
  */
 export function toSvg(animation: Animation, palette: Palette, options: PictureOptions = {}): string {
-  const { width = animation[0].grid[0]?.length ?? 0, isOnce = false, still = animation[0] } = options
+  const { width = animation[0].grid[0]?.length ?? 0, isOnce = false, still = animation[0], play } = options
   const length = animation.reduce((sum, { ms }) => sum + ms, 0)
   let ms = 0
   const steps = animation.map(step => {
@@ -49,5 +55,5 @@ export function toSvg(animation: Animation, palette: Palette, options: PictureOp
     '@media(prefers-reduced-motion:reduce){g{animation:none!important}#p0{visibility:visible}}',
   ].join('')
   const groups = poses.map(([, grid], index) => `<g class="p" id="p${index}">${pathsOf(grid, palette)}</g>`).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${animation[0].grid.length}" shape-rendering="crispEdges"><style>${css}</style><g id="m">${groups}</g></svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${animation[0].grid.length}" shape-rendering="crispEdges"${play === undefined ? '' : ` data-play="${play}"`}><style>${css}</style><g id="m">${groups}</g></svg>`
 }

@@ -28,6 +28,10 @@ export const LINES: Lines = {
       'Do we poke the human? Four arms for, four against. Recount!',
       'I blended in on a video call. They promoted the bookcase.',
       'I spotted a gap in your calendar. There. Not any more.',
+      'Team building! Arm three fell back. Arm four was on a call.',
+      'Annual review of arm six: grasps things fast. Never lets go.',
+      "Hot-desking: all eight arms booked your mouse. It's so warm.",
+      'Our five-year plan was on the whiteboard. Arm eight leaned.',
     ],
     hungry: [
       'Lunch status: in progress. Since dawn. /sidelings feed.',
@@ -37,6 +41,7 @@ export const LINES: Lines = {
       'Hunger is top priority. Lunch: overdue. /sidelings feed.',
       'I ate the low-hanging fruit. It was wax. /sidelings feed.',
     ],
+    risen: ['I was offline. Arm four answered for me. Faster, they say.', "They closed me along with the topic. I'm reopening it."],
   },
   pl: {
     hello: [
@@ -65,6 +70,10 @@ export const LINES: Lines = {
       'Szturchamy człowieka? Cztery macki za, cztery przeciw. Pat.',
       'Wtopiłam się w tło na callu. Awans dostał regał.',
       'Widzę u ciebie okienko w kalendarzu. Już nie widzę.',
+      'Integracja! Macka trzecia pada w tył. Czwarta ma calla.',
+      'Ocena roczna macki szóstej: chwyta w lot. Nie puszcza.',
+      'Hot desk: osiem macek chce twoją myszkę. Bo jest ciepła.',
+      'Plan na pięć lat był na tablicy. Macka ósma się oparła.',
     ],
     hungry: [
       'Status obiadu: w realizacji. Od rana. /sidelings feed.',
@@ -74,6 +83,7 @@ export const LINES: Lines = {
       'Głód ma priorytet. Obiad na wczoraj. /sidelings feed.',
       'Slajd drugi: pusta miska. Pierwszy zjadłam. /sidelings feed.',
     ],
+    risen: ['Byłam offline. Macka czwarta odpisywała za mnie. Szybciej.', 'Zamknęli mnie razem z tematem. Otwieram go ponownie.'],
   },
   de: {
     hello: [
@@ -102,6 +112,10 @@ export const LINES: Lines = {
       'Mensch anstupsen? Vier Arme dafür, vier dagegen. Stichwahl!',
       'Im Videocall war ich getarnt. Befördert wurde das Regal.',
       'In deinem Kalender ist eine Lücke. Moment. Jetzt nicht mehr.',
+      'Teambuilding! Arm drei fällt nach hinten. Arm vier googelt.',
+      'Jahresgespräch mit Arm sechs: fasst schnell auf. Klebt dann.',
+      'Desksharing: Alle acht Arme wollen deine Maus. Sie ist warm.',
+      'Der Fünfjahresplan stand am Whiteboard. Bis Arm acht kam.',
     ],
     hungry: [
       'Status Essen: in Arbeit. Seit heute früh. /sidelings feed.',
@@ -111,6 +125,7 @@ export const LINES: Lines = {
       'Hunger hat Prio eins. Essen bis gestern. /sidelings feed.',
       'Beim Essen bin ich ganz bei dir. Achtarmig. /sidelings feed.',
     ],
+    risen: ['Ich war offline. Arm vier hat geantwortet. Sogar schneller.', 'Man hat mich zu den Akten gelegt. Bitte um Wiedervorlage.'],
   },
   es: {
     hello: [
@@ -139,6 +154,10 @@ export const LINES: Lines = {
       'Cuatro brazos quieren darte un toquecito. Los otros, dos.',
       'Me camuflé en la videollamada. Ascendieron a la estantería.',
       'Veo un hueco en tu agenda. Ya no lo veo.',
+      '¡Team building! El brazo tres cae. El cuatro teletrabaja.',
+      'Evaluación anual del brazo seis: muy apegado a la mesa.',
+      'Puesto flexible: ocho brazos en tu ratón. Está calentito.',
+      'El plan a cinco años estaba en la pizarra. Se apoyó el ocho.',
     ],
     hungry: [
       'Comida de trabajo. Trabajo hay. Comida, no. /sidelings feed.',
@@ -148,6 +167,7 @@ export const LINES: Lines = {
       'Diapositiva 2: cuenco vacío. Me comí la 1. /sidelings feed.',
       'El tema está sobre la mesa. El plato, no. /sidelings feed.',
     ],
+    risen: ['Estuve offline. El brazo cuatro contestó por mí. Mejor.', 'Me archivaron junto con el tema. Pido reabrirlo.'],
   },
   fr: {
     hello: [
@@ -176,6 +196,10 @@ export const LINES: Lines = {
       "On t'embête ? Quatre bras pour, quatre contre. On revote.",
       "Camouflé pendant la visio. C'est l'étagère qu'on a promue.",
       "Je vois un créneau libre dans ton agenda. Voilà, c'est pris.",
+      'Team building ! Le bras trois tombe. Le quatre est en visio.',
+      'Bilan annuel du bras six : très attaché à son bureau.',
+      'Flex office : huit bras sur ta souris. Elle est toute tiède.',
+      'Le plan à cinq ans était au tableau. Le bras huit aussi.',
     ],
     hungry: [
       'Déjeuner : en cours. Depuis ce matin. /sidelings feed.',
@@ -185,6 +209,7 @@ export const LINES: Lines = {
       'Diapo deux : bol vide. La une était bonne. /sidelings feed.',
       'Tout est sur la table. Sauf le plat. /sidelings feed.',
     ],
+    risen: ["J'étais hors ligne. Le bras quatre a répondu. En mieux.", "On m'a classé avec le dossier. Je rouvre le dossier."],
   },
   ja: {
     hello: ['お疲れさまです。ご相談が八件あります。腕一本に一件です。', 'お世話になります。握手した二番の腕が取れません。', '九時はあなたの枠です。前後は私と私の打ち合わせです。'],
@@ -197,6 +222,10 @@ export const LINES: Lines = {
       'つつくか採決します。賛成四本、反対四本。もう一度。',
       '背景に溶けこんで会議に出たら、本棚が昇進しました。',
       'カレンダーに空きがありますね。今、埋めました。',
+      'チーム研修です。三番が倒れ、四番は電話中でした。',
+      '六番の腕の年次評価。「机から離れない」。吸盤のせいです。',
+      '席は自由です。八本ともあなたのマウス希望です。温かいので。',
+      '五か年計画は白板にありました。八番がもたれるまでは。',
     ],
     hungry: [
       'ランチ会議です。会議だけ出ました。/sidelings feed',
@@ -206,6 +235,7 @@ export const LINES: Lines = {
       '資料の二枚目は空のお皿。一枚目は食べました。/sidelings feed',
       '空腹が最優先です。昼食の期限は昨日でした。/sidelings feed',
     ],
+    risen: ['不在中は四番の腕が返信していました。好評でした。', '私ごと「完了」にされました。差し戻しをお願いします。'],
   },
   pt: {
     hello: [
@@ -234,6 +264,10 @@ export const LINES: Lines = {
       'Cutuco ou não? Quatro braços a favor, quatro não. VAR!',
       'Me camuflei na videochamada. Promoveram a estante.',
       'Vi um espaço livre na sua agenda. Não vejo mais.',
+      'Team building! O braço três se jogou. O quatro está em call.',
+      'Avaliação anual do braço seis: muito apegado à mesa.',
+      'Mesa compartilhada: oito braços no seu mouse. Tá quentinho.',
+      'O plano de cinco anos estava na lousa. O braço oito também.',
     ],
     hungry: [
       'Status do almoço: em andamento. Desde cedo. /sidelings feed.',
@@ -243,5 +277,6 @@ export const LINES: Lines = {
       'Slide dois: tigela vazia. Comi o um. /sidelings feed.',
       'Mandei minha fome por e-mail, com anexo. /sidelings feed.',
     ],
+    risen: ['Fiquei offline. O braço quatro respondeu por mim. Melhor.', 'Me arquivaram junto com o assunto. Estou reabrindo.'],
   },
 }

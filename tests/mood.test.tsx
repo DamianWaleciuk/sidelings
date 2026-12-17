@@ -1,5 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 
+import { BUBBLE_RANGE, FAST_MS } from '../src/click-rules'
 import { paint } from '../src/creatures/model/paint'
 import { sadMsOf } from '../src/pet/nature'
 import rabbit from '../src/creatures/catalog/rabbit'
@@ -159,7 +160,11 @@ test('a pane above the prompt takes the pet and its bubble on top of it, and giv
   unmountPane = () => pane.unmount()
   await clock.advance(1)
   expect(await beside.find({ key: 'pet' })).toBeUndefined()
-  await pane.pointer({ type: 'down', x: 4, y: 4, button: 'left', in: 'pet' })
+  // Petting brings a bubble at a click drawn by chance.
+  for (let count = 0; count < BUBBLE_RANGE[1] && (await pane.find({ key: 'bubble' })) === undefined; count += 1) {
+    await clock.advance(FAST_MS + 1)
+    await pane.pointer({ type: 'down', x: 4, y: 4, button: 'left', in: 'pet' })
+  }
   expect(await pane.find({ key: 'bubble' })).toBeDefined()
 
   // Beside the transcript it covers nothing.

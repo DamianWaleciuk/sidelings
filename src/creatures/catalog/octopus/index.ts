@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** The raised arm lies down along the others. */
@@ -130,6 +131,7 @@ export default createCreature({
     { left: THIRD_UP, right: THIRD_UP, eyes: 'smiling', ms: 800 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 10,
   twitch: ARM_UP,
   sad: DROOPING,

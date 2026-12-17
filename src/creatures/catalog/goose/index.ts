@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** Wings up beside the neck, the bill wide open and a tongue in it. */
@@ -112,6 +113,7 @@ export default createCreature({
     { left: WINGS_UP, right: WINGS_UP, ms: 900 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 12,
   twitch: { 0: '....OO..OOOO' },
   sad: DROOPING,

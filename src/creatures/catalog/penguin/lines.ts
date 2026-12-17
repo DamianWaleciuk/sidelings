@@ -28,6 +28,10 @@ export const LINES: Lines = {
       "Reaching for the mouse, I see. I don't judge. I take notes.",
       'Bored? Compile something. That is how I spend my holidays.',
       'Downtime? Mine has been down since Wednesday. I say: stable.',
+      'Doing nothing takes 4% on my system. I wrote that part.',
+      'My wallpaper is white. Not a setting. It is the glacier.',
+      'The user group for my system met today. I was on time.',
+      "I do not 'waddle'. I 'balance'. At low speed.",
     ],
     hungry: [
       'I am hungry. Filing that as a critical bug. /sidelings feed.',
@@ -36,6 +40,10 @@ export const LINES: Lines = {
       "'Access denied', says the tin. I'm root! /sidelings feed.",
       "Not a plea, a command: /sidelings feed. Mind the slash.",
       "'Fishy' is an adjective. I want a herring. /sidelings feed.",
+    ],
+    risen: [
+      "Not 'dead'. 'Frozen'. I had to restart myself by hand.",
+      'Down there, somebody asked what I run. I nearly stayed.',
     ],
   },
   pl: {
@@ -65,6 +73,10 @@ export const LINES: Lines = {
       'Widzę, że ręka idzie do myszki. Nie oceniam. Notuję.',
       'Nudzisz się? Skompiluj coś. Ja tak spędzam wakacje.',
       'Przestój? Mój system stoi od środy. Mówię na to: stabilny.',
+      'U mnie nicnierobienie zajmuje 4% procesora. Sam to pisałem.',
+      'Tapetę mam białą. To nie ustawienie. To lodowiec.',
+      'Był dziś zjazd użytkowników mojego systemu. Przyszedłem.',
+      'Nie „człapię”, tylko „utrzymuję równowagę”. Powoli.',
     ],
     hungry: [
       'Jestem głodny. Zgłaszam błąd krytyczny. /sidelings feed.',
@@ -73,6 +85,10 @@ export const LINES: Lines = {
       'Puszka: „Brak uprawnień”. Mnie, rootowi! /sidelings feed.',
       'To nie prośba, to polecenie: /sidelings feed. Przez ukośnik.',
       '„Śledź”, nie „rybka”. Trochę szacunku. /sidelings feed.',
+    ],
+    risen: [
+      'Nie „umarł”, tylko „zamarzł”. Restart zrobiłem ręcznie.',
+      'Tam na dole ktoś spytał o mój system. O mało nie zostałem.',
     ],
   },
   de: {
@@ -102,6 +118,10 @@ export const LINES: Lines = {
       'Die Hand geht zur Maus. Ich urteile nicht. Ich notiere.',
       'Langweilig? Kompilier was. So verbringe ich meinen Urlaub.',
       'Stillstand? Meins steht seit Mittwoch. Ich nenne es stabil.',
+      'Nichtstun kostet bei mir 4 % CPU. Den Teil schrieb ich.',
+      'Mein Hintergrund ist weiß. Kein Bild. Das ist der Gletscher.',
+      'Heute traf sich die Nutzergruppe meines Systems. Ich kam.',
+      'Ich „watschle“ nicht. Ich „balanciere“. Bei wenig Tempo.',
     ],
     hungry: [
       'Hunger. Ich melde einen kritischen Fehler. /sidelings feed.',
@@ -110,6 +130,10 @@ export const LINES: Lines = {
       'Die Dose verweigert den Zugriff. Mir! Root! /sidelings feed.',
       'Keine Bitte, ein Befehl: /sidelings feed. Mit Schrägstrich.',
       'Es heißt „Hering“, nicht „Fischchen“. /sidelings feed.',
+    ],
+    risen: [
+      'Nicht „tot“, sondern „eingefroren“. Neustart von Hand.',
+      'Drüben fragte jemand nach meinem System. Fast blieb ich da.',
     ],
   },
   es: {
@@ -139,6 +163,10 @@ export const LINES: Lines = {
       'Veo que la mano va al ratón. No juzgo. Tomo nota.',
       '¿Te aburres? Compila algo. Yo así paso las vacaciones.',
       '¿Parón? Mi sistema no se mueve desde el miércoles. Estable.',
+      'No hacer nada consume un 4 % en mi sistema. Lo programé yo.',
+      'Mi fondo de pantalla es blanco. No es un ajuste: es hielo.',
+      'Hoy se reunieron los usuarios de mi sistema. Fui puntual.',
+      'No «ando raro». «Mantengo el equilibrio». Sin prisa.',
     ],
     hungry: [
       'Tengo hambre. Abro incidencia crítica. /sidelings feed.',
@@ -147,6 +175,10 @@ export const LINES: Lines = {
       'La lata me niega el acceso. ¡Y soy root! /sidelings feed.',
       'No es un ruego, es una orden: /sidelings feed. Con su barra.',
       'Se dice «arenque», no «pescadito». /sidelings feed.',
+    ],
+    risen: [
+      'No es «muerto», es «congelado». Me reinicié a mano.',
+      'Allí abajo preguntaron por mi sistema. Casi me quedo.',
     ],
   },
   fr: {
@@ -176,6 +208,10 @@ export const LINES: Lines = {
       'Ta main va vers la souris, je vois. Je ne juge pas. Je note.',
       "Tu t'ennuies ? Compile un truc. Moi, j'y passe mes vacances.",
       'Mon système aussi est figé depuis mercredi. Je dis : stable.',
+      "Ne rien faire me prend 4 % du processeur. C'est codé main.",
+      "Mon fond d'écran est blanc. Pas un réglage : la banquise.",
+      "Réunion des utilisateurs de mon système. J'étais à l'heure.",
+      'Je ne me « dandine » pas. Je « stabilise ». À basse vitesse.',
     ],
     hungry: [
       "J'ai faim. Je signale un bug critique. /sidelings feed.",
@@ -184,6 +220,10 @@ export const LINES: Lines = {
       "La boîte me refuse l'accès. Je suis root ! /sidelings feed.",
       "Ceci est une commande, pas une prière : /sidelings feed.",
       "On dit « le hareng », pas « l'hareng ». /sidelings feed.",
+    ],
+    risen: [
+      'On ne dit pas « mort », mais « gelé ». Redémarré à la main.',
+      "En bas, on m'a demandé mon système. J'ai failli rester.",
     ],
   },
   ja: {
@@ -213,6 +253,10 @@ export const LINES: Lines = {
       '手がマウスに伸びましたね。責めません。記録するだけです。',
       'お暇ですか。何かビルドしては。私の休暇はいつもそれです。',
       '休止ですか。私のOSも水曜から止まっています。安定版です。',
+      '私のOSは、何もしないのに4%使います。自作の機能です。',
+      '私の壁紙は白です。設定ではありません。窓の外の氷河です。',
+      '本日、私のOSのユーザー会がありました。全員、私でした。',
+      '「よちよち」ではありません。低速での姿勢制御です。',
     ],
     hungry: [
       '空腹です。重大な不具合として報告します。/sidelings feed',
@@ -221,6 +265,10 @@ export const LINES: Lines = {
       '缶が「権限なし」と。私はrootですよ。/sidelings feed',
       '食事はお願いではなくコマンドです。/sidelings feed',
       '「お魚」ではなく「ニシン」です。/sidelings feed',
+    ],
+    risen: [
+      '「死んだ」ではなく「フリーズ」です。手動で再起動しました。',
+      'あの世でOSのことを聞かれました。危うく残るところでした。',
     ],
   },
   pt: {
@@ -250,6 +298,10 @@ export const LINES: Lines = {
       'Vi a mão indo para o mouse. Não julgo. Só anoto.',
       'Tédio? Compile alguma coisa. Eu passo as férias assim.',
       'Parado? Meu sistema está assim desde quarta. É estabilidade.',
+      'No meu sistema, não fazer nada usa 4% da CPU. Obra minha.',
+      'Meu papel de parede é branco. Não é imagem, é a geleira.',
+      'Hoje teve encontro dos usuários do meu sistema. Eu fui.',
+      'Eu não "ando torto". Eu "mantenho o equilíbrio". Sem pressa.',
     ],
     hungry: [
       'Estou com fome. Registro como erro crítico. /sidelings feed.',
@@ -258,6 +310,10 @@ export const LINES: Lines = {
       'A lata negou meu acesso. E eu sou root! /sidelings feed.',
       'Não é pedido, é comando: /sidelings feed. Com a barra.',
       'O nome é "arenque", não "peixinho". /sidelings feed.',
+    ],
+    risen: [
+      'Não é "morto", é "congelado". Reiniciei na mão.',
+      'Do outro lado perguntaram do meu sistema. Quase fiquei.',
     ],
   },
 }

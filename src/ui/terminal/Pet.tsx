@@ -1,22 +1,24 @@
 import type { ClientModule } from 'claude-code'
 
 import type { Act } from '../../../types'
-import { animationOf, stepAt } from '../../creatures/model/animation'
+import { TICK_MS, momentAt } from '../../creatures/model/animation'
+import { playOf } from '../../creatures/model/play'
 import { CREATURES } from '../../creatures/catalog'
 import { drawScaled } from '../grid'
+import { ROWS, petStyles } from '../styles/terminal'
 import type { UiMessage } from './messages'
 
-const TICK_MS = 40
 /** Away for less than this, the person is not greeted. */
 const MISSED_AFTER_MS = 30_000
 
-/** `scale` is how many times larger it is drawn, from `scaleIn`, once unless told. */
+/** `scale` is how many times larger it is drawn, from `scaleIn`, once unless told. With `hasBurst` the region is `ROWS.burst` higher. */
 export type PetProps = Act & { creature: string; scale?: number }
 
-type Playing = PetProps & { step: number }
+/** What it plays, and how far into it the step shown begins: in ms, so that it plays on from there where a burst loses its room. */
+type Playing = Act & { creature: string; hasBurst: boolean; ms: number }
 
 /** Plays the pet's animation on the drawing surface itself, so no hook runs per frame. */
-const Pet: ClientModule<PetProps, Playing> = ({ creature, mood: asked, id, scale = 1 }, surface) => {
+const Pet: ClientModule<PetProps, Playing> = ({ creature, mood: asked, id, hasBurst = false, scale = 1 }, surface) => {
   const { Box } = surface.elements
   const pet = CREATURES[creature]
   if (!pet) return <Box />
@@ -26,11 +28,13 @@ const Pet: ClientModule<PetProps, Playing> = ({ creature, mood: asked, id, scale
   const playing = surface.state
   const post = (message: UiMessage) => surface.post(message)
 
-  if (playing === undefined) {
-    surface.onPointer(event => {
-      if (event.type === 'down') post({ type: 'pet' })
-    })
+  // What bursts over the pet is not the pet.
+  const petFrom = hasBurst ? ROWS.burst : 0
+  surface.onPointer(({ type, y }) => {
+    if (type === 'down' && y >= petFrom) post({ type: 'pet' })
+  })
 
+  if (playing === undefined) {
     let shown = ''
     let heldMs = 0
     let awayMs = 0
@@ -47,22 +51,27 @@ const Pet: ClientModule<PetProps, Playing> = ({ creature, mood: asked, id, scale
       const creatureNow = CREATURES[now.creature]
       if (!creatureNow) return
 
-      const frame = `${now.creature}:${now.mood}:${now.id}:${now.step}`
+      const frame = `${now.creature}:${now.mood}:${now.id}:${now.ms}`
       heldMs = frame === shown ? heldMs + TICK_MS : TICK_MS
       shown = frame
-      if (heldMs >= stepAt(animationOf(creatureNow, now), now.step).ms) {
-        surface.setState({ ...now, step: now.step + 1 })
-      }
+      const { animation, isOnce } = playOf(creatureNow, now)
+      const { leftMs } = momentAt(animation, now.ms, isOnce)
+      if (heldMs >= leftMs) surface.setState({ ...now, ms: now.ms + leftMs })
     })
   }
 
   const isCurrent = playing?.id === id && playing.mood === mood && playing.creature === creature
-  if (!isCurrent) surface.setState({ creature, mood, id, step: 0 })
+  const ms = isCurrent ? playing.ms : 0
+  if (!isCurrent || playing.hasBurst !== hasBurst) surface.setState({ creature, mood, id, hasBurst, ms })
 
-  const index = isCurrent && !surface.isMotionReduced ? playing.step : 0
-  const { grid } = stepAt(animationOf(pet, { mood, id }), index)
+  const { animation, palette, isOnce, still } = playOf(pet, { mood, id, hasBurst })
+  const { grid } = surface.isMotionReduced ? still : momentAt(animation, ms, isOnce).step
 
-  return drawScaled(surface.elements, grid, pet.palette, scale)
+  return (
+    <Box {...petStyles.region}>
+      <Box {...petStyles.drawing}>{drawScaled(surface.elements, grid, palette, scale)}</Box>
+    </Box>
+  )
 }
 
 export default Pet

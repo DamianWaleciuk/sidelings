@@ -3,9 +3,13 @@ import { expect, mock, test } from 'claude-code/testing'
 import { CREATURES } from '../src/creatures/catalog'
 import dragon from '../src/creatures/catalog/dragon'
 import { MOST_STARS, statsOf } from '../src/pet/nature'
+import { drawStillPicture } from '../src/ui/panel/card-art'
+import { drawPetsPane } from '../src/ui/panes/pets'
 import { STAR } from '../src/ui/styles/terminal'
 import { COLOURS } from '../src/ui/styles/theme'
+import { drawStill } from '../src/ui/terminal/card-art'
 import { wordsIn } from '../src/words'
+import type { Creature } from '../src/creatures/model/creature'
 
 const PANE = {
   plugin: 'sidelings',
@@ -172,4 +176,32 @@ test('a tile has the large stars and the stats of the card, and its button in th
   const rows = (await ui.findAll({ type: 'Box' })).filter(({ text, props }) => /^(✓ chosen|choose)$/.test(text.trim()) && props.justifyContent === 'center')
   expect(rows).toHaveLength(Object.keys(CREATURES).length)
   await ui.unmount()
+})
+
+test('the list draws one still picture of every creature, and builds the animations of none', () => {
+  const built: string[] = []
+  const stills: string[] = []
+  // The real ones, telling when they are asked for their frames.
+  const owned = Object.values(CREATURES).map(creature => {
+    const watched = Object.defineProperties({}, Object.getOwnPropertyDescriptors(creature)) as Creature
+    for (const key of ['still', 'animations', 'acts', 'idles', 'stride', 'burst'] as const) {
+      Object.defineProperty(watched, key, {
+        get: () => {
+          ;(key === 'still' ? stills : built).push(creature.id)
+          return creature[key]
+        },
+      })
+    }
+    return { creature: watched, since: 0 }
+  })
+  const elements = { Box: 'Box', Text: 'Text', Button: 'Button', Svg: 'Svg' } as never
+  const nothing = async () => undefined
+  for (const portrait of [drawStill(elements), drawStillPicture(elements)]) {
+    const row = () => 'row' as never
+    drawPetsPane(elements, { owned, words: wordsIn('en'), chosen: 'rabbit', portrait, stars: row, stats: () => row, columns: 100, choose: nothing, hide: nothing, close: nothing })
+  }
+  expect(built).toEqual([])
+  expect(stills).toEqual([...Object.keys(CREATURES), ...Object.keys(CREATURES)])
+  // It is the pose that idling starts with.
+  expect(Object.values(CREATURES).filter(({ still, animations }) => still.join() !== animations.idle[0].grid.join()).map(({ id }) => id)).toEqual([])
 })

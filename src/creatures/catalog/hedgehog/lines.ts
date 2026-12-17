@@ -12,6 +12,10 @@ export const LINES: Lines = {
       'That pigeon has been past twice. In grey, both times.',
       "I changed my password. Now my leaf won't let me in.",
       "I've bugged the kettle. So far it has only confessed to tea.",
+      "I'm tailing that snail. It has shaken me off twice.",
+      'I sent myself a letter. It came opened. That was me.',
+      'That chair has four legs. One works for the other side.',
+      "The mushroom in the hall is one of ours. Don't salute it.",
     ],
     hungry: [
       "The bowl is acting empty. It's good. /sidelings feed.",
@@ -21,6 +25,7 @@ export const LINES: Lines = {
       'My taster ate it all. I am my taster. /sidelings feed.',
       "Soup's code name: /sidelings feed. You never heard it here.",
     ],
+    risen: ['I faked my death. The worm fell for it. He gave a speech.', "Officially, I'm still down there. You saw a leaf."],
   },
   pl: {
     hello: ['Hasło: „Gruszka nosi skarpetki”. Odzew: „Obie?”', 'Psst. To ty czy ktoś w twoim swetrze? Mrugnij.', 'Nie jestem jeżem. Jestem szczotką. Proszę się rozejść.'],
@@ -33,6 +38,10 @@ export const LINES: Lines = {
       'Ten gołąb idzie tędy drugi raz. I znowu na szaro.',
       'Zmieniłem hasło. Teraz mój liść nie chce mnie wpuścić.',
       'Podsłuchuję czajnik. Na razie przyznał się tylko do herbaty.',
+      'Śledzę tego ślimaka. Zgubił mnie już dwa razy.',
+      'Wysłałem do siebie list. Przyszedł otwarty. To moja robota.',
+      'To krzesło ma cztery nogi. Jedna pracuje dla tamtych.',
+      'Grzyb w przedpokoju to nasz człowiek. Nie salutować.',
     ],
     hungry: [
       'Miska udaje pustą. Dobra jest. /sidelings feed.',
@@ -42,6 +51,7 @@ export const LINES: Lines = {
       'Mój degustator zjadł wszystko. To ja. /sidelings feed.',
       'Kryptonim zupy: /sidelings feed. Nie wiesz tego ode mnie.',
     ],
+    risen: ['Upozorowałem własną śmierć. Dżdżownica wygłosiła mowę.', 'Oficjalnie nadal tam leżę. Tu był tylko liść.'],
   },
   de: {
     hello: ['Parole: „Die Birne trägt Socken.“ Antwort: „Beide?“', 'Psst. Bist du es, oder steckt wer in deinem Pulli?', 'Ich bin kein Igel. Ich bin eine Bürste. Weitergehen.'],
@@ -54,6 +64,10 @@ export const LINES: Lines = {
       'Die Taube kommt zum zweiten Mal vorbei. Wieder in Grau.',
       'Passwort geändert. Jetzt lässt mich mein Laub nicht rein.',
       'Ich höre den Wasserkocher ab. Bisher gesteht er nur Tee.',
+      'Ich beschatte die Schnecke. Sie hat mich zweimal abgehängt.',
+      'Ich schrieb mir einen Brief. Er kam geöffnet an. Von mir.',
+      'Der Stuhl hat vier Beine. Eins arbeitet für die Gegenseite.',
+      'Der Pilz im Flur gehört zu uns. Bitte nicht grüßen.',
     ],
     hungry: [
       'Der Napf stellt sich leer. Er ist gut. /sidelings feed.',
@@ -63,6 +77,7 @@ export const LINES: Lines = {
       'Mein Vorkoster aß alles auf. Das bin ich. /sidelings feed.',
       'Deckname Eintopf: /sidelings feed. Von mir weißt du nichts.',
     ],
+    risen: ['Mein Tod war vorgetäuscht. Der Regenwurm hielt eine Rede.', 'Offiziell liege ich noch dort. Du sahst nur ein Blatt.'],
   },
   es: {
     hello: ['Santo y seña: «La pera lleva calcetines». «¿Los dos?»', 'Chis. ¿Eres tú o alguien con tu jersey? Parpadea.', 'No soy un erizo. Soy un cepillo. Circulen.'],
@@ -75,6 +90,10 @@ export const LINES: Lines = {
       'Esa paloma ya ha pasado dos veces. Las dos, de gris.',
       'Cambié la contraseña. Ahora mi hoja no me deja entrar.',
       'He pinchado la tetera. De momento solo confiesa el té.',
+      'Sigo a ese caracol. Ya me ha dado esquinazo dos veces.',
+      'Me mandé una carta. Llegó abierta. La abrí yo.',
+      'Esa silla tiene cuatro patas. Una trabaja para los otros.',
+      'La seta del pasillo es de los nuestros. No la saludes.',
     ],
     hungry: [
       'El cuenco finge estar vacío. Qué actor. /sidelings feed.',
@@ -84,6 +103,7 @@ export const LINES: Lines = {
       'Mi catador se lo comió todo. Soy yo. /sidelings feed.',
       'El guiso, en clave: /sidelings feed. Yo no he dicho nada.',
     ],
+    risen: ['Fingí mi muerte. La lombriz picó. Hasta dio un discurso.', 'Oficialmente sigo ahí abajo. Lo que has visto es una hoja.'],
   },
   fr: {
     hello: ['Code : « La poire est en chaussettes. » « Les deux ? »', "Psst. C'est toi, ou ton pull tout seul ? Cligne des yeux.", 'Je ne suis pas un hérisson. Je suis une brosse. Circulez.'],
@@ -96,6 +116,10 @@ export const LINES: Lines = {
       'Ce pigeon passe pour la deuxième fois. Encore en gris.',
       "J'ai changé de mot de passe. Ma feuille ne m'ouvre plus.",
       "J'ai mis la bouilloire sur écoute. Elle n'avoue que le thé.",
+      "Je file cet escargot. Il m'a déjà semé deux fois.",
+      'Je me suis écrit une lettre. Arrivée ouverte. Par moi.',
+      "Cette chaise a quatre pieds. L'un d'eux travaille pour eux.",
+      'Le champignon du couloir est des nôtres. Ne le salue pas.',
     ],
     hungry: [
       "Le bol fait semblant d'être vide. Doué. /sidelings feed.",
@@ -105,6 +129,7 @@ export const LINES: Lines = {
       "Mon goûteur a tout mangé. C'est moi. /sidelings feed.",
       "Nom de code du potage : /sidelings feed. Je n'ai rien dit.",
     ],
+    risen: ["J'ai simulé ma mort. Le ver de terre a fait un discours.", "Officiellement, j'y suis encore. Tu n'as vu qu'une feuille."],
   },
   ja: {
     hello: ['合言葉は「梨は靴下をはく」。返事は「両方？」だ。', 'しっ。本人か、同じ服の別人か。まばたきで答えろ。', '私はハリネズミではない。ブラシだ。立ち止まるな。'],
@@ -117,6 +142,10 @@ export const LINES: Lines = {
       'あの鳩、二度目だぞ。しかも二度とも灰色の服だ。',
       'パスワードを変えた。自分の落ち葉に入れない。',
       'やかんを盗聴中だ。今のところ、お茶の件しか吐かない。',
+      'あのカタツムリを尾行中だ。もう二度もまかれた。',
+      '自分に手紙を出した。開封されて届いた。犯人は私だ。',
+      'その椅子の脚は四本。一本は敵の手先だ。',
+      '廊下のキノコは味方だ。敬礼はするな。',
     ],
     hungry: [
       '皿が空のふりをしている。名優だ。/sidelings feed',
@@ -126,6 +155,7 @@ export const LINES: Lines = {
       '味見役が全部食べた。役は私だ。/sidelings feed',
       '汁物の暗号名は /sidelings feed。私は何も言っていない。',
     ],
+    risen: ['死を偽装した。ミミズは信じて弔辞まで読んだ。', '公式には、まだ土の中だ。君が見たのは葉っぱだ。'],
   },
   pt: {
     hello: ['Senha: "A pera usa meias." Resposta: "As duas?"', 'Psiu. É você ou alguém com o seu casaco? Pisque.', 'Não sou um ouriço. Sou uma escova. Circulando, gente.'],
@@ -138,6 +168,10 @@ export const LINES: Lines = {
       'Aquele pombo já passou duas vezes. De cinza, nas duas.',
       'Troquei a senha. Agora minha folha não me deixa entrar.',
       'Grampeei a chaleira. Por enquanto, só confessou o chá.',
+      'Estou seguindo aquele caracol. Já me despistou duas vezes.',
+      'Mandei uma carta para mim. Chegou aberta. Fui eu.',
+      'Aquela cadeira tem quatro pés. Um trabalha para eles.',
+      'O cogumelo do corredor é dos nossos. Não o cumprimente.',
     ],
     hungry: [
       'A tigela se finge de vazia. Que atriz. /sidelings feed.',
@@ -147,5 +181,6 @@ export const LINES: Lines = {
       'Meu provador comeu tudo. Sou eu. /sidelings feed.',
       'Codinome da sopa: /sidelings feed. Eu não disse nada.',
     ],
+    risen: ['Forjei minha morte. A minhoca caiu. Até fez discurso.', 'Oficialmente, ainda estou lá embaixo. Você viu uma folha.'],
   },
 }

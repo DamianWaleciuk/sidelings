@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** Flippers straight out to the sides, the body drawn in between them. */
@@ -109,6 +110,7 @@ export default createCreature({
     { left: FLIPPERS_OUT, right: FLIPPERS_OUT, ms: 260 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 16,
   twitch: { 0: 'Y.....OOOO', 1: '.YYYYY....', 2: 'YYYYYY....', 3: '..........' },
   sad: DROOPING,

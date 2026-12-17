@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** Sitting up, a paw under the chin, rubbing up along the other one. */
@@ -119,6 +120,7 @@ export default createCreature({
     { left: PAW_LOW, right: PAW_STILL, eyes: 'smiling', ms: 500 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 14,
   twitch: EAR_DOWN,
   sad: { ...EAR_DOWN, 12: 'O...KK......' },

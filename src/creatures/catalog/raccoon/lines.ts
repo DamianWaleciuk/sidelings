@@ -13,6 +13,10 @@ export const LINES: Lines = {
       'One sock, unique piece. I know who has the other.',
       'Somebody asked your price. I said more with the chair.',
       "Is that sandwich still somebody's, or is it mine yet?",
+      'Jigsaw, 999 pieces of 1,000. I sell the last one separately.',
+      "That yawn, only used once? I know somebody who'd take it.",
+      "Your New Year's resolutions! Never used, still in the foil.",
+      "Swapped my lamp for a lampshade. Now I'm after a lamp.",
     ],
     hungry: [
       'Bowl, as new, not a trace of food. /sidelings feed.',
@@ -21,6 +25,10 @@ export const LINES: Lines = {
       'Your paper bin has paper in it. A swindle! /sidelings feed.',
       'A lid for a pizza crust! Two lids! Hello? /sidelings feed.',
       'Fish bone for sale. Fish wanted, to match. /sidelings feed.',
+    ],
+    risen: [
+      'One grave, used once, like new. The shovel is extra.',
+      "Thrown out! In a perfectly good bag! I'm keeping the bag.",
     ],
   },
   pl: {
@@ -34,6 +42,10 @@ export const LINES: Lines = {
       'Skarpeta, sztuka jedna. Znam gościa, który ma drugą.',
       'Ktoś pytał, po ile jesteś. Mówię, że z krzesłem drożej.',
       'Ta kanapka jest jeszcze czyjaś czy już moja?',
+      'Puzzle, 999 z 1000 części. Ostatnią sprzedaję osobno.',
+      'To ziewnięcie, raz używane, na sprzedaż? Mam chętnego.',
+      'Twoje postanowienia noworoczne! Nieużywane, jeszcze w folii.',
+      'Wymieniłem lampę na abażur. Teraz szukam do niego lampy.',
     ],
     hungry: [
       'Miska, stan idealny, bez śladów jedzenia. /sidelings feed.',
@@ -42,6 +54,10 @@ export const LINES: Lines = {
       'W koszu na papier sam papier. Oszustwo! /sidelings feed.',
       'Dekiel za brzeg pizzy! Dwa dekle! Halo? /sidelings feed.',
       'Ość sprzedam. Rybę do kompletu kupię. /sidelings feed.',
+    ],
+    risen: [
+      'Grób, używany raz, stan idealny. Łopata za dopłatą.',
+      'Wyrzucili mnie! W takim dobrym worku! Worek zatrzymuję.',
     ],
   },
   de: {
@@ -55,6 +71,10 @@ export const LINES: Lines = {
       'Eine Socke, Einzelstück. Ich weiß, wer die andere hat.',
       'Jemand fragte, was du kostest. Mit Sessel mehr, sage ich.',
       'Gehört das Brötchen da noch jemandem oder schon mir?',
+      'Puzzle, 999 von 1000 Teilen. Das letzte gibt es einzeln.',
+      'Das Gähnen da, einmal benutzt? Ich wüsste einen Abnehmer.',
+      'Deine Neujahrsvorsätze! Unbenutzt, noch in der Folie.',
+      'Lampe gegen Lampenschirm getauscht. Suche jetzt Lampe.',
     ],
     hungry: [
       'Napf, neuwertig, keinerlei Essensspuren. /sidelings feed.',
@@ -63,6 +83,10 @@ export const LINES: Lines = {
       'In deinem Papierkorb ist Papier. Betrug! /sidelings feed.',
       'Deckel gegen Pizzarand! Zwei Deckel! Hallo? /sidelings feed.',
       'Biete Gräte. Suche passenden Fisch. /sidelings feed.',
+    ],
+    risen: [
+      'Grab, einmal benutzt, wie neu. Die Schaufel geht extra.',
+      'Weggeworfen! In so einem guten Sack! Den behalte ich.',
     ],
   },
   es: {
@@ -76,6 +100,10 @@ export const LINES: Lines = {
       'Un calcetín, pieza única. Conozco al que tiene el otro.',
       'Preguntan cuánto cuestas. Con la silla, más, les digo.',
       'Ese bocadillo, ¿sigue siendo de alguien o ya es mío?',
+      'Puzle de 1000 piezas, hay 999. La última la vendo suelta.',
+      'Ese bostezo, ¿solo tiene un uso? Conozco a un comprador.',
+      '¡Tus propósitos de Año Nuevo! Sin estrenar, en su plástico.',
+      'Cambié mi lámpara por una tulipa. Ahora busco lámpara.',
     ],
     hungry: [
       'Cuenco impecable, sin rastro de comida. /sidelings feed.',
@@ -84,6 +112,10 @@ export const LINES: Lines = {
       'En tu papelera solo hay papel. ¡Estafa! /sidelings feed.',
       '¡Dos chapas por un borde de pizza! ¿Tres? /sidelings feed.',
       'Vendo raspa. Compro pescado a juego. /sidelings feed.',
+    ],
+    risen: [
+      'Tumba de un solo uso, como nueva. La pala va aparte.',
+      '¡Me tiraron! ¡En una bolsa buenísima! La bolsa me la quedo.',
     ],
   },
   fr: {
@@ -97,6 +129,10 @@ export const LINES: Lines = {
       "Une chaussette, pièce unique. Je sais qui a l'autre.",
       "On m'a demandé ton prix. Avec la chaise, c'est plus cher.",
       "Ce sandwich, il est encore à quelqu'un ou déjà à moi ?",
+      'Puzzle, 999 pièces sur 1000. La dernière se vend à part.',
+      "Ce bâillement n'a servi qu'une fois ? J'ai un acheteur.",
+      'Tes bonnes résolutions ! Jamais servies, encore sous film.',
+      'Lampe troquée contre un abat-jour. Cherche lampe.',
     ],
     hungry: [
       'Bol comme neuf, aucune trace de repas. /sidelings feed.',
@@ -105,6 +141,10 @@ export const LINES: Lines = {
       'Corbeille pleine de papier. Arnaque ! /sidelings feed.',
       'Couvercle contre croûte ! Deux ! Allô ? /sidelings feed.',
       'Vends arête. Cherche poisson assorti. /sidelings feed.',
+    ],
+    risen: [
+      'Tombe, servie une fois, comme neuve. Pelle en supplément.',
+      'Jeté ! Moi ! Dans un si bon sac ! Le sac, je le garde.',
     ],
   },
   ja: {
@@ -118,6 +158,10 @@ export const LINES: Lines = {
       '靴下、片方だけの一点物。もう片方の持ち主も知ってる。',
       '「あの人いくら？」と聞かれた。椅子つきなら高いよ。',
       'そのサンドイッチ、まだ誰かの？それとも、もううちの商品？',
+      '千ピースのパズル、中身は999。残りの一つは別売りだ。',
+      'そのあくび、まだ一回しか使ってない？買い手がいるよ。',
+      '新年の抱負、見つけたよ！未使用、袋も開いてない。',
+      'ランプを手放して笠を手に入れた。さて、ランプがいるな。',
     ],
     hungry: [
       'お皿、新品同様。食べた跡は一切なし。/sidelings feed',
@@ -126,6 +170,10 @@ export const LINES: Lines = {
       '紙くず入れに紙くずだけ。詐欺だ！/sidelings feed',
       'ピザの耳、ふた一枚！二枚！…おーい？/sidelings feed',
       '魚の骨、売ります。魚、買います。/sidelings feed',
+    ],
+    risen: [
+      'お墓、使用一回、美品だよ。シャベルは別売りね。',
+      '捨てられた！こんな上等な袋で！袋はもらっとくよ。',
     ],
   },
   pt: {
@@ -139,6 +187,10 @@ export const LINES: Lines = {
       'Meia avulsa, peça única. Sei quem tem o outro pé.',
       'Perguntaram o seu preço. Falei que com a cadeira é mais.',
       'Esse sanduíche ainda é de alguém ou já é meu?',
+      'Quebra-cabeça, 999 de 1000 peças. A última vendo separada.',
+      'Esse bocejo só foi usado uma vez? Eu arranjo comprador.',
+      'Suas promessas de Ano-Novo! Sem uso, ainda no plástico.',
+      'Troquei o abajur por uma cúpula. Agora procuro um abajur.',
     ],
     hungry: [
       'Tigela seminova, sem marca de comida. /sidelings feed.',
@@ -147,6 +199,10 @@ export const LINES: Lines = {
       'No seu cesto de papel só tem papel. Golpe! /sidelings feed.',
       'Troco tampa por borda de pizza! Duas! Alô? /sidelings feed.',
       'Vendo espinha de peixe. Compro o resto. /sidelings feed.',
+    ],
+    risen: [
+      'Túmulo de um só uso, estado de novo. A pá é à parte.',
+      'Me jogaram fora! Num saco ótimo! O saco fica comigo.',
     ],
   },
 }

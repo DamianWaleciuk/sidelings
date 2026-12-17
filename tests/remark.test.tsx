@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { createWatcher } from '../src/pet/awareness/watcher'
+import { BUBBLE_RANGE, FAST_MS } from '../src/click-rules'
 import grumpyCat from '../src/creatures/catalog/grumpy-cat'
 import rabbit from '../src/creatures/catalog/rabbit'
 import { BITE } from '../src/food/bowl'
@@ -21,6 +22,9 @@ const wordsOf = (drawn = '') => drawn.replace(/[│╭╮╰╯─\s]+/g, ' ').t
 const typed = (text: string) => ({ text, wait: false, origin: { kind: 'composer' } }) as const
 const command = (args: string) =>
   ({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } }) as const
+/** Has the rabbit greet: a written line at once, where petting brings one only now and then. */
+const GREET = command('pets rabbit')
+const PETS = { rabbit: 1 }
 const usage = { input_tokens: 700, output_tokens: 20, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }
 const FED = { bowl: { tokens: 1_000_000, days: {} } }
 /** Nowhere to place the card, so that the stats come as text. */
@@ -201,7 +205,7 @@ test('a fed pet says what the model answers, in its own character', async ($, on
 
 test('a greeting does not hold back its own words, however little is in the bowl', async ($, on) => {
   const clock = mock.clock(on)
-  mock.store(on, { bowl: { tokens: 9_000, days: {} } })
+  mock.store(on, { bowl: { tokens: 9_000, days: {} }, pets: PETS })
   let calls = 0
   on('model.complete', () => {
     calls += 1
@@ -209,7 +213,7 @@ test('a greeting does not hold back its own words, however little is in the bowl
   })
   on('prompt.submit', (_, e) => ({ text: e.text }))
   const ui = await $.ui.mount(CELL)
-  await $.command.run(command('pet'))
+  await $.command.run(GREET)
   expect(await ui.find({ key: 'bubble' })).toBeDefined()
   await clock.advance(2_000)
   await $.prompt.submit(typed('fix the login'))
@@ -237,7 +241,11 @@ test('its own words stay until clicked, nothing takes their place, and then it r
   await $.prompt.submit(typed('fix the login'))
   await clock.advance(5 * 60_000)
   await $.prompt.submit(typed('fix the login'))
-  await $.command.run(command('pet'))
+  // One of these clicks would bring a bubble.
+  for (let count = 0; count < BUBBLE_RANGE[1]; count += 1) {
+    await clock.advance(FAST_MS + 1)
+    await $.command.run(command('pet'))
+  }
   expect(await shown()).toBe('Remark 1.')
   expect(calls).toBe(1)
 
@@ -258,19 +266,19 @@ test('its own words stay until clicked, nothing takes their place, and then it r
 
 test('a hungry pet greets before it begs', async ($, on) => {
   mock.clock(on)
-  mock.store(on, { bowl: { tokens: BITE - 1, days: {} } })
+  mock.store(on, { bowl: { tokens: BITE - 1, days: {} }, pets: PETS })
   const ui = await $.ui.mount(CELL)
   const shown = async () => wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)
-  await $.command.run(command('pet'))
-  expect([...rabbit.lines.en.pet, ...rabbit.personality.pet]).toContain(await shown())
-  await $.command.run(command('pet'))
+  await $.command.run(GREET)
+  expect([...rabbit.lines.en.hello, ...rabbit.personality.hello]).toContain(await shown())
+  await $.command.run(GREET)
   expect([...rabbit.lines.en.hungry, ...rabbit.personality.hungry]).toContain(await shown())
   await ui.unmount()
 })
 
 test('a hungry pet says so between its other lines, not too often, and asks no model', async ($, on) => {
   const clock = mock.clock(on)
-  mock.store(on, { bowl: { tokens: BITE - 1, days: {} } })
+  mock.store(on, { bowl: { tokens: BITE - 1, days: {} }, pets: PETS })
   let calls = 0
   on('model.complete', () => {
     calls += 1
@@ -278,8 +286,8 @@ test('a hungry pet says so between its other lines, not too often, and asks no m
   })
   on('prompt.submit', (_, e) => ({ text: e.text }))
   const ui = await $.ui.mount(CELL)
-  await $.command.run(command('pet'))
-  await $.command.run(command('pet'))
+  await $.command.run(GREET)
+  await $.command.run(GREET)
   expect([...rabbit.lines.en.hungry, ...rabbit.personality.hungry]).toContain(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text))
 
   await clock.advance(9 * 60_000)
@@ -292,7 +300,7 @@ test('a hungry pet says so between its other lines, not too often, and asks no m
   const begging = [...rabbit.lines.en.hungry, ...rabbit.personality.hungry]
   const isBegging = []
   for (let i = 0; i < 4; i += 1) {
-    await $.command.run(command('pet'))
+    await $.command.run(GREET)
     isBegging.push(begging.includes(await shown()))
   }
   expect(isBegging).toEqual([true, false, true, false])
@@ -389,8 +397,8 @@ test('a pet is told its own earlier lines, and none of the one before it', async
   finish()
   const ui = await $.ui.mount(CELL)
   const shown = async () => wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)
-  await $.command.run(command('pet'))
-  const petted = await shown()
+  await $.command.run(command('pets beaver'))
+  const own = await shown()
   await $.prompt.submit(typed('fix the login'))
   await clock.advance(1)
   await $.command.run(command('pets rabbit'))
@@ -401,6 +409,6 @@ test('a pet is told its own earlier lines, and none of the one before it', async
   await $.prompt.submit(typed('fix the login'))
   await clock.advance(1)
   expect(asked).toHaveLength(2)
-  expect([asked[0]?.includes(petted), asked[1]?.includes(petted), asked[1]?.includes(greeting)]).toEqual([true, false, true])
+  expect([asked[0]?.includes(own), asked[1]?.includes(own), asked[1]?.includes(greeting)]).toEqual([true, false, true])
   await ui.unmount()
 })

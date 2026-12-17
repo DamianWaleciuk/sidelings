@@ -30,7 +30,8 @@ export type Special = {
   steps: readonly [SceneStep, ...SceneStep[]]
 }
 
-const CLEAR = ' '
+/** In a prop: wipes out what is under it. */
+export const CLEAR = ' '
 
 /** A whole prop from its left half. */
 export function mirrored(half: Grid): Grid {
@@ -46,7 +47,7 @@ export function lay(under: Grid, over: Grid, x: number, y: number): Grid {
   return under.map((row, at) => {
     const top = over[at - y]
     if (top === undefined) return row
-    // Run by run and not dot by dot: every scene of every creature is put together as the mod starts.
+    // Run by run and not dot by dot: all scenes of a creature are put together at once.
     let laid = row
     for (const { 0: run, index } of top.matchAll(/[^.]+/g)) {
       const from = Math.max(0, x + index)

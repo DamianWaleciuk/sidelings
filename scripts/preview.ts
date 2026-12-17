@@ -1,6 +1,7 @@
 /**
  * Renders creatures as the mod draws them: npm run preview [-- <id>].
- * Writes .preview/<id>.png with every pose, <id>.gif with every animation and <id>-food.png with its menu.
+ * Writes .preview/<id>.png with every pose, <id>.gif with every animation, <id>-burst.gif with its joy and the burst behind it,
+ * <id>-burst.png with each step of that, and <id>-food.png with its menu.
  * Without an id it does all of them and opens a page that shows them.
  */
 import { spawn } from 'node:child_process'
@@ -10,6 +11,7 @@ import { join } from 'node:path'
 import gifenc from 'gifenc'
 import { PNG } from 'pngjs'
 
+import { BURST_HEIGHT } from '../src/click-rules'
 import { stepAtTime } from '../src/creatures/model/animation'
 import { DISH_SIZE, EMPTY } from '../src/creatures/model/creature'
 import type { Animation, Creature, Grid, Palette } from '../src/creatures/model/creature'
@@ -76,7 +78,7 @@ function drawMenu(menu: Creature['menu']): Uint8Array {
 }
 
 /** A frame for each change of any of the animations, holding only the pixels that changed. */
-function toGif(creature: Creature, animations: readonly Animation[]): Uint8Array {
+function toGif(creature: Drawn, animations: readonly Animation[]): Uint8Array {
   const palette = coloursOf(creature).map(rgb)
   const unchanged = palette.length
   const gif = gifenc.GIFEncoder()
@@ -141,11 +143,16 @@ function preview(id: string, creature: Creature): string[] {
   writeFileSync(join(PREVIEW_DIR, `${id}.png`), toPng(creature, draw(creature, poses, POSES)))
   writeFileSync(join(PREVIEW_DIR, `${id}.gif`), toGif(creature, animations))
 
+  const { palette, animation: burst } = creature.burst
+  const scene: Drawn = { width: creature.width, height: BURST_HEIGHT + creature.height, palette }
+  writeFileSync(join(PREVIEW_DIR, `${id}-burst.png`), toPng(scene, draw(scene, burst.map(({ grid }) => grid), POSES)))
+  writeFileSync(join(PREVIEW_DIR, `${id}-burst.gif`), toGif(scene, [burst]))
+
   writeFileSync(join(PREVIEW_DIR, `${id}-food.png`), drawMenu(creature.menu))
 
-  console.log(`.preview/${id}.png, ${id}.gif, ${id}-food.png`)
-  // In the special scene props cover the pet on purpose, and work has that scene in it.
-  const { special: _scene, work: _work, ...plain } = shown
+  console.log(`.preview/${id}.png, ${id}.gif, ${id}-burst.png, ${id}-burst.gif, ${id}-food.png`)
+  // In the special scene and in rising props cover the pet on purpose, and work has that scene in it.
+  const { special: _scene, work: _work, risen: _risen, ...plain } = shown
   for (const clash of clashesIn(plain)) console.log(`colour clash, ${clash}`)
   return Object.keys(shown)
 }
@@ -154,7 +161,7 @@ function preview(id: string, creature: Creature): string[] {
 function drawPage(creatures: readonly { id: string; rarity: number; names: readonly string[] }[]): string {
   const figures = creatures.map(({ id, rarity, names }) => {
     const cells = names.map(name => `<span>${name}</span>`).join('')
-    return `<figure><h2>${id} ${'★'.repeat(rarity)}</h2><img src="${id}.gif" alt="${id}"><figcaption>${cells}</figcaption><img src="${id}-food.png" alt="food of ${id}"></figure>`
+    return `<figure><h2>${id} ${'★'.repeat(rarity)}</h2><img src="${id}.gif" alt="${id}"><figcaption>${cells}</figcaption><img src="${id}-burst.gif" alt="burst of ${id}"><img src="${id}-food.png" alt="food of ${id}"></figure>`
   })
   return `<!doctype html><meta charset="utf-8"><title>Sidelings</title><style>${PAGE}</style>${figures.join('')}`
 }

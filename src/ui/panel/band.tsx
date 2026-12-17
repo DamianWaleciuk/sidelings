@@ -1,8 +1,10 @@
 import type { Elements, RenderElement } from 'claude-code'
 
-import type { Bubble, Mood } from '../../../types'
+import type { Act, Bubble } from '../../../types'
+import { BURST_HEIGHT } from '../../click-rules'
 import { EMPTY } from '../../creatures/model/creature'
-import type { Animation, Creature, Grid } from '../../creatures/model/creature'
+import type { Animation, Creature, Grid, Step } from '../../creatures/model/creature'
+import { playOf } from '../../creatures/model/play'
 import { isHungry } from '../../food/bowl'
 import type { Bowl } from '../../food/bowl'
 import { LAMPS, LAMP_PALETTE } from '../../pet/lamp'
@@ -14,13 +16,13 @@ import { drawBubble, roomForBubble } from './bubble'
 import { drawClickArea } from './click-area'
 import { label } from './label'
 import type { Stroll } from './stroll'
-import { toSvg } from './svg'
+import { playing, toSvg } from './svg'
 import { createWalk } from './walk'
 
 export type BandActions = Record<'feed' | 'stats' | 'pets' | 'pet' | 'sleep' | 'wake' | 'settings' | 'hush', () => Promise<unknown>>
 export type BandProps = {
   pet: Creature
-  mood: Mood
+  act: Act
   bubble: Bubble | null
   bowl: Bowl
   words: Wording
@@ -37,8 +39,6 @@ export function trackOf(pet: Creature, columns: number): number {
   return Math.max(pet.width, Math.min(BAND.maxTrack, Math.floor(Math.max(share, Math.min(BUBBLE.fullWidth, left)) / BAND.dot)))
 }
 
-const shift = ([first, ...rest]: Animation, x: number): Animation => [{ ...first, x }, ...rest.map(step => ({ ...step, x }))]
-
 /** Puts a drawing at the foot of an empty one this high. */
 const atFoot = (grid: Grid, rows: number): Grid => [...Array.from({ length: rows - grid.length }, () => EMPTY.repeat(grid[0]?.length ?? 0)), ...grid]
 
@@ -47,28 +47,40 @@ const atFoot = (grid: Grid, rows: number): Grid => [...Array.from({ length: rows
  * no drawing code: pictures in the band above it. The buttons are in a row at the
  * top, what is in the bowl at the foot, the pet strolls on the right, and the
  * settings are in the corner. The room
- * for its bubble and lamp is always kept, so that nothing moves when they show.
+ * for its bubble, lamp and burst is always kept, so that nothing moves when they show.
  * While it speaks, or does anything but stroll, it stays where it is. The frame
  * and the plugin's name around the band are the editor's own.
  */
 export function drawPetBand(elements: Elements['vscode'], band: BandProps): RenderElement {
   const { Box, Text, Button, Svg, Markdown } = elements
-  const { pet, mood, bubble, bowl, words, columns, stroll, now, actions } = band
+  const { pet, act: { mood, id, hasBurst = false }, bubble, bowl, words, columns, stroll, now, actions } = band
   const track = trackOf(pet, columns)
   const trackWidth = track * BAND.dot
   const walk = createWalk(pet, track)
 
   const isStrolling = bubble === null && (mood === 'idle' || mood === 'work')
   const x = isStrolling ? 0 : stroll.stop(walk, now)
+  const isBursting = hasBurst && bubble === null
+  // Standing, it idles in the same order every time.
+  const play = playOf(pet, { mood, id: 0, hasBurst: isBursting })
+  /** What it plays, at its place, or the part of it that `cut` leaves. */
+  const drawPlay = (cut: (grid: Grid) => Grid) => {
+    const placed = (step: Step): Step => ({ ...step, grid: cut(step.grid), x })
+    const [first, ...rest] = play.animation
+    const steps: Animation = [placed(first), ...rest.map(placed)]
+    return toSvg(steps, play.palette, { ...playing({ ...play, still: placed(play.still) }, id), width: track })
+  }
   const picture = isStrolling
     ? toSvg(stroll.go(walk, now), pet.palette, { width: track, isOnce: true, still: walk[0] })
-    : toSvg(shift(pet.animations[mood], x), pet.palette, { width: track })
+    : drawPlay(grid => (isBursting ? grid.slice(BURST_HEIGHT) : grid))
 
   const speech = bubble === null ? undefined : drawBubble(bubble.text, { trackWidth, middle: (x + pet.width / 2) * BAND.dot, outline: pet.palette.O })
   const lamp = LAMPS[mood]
   const roomRows = Math.ceil((speech?.height ?? roomForBubble(trackWidth)) / BAND.dot)
   const drawAbove = () => {
     if (speech) return speech.source
+    // The scene is in two pictures, as the room over the pet is one of its own. Both are new at once, so they play together.
+    if (isBursting) return drawPlay(grid => atFoot(grid.slice(0, BURST_HEIGHT), roomRows))
     const grid = atFoot(lamp ?? [EMPTY.repeat(pet.width)], roomRows)
     return toSvg([{ grid, ms: STILL_MS, x: x + Math.floor((pet.width - (grid[0]?.length ?? 0)) / 2) }], LAMP_PALETTE, { width: track })
   }

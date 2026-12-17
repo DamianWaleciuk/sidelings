@@ -12,6 +12,10 @@ export const LINES: Lines = {
       'The keyboard knows too much... It has crumbs from Easter.',
       'I know everything... About the tab with the shoes, too.',
       'Nobody leaves until I know the truth... Who bought a fern?',
+      'A call in the dead of night... Do I want a new boiler?',
+      "The eyes in the portrait follow me... It's a mirror.",
+      'The will is read aloud... To me he leaves the washing-up.',
+      'Steps on the stairs. Closer, closer... We have no stairs.',
     ],
     hungry: [
       'Who took supper? All eyes turn... to me. /sidelings feed.',
@@ -20,6 +24,10 @@ export const LINES: Lines = {
       'The seed confessed... it is the last one. /sidelings feed.',
       'Nobody dines at the manor... Me neither. /sidelings feed.',
       "Hoofbeats at midnight... It's my stomach. /sidelings feed.",
+    ],
+    risen: [
+      "The widow lifts her veil... It's me. What a lovely funeral.",
+      'He is alive! All this time he was hiding... in the popcorn.',
     ],
   },
   pl: {
@@ -33,6 +41,10 @@ export const LINES: Lines = {
       'Klawiatura wie za dużo... Ma okruszki jeszcze z Wigilii.',
       'Wiem o wszystkim... O tej zakładce z butami też.',
       'Doktor zdejmuje okulary i długo milczy... Szuka drugich.',
+      'W środku nocy dzwoni telefon... Fotowoltaika.',
+      'Oczy z portretu śledzą każdy mój ruch... A, to lustro.',
+      'Notariusz czyta testament... Mnie przypadło zmywanie.',
+      'Kroki na schodach. Coraz bliżej... Nie mamy schodów.',
     ],
     hungry: [
       'Kto zjadł obiad? Wszyscy patrzą... na mnie. /sidelings feed.',
@@ -41,6 +53,10 @@ export const LINES: Lines = {
       'Ziarno wyznało mi... że jest ostatnie. /sidelings feed.',
       'W tym odcinku nikt nie je... To powtórka. /sidelings feed.',
       'Tętent koni o północy... To mój brzuch. /sidelings feed.',
+    ],
+    risen: [
+      'Wdowa unosi czarny welon... To ja. Piękny miałem pogrzeb.',
+      'On żyje! Przez cały ten czas ukrywał się... w popcornie.',
     ],
   },
   de: {
@@ -54,6 +70,10 @@ export const LINES: Lines = {
       'Die Tastatur weiß zu viel... Sie hat Krümel von Ostern.',
       'Ich weiß alles... Auch von dem Tab mit den Schuhen.',
       'Niemand verlässt das Schloss... Wem gehört dieser Farn?',
+      'Mitten in der Nacht klingelt das Telefon... Eine Umfrage.',
+      'Die Augen im Porträt folgen mir... Es ist der Spiegel.',
+      'Das Testament wird verlesen... Ich erbe den Abwasch.',
+      'Schritte auf der Treppe. Immer näher... Wir haben keine.',
     ],
     hungry: [
       'Wer stahl das Essen? Alle sehen... mich an. /sidelings feed.',
@@ -62,6 +82,10 @@ export const LINES: Lines = {
       'Das Korn gestand mir... es ist das letzte. /sidelings feed.',
       'Heute isst niemand... Eine Wiederholung. /sidelings feed.',
       'Hufschlag um Mitternacht... Mein Magen. /sidelings feed.',
+    ],
+    risen: [
+      'Die Witwe hebt den Schleier... Ich bin es. Schöne Feier.',
+      'Er lebt! Die ganze Zeit war er versteckt... im Popcorn.',
     ],
   },
   es: {
@@ -75,6 +99,10 @@ export const LINES: Lines = {
       'El teclado sabe demasiado... Guarda migas de Nochebuena.',
       'Lo sé todo... También lo de esa pestaña con zapatillas.',
       'De aquí no sale nadie... ¿De quién es este helecho?',
+      'Suena el teléfono de madrugada... Me ofrecen más gigas.',
+      'Los ojos del retrato me siguen... Ah, es el espejo.',
+      'Se lee el testamento... A mí me deja los platos por fregar.',
+      'Pasos en la escalera. Más cerca... No tenemos escalera.',
     ],
     hungry: [
       '¿Y la cena? Todos se vuelven... hacia mí. /sidelings feed.',
@@ -83,6 +111,10 @@ export const LINES: Lines = {
       'Un grano me lo confesó... Era el último. /sidelings feed.',
       'Hoy nadie cena en la hacienda... Ni yo. /sidelings feed.',
       'Galope a medianoche... Es mi barriga. /sidelings feed.',
+    ],
+    risen: [
+      'La viuda se levanta el velo... Soy yo. Qué bonito entierro.',
+      '¡Está vivo! Todo este tiempo se ocultó... en las palomitas.',
     ],
   },
   fr: {
@@ -96,6 +128,10 @@ export const LINES: Lines = {
       'Le clavier en sait trop... Il garde des miettes de Noël.',
       "Je sais tout... Même pour l'onglet avec les chaussures.",
       "Personne ne sort d'ici... À qui est cette fougère ?",
+      "Le téléphone sonne en pleine nuit... Pour l'isolation.",
+      "Les yeux du portrait me suivent... Ah, c'est le miroir.",
+      'On lit le testament... Il me lègue la vaisselle. Sale.',
+      "Des pas dans l'escalier. Plus près... On est de plain-pied.",
     ],
     hungry: [
       'Qui a volé le dîner ? Tous fixent... moi. /sidelings feed.',
@@ -104,6 +140,10 @@ export const LINES: Lines = {
       "La graine a avoué... C'est la dernière. /sidelings feed.",
       'Au manoir, nul ne dîne... Moi non plus. /sidelings feed.',
       "Un galop dans la nuit... C'est mon ventre. /sidelings feed.",
+    ],
+    risen: [
+      "La veuve lève son voile... C'est moi. Bel enterrement.",
+      'Il est vivant ! Caché tout ce temps... dans le pop-corn.',
     ],
   },
   ja: {
@@ -117,6 +157,10 @@ export const LINES: Lines = {
       'キーボードは知りすぎた…お正月のおせんべいの粉を。',
       'すべて知っている…靴の通販のタブのことも。',
       '真実がわかるまで誰も帰さない…このシダ、誰が買った？',
+      '真夜中に鳴り響く電話・・・光回線のご案内でした。',
+      '肖像画の目が、どこまでも追ってくる・・・鏡でした。',
+      '遺言状が読み上げられる・・・私には皿洗いが遺された。',
+      '階段を上る足音。近づいてくる・・・うちは平屋です。',
     ],
     hungry: [
       '夕食を盗んだのは誰だ…全員が私を見た。/sidelings feed',
@@ -125,6 +169,10 @@ export const LINES: Lines = {
       'ひと粒の種が打ち明けた…自分が最後だと。/sidelings feed',
       '今夜、屋敷では誰も食べない…再放送です。/sidelings feed',
       '夜ふけに響くひづめの音…私のお腹です。/sidelings feed',
+    ],
+    risen: [
+      '喪服の女がベールを上げる・・・私です。いいお葬式でした。',
+      '彼は生きていた！ずっと隠れていたのだ・・・ポップコーンに。',
     ],
   },
   pt: {
@@ -138,6 +186,10 @@ export const LINES: Lines = {
       'O teclado sabe demais... Tem farelo do Natal passado.',
       'Eu sei de tudo... Inclusive daquela aba com os sapatos.',
       'Ninguém sai daqui até eu saber... de quem é a samambaia.',
+      'O telefone toca na madrugada... Era o telemarketing.',
+      'Os olhos do retrato me seguem... Ah, é o espelho.',
+      'Leem o testamento... Para mim ficou a louça. Suja.',
+      'Passos na escada. Cada vez mais perto... A casa é térrea.',
     ],
     hungry: [
       'Quem jantou tudo? Todos olham... pra mim. /sidelings feed.',
@@ -146,6 +198,10 @@ export const LINES: Lines = {
       'O grão me confessou... que era o último. /sidelings feed.',
       'Hoje ninguém janta na mansão... Nem eu. /sidelings feed.',
       'Cavalos à meia-noite... É a minha barriga. /sidelings feed.',
+    ],
+    risen: [
+      'A viúva levanta o véu... Sou eu. Que enterro bonito.',
+      'Ele está vivo! O tempo todo se escondeu... na pipoca.',
     ],
   },
 }

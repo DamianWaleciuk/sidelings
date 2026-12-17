@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** All its teeth, in the lower half of its face. */
@@ -119,6 +120,7 @@ export default createCreature({
     { eyes: 'closed', ms: 900 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 12,
   // An ear folds down.
   twitch: EAR_DOWN,

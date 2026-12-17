@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** Half curled: the chin is in and the spines come down over the face. */
@@ -107,6 +108,7 @@ export default createCreature({
     { left: CURLING, right: CURLING, eyes: 'open', ms: 320 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 12,
   sad: {
     0: '............',

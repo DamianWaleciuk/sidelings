@@ -12,6 +12,10 @@ export const LINES: Lines = {
       "I've kicked the bucket! ...Your mop bucket. I'll wipe it up.",
       "You've frozen! Me too! ...It wasn't an alarm? How awkward.",
       'A fly sat on me! I went down! ...It says sorry as well.',
+      "A SHADOW! It's huge! ...Mine. I had no idea. Do excuse it.",
+      "FAREWELL! ...I'm only going to the other end of the desk.",
+      'POISON! I drank it! ...Peppermint. Rather nice. Sorry, cup.',
+      "The clock's STOPPED! ...Only between tick and tock. Pardon.",
     ],
     hungry: [
       "I'm fading! Read my will! ...It's one line: /sidelings feed.",
@@ -21,6 +25,7 @@ export const LINES: Lines = {
       'Too weak to faint! ...Oh, managed it. /sidelings feed.',
       "It's bottomless! ...No, it's all bottom. /sidelings feed.",
     ],
+    risen: ["It was REAL this time! ...Nobody checked? No, no, it's fine.", "I'M ALIVE! ...So sorry. The wreath can't have been cheap."],
   },
   pl: {
     hello: ['Żegnaj, świecie! ...To znaczy: dzień dobry. To z tremy.', 'RATUNKU, obca twarz! ...A, to twoja. Przepraszam. Ładna.', 'Drzwi ŻYJĄ! ...A, to ty je pchasz. To proszę, pchaj dalej.'],
@@ -33,6 +38,10 @@ export const LINES: Lines = {
       'Wyciągam kopyta! ...Łapy, znaczy. Zdrętwiały od siedzenia.',
       'Nie ruszasz się! To ja też! ...Nie było alarmu? Ale wstyd.',
       'Mucha na mnie siadła! Padłem! ...Ona też bardzo przeprasza.',
+      'CIEŃ! Olbrzymi! ...A, mój. Nie miałem pojęcia. Przepraszam.',
+      'ŻEGNAJCIE! ...Idę tylko na drugi koniec biurka. Zaraz będę.',
+      'TRUCIZNA! Wypiłem! ...To mięta. Całkiem dobra. Pardon.',
+      'Zegar STANĄŁ! ...Tylko między tik a tak. Przepraszam zegar.',
     ],
     hungry: [
       'Gasnę! Czytajcie testament! ...Krótki jest: /sidelings feed.',
@@ -42,6 +51,7 @@ export const LINES: Lines = {
       'Nie mam siły zemdleć! ...O, jednak mam. /sidelings feed.',
       'Miska bez dna! ...Z dnem. Jest samo dno. /sidelings feed.',
     ],
+    risen: ['Tym razem NAPRAWDĘ! ...Nikt nie sprawdził? Nie, nic, nic.', 'ŻYJĘ! ...Najmocniej przepraszam. Wieniec pewnie był drogi.'],
   },
   de: {
     hello: ['Leb wohl, Welt! ...Ich meine: hallo. Das ist die Aufregung.', 'HILFE, ein Gesicht! ...Ach, deins. Entschuldige. Sehr schön.', 'Die Tür LEBT! ...Ach, du schiebst sie. Das ist mir peinlich.'],
@@ -54,6 +64,10 @@ export const LINES: Lines = {
       'Ich gebe den Löffel ab! ...In der Küche. Er war geliehen.',
       'Du bist erstarrt! Ich auch! ...Kein Alarm? Wie unangenehm.',
       'Eine Fliege saß auf mir! Ich fiel! ...Ihr tut es auch leid.',
+      'Ein RIESE an der Wand! ...Mein Schatten. Er grüßt auch noch.',
+      'LEBT WOHL! ...Ich geh nur ans andere Ende vom Schreibtisch.',
+      'GIFT! Ich hab es getrunken! ...Kamille. Verzeihung, Tasse.',
+      'Die Uhr steht STILL! ...Nur zwischen Tick und Tack. Pardon.',
     ],
     hungry: [
       'Lest mein Testament vor! ...Es ist kurz: /sidelings feed.',
@@ -63,6 +77,7 @@ export const LINES: Lines = {
       'Zu schwach zum Umfallen! ...Oh, ging doch. /sidelings feed.',
       'Napf ohne Boden! ...Nein. Er ist nur Boden. /sidelings feed.',
     ],
+    risen: ['Diesmal war es ECHT! ...Keiner hat nachgesehen? Schon gut.', 'ICH LEBE! ...Verzeihung. Der Kranz war bestimmt teuer.'],
   },
   es: {
     hello: ['¡Adiós, mundo cruel! ...Buenos días, quería decir. Perdón.', '¡SOCORRO, una cara! ...Ah, la tuya. Disculpa. Muy bonita.', '¡La puerta está VIVA! ...Ah, que empujas tú. Mil perdones.'],
@@ -75,6 +90,10 @@ export const LINES: Lines = {
       '¡Estiro la pata! ...La izquierda. Se me había dormido.',
       '¡No te mueves! ¡Yo tampoco! ...¿No había alarma? Qué corte.',
       '¡Una mosca encima! ¡Me desmayo! ...Dice que ella también.',
+      '¡Una SOMBRA enorme! ...Es la mía. Perdona, no me reconocí.',
+      '¡ADIÓS para siempre! ...Voy al otro lado de la mesa. Vuelvo.',
+      '¡VENENO! ¡Me lo he bebido! ...Manzanilla. Disculpa, taza.',
+      '¡Se ha PARADO el reloj! ...Entre el tic y el tac. Perdón.',
     ],
     hungry: [
       '¡Me apago! ¡Leed mi testamento! ...Pone: /sidelings feed.',
@@ -84,6 +103,7 @@ export const LINES: Lines = {
       '¡Ni fuerzas para desmayarme! ...Ah, sí. /sidelings feed.',
       '¡Un cuenco sin fondo! ...No, solo fondo. /sidelings feed.',
     ],
+    risen: ['¡Esta vez iba EN SERIO! ...¿Nadie lo comprobó? No, nada.', '¡ESTOY VIVA! ...Lo siento. La corona no sería barata.'],
   },
   fr: {
     hello: ['Adieu, monde cruel ! ...Enfin, bonjour. Le trac, pardon.', "À L'AIDE, un visage ! ...Ah, le tien. Navré. Très joli.", "La porte est VIVANTE ! ...Ah, c'est toi qui pousses. Désolé."],
@@ -96,6 +116,10 @@ export const LINES: Lines = {
       "J'ai cassé ma pipe ! ...Non, une tasse. La tienne. Pardon.",
       "Tu ne bouges plus ! Moi non plus ! ...Pas d'alerte ? Gênant.",
       "Une mouche sur moi ! Je m'écroule ! ...Elle s'excuse aussi.",
+      'Une OMBRE géante ! ...La mienne. Navré, je me croyais petit.',
+      'ADIEU ! ...Je vais juste au bout du bureau. Je reviens.',
+      "Du POISON ! J'ai tout bu ! ...De la verveine. Pardon, tasse.",
+      "L'horloge s'est ARRÊTÉE ! ...Entre tic et tac. Mes excuses.",
     ],
     hungry: [
       'Mon testament, vite ! ...Il est court : /sidelings feed.',
@@ -105,6 +129,7 @@ export const LINES: Lines = {
       'Trop faible pour tomber ! ...Ah, si. /sidelings feed.',
       'Un bol sans fond ! ...Non, que du fond. /sidelings feed.',
     ],
+    risen: ["Cette fois, c'était VRAI ! ...Personne n'a vérifié ? Ah.", 'JE SUIS VIVANT ! ...Navré. La couronne a dû coûter cher.'],
   },
   ja: {
     hello: ['さらば、この世！…あ、「こんにちは」でした。緊張してて。', 'ひいっ、顔が！…あ、あなたのですか。失礼、いいお顔で。', 'ドアが生きてる！…押してたんですね。すみません。'],
@@ -117,6 +142,10 @@ export const LINES: Lines = {
       '三途の川が見える！…お茶をこぼしました。今、拭きます。',
       '動きが止まった！ぼくも！…警報じゃない？お恥ずかしい。',
       'ハエが止まった！バタッ！…ハエも謝っています。',
+      '巨大な影が！...ぼくのでした。ご立派で、すみません。',
+      'さようなら、お元気で！...机の端まで行ってきます。',
+      '毒を飲んだ！...麦茶でした。おいしかったです。',
+      '時計が止まった！...チクとタクの間だけでした。失礼。',
     ],
     hungry: [
       '遺言を読んで！…ひと言だけです。/sidelings feed',
@@ -126,6 +155,7 @@ export const LINES: Lines = {
       '倒れる力もない！…あ、倒れた。/sidelings feed',
       '底なしの皿だ！…底しかない皿でした。/sidelings feed',
     ],
+    risen: ['今度は本当でした！...誰も確かめてない？いえ、いいんです。', '生きてます！...すみません、花輪、高かったでしょうに。'],
   },
   pt: {
     hello: ['Adeus, mundo cruel! ...Quer dizer, bom dia. Foi o susto.', 'SOCORRO, uma cara! ...Ah, é a sua. Desculpa. Bem bonita.', 'A porta tá VIVA! ...Ah, é você empurrando. Mil perdões.'],
@@ -138,6 +168,10 @@ export const LINES: Lines = {
       'Bati as botas! ...Uma na outra. Tinha barro. Já limpo.',
       'Você parou! Eu também! ...Não era alarme? Que vergonha.',
       'Uma mosca em mim! Desmaiei! ...Ela também pede desculpa.',
+      'Uma SOMBRA enorme! ...É a minha. Desculpa, nem me reconheci.',
+      'ADEUS, minha gente! ...Só vou até a outra ponta da mesa.',
+      'VENENO! Bebi tudo! ...Era chá de boldo. Errei por pouco.',
+      'O relógio PAROU! ...Só entre o tique e o taque. Perdão.',
     ],
     hungry: [
       'Tô indo! Leiam o testamento! ...É só: /sidelings feed.',
@@ -147,5 +181,6 @@ export const LINES: Lines = {
       'Sem força nem pra desmaiar! ...Opa, deu. /sidelings feed.',
       'Tigela sem fundo! ...Não, só tem fundo. /sidelings feed.',
     ],
+    risen: ['Dessa vez foi DE VERDADE! ...Ninguém conferiu? Ah, tudo bem.', 'TÔ VIVO! ...Desculpa. A coroa não deve ter sido barata.'],
   },
 }

@@ -18,7 +18,7 @@ export type StandingPet = {
   pet: Creature
   act: Act
   bubble: Bubble | null
-  /** What there is for the bubble or the lamp, above the pet. */
+  /** What there is for the bubble, the lamp or the burst, above the pet. */
   room: { columns: number; rows: number }
   /** What there is for a bubble beside the pet, where it would stand, and whether its arrow would point at the pet there. */
   beside: { rows: number; place: BoxProps; isLevel: boolean }
@@ -34,6 +34,17 @@ export function drawLamp(elements: Elements['terminal'] | Elements['desktop'], a
       {drawGrid(elements, lamp, LAMP_PALETTE)}
     </Box>
   )
+}
+
+/**
+ * The pet itself, at the foot of a box that grows upwards. It has its burst where there
+ * are rows for that over it and no bubble, and its joy alone where not.
+ */
+export function drawPet({ Client }: Elements['terminal'] | Elements['desktop'], { pet, act: { mood, id, hasBurst = false }, bubble }: Pick<StandingPet, 'pet' | 'act' | 'bubble'>, rowsOver: number): RenderElement {
+  const { columns, rows } = sizeOf(pet)
+  const isBursting = hasBurst && bubble === null && rowsOver >= ROWS.burst
+  const props: PetProps = { creature: pet.id, mood, id, ...(isBursting && { hasBurst: true }) }
+  return <Client key="pet" module="./Pet.tsx" props={props} width={columns} height={rows + (isBursting ? ROWS.burst : 0)} />
 }
 
 /** How wide a bubble is, with the column of its arrow. */
@@ -61,14 +72,12 @@ export function placeAround({ pet, bubble, room, beside }: Omit<StandingPet, 'ac
 export function drawStandingPet(elements: Elements['terminal'] | Elements['desktop'], { pet, act, bubble, room, beside }: StandingPet, box: BoxProps): RenderElement {
   const { Box, Client } = elements
   const { columns, rows } = sizeOf(pet)
-  const playing: PetProps = { creature: pet.id, mood: act.mood, id: act.id }
-
   const placed = placeAround({ pet, bubble, room, beside })
 
   return (
     <Box width={columns} {...box}>
       <Box {...standingStyles.pet}>
-        <Client key="pet" module="./Pet.tsx" props={playing} width={columns} height={rows} />
+        {drawPet(elements, { pet, act, bubble }, room.rows)}
       </Box>
       {drawLamp(elements, act, { columns, bottom: rows, rows: room.rows })}
       {placed && (

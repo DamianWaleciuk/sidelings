@@ -16,8 +16,12 @@ const OWN: Record<Occasion, OwnOccasion> = {
   roast: 'idle',
 }
 
+/** An occasion to speak, or being back from the grave, for which a creature has lines of its own only. */
+export type Spoken = Occasion | 'risen'
+
 /** What can be said on an occasion: the creature's own lines, and in English those of its personality too. */
-export function linesFor({ lines, personality }: Pick<Creature, 'lines' | 'personality'>, language: Language, occasion: Occasion): readonly string[] {
+export function linesFor({ lines, personality }: Pick<Creature, 'lines' | 'personality'>, language: Language, occasion: Spoken): readonly string[] {
+  if (occasion === 'risen') return lines[language].risen ?? []
   const own = lines[language][OWN[occasion]]
   return language === DEFAULT_LANGUAGE ? [...own, ...personality[occasion]] : own
 }

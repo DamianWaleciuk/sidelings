@@ -28,7 +28,7 @@ const INFERNO = [
   '...FFFFGGGGGGGGGGFFFF...',
 ]
 
-const props = {
+export const PROPS = {
   inferno: INFERNO,
   low: mirrored([
     '.F..........',
@@ -63,7 +63,7 @@ const props = {
 /** The fire it sits in gets the better of it: it is one for a while, and likes it. */
 export const SPECIAL: Special = {
   palette: { Y: '#fff0a0' },
-  props,
+  props: PROPS,
   steps: [
     { eyes: 'left', over: [['sparks', 2, 18]], ms: 300 },
     { eyes: 'right', over: [['low', 0, 16]], ms: 180 },

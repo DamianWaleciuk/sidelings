@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** An ear hanging down beside the face. */
@@ -107,6 +108,7 @@ export default createCreature({
     { left: EAR_DOWN, ms: 400 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 20,
   twitch: {
     0: '..........',

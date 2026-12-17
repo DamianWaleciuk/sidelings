@@ -222,7 +222,7 @@ const panel = (): Scene => {
   ], 48_200)
   const actions = { feed: nothing, stats: nothing, pets: nothing, pet: nothing, sleep: nothing, wake: nothing, settings: nothing, hush: nothing }
   // It has walked already when the scene begins.
-  drawPetBand(elements, { pet, mood: 'idle', bubble: null, bowl: { tokens: 0, days: {} }, words, columns: PANEL.columns, stroll, now: 0, actions })
+  drawPetBand(elements, { pet, act: { mood: 'idle', id: 0 }, bubble: null, bowl: { tokens: 0, days: {} }, words, columns: PANEL.columns, stroll, now: 0, actions })
   return {
     width: PANEL.width,
     height: PANEL.height,
@@ -230,7 +230,7 @@ const panel = (): Scene => {
     draw(ms) {
       const { act, bubble, tokens, talk, since } = at(ms)
       stage.pictureMs = ms - since
-      const band = drawPetBand(elements, { pet, mood: act.mood, bubble, bowl: { tokens, days: {} }, words, columns: PANEL.columns, stroll, now: WALKED_MS + ms, actions })
+      const band = drawPetBand(elements, { pet, act, bubble, bowl: { tokens, days: {} }, words, columns: PANEL.columns, stroll, now: WALKED_MS + ms, actions })
       return `<div class="panel" style="height:${PANEL.height}px"><div class="tab">Claude Code</div><div class="talk">${talk.join('')}</div><div class="band">${stage.draw(band)}</div><div class="ask faint">Ask Claude…</div></div>`
     },
   }
@@ -261,18 +261,21 @@ const UNKNOWN = [
 const creatures = (): Scene => {
   const stage = new Stage('terminal')
   const figure = (drawing: string, name: string, stars: string, look = '') => `<figure class="${look}"><div class="terminal">${drawing}</div><b>${name}</b><span>${stars}</span></figure>`
+  // Read once: the frames of only one creature are kept, so reading them in `draw` would build all of them each time.
+  const pets = KNOWN.map(id => {
+    const pet = creature(id)
+    return { pet, special: pet.animations.special, rest: pet.acts.breathe[0] }
+  })
   const riddles = KNOWN.map(() => figure(stage.draw(drawGrid(terminalElements, UNKNOWN, { A: '#5a5a68' })), '???', '&nbsp;', 'riddle')).join('')
   return {
     width: GALLERY.width,
     height: GALLERY.height,
     lengthMs: 7_200,
     draw(ms) {
-      const figures = KNOWN.map((id, index) => {
-        const pet = creature(id)
-        const { special } = pet.animations
+      const figures = pets.map(({ pet, special, rest }, index) => {
         const into = ms - GALLERY.restMs - index * GALLERY.stagger
         const isOn = into >= 0 && into < special.reduce((sum, step) => sum + step.ms, 0)
-        const { grid } = isOn ? stepAtTime(special, into) : pet.acts.breathe[0]
+        const { grid } = isOn ? stepAtTime(special, into) : rest
         return figure(stage.draw(drawGrid(terminalElements, grid, pet.palette)), petName(pet, words.language), '★'.repeat(pet.rarity))
       })
       return `<div class="gallery">${figures.join('')}${riddles}</div>`

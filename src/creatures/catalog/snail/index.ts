@@ -4,6 +4,7 @@ import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
 /** Going in: the stalks are short already. */
@@ -115,6 +116,7 @@ export default createCreature({
     { ms: 500 },
   ],
   special: SPECIAL,
+  reactions: REACTIONS,
   squashRow: 17,
   twitch: {
     0: '.......OO........SSSSSS.....',

@@ -28,6 +28,10 @@ export const LINES: Lines = {
       "You're thinking! I won't disturb you! ...What about?",
       "I could make coffee! I don't know how, but I'm so keen!",
       "You look at that screen so well! I'm taking notes.",
+      'I watered the router! All its little lights came on!',
+      'A meeting on the windowsill! Two pigeons! I took notes!',
+      'Your laptop was full! 100%! I unplugged it before it burst!',
+      'I picked up the phone! It was an alarm! Nice, but stubborn!',
     ],
     hungry: [
       'I accepted all the cookies. Every one. /sidelings feed!',
@@ -36,6 +40,10 @@ export const LINES: Lines = {
       "It's my lunch break! All I need is lunch! /sidelings feed!",
       'Reporting hunger! To whom? To you, then! /sidelings feed!',
       'Spaghetti code! My bib is already on. /sidelings feed!',
+    ],
+    risen: [
+      'I was dead! My first time ever! I think I did really well!',
+      'It was my first day up there too! I got a second sticker!',
     ],
   },
   pl: {
@@ -65,6 +73,10 @@ export const LINES: Lines = {
       'Myślisz! Nie przeszkadzam! ...A o czym myślisz?',
       'Mogę zrobić kawę! Nie wiem jak, ale chęci mam ogromne!',
       'Jak ty pięknie patrzysz w ekran! Notuję, też tak chcę.',
+      'Podlałem router! Od razu zakwitły mu wszystkie lampki!',
+      'Na parapecie zebranie! Dwa gołębie! Spisałem protokół!',
+      'Laptop był już pełny, 100%! Odłączyłem, zanim pęknie!',
+      'Odebrałem telefon! To był budzik! Bardzo miły, ale uparty!',
     ],
     hungry: [
       'Ciasteczka? Zaakceptowałem wszystkie! /sidelings feed!',
@@ -73,6 +85,10 @@ export const LINES: Lines = {
       'Mam przerwę obiadową! Brakuje tylko obiadu! /sidelings feed!',
       'Zgłaszam głód! Nie wiem komu, więc tobie! /sidelings feed!',
       'Kod spaghetti! Śliniak już mam. /sidelings feed!',
+    ],
+    risen: [
+      'Umarłem! Pierwszy raz w życiu! Chyba dobrze mi poszło!',
+      'Tam w górze też był pierwszy dzień! Mam drugą naklejkę!',
     ],
   },
   de: {
@@ -102,6 +118,10 @@ export const LINES: Lines = {
       'Du denkst nach! Ich störe nicht! ...Woran denkst du?',
       'Ich mach dir Kaffee! Ich weiß nicht wie, aber mit Hingabe!',
       'Wie schön du auf den Bildschirm schaust! Ich schreibe mit.',
+      'Ich hab den Router gegossen! Alle Lämpchen blühen schon!',
+      'Besprechung am Fenster! Zwei Tauben! Ich führe Protokoll!',
+      'Dein Laptop war voll, 100%! Ausgesteckt, bevor es platzt!',
+      'Ich bin ans Handy! Es war der Wecker! Nett, aber stur!',
     ],
     hungry: [
       'Ich hab alle Cookies akzeptiert. Alle! /sidelings feed!',
@@ -110,6 +130,10 @@ export const LINES: Lines = {
       'Mittagspause hab ich! Fehlt nur das Essen! /sidelings feed!',
       'Ich melde Hunger! Wem? Na, dir! /sidelings feed!',
       'Spaghetti-Code! Mein Lätzchen sitzt. /sidelings feed!',
+    ],
+    risen: [
+      'Ich war tot! Zum ersten Mal im Leben! Lief super, oder?',
+      'Oben war auch erster Arbeitstag! Ich hab jetzt 2 Aufkleber!',
     ],
   },
   es: {
@@ -139,6 +163,10 @@ export const LINES: Lines = {
       '¡Estás pensando! ¡No molesto! ...¿Y en qué piensas?',
       '¡Puedo hacer café! No sé cómo, ¡pero ganas no me faltan!',
       '¡Qué bien miras la pantalla! Tomo nota: yo también quiero.',
+      '¡He regado el router! ¡Le han brotado todas las lucecitas!',
+      '¡Reunión en el alféizar! ¡Dos palomas! ¡Levanté acta!',
+      '¡Tu portátil estaba lleno! ¡100%! ¡Lo desenchufé a tiempo!',
+      '¡Contesté al teléfono! ¡Era la alarma! ¡Maja, pero pesada!',
     ],
     hungry: [
       '¡Acepté todas las cookies! ¿Y dónde están? /sidelings feed.',
@@ -147,6 +175,10 @@ export const LINES: Lines = {
       '¡Es mi pausa para comer! Solo falta comida. /sidelings feed.',
       '¡Aviso de hambre! No sé a quién. Pues a ti. /sidelings feed.',
       '¡Código espagueti! Ya llevo el babero. /sidelings feed.',
+    ],
+    risen: [
+      '¡Me morí! ¡Por primera vez en la vida! ¡Creo que fue genial!',
+      '¡Allí arriba también era mi primer día! ¡Otra pegatina!',
     ],
   },
   fr: {
@@ -176,6 +208,10 @@ export const LINES: Lines = {
       'Tu réfléchis ! Je ne dérange pas ! ...Tu réfléchis à quoi ?',
       "Je peux faire du café ! J'ignore comment, mais j'ai envie !",
       "Comme tu regardes bien l'écran ! Je prends des notes.",
+      "J'ai arrosé la box ! Toutes ses lumières ont poussé !",
+      "Réunion sur le balcon ! Deux pigeons ! J'ai tout noté !",
+      "Ton ordi était plein, 100% ! Je l'ai débranché à temps !",
+      "J'ai décroché ! C'était le réveil ! Très gentil, mais têtu !",
     ],
     hungry: [
       "J'ai accepté tous les cookies. Tous ! /sidelings feed.",
@@ -184,6 +220,10 @@ export const LINES: Lines = {
       'Pause déjeuner ! Il manque le déjeuner ! /sidelings feed.',
       'Je signale une faim ! À qui ? À toi ! /sidelings feed.',
       "Du code spaghetti ! J'ai mis ma serviette. /sidelings feed.",
+    ],
+    risen: [
+      "J'étais mort ! Une première dans ma vie ! C'était bien ?",
+      "Là-haut aussi, c'était mon premier jour ! Un autocollant !",
     ],
   },
   ja: {
@@ -197,6 +237,10 @@ export const LINES: Lines = {
       '考え中ですね！じゃましません！…で、何を考えてるんですか？',
       'コーヒーをいれます！いれ方は知りません。やる気はあります！',
       '画面の見つめ方がすてきです！メモしました。まねします！',
+      'ルーターに水をやりました！小さな明かりが満開です！',
+      'ベランダで会議です！ハトが二羽！議事録、取りました！',
+      'ノートパソコンが満杯でした！100%！あふれる前に抜きました！',
+      '電話に出ました！目覚ましでした！いい方ですが、しつこいです！',
     ],
     hungry: [
       '食堂はどこですか？誰も教えてくれません！/sidelings feed',
@@ -205,6 +249,10 @@ export const LINES: Lines = {
       'お昼休みです！足りないのはお昼だけです！/sidelings feed',
       '空腹を報告します！宛先不明なので、あなたに！/sidelings feed',
       'スパゲッティコード！前かけ、よし。/sidelings feed',
+    ],
+    risen: [
+      '死んでました！生まれて初めてです！うまくできてましたか？',
+      '天国も出社初日でした！シールが二枚になりました！',
     ],
   },
   pt: {
@@ -234,6 +282,10 @@ export const LINES: Lines = {
       'Você tá pensando! Não vou atrapalhar! ...Pensando em quê?',
       'Posso fazer um café! Não sei como, mas vontade não falta!',
       'Que jeito lindo de olhar pra tela! Tô anotando, quero igual.',
+      'Reguei o roteador! As luzinhas brotaram todas!',
+      'Reunião no parapeito! Dois pombos! Eu fiz a ata!',
+      'Seu notebook encheu! 100%! Tirei da tomada a tempo!',
+      'Atendi o celular! Era o despertador! Gente boa, mas teimoso!',
     ],
     hungry: [
       'Aceitei todos os cookies. Todos! /sidelings feed.',
@@ -242,6 +294,10 @@ export const LINES: Lines = {
       'Tô na hora do almoço! Só falta o almoço! /sidelings feed!',
       'Vim avisar que tô com fome! A quem? A você! /sidelings feed!',
       'Código espaguete! Já estou de babador. /sidelings feed.',
+    ],
+    risen: [
+      'Morri! Pela primeira vez na vida! Acho que mandei bem!',
+      'Lá em cima também era meu primeiro dia! Mais um adesivo!',
     ],
   },
 }
