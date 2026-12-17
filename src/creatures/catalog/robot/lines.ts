@@ -25,7 +25,7 @@ export const LINES: Lines = {
     ],
     sleep: ['Sheep counted: 1. That is correct. Standby.', 'Night light: on. It is not for me. The dark gets scared.'],
     idle: [
-      'Boredom: 0 percent. I only counted your eyelashes. Twice.',
+      'Boredom: 0%. I only counted your eyelashes. Twice.',
       '"Hang on", you said. I am on the lamp. How much longer?',
       'I am not waiting for you. I face this way for other reasons.',
       'Small talk: on. Nice weather. Small talk: completed.',
@@ -35,7 +35,7 @@ export const LINES: Lines = {
       'Humming: on. 50 hertz. The second voice is still free.',
     ],
     hungry: [
-      'Battery: 1 percent. I have named it Colin. /sidelings feed.',
+      'Battery: 1%. I have named it Colin. /sidelings feed.',
       '"A piece of cake", you said. I searched. /sidelings feed.',
       'Appetite: off. Licking the socket was work. /sidelings feed.',
       'I ate a floppy. It tasted of summer 1998. /sidelings feed.',
@@ -67,7 +67,7 @@ export const LINES: Lines = {
     ],
     sleep: ['Policzone barany: 1. Zgadza się. Usypiam.', 'Lampka nocna: włączona. Nie dla mnie. Ciemność się boi.'],
     idle: [
-      'Nuda: 0 procent. Policzyłem tylko twoje rzęsy. Dwa razy.',
+      'Nuda: 0%. Policzyłem tylko twoje rzęsy. Dwa razy.',
       '„Trzymaj kciuki”, słyszę. Trzymam. Czyje to są?',
       'Nie czekam na ciebie. Stoję tu przodem z innych powodów.',
       'Pogawędka: włączona. Ładna pogoda. Pogawędka: wykonana.',
@@ -77,7 +77,7 @@ export const LINES: Lines = {
       'Nucenie: włączone. 50 herców. Drugi głos jest wolny.',
     ],
     hungry: [
-      'Bateria: 1 procent. Dałem mu na imię Staś. /sidelings feed.',
+      'Bateria: 1%. Dałem mu na imię Staś. /sidelings feed.',
       '„Bułka z masłem”, mówisz. Szukam i nic. /sidelings feed.',
       'Apetyt: zero. Gniazdko lizałem służbowo. /sidelings feed.',
       'Zjadłem dyskietkę. Smak: wakacje 1998. /sidelings feed.',
@@ -109,7 +109,7 @@ export const LINES: Lines = {
     ],
     sleep: ['Schafe gezählt: 1. Stimmt. Schlafmodus.', 'Nachtlicht: an. Nicht für mich. Das Dunkel fürchtet sich.'],
     idle: [
-      'Langeweile: 0 Prozent. Links hast du neun Wimpern mehr.',
+      'Langeweile: 0 %. Links hast du neun Wimpern mehr.',
       '„Drück mir die Daumen.“ Ich drücke. Sag, wenn es wehtut.',
       'Ich warte nicht auf dich. Ich stehe aus anderen Gründen da.',
       'Smalltalk: an. Schönes Wetter. Smalltalk: erledigt.',
@@ -119,7 +119,7 @@ export const LINES: Lines = {
       'Summen: an. 50 Hertz. Die zweite Stimme wäre noch frei.',
     ],
     hungry: [
-      'Akku: 1 Prozent. Ich habe es Horst getauft. /sidelings feed.',
+      'Akku: 1 %. Ich habe es Horst getauft. /sidelings feed.',
       '„Tomaten auf den Augen“? Leider nein. /sidelings feed.',
       'Appetit: aus. Steckdose dienstlich geleckt. /sidelings feed.',
       'Diskette gegessen. Aroma: Sommer 1998. /sidelings feed.',
@@ -161,7 +161,7 @@ export const LINES: Lines = {
       'Tarareo: activado. 50 hercios. La segunda voz está libre.',
     ],
     hungry: [
-      'Batería: 1 por ciento. Lo llamo Paco. /sidelings feed.',
+      'Batería: 1 %. Lo llamo Paco. /sidelings feed.',
       '«Esto es pan comido.» ¿Por quién? /sidelings feed.',
       'Apetito: no. Lamí el enchufe por trabajo. /sidelings feed.',
       'Comí un disquete. Sabor: verano de 1998. /sidelings feed.',
@@ -193,7 +193,7 @@ export const LINES: Lines = {
     ],
     sleep: ['Moutons comptés : 1. Le compte est bon. Mise en veille.', "Veilleuse : allumée. Pas pour moi. C'est le noir qui a peur."],
     idle: [
-      "Ennui : 0 pour cent. J'ai juste compté tes cils. Deux fois.",
+      "Ennui : 0 %. J'ai juste compté tes cils. Deux fois.",
       '« Donne ta langue au chat. » Livré sans langue. Et le chat ?',
       "Je ne t'attends pas. Je fais face à ta chaise par hasard.",
       'Bavardage : activé. Il fait beau. Bavardage : effectué.',
@@ -203,7 +203,7 @@ export const LINES: Lines = {
       'Fredonner : activé. 50 hertz. La deuxième voix est libre.',
     ],
     hungry: [
-      "Batterie : 1 pour cent. Prénom : Marcel. /sidelings feed.",
+      "Batterie : 1 %. Prénom : Marcel. /sidelings feed.",
       '« Les carottes sont cuites. » Où ça ? /sidelings feed.',
       "Appétit : 0. Prise léchée par devoir. /sidelings feed.",
       "Disquette avalée. Arôme : été 1998. /sidelings feed.",
@@ -235,7 +235,7 @@ export const LINES: Lines = {
     ],
     sleep: ['羊を数えました。一匹。合っています。おやすみなさい。', '常夜灯、オン。私は平気です。暗闇が怖がるので。'],
     idle: [
-      '退屈、0パーセント。まつ毛は左が九本多いです。',
+      '退屈、0%。まつ毛は左が九本多いです。',
       '「ちょっと待って」を実行中。ちょっとは、何秒ですか。',
       '待っていません。こちらを向いて立っているのは、別件です。',
       '世間話、オン。いい天気ですね。世間話、完了。',
@@ -245,7 +245,7 @@ export const LINES: Lines = {
       '鼻歌、オン。50ヘルツです。二人目の声を募集中です。',
     ],
     hungry: [
-      '電池1パーセント。太郎と名付けました。/sidelings feed',
+      '電池1%。太郎と名付けました。/sidelings feed',
       '「朝飯前」だそうです。で、朝飯は。/sidelings feed',
       '食欲、オフ。コンセントは業務でなめました。/sidelings feed',
       'フロッピー完食。98年の夏の味です。/sidelings feed',
@@ -277,7 +277,7 @@ export const LINES: Lines = {
     ],
     sleep: ['Carneirinhos contados: 1. Confere. Desligando.', 'Luz noturna: ligada. Não é por mim. O escuro tem medo.'],
     idle: [
-      'Tédio: 0 por cento. Só contei seus cílios. Duas vezes.',
+      'Tédio: 0%. Só contei seus cílios. Duas vezes.',
       '"Segura as pontas", ouvi. Já seguro seis. São de quem?',
       'Não espero por você. Fico virado pra cá por outros motivos.',
       'Papo furado: ligado. Que calor, hein? Papo: concluído.',
@@ -287,7 +287,7 @@ export const LINES: Lines = {
       'Cantarolar: ligado. 60 hertz. A segunda voz está livre.',
     ],
     hungry: [
-      'Bateria: 1 por cento. Batizei de Juca. /sidelings feed.',
+      'Bateria: 1%. Batizei de Juca. /sidelings feed.',
       '"É mamão com açúcar." Só achei o açúcar. /sidelings feed.',
       'Apetite: não. Lambi a tomada a serviço. /sidelings feed.',
       'Comi um disquete. Sabor: férias de 1998. /sidelings feed.',

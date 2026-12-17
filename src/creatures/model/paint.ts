@@ -25,19 +25,25 @@ function mostCommon(keys: readonly string[]): string | undefined {
   return [...counts].reduce<[string, number] | undefined>((best, entry) => (best && best[1] >= entry[1] ? best : entry), undefined)?.[0]
 }
 
-/** One character has one colour, so a cell takes the colour most of its dots ask for. */
-function cellAt(grid: Grid, palette: Palette, left: number, top: number): Run {
+/** One character has one colour, so a cell takes the colour most of its dots ask for. Plain loops, as a large scene has thousands of cells in every frame. */
+function cellAt(rows: readonly (string | undefined)[], palette: Palette, left: number): Run {
   let bits = 0
-  const keys: string[] = []
-  DOT_BITS.forEach((row, dy) =>
-    row.forEach((bit, dx) => {
-      const key = grid[top + dy]?.[left + dx] ?? EMPTY
-      if (key === EMPTY) return
-      bits |= bit
-      keys.push(key)
-    }),
-  )
-  const key = mostCommon(keys)
+  let first: string | undefined
+  /** All keys, once there are two of them. */
+  let mixed: string[] | undefined
+  let count = 0
+  for (let dy = 0; dy < CELL_HEIGHT; dy += 1) {
+    for (let dx = 0; dx < CELL_WIDTH; dx += 1) {
+      const key = rows[dy]?.[left + dx] ?? EMPTY
+      if (key === EMPTY) continue
+      bits |= DOT_BITS[dy]![dx]!
+      first ??= key
+      if (mixed === undefined && key !== first) mixed = Array<string>(count).fill(first)
+      mixed?.push(key)
+      count += 1
+    }
+  }
+  const key = mixed === undefined ? first : mostCommon(mixed)
   // Not an empty braille cell: some fonts draw that one as faint circles.
   return key === undefined ? { text: HARD_SPACE } : { text: String.fromCharCode(BRAILLE_BASE + bits), color: palette[key] }
 }
@@ -47,8 +53,10 @@ export function paint(grid: Grid, palette: Palette): Run[][] {
   const lines: Run[][] = []
   for (let top = 0; top < grid.length; top += CELL_HEIGHT) {
     const runs: Run[] = []
-    for (let left = 0; left < (grid[top]?.length ?? 0); left += CELL_WIDTH) {
-      const cell = cellAt(grid, palette, left, top)
+    const rows = grid.slice(top, top + CELL_HEIGHT)
+    const width = rows[0]?.length ?? 0
+    for (let left = 0; left < width; left += CELL_WIDTH) {
+      const cell = cellAt(rows, palette, left)
       const last = runs.at(-1)
       if (last && last.color === cell.color) last.text += cell.text
       else runs.push(cell)

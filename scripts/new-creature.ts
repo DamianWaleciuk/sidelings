@@ -124,8 +124,8 @@ export const REACTIONS: Reactions = {
     bits: [['S.S', '.S.', 'S.S'], ['RRR', 'R.R', 'RRR']],
     way: 'fountain',
   },
-  // As left halves; the crossed eyes and the open mouth are added.
-  hurt: { left: { 0: '...OO.....', 1: '..O..OOOOO' } },
+  // As left halves; the crossed eyes and the mouth are added.
+  hurt: { left: { 0: '...OO.....', 1: '..O..OOOOO' }, mouth: 'open' },
   grave: [
     '...GGGGGG...',
     '.GG      GG.',

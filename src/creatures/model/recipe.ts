@@ -217,6 +217,8 @@ function createPoser(recipe: Recipe) {
   const mouths = {
     open: both([[middle - 1, mouthRow], [middle - 1, mouthRow + 1], [middle, mouthRow + 2]]),
     flat: both([[middle, mouthRow + 1], [middle - 1, mouthRow + 1]]),
+    sad: both([[middle, mouthRow + 1], [middle - 1, mouthRow + 2]]),
+    smile: both([[middle - 1, mouthRow + 1], [middle, mouthRow + 2]]),
   }
 
   const compose = (left: Grid, right: Grid) => (isFromSide ? left : join(left, right))
@@ -359,6 +361,7 @@ function drawFrames(recipe: Recipe): Frames {
   let burst: Creature['burst'] | undefined
   const joyful = { smile: place(smile), laugh: chew, squat: place(squash(speak('smiling', 'open'))) }
   const { hurt } = reactions
+  const dazed = look(compose(edit(half, hurt.left), edit(half, hurt.right)), 'crossed')
   const animations: Record<Mood, Animation> = {
     special: scene,
     idle: idles[0] ?? acts.breathe,
@@ -419,7 +422,7 @@ function drawFrames(recipe: Recipe): Frames {
     bed,
     ...createReactions(reactions, {
       ...joyful,
-      beaten: place(stamp(look(compose(edit(half, hurt.left), edit(half, hurt.right)), 'crossed'), mouths.open, 'M')),
+      beaten: place(hurt.mouth === undefined ? dazed : stamp(dazed, mouths[hurt.mouth], 'M')),
       play,
     }),
   }

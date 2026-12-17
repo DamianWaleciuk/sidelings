@@ -11,7 +11,7 @@
 
 <img src="media/terminal.gif" width="850" alt="A dragon beside the terminal prompt: it greets, works along, panics at failing tests, cheers a commit and breathes fire when the work is done">
 
-[Features](#features) · [Install](#install) · [How it works](#how-it-works) · [Feeding](#feeding) · [Creatures](#creatures) · [Commands](#commands) · [Privacy](#tokens-and-privacy)
+[Features](#features) · [Install](#install) · [How it works](#how-it-works) · [Feeding](#feeding) · [Eggs](#eggs-and-levels) · [Creatures](#creatures) · [Commands](#commands) · [Privacy](#tokens-and-privacy)
 
 </div>
 
@@ -22,7 +22,7 @@
 - **Has a character.** Every creature has its own stats, tastes, hobby, food and way of speaking. Some adore you, some roast you.
 - **Puts on a show.** Each has one big scene of its own, such as breathing fire, for when a long turn is over.
 - **Answers every click.** Pet it and confetti flies. Overdo it and it ends up in a grave, but never for long.
-- **More to discover.** There is a whole catalog, from one star to five. This page shows only a few.
+- **Hatches from eggs.** You begin with one, and every level brings another. Who is in it is a surprise, from one star to five.
 - **Lives where you do.** Beside the prompt in the terminal and the desktop app, strolling above it in VS Code.
 - **Speaks seven languages.** English, Polish, German, Spanish, French, Japanese and Brazilian Portuguese.
 - **Spends only what you give it.** The bowl is its whole budget. When it is empty, it uses no tokens at all.
@@ -49,7 +49,7 @@ To have it in every session, VS Code included, put the folder in `~/.claude/sett
 Then say hello:
 
 ```
-/sidelings pets       choose who keeps you company
+/sidelings pets       open your first egg
 /sidelings feed 50k   let it speak its own mind
 ```
 
@@ -92,6 +92,14 @@ Out of the box a pet says lines written for it. Feed it, and it comments on your
 **Nothing is bought.** A dish is leave to use up to that many tokens. A remark takes about 2,200 of them, measured, so 50,000 tokens are about 22 remarks and about a cent.
 The emptier the bowl, the rarer the remarks, and `/sidelings punish` takes tokens back at any time.
 
+## Eggs and levels
+
+Your first egg waits in `/sidelings pets`. Open it, and whoever hatches moves in beside your prompt.
+
+After that you earn EXP together: for the time Claude works with your pet out, for its own remarks and, now and then, for petting it. 1,500 EXP are a level, and every level is an egg with somebody you do not have yet. The more stars, the rarer. An egg never gets lost: close the window half way, and it waits with the same creature in it.
+
+Nothing about it costs tokens, and nothing is given for being fed. How far you are is on `/sidelings profile`, and the settings can start it all over.
+
 ## Creatures
 
 Some are common and some are very rare. Here are four of them. The others you will have to meet yourself.
@@ -110,15 +118,15 @@ Each one has a character card, with what it likes, what it cannot stand and how 
 
 | Command | What it does |
 | --- | --- |
-| `/sidelings pets` | your creatures, to choose who is out; also `pets <name>`, and `pets hide` for nobody |
+| `/sidelings pets` | your eggs to open, and your creatures, to choose who is out; also `pets <name>`, and `pets hide` for nobody |
 | `/sidelings stats` | the character card |
-| `/sidelings profile` | your own card: the tokens you fed, your messages, the pet you spend most time with, your streak, what is in the bowl and what was used |
+| `/sidelings profile` | your own card: your level and EXP, the tokens you fed, your messages, the pet you spend most time with, your streak, what is in the bowl and what was used |
 | `/sidelings feed [amount]` | puts tokens in the bowl, such as `50k`; without an amount it opens the menu |
 | `/sidelings punish [amount]` | takes tokens back, all of them without an amount |
 | `/sidelings pet` | pets it; a click does the same |
 | `/sidelings sleep`, `wake` | no remarks and no tokens used until you wake it |
 | `/sidelings special` | plays its big scene |
-| `/sidelings settings` | the language, how it speaks to you, and clearing your profile |
+| `/sidelings settings` | the language, how it speaks to you, clearing your profile, and starting over with a new egg |
 
 <details>
 <summary>More commands</summary>

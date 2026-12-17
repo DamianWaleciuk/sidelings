@@ -15,6 +15,11 @@ type Parts = Pick<Elements['terminal'], 'Box' | 'Text' | 'Button'>
 
 export type PetsProps = {
   owned: readonly Owned[]
+  /** The eggs that wait to be opened. */
+  eggs?: number
+  /** Draws one, under this key, which a click on it opens too. */
+  egg?: (key: string) => RenderElement
+  openEgg?: () => Promise<unknown>
   words: Wording
   /** The id of the one that is out, or none while nobody is shown. */
   chosen: string | undefined
@@ -32,14 +37,29 @@ export type PetsProps = {
   close: () => Promise<unknown>
 }
 
-/** The person's creatures to choose from, a tile each, or nobody at all. */
+/** The person's creatures to choose from, a tile each, or nobody at all. Eggs come first, so that nobody has to look for them. */
 export function drawPetsPane({ Box, Text, Button }: Parts, pets: PetsProps): RenderElement {
-  const { owned, words, chosen, portrait, stars, stats, columns, rows, choose, hide, close } = pets
+  const { owned, eggs = 0, egg, openEgg, words, chosen, portrait, stars, stats, columns, rows, choose, hide, close } = pets
   return (
     <Box {...petsStyles.pane} width={columns} minHeight={rows}>
       <Text {...LOOKS.title}>{words.yourPets}</Text>
       <Box key="creatures" {...(rows === undefined ? {} : petsStyles.scrolled)}>
         <Box {...petsStyles.tiles}>
+          {egg && openEgg && Array.from({ length: eggs }, (_, index) => (
+            <Box key={`tile-egg-${index}`} {...petsStyles.tile}>
+              <Box {...petsStyles.egg}>
+                <Box {...petsStyles.eggDrawing}>
+                  {egg(`egg-${index}`)}
+                  <Box {...petsStyles.eggName}>
+                    <Text {...LOOKS.title}>{words.egg}</Text>
+                  </Box>
+                </Box>
+              </Box>
+              <Box {...petsStyles.choice}>
+                <Button key={`open-egg-${index}`} hotkey={index === 0 ? 'o' : undefined} label={words.openEgg} onPress={openEgg} />
+              </Box>
+            </Box>
+          ))}
           {owned.map(({ creature, since }, index) => {
             const { id, palette } = creature
             const isOut = id === chosen

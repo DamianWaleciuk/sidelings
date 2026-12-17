@@ -448,7 +448,7 @@ for (const [name, pet, args, isSaid] of [
   ['go with it when it is hidden', 'beaver', 'pets hide', false],
   ['go with it when it is put to bed', 'beaver', 'sleep', false],
   ['are said when the same one is chosen again', 'beaver', 'pets beaver', true],
-  ['are said when the starter, out for one no longer there, is chosen', 'dodo', 'pets rabbit', true],
+  ['are said when the oldest, out for one no longer there, is chosen', 'dodo', 'pets beaver', true],
 ] as const) {
   test(`words a pet is still thinking of ${name}`, async ($, on) => {
     const clock = mock.clock(on)

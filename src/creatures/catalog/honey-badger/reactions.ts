@@ -63,7 +63,7 @@ export const REACTIONS: Reactions = {
     way: 'swirl',
     count: 5,
   },
-  hurt: { left: BLACK_EYE, right: PLASTER },
+  hurt: { left: BLACK_EYE, right: PLASTER, mouth: 'open' },
   grave: layProps(Array<string>(16).fill('.'.repeat(28)), props, [['pot', 0, 0], ['cross', 20, 4]]),
   props,
   risen: [

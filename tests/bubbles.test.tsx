@@ -303,16 +303,18 @@ test('a click drawn for a bubble while one is open is joy, and the bubble comes 
 })
 
 test('words that the model says again are not said again', async (...args) => {
-  const { clock, fail, said, close, opened } = start(args)
+  const { clock, fail, hush, said, close, opened } = start(args)
   await fail()
   await clock.settle()
   expect(said()).toBe(OWN)
   await close()
+  // However much it chatters out of boredom meanwhile, it remembers.
   await clock.advance(HOUR)
+  await hush()
   await fail()
   await clock.settle()
   expect(linesFor(dragon, 'en', 'error')).toContain(said())
-  expect(opened).toHaveLength(2)
+  expect(opened.filter(text => text === OWN)).toHaveLength(1)
 })
 
 // Confetti.
@@ -693,20 +695,24 @@ for (const mood of ['hurt', 'grave', 'risen'] as const) {
     for (const tokens of [0, 1_000_000]) {
       test(`nothing opens over a ${tokens > 0 ? 'fed' : 'hungry'} pet that is ${mood}${isLost ? ', also after a reload' : ''}, and then it speaks again`, async (...args) => {
         const pet = start(args, { tokens })
-        const { clock, run, hush, leaveDoing, overlaps, greet, said } = pet
-        for (const [name, speak] of WAYS_TO_SPEAK) {
+        const { clock, run, hush, leaveDoing, overlaps, greet, said, setFocus } = pet
+        /** With nobody there the pet naps, and does not chatter all the while. */
+        const letTimePass = async () => {
           await hush()
+          setFocus('blurred')
           await clock.advance(HOUR)
+          setFocus('focused')
           await hush()
+        }
+        for (const [name, speak] of WAYS_TO_SPEAK) {
+          await letTimePass()
           if (isLost) leaveDoing(mood)
           else await run(mood)
           await speak(pet)
           await clock.settle()
           expect([name, overlaps]).toEqual([name, []])
         }
-        await hush()
-        await clock.advance(HOUR)
-        await hush()
+        await letTimePass()
         await greet()
         expect(said()).toBeDefined()
       })

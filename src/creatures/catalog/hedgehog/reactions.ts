@@ -95,7 +95,7 @@ export const REACTIONS: Reactions = {
     way: 'ring',
     count: 5,
   },
-  hurt: { left: BENT_LEFT, right: BENT_RIGHT },
+  hurt: { left: BENT_LEFT, right: BENT_RIGHT, mouth: 'open' },
   grave: layProps(HEAP, props, [['lock', 6, 4]]),
   props,
   risen: [

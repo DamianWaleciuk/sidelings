@@ -433,6 +433,22 @@ test('a grave stands at the foot in the middle, and rising finds it at 0, 0', ()
   expect(pet.animations.risen[0].grid).toEqual(standing)
 })
 
+test('hurt it makes the face its artist chose, or the one its rows have', () => {
+  const mouthOf = (mouth?: Reactions['hurt']['mouth']) => {
+    const { grid } = createCreature({ ...PLAIN, reactions: { ...PLAIN_REACTIONS, hurt: { mouth } } }).animations.hurt[0]
+    const dots = dotsOf(grid, 'M')
+    const top = Math.min(...dots.map(({ y }) => y))
+    return { high: dots.filter(({ y }) => y === top).map(({ x }) => x), low: dots.filter(({ y }) => y > top).map(({ x }) => x) }
+  }
+  const widthOf = (xs: readonly number[]) => Math.max(...xs) - Math.min(...xs)
+  const [smile, sad] = [mouthOf('smile'), mouthOf('sad')]
+  expect(widthOf(smile.high)).toBeGreaterThan(widthOf(smile.low))
+  expect(widthOf(sad.high)).toBeLessThan(widthOf(sad.low))
+  expect(mouthOf('flat').low).toEqual([])
+  expect(mouthOf('open').high.length + mouthOf('open').low.length).toBe(6)
+  expect(mouthOf().high).toEqual([])
+})
+
 test('colours of the grave may not be taken by the creature, its face or its special scene', () => {
   const withKey = (key: string) => () => createCreature({ ...PLAIN, reactions: { ...PLAIN_REACTIONS, palette: { ...PLAIN_REACTIONS.palette, [key]: '#333333' } } })
   for (const key of ['O', 'E', PAIN, 'S']) expect(withKey(key)).toThrow()

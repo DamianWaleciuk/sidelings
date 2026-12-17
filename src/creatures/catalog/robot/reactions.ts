@@ -80,7 +80,7 @@ export const REACTIONS: Reactions = {
     bits: [['.CCC.', 'CC.CC', 'CC.CC', '.CCC.'], ['PPPP', '.PP.', '..PP', '.PP.'], ['..YY', '.YY.', 'YYYY', '..Y.', '.Y..']],
     way: 'ring',
   },
-  hurt: { left: CRACKED, right: ARMLESS },
+  hurt: { left: CRACKED, right: ARMLESS, mouth: 'smile' },
   grave: HEAD,
   props,
   risen: [

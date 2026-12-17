@@ -72,9 +72,10 @@ export const en = {
 
   // The card of the person.
   profileTitle: 'Your profile',
-  clear: { use: 'clear feeding and messages', together: 'clear time with pets' },
+  clear: { use: 'clear feeding and messages', together: 'clear time with pets', all: 'start over' },
   clearSure: 'sure? click again',
   level: (level: string) => `Level ${level}`,
+  topLevel: 'MAX',
   periods: { week: 'This week', month: 'This month', lastMonth: 'Last month' },
   used: { tokens: 'tokens fed', messages: 'messages' },
   usedInWords: (tokens: string, messages: string) => `tokens fed: ${tokens}, messages: ${messages}`,
@@ -82,6 +83,15 @@ export const en = {
   eatenInWords: (tokens: string, remarks: string, cost: string) => `tokens: ${tokens}, remarks: ${remarks}, cost: ${cost}`,
   record: (days: string) => `best: ${days}`,
   thisMonth: (span: string) => `${span} this month`,
+
+  // Levels and eggs.
+  levelUp: 'LEVEL UP! Check /sidelings pets.',
+  eggFirst: 'Open your egg first: use /sidelings pets.',
+  clickEgg: 'Click the egg',
+  egg: 'Egg',
+  openEgg: 'open',
+  noRoomForEgg: 'The egg needs a larger window. It waits for you.',
+  startOverSure: 'all pets, levels and EXP go for good: click again',
 
   // Answers to commands.
   pickFood: 'Pick something to eat.',

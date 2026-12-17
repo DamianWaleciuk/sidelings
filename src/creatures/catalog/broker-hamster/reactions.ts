@@ -74,7 +74,7 @@ export const REACTIONS: Reactions = {
     count: 5,
     isSteered: true,
   },
-  hurt: { left: SPENT, right: UNTIED },
+  hurt: { left: SPENT, right: UNTIED, mouth: 'open' },
   grave: lay(FALLING, CROSS, 0, 0),
   props,
   risen: [

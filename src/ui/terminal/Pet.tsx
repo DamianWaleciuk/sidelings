@@ -8,7 +8,7 @@ import { drawScaled } from '../grid'
 import { ROWS, petStyles } from '../styles/terminal'
 import type { UiMessage } from './messages'
 
-/** Away for less than this, the person is not greeted. */
+/** Away for less than this, the person is not greeted, unless the pet fell asleep. */
 const MISSED_AFTER_MS = 30_000
 
 /** `scale` is how many times larger it is drawn, from `scaleIn`, once unless told. With `hasBurst` the region is `ROWS.burst` higher. */
@@ -41,7 +41,7 @@ const Pet: ClientModule<PetProps, Playing> = ({ creature, mood: asked, id, hasBu
     surface.every(TICK_MS, () => {
       if (!surface.isWindowFocused) awayMs += TICK_MS
       else {
-        if (awayMs >= MISSED_AFTER_MS) post({ type: 'back' })
+        if (awayMs >= MISSED_AFTER_MS || (awayMs > 0 && surface.state?.mood === 'sleep')) post({ type: 'back' })
         awayMs = 0
       }
 

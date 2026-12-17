@@ -62,9 +62,10 @@ export const de: Words = {
   lastDays: '31 Tage',
 
   profileTitle: 'Dein Profil',
-  clear: { use: 'Fütterungen und Nachrichten löschen', together: 'Zeit mit den Tieren löschen' },
+  clear: { use: 'Fütterungen und Nachrichten löschen', together: 'Zeit mit den Tieren löschen', all: 'neu anfangen' },
   clearSure: 'sicher? nochmal klicken',
   level: level => `Level ${level}`,
+  topLevel: 'MAX',
   periods: { week: 'Diese Woche', month: 'Dieser Monat', lastMonth: 'Vormonat' },
   used: { tokens: 'gefüttert', messages: 'Nachrichten' },
   usedInWords: (tokens, messages) => `gefüttert: ${tokens}, Nachrichten: ${messages}`,
@@ -72,6 +73,14 @@ export const de: Words = {
   eatenInWords: (tokens, remarks, cost) => `Tokens: ${tokens}, Kommentare: ${remarks}, Kosten: ${cost}`,
   record: days => `Rekord: ${days}`,
   thisMonth: span => `${span} diesen Monat`,
+
+  levelUp: 'LEVEL UP! Schau in /sidelings pets.',
+  eggFirst: 'Öffne zuerst dein Ei: nutze /sidelings pets.',
+  clickEgg: 'Klick auf das Ei',
+  egg: 'Ei',
+  openEgg: 'öffnen',
+  noRoomForEgg: 'Das Ei braucht ein größeres Fenster. Es wartet auf dich.',
+  startOverSure: 'alle Tiere, Level und EXP sind dann weg: nochmal klicken',
 
   pickFood: 'Such etwas zu essen aus.',
   noRoomForMenu: 'Für das Menü ist kein Platz: Nutze /sidelings feed mit einer Menge.',

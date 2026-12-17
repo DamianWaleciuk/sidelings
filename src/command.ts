@@ -1,6 +1,6 @@
 import type { EngineInterface } from 'claude-code'
 
-import type { Mood } from '../types'
+import type { Clearable, Mood } from '../types'
 import { CREATURES } from './creatures/catalog'
 import type { Creature } from './creatures/model/creature'
 import { FULL, describeBowl, putIn, readBowl, takeBack } from './food/bowl'
@@ -8,12 +8,15 @@ import { foodsOf, parseTokens } from './food/foods'
 import { GENDERS, LANGUAGES, LANGUAGE_CODES, isGender, readLanguage } from './language'
 import { currentPet, loadOwned } from './pet/collection'
 import { tellNature } from './pet/nature'
+import { countEggs, hasNoPet, startOver, tellGrowth } from './pet/growth/growth'
+import { endHatching, leaveEgg, pressEgg, showEgg } from './pet/hatching'
 import { bury, petIt, rise } from './pet/clicking'
 import { goToBed, leaveGrave, react, wakeUp } from './pet/mood'
 import { forgetWords, hush, say } from './pet/speech'
 import { forgetClearing } from './profile/clearing'
-import { logFed, logTaken, readTogether, readUse } from './profile/log'
+import { clearTogether, clearUse, logFed, logTaken, readTogether, readUse } from './profile/log'
 import { loadSettings, loadWords, saveSettings } from './settings'
+import { EGG_PANE } from './ui/panes/egg'
 import { FEED_PANE } from './ui/panes/feed'
 import { CARD_PANE } from './ui/panes/card'
 import { PETS_PANE } from './ui/panes/pets'
@@ -99,7 +102,7 @@ export async function readProfile($: EngineInterface): Promise<ProfileDetails> {
     const creature = Object.hasOwn(CREATURES, id) ? CREATURES[id] : undefined
     return creature ? [{ name: petName(creature, words.language), ms }] : []
   })
-  return profileOf(await readUse($), pets, (await loadOwned($)).length, await readBowl($), await $.clock.now(), words)
+  return profileOf(await readUse($), pets, (await loadOwned($)).length, await readBowl($), await $.clock.now(), words, await tellGrowth($))
 }
 
 /** Opens the card of the person, over the whole window where there is one, and answers with what to do next. */
@@ -134,6 +137,18 @@ export async function hidePet($: EngineInterface): Promise<void> {
   await forgetWords($)
 }
 
+/** What each button of the settings that clears something does at its second click. */
+export async function clear($: EngineInterface, what: Clearable): Promise<void> {
+  if (what === 'use') return clearUse($)
+  if (what === 'together') return clearTogether($)
+  await startOver($)
+  // The pet that was out is gone, and what it was saying with it.
+  await leaveGrave($)
+  await forgetWords($)
+  // As at the first start.
+  $.ui.toast((await loadWords($)).eggFirst)
+}
+
 /** Opens the list of creatures, or chooses one by id or name, or with `hide` none. */
 async function runPets($: EngineInterface, chosen: string): Promise<string> {
   const words = await loadWords($)
@@ -146,9 +161,12 @@ async function runPets($: EngineInterface, chosen: string): Promise<string> {
   const names = owned.map(nameOf).join(', ')
   if (chosen === '') {
     const { isPlaced } = await $.ui.open({ id: PETS_PANE, title: capital(words.pets), ...DIALOG, rows: PANE_ROWS.pets, placement: 'full' })
-    return isPlaced ? words.petsOpen : words.petsList(names)
+    if (isPlaced) return words.petsOpen
+    if (owned.length === 0) return words.noRoomForEgg
+    return (await countEggs($)) > 0 ? `${words.petsList(names)} ${words.noRoomForEgg}` : words.petsList(names)
   }
   const pet = owned.find(creature => [creature.id, nameOf(creature)].some(name => name.toLowerCase() === chosen.toLowerCase()))
+  if (pet === undefined && (await hasNoPet($))) return words.eggFirst
   if (pet === undefined) return words.noSuchPet(chosen, names)
   await choosePet($, pet.id)
   return words.petIsHere(nameOf(pet))
@@ -178,10 +196,46 @@ export async function runGender($: EngineInterface, chosen: string): Promise<str
   return words.speaksToNow(words.genders[chosen])
 }
 
+/** Opens the large egg over the whole window. Where it has no room it stays closed, nobody is drawn, and the person is told. */
+export async function openEgg($: EngineInterface): Promise<void> {
+  const words = await loadWords($)
+  await showEgg($)
+  const { isPlaced } = await $.ui.open({ id: EGG_PANE, title: words.egg, ...DIALOG, rows: PANE_ROWS.egg, placement: 'full' })
+  if (isPlaced) return
+  await closeEgg($)
+  $.ui.toast(words.noRoomForEgg)
+}
+
+/** A click on the large egg. Where another session has opened it meanwhile, the screen closes. */
+export async function clickEgg($: EngineInterface): Promise<void> {
+  if (!(await pressEgg($))) await closeEgg($)
+}
+
+/** The opening of the egg has been played to its end. */
+export async function endEgg($: EngineInterface): Promise<void> {
+  await endHatching($)
+}
+
+/** Closes the screen of the egg. */
+export async function closeEgg($: EngineInterface): Promise<void> {
+  await $.ui.close({ id: EGG_PANE })
+  await afterEgg($)
+}
+
+/** The screen of the egg is gone: the first creature somebody gets greets them. */
+export async function afterEgg($: EngineInterface): Promise<void> {
+  const first = await leaveEgg($)
+  if (first !== undefined) await choosePet($, first)
+}
+
+/** What needs a pet, beside the moods. */
+const FOR_A_PET: readonly string[] = ['feed', 'punish', 'stats', 'stat', 'pet', 'sleep', 'wake']
+
 /** Runs `/sidelings <argument>` and answers with the line to show. */
 export async function runCommand($: EngineInterface, argument: string): Promise<string> {
   const [name = '', ...typed] = argument.split(/\s+/)
   const rest = typed.join(' ')
+  if ((FOR_A_PET.includes(name) || isMood(argument)) && (await hasNoPet($))) return (await loadWords($)).eggFirst
   if (name === 'feed') return runFeed($, rest)
   if (name === 'punish') return runPunish($, rest)
   if (name === 'stats' || name === 'stat') return openCard($)

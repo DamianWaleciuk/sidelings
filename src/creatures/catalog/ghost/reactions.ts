@@ -87,7 +87,7 @@ export const REACTIONS: Reactions = {
     bits: [['RR.RR', 'RRRRR', '.RRR.', '..R..'], ['.VVV.', 'V.V.V', 'VVVVV', 'V.V.V']],
     way: 'swirl',
   },
-  hurt: { left: SHREDS_LEFT, right: SHREDS_RIGHT },
+  hurt: { left: SHREDS_LEFT, right: SHREDS_RIGHT, mouth: 'sad' },
   grave: layProps(CROSS, props, [['sheet', 4, 3], ['candle', 2, 13]]),
   props,
   risen: [

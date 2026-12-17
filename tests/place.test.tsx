@@ -20,7 +20,7 @@ const BESIDE = { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: fals
 /** A session with a list of agents the test changes, and the pet's floor to read. */
 async function setUp($: Parameters<TestBody>[0], on: Parameters<TestBody>[1]) {
   const clock = mock.clock(on)
-  mock.store(on)
+  mock.store(on, { pets: { rabbit: 1 } })
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('command.register', () => ({ value: { command: 'sidelings' } }))
   const agents: Array<Record<string, unknown>> = []

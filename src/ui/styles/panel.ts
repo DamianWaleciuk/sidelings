@@ -116,6 +116,24 @@ export const cardArtStyles = {
 /** Pixels a dot of a pet in the list takes. */
 export const LIST_DOT = 3
 
+/** The opening of an egg, in the dots of its sketch: on the dark that is drawn for, as its light would not be seen on a light theme. */
+export const HATCH_PICTURE = {
+  stage: '#16161c',
+  corner: 3,
+  captionAt: 99,
+  captionSize: 7,
+  font: BUBBLE.font,
+  /** How many circles of dashes the flash is. */
+  flashRings: 8,
+  /** The widest it is, in pixels. */
+  mostWidth: 800,
+} as const
+
+/** The egg with the place to click over it. */
+export const eggPictureStyles = {
+  picture: { flexDirection: 'column', flexShrink: 0 },
+} as const satisfies Record<string, BoxProps>
+
 /** Pixels the drawing of a food takes: three for each of its dots. */
 export const FOOD_PICTURE = 3 * DISH_SIZE
 

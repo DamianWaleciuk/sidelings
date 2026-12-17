@@ -1,7 +1,7 @@
 import type { BoxProps } from 'claude-code'
 
 /** The rows each pane asks for: the cards as many as they like best, the settings enough for the pet on top of them to have a bubble. */
-export const PANE_ROWS = { card: 37, feed: 15, pets: 20, profile: 33, settings: 18 } as const
+export const PANE_ROWS = { card: 37, egg: 34, feed: 15, pets: 20, profile: 33, settings: 18 } as const
 
 /** Without a colour of its own the terminal paints a pane grey. */
 export const PANE_LOOK = { backgroundColor: 'transparent' } as const
@@ -60,9 +60,27 @@ export const petsStyles = {
   scrolled: { overflowY: 'scroll', flexShrink: 1 },
   tile: { flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', flexShrink: 0, width: TILE.inside + 2 * (1 + TILE_PADDING), borderStyle: 'round', paddingX: TILE_PADDING },
   stats: { flexDirection: 'column', width: TILE.inside },
+  /** The room over the button of an egg, with the egg and its name just under it in the middle, as the tile is as high as those of pets. */
+  egg: { flexDirection: 'column', flexGrow: 1, justifyContent: 'center', width: TILE.inside },
+  /** The egg with its name, which moves as one: placed in the middle apart, half a row would put the name over the egg. */
+  eggDrawing: { flexDirection: 'column', alignItems: 'center', flexShrink: 0, width: TILE.inside - 1 },
+  /** Its name, in the middle of the tile as the egg is: `eggDrawing` is a column short of it at the left. */
+  eggName: { flexDirection: 'row', justifyContent: 'center', paddingLeft: 1, width: TILE.inside - 1 },
+  /**
+   * The drawing of the egg within its button. The terminal keeps a column at the left of the button
+   * for the focus, so the egg is in the middle of the tile where that and this are as wide as `eggDrawing`.
+   */
+  eggButton: { flexDirection: 'column', alignItems: 'center', width: TILE.inside - 2 },
   /** Round the button of a tile: by itself it would stand at the left edge, whatever the tile says. */
   choice: { flexDirection: 'row', justifyContent: 'center' },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 2 },
+} as const satisfies Record<string, BoxProps>
+
+/** The screen of the large egg. */
+export const eggStyles = {
+  pane: { flexDirection: 'column', alignItems: 'center', justifyContent: 'center', rowGap: 1 },
+  still: { flexDirection: 'column', alignItems: 'center', rowGap: 1 },
+  buttons: { flexDirection: 'row', justifyContent: 'center', columnGap: 2 },
 } as const satisfies Record<string, BoxProps>
 
 /** The card of the person. */

@@ -102,6 +102,11 @@ export const bubbleStyles = {
   bubble: { flexDirection: 'column' },
 } as const satisfies Record<string, BoxProps>
 
+/** The hatching over the window, in characters: no larger than this, and twice as large a pet from `large` on. */
+export const HATCH_SIZE = { most: { columns: 120, rows: 36 }, large: { columns: 70, rows: 26 }, least: { columns: 20, rows: 8 }, buttonRows: 2 } as const
+/** Its words: so many rows under the floor. */
+export const HATCH_CAPTION_ROW = 2
+
 /** A star in solid blocks: braille would leave a gap between its two lines. */
 export const STAR = ['▄▄█▄▄', '▗▛▀▜▖'] as const
 /** Solid, and a little lower than its line, so that bars under each other do not run together. */

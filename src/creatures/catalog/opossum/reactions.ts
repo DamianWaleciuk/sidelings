@@ -56,7 +56,7 @@ export const REACTIONS: Reactions = {
     bits: [['..Y..', 'YYYYY', '.Y.Y.', 'YY.YY'], ['...GG', '.GG.G', 'GG.GG', 'G.GG.', 'GG...']],
     way: 'rain',
   },
-  hurt: { left: EAR_DOWN, right: TONGUE_OUT },
+  hurt: { left: EAR_DOWN, right: TONGUE_OUT, mouth: 'open' },
   grave: layProps(Array<string>(16).fill('.'.repeat(24)), props, [['can', 0, 4], ['lid', 0, 1], ['wreath', 6, 5], ['tail', 20, 4]]),
   props,
   risen: [

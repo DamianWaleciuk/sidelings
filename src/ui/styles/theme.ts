@@ -11,6 +11,16 @@ export const COLOURS = {
   floor: 'promptBorder',
 } as const
 
+/** The egg a creature comes from: its shell, the spots on it, and the light in its cracks, which tells nothing of who is inside. */
+export const EGG = { S: '#efe3c8', D: '#b99a6b', L: '#f4f0e2' } as const
+
+/** As an egg opens: the rays round the shadows, and the shadows. */
+export const HATCH = { rays: '#6c6c7c', shadow: '#8a8a9a' } as const
+/** What tells how rare a creature is as it hatches, by its stars. */
+export const TIERS = { 1: '#c3cbd8', 2: '#35c98e', 3: '#5aa9ff', 4: '#b07cff', 5: '#ffd257' } as const
+/** The scraps that fly as a creature hatches. */
+export const CONFETTI = ['#ff6b81', '#ffd257', '#35c98e', '#5aa9ff', '#b07cff'] as const
+
 /** How words look by what they are, on every surface. The same goes for the words of buttons. */
 export const LOOKS = {
   title: { bold: true },

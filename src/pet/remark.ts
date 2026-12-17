@@ -15,9 +15,10 @@ const MAX_TOKENS = 250
  * where it would rather keep quiet or has nothing to eat, undefined where there
  * is no answer and a written line should do. It is none of those `said`, which
  * may be more than the question tells of. Where it `isWanted` no more, which is
- * looked at last, nothing is asked or paid for, and there is no answer.
+ * looked at last, nothing is asked or paid for, and there is no answer. `paid` is
+ * called once an answer has been eaten for.
  */
-export async function thinkOfLine($: EngineInterface, question: Question, { said, isWanted }: { said: readonly string[]; isWanted: () => Promise<boolean> }): Promise<string | null | undefined> {
+export async function thinkOfLine($: EngineInterface, question: Question, { said, isWanted, paid }: { said: readonly string[]; isWanted: () => Promise<boolean>; paid?: () => Promise<unknown> }): Promise<string | null | undefined> {
   if (!(await takeBite($))) return null
   try {
     if (!(await isWanted())) {
@@ -29,6 +30,7 @@ export async function thinkOfLine($: EngineInterface, question: Question, { said
     const input = input_tokens + cache_read_input_tokens + cache_creation_input_tokens
     if (reply.isAnswered) {
       await finishBite($, { remarks: 1, input, output: output_tokens })
+      await paid?.()
       return readReply(reply.text, said)
     }
     // A request cut short tells no usage but may have been paid for, so the whole bite counts.

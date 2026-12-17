@@ -4,7 +4,8 @@ import { RISE_AFTER_MS } from '../click-rules'
 import { loadSettings } from '../settings'
 import { createClicks } from './clicks'
 import { currentPet } from './collection'
-import { begin, isInGrave, isPlaying, leaveGrave, lengthOf, playFor, react, rest, show, wakeUp } from './mood'
+import { gainByClick, isAway } from './growth/growth'
+import { begin, cheer, isInGrave, isPlaying, leaveGrave, lengthOf, playFor, react, rest, show, wakeUp } from './mood'
 import type { Playing } from './mood'
 import { currentBubble, fallSilent, notePerson, say } from './speech'
 
@@ -19,22 +20,24 @@ let grave: { standing: Playing; dead: string } | undefined
 export async function petIt($: EngineInterface): Promise<void> {
   notePerson()
   // All that is waited for comes before the click is counted, so that clicks in a row cannot overtake each other.
-  const { isHidden } = await loadSettings($)
+  const isGone = await isAway($)
   if (!isInGrave() && (await wakeUp($))) return
   const { id } = await currentPet($)
   const hasBubble = (await currentBubble($)) !== null
   const now = await $.clock.now()
   if (isInGrave()) return waitToRise($)
-  if (isHidden) return
+  if (isGone) return
 
   if (clicked !== id) clicks.reset()
   clicked = id
   const answer = clicks.click(now, hasBubble)
   if (answer === 'grave') return bury($)
   if (answer === 'hurt') return react($, 'hurt')
-  await react($, 'petted', { hasBurst: answer === 'joy' && !hasBubble })
+  const hasBurst = answer === 'joy' && !hasBubble
+  await react($, 'petted', { hasBurst })
   // Something else may have opened just before.
   if (answer === 'bubble' && !(await say($, 'pet', { isAsked: true })) && clicked === id && !isInGrave()) clicks.owe()
+  if ((await gainByClick($)) && !hasBurst) await cheer($)
 }
 
 /** Has the pet rise once it is left alone for a while from now. Does nothing where it is rising already. */
@@ -46,8 +49,7 @@ function waitToRise($: EngineInterface): void {
 
 /** Whether there is a pet to play with: in no bed, and shown. Both may come from another session. */
 async function isAround($: EngineInterface): Promise<boolean> {
-  const { isAsleep, isHidden } = await loadSettings($)
-  return !isAsleep && !isHidden
+  return !(await loadSettings($)).isAsleep && !(await isAway($))
 }
 
 /** Puts the pet in its grave, from which it rises by itself. All counts start again. */

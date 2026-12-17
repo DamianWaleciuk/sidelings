@@ -8,3 +8,8 @@ import type { EngineInterface } from 'claude-code'
 export async function isWatched($: EngineInterface): Promise<boolean> {
   return (await $.state.get({ plugin: 'engine', key: 'focus' })).value === 'focused'
 }
+
+/** Whether the window is known to have lost the focus. Where the host does not know, it may well be in sight. */
+export async function isLeft($: EngineInterface): Promise<boolean> {
+  return (await $.state.get({ plugin: 'engine', key: 'focus' })).value === 'blurred'
+}

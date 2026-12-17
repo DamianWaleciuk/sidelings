@@ -4,7 +4,7 @@ import type { Play } from '../../creatures/model/play'
 import { COLOURS } from '../styles/theme'
 
 /** One path for each colour, a rectangle for each run of dots. The theme's `text` becomes a grey, as an image knows no theme. */
-function pathsOf(grid: Grid, palette: Palette): string {
+export function pathsOf(grid: Grid, palette: Palette): string {
   const paths = new Map<string, string>()
   grid.forEach((row, y) => {
     for (const { 0: run, index: x } of row.matchAll(/(.)\1*/g)) {

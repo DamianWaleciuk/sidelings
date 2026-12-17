@@ -33,8 +33,8 @@ export type Reactions = {
   /** Colours for the grave and the rising that are not there yet: those of the creature and of its special scene are. */
   palette?: Palette
   burst: Burst
-  /** The beaten pose, as left halves like `signature`; from the side, `left` holds it all. The crossed eyes and the open mouth are added. */
-  hurt: { left?: HalfRows; right?: HalfRows }
+  /** The beaten pose, as left halves like `signature`; from the side, `left` holds it all. The crossed eyes are added, and the mouth: `open` is a ring under the nose. Leave it out where the rows or the sitting pose draw the right one. */
+  hurt: { left?: HalfRows; right?: HalfRows; mouth?: 'smile' | 'sad' | 'flat' | 'open' }
   /** At most as wide as the creature and 4 rows lower than its frame. It stands at the foot, in the middle. A blank in it hides what is behind it. */
   grave: Grid
   /** Props of the rising by name. `grave` is there by itself: laid at 0, 0 it is where it stood. */

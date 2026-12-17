@@ -82,7 +82,7 @@ export const REACTIONS: Reactions = {
     bits: [['..WW', '.W.W', 'WW.W', 'WWW.', 'W...'], ['BBBBB', 'B...B', '.B.B.', '.BBB.'], ['RR..', 'RR..', 'RR..', 'RRRR', '.RR.']],
     way: 'rain',
   },
-  hurt: { left: BENT_LEFT, right: BENT_RIGHT },
+  hurt: { left: BENT_LEFT, right: BENT_RIGHT, mouth: 'flat' },
   grave: layProps(Array<string>(20).fill('.'.repeat(24)), props, [['stuck', 8, 0], ['foot', 0, 7], ['foot', 16, 6], ['mound', 0, 12]]),
   props,
   risen: [

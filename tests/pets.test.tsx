@@ -92,44 +92,27 @@ test('a hidden pet is nowhere, says nothing and asks no model, until one is chos
   await band.unmount()
 })
 
-test('the creatures are met as the session starts, and keep the day they were met', async ($, on) => {
-  const clock = mock.clock(on)
-  mock.store(on)
-  on('session.start', (_, e) => ({ cwd: e.cwd }))
-  on('command.register', () => ({ value: { command: 'sidelings' } }))
-  const start = () => $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })
-  const told = async () => {
-    const ui = await $.ui.mount({ ...PANE, requestId: 'stats', surface: 'terminal' })
-    const label = await ui.find({ type: 'Text', text: 'Yours since' })
-    const day = (await ui.findAll({ type: 'Text', text: /^\d+ \w+ \d{4}$/ }))[0]?.text
-    await ui.unmount()
-    return label && day
-  }
-  expect(await told()).toBeUndefined()
-  await start()
-  const day = await told()
-  expect(day).toMatch(/^\d+ \w{3,4} \d{4}$/)
-  await clock.advance(3 * 24 * 60 * 60_000)
-  await start()
-  expect(await told()).toBe(day)
-})
-
-test('new creatures join those a person has, whose days stay', async ($, on) => {
+test('a person with pets keeps them and their days, and nobody is given away as the session starts', async ($, on) => {
   // Mid-month, noon: the same day in every zone.
-  const [old, today] = [Date.UTC(2026, 5, 10, 12), Date.UTC(2026, 11, 16, 12)]
-  mock.clock(on, { now: today })
-  mock.store(on, { pets: { rabbit: old } })
+  const [first, second] = [Date.UTC(2026, 5, 10, 12), Date.UTC(2026, 6, 11, 12)]
+  const pets = { goose: second, rabbit: first }
+  const entries = new Map<string, unknown>([['pets', pets]])
+  mock.clock(on, { now: Date.UTC(2026, 11, 16, 12) })
+  on('store.get', (_, e) => ({ value: entries.get(e.key), version: entries.has(e.key) ? 1 : 0 }))
+  on('store.set', (_, e) => {
+    entries.set(e.key, e.value)
+    return { value: { isSet: true, version: 1 } }
+  })
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('command.register', () => ({ value: { command: 'sidelings' } }))
   await $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })
+  expect([entries.get('pets'), entries.get('growth')]).toEqual([pets, { level: 2, exp: 0 }])
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   const tiles = (await ui.findAll({ type: 'Button' })).filter(({ key }) => key?.startsWith('pet-'))
   const days = (await ui.findAll({ type: 'Text', text: /^\d+ \w+ \d{4}$/ })).map(({ text }) => text)
-  // The older first, then the rest as met today, one tile each.
-  const ids = Object.keys(CREATURES)
-  expect(tiles.map(({ key }) => key).sort()).toEqual(ids.map(id => `pet-${id}`).sort())
-  expect(tiles[0]?.key).toBe('pet-rabbit')
-  expect(days).toEqual([wordsIn('en').day(old), ...ids.slice(1).map(() => wordsIn('en').day(today))])
+  // The older first.
+  expect(tiles.map(({ key }) => key)).toEqual(['pet-rabbit', 'pet-goose'])
+  expect(days).toEqual([first, second].map(wordsIn('en').day))
   await ui.unmount()
 })
 

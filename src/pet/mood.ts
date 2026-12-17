@@ -2,14 +2,17 @@ import type { EngineInterface, Timer } from 'claude-code'
 
 import type { Act, Mood } from '../../types'
 import { burstMsOf } from '../creatures/model/burst-scene'
+import { EXP_PER_REMARK } from '../exp-rules'
 import { loadSettings, saveSettings } from '../settings'
 import { changeAct, readAct } from './act'
+import { gain } from './growth/growth'
 import { currentPet } from './collection'
+import { isLeft } from './focus'
 import { isInOwnWords, isReachingOut, reachingOutOf, sadMsOf } from './nature'
 import { clamUp, forgetWords, holdTongue, say, speakAgain } from './speech'
 
 const REACTION_MS = 4_000
-/** With nothing happening it is bored first, and then takes a nap. */
+/** With nothing happening it is bored first, and then takes a nap, or where the window is not known to have lost the focus begins anew. */
 const BORED_AFTER_MS = 60_000
 const NAP_AFTER_MS = 2 * 60_000
 /** A turn at least this long ends with its special scene. */
@@ -85,7 +88,12 @@ export function playFor($: EngineInterface, mine: Playing, ms: number, next: () 
   })
 }
 
-async function nap($: EngineInterface): Promise<void> {
+/** The end of boredom: a nap, but only where the window has no focus. In front of somebody it idles, to be bored and speak again. */
+async function napOrRest($: EngineInterface, bored: Playing): Promise<void> {
+  const isAlone = await isLeft($)
+  // Work may have begun by now.
+  if (!isPlaying(bored)) return
+  if (!isAlone) return rest($)
   await show($, begin('rest'), 'sleep')
   await say($, 'sleep')
 }
@@ -93,14 +101,14 @@ async function nap($: EngineInterface): Promise<void> {
 async function getBored($: EngineInterface): Promise<void> {
   const mine = begin('rest')
   await show($, mine, 'bored')
-  playFor($, mine, NAP_AFTER_MS, () => nap($))
+  playFor($, mine, NAP_AFTER_MS, () => napOrRest($, mine))
   const { nature } = await currentPet($)
   // Work may have begun by now.
   if (!isReachingOut(nature, Math.random()) || !isPlaying(mine)) return
-  await say($, reachingOutOf(nature), isInOwnWords(Math.random()) ? { seen: { moment: 'idle', work: { events: [] } } } : {})
+  await say($, reachingOutOf(nature), isInOwnWords(Math.random()) ? { seen: { moment: 'idle', work: { events: [] } }, paid: () => growByRemark($) } : {})
 }
 
-/** Back to idling, whatever it was at, and to boredom and a nap when nothing happens for a while and Claude is not at work; in bed, it stays there. */
+/** Back to idling, whatever it was at, and to boredom when nothing happens for a while and Claude is not at work; in bed, it stays there. */
 export async function rest($: EngineInterface): Promise<void> {
   const mine = begin('rest')
   if ((await orRest($, mine, loadSettings($))).isAsleep) return show($, mine, 'bed')
@@ -145,6 +153,21 @@ export async function react($: EngineInterface, mood: Mood, { then, hasBurst }: 
   if (mood === 'hurt') await orRest($, mine, clamUp($, ms))
   await show($, mine, mood, hasBurst)
   playFor($, mine, ms, () => (then === undefined ? rest($) : react($, then)))
+}
+
+/** Joy over a new level. */
+export async function cheer($: EngineInterface): Promise<void> {
+  await react($, 'petted', { hasBurst: true })
+}
+
+/** Adds EXP, and has the pet cheer where that brings a level. What fails here stops nothing else. */
+export async function grow($: EngineInterface, exp: number): Promise<void> {
+  if (await gain($, exp)) await cheer($).catch(() => undefined)
+}
+
+/** The EXP of a remark in the pet's own words, once it is paid for. */
+export async function growByRemark($: EngineInterface): Promise<void> {
+  await grow($, EXP_PER_REMARK)
 }
 
 /** The end of an answer: what it feels about the work, or joy, and its special scene where the turn was long and not disliked. */

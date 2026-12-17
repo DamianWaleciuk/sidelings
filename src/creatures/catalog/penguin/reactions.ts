@@ -85,7 +85,7 @@ export const REACTIONS: Reactions = {
     bits: [['..W..', 'W.W.W', '.W.W.', 'W.W.W', '..W..'], ['R...R', 'RRRRR', 'RR.RR', 'R...R'], ['.BBB.B', 'B.BBB.', '.BBB.B']],
     way: 'rain',
   },
-  hurt: { left: UNDONE, right: TANGLED },
+  hurt: { left: UNDONE, right: TANGLED, mouth: 'open' },
   grave: ICE,
   props,
   risen: [

@@ -62,9 +62,10 @@ export const es: Words = {
   lastDays: '31 días',
 
   profileTitle: 'Tu perfil',
-  clear: { use: 'borrar alimentación y mensajes', together: 'borrar tiempo con las mascotas' },
+  clear: { use: 'borrar alimentación y mensajes', together: 'borrar tiempo con las mascotas', all: 'empezar de nuevo' },
   clearSure: '¿confirmas? haz clic otra vez',
   level: level => `Nivel ${level}`,
+  topLevel: 'MÁX.',
   periods: { week: 'Esta semana', month: 'Este mes', lastMonth: 'Mes pasado' },
   used: { tokens: 'al cuenco', messages: 'mensajes' },
   usedInWords: (tokens, messages) => `al cuenco: ${tokens}, mensajes: ${messages}`,
@@ -72,6 +73,14 @@ export const es: Words = {
   eatenInWords: (tokens, remarks, cost) => `tokens: ${tokens}, comentarios: ${remarks}, coste: ${cost}`,
   record: days => `récord: ${days}`,
   thisMonth: span => `${span} este mes`,
+
+  levelUp: '¡NUEVO NIVEL! Mira /sidelings pets.',
+  eggFirst: 'Primero abre tu huevo: usa /sidelings pets.',
+  clickEgg: 'Haz clic en el huevo',
+  egg: 'Huevo',
+  openEgg: 'abrir',
+  noRoomForEgg: 'El huevo necesita una ventana más grande. Te espera.',
+  startOverSure: 'se borran mascotas, nivel y EXP para siempre: haz clic otra vez',
 
   pickFood: 'Elige algo de comer.',
   noRoomForMenu: 'No hay sitio para el menú: usa /sidelings feed con una cantidad.',

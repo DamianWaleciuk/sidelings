@@ -39,6 +39,30 @@ export function trackOf(pet: Creature, columns: number): number {
   return Math.max(pet.width, Math.min(BAND.maxTrack, Math.floor(Math.max(share, Math.min(BUBBLE.fullWidth, left)) / BAND.dot)))
 }
 
+/** What opens the settings. A button of one sign gets a frame or an underline; a link with a press of its own gets neither, but takes all the width it is given. */
+const drawCog = ({ Box, Markdown }: Pick<Elements['vscode'], 'Box' | 'Markdown'>, open: () => Promise<unknown>): RenderElement => (
+  <Box {...bandStyles.corner}>
+    <Markdown key="settings" text={`[${ICONS.settings}](https://settings.invalid)`} onLinkPress={open} />
+  </Box>
+)
+
+/** The band of somebody with no pet yet: where the egg is, and the buttons that need no pet. */
+export function drawEmptyBand(elements: Elements['vscode'], words: Wording, actions: Pick<BandActions, 'pets' | 'profile' | 'settings'>): RenderElement {
+  const { Box, Text, Button } = elements
+  return (
+    <Box {...bandStyles.band}>
+      <Box {...bandStyles.controls}>
+        <Box {...bandStyles.buttons}>
+          <Button key="pets" label={label(ICONS.pets, capital(words.pets))} {...feedButton.wanted} onPress={actions.pets} />
+          <Button key="profile" label={label(ICONS.profile, capital(words.profile))} {...LOOKS.faint} onPress={actions.profile} />
+        </Box>
+        <Text {...LOOKS.faint}>{words.eggFirst}</Text>
+      </Box>
+      {drawCog(elements, actions.settings)}
+    </Box>
+  )
+}
+
 /** Puts a drawing at the foot of an empty one this high. */
 const atFoot = (grid: Grid, rows: number): Grid => [...Array.from({ length: rows - grid.length }, () => EMPTY.repeat(grid[0]?.length ?? 0)), ...grid]
 
@@ -52,7 +76,7 @@ const atFoot = (grid: Grid, rows: number): Grid => [...Array.from({ length: rows
  * and the plugin's name around the band are the editor's own.
  */
 export function drawPetBand(elements: Elements['vscode'], band: BandProps): RenderElement {
-  const { Box, Text, Button, Svg, Markdown } = elements
+  const { Box, Text, Button, Svg } = elements
   const { pet, act: { mood, id, hasBurst = false }, bubble, bowl, words, columns, stroll, now, actions } = band
   const track = trackOf(pet, columns)
   const trackWidth = track * BAND.dot
@@ -118,10 +142,7 @@ export function drawPetBand(elements: Elements['vscode'], band: BandProps): Rend
         {/* All of the track, as a picture that plays by itself does not tell where the pet is. */}
         {drawClickArea(elements, { key: 'pet', width: trackWidth, height: pet.height * BAND.dot, onPress: actions.pet })}
       </Box>
-      {/* A button of one sign gets a frame or an underline; a link with a press of its own gets neither, but takes all the width it is given. */}
-      <Box {...bandStyles.corner}>
-        <Markdown key="settings" text={`[${ICONS.settings}](https://settings.invalid)`} onLinkPress={actions.settings} />
-      </Box>
+      {drawCog(elements, actions.settings)}
     </Box>
   )
 }

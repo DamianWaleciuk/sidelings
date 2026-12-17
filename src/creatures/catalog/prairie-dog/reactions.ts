@@ -73,7 +73,7 @@ export const REACTIONS: Reactions = {
     way: 'fountain',
     count: 6,
   },
-  hurt: { left: SWOONING, right: ARM_OUT },
+  hurt: { left: SWOONING, right: ARM_OUT, mouth: 'open' },
   grave: TUB,
   props,
   risen: [

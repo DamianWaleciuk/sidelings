@@ -1,12 +1,16 @@
 import type { EngineInterface, Register, RenderElement, RenderInput } from 'claude-code'
 
-import { ARGUMENTS, choosePet, feed, hidePet, openCard, openMenu, openPets, openProfile, openSettings, punish, readProfile, runCommand, runGender, runLanguage } from '../src/command'
+import { ARGUMENTS, afterEgg, choosePet, clear, clickEgg, closeEgg, endEgg, feed, hidePet, openCard, openEgg, openMenu, openPets, openProfile, openSettings, punish, readProfile, runCommand, runGender, runLanguage } from '../src/command'
 import { readBowl } from '../src/food/bowl'
+import { CREATURES } from '../src/creatures/catalog'
 import { createWatcher } from '../src/pet/awareness/watcher'
 import { beatIn, followBeat } from '../src/pet/beat'
 import { petIt } from '../src/pet/clicking'
-import { currentPet, loadOwned, meetAll } from '../src/pet/collection'
-import { celebrate, currentAct, goToBed, noteTurn, react, rest, wakeUp } from '../src/pet/mood'
+import { currentPet, loadOwned } from '../src/pet/collection'
+import { celebrate, currentAct, goToBed, grow, growByRemark, noteTurn, react, rest, wakeUp } from '../src/pet/mood'
+import { beginGrowth, countEggs, hasNoPet, isAway } from '../src/pet/growth/growth'
+import { expOfTurn } from '../src/pet/growth/level'
+import { currentHatching } from '../src/pet/hatching'
 import { moodAbout } from '../src/pet/nature'
 import { bubbleCuts, footerRows, isPetInPane, noteCuts, movePet, movePetAfterDrawing, countAgents, noteAgentRow, noteStatusLine } from '../src/pet/place'
 import { isQueued } from '../src/pet/queue'
@@ -14,11 +18,13 @@ import { currentBubble, hush, notePerson, say } from '../src/pet/speech'
 import { askedToClear, pressClear } from '../src/profile/clearing'
 import { logMessage, logTurn } from '../src/profile/log'
 import { loadSettings, loadWords } from '../src/settings'
-import { drawPetBand } from '../src/ui/panel/band'
+import { drawEmptyBand, drawPetBand } from '../src/ui/panel/band'
 import { drawCardPictures, drawStarsPicture, drawStatsPicture, drawStillPicture } from '../src/ui/panel/card-art'
+import { drawEggPicture, drawHatchingPicture } from '../src/ui/panel/egg'
 import { drawFeedCards } from '../src/ui/panel/feed'
 import { REDRAW_MS, createStroll } from '../src/ui/panel/stroll'
 import { CARD_PANE, drawCard, spacingIn } from '../src/ui/panes/card'
+import { EGG_PANE, drawEggPane, drawStillEgg } from '../src/ui/panes/egg'
 import { FEED_PANE, drawFeedPane } from '../src/ui/panes/feed'
 import type { FeedActions } from '../src/ui/panes/feed'
 import { PETS_PANE, drawPetsPane } from '../src/ui/panes/pets'
@@ -30,6 +36,8 @@ import { PROMPT_COLUMNS } from '../src/ui/styles/terminal'
 import { drawBesideBox, drawOnFloor, marginIn } from '../src/ui/terminal/beside-prompt'
 import type { BesideProps } from '../src/ui/terminal/beside-prompt'
 import { drawCardArt, drawStars, drawStats, drawStill } from '../src/ui/terminal/card-art'
+import { drawEgg, drawEggTile } from '../src/ui/terminal/egg'
+import { drawHatching } from '../src/ui/terminal/hatching'
 import { parseMessage } from '../src/ui/terminal/messages'
 import { drawOverPane } from '../src/ui/terminal/over-pane'
 import { drawQueued } from '../src/ui/terminal/queued'
@@ -38,6 +46,8 @@ import type { Mood } from '../types'
 
 /** How long the way back stays on the screen after the pet was hidden. */
 const HIDDEN_MS = 12_000
+/** And how long it is told where the egg is, to somebody with no pet. */
+const EGG_TOLD_MS = 12_000
 /** Prompts that come from the person; the others, such as those on a schedule, come also with nobody there. */
 const PERSONAL: readonly string[] = ['composer', 'bridge', 'sdk']
 
@@ -54,7 +64,7 @@ const moodToShow = (mood: Mood, isWorking: boolean): Mood => (isWorking && (mood
 
 /** Puts the pet on top of a pane that stands above the terminal's prompt, where it would cover the pet. */
 async function withPet($: EngineInterface, e: RenderInput<'Pane'>, rows: number, content: RenderElement): Promise<RenderElement> {
-  if (e.surface !== 'terminal' || (await loadSettings($)).isHidden) return content
+  if (e.surface !== 'terminal' || (await isAway($))) return content
   const isAbovePrompt = e.props.placement === 'inline'
   await movePetAfterDrawing($, isAbovePrompt)
   if (!isAbovePrompt) return content
@@ -67,10 +77,10 @@ async function returnPet($: EngineInterface): Promise<void> {
   if (!(await $.ui.panes()).some(({ isPlaced }) => isPlaced)) await movePet($, false)
 }
 
-/** The id of the pet out as a turn ends, or none where it is hidden or cannot be told: that loses its time, not the turn. */
+/** The id of the pet out as a turn ends, or none where there is none or it cannot be told: that loses its time, not the turn. */
 async function petOut($: EngineInterface): Promise<string | undefined> {
   try {
-    return (await loadSettings($)).isHidden ? undefined : (await currentPet($)).id
+    return (await isAway($)) ? undefined : (await currentPet($)).id
   } catch {
     return undefined
   }
@@ -88,10 +98,12 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: 'sidelings', description: 'Your pet: feed it tokens and it comments on your work, animations', argumentHint: ARGUMENTS })
     await movePet($, false)
-    await meetAll($)
+    // Without it everything goes on, but for EXP.
+    await beginGrowth($).catch(() => undefined)
     await countAgents($)
     await rest($)
     await say($, 'hello')
+    if ((await hasNoPet($)) && !(await loadSettings($)).isHidden) $.ui.toast((await loadWords($)).eggFirst, { timeoutMs: EGG_TOLD_MS })
     return next(e)
   })
 
@@ -108,7 +120,7 @@ export const register: Register = on => {
       const about = watcher.sawPrompt(e.text, hour)
       const felt = moodAbout((await currentPet($)).nature, about?.topic)
       if (felt) await react($, felt)
-      await say($, undefined, { about, seen: { moment: 'prompt', work: watcher.work() } })
+      await say($, undefined, { about, seen: { moment: 'prompt', work: watcher.work() }, paid: () => growByRemark($) })
     }
     return next(e)
   })
@@ -131,20 +143,21 @@ export const register: Register = on => {
     const felt = isError ? 'sad' : moodAbout((await currentPet($)).nature, about?.topic)
     if (felt) await react($, felt)
     if (isError || about !== undefined) {
-      await say($, isError ? 'error' : undefined, { about, seen: { moment: isError ? 'error' : 'step', work: watcher.work() } })
+      await say($, isError ? 'error' : undefined, { about, seen: { moment: isError ? 'error' : 'step', work: watcher.work() }, paid: () => growByRemark($) })
     }
     return ran
   })
 
   on('turn.complete', async ($, e, next) => {
     const isMain = e.agentId === undefined
-    if (isMain) await logTurn($, { ms: e.durationMs, pet: await petOut($) })
+    const pet = isMain ? await petOut($) : undefined
+    if (isMain) await logTurn($, { ms: e.durationMs, pet })
     if (isMain) await noteTurn($, false)
-    if (isMain && e.reason === 'answer') {
-      const about = watcher.sawTurnEnd(e.durationMs, e.answer)
-      await celebrate($, e.durationMs, moodAbout((await currentPet($)).nature, about?.topic))
-      await say($, 'done', { about, seen: { moment: 'done', work: watcher.work() } })
-    }
+    const about = isMain && e.reason === 'answer' ? watcher.sawTurnEnd(e.durationMs, e.answer) : undefined
+    if (isMain && e.reason === 'answer') await celebrate($, e.durationMs, moodAbout((await currentPet($)).nature, about?.topic))
+    // After that joy, so that it does not take the place of the one over a new level.
+    if (pet !== undefined) await grow($, expOfTurn(e.durationMs))
+    if (isMain && e.reason === 'answer') await say($, 'done', { about, seen: { moment: 'done', work: watcher.work() }, paid: () => growByRemark($) })
     const done = await next(e)
     // After the others, as the status of the agent may not be final before.
     if (!isMain) await countAgents($)
@@ -156,6 +169,8 @@ export const register: Register = on => {
     if (message !== undefined && message.type !== 'cuts') notePerson()
     if (message?.type === 'close') await hush($, message.id)
     if (message?.type === 'pet') await petIt($)
+    if (message?.type === 'egg') await clickEgg($)
+    if (message?.type === 'hatched') await endEgg($)
     if (message?.type === 'back') await react($, 'happy')
     if (message?.type === 'cuts') await noteCuts($, message.cuts)
     return next(e)
@@ -181,7 +196,7 @@ export const register: Register = on => {
       clearing: await askedToClear($),
       address: gender => runGender($, gender),
       speak: code => runLanguage($, code),
-      clear: what => pressClear($, what),
+      clear: what => pressClear($, what, () => clear($, what)),
       close: () => closePane($, SETTINGS_PANE),
     })
     return withPet($, e, PANE_ROWS.settings, settings)
@@ -218,8 +233,15 @@ export const register: Register = on => {
       await change
       await closePane($, PETS_PANE)
     }
+    const open = async () => {
+      await closePane($, PETS_PANE)
+      await openEgg($)
+    }
     const pets = drawPetsPane($.ui.resolve(e), {
       owned: await loadOwned($),
+      eggs: await countEggs($),
+      egg: e.surface === 'vscode' ? (key: string) => drawEggPicture($.ui.resolve(e), { key, alt: words.egg, open }) : drawEggTile($.ui.resolve(e), words.egg, open),
+      openEgg: open,
       words,
       chosen: isHidden ? undefined : (await currentPet($)).id,
       portrait: e.surface === 'vscode' ? drawStillPicture($.ui.resolve(e)) : drawStill($.ui.resolve(e)),
@@ -237,6 +259,36 @@ export const register: Register = on => {
     return withPet($, e, PANE_ROWS.pets, pets)
   })
 
+  on('ui.render', { component: 'Pane', requestId: EGG_PANE }, async ($, e, next) => {
+    const hatching = await currentHatching($)
+    if (hatching === null) return next(e)
+    const { placement, bodyColumns, scroll } = e.props
+    const { phase, isFirst } = hatching
+    const words = await loadWords($)
+    const creature = phase === 'shown' && hatching.creature !== undefined ? CREATURES[hatching.creature] : undefined
+    const open = () => clickEgg($)
+    const art =
+      e.surface === 'vscode'
+        ? drawHatchingPicture($.ui.resolve(e), { hatching, words, columns: bodyColumns, open })
+        : e.surface === 'terminal' || e.surface === 'desktop'
+          ? drawHatching($.ui.resolve(e), hatching, words, { columns: bodyColumns, rows: scroll.bodyRows })
+          : drawStillEgg($.ui.resolve(e), { creature, words, egg: drawEgg($.ui.resolve(e), 'large'), portrait: drawStill($.ui.resolve(e)), stars: drawStars($.ui.resolve(e)) })
+    return drawEggPane($.ui.resolve(e), {
+      art,
+      phase,
+      isFirst,
+      words,
+      columns: bodyColumns,
+      rows: placement === 'full' ? scroll.bodyRows : undefined,
+      open,
+      choose: async () => {
+        await closeEgg($)
+        if (creature !== undefined) await choosePet($, creature.id)
+      },
+      close: () => closeEgg($),
+    })
+  })
+
   on('ui.render', { component: 'Pane', requestId: PROFILE_PANE }, async ($, e) => {
     const { placement, bodyColumns, scroll } = e.props
     // As on the card of the pet, the one it would cover beside the prompt goes.
@@ -247,6 +299,7 @@ export const register: Register = on => {
       words: await loadWords($),
       details: await readProfile($),
       colour: pet.palette.O,
+      hasNoPet: await hasNoPet($),
       art: e.surface === 'vscode' ? drawCardPictures($.ui.resolve(e), pet, act) : drawCardArt($.ui.resolve(e), pet, act),
       columns: bodyColumns,
       // The panel is as high as what is on it, and scrolls.
@@ -264,6 +317,7 @@ export const register: Register = on => {
   // Closed by the person; what the mod closes itself, its own hooks do not hear.
   on('ui.close', async ($, e, next) => {
     const closed = await next(e)
+    if (e.id === EGG_PANE) await afterEgg($)
     await returnPet($)
     return closed
   })
@@ -271,6 +325,12 @@ export const register: Register = on => {
   // VS Code has no room beside the prompt; the terminal and the desktop app do.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.surface !== 'vscode' || e.props.hasSurvey || e.props.isCollapsed || (await loadSettings($)).isHidden) return next(e)
+    const pages = {
+      pets: byPerson(() => openPets($)),
+      profile: byPerson(() => openProfile($)),
+      settings: byPerson(() => openSettings($)),
+    }
+    if (await hasNoPet($)) return drawEmptyBand($.ui.resolve(e), await loadWords($), pages)
     const act = await currentAct($)
     const bubble = await currentBubble($)
     await followBeat($)
@@ -284,14 +344,12 @@ export const register: Register = on => {
       stroll,
       now: await $.clock.now(),
       actions: {
+        ...pages,
         feed: byPerson(() => openMenu($)),
         stats: byPerson(() => openCard($)),
-        pets: byPerson(() => openPets($)),
-        profile: byPerson(() => openProfile($)),
         pet: () => petIt($),
         sleep: byPerson(() => goToBed($)),
         wake: byPerson(() => wakeUp($)),
-        settings: byPerson(() => openSettings($)),
         hush: byPerson(() => hush($, bubble?.id)),
       },
     })
@@ -317,13 +375,13 @@ export const register: Register = on => {
     if (origin.kind !== 'composer' || isExpanded) return next(e)
     // Where there is no pet beside the prompt there is nothing to make room for.
     if (e.viewport?.isFullscreen !== true || e.viewport.columns - PROMPT_COLUMNS < sizeOf(await currentPet($)).columns) return next(e)
-    if ((await loadSettings($)).isHidden || !(await isQueued($, e.requestId))) return next(e)
+    if ((await isAway($)) || !(await isQueued($, e.requestId))) return next(e)
     return drawQueued($.ui.resolve(e), text)
   })
 
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
     const pet = await currentPet($)
-    if (e.props.maxColumns < sizeOf(pet).columns || (await loadSettings($)).isHidden) return next(e)
+    if (e.props.maxColumns < sizeOf(pet).columns || (await isAway($))) return next(e)
 
     const act = await currentAct($)
     const beside: BesideProps = {

@@ -34,7 +34,7 @@ export default createCreature({
   about: ABOUT,
   personality: PERSONALITY,
   manner:
-    'Dry service reports. In half of your lines a feeling is a setting with a percent, a level, or on and off, and then it leaks out in a few words. In the others, take a saying literally.',
+    'Dry service reports. In half of your lines a feeling is a setting with a % sign, a level, or on and off, and then it leaks out in a few words. In the others, take a saying literally.',
   palette: {
     O: '#4ec3d0', // tin
     P: '#ff9a4c', // belly plate

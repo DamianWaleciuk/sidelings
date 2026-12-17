@@ -48,10 +48,74 @@ test('a failed tool makes the rabbit sad, then it settles', async ($, on) => {
 
   await clock.advance(60_000)
   expect(await shown(ui)).toBe(frame('bored', 0))
-  await clock.advance(2 * 60_000)
-  expect(await shown(ui)).toBe(frame('sleep', 0))
   await ui.unmount()
 })
+
+type Focus = 'focused' | 'blurred' | 'unknown'
+type On = Parameters<Extract<Parameters<typeof test>[1], (...args: never[]) => unknown>>[1]
+
+/** Has the host tell of this focus of the window. */
+const focusOn = (on: On, focus: Focus | undefined) => on('state.get', { plugin: 'engine', key: 'focus' }, () => ({ value: { value: focus, version: 1 } }))
+
+/** The moods shown, as they come. */
+function moodsOn(on: On): Mood[] {
+  const moods: Mood[] = []
+  on('state.set', { plugin: 'sidelings', key: 'act' }, (_, e, next) => {
+    moods.push((e.value as { mood: Mood }).mood)
+    return next(e)
+  })
+  return moods
+}
+
+const idle = { command: 'sidelings', args: 'idle', origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } } as const
+/** The minute until it is bored, and the two until a nap. */
+const ROUND_MS = 3 * 60_000
+/** The same, after the mood asked for. */
+const UNTIL_NAP = 4_000 + ROUND_MS
+
+test('with nothing happening the pet naps only while the window is known to have no focus', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  focusOn(on, 'blurred')
+  const moods = moodsOn(on)
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  await $.command.run(idle)
+  await ui.setWindowFocused(false)
+  await clock.advance(UNTIL_NAP)
+  await ui.advance(40)
+  expect(moods.slice(-2)).toEqual(['bored', 'sleep'])
+
+  // However short the person was away, it does not sleep on in front of them.
+  await ui.setWindowFocused(true)
+  await ui.advance(40)
+  expect(moods.at(-1)).toBe('happy')
+  await clock.advance(4_000)
+  expect(moods.slice(-3)).toEqual(['sleep', 'happy', 'idle'])
+  await ui.unmount()
+})
+
+for (const focus of ['focused', 'unknown', undefined] as const) {
+  test(`with the focus ${focus ?? 'not told'} the pet never naps, but is bored again and again and speaks`, async ($, on) => {
+    const clock = mock.clock(on)
+    mock.store(on, { bowl: { tokens: 1_000_000, days: {} } })
+    on('model.complete', () => ({ value: { isAnswered: false, reason: 'empty-reply', usage: { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 } } }) as const)
+    focusOn(on, focus)
+    const moods = moodsOn(on)
+    let bubbles = 0
+    on('state.set', async (_, e, next) => {
+      if (e.plugin === 'sidelings' && e.key === 'bubble' && e.value !== null) bubbles += 1
+      return next(e)
+    })
+    const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+    await $.command.run(idle)
+    // Chance decides each time whether it speaks; that it never does in all of them does not happen.
+    for (let round = 0; round < 25; round += 1) await clock.advance(ROUND_MS)
+    expect(moods).not.toContain('sleep')
+    expect(moods.filter(mood => mood === 'bored').length).toBeGreaterThan(20)
+    expect(bubbles).toBeGreaterThan(0)
+    await ui.unmount()
+  })
+}
 
 test('however long Claude works, the pet is not bored and says nothing about a person who does nothing', async ($, on) => {
   const clock = mock.clock(on)

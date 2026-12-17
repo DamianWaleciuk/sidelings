@@ -62,9 +62,10 @@ export const pl: Words = {
   lastDays: '31 dni',
 
   profileTitle: 'Twój profil',
-  clear: { use: 'wyczyść historię karmienia i wiadomości', together: 'wyczyść czas ze zwierzakami' },
+  clear: { use: 'wyczyść historię karmienia i wiadomości', together: 'wyczyść czas ze zwierzakami', all: 'zacznij od nowa' },
   clearSure: 'na pewno? kliknij jeszcze raz',
   level: level => `Poziom ${level}`,
+  topLevel: 'MAX',
   periods: { week: 'Ten tydzień', month: 'Ten miesiąc', lastMonth: 'Poprzedni' },
   used: { tokens: 'do miski', messages: 'wiadomości' },
   usedInWords: (tokens, messages) => `do miski: ${tokens}, wiadomości: ${messages}`,
@@ -72,6 +73,14 @@ export const pl: Words = {
   eatenInWords: (tokens, remarks, cost) => `tokeny: ${tokens}, komentarze: ${remarks}, koszt: ${cost}`,
   record: days => `rekord: ${days}`,
   thisMonth: span => `${span} w tym miesiącu`,
+
+  levelUp: 'NOWY POZIOM! Sprawdź /sidelings pets.',
+  eggFirst: 'Najpierw otwórz jajko: wpisz /sidelings pets.',
+  clickEgg: 'Kliknij jajko',
+  egg: 'Jajko',
+  openEgg: 'otwórz',
+  noRoomForEgg: 'Jajko potrzebuje większego okna. Poczeka na Ciebie.',
+  startOverSure: 'znikną zwierzaki, poziom i EXP, na zawsze: kliknij jeszcze raz',
 
   pickFood: 'Wybierz coś do jedzenia.',
   noRoomForMenu: 'Nie ma miejsca na menu: wpisz /sidelings feed z liczbą.',

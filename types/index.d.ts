@@ -13,11 +13,14 @@ export type SpokenBubble = Bubble & { pet: string }
 /** A part of the room for bubbles that the terminal draws over: from the right edge, and up from what is stacked on the prompt. */
 export type Cut = { right: number; columns: number; bottom: number; rows: number }
 
-/** What the settings can clear. */
-export type Clearable = 'use' | 'together'
+/** The large egg on the screen: whole, opening, or with its creature there to see. `id` is another for each click that begins something, `isFirst` whether the person has no other pet. */
+export type Hatching = { phase: 'egg' | 'hatching' | 'shown'; creature?: string; isFirst: boolean; id: number }
+
+/** What the settings can clear; `all` is the pets with the level and EXP. */
+export type Clearable = 'use' | 'together' | 'all'
 
 declare module 'claude-code' {
   interface PluginState {
-    sidelings: { act: Act; bubble: SpokenBubble | null; isInPane: boolean; statusRows: number; agentRows: number; beat: number; cuts: Cut[]; clearing: Clearable | null }
+    sidelings: { act: Act; bubble: SpokenBubble | null; isInPane: boolean; statusRows: number; agentRows: number; beat: number; cuts: Cut[]; clearing: Clearable | null; hatching: Hatching | null }
   }
 }

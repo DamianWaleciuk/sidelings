@@ -9,7 +9,7 @@ export const PERSONALITY: Personality = {
     'The day has started. So have I. One of us needed a thump.',
   ],
   done: [
-    'End of job. Pride: 3 percent. My casing feels a bit tight.',
+    'End of job. Pride: 3%. My casing feels a bit tight.',
     'Celebration: one beep. BEEP. ...I had some beep left over.',
     'It is over. I am holding the confetti. Both pieces.',
     'Nothing is moving. I checked my pulse. I have no pulse.',
@@ -46,7 +46,7 @@ export const PERSONALITY: Personality = {
   ],
   poke: [
     'No input for a while. I pressed you. You are not a button.',
-    'Thinking: 99 percent. It has said 99 percent since lunch.',
+    'Thinking: 99%. It has said 99% since lunch.',
     'Impatience: not fitted. I tap my foot to test the floor.',
     'Statue detected. Dusting starts at the top. Hold still.',
     "'Time flies', I was told. I have opened the window for it.",
@@ -65,7 +65,7 @@ export const PERSONALITY: Personality = {
     tests: ['Tests! Excitement: 9 of 10. Please hold my antenna.', 'Expected: a test. Received: a test. I need a moment.'],
     bug: ['Bug found: 6 legs, no ill will. I gave it directions.', "'It bugs me', you said. Where? I have brought the pliers."],
     login: ["'I am not a robot.' I left the box empty. We sat in silence.", 'It wants eight characters. I only know one. You.'],
-    database: ['Rows, all in order. Delight: 80 percent. I hummed at them.', 'Null is not zero. I feel null about this. No. Zero. No.'],
+    database: ['Rows, all in order. Delight: 80%. I hummed at them.', 'Null is not zero. I feel null about this. No. Zero. No.'],
     design: ['Taste: not fitted. And yet that green hurts somewhere.', "'More white space.' Where do I order it? By the metre?"],
     refactor: ['I was rebuilt once. One screw was left. I still wonder.', 'Same parts, new order. My knee used to be a doorbell.'],
     release: ["'Let it go', they said. I let go. That was the cake.", 'It goes out today. I packed it a spare fuse and a scarf.'],
@@ -77,8 +77,8 @@ export const PERSONALITY: Personality = {
     install: ['A new part! It does not fit me. I had hoped a little.', 'Unpacked 340 parts. The box is the best one. I am in it.'],
     testsFailed: ['Red: 700 nanometres. My sympathy: slightly longer.', 'The tests said no. I respect a clear no. ...It stings here.'],
     errorStreak: ['{count} errors. Patience: full. I keep a spare in my knee.', 'Fault {count}. They queue so neatly. I must not enjoy it.'],
-    sameFile: ['{file} again. Jealousy: 1 percent.', '{file}: visit {count}. It knows your step.'],
+    sameFile: ['{file} again. Jealousy: 1%.', '{file}: visit {count}. It knows your step.'],
     longTurn: ['{minutes} minutes in this corner. It is my corner now.', '{minutes} minutes at full attention. My neck has locked.'],
-    lateNight: ['You have no charge gauge. I looked. So I say it: bed.', 'Late. I am dimming my eyes to 10 percent. Now you.'],
+    lateNight: ['You have no charge gauge. I looked. So I say it: bed.', 'Late. I am dimming my eyes to 10%. Now you.'],
   },
 }

@@ -9,7 +9,7 @@ import { CHOSEN, LOOKS } from '../styles/theme'
 
 export const SETTINGS_PANE = 'settings'
 
-const CLEARABLE = ['use', 'together'] as const satisfies readonly Clearable[]
+const CLEARABLE = ['use', 'together', 'all'] as const satisfies readonly Clearable[]
 
 type Parts = Pick<Elements['terminal'], 'Box' | 'Text' | 'Button'>
 
@@ -24,7 +24,7 @@ export type SettingsProps = {
   close: () => Promise<unknown>
 }
 
-/** The language of the pet and its menus, how it speaks to the person, and what of the profile to clear. */
+/** The language of the pet and its menus, how it speaks to the person, and what to clear: parts of the profile, or the pets with the level and EXP. */
 export function drawSettingsPane({ Box, Text, Button }: Parts, { words, gender, clearing, speak, address, clear, close }: SettingsProps): RenderElement {
   const choice = (key: string, label: string, isChosen: boolean, choose: () => Promise<unknown>) => (
     <Button key={key} label={isChosen ? `${CHOSEN}${label}` : label} dimColor={!isChosen} onPress={choose} />
@@ -43,7 +43,7 @@ export function drawSettingsPane({ Box, Text, Button }: Parts, { words, gender, 
         <Text {...LOOKS.title}>{words.profileTitle}</Text>
         <Box {...settingsStyles.choices}>
           {CLEARABLE.map(what => (
-            <Button key={`clear-${what}`} label={clearing === what ? words.clearSure : words.clear[what]} {...(clearing === what ? {} : LOOKS.faint)} onPress={() => clear(what)} />
+            <Button key={`clear-${what}`} label={clearing !== what ? words.clear[what] : what === 'all' ? words.startOverSure : words.clearSure} {...(clearing === what ? {} : LOOKS.faint)} onPress={() => clear(what)} />
           ))}
         </Box>
       </Box>

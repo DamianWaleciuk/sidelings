@@ -62,9 +62,10 @@ export const ja: Words = {
   lastDays: '31日間',
 
   profileTitle: 'あなたのプロフィール',
-  clear: { use: 'ごはんの記録とメッセージを消す', together: 'ペットと過ごした時間を消す' },
+  clear: { use: 'ごはんの記録とメッセージを消す', together: 'ペットと過ごした時間を消す', all: '最初からやり直す' },
   clearSure: '本当に？もう一度押す',
   level: level => `レベル${level}`,
+  topLevel: 'MAX',
   periods: { week: '今週', month: '今月', lastMonth: '先月' },
   used: { tokens: 'あげた量', messages: 'メッセージ' },
   usedInWords: (tokens, messages) => `あげた量：${tokens}、メッセージ：${messages}`,
@@ -72,6 +73,14 @@ export const ja: Words = {
   eatenInWords: (tokens, remarks, cost) => `トークン：${tokens}、コメント：${remarks}、費用：${cost}`,
   record: days => `最長：${days}`,
   thisMonth: span => `今月${span}`,
+
+  levelUp: 'レベルアップ！/sidelings pets を見てね。',
+  eggFirst: 'まずたまごを開けてください。/sidelings pets で。',
+  clickEgg: 'たまごをクリック',
+  egg: 'たまご',
+  openEgg: '開ける',
+  noRoomForEgg: 'たまごにはもっと大きなウィンドウが必要です。待っています。',
+  startOverSure: 'ペット、レベル、EXPがすべて消えます：もう一度クリック',
 
   pickFood: 'ごはんを選んでください。',
   noRoomForMenu: 'メニューを開く場所がありません。/sidelings feed に量を付けてください。',

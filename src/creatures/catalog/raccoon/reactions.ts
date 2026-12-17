@@ -77,7 +77,7 @@ export const REACTIONS: Reactions = {
     bits: [['.YYY.', 'Y...Y', 'YYYYY', 'Y.Y.Y'], ['..G..', '..G..', 'GG.GG', '..G..', '..G..'], ['.PP.', 'P.PP', 'PP.P', '.PP.']],
     way: 'swirl',
   },
-  hurt: { left: MASK_LOW, right: MASK_HIGH },
+  hurt: { left: MASK_LOW, right: MASK_HIGH, mouth: 'open' },
   grave: BAG,
   props,
   risen: [

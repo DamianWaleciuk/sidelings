@@ -97,7 +97,7 @@ export const REACTIONS: Reactions = {
     way: 'rain',
     count: 5,
   },
-  hurt: { left: RUFFLED, right: SPRUNG },
+  hurt: { left: RUFFLED, right: SPRUNG, mouth: 'flat' },
   grave: BOOK,
   props,
   risen: [

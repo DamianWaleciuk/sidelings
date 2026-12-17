@@ -274,6 +274,7 @@ const PANE = {
   props: { title: 'Profile', isFocused: true, bodyColumns: 100, placement: 'full', scroll: { offset: 0, bodyRows: 40 }, view: {} },
 } as const
 const NO_BOWL = { tokens: 0, days: {} }
+const NEW = { level: 1, exp: 0, isTop: false }
 const command = (args: string) =>
   ({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } }) as const
 const SAVED = {
@@ -287,6 +288,7 @@ const SAVED = {
   together: { owl: 60_000, rabbit: 41 * 3_600_000 },
   // One of them is no longer there.
   pets: { rabbit: 1, beaver: 2, nosuch: 3 },
+  growth: { level: 4, exp: 750.6 },
   bowl: { tokens: 50_000, days: { '2026-12-16': { remarks: 2, input: 3_000, output: 1_000 }, '2026-12-17': { remarks: 1, input: 1_000, output: 500 } } },
 }
 const EATEN = ['tokens', 'remarks', 'cost', 'Bowl', '50k', '22', '$0.01', 'Today', '1.5k', '1', '$0.0003', '31 days', '5.5k', '3', '$0.0011']
@@ -304,7 +306,7 @@ for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
     const used = texts.slice(texts.indexOf('tokens fed'), texts.indexOf('80k') + 2)
     const row = ['1.25M', '42']
     expect(used).toEqual(['tokens fed', 'messages', 'This week', ...row, 'This month', ...row, 'Last month', '80k', '7'])
-    for (const text of ['Your profile', '0 / 100 EXP']) expect(texts).toContain(text)
+    for (const text of ['Your profile', '750 / 1,500 EXP']) expect(texts).toContain(text)
     const facts = [
       ['Favourite pet', 'Rabbit · 41 hrs'],
       ['Pets', '2'],
@@ -314,14 +316,28 @@ for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
       ['Since', '30 Nov 2026'],
     ]
     expect(texts.slice(texts.indexOf('tokens'), texts.indexOf('$0.0011') + 1)).toEqual(EATEN)
-    if (surface === 'vscode') expect(pictures).toEqual(['Level 1: 0%', 'rabbit', facts.map(([name, value]) => `${name}: ${value}`).join('\n')])
+    if (surface === 'vscode') expect(pictures).toEqual(['Level 4: 50%', 'rabbit', facts.map(([name, value]) => `${name}: ${value}`).join('\n')])
     else {
-      expect(texts).toContain('Level 1')
+      expect(texts).toContain('Level 4')
       expect(texts.slice(texts.indexOf('Favourite pet'), texts.indexOf('tokens') - 1)).toEqual(facts.flat())
     }
     await ui.unmount()
   })
 }
+
+test('at the top there is no number, so that nobody is told how many creatures there are', async ($, on) => {
+  mock.clock(on, { now: NOW })
+  const all = Object.keys(CREATURES)
+  mock.store(on, { pets: Object.fromEntries(all.map((id, day) => [id, day + 1])), growth: { level: all.length, exp: 1_500 } })
+  on('ui.open', () => ({ value: { isPlaced: false, reason: 'no room' } }))
+  for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
+    const ui = await $.ui.mount({ ...PANE, surface })
+    const shown = [...(await ui.findAll({ type: 'Text' })).map(({ text }) => text), ...(await ui.findAll({ type: 'Svg' })).map(({ props }) => String(props.alt))].join('\n')
+    expect([surface, shown.includes('MAX'), shown.includes('1,500 / 1,500 EXP'), shown.includes(`Level ${all.length}`)]).toEqual([surface, true, true, false])
+    await ui.unmount()
+  }
+  expect((await $.command.run(command('profile')))?.text).toMatch(/^MAX /)
+})
 
 test('a profile with nothing in it yet', async ($, on) => {
   mock.clock(on, { now: NOW })
@@ -366,7 +382,7 @@ test('where it has no room it is told in words', async ($, on) => {
   expect(asked).toEqual([['profile', 'full', PANE_ROWS.profile]])
   isPlaced = false
   expect(soft((await $.command.run(command('profile')))?.text).split('\n')).toEqual([
-    'Level 1       0 / 100 EXP',
+    'Level 4       750 / 1,500 EXP',
     'This week     tokens fed: 1.25M, messages: 42',
     'This month    tokens fed: 1.25M, messages: 42',
     'Last month    tokens fed: 80k, messages: 7',
@@ -503,7 +519,7 @@ for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
     mock.store(on, SAVED)
     for (const [columns, rows] of [[24, 40], [20, 40], [15, 40], [6, 40], [40, 5], [40, 3]] as const) {
       const { find, texts } = await placed($, surface, columns, rows)
-      expect([columns, rows, find('close') !== undefined, texts.includes('0 / 100 EXP')]).toEqual([columns, rows, true, true])
+      expect([columns, rows, find('close') !== undefined, texts.includes('750 / 1,500 EXP')]).toEqual([columns, rows, true, true])
     }
   })
 }
@@ -550,7 +566,8 @@ test('above the prompt the profile is only as high as what is on it', async ($, 
 
 test('the EXP stands in the middle under the bar', async ($, on) => {
   mock.clock(on, { now: NOW })
-  mock.store(on, SAVED)
+  // All of the bar is in one colour then.
+  mock.store(on, { ...SAVED, growth: { level: 4, exp: 0 } })
   for (const columns of [40, 80, 120]) {
     const { all } = await placed($, 'terminal', columns)
     const exp = all.find(({ type, text }) => type === 'Text' && text.includes('EXP'))
@@ -567,17 +584,17 @@ test('the EXP stands in the middle under the bar', async ($, on) => {
 })
 
 test('of two pets with one name the time of the larger is told, and under a minute none', () => {
-  const { facts } = profileOf({ days: { [TODAY]: use({ ms: 59_999 }) } }, [{ name: 'Rex', ms: 3_600_000 }, { name: 'Rex', ms: 60_000 }], 2, NO_BOWL, NOW, wordsIn('en'))
+  const { facts } = profileOf({ days: { [TODAY]: use({ ms: 59_999 }) } }, [{ name: 'Rex', ms: 3_600_000 }, { name: 'Rex', ms: 60_000 }], 2, NO_BOWL, NOW, wordsIn('en'), NEW)
   expect(facts.slice(0, 2).map(fact => fact.map(soft))).toEqual([['Favourite pet', 'Rex · 1 hr'], ['Pets', '2']])
   expect(facts.find(([name]) => name === 'Work time')?.[1]).toBe('–')
-  const [favourite] = profileOf({ days: {} }, [{ name: 'Rex', ms: 59_999 }], 1, NO_BOWL, NOW, wordsIn('en')).facts
+  const [favourite] = profileOf({ days: {} }, [{ name: 'Rex', ms: 59_999 }], 1, NO_BOWL, NOW, wordsIn('en'), NEW).facts
   expect(soft(favourite?.[1])).toBe('Rex · –')
 })
 
 test('what was used is told with the signs of the language', () => {
   const told = (['en', 'fr', 'ja'] as const).map(language => {
     const words = wordsIn(language)
-    return tellProfile(profileOf({ days: { [TODAY]: use({ tokens: 500, messages: 7 }) } }, [], 0, NO_BOWL, NOW, words), words)[1]
+    return tellProfile(profileOf({ days: { [TODAY]: use({ tokens: 500, messages: 7 }) } }, [], 0, NO_BOWL, NOW, words, NEW), words)[1]
   })
   expect(told).toEqual(['This week     tokens fed: 500, messages: 7', 'Cette semaine servis : 500, messages : 7', '今週          あげた量：500、メッセージ：7'])
 })

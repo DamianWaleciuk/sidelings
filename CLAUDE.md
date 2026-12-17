@@ -24,6 +24,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | `src/pet/` | what the pet does (`mood.ts`, `clicking.ts`), says (`speech.ts`, `question.ts`, `remark.ts`) and notices (`awareness/`), and which one is out (`collection.ts`) |
 | `src/click-rules.ts` | all numbers of clicking |
 | `src/food/`, `src/settings.ts` | the bowl, portions and prices; what is remembered between sessions |
+| `src/pet/growth/`, `src/pet/hatching.ts`, `src/exp-rules.ts` | EXP, levels and eggs; `src/ui/hatch/` is how an egg opens, for all surfaces |
 | `src/profile/`, `src/stored.ts`, `src/day.ts` | what the person did with Claude, for `/sidelings profile`; a safe change of a stored value; local days |
 | `src/creatures/` | `model/` is how they are built, `catalog/<id>/` each creature: drawing, lines, menu, scenes |
 | `src/words/`, `src/language.ts` | menus and answers in seven languages |
@@ -34,7 +35,8 @@ Why things are as they are, what the owner decided and which file does what is i
 
 Rules:
 
-- Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `profile`, `settings`, `stored`, `day` > `words` > `creatures` > `language`, `text-width`, `click-rules`. The surfaces in `ui/` never import from each other.
+- Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `profile`, `settings`, `stored`, `day` > `words` > `creatures` > `language`, `text-width`, `click-rules`, `exp-rules`. The surfaces in `ui/` never import from each other.
+- Somebody may have no pet at all, only an egg: ask `isAway($)` before anything that needs one.
 - Drawing (`ui/`) takes what it shows and what its buttons do as arguments: no `$` there. No looks in the drawing code either: they have a name in `src/ui/styles/`. Where none there fits, ask the owner before adding one.
 - Logic that needs no `$` goes in a file of its own, with a test. Only code that must touches `$`.
 - Functions that take `$` must be top-level declarations, and each `$.state` value is declared and read in the file that owns it: `validate` refuses the rest.

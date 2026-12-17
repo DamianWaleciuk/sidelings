@@ -1,7 +1,7 @@
 import type { Cut } from '../../../types'
 
-/** What the drawings send to the hooks module: clicks, that the person is `back` at the window, and what would cut a bubble. */
-export type UiMessage = { type: 'pet' } | { type: 'back' } | { type: 'close'; id: number } | { type: 'cuts'; cuts: Cut[] }
+/** What the drawings send to the hooks module: clicks, clicks on the large `egg`, that its opening was `hatched` to the end, that the person is `back` at the window, and what would cut a bubble. */
+export type UiMessage = { type: 'pet' } | { type: 'back' } | { type: 'egg' } | { type: 'hatched' } | { type: 'close'; id: number } | { type: 'cuts'; cuts: Cut[] }
 
 const isCut = (data: unknown): data is Cut =>
   typeof data === 'object' && data !== null && ['right', 'columns', 'bottom', 'rows'].every(key => Number.isFinite((data as Record<string, unknown>)[key]))
@@ -10,7 +10,7 @@ const isCut = (data: unknown): data is Cut =>
 export function parseMessage(data: unknown): UiMessage | undefined {
   if (typeof data !== 'object' || data === null) return undefined
   const { type, id, cuts } = data as Record<string, unknown>
-  if (type === 'pet' || type === 'back') return { type }
+  if (type === 'pet' || type === 'back' || type === 'egg' || type === 'hatched') return { type }
   if (type === 'cuts') return Array.isArray(cuts) && cuts.every(isCut) ? { type, cuts } : undefined
   return type === 'close' && typeof id === 'number' ? { type, id } : undefined
 }
