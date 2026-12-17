@@ -63,7 +63,7 @@ There is nothing to set up and nothing to look after. You work as always, and th
 | Claude works | works too |
 | a command fails | is sad, or panics, or enjoys it: that depends on who it is |
 | a turn ends | is glad, and after a minute or more of work plays its big scene |
-| nothing happens | idles, is bored after a minute, when it may nudge you, and naps two minutes later |
+| nothing happens | idles, is bored after a minute, when it may nudge you, in its own words at most once until you are back at it and only with the window in focus, and naps two minutes later |
 | you click it | is glad, in a burst of confetti of its own, and now and then says something |
 | you click it far too fast | gets hurt, then lies in a grave of its own, from which it rises by itself |
 
@@ -128,7 +128,7 @@ Each one has a character card, with what it likes, what it cannot stand and how 
 
 ## Tokens and privacy
 
-- **The bowl is the limit.** The pet uses only tokens you gave it, shared by all your sessions. Empty, hidden or asleep, it uses none.
+- **The bowl is the limit.** The pet uses only tokens you gave it, shared by all your sessions. Empty, hidden or asleep, it uses none. While you do nothing it uses them for one remark at most in each session, and only with the window in focus.
 - **What is sent for a remark:** the start of your prompt, short notes of what happened, with file names, and the start of Claude's answer without its blocks of code.
 - **What is never sent:** the commands that ran, their output and the contents of your files.
 - **What is remembered** stays on your computer. There is no server and no account of ours.

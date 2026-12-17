@@ -14,11 +14,16 @@ const MAX_TOKENS = 250
  * Asks the model for a line in the pet's own words, paid from the bowl: null
  * where it would rather keep quiet or has nothing to eat, undefined where there
  * is no answer and a written line should do. It is none of those `said`, which
- * may be more than the question tells of.
+ * may be more than the question tells of. Where it `isWanted` no more, which is
+ * looked at last, nothing is asked or paid for, and there is no answer.
  */
-export async function thinkOfLine($: EngineInterface, question: Question, said: readonly string[]): Promise<string | null | undefined> {
+export async function thinkOfLine($: EngineInterface, question: Question, { said, isWanted }: { said: readonly string[]; isWanted: () => Promise<boolean> }): Promise<string | null | undefined> {
   if (!(await takeBite($))) return null
   try {
+    if (!(await isWanted())) {
+      await finishBite($)
+      return undefined
+    }
     const reply = await $.model.complete({ model: MODEL, ...buildQuestion(question), effort: 'low', maxTokens: MAX_TOKENS, timeoutMs: TIMEOUT_MS })
     const { input_tokens, cache_read_input_tokens, cache_creation_input_tokens, output_tokens } = reply.usage
     const input = input_tokens + cache_read_input_tokens + cache_creation_input_tokens

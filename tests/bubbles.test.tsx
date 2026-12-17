@@ -14,6 +14,9 @@ const CELL = {
   props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} },
 } as const
 
+/** What the host tells of the window. */
+type Focus = 'focused' | 'blurred' | 'unknown'
+
 type Test = Parameters<Extract<Parameters<typeof test>[1], (...args: never[]) => unknown>>
 
 const USAGE = { input_tokens: 700, output_tokens: 20, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }
@@ -33,7 +36,7 @@ const BAND = {
 } as const
 
 /** A dragon that is out, with what opens over it, the store, and a model that answers `reply`, or nothing of use, once `thinking` is over. */
-function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, reply = (): string | undefined => OWN, thinking = () => Promise.resolve() } = {}) {
+function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, focus = ['focused'] as Array<Focus | undefined>, reply = (): string | undefined => OWN, thinking = () => Promise.resolve() } = {}) {
   const clock = mock.clock(on, { now: 1_000_000 })
   const entries = new Map<string, { value: unknown; version: number }>(
     Object.entries({ settings: { pet: 'dragon', isAsleep }, pets: { dragon: 1, beaver: 2 }, bowl: { tokens, days: {} } }).map(([key, value]) => [key, { value, version: 1 }]),
@@ -61,6 +64,7 @@ function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, reply = ()
     if (bubble !== null && ['hurt', 'grave', 'risen'].includes(act.mood)) overlaps.push(`${act.mood}: ${bubble.text}`)
   }
   let heldMood: { mood: Mood; until: Promise<void> } | undefined
+  on('state.get', { plugin: 'engine', key: 'focus' }, () => ({ value: { value: focus.length > 1 ? focus.shift() : focus[0], version: 1 } }))
   on('state.get', async (_, e, next) => {
     const read = await next(e)
     if (e.key === 'act' && leftAct !== undefined && read.value !== undefined) return { value: { ...read.value, value: leftAct } }
@@ -109,6 +113,8 @@ function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, reply = ()
     opened,
     said: () => bubble?.text,
     overlaps,
+    /** What the next looks at the focus find, one after the other, and all after them the last. */
+    setFocus: (...next: Focus[]) => void (focus = next),
     /** Has the next time the mood is written wait until it is let go. */
     holdMood: (mood: Mood) => {
       const { thinking, finish } = gate()
@@ -182,6 +188,7 @@ function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, reply = ()
       await ui.press({ key })
       await ui.unmount()
     },
+    bowl: () => (entries.get('bowl')?.value as { tokens: number }).tokens,
     /** What counts as said for an occasion or a topic. */
     countOf: (name: string) => ((entries.get('said/dragon')?.value as { rounds?: Record<string, string[]> } | undefined)?.rounds?.[`en/${name}`] ?? []).length,
   }
@@ -507,6 +514,51 @@ test('with the person away it pays for one such remark, whatever goes on by itse
   await beAway(MANY, 2)
   expect(musings()).toHaveLength(2)
 })
+
+for (const focus of ['blurred', 'unknown', undefined] as const) {
+  test(`with the focus of the window ${focus ?? 'not told'} a bored pet asks no model and says a written line`, async (...args) => {
+    const { clock, run, asked, opened } = start(args, { focus: [focus] })
+    for (let count = 0; count < MANY / 2; count += 1) {
+      await run('happy')
+      await clock.advance(BORED)
+    }
+    expect([asked(), opened.some(text => linesFor(dragon, 'en', 'roast').includes(text))]).toEqual([0, true])
+  })
+}
+
+test('a focus lost between the boredom and the question costs nothing, and leaves the next remark free', async (...args) => {
+  const { clock, run, asked, opened, musings, setFocus, bowl } = start(args)
+  for (let count = 0; count < MANY; count += 1) {
+    setFocus('focused', 'blurred')
+    await run('happy')
+    await clock.advance(BORED)
+  }
+  expect([asked(), bowl(), opened.some(text => linesFor(dragon, 'en', 'roast').includes(text))]).toEqual([0, 1_000_000, true])
+  setFocus('focused')
+  for (let count = 0; count < MANY && musings().length === 0; count += 1) {
+    await run('happy')
+    await clock.advance(BORED)
+  }
+  expect(musings()).toHaveLength(1)
+})
+
+for (const [name, awayMs, isSaid] of [['comes back soon', 10_000, true], ['stays away', PATIENCE_MS + BREATH_MS, false]] as const) {
+  test(`what a bored pet thought of waits for the focus, and is ${isSaid ? 'said' : 'let go'} where it ${name}`, async (...args) => {
+    const { thinking, finish } = gate()
+    const { clock, run, musings, opened, setFocus } = start(args, { thinking })
+    for (let count = 0; count < MANY && musings().length === 0; count += 1) {
+      await run('happy')
+      await clock.advance(BORED)
+    }
+    setFocus('blurred')
+    finish()
+    await clock.advance(awayMs)
+    expect(opened).not.toContain(OWN)
+    setFocus('focused')
+    await clock.advance(BREATH_MS)
+    expect(opened.includes(OWN)).toBe(isSaid)
+  })
+}
 
 for (const [name, tokens, args] of [['hungry', 0, undefined], ['in bed', 1_000_000, 'sleep'], ['hidden', 1_000_000, 'pets hide']] as const) {
   test(`a bored pet that is ${name} asks no model`, async (...all) => {

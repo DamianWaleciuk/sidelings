@@ -13,6 +13,7 @@ import type { Moment } from './question'
 import { thinkOfLine } from './remark'
 import { isSpeechless } from './act'
 import { currentPet } from './collection'
+import { isWatched } from './focus'
 import { speakTo } from '../language'
 import { fillLine, isIdling, jokesAbout, linesFor, pickFrom, voiceOf } from './line'
 import type { Spoken } from './line'
@@ -107,7 +108,13 @@ export async function hush($: EngineInterface, id?: number): Promise<void> {
 /** The person does something, so that idling after it is another one. What the pet was thinking of out of boredom is let go, as if it had never begun. */
 export function notePerson(): void {
   deeds += 1
+  stopMusing()
+}
+
+/** Has what the pet began to think of out of boredom count as never begun. */
+function stopMusing(): void {
   if (musing === undefined) return
+  musedAt = undefined
   thoughtAt = musing.thoughtAt
   isWorkNext = musing.isWorkNext
   musing = undefined
@@ -222,8 +229,8 @@ async function sayWaiting($: EngineInterface): Promise<void> {
   const isOut = !isAsleep && !isHidden && (await currentPet($)).id === words.pet.id
   if (waiting !== words) return
   const isLost = !isOut || !maySay(words.pet, words.since) || now - words.at > PATIENCE_MS
-  // Where no timer ends what is drawn, nothing else tells when there is room.
-  if (!isLost && (await isSpeechless($))) return takeBreath($)
+  // Nothing else tells when these are over: what is drawn may have lost its timer. Out of boredom it speaks only to somebody who is there.
+  if (!isLost && ((await isSpeechless($)) || (words.isIdle && !(await isWatched($))))) return takeBreath($)
   if (!isLost && !(await open($, { ...words, stays: true, isWanted: () => waiting === words }))) return
   if (waiting !== words) return
   waiting = undefined
@@ -255,7 +262,8 @@ async function sayWritten($: EngineInterface, { pet, occasion, about, now, since
  * say, and answers whether a written one was said. A hungry pet says its written lines,
  * and between them that it is hungry. Never waits for the model. What is open is never
  * replaced: a written line is not said then, and its own words, which stay until
- * clicked, wait. In its grave it says nothing at all, and back from there only that,
+ * clicked, wait. Out of boredom it asks the model only while the window is known to
+ * have the focus, and says a written line otherwise. In its grave it says nothing at all, and back from there only that,
  * however hungry.
  */
 export async function say($: EngineInterface, occasion: Spoken | undefined, { isAsked = false, about, seen }: Speech = {}): Promise<boolean> {
@@ -265,7 +273,7 @@ export async function say($: EngineInterface, occasion: Spoken | undefined, { is
   const settings = await loadSettings($)
   const bowl = await readBowl($)
   const isIdle = seen?.moment === 'idle'
-  const isThinking = seen !== undefined && !isHungry(bowl) && !(isIdle && musedAt === deeds)
+  const isThinking = seen !== undefined && !isHungry(bowl) && !(isIdle && (musedAt === deeds || !(await isWatched($))))
   const shown = await currentBubble($)
   // The model is asked while a written line is open: this moment would be lost, and the answer, which takes a while, waits at most as long as that line. What stays may stay for hours.
   if (settings.isAsleep || settings.isHidden || (shown !== null && (shown.stays || !isThinking))) return false
@@ -320,11 +328,14 @@ export async function say($: EngineInterface, occasion: Spoken | undefined, { is
       said: said.filter(one => one.isIdle || !isIdle).map(({ text }) => text),
       ...seen,
     }
-    const line = await thinkOfLine($, question, said.map(({ text }) => text))
+    let isPaid = true
+    const isWanted = async () => (isPaid = !isIdle || (await isWatched($)))
+    const line = await thinkOfLine($, question, { said: said.map(({ text }) => text), isWanted })
     const { isAsleep, isHidden } = await loadSettings($)
     const at = await $.clock.now()
     // Another thought has begun, or the person is back from doing nothing. Nothing is awaited from here until the words wait, where `notePerson` finds them.
     if (thoughtAt !== now) return
+    if (!isPaid) stopMusing()
     // Work may be a matter for silence; that nothing happens is not.
     const isSilence = line === null && !isIdle
     const isLost = isSilence || isAsleep || isHidden || !maySay(pet, since)
