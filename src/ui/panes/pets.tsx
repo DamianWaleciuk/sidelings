@@ -19,7 +19,7 @@ export type PetsProps = {
   /** Draws a creature sitting still, as the surface can. */
   portrait: (creature: Creature) => RenderElement
   columns: number
-  /** The rows the tiles scroll in: given only in a full window. */
+  /** How high a full window is. Given, the tiles scroll, and the terminal ignores this height, as for every box around one that scrolls. */
   rows?: number
   choose: (id: string) => Promise<unknown>
   hide: () => Promise<unknown>

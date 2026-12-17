@@ -45,7 +45,7 @@ The files are in `.preview/`, which is not in git, so run it again after a fresh
 ## Add a creature
 
 1. `npm run new -- red-panda` makes `src/creatures/catalog/red-panda/index.ts` from a starter drawing, with `menu.ts`, `about.ts`, `lines.ts` and `personality.ts` beside it.
-2. Draw the left half of it there, its own four foods in `menu.ts` and its words in the other three; all frames are built from the half. What every creature must have is in [src/creatures/CLAUDE.md](src/creatures/CLAUDE.md).
+2. Draw the left half of it there, from which all frames are built, and say in `manner` how it speaks. Its own four foods go in `menu.ts` and its words in the other three. What every creature must have is in [src/creatures/CLAUDE.md](src/creatures/CLAUDE.md).
 3. `npm run preview -- red-panda` draws only this one: `.preview/red-panda.png` has every pose, `.preview/red-panda.gif` every animation, `.preview/red-panda-food.png` its food.
 4. `npm run check` tells whether it keeps the rules.
 
