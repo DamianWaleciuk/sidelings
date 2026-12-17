@@ -82,12 +82,26 @@ export async function rise($: EngineInterface): Promise<void> {
 /** Until `dead` is all out, in `ms`, it counts as in its grave. */
 async function comeOut($: EngineInterface, dead: string, ms: number): Promise<void> {
   const rising = begin('grave')
+  const end = () => beBack($, rising, dead)
   // Before anything that may fail, so that it cannot stay there for good.
-  playFor($, rising, ms, () => rest($))
+  playFor($, rising, ms, end)
   await fallSilent($)
   await show($, rising, 'risen')
   // Another may be out by now, which was in no grave.
   const { id } = await currentPet($)
   if (!isPlaying(rising)) return
-  await (id === dead ? say($, 'risen', { isAsked: true }) : leaveGrave($))
+  if (id !== dead) return leaveGrave($)
+  // From when it is drawn, so that its last step is seen before it speaks.
+  playFor($, rising, ms, end)
+}
+
+/** Has the pet say that it is back, while it still counts as in its grave: so no click takes the line from it, and no other comes first. */
+async function beBack($: EngineInterface, rising: Playing, dead: string): Promise<void> {
+  try {
+    if (!(await isAround($)) || (await currentPet($)).id !== dead) return
+    await show($, rising, 'idle')
+    if (isPlaying(rising)) await say($, 'risen', { isAsked: true })
+  } finally {
+    if (isPlaying(rising)) await rest($)
+  }
 }

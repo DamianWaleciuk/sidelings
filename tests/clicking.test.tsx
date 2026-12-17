@@ -177,14 +177,14 @@ test('the grave closes the bubble, waits from the last click on it, and the pet 
   expect([act(), said()]).toEqual([{ mood: 'grave', id }, undefined])
   await clock.advance(1)
   expect(act()).toEqual({ mood: 'risen', id: id + 1 })
-  expect(RISEN).toContain(said())
 
-  // Coming out, it is not to be clicked yet.
+  // Coming out, it is not to be clicked yet, and says nothing.
   await clock.advance(RISING_MS - 1)
   await run('pet')
-  expect(act()).toEqual({ mood: 'risen', id: id + 1 })
+  expect([act(), said()]).toEqual([{ mood: 'risen', id: id + 1 }, undefined])
   await clock.advance(1)
-  expect(act()).toEqual({ mood: 'idle', id: id + 2 })
+  expect(act().mood).toBe('idle')
+  expect(RISEN).toContain(said())
 
   // All counts start again.
   for (let count = 1; count < HURT_FROM; count += 1) expect((await click(FAST)).mood).toBe('petted')
@@ -218,7 +218,7 @@ test('clicks that come together, with errors between them, end in one grave', as
   const { id } = act()
   await clock.advance(RISE_AFTER_MS)
   await clock.advance(RISING_MS)
-  expect(moodsSince(id)).toEqual(['risen', 'idle'])
+  expect([...new Set(moodsSince(id))]).toEqual(['risen', 'idle'])
 })
 
 // Review focus 1.
@@ -246,13 +246,12 @@ test('no work moves the grave or the pet coming out of it, nor makes it speak or
   await work()
   expect([act(), said()]).toEqual([{ mood: 'grave', id }, undefined])
   await clock.advance(RISE_AFTER_MS)
-  const line = said()
-  expect(RISEN).toContain(line)
   await work()
-  expect([act(), said(), asked]).toEqual([{ mood: 'risen', id: id + 1 }, line, 0])
+  expect([act(), said(), asked]).toEqual([{ mood: 'risen', id: id + 1 }, undefined, 0])
 
   // Back, it takes part again.
   await clock.advance(RISING_MS)
+  expect(RISEN).toContain(said())
   await $.tool.call({ tool: 'Bash', command: 'false' })
   await clock.settle()
   expect([act().mood, asked]).toEqual(['sad', 1])
@@ -276,11 +275,11 @@ for (const [name, text] of [['words', 'Login again.'], ['no words, for which a w
       await kill()
       expect(asked).toBe(1)
       if (isRisen) await clock.advance(RISE_AFTER_MS)
-      const before = said()
       finish()
       await clock.settle()
-      expect([act().mood, said()]).toEqual([isRisen ? 'risen' : 'grave', before])
+      expect([act().mood, said()]).toEqual([isRisen ? 'risen' : 'grave', undefined])
       if (!isRisen) await clock.advance(RISE_AFTER_MS)
+      await clock.advance(RISING_MS)
       expect(RISEN).toContain(said())
     })
   }
@@ -296,6 +295,7 @@ test('its own words, which stay until clicked, go with the grave too', async ($,
   await kill()
   expect(said()).toBeUndefined()
   await clock.advance(RISE_AFTER_MS)
+  await clock.advance(RISING_MS)
   expect(RISEN).toContain(said())
 })
 
@@ -436,9 +436,9 @@ for (const skip of [0, 1]) {
     expect(act().mood).toBe('grave')
     await clock.advance(RISE_AFTER_MS)
     expect(act().mood).toBe('risen')
-    expect(RISEN).toContain(said())
     await clock.advance(RISING_MS)
     expect(act().mood).toBe('idle')
+    expect(RISEN).toContain(said())
   })
 }
 
@@ -500,6 +500,7 @@ test('a hungry pet that is back tells of that, and not of its empty bowl', async
   await run('pets dragon')
   await kill()
   await clock.advance(RISE_AFTER_MS)
+  await clock.advance(RISING_MS)
   expect(RISEN).toContain(said())
 })
 
@@ -544,11 +545,54 @@ test('the four moods can be looked at by hand, and the grave is left as after cl
   await run('grave')
   expect(act().mood).toBe('grave')
   await clock.advance(RISE_AFTER_MS)
-  expect([act().mood, RISEN.includes(said() ?? '')]).toEqual(['risen', true])
+  expect([act().mood, said()]).toEqual(['risen', undefined])
   await clock.advance(RISING_MS)
-  expect(act().mood).toBe('idle')
+  expect([act().mood, RISEN.includes(said() ?? '')]).toEqual(['idle', true])
+  // It closes the bubble of the one before.
   await run('risen')
-  expect(act().mood).toBe('risen')
+  await clock.advance(RISING_MS - 1)
+  expect([act().mood, said()]).toEqual(['risen', undefined])
+  await clock.advance(1)
+  expect([act().mood, RISEN.includes(said() ?? '')]).toEqual(['idle', true])
+})
+
+for (const [change, last] of [[{ pet: 'ghost' }, 'idle'], [{ isAsleep: true }, 'bed'], [{ isHidden: true }, 'idle']] as const) {
+  test(`with ${Object.entries(change).join()} from another session in the middle of the rising no line is said`, async ($, on) => {
+    const { run, clock, act, said, changeElsewhere } = watch($, on)
+    await run('risen')
+    await clock.advance(RISING_MS / 2)
+    changeElsewhere(change)
+    await clock.advance(RISING_MS / 2)
+    expect([act().mood, said()]).toEqual([last, undefined])
+    await clock.advance(RISING_MS)
+    expect([act().mood, said()]).toEqual([last, undefined])
+  })
+}
+
+test('what happens in the very moment the pet is back neither swallows its line nor comes before it', async ($, on) => {
+  on('tool.call', () => ({ result: 'boom', isError: true }))
+  on('turn.complete', (_, e) => ({ text: e.answer }))
+  on('model.complete', () => ({ value: { isAnswered: true, text: 'Login again.', usage: USAGE } }) as const)
+  const { run, clock, act, said, holdRead } = watch($, on)
+  await run('risen')
+  // The line is still looking for its words.
+  const letGo = holdRead('said/dragon')
   await clock.advance(RISING_MS)
-  expect(act().mood).toBe('idle')
+  await run('pet')
+  await $.tool.call({ tool: 'Bash', command: 'false' })
+  await $.turn.complete({ answer: 'Here it is.', durationMs: 1_000, isAborted: false, turnId: 'turn', reason: 'answer' })
+  expect([act().mood, said()]).toEqual(['idle', undefined])
+  letGo()
+  await clock.settle()
+  expect(RISEN).toContain(said())
+  expect((await (async () => (await run('pet'), act().mood))())).toBe('petted')
+  expect(RISEN).toContain(said())
+})
+
+test('with a store that fails as the pet is back it is in no grave', async ($, on) => {
+  const { run, clock, act, click, failRead } = watch($, on)
+  await run('risen')
+  failRead('said/dragon')
+  await clock.advance(RISING_MS)
+  expect([act().mood, (await click(CALM)).mood]).toEqual(['idle', 'petted'])
 })
