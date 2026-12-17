@@ -9,6 +9,9 @@ export const DENSITY = 2
 /** The terminal's own names for colours. */
 export const THEME: Readonly<Record<string, string>> = { promptBorder: '#7d7d8a', text: TEXT }
 
+/** The mouse pointer, in pixels from its tip, and the ring around that at each press, step by step: over before the next of many fast ones. It moves in few frames, as each makes the GIF larger. */
+export const POINTER = { shape: 'M0 0V17L4 13.2L6.6 19.2L9.4 18L6.8 12.2H12.4Z', moveMs: 400, frameMs: 80, rings: [5, 9, 13], stepMs: 40 } as const
+
 const FAINT = '#8e8e99'
 const ACCENT = '#d97757'
 
@@ -28,6 +31,8 @@ img,svg{display:block;flex-shrink:0}
 .title{height:30px;background:#2a2a34;color:${FAINT};font:12px/30px 'Segoe UI',system-ui,sans-serif;text-align:center;position:relative}
 .title i{position:absolute;top:10px;width:10px;height:10px;border-radius:5px}
 .said{background:#33333f}
+.pointer{position:absolute;width:1px;height:1px;overflow:visible;fill:#fff;stroke:#111;stroke-width:1.2;stroke-linejoin:round}
+.pointer .press{fill:none;stroke:${ACCENT};stroke-width:2.5}
 .cursor{background:${TEXT};color:${BACKGROUND}}
 
 .panel{font:13px/18px 'Segoe UI',system-ui,sans-serif;background:#181818;color:#ccc;position:relative;overflow:hidden;display:flex;flex-direction:column}

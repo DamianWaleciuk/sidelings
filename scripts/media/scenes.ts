@@ -2,23 +2,26 @@
 import type { Elements } from 'claude-code'
 
 import type { Act, Bubble, Mood } from '../../types'
+import { BUBBLE_RANGE, RISE_AFTER_MS } from '../../src/click-rules'
 import { CREATURES } from '../../src/creatures/catalog'
 import { stepAtTime } from '../../src/creatures/model/animation'
-import type { Creature } from '../../src/creatures/model/creature'
+import { burstMsOf } from '../../src/creatures/model/burst-scene'
+import type { Animation, Creature } from '../../src/creatures/model/creature'
 import type { Bowl } from '../../src/food/bowl'
+import { createClicks } from '../../src/pet/clicks'
 import { drawPetBand } from '../../src/ui/panel/band'
 import { createStroll } from '../../src/ui/panel/stroll'
 import { drawCard, spacingIn } from '../../src/ui/panes/card'
 import { drawFeedPane } from '../../src/ui/panes/feed'
 import { PANE_ROWS } from '../../src/ui/styles/panes'
-import { ROWS } from '../../src/ui/styles/terminal'
+import { FLOAT_COLUMNS, ROWS } from '../../src/ui/styles/terminal'
 import { drawOnFloor, marginIn } from '../../src/ui/terminal/beside-prompt'
 import { drawCardArt } from '../../src/ui/terminal/card-art'
 import { drawOverPane } from '../../src/ui/terminal/over-pane'
 import { drawGrid } from '../../src/ui/grid'
 import { petName, wordsIn } from '../../src/words'
 import { Stage, panelElements, terminalElements } from './elements'
-import { CHAR } from './style'
+import { CHAR, POINTER } from './style'
 
 export type Scene = {
   width: number
@@ -29,6 +32,7 @@ export type Scene = {
   draw: (ms: number) => string
 }
 
+const lengthOf = (animation: Animation): number => animation.reduce((sum, { ms }) => sum + ms, 0)
 const words = wordsIn('en')
 const nothing = async () => undefined
 const creature = (id: string): Creature => {
@@ -39,7 +43,7 @@ const creature = (id: string): Creature => {
 
 /** What a scene shows at a moment, changed by its cues. */
 type Show = { act: Act; bubble: Bubble | null; tokens: number; typed: string; isWorking: boolean; pane: boolean; talk: string[] }
-type Cue = readonly [ms: number, change: Partial<Omit<Show, 'act' | 'bubble' | 'talk'>> & { mood?: Mood; say?: string | null; add?: string; type?: string }]
+type Cue = readonly [ms: number, change: Partial<Omit<Show, 'act' | 'bubble' | 'talk'>> & { mood?: Mood; /** With a mood: the burst over the pet. */ hasBurst?: boolean; say?: string | null; add?: string; type?: string }]
 
 const KEY_MS = 45
 
@@ -51,11 +55,11 @@ function play(cues: readonly Cue[], tokens: number) {
   let typing: { text: string; from: number } | undefined
   return (ms: number): Show & { since: number } => {
     for (let cue = cues[next]; cue !== undefined && cue[0] <= ms; cue = cues[next]) {
-      const { mood, say, add, type, ...rest } = cue[1]
+      const { mood, hasBurst = false, say, add, type, ...rest } = cue[1]
       next += 1
       Object.assign(show, rest)
       if (mood !== undefined) {
-        show.act = { mood, id: next }
+        show.act = { mood, id: next, ...(hasBurst && { hasBurst }) }
         since = ms
       }
       if (say !== undefined) show.bubble = say === null ? null : { text: say, id: next }
@@ -71,20 +75,21 @@ function play(cues: readonly Cue[], tokens: number) {
 const TITLE = 30
 const COLUMNS = 104
 const FOOTER = 1
-const FLOAT_COLUMNS = 40
 
 const px = (columns: number, rows: number) => ({ x: columns * CHAR.width, y: rows * CHAR.height })
 const titled = (body: string) =>
   `<div class="title"><i style="left:12px;background:#ff5f57"></i><i style="left:28px;background:#febc2e"></i><i style="left:44px;background:#28c840"></i>claude</div>${body}`
 
+type Window = { rows: number; columns?: number; /** What is drawn over all of it at a moment. */ over?: (ms: number) => string }
+
 /** A window of the terminal with its prompt, the pet beside it or on top of the pane, whichever is open. */
-function terminalScene(id: string, rows: number, lengthMs: number, tokens: number, cues: readonly Cue[]): Scene {
+function terminalScene(id: string, { rows, columns = COLUMNS, over = () => '' }: Window, lengthMs: number, tokens: number, cues: readonly Cue[]): Scene {
   const pet = creature(id)
   const stage = new Stage('terminal', FOOTER + ROWS.box)
   const at = play(cues, tokens)
   const elements = terminalElements
-  const margin = marginIn(pet, COLUMNS)
-  const size = px(COLUMNS, rows)
+  const margin = marginIn(pet, columns)
+  const size = px(columns, rows)
   const working = ['✻', '✽', '✢', '·', '✢', '✽']
   const line = '─'
   let before = 0
@@ -99,7 +104,7 @@ function terminalScene(id: string, rows: number, lengthMs: number, tokens: numbe
       const act: Act = isWorking && asked.mood === 'idle' ? { ...asked, mood: 'work' } : asked
       const bowl: Bowl = { tokens: inBowl, days: {} }
       const cell = pane ? 0 : margin.left + pet.width / 2 + margin.right + 1
-      const promptColumns = COLUMNS - cell
+      const promptColumns = columns - cell
       const rule = stage.draw({ type: 'Text', props: { color: 'promptBorder' }, children: [line.repeat(promptColumns)] })
       const spinner = isWorking ? `<div class="row"> </div><div class="row accent">${working[Math.floor(ms / 160) % working.length]} Working… <span class="faint">(esc to interrupt)</span></div>` : ''
       const prompt = [
@@ -120,7 +125,7 @@ function terminalScene(id: string, rows: number, lengthMs: number, tokens: numbe
               pet,
               act,
               bubble,
-              bodyColumns: COLUMNS,
+              bodyColumns: columns,
               rows: PANE_ROWS.feed,
               scroll: { offset: 0, bodyRows: PANE_ROWS.feed },
             }),
@@ -128,7 +133,7 @@ function terminalScene(id: string, rows: number, lengthMs: number, tokens: numbe
         : ''
       const body = `${talk.join('')}${spinner}<div class="row"> </div>${open}${prompt.join('')}`
       return titled(
-        `<div class="terminal" style="height:${size.y}px;margin:0 ${CHAR.width}px"><div style="position:absolute;bottom:0;left:0;right:0">${body}</div>${beside}</div>`,
+        `<div class="terminal" style="height:${size.y}px;margin:0 ${CHAR.width}px"><div style="position:absolute;bottom:0;left:0;right:0">${body}</div>${beside}${over(ms)}</div>`,
       )
     },
   }
@@ -144,7 +149,7 @@ const FIX = 'the login loops back to itself, fix it and commit'
 
 /** A whole turn: a prompt, an error, a commit it likes, and fire at the end. */
 const work = (): Scene =>
-  terminalScene('dragon', 24, 25_400, 48_200, [
+  terminalScene('dragon', { rows: 24 }, 25_400, 48_200, [
     [0, { say: 'Sound the fanfare! ...A paper clip fell down. It will do.' }],
     [1_800, { type: FIX }],
     [3_400, { say: null }],
@@ -161,13 +166,86 @@ const work = (): Scene =>
 
 /** The menu opens, and what is picked lands in the bowl. */
 const feed = (): Scene =>
-  terminalScene('beaver', 23, 12_000, 3_000, [
+  terminalScene('beaver', { rows: 23 }, 12_000, 3_000, [
     [600, { type: '/sidelings feed' }],
     [2_000, { typed: '', pane: true }],
     [5_200, { tokens: 53_000, mood: 'eat' }],
     [8_200, { pane: false, mood: 'happy', add: said('/sidelings feed') + `<div class="row"><span class="faint">  ⎿  ${words.pickFood}</span></div>` }],
     [10_400, { mood: 'idle' }],
   ])
+
+const CAT = 'grumpy-cat'
+/** When it is clicked: slowly, and then in a row, each click as long after the last. The third slow one brings a bubble. */
+const SLOW = [600, 2_040, 3_480] as const
+const CLOSED_MS = 6_200
+const FAST = { from: 7_200, everyMs: 160 } as const
+/** How long its last line is there before all begins again. */
+const LAST_WORD_MS = 3_200
+
+/** What clicks on the pet bring, by the mod's own counting: joy, a bubble, pain, its grave, and the way back. */
+function clickedThrough(pet: Creature): { cues: Cue[]; presses: number[]; buriedAt: number; lengthMs: number } {
+  const { petted, hurt, risen } = pet.animations
+  let roll = 0
+  const clicks = createClicks(() => roll)
+  // It was clicked before, so that the bubble is due at the last slow one.
+  for (let n = SLOW.length; n < BUBBLE_RANGE[0]; n += 1) clicks.click(-Infinity)
+
+  const cues: Cue[] = []
+  const presses: number[] = []
+  let restAt = Infinity
+  for (let n = 0; ; n += 1) {
+    const at = SLOW[n] ?? FAST.from + (n - SLOW.length) * FAST.everyMs
+    if (restAt < at) cues.push([restAt, { mood: 'idle' }])
+    if (n === SLOW.length) cues.push([CLOSED_MS, { say: null }])
+    // The next bubble is far off, and the grave near.
+    roll = n === SLOW.length - 1 ? 0.99 : 0
+    const answer = clicks.click(at)
+    presses.push(at)
+    if (answer === 'grave') {
+      const risesAt = at + RISE_AFTER_MS
+      const backAt = risesAt + lengthOf(risen)
+      cues.push([at, { mood: 'grave' }], [risesAt, { mood: 'risen' }], [backAt, { mood: 'idle', say: "That's one life gone. Eight left. You'll get the bill." }])
+      return { cues, presses: [...presses, CLOSED_MS], buriedAt: at, lengthMs: backAt + LAST_WORD_MS }
+    }
+    if (answer === 'hurt') cues.push([at, { mood: 'hurt' }])
+    else if (answer === 'joy') cues.push([at, { mood: 'petted', hasBurst: true }])
+    else cues.push([at, { mood: 'petted', say: 'Two strokes. The third one costs a finger.' }])
+    restAt = at + (answer === 'hurt' ? lengthOf(hurt) : answer === 'joy' ? burstMsOf(petted) : lengthOf(petted))
+  }
+}
+
+/** Where the pointer is, in pixels from the lower right corner of the terminal, and from when it goes there. */
+type Stop = readonly [ms: number, right: number, bottom: number]
+
+/** The mouse pointer on its way between the stops, with a ring for each press. */
+function drawPointer(ms: number, stops: readonly Stop[], presses: readonly number[]): string {
+  const next = stops.findLastIndex(([from]) => from <= ms)
+  const [from, right, bottom] = stops[next] ?? [0, 0, 0]
+  const [, oldRight, oldBottom] = stops[next - 1] ?? [0, right, bottom]
+  const way = Math.min(1, (Math.floor((ms - from) / POINTER.frameMs) * POINTER.frameMs) / POINTER.moveMs)
+  const eased = way * way * (3 - 2 * way)
+  const place = `right:${Math.round(oldRight + (right - oldRight) * eased)}px;bottom:${Math.round(oldBottom + (bottom - oldBottom) * eased)}px`
+  const step = presses.map(at => Math.floor((ms - at) / POINTER.stepMs)).find(since => since >= 0 && since < POINTER.rings.length)
+  const ring = step === undefined ? '' : `<circle class="press" r="${POINTER.rings[step]}"/>`
+  return `<svg class="pointer" style="${place}">${ring}<path d="${POINTER.shape}"/></svg>`
+}
+
+/** Somebody clicks the pet, and does not stop. */
+const clicks = (): Scene => {
+  const { cues, presses, buriedAt, lengthMs } = clickedThrough(creature(CAT))
+  const onPet = [35, 52] as const
+  const stops: Stop[] = [
+    [0, ...onPet],
+    [CLOSED_MS - 800, 130, 148],
+    [CLOSED_MS + 300, ...onPet],
+    [buriedAt + 500, 150, 70],
+    [lengthMs - POINTER.moveMs - 200, ...onPet],
+  ]
+  const talk =
+    said('where do the colours live?') + told('In src/theme.ts, all of them.') +
+    said('add a dark theme') + did('<b>Write</b>(src/theme.ts)', 'Wrote 24 lines') + did('<b>Bash</b>(npm test)', '18 passed') + told('The dark theme is in.')
+  return terminalScene(CAT, { rows: 24, columns: 80, over: ms => drawPointer(ms, stops, presses) }, lengthMs, 48_200, [[0, { add: talk }], ...cues])
+}
 
 const CARD_COLUMNS = 72
 /** The character card, with the pet idling on it. */
@@ -276,7 +354,7 @@ const creatures = (): Scene => {
     draw(ms) {
       const figures = pets.map(({ pet, special, rest }, index) => {
         const into = ms - GALLERY.restMs - index * GALLERY.stagger
-        const isOn = into >= 0 && into < special.reduce((sum, step) => sum + step.ms, 0)
+        const isOn = into >= 0 && into < lengthOf(special)
         const { grid } = isOn ? stepAtTime(special, into) : rest
         return figure(stage.draw(drawGrid(terminalElements, grid, pet.palette)), petName(pet, words.language), '★'.repeat(pet.rarity))
       })
@@ -285,4 +363,4 @@ const creatures = (): Scene => {
   }
 }
 
-export const SCENES: Readonly<Record<string, () => Scene>> = { terminal: work, feed, card, panel, creatures }
+export const SCENES: Readonly<Record<string, () => Scene>> = { terminal: work, clicks, feed, card, panel, creatures }

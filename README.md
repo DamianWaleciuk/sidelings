@@ -67,6 +67,10 @@ There is nothing to set up and nothing to look after. You work as always, and th
 | you click it | is glad, in a burst of confetti of its own, and now and then says something |
 | you click it far too fast | gets hurt, then lies in a grave of its own, from which it rises by itself |
 
+<div align="center">
+<img src="media/clicks.gif" width="850" alt="A mouse pointer clicking a grumpy cat beside the terminal prompt: it is glad and little fish fly, too many fast clicks hurt it, it lies in a cardboard box with a cross, and then it climbs out and complains">
+</div>
+
 It stays out of the way: there is one bubble at a time, a click closes it, a written line closes by itself, and no hook ever waits for the pet to think.
 
 ### In VS Code
