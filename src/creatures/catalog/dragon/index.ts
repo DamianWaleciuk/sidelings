@@ -126,7 +126,8 @@ export default createCreature({
   foodIcon: '💎',
   rarity: 5,
   nature: {
-    stats: { debugger: 55, motivation: 60, roastMaster: 80, talker: 65, energy: 60, courage: 85 },
+    stats: { debugger: 55, motivation: 65, roastMaster: 100, talker: 90, energy: 75, courage: 15 },
+    bonus: { roastMaster: 20, talker: 20 },
     likes: 'commit', // one more for the hoard
     dislikes: 'push', // robbery
     favourite: 'treasure-chest',

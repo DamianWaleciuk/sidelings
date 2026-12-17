@@ -97,7 +97,8 @@ export default createCreature({
   foodIcon: '🍊',
   rarity: 3,
   nature: {
-    stats: { debugger: 50, motivation: 55, roastMaster: 0, talker: 20, energy: 5, courage: 95 },
+    stats: { debugger: 75, motivation: 70, roastMaster: 15, talker: 70, energy: 10, courage: 100 },
+    bonus: { courage: 40 },
     likes: 'longTurn', // the longer it takes, the longer it soaks
     dislikes: 'rush',
     favourite: 'orange',

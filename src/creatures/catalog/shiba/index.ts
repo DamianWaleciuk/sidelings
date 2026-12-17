@@ -93,7 +93,8 @@ export default createCreature({
   foodIcon: '🦴',
   rarity: 2,
   nature: {
-    stats: { debugger: 35, motivation: 90, roastMaster: 15, talker: 75, energy: 85, courage: 65 },
+    stats: { debugger: 15, motivation: 90, roastMaster: 0, talker: 35, energy: 100, courage: 70 },
+    bonus: { motivation: 20, energy: 20 },
     likes: 'thanks', // it has no idea what for, and is beside itself
     dislikes: 'lateNight', // nobody throws anything in the dark
     favourite: 'sausage',

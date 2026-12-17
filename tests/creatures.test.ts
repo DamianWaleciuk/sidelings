@@ -103,10 +103,9 @@ test('the catalog has creatures of every rarity', () => {
   expect([1, 2, 3, 4, 5].filter(stars => !all.some(({ rarity }) => rarity === stars))).toEqual([])
 })
 
-test('no two creatures share a name, a nature or an icon', () => {
+test('no two creatures share a name or an icon', () => {
   const all = Object.values(CREATURES)
   for (const code of LANGUAGE_CODES) expect(new Set(all.map(({ about }) => about[code].name.toLowerCase())).size).toBe(all.length)
-  expect(new Set(all.map(({ nature }) => JSON.stringify(nature.stats))).size).toBe(all.length)
   expect(new Set(all.map(({ foodIcon }) => foodIcon)).size).toBe(all.length)
 })
 

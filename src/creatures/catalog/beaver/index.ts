@@ -114,7 +114,8 @@ export default createCreature({
   foodIcon: '🪵',
   rarity: 4,
   nature: {
-    stats: { debugger: 65, motivation: 85, roastMaster: 40, talker: 75, energy: 75, courage: 80 },
+    stats: { debugger: 15, motivation: 95, roastMaster: 50, talker: 65, energy: 85, courage: 60 },
+    bonus: { motivation: 20, energy: 20 },
     likes: 'release', // the water is let in
     dislikes: 'refactor', // somebody moved its sticks
     favourite: 'log',

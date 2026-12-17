@@ -1,7 +1,8 @@
 import { expect, mock, test } from 'claude-code/testing'
 
+import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
-import { restOf, slownessOf, stopChanceOf } from '../src/creatures/model/nature'
+import { BONUS, MOST_PLAIN, POOL, STATS, WEAK, restOf, slownessOf, stopChanceOf } from '../src/creatures/model/nature'
 import type { Nature, Stat } from '../src/creatures/model/nature'
 import { wordsIn } from '../src/words'
 import { barOf, describeNature, isReachingOut, mannersOf, moodAbout, quietOf, reachingOutOf, sadMsOf, tasteOf, tellNature } from '../src/pet/nature'
@@ -9,6 +10,32 @@ import { barOf, describeNature, isReachingOut, mannersOf, moodAbout, quietOf, re
 const withStat = (stat: Stat, level: number): Nature => ({ ...rabbit.nature, stats: { ...rabbit.nature.stats, [stat]: level } })
 /** One of each fifth of the scale, its ends included. */
 const LEVELS = [0, 25, 50, 75, 100] as const
+
+const sum = (points: readonly number[]) => points.reduce((total, point) => total + point, 0)
+
+for (const { id, rarity, nature: { stats, bonus } } of Object.values(CREATURES)) {
+  test(`${id} has the points of its stars, and its bonus where it counts`, () => {
+    const keys = STATS.filter(stat => bonus[stat] !== undefined)
+    expect([1, 2]).toContain(keys.length)
+    expect(keys.every(stat => Number.isInteger(bonus[stat]) && (bonus[stat] ?? 0) > 0)).toBe(true)
+    expect(sum(Object.values(bonus))).toBe(BONUS)
+    expect(sum(Object.values(stats))).toBe(POOL[rarity] + BONUS)
+    // Only what makes it who it is stands out, and something is always its weak side.
+    expect(STATS.filter(stat => stats[stat] > MOST_PLAIN)).toEqual(keys)
+    expect(Math.min(...Object.values(stats))).toBeLessThanOrEqual(WEAK)
+  })
+}
+
+test('no two creatures have nearly the same stats', () => {
+  const all = Object.values(CREATURES)
+  const alike = all.flatMap((one, index) =>
+    all
+      .slice(index + 1)
+      .filter(other => sum(STATS.map(stat => Math.abs(one.nature.stats[stat] - other.nature.stats[stat]))) < 80)
+      .map(other => `${one.id} and ${other.id}`),
+  )
+  expect(alike).toEqual([])
+})
 
 test('every stat changes something', () => {
   const told = (stat: Stat) => new Set(([0, 100] as const).map(level => describeNature(withStat(stat, level)))).size

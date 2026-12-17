@@ -153,7 +153,8 @@ export default createCreature({
   foodIcon: '☕',
   rarity: 4,
   nature: {
-    stats: { debugger: 30, motivation: 80, roastMaster: 10, talker: 60, energy: 20, courage: 95 },
+    stats: { debugger: 35, motivation: 95, roastMaster: 10, talker: 75, energy: 55, courage: 100 },
+    bonus: { motivation: 20, courage: 20 },
     likes: 'lateNight', // the glow is prettier then
     dislikes: 'docs', // they say where the exits are
     favourite: 'coffee',

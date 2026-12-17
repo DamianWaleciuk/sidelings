@@ -90,7 +90,8 @@ export default createCreature({
   foodIcon: '🍄',
   rarity: 1,
   nature: {
-    stats: { debugger: 70, motivation: 35, roastMaster: 40, talker: 55, energy: 55, courage: 15 },
+    stats: { debugger: 100, motivation: 30, roastMaster: 40, talker: 40, energy: 60, courage: 10 },
+    bonus: { debugger: 40 },
     likes: 'login', // somebody is asked for a password at last
     dislikes: 'install', // strangers, and nobody searched them
     favourite: 'mushroom',

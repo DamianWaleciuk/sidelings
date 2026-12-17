@@ -104,7 +104,8 @@ export default createCreature({
   foodIcon: '🕯️',
   rarity: 4,
   nature: {
-    stats: { debugger: 70, motivation: 10, roastMaster: 30, talker: 25, energy: 15, courage: 40 },
+    stats: { debugger: 100, motivation: 15, roastMaster: 55, talker: 65, energy: 35, courage: 100 },
+    bonus: { debugger: 20, courage: 20 },
     likes: 'docs', // somebody will read them when everybody has left
     dislikes: 'refactor', // it knew the old names
     favourite: 'old-letter',

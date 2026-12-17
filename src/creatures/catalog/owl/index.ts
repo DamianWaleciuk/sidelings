@@ -72,7 +72,8 @@ export default createCreature({
   foodIcon: '🥧',
   rarity: 2,
   nature: {
-    stats: { debugger: 95, motivation: 45, roastMaster: 60, talker: 40, energy: 25, courage: 60 },
+    stats: { debugger: 100, motivation: 45, roastMaster: 70, talker: 30, energy: 15, courage: 50 },
+    bonus: { debugger: 40 },
     likes: 'tests', // somebody else marks papers too
     dislikes: 'commit', // signed before it was corrected
     favourite: 'pie',

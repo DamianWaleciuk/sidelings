@@ -1,3 +1,4 @@
+import type { Rarity } from './creature'
 import type { Topic } from './personality'
 
 /**
@@ -14,9 +15,21 @@ export const STATS = [
 ] as const
 export type Stat = (typeof STATS)[number]
 
+/** The points a creature has to spread over its stats: the more stars, the more of them. */
+export const POOL: Readonly<Record<Rarity, number>> = { 1: 240, 2: 270, 3: 300, 4: 330, 5: 360 }
+/** Points on top of the pool, the same for all, for the one or two stats that make it who it is. */
+export const BONUS = 40
+/** The most a stat can have without a bonus. */
+export const MOST_PLAIN = 75
+/** Every creature has a weak side: a stat of no more than this. */
+export const WEAK = 15
+
 /** What a creature is like. */
 export type Nature = {
+  /** What shows and works, the bonus included. */
   stats: Readonly<Record<Stat, number>>
+  /** How much of its one or two key stats is the bonus: BONUS in all. */
+  bonus: Readonly<Partial<Record<Stat, number>>>
   /** The work that pleases it, and the work it grumbles at. */
   likes: Topic
   dislikes: Topic

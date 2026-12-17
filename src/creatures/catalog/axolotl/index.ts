@@ -84,7 +84,8 @@ export default createCreature({
   foodIcon: '🧋',
   rarity: 3,
   nature: {
-    stats: { debugger: 10, motivation: 100, roastMaster: 0, talker: 90, energy: 85, courage: 45 },
+    stats: { debugger: 0, motivation: 100, roastMaster: 0, talker: 95, energy: 75, courage: 70 },
+    bonus: { motivation: 20, talker: 20 },
     likes: 'commit', // it has just learnt the word
     dislikes: 'lateNight', // the first day is over then
     favourite: 'bubble-tea',

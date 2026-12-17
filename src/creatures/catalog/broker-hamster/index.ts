@@ -95,7 +95,8 @@ export default createCreature({
   foodIcon: '🌽',
   rarity: 1,
   nature: {
-    stats: { debugger: 15, motivation: 95, roastMaster: 30, talker: 95, energy: 95, courage: 50 },
+    stats: { debugger: 0, motivation: 85, roastMaster: 0, talker: 50, energy: 55, courage: 90 },
+    bonus: { motivation: 20, courage: 20 },
     likes: 'push', // straight to market
     dislikes: 'docs', // the small print
     favourite: 'corn',

@@ -88,7 +88,8 @@ export default createCreature({
   foodIcon: '🍇',
   rarity: 2,
   nature: {
-    stats: { debugger: 20, motivation: 55, roastMaster: 15, talker: 50, energy: 45, courage: 0 },
+    stats: { debugger: 40, motivation: 60, roastMaster: 15, talker: 100, energy: 95, courage: 0 },
+    bonus: { talker: 20, energy: 20 },
     likes: 'lateNight', // in the dark nobody sees it faint
     dislikes: 'errorStreak', // there is only so much floor to drop on
     favourite: 'banana-peel',

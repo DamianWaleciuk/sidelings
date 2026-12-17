@@ -95,7 +95,8 @@ export default createCreature({
   foodIcon: '🦐',
   rarity: 2,
   nature: {
-    stats: { debugger: 90, motivation: 40, roastMaster: 65, talker: 85, energy: 40, courage: 70 },
+    stats: { debugger: 100, motivation: 30, roastMaster: 70, talker: 80, energy: 10, courage: 20 },
+    bonus: { debugger: 20, talker: 20 },
     likes: 'install', // a chance to say how it builds its own
     dislikes: 'login', // at home it is root
     favourite: 'herring',

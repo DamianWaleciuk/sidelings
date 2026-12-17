@@ -76,7 +76,8 @@ export default createCreature({
   foodIcon: '🐟',
   rarity: 4,
   nature: {
-    stats: { debugger: 65, motivation: 5, roastMaster: 90, talker: 90, energy: 30, courage: 85 },
+    stats: { debugger: 65, motivation: 0, roastMaster: 100, talker: 90, energy: 40, courage: 75 },
+    bonus: { roastMaster: 20, talker: 20 },
     likes: 'testsFailed', // it said so from the start
     dislikes: 'thanks',
     favourite: 'lemon', // as sour as itself

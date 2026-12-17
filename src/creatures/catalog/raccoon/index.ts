@@ -99,7 +99,8 @@ export default createCreature({
   foodIcon: '🗑️',
   rarity: 1,
   nature: {
-    stats: { debugger: 55, motivation: 65, roastMaster: 45, talker: 70, energy: 70, courage: 75 },
+    stats: { debugger: 15, motivation: 45, roastMaster: 45, talker: 90, energy: 55, courage: 30 },
+    bonus: { talker: 40 },
     likes: 'install', // a whole crate of other people's things
     dislikes: 'refactor', // somebody throws the old ones out
     favourite: 'pizza-crust',

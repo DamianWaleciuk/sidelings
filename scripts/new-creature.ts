@@ -50,9 +50,10 @@ export default createCreature({
   lines: LINES,
   foodIcon: '🍽️', // one emoji of what it eats
   rarity: 1, // stars: 1 is common, 5 the rarest
-  // Who it is. Stats are percentages; likes and dislikes are topics from src/creatures/model/personality.ts.
+  // Who it is. Stats are percentages: the pool of its stars and the bonus, which is in its one or two key stats. Likes and dislikes are topics from src/creatures/model/personality.ts.
   nature: {
-    stats: { debugger: 50, motivation: 50, roastMaster: 50, talker: 50, energy: 50, courage: 50 },
+    stats: { debugger: 15, motivation: 45, roastMaster: 45, talker: 45, energy: 45, courage: 85 },
+    bonus: { courage: 40 },
     likes: 'thanks',
     dislikes: 'testsFailed',
     favourite: 'feast',

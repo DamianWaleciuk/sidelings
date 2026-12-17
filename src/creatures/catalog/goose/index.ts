@@ -97,7 +97,8 @@ export default createCreature({
   foodIcon: '🥪',
   rarity: 2,
   nature: {
-    stats: { debugger: 40, motivation: 20, roastMaster: 75, talker: 80, energy: 90, courage: 90 },
+    stats: { debugger: 5, motivation: 15, roastMaster: 75, talker: 35, energy: 85, courage: 95 },
+    bonus: { energy: 20, courage: 20 },
     likes: 'sameFile', // always returns to the scene
     dislikes: 'docs', // nobody tells it what to do
     favourite: 'sandwich', // somebody else's
