@@ -31,9 +31,9 @@ const MOUTHS = {
 
 /** Half of what was on it is crossed out, and in its corner is the arrow that gives it away. */
 const LABEL: Grid = ['LLLLLLLLLLLL', 'L........LLL', 'LLLLLLLLLLLL', 'L.....LLLLLL', '.RRRLLLLLLLL', '..RRL......L', '.R.RLLLLLLLL', 'R...L...LLLL']
-/** Of metal, where the drive takes hold of it, with a hole for a pin. */
-const HUB: Grid = ['...SSSSSS...', '..SSSSSSSS..', '.SSSSSSSSSS.', 'SSSSSSSSSSSS', 'SSSS....SSSS', 'SSSS....SSSS', 'SSSS....SS.S', '.SSSSSSSSSS.', '..SSSSSSSS..', '...SSSSSS...']
-const HUB_TURNED: Grid = ['...SSSSSS...', '..SSSSSSSS..', '.SSSSSSSSSS.', 'SSSSS..SSSSS', 'SSSS....SSSS', 'SSS......SSS', 'SSSSS..SSSSS', '.SS..SSSSSS.', '..SSSSSSSS..', '...SSSSSS...']
+/** Of metal, where the drive takes hold of it, with a hole for a pin. Under it is the lower edge, which is in its characters. */
+const HUB: Grid = ['..SSSS..', '.SSSSSS.', 'SSS..SSS', 'SSS..S.S', '.SSSSSS.', '..SSSS..', '........', 'SSSSSSSS']
+const HUB_TURNED: Grid = ['..SSSS..', '.SS.SSS.', 'SSS..SSS', 'SSS..SSS', '.SSSSSS.', '..SSSS..', '........', 'SSSSSSSS']
 
 type Shutter = {
   /** How far it has slid to the right, and down from the upper edge. */
@@ -54,7 +54,10 @@ export type Pose = {
   lean?: number
   /** How far its sides swell out. */
   bulge?: number
+  /** The middle of its face, where that is not its own. */
+  faceAt?: number
   shutter?: Shutter | 'gone'
+  /** Seen from behind, with this hub. */
   back?: Grid
   eyes?: keyof typeof EYES
   /** Where they look, in dots. */
@@ -84,7 +87,7 @@ function createCanvas() {
 const [ROUND, CUT] = [[1], [4, 3, 2, 1]] as const
 
 export function disk(pose: Pose = {}): Grid {
-  const { wide = SIZE, high = SIZE, x: middle = MIDDLE, up = 0, lean = 0, bulge = 0, shutter = {}, back, eyes, look = 0, mouth = 'smile', reserved = [] } = pose
+  const { wide = SIZE, high = SIZE, x: middle = MIDDLE, up = 0, lean = 0, bulge = 0, faceAt, shutter = {}, back, eyes, look = 0, mouth = 'smile', reserved = [] } = pose
   const top = HEIGHT - up - high
   const { put, stamp, toGrid } = createCanvas()
   /** The middle of a row. */
@@ -102,11 +105,11 @@ export function disk(pose: Pose = {}): Grid {
       }
     }
   }
-  if (back) stamp(back, middleAt(high / 2) - 5.5, top + high - 14)
+  if (back) stamp(back, middleAt(high - 4) - 3.5, top + high - back.length)
   else {
     // On whole characters, or the eyes and the mouth are in each other's.
-    const at = middle + 2 * Math.round((middleAt(face - top) - middle) / 2)
-    const apart = Math.max(3.5, (4 * wide) / SIZE)
+    const at = faceAt ?? middle + 2 * Math.round((middleAt(face - top) - middle) / 2)
+    const apart = Math.max(4, (4 * wide) / SIZE)
     if (eyes) for (const side of [-1, 1]) stamp(EYES[eyes], Math.round(at + side * apart + look - (EYES[eyes].at(-1)!.length - 1) / 2), face)
     stamp(MOUTHS[mouth], Math.round(at - 1.5), face + 1)
     const label = LABEL.slice(high < 15 ? 4 : 0).map(row => row.slice(0, Math.floor(wide / 2) * 2 - 4))
@@ -117,7 +120,7 @@ export function disk(pose: Pose = {}): Grid {
   for (let row = 0; row < high; row += 1) {
     const swell = bulge * Math.sin((Math.PI * row) / (high - 1))
     const inset = (upper: readonly number[]) => Math.max(upper[row] ?? 0, ROUND[high - 1 - row] ?? 0)
-    const [left, right] = [inset(ROUND), inset(CUT)].map((by, side) => Math.round(middleAt(row) + (side === 0 ? -1 : 1) * ((wide - 1) / 2 + swell - by))) as [number, number]
+    const [left, right] = (back ? [inset(CUT), inset(ROUND)] : [inset(ROUND), inset(CUT)]).map((by, side) => Math.round(middleAt(row) + (side === 0 ? -1 : 1) * ((wide - 1) / 2 + swell - by))) as [number, number]
     const isEdge = row === 0 || row === high - 1
     for (let column = left; column <= right; column += 1) {
       const isNext = before !== undefined && (column < before[0] || column > before[1])
@@ -147,16 +150,19 @@ export const DROOP = rowsOf(disk({ high: 18, shutter: { x: 2, high: 4 }, mouth: 
 export const BEATEN = rowsOf(disk({ high: 18, bulge: -2, lean: 4, shutter: { x: -5, y: 2, high: 4 }, reserved: SOCKETS }), SIDE)
 
 const act = (pose: Pose, eyes: Gaze, ms: number) => {
-  const grid = disk({ reserved: SOCKETS, ...pose })
+  // An own act has no room on the right, so what leans is narrower and further left.
+  const { lean = 0 } = pose
+  const leaning = lean === 0 ? {} : { x: MIDDLE - 1, wide: SIZE + 2 - Math.max(2, Math.abs(lean)), faceAt: MIDDLE }
+  const grid = disk({ reserved: SOCKETS, ...leaning, ...pose })
   // The recipe draws the eyes over everything: where metal covers them, it has their colour.
   const isMetal = (x: number, y: number) => y >= 12 && y < 16 && ((x >= 6 && x < 10) || (x >= 14 && x < 18))
   return { left: rowsOf(grid.map((row, y) => [...row].map((key, x) => (key === 'S' && isMetal(x, y) ? 'E' : key)).join(''))), eyes, ms }
 }
 const FAR_SOCKET = blanks(Array<string>(4).fill('..............    '))
 /** The shutter pulled down like a blind, with the far eye at its hole. */
-const PEEPS: Pose = { shutter: { wide: 16, high: 16, hole: [8, 5, 7, 8] }, mouth: 'none', reserved: FAR_SOCKET }
+const PEEPS: Pose = { shutter: { wide: 16, high: 16, hole: [8, 7, 7, 5] }, mouth: 'none', reserved: FAR_SOCKET }
 const COVERED: Pose = { shutter: { wide: 16, high: 16, hole: [10, 2, 2, 4] }, reserved: [] }
-const behind = (back: Grid, pose: Pose = {}): Pose => ({ back, shutter: { high: 4, hole: [2, 1, 2, 2] }, reserved: [], ...pose })
+const behind = (back: Grid, pose: Pose = {}): Pose => ({ back, high: 16, shutter: { wide: 12, high: 8, hole: [2, 1, 2, 4] }, reserved: [], ...pose })
 
 /** Fidgets with its shutter, hides behind it, spins round to show what it has on its back, and shuts it on its own nose. */
 export const SIGNATURE = [
@@ -175,11 +181,11 @@ export const SIGNATURE = [
   act({ wide: 14, shutter: { high: 5 } }, 'closed', 80),
   act(behind(HUB_TURNED, { wide: 16 }), 'closed', 80),
   act(behind(HUB), 'closed', 240),
-  act(behind(HUB_TURNED, { lean: 4 }), 'closed', 120),
+  act(behind(HUB_TURNED, { lean: 2 }), 'closed', 120),
   act({ wide: 14, lean: 2 }, 'closed', 80),
-  act({ wide: 22, high: 18, mouth: 'grin' }, 'smiling', 160),
+  act({ high: 18, mouth: 'grin' }, 'smiling', 160),
   act({ high: 16, shutter: { y: -4 }, mouth: 'grin' }, 'closed', 200),
-  act({ high: 14, wide: 22, shutter: { y: 2, high: 8 }, mouth: 'none' }, 'crossed', 200),
+  act({ high: 14, shutter: { y: 2, high: 8 }, mouth: 'none' }, 'crossed', 200),
   act({ high: 16, lean: 4, shutter: { x: 2, high: 4 }, mouth: 'bump' }, 'crossed', 160),
   act({ high: 18, lean: -4, shutter: { x: -2, high: 5 }, mouth: 'bump' }, 'crossed', 160),
   act({ shutter: { high: 5 }, mouth: 'bump' }, 'left', 280),
@@ -189,15 +195,17 @@ export const SIGNATURE = [
 /** Nothing shows through it: what is between its first and its last dot is wiped out. */
 export const solid = (grid: Grid): Grid => grid.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll(EMPTY, CLEAR)))
 
-/** So many of its twelve characters are full. */
-const bar = (full: number, key = 'G'): Grid => ['KK', '..', '..', 'KK'].map((empty, y) => key.repeat(2 * full) + empty.repeat(12 - full).replace(/.$/, y === 1 || y === 2 ? 'K' : '$&').replace(/^\./, 'K')).map(row => row.slice(0, WIDTH))
+/** So many of its twelve characters are full, and around the others is a line. */
+const bar = (full: number, key: string): Grid =>
+  [0, 1, 2, 3].map(y => {
+    const empty = 2 * (12 - full)
+    const line = y === 0 || y === 3 ? 'K'.repeat(empty) : `K${EMPTY.repeat(Math.max(0, empty - 2))}K`
+    return key.repeat(2 * full) + line.slice(0, empty)
+  })
 
 const props: Record<string, Grid> = {
-  ...Object.fromEntries(Array.from({ length: 13 }, (_, full) => [`bar ${full}`, bar(full)])),
-  ...Object.fromEntries(Array.from({ length: 13 }, (_, full) => [`stuck ${full}`, bar(full, 'D')])),
   other: ['DDDDDD..', 'D.DDD.D.', 'D.DDD..D', 'D......D', 'D.DDDD.D', 'D.D..D.D', 'D.DDDD.D', 'DDDDDDDD'],
   arrow: ['...RRRRR', '....RRRR', '...RRRRR', '..RRR.RR', '.RRR...R', 'RRR.....', 'RR......', 'RR......'],
-  // It has legs.
   walks: ['...RRRRR', '....RRRR', '..RRRRRR', '.RRRR.RR', 'RRRR...R', 'RRR.....', 'R..R....', 'RR.RR...'],
   walksOn: ['...RRRRR', '....RRRR', '..RRRRRR', '.RRRR.RR', 'RRRR...R', 'RRR.....', '.RR.....', '.RRR....'],
   shutter: ['SSSSSSSSSSSS', 'SSSSSSSS..SS', 'SSSSSSSS..SS', 'SSSSSSSS..SS', 'SSSSSSSS..SS', 'SSSSSSSSSSSS', 'SSSSSSSSSSSS'],
@@ -217,13 +225,18 @@ function shown(ms: number, pose: Pose, over: readonly Placed[] = [], back: reado
   props[name] = solid(disk(pose))
   return { isGone: true, behind: back, over: [[name, -SIDE, 0], ...over], ms }
 }
-const loaded = (full: number, state: 'bar' | 'stuck' = 'bar'): Placed => [`${state} ${full}`, -SIDE, 0]
+/** How far it is: green, or orange where it is stuck. */
+function loaded(full: number, key: 'G' | 'D' = 'G'): Placed {
+  const name = `bar ${full}${key}`
+  props[name] ??= bar(full, key)
+  return [name, -SIDE, 0]
+}
 /** Something is being written: it shakes, and is fuller each time. */
 const grinding = (beat: number): SceneStep => {
   const side = beat % 2 === 0 ? -1 : 1
   return shown(
     80,
-    { wide: 18, bulge: beat / 2, lean: beat < 4 ? side * 2 : 0, shutter: { x: side * 2, high: 6 }, eyes: beat % 3 === 2 ? 'closed' : 'wide', look: side, mouth: 'flat' },
+    { wide: 18, bulge: beat / 2, lean: beat < 4 ? side * 2 : 0, shutter: { x: side * 2, high: 6 }, eyes: beat % 3 === 2 ? 'closed' : 'wide', look: Math.min(side, 0), mouth: 'flat' },
     [loaded(8 + Math.floor(beat / 2)), [side < 0 ? 'spark' : 'sparkTurned', side < 0 ? 18 : -2, 4], ['spark', side < 0 ? -2 : 18, 8]],
   )
 }
@@ -241,11 +254,11 @@ export const SPECIAL: Special = {
     shown(80, { high: 17, wide: 22, eyes: 'closed', mouth: 'grin' }, [loaded(4)]),
     shown(160, { lean: 2, eyes: 'smiling', mouth: 'grin' }, [loaded(9)]),
     // Back it goes.
-    shown(100, { lean: -4, eyes: 'wide', mouth: 'gasp' }, [loaded(5, 'stuck')]),
-    shown(200, { high: 16, wide: 22, eyes: 'open', mouth: 'frown' }, [loaded(2, 'stuck')]),
+    shown(100, { lean: -4, eyes: 'wide', mouth: 'gasp' }, [loaded(5, 'D')]),
+    shown(200, { high: 16, wide: 22, eyes: 'open', mouth: 'frown' }, [loaded(2, 'D')]),
     // The next disk, please.
-    shown(80, { wide: 16, x: 7.5, lean: -2, eyes: 'open', look: 1, mouth: 'gasp' }, [loaded(2, 'stuck'), ['other', 18, 16]]),
-    shown(120, { wide: 16, x: 7.5, eyes: 'wide', look: 1 }, [loaded(2, 'stuck'), ['other', 14, 16]]),
+    shown(80, { wide: 16, x: 7.5, lean: -2, eyes: 'open', look: 1, mouth: 'gasp' }, [loaded(2, 'D'), ['other', 18, 16]]),
+    shown(120, { wide: 16, x: 7.5, eyes: 'wide' }, [loaded(2, 'D'), ['other', 14, 16]]),
     shown(80, { high: 14, wide: 22, shutter: { x: -4, high: 4 }, eyes: 'closed', mouth: 'grin' }, [['other', 10, 0]]),
     shown(80, { high: 18, shutter: { x: -4 }, eyes: 'wide', mouth: 'gasp' }, [], [['other', 10, 0]]),
     shown(120, { high: 18, wide: 18, bulge: 3, eyes: 'closed', mouth: 'flat' }, [loaded(4)]),
@@ -265,12 +278,13 @@ export const SPECIAL: Special = {
     shown(120, { high: 16, wide: 18, shutter: 'gone', eyes: 'wide', mouth: 'grin' }, [['arrow', 6, 0]]),
     shown(280, { high: 14, wide: 22, shutter: 'gone', eyes: 'smiling', mouth: 'grin' }, [['arrow', 6, 0], ['glint', 0, 4], ['glint', 16, 0]]),
     shown(120, { high: 16, shutter: 'gone', eyes: 'smiling', mouth: 'grin' }, [['arrow', 6, 0], ['glint', 2, 0], ['glint', 16, 4]]),
-    // It knows where they are. It goes there.
-    shown(200, { wide: 14, high: 18, x: 7.5, shutter: 'gone', eyes: 'open', look: 1 }, [['walks', 14, 16]]),
-    shown(120, { wide: 14, high: 18, x: 7.5, lean: 2, shutter: 'gone', eyes: 'open', look: 1 }, [['walksOn', 16, 16]]),
-    shown(120, { wide: 16, high: 16, x: 7.5, lean: 4, shutter: 'gone', eyes: 'wide', look: 1, mouth: 'gasp' }, [['walks', 18, 16]]),
-    shown(120, { wide: 18, high: 16, x: 9.5, lean: 6, shutter: 'gone', eyes: 'wide', look: 1, mouth: 'gasp' }, [['walksOn', 20, 16]]),
-    shown(200, { high: 18, wide: 18, shutter: 'gone', eyes: 'open', look: 1, mouth: 'flat' }),
+    // It has legs. Over the head it goes, and off to where the games are.
+    shown(120, { high: 16, shutter: 'gone', eyes: 'wide', mouth: 'flat' }, [['walks', 6, 0]]),
+    shown(100, { high: 16, shutter: 'gone', eyes: 'closed', mouth: 'flat' }, [['walksOn', 10, 0]]),
+    shown(120, { high: 16, shutter: 'gone', eyes: 'open', look: 1, mouth: 'gasp' }, [['walks', 14, 0]]),
+    shown(80, { high: 16, wide: 18, x: 9.5, lean: 4, shutter: 'gone', eyes: 'open', look: 1, mouth: 'gasp' }, [['walksOn', 18, 4]]),
+    shown(120, { high: 14, wide: 18, x: 9.5, lean: 4, shutter: 'gone', eyes: 'wide', mouth: 'gasp' }, [['walks', 16, 16]]),
+    shown(200, { high: 18, wide: 18, shutter: 'gone', eyes: 'open', look: 1, mouth: 'frown' }),
     shown(80, { high: 16, shutter: 'gone', eyes: 'open', mouth: 'flat' }, [['shutter', 4, 0]]),
     shown(120, { high: 12, wide: 24, shutter: { y: -2, x: 2, high: 4 }, eyes: 'crossed', mouth: 'flat' }, [['spark', -2, 8], ['sparkTurned', 18, 8]]),
     { left: rowsOf(disk({ wide: 18, shutter: { x: 2 }, reserved: SOCKETS })), eyes: 'left', ms: 120 },

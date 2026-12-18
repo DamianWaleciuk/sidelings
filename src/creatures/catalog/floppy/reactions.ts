@@ -45,8 +45,8 @@ const leafing = (ms: number, ...over: Placed[]): SceneStep => ({ isGone: true, o
 export const REACTIONS: Reactions = {
   burst: {
     palette: { Y: '#fff07a', R: '#ff4d5e', B: '#4da3ff', G: '#5fe08a', V: '#c77dff' },
-    // Arrows of shortcuts: one by itself, one in its small box.
-    bits: [['..RRRR', '...RRR', '..RR.R', '.RR...', 'RR....'], ['BBBBBB', 'B.BBBB', 'B..B.B', 'BB...B', 'BBB..B', 'BBBBBB']],
+    // Arrows of shortcuts: a straight one and one that bends.
+    bits: [['.RRRR', '..RRR', '.RR.R', 'RR...', 'R....'], ['...B.', '.BBBB', 'BB.B.', 'B....', 'B....']],
     way: 'fan',
   },
   // Its smile is in the drawing.
