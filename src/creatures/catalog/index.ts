@@ -9,6 +9,7 @@ import fireFox from './fire-fox'
 import fireSalamander from './fire-salamander'
 import foulFowl from './foul-fowl'
 import ghost from './ghost'
+import glitchyGoat from './glitchy-goat'
 import goose from './goose'
 import grumpyCat from './grumpy-cat'
 import hedgehog from './hedgehog'
@@ -37,6 +38,7 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   'fire-salamander': fireSalamander,
   'foul-fowl': foulFowl,
   ghost,
+  'glitchy-goat': glitchyGoat,
   goose,
   'grumpy-cat': grumpyCat,
   hedgehog,
