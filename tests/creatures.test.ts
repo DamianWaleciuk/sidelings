@@ -278,6 +278,26 @@ test('only the beaver swears, and not all the time', () => {
   }
 })
 
+/** The swear words the foul fowl hides, in every language, as they must never be: whole. Short ones end where the word does, so that no innocent one is taken for them. */
+const UNCENSORED = new RegExp(
+  [
+    // \b takes ó and ß for the end of a word, so the bounds are letters.
+    String.raw`(?<!\p{L})(?:${[
+      'shit', 'dipshit', 'bullshit', 'crap', '(?:dumb|jack)?ass(?:ed|es|holes?)?(?!\\p{L})',
+      'zjeb', 'chuj', 'gówn', 'dup(?:a|ą|ę|y|ie|o|sko)(?!\\p{L})', 'sra(?:ć|m|sz|ł|ła|nie)(?!\\p{L})',
+      '(?:be)?schiss', 'arsch', 'kack', 'verdammt', 'verfickt',
+      'mierda', 'puta', 'culo', 'joder', 'jod[ei]', 'cag(?:a|o|ue)', 'gilipollas',
+      'merde', 'cul(?!\\p{L})', 'chi(?:er|é|ant)', 'bordel', 'connard', 'putain', 'trouduc',
+      'merda', 'porra', 'caralho', 'bunda', 'babaca',
+    ].join('|')})`,
+    // In the middle of a word too.
+    'fuck|kurw|pierdol|schei(?:ß|ss)',
+    // Japanese has no gaps between words. A bucket is no swear word.
+    'クソ|糞|(?<!バ)ケツ|ボケ|バカ|馬鹿|ちくしょう|畜生',
+  ].join('|'),
+  'iu',
+)
+
 /** A word of which only the first letters show. */
 const CENSORED = /\p{L}\*{2,}/u
 
@@ -294,6 +314,6 @@ test('only the foul fowl has swear words, each with most of it hidden', () => {
     }
     // No asterisk but those that hide a word, and no word hidden in full.
     expect(spoken.flat().filter(line => line.replace(/\p{L}\*{2,}/gu, '').includes('*'))).toEqual([])
-    expect(spoken.flat().filter(line => /\b(kurw|zjeb|pierdol|chuj|fuck|shit|asshole|scheiß|arschloch|puta|mierda|merde|connard|putain|porra|caralho|merda)/iu.test(line))).toEqual([])
+    expect(spoken.flat().filter(line => UNCENSORED.test(line))).toEqual([])
   }
 })

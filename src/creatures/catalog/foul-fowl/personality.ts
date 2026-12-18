@@ -9,7 +9,7 @@ export const PERSONALITY: Personality = {
     'I spent all night on new names for you. Hello, Turnip.',
   ],
   done: [
-    'That took you all this time? Moss has deadlines too, sloth.',
+    'That took you all this time? Glaciers overtook you, sloth.',
     'Is that the end or did you just give up, you limp noodle?',
     "Over. I'd clap, but I'd fall off and you'd laugh, gargoyle.",
     'Call that work? I have dropped better things on a car.',
@@ -41,7 +41,7 @@ export const PERSONALITY: Personality = {
     'Something nice? Fine. You make everybody else look clever.',
     "I've met worse than you. It was a drain, but still.",
     'Go and rest, you wreck. The keyboard has asked for it.',
-    "Nobody insults you but me, dimwit. I've got the licence.",
+    "You're my favourite target, dimwit. You never learn to duck.",
     "Cheer up, misery guts. You can't get any worse. Probably.",
   ],
   poke: [
