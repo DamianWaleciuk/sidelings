@@ -40,13 +40,14 @@ export function drawLamp(elements: Elements['terminal'] | Elements['desktop'], a
 }
 
 /**
- * The pet itself, at the foot of a box that grows upwards. It has its burst where there
- * are rows for that over it and no bubble, its top cut where they are few, and its joy alone where not.
+ * The pet itself, at the foot of a box that grows upwards. Its burst plays where
+ * there is no bubble, the top cut where the rows over it are few: with none it is still seen in the row of the hop and around the pet.
  */
 export function drawPet({ Client }: Elements['terminal'] | Elements['desktop'], { pet, act: { mood, id, hasBurst = false }, bubble }: Pick<StandingPet, 'pet' | 'act' | 'bubble'>, rowsOver: number): RenderElement {
   const { columns, rows } = sizeOf(pet)
-  const burstRows = hasBurst && bubble === null && rowsOver >= ROWS.burstLeast ? Math.min(ROWS.burst, rowsOver) : 0
-  const props: PetProps = { creature: pet.id, mood, id, ...(burstRows > 0 && { hasBurst: true, burstRows }) }
+  const isBursting = hasBurst && bubble === null
+  const burstRows = isBursting ? Math.max(0, Math.min(ROWS.burst, rowsOver)) : 0
+  const props: PetProps = { creature: pet.id, mood, id, ...(isBursting && { hasBurst: true, burstRows }) }
   return <Client key="pet" module="./Pet.tsx" props={props} width={columns} height={rows + burstRows} />
 }
 

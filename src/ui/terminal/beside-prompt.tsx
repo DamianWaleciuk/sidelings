@@ -59,6 +59,9 @@ export type OnFloorProps = BesideProps & {
  */
 export const reachOf = (floatRows: number, windowRows = 0): number => Math.max(floatRows, Math.min(ROWS.float, Math.floor(windowRows * ROWS.floatShare)))
 
+/** How far the pet is over the prompt's upper line. */
+export const headOf = (pet: Creature): number => ROWS.floor + sizeOf(pet).rows - ROWS.box
+
 export type PlaceProps = Pick<OnFloorProps, 'pet' | 'bubble' | 'floatColumns' | 'floatRows' | 'windowRows' | 'cuts'> & { margin?: Margin }
 
 /** 0, 1 and so on, up to `last`. */
@@ -122,11 +125,10 @@ export function placeBubble({ pet, bubble, floatColumns, floatRows, windowRows, 
 export function drawOnFloor(elements: Elements['terminal'], props: OnFloorProps): RenderElement {
   const { pet, act, floatColumns, floatRows, windowRows, bowl, words, footerRows, margin } = props
   const { Box, Client } = elements
-  const { columns, rows } = sizeOf(pet)
+  const { columns } = sizeOf(pet)
   const feet = footerRows + ROWS.floor
   const reach = reachOf(floatRows, windowRows)
-  /** How far the pet is over the prompt's upper line. */
-  const head = feet + rows - ROWS.box - footerRows
+  const head = headOf(pet)
   // Not anchored above what is stacked on the prompt, the pet reaches over it, and so does what is over the pet. Where that is the higher one, it cuts what is right over the head.
   const rowsOver = reach - floatRows > head ? 0 : reach - head
 
@@ -155,7 +157,7 @@ export function drawOnFloor(elements: Elements['terminal'], props: OnFloorProps)
       <Box {...standingStyles.onFloor} bottom={feet} left={margin.left}>
         {drawPet(elements, props, rowsOver)}
       </Box>
-      {drawLamp(elements, act, { columns, left: margin.left, bottom: feet + rows, rows: rowsOver })}
+      {drawLamp(elements, act, { columns, left: margin.left, bottom: feet + sizeOf(pet).rows, rows: rowsOver })}
       {placed && (
         <Box {...placed.place}>
           <Client key="bubble" module="./Bubble.tsx" props={placed.speech} width={widthOf(placed.speech)} />

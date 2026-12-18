@@ -40,6 +40,7 @@ import { drawCardArt, drawStars, drawStats, drawStill } from '../src/ui/terminal
 import { drawEgg, drawEggTile } from '../src/ui/terminal/egg'
 import { drawHatching } from '../src/ui/terminal/hatching'
 import { parseMessage } from '../src/ui/terminal/messages'
+import { drawOverReach } from '../src/ui/terminal/over-reach'
 import { drawOverPane } from '../src/ui/terminal/over-pane'
 import { drawQueued } from '../src/ui/terminal/queued'
 import { sizeOf } from '../src/ui/terminal/standing-pet'
@@ -410,5 +411,14 @@ export const register: Register = on => {
     if (e.surface === 'desktop') return drawBesideBox($.ui.resolve(e), beside)
     if (e.surface !== 'terminal' || (await isPetInPane($)) || (await isSurveyOpen($))) return next(e)
     return drawOnFloor($.ui.resolve(e), { ...beside, margin: marginIn(pet, e.props.maxColumns), bowl: await readBowl($), words: await loadWords($), footerRows: await footerRows($), windowRows: e.viewport?.rows, cuts: await bubbleCuts($) })
+  })
+
+  // What floats beside the prompt is cut a third of the window up; the burst goes on over that.
+  on('ui.render', { component: 'Underlay', surface: 'terminal' }, async ($, e, next) => {
+    const pet = await currentPet($)
+    const maxColumns = e.props.columns - PROMPT_COLUMNS
+    if (maxColumns < sizeOf(pet).columns || (await isAway($)) || (await isPetInPane($)) || (await isSurveyOpen($))) return next(e)
+    const sky = { pet, act: await currentAct($), bubble: await currentBubble($), margin: marginIn(pet, maxColumns), footerRows: await footerRows($), windowRows: e.props.rows }
+    return drawOverReach($.ui.resolve(e), sky) ?? next(e)
   })
 }

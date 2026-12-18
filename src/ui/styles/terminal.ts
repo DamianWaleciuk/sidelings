@@ -20,8 +20,6 @@ export const ROWS = {
   hop: 1,
   /** What a burst goes up over the pet. */
   burst: BURST_HEIGHT / CELL_HEIGHT,
-  /** The fewest of them that still look like a burst, its top cut: all there are over Wolfit. */
-  burstLeast: 2,
   /** The most that floats above the prompt, what is stacked on it included, and the share of a low window it is. */
   float: 8,
   floatShare: 1 / 3,
@@ -71,6 +69,8 @@ export const standingStyles = {
   ground: { ...FLOATING, bottom: 0, left: 0 },
   pet: { ...FLOATING, bottom: 0, left: 0 },
   lamp: FLOATING,
+  /** Counted from the window's own corner. */
+  sky: FLOATING,
   bubbleAbove: { ...FLOATING, right: 0 },
   /** Over the pet's head beside the prompt, where the host keeps its distance from all that is stacked on it. */
   bubbleOverHead: { ...FLOATING, anchor: 'above', right: 0 },

@@ -152,22 +152,48 @@ for (const site of ['terminal', 'desktop', 'a pane'] as const) {
   })
 }
 
-test('where the rows over the pet are few the top of the burst is cut, and where they are too few there is joy alone', async ($, on) => {
+test('where the rows over the pet are few the top of the burst is cut, and with none it still plays around the pet', async ($, on) => {
   const { run } = setUp($, on)
   // The floor is level with the lower line of the prompt, so two of the rows of the pet are no higher than the upper one.
   const least = ROWS - 2 + BURST_ROWS
   const cut = (rows: number) => textOf(stepAtTime(SCENE, 0).grid.slice((BURST_ROWS - rows) * CELL_HEIGHT), COLOURS)
-  for (const [surface, floatRows, burst] of [['terminal', least, 3], ['terminal', least - 1, 2], ['terminal', least - 2, 0], ['desktop', ROWS - 4 + BURST_ROWS, 3], ['desktop', ROWS - 5 + BURST_ROWS, 2], ['desktop', ROWS - 6 + BURST_ROWS, 0]] as const) {
+  for (const [surface, floatRows, burst] of [['terminal', least, 3], ['terminal', least - 1, 2], ['terminal', least - 2, 1], ['terminal', least - 3, 0], ['terminal', least - 4, 0], ['desktop', ROWS - 4 + BURST_ROWS, 3], ['desktop', ROWS - 5 + BURST_ROWS, 2], ['desktop', ROWS - 6 + BURST_ROWS, 1], ['desktop', ROWS - 7 + BURST_ROWS, 0]] as const) {
     const ui = await $.ui.mount({ ...CELL, surface, props: { ...CELL.props, floatRows } })
     await run('petted')
-    expect([surface, floatRows, await sizeOf(ui), await shown(ui)]).toEqual([surface, floatRows, [COLUMNS, ROWS + burst], burst ? cut(burst) : ofMood('petted')])
+    expect([surface, floatRows, await sizeOf(ui), await shown(ui)]).toEqual([surface, floatRows, [COLUMNS, ROWS + burst], cut(burst)])
     await ui.unmount()
   }
-  for (const [bodyRows, burst] of [[ROWS + BURST_ROWS, 3], [ROWS + BURST_ROWS - 1, 2], [ROWS + BURST_ROWS - 2, 0]] as const) {
+  for (const [bodyRows, burst] of [[ROWS + BURST_ROWS, 3], [ROWS + BURST_ROWS - 1, 2], [ROWS + BURST_ROWS - 2, 1], [ROWS, 0]] as const) {
     const ui = await $.ui.mount({ ...PANE, props: { ...PANE.props, scroll: { offset: 0, bodyRows } } })
     await run('petted')
     expect([bodyRows, await sizeOf(ui)]).toEqual([bodyRows, [COLUMNS, ROWS + burst]])
     await ui.unmount()
+  }
+})
+
+test('in a low window the rest of the burst plays on under the window, right over what the cell draws', async ($, on) => {
+  const { run } = setUp($, on, 'wolfit')
+  const { animation, palette } = wolfit.burst
+  const petRows = wolfit.height / CELL_HEIGHT
+  for (const [rows, floatRows, inCell] of [[21, 7, 1], [19, 6, 0]] as const) {
+    const viewport = { columns: 120, rows, isFullscreen: true } as never
+    const cell = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, floatRows }, viewport })
+    const under = await $.ui.mount({ plugin: 'sidelings', component: 'Underlay', surface: 'terminal', props: { columns: 120, rows, isWorking: false, view: {} }, viewport })
+    expect(await under.find({ type: 'Client', key: 'sky' })).toBeUndefined()
+    await run('petted')
+    for (const ms of [0, 200]) {
+      if (ms > 0) await Promise.all([cell.advance(ms), under.advance(ms)])
+      const grid = stepAtTime(animation, ms).grid
+      const cut = (BURST_ROWS - inCell) * CELL_HEIGHT
+      const sky = (await under.find({ type: 'Box', in: 'sky' }))?.text.replaceAll('\n', '')
+      expect([rows, ms, sky, await shown(cell)]).toEqual([rows, ms, textOf(grid.slice(0, cut), palette), textOf(grid.slice(cut), palette)])
+    }
+    // One row of hints and the floor are under the pet.
+    expect(JSON.stringify(await under.drawn())).toContain(`"bottom":${2 + petRows + inCell}`)
+    await run('idle')
+    expect(await under.find({ type: 'Client', key: 'sky' })).toBeUndefined()
+    await cell.unmount()
+    await under.unmount()
   }
 })
 
@@ -205,16 +231,17 @@ test('a burst or a lamp is drawn under a notice no higher than the pet, and not 
   }
 })
 
-test('a burst that loses its room goes, and the pet plays on from where it was', async ($, on) => {
+test('a burst that loses its room has its top cut, and plays on from where it was', async ($, on) => {
   const { run } = setUp($, on)
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
   await run('petted')
   await ui.advance(400)
   await ui.redraw({ ...CELL.props, floatRows: 3 })
-  expect([await sizeOf(ui), await shown(ui)]).toEqual([[COLUMNS, ROWS], ofMood('petted', 400)])
-  for (let ms = 400 + TICK_MS; ms <= lengthOf(SCENE); ms += TICK_MS) {
+  const cutAt = (ms: number) => textOf(stepAtTime(SCENE, ms).grid.slice(BURST_ROWS * CELL_HEIGHT), COLOURS)
+  expect([await sizeOf(ui), await shown(ui)]).toEqual([[COLUMNS, ROWS], cutAt(400)])
+  for (let ms = 400 + TICK_MS; ms < lengthOf(SCENE); ms += TICK_MS) {
     await ui.advance(TICK_MS)
-    expect([ms, (await shown(ui)) === ofMood('petted', ms)]).toEqual([ms, true])
+    expect([ms, (await shown(ui)) === cutAt(ms)]).toEqual([ms, true])
   }
   await ui.unmount()
 })
