@@ -7,8 +7,11 @@ import { CREATURES } from '../../src/creatures/catalog'
 import { stepAtTime } from '../../src/creatures/model/animation'
 import { burstMsOf } from '../../src/creatures/model/burst-scene'
 import type { Animation, Creature } from '../../src/creatures/model/creature'
+import { OPENING_MS } from '../../src/creatures/model/hatch-timeline'
+import { CELL_HEIGHT, CELL_WIDTH } from '../../src/creatures/model/paint'
 import type { Bowl } from '../../src/food/bowl'
 import { createClicks } from '../../src/pet/clicks'
+import { restingEggAt, sceneAt } from '../../src/ui/hatch/scene'
 import { drawPetBand } from '../../src/ui/panel/band'
 import { createStroll } from '../../src/ui/panel/stroll'
 import { drawCard, spacingIn } from '../../src/ui/panes/card'
@@ -316,6 +319,68 @@ const panel = (): Scene => {
   }
 }
 
+const PAIR = { columns: 60, rows: 17, gap: 12 } as const
+const ASKED = 'fix the login'
+/** What two creatures with nothing in common say of the same few moments, all of it their own lines. */
+const PAIRED: Readonly<Record<string, { hello: string; error: string; done: string; pet: string }>> = {
+  'grumpy-cat': {
+    hello: 'You again. It was so nice here without anyone.',
+    error: 'I knew about that error. I preferred to watch.',
+    done: 'Finished? One star. The review is already up.',
+    pet: 'You stroke like you code. No plan, and it shows.',
+  },
+  axolotl: {
+    hello: 'You came! I told everybody you would! Well, the lamp.',
+    error: 'An error! My first one up close. May I take a photo?',
+    done: 'Finished! Well done, us! What were we doing?',
+    pet: 'Stroked on my very first day! That must be a promotion.',
+  },
+}
+/** The same turn beside two creatures, in one picture, as two would drift apart. */
+const characters = (): Scene => {
+  const lengthMs = 17_600
+  const windows = Object.entries(PAIRED).map(([id, says]) =>
+    terminalScene(id, { rows: PAIR.rows, columns: PAIR.columns, isLifted: true }, lengthMs, 48_200, [
+      [0, { say: says.hello }],
+      [2_600, { type: ASKED }],
+      [3_600, { typed: '', say: null, add: said(ASKED), isWorking: true }],
+      [4_800, { add: did('<b>Bash</b>(npm test)', '2 failed', 'bad'), mood: 'sad', say: says.error }],
+      [8_400, { mood: 'idle', say: null }],
+      [9_200, { add: did('<b>Bash</b>(npm test)', '43 passed'), isWorking: false, mood: 'happy', say: says.done }],
+      [12_600, { mood: 'idle', say: null }],
+      [13_400, { mood: 'petted', say: says.pet }],
+      [15_400, { mood: 'idle' }],
+    ]),
+  )
+  const width = windows.reduce((sum, window) => sum + window.width, PAIR.gap * (windows.length - 1))
+  return {
+    width,
+    height: Math.max(...windows.map(({ height }) => height)),
+    lengthMs,
+    draw: ms => `<div class="pair" style="gap:${PAIR.gap}px">${windows.map(window => `<div style="width:${window.width}px">${window.draw(ms)}</div>`).join('')}</div>`,
+  }
+}
+
+const EGG_SCREEN = { columns: 60, rows: 17, /** It rocks before somebody clicks it. */ restMs: 2_600 } as const
+/** An egg rocks, shakes and cracks. Who is in it is not told, nor are the shadows of the others shown. */
+const egg = (): Scene => {
+  const stage = new Stage('terminal')
+  const size = px(EGG_SCREEN.columns, EGG_SCREEN.rows)
+  const dots = { width: EGG_SCREEN.columns * CELL_WIDTH, height: EGG_SCREEN.rows * CELL_HEIGHT, scale: 1 } as const
+  // Any will do: until the egg is open, nothing of it is drawn.
+  const inside = { creature: creature(CAT), shadows: [], target: 0 }
+  return {
+    width: size.x,
+    height: size.y,
+    lengthMs: EGG_SCREEN.restMs + OPENING_MS,
+    draw(ms) {
+      const into = ms - EGG_SCREEN.restMs
+      const { grid, palette } = into < 0 ? restingEggAt(ms, dots) : sceneAt(into, { ...inside, ...dots, turn: into })
+      return `<div class="terminal" style="height:${size.y}px">${stage.draw(drawGrid(terminalElements, grid, palette))}</div>`
+    },
+  }
+}
+
 const GALLERY = { width: 720, height: 320, /** From one creature's big scene to the next one's. */ stagger: 350, restMs: 700 } as const
 /** Those shown in the README. The rest are for the person to find, so there are as many question marks. */
 const KNOWN = ['rubber-duck', 'beaver', 'grumpy-cat', 'dragon'] as const
@@ -363,4 +428,4 @@ const creatures = (): Scene => {
   }
 }
 
-export const SCENES: Readonly<Record<string, () => Scene>> = { terminal: work, clicks, feed, card, panel, creatures }
+export const SCENES: Readonly<Record<string, () => Scene>> = { terminal: work, clicks, feed, card, panel, creatures, characters, egg }

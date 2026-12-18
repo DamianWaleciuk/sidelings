@@ -1,11 +1,15 @@
-import { readdirSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 export const CREATURES_DIR = join(import.meta.dirname, '..', 'src', 'creatures', 'catalog')
+const README = join(import.meta.dirname, '..', 'README.md')
 
 const camel = (id: string) => id.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())
 
-/** Writes src/creatures/catalog/index.ts from the folders beside it: a mod cannot discover files at run time. */
+/** Writes how many creatures there are wherever the README tells it: `24 creatures`, or `24_creatures` in its badge. */
+const tellCount = (count: number) => writeFileSync(README, readFileSync(README, 'utf8').replace(/\d+(?=[ _]creatures\b)/g, String(count)))
+
+/** Writes src/creatures/catalog/index.ts from the folders beside it, as a mod cannot discover files at run time, and their number into the README. */
 export function writeRegistry(): void {
   const ids = readdirSync(CREATURES_DIR, { withFileTypes: true })
     .filter(entry => entry.isDirectory())
@@ -24,4 +28,5 @@ export function writeRegistry(): void {
       '',
     ].join('\n'),
   )
+  tellCount(ids.length)
 }

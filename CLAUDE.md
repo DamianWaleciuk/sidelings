@@ -5,7 +5,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 
 ## Commands
 
-- `npm run new -- <id>`: adds `src/creatures/catalog/<id>/` from a starter drawing and rebuilds the registry. Run it with no id after deleting a creature, and take its import and its line in `OWN` out of `tests/reactions.test.ts`, which does not load otherwise.
+- `npm run new -- <id>`: adds `src/creatures/catalog/<id>/` from a starter drawing and rebuilds the registry and the number of creatures in the README. Run it with no id after deleting a creature, and take its import and its line in `OWN` out of `tests/reactions.test.ts`, which does not load otherwise.
 - `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose), `.gif` (every animation), `-burst.png` and `-burst.gif` (its burst, step by step and playing) and `-food.png` (its menu), and lists colour clashes. Without an id it does every creature and opens a page with all of them. None of it is in git.
 - `npm run media [-- <scene>]`: makes the GIFs of the README again in `media/`, with the drawing code of the mod and a Chrome or Edge of the computer. `-- <scene> --at <ms>` writes one moment of it to `.preview/`. Run it after a change to how something on them looks.
 - `npm run check`: types, `claude plugin validate`, `claude plugin test`. Run it before calling anything done.
@@ -41,7 +41,7 @@ Rules:
 - Logic that needs no `$` goes in a file of its own, with a test. Only code that must touches `$`.
 - Functions that take `$` must be top-level declarations, and each `$.state` value is declared and read in the file that owns it: `validate` refuses the rest.
 - Everything is local (`$.store`). No Supabase until there is syncing, trading or a ranking; keep storage behind its own module.
-- The README shows only a few creatures and tells neither the others nor how many there are: they are to be discovered.
+- The README tells how many creatures there are (`npm run new` keeps the number right) but shows only a few and never names the others: they are to be discovered.
 - Which creature is out can change at any time: ask `currentPet($)`, never take one from the catalog.
 - Only the start of the prompt, short notes of events with file names, the start of Claude's answer without its code and the local day and time ever go to the model: never commands, output or file contents. No token is spent but from the bowl.
 

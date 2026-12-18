@@ -7,16 +7,17 @@ It lives beside your prompt, follows your work and has opinions about it.
 
 ![Mod for Claude Code](https://img.shields.io/badge/mod_for-Claude_Code-d97757)
 ![Terminal, desktop app and VS Code](https://img.shields.io/badge/runs_in-terminal_·_desktop_·_VS_Code-5b8def)
+![24 creatures](https://img.shields.io/badge/to_hatch-24_creatures-b07cff)
 ![7 languages](https://img.shields.io/badge/speaks-7_languages-7fc98b)
 ![Everything stays on your computer](https://img.shields.io/badge/storage-local_only-8e8e99)
 
 <img src="media/terminal.gif" width="850" alt="A wolf coach in a blue hoodie beside the terminal prompt: it greets, works along, takes failing tests on the chest, cheers a commit and charges up its power when the work is done">
 
-[Install](#install) · [Features](#features) · [How it works](#how-it-works) · [Feeding](#feeding) · [Eggs and levels](#eggs-and-levels) · [Creatures](#creatures) · [Commands](#commands) · [Privacy](#tokens-and-privacy) · [Development](#development)
+[Install](#-install) · [Features](#-features) · [How it works](#-how-it-works) · [Feeding](#-feeding) · [Eggs and levels](#-eggs-and-levels) · [Creatures](#-creatures) · [Commands](#-commands) · [Privacy](#-tokens-and-privacy) · [Development](#-development) · [License](#-license)
 
 </div>
 
-Sidelings adds a pet, drawn in braille dots, to the place where you already work. It reacts to prompts, errors, commits and breaks, stays out of the way, and uses no tokens unless you give it some.
+Sidelings adds a pet, drawn in braille dots, to the place where you already work. There are **24 creatures** to hatch, each with a personality of its own. They react to prompts, errors, commits and breaks, stay out of the way, and use no tokens unless you give them some.
 
 <div align="center">
 
@@ -26,7 +27,7 @@ Sidelings adds a pet, drawn in braille dots, to the place where you already work
 
 </div>
 
-## Install
+## 📦 Install
 
 Sidelings is not in a marketplace yet. Get the code and point Claude Code at it:
 
@@ -56,31 +57,77 @@ Put the folder in `~/.claude/settings.json`:
 
 </details>
 
-## Features
+## ✨ Features
 
-| | |
-| --- | --- |
-| **Reacts to your work** | It works while Claude works, takes errors to heart, gets bored when nothing happens and naps after a while. |
-| **Notices what happens** | Prompts, failing tests, commits, late nights, and the file you have edited for the fifth time. |
-| **Has a character** | Every creature has its own stats, tastes, hobby, food, way of speaking and one big scene. Some adore you, some roast you. |
-| **Hatches from eggs** | You begin with two, and every level brings another. Who is in it is a surprise, from one star to five. |
-| **Runs where you do** | Beside the prompt in the terminal and the desktop app, strolling above it in VS Code. |
-| **Speaks seven languages** | English, Polish, German, Spanish, French, Japanese and Brazilian Portuguese. |
-| **Keeps to its budget** | It spends only the tokens you put in its bowl. When the bowl is empty, it uses none. |
+**Reacts to your work**<br>
+It works while Claude works, takes errors to heart, gets bored when nothing happens and naps after a while.
 
-## How it works
+---
+
+**Notices what happens**<br>
+Prompts, failing tests, commits, late nights, and the file you have edited for the fifth time.
+
+---
+
+**Has a character**<br>
+Every creature has its own stats, tastes, hobby, food, way of speaking and one big scene. Some adore you, some roast you.
+
+---
+
+**Hatches from eggs**<br>
+24 creatures, one to an egg. You begin with two eggs, and every level brings another. Who is in it is a surprise, from one star to five.
+
+---
+
+**Runs where you do**<br>
+Beside the prompt in the terminal and the desktop app, strolling above it in VS Code.
+
+---
+
+**Speaks seven languages**<br>
+English, Polish, German, Spanish, French, Japanese and Brazilian Portuguese.
+
+---
+
+**Keeps to its budget**<br>
+It spends only the tokens you put in its bowl. When the bowl is empty, it uses none.
+
+## 🔄 How it works
 
 There is nothing to set up and nothing to look after. You work as always, and the pet follows along:
 
-| When | The pet |
-| --- | --- |
-| you send a prompt | may comment on what you are up to |
-| Claude works | works too |
-| a command fails | is sad, panics or enjoys it, depending on who it is |
-| a turn ends | is glad, and after a minute or more of work plays its big scene |
-| nothing happens | idles, is bored after a minute and naps two minutes later |
-| you click it | is glad, in a burst of confetti, and now and then says something |
-| you click it far too fast | gets hurt, then lies in a grave of its own, from which it rises by itself |
+💬 **You send a prompt**<br>
+The pet may comment on what you are up to.
+
+---
+
+🔨 **Claude works**<br>
+The pet works too.
+
+---
+
+💥 **A command fails**<br>
+The pet is sad, panics or enjoys it, depending on who it is.
+
+---
+
+🎉 **A turn ends**<br>
+The pet is glad, and after a minute or more of work plays its big scene.
+
+---
+
+💤 **Nothing happens**<br>
+The pet idles, is bored after a minute and naps two minutes later.
+
+---
+
+💛 **You click it**<br>
+The pet is glad, in a burst of confetti, and now and then says something.
+
+---
+
+🪦 **You click it far too fast**<br>
+The pet gets hurt, then lies in a grave of its own, from which it rises by itself.
 
 <div align="center">
 <img src="media/clicks.gif" width="850" alt="A mouse pointer clicking a grumpy cat beside the terminal prompt: it is glad and little fish fly, too many fast clicks hurt it, it lies in a cardboard box with a cross, and then it climbs out and complains">
@@ -96,7 +143,7 @@ The panel has no room beside the prompt, so the pet strolls above it, with butto
 <img src="media/panel.gif" width="640" alt="A rubber duck with headphones strolling above the prompt of the VS Code panel: it stops at a failed test to ask what was expected and what came out instead">
 </div>
 
-## Feeding
+## 🍪 Feeding
 
 Out of the box a pet says lines written for it. Feed it, and it comments on your work **in its own words**, through Haiku on your own Claude account.
 
@@ -112,22 +159,54 @@ Out of the box a pet says lines written for it. Feed it, and it comments on your
 - **What it costs.** A remark takes about 2,200 tokens, as measured, so 50,000 tokens are about 22 remarks and about a cent.
 - **You stay in control.** The emptier the bowl, the rarer the remarks, and `/sidelings punish` takes tokens back at any time.
 
-## Eggs and levels
+## 🥚 Eggs and levels
+
+<div align="center">
+<img src="media/egg.gif" width="480" alt="A speckled egg drawn in dots: it rocks, shakes harder and harder and cracks, and rays of light come out of it">
+</div>
 
 Your first two eggs wait in `/sidelings pets`. Open one, and whoever hatches moves in beside your prompt. The second egg you open has better chances of two or three stars; from the third on, the chances are the usual ones.
 
-- **Earning EXP.** You earn it together: for the time Claude works with your pet out, for its own remarks and, now and then, for petting it. Feeding earns nothing.
-- **Levelling up.** 1,500 EXP are a level, and every level is an egg with somebody you do not have yet. The more stars, the rarer.
-- **Opening eggs.** A bubble tells you about a new level, and the egg waits until you like. Close the window half way, and it still waits, with the same creature in it.
+- ⏳ **Earning EXP.** You earn it together: for the time Claude works with your pet out, for its own remarks and, now and then, for petting it. Feeding earns nothing.
+- 🆙 **Levelling up.** 1,500 EXP are a level, and every level is an egg with somebody you do not have yet.
+- 🐣 **Opening eggs.** A bubble tells you about a new level, and the egg waits until you like. Close the window half way, and it still waits, with the same creature in it.
+
+The more stars, the rarer. The chance of each in an egg:
+
+![1 star](https://img.shields.io/badge/★☆☆☆☆-c3cbd8) &nbsp; **common** · 55%
+
+---
+
+![2 stars](https://img.shields.io/badge/★★☆☆☆-35c98e) &nbsp; **uncommon** · 27%
+
+---
+
+![3 stars](https://img.shields.io/badge/★★★☆☆-5aa9ff) &nbsp; **rare** · 12%
+
+---
+
+![4 stars](https://img.shields.io/badge/★★★★☆-b07cff) &nbsp; **epic** · 5%
+
+---
+
+![5 stars](https://img.shields.io/badge/★★★★★-ffd257) &nbsp; **legendary** · 1%
 
 Your level and EXP are on `/sidelings profile`. None of this costs tokens, and the settings can start it all over.
 
-## Creatures
+## 🐾 Creatures
 
-Some are common and some are very rare. Here are a few; the others you will have to meet yourself.
+There are **24 creatures**, some common and some epic. Here are a few; the others you will have to meet yourself.
 
 <div align="center">
 <img src="media/creatures.gif" width="720" alt="A rubber duck, a beaver, a grumpy cat and a dragon, each in its big scene, above four question marks">
+</div>
+
+### Everyone has a personality
+
+No two of them talk alike. Here are the same few minutes of work beside a grumpy cat, who expected nothing better of you, and beside an axolotl, for whom every day is the first day at work:
+
+<div align="center">
+<img src="media/characters.gif" width="850" alt="Two terminals side by side. At failing tests the grumpy cat says: I knew about that error. I preferred to watch. The axolotl says: An error! My first one up close. May I take a photo?">
 </div>
 
 Each one has a character card, with what it likes, what it cannot stand and how much mercy you can expect:
@@ -136,43 +215,92 @@ Each one has a character card, with what it likes, what it cannot stand and how 
 <img src="media/card.gif" width="480" alt="The character card of the grumpy cat: four stars, likes failing tests, dislikes being thanked, roast master 100%">
 </div>
 
-## Commands
+## 💬 Commands
 
-| Command | What it does |
-| --- | --- |
-| `/sidelings pets [name \| hide]` | opens your eggs and creatures; a name chooses who is out, `hide` puts everybody away |
-| `/sidelings stats` | shows the character card |
-| `/sidelings profile` | shows your own card: level, EXP, messages, streak, favourite pet and tokens |
-| `/sidelings feed [amount]` | puts tokens in the bowl, such as `50k`; without an amount it opens the menu |
-| `/sidelings punish [amount]` | takes tokens back, all of them without an amount |
-| `/sidelings pet` | pets it; a click does the same |
-| `/sidelings sleep`, `wake` | no remarks and no tokens used until you wake it |
-| `/sidelings special` | plays its big scene |
-| `/sidelings settings` | the language, how it speaks to you, clearing your profile, and starting over with new eggs |
+`/sidelings pets [name | hide]`<br>
+Opens your eggs and creatures; a name chooses who is out, `hide` puts everybody away.
+
+---
+
+`/sidelings stats`<br>
+Shows the character card.
+
+---
+
+`/sidelings profile`<br>
+Shows your own card: level, EXP, messages, streak, favourite pet and tokens.
+
+---
+
+`/sidelings feed [amount]`<br>
+Puts tokens in the bowl, such as `50k`; without an amount it opens the menu.
+
+---
+
+`/sidelings punish [amount]`<br>
+Takes tokens back, all of them without an amount.
+
+---
+
+`/sidelings pet`<br>
+Pets it; a click does the same.
+
+---
+
+`/sidelings sleep`, `wake`<br>
+No remarks and no tokens used until you wake it.
+
+---
+
+`/sidelings special`<br>
+Plays its big scene.
+
+---
+
+`/sidelings settings`<br>
+The language, how it speaks to you, clearing your profile, and starting over with new eggs.
 
 <details>
 <summary>More commands</summary>
 
-| Command | What it does |
-| --- | --- |
-| `/sidelings language [name]` | the language of the pet and its menus |
-| `/sidelings gender [he \| she \| any]` | how the pet speaks to you in languages whose grammar asks for it; `any`, the default, gives no gender away |
-| `/sidelings happy`, `sad`, `bored`, `eat`, `work`, `idle`, `petted`, `hurt`, `grave`, `risen` | plays an animation |
+`/sidelings language [name]`<br>
+The language of the pet and its menus.
+
+---
+
+`/sidelings gender [he | she | any]`<br>
+How the pet speaks to you in languages whose grammar asks for it; `any`, the default, gives no gender away.
+
+---
+
+`/sidelings happy`, `sad`, `bored`, `eat`, `work`, `idle`, `petted`, `hurt`, `grave`, `risen`<br>
+Plays an animation.
 
 </details>
 
-## Tokens and privacy
+## 🔒 Tokens and privacy
 
-| | |
-| --- | --- |
-| **Sent for a remark** | the start of your prompt, short notes of what happened, with file names, the start of Claude's answer without its blocks of code, and your local day and time |
-| **Never sent** | the commands that ran, their output and the contents of your files |
-| **Stored** | on your computer only; there is no server and no account of ours |
-| **Spent** | only tokens from the bowl, which all your sessions share; none while it is empty, or the pet is hidden or asleep |
+**Sent for a remark**<br>
+The start of your prompt, short notes of what happened, with file names, the start of Claude's answer without its blocks of code, and your local day and time.
+
+---
+
+**Never sent**<br>
+The commands that ran, their output and the contents of your files.
+
+---
+
+**Stored**<br>
+On your computer only; there is no server and no account of ours.
+
+---
+
+**Spent**<br>
+Only tokens from the bowl, which all your sessions share; none while it is empty, or the pet is hidden or asleep.
 
 While you are idle, the pet makes at most one remark of its own words in each session, and only with the window in focus.
 
-## Development
+## 🔧 Development
 
 ```sh
 npm install
@@ -196,5 +324,11 @@ The layout of the code and its rules are in [CLAUDE.md](CLAUDE.md), the decision
 To remove one, delete its folder, run `npm run new` without a name and take it out of `tests/reactions.test.ts`.
 
 </details>
+
+## 📄 License
+
+Copyright © 2026 Damian Walęciuk. All rights reserved.
+
+Sidelings is free to install and use, at work too, and you may change your own copy. You may not redistribute or sell it, or use its creatures, drawings or texts elsewhere, without written permission. The full terms are in [LICENSE](LICENSE).
 
 <sub>The GIFs on this page are drawn by the mod's own code, in a made-up conversation that goes faster than a real one. They are not recordings of a session.</sub>
