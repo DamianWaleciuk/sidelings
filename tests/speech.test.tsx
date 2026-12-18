@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { BUBBLE_RANGE, FAST_MS } from '../src/click-rules'
 import { GENDERS, speakTo } from '../src/language'
@@ -14,9 +14,10 @@ import { eyeRowOf, placeAround } from '../src/ui/terminal/standing-pet'
 import { PET_MARGIN } from '../src/ui/styles/terminal'
 import { wrap } from '../src/text-width'
 import { textOfBubble } from './bubble-words'
+import { test } from './kit'
 
-/** The lines that fit at once over the two tallest without the frame on them; more turn their pages there. */
-const LINES_OVER: Readonly<Record<string, number>> = { rabbit: 2, wolfit: 1 }
+/** The lines that fit at once over the three tallest without the frame on them; more turn their pages there. */
+const LINES_OVER: Readonly<Record<string, number>> = { rabbit: 2, wolfit: 1, 'fire-fox': 2 }
 
 const CELL = {
   plugin: 'sidelings',

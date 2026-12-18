@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { createWatcher } from '../src/pet/awareness/watcher'
 import { BUBBLE_RANGE, FAST_MS } from '../src/click-rules'
@@ -13,6 +13,7 @@ import { quietOf } from '../src/pet/nature'
 import { anglesFor, buildQuestion, readReply } from '../src/pet/question'
 import { BREATH_MS } from '../src/pet/speech'
 import { textOfBubble } from './bubble-words'
+import { test } from './kit'
 
 const CELL = {
   plugin: 'sidelings',

@@ -1,9 +1,10 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import { eggGrid } from '../src/creatures/model/egg'
 import { CELL_HEIGHT, CELL_WIDTH } from '../src/creatures/model/paint'
 import { wordsIn } from '../src/words'
+import { test } from './kit'
 
 const BESIDE = { plugin: 'sidelings', component: 'BesidePrompt', props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} } } as const
 const BAND = {

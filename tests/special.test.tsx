@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
@@ -8,6 +8,7 @@ import { lay, layProps, light, mirrored } from '../src/creatures/model/scene'
 import { createWalk } from '../src/ui/panel/walk'
 import type { Animation } from '../src/creatures/model/creature'
 import type { Mood } from '../types'
+import { test } from './kit'
 
 const CELL = {
   plugin: 'sidelings',

@@ -1,9 +1,10 @@
-import { expect, test } from 'claude-code/testing'
+import { expect } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import { REVIVE_MS, lifeOfPet, notePetFault } from '../src/screens/revival'
 import { drawPet } from '../src/ui/terminal/standing-pet'
 import { brailleOf } from './boxes'
+import { test } from './kit'
 
 test('a pet the desktop app gave up on stands still, and is tried again later and later under a new key', () => {
   let revive = () => {}

@@ -1,11 +1,12 @@
 import type { EngineInterface } from 'claude-code'
-import { expect, test } from 'claude-code/testing'
+import { expect } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import { CLICK_EVERY_MS, EXP_PER_LEVEL, SECOND_EGG_CHANCES, STAR_CHANCES } from '../src/exp-rules'
 import { chancesWith, drawCreature } from '../src/pet/growth/draw'
 import { beginGrowth, clearNews, gain, gainByClick, loadGrowth } from '../src/pet/growth/growth'
 import { eggsOf, expOfTurn, gainExp, readGrowth } from '../src/pet/growth/level'
+import { test } from './kit'
 
 test('EXP over a level goes on to the next, and one gain may bring two', () => {
   expect(gainExp({ level: 1, exp: 1499 }, 2, 23)).toEqual({ level: 2, exp: 1, hasNews: true })

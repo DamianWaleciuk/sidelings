@@ -1,9 +1,10 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import rabbit from '../src/creatures/catalog/rabbit'
 import { paint } from '../src/creatures/model/paint'
 import type { Grid, Palette } from '../src/creatures/model/creature'
 import { LAMPS, LAMP_PALETTE } from '../src/pet/lamp'
+import { test } from './kit'
 
 const CELL = {
   plugin: 'sidelings',

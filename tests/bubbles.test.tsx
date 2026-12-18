@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { BUBBLE_RANGE, FAST_MS, HURT_FROM, HURT_MS } from '../src/click-rules'
 import dragon from '../src/creatures/catalog/dragon'
@@ -7,6 +7,7 @@ import { linesFor } from '../src/pet/line'
 import { BREATH_MS, PATIENCE_MS } from '../src/pet/speech'
 import type { Act, Bubble, Mood, SpokenBubble } from '../types'
 import { textOfBubble } from './bubble-words'
+import { test } from './kit'
 
 const CELL = {
   plugin: 'sidelings',

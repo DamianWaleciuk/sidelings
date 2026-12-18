@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import beaver from '../src/creatures/catalog/beaver'
@@ -7,6 +7,7 @@ import grumpyCat from '../src/creatures/catalog/grumpy-cat'
 import type { Creature } from '../src/creatures/model/creature'
 import { speakTo } from '../src/language'
 import { textOfBubble } from './bubble-words'
+import { test } from './kit'
 
 const CELL = {
   plugin: 'sidelings',

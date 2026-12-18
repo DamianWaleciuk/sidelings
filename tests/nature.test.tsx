@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
@@ -6,6 +6,7 @@ import { BONUS, MOST_PLAIN, POOL, STATS, WEAK, restOf, slownessOf, stopChanceOf 
 import type { Nature, Stat } from '../src/creatures/model/nature'
 import { wordsIn } from '../src/words'
 import { barOf, describeNature, isInOwnWords, isReachingOut, mannersOf, moodAbout, quietOf, reachingOutOf, sadMsOf, tasteOf, tellNature } from '../src/pet/nature'
+import { test } from './kit'
 
 const withStat = (stat: Stat, level: number): Nature => ({ ...rabbit.nature, stats: { ...rabbit.nature.stats, [stat]: level } })
 /** One of each fifth of the scale, its ends included. */

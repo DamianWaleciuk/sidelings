@@ -1,8 +1,9 @@
-import { expect, test } from 'claude-code/testing'
+import { expect } from 'claude-code/testing'
 
 import { createClicks } from '../src/pet/clicks'
 import type { Answer } from '../src/pet/clicks'
 import { BUBBLE_RANGE, FAST_MS, GRAVE_RANGE, HURT_FROM, HURT_MS } from '../src/click-rules'
+import { test } from './kit'
 
 const LOW = () => 0
 const HIGH = () => 0.999

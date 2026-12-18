@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import dragon from '../src/creatures/catalog/dragon'
@@ -6,6 +6,7 @@ import { OCCASIONS, TOPICS } from '../src/creatures/model/personality'
 import { LANGUAGE_CODES } from '../src/language'
 import { jokesAbout, linesFor } from '../src/pet/line'
 import { addToRound, drawFrom, keyOf } from '../src/pet/pack'
+import { test } from './kit'
 
 /** Chance that is the same at every run. */
 function createRandom(seed: number): () => number {

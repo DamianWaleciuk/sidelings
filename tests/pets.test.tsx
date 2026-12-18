@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import dragon from '../src/creatures/catalog/dragon'
@@ -10,6 +10,7 @@ import { COLOURS } from '../src/ui/styles/theme'
 import { drawStill } from '../src/ui/terminal/card-art'
 import { wordsIn } from '../src/words'
 import type { Creature } from '../src/creatures/model/creature'
+import { test } from './kit'
 
 const PANE = {
   plugin: 'sidelings',

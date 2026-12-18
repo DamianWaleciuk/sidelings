@@ -1,8 +1,9 @@
-import { expect, test } from 'claude-code/testing'
+import { expect } from 'claude-code/testing'
 
 import { topicOfCommand } from '../src/pet/awareness/command'
 import { topicOfPrompt } from '../src/pet/awareness/prompt'
 import { createWatcher } from '../src/pet/awareness/watcher'
+import { test } from './kit'
 
 test('a prompt is read in English and in Polish, endings and all', () => {
   expect(topicOfPrompt('Fix the login form')).toBe('login')

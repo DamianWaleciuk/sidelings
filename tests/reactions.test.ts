@@ -1,4 +1,4 @@
-import { expect, test } from 'claude-code/testing'
+import { expect } from 'claude-code/testing'
 
 import { BURST_HEIGHT, BURST_MS, BURST_SCRAPS, HURT_MS } from '../src/click-rules'
 import { CREATURES } from '../src/creatures/catalog'
@@ -8,6 +8,7 @@ import { REACTIONS as BEAVER } from '../src/creatures/catalog/beaver/reactions'
 import { REACTIONS as BROKER_HAMSTER } from '../src/creatures/catalog/broker-hamster/reactions'
 import { REACTIONS as CAPYBARA } from '../src/creatures/catalog/capybara/reactions'
 import { REACTIONS as DRAGON } from '../src/creatures/catalog/dragon/reactions'
+import { REACTIONS as FIRE_FOX } from '../src/creatures/catalog/fire-fox/reactions'
 import { REACTIONS as FIRE_SALAMANDER } from '../src/creatures/catalog/fire-salamander/reactions'
 import { REACTIONS as GHOST } from '../src/creatures/catalog/ghost/reactions'
 import { REACTIONS as GOOSE } from '../src/creatures/catalog/goose/reactions'
@@ -36,6 +37,7 @@ import { MAX_BIT, MIN_COLOURS, WAYS } from '../src/creatures/model/reactions'
 import { createCreature } from '../src/creatures/model/recipe'
 import type { Animation, Grid, Palette } from '../src/creatures/model/creature'
 import type { Burst, Reactions } from '../src/creatures/model/reactions'
+import { test } from './kit'
 
 /** What the artists drew, of which a creature shows only the frames. A test cannot import by a name it works out, so each is named here. */
 const OWN: Readonly<Record<string, Reactions>> = {
@@ -44,6 +46,7 @@ const OWN: Readonly<Record<string, Reactions>> = {
   'broker-hamster': BROKER_HAMSTER,
   capybara: CAPYBARA,
   dragon: DRAGON,
+  'fire-fox': FIRE_FOX,
   'fire-salamander': FIRE_SALAMANDER,
   ghost: GHOST,
   goose: GOOSE,

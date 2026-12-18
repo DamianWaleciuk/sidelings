@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
@@ -11,6 +11,7 @@ import { createWalk } from '../src/ui/panel/walk'
 import { REDRAW_MS, createStroll, pieceAt } from '../src/ui/panel/stroll'
 import type { Creature } from '../src/creatures/model/creature'
 import type { Mood } from '../types'
+import { test } from './kit'
 
 /** What 80 columns leave for the stroll, in dots. */
 const TRACK = 144

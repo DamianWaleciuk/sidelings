@@ -1,6 +1,7 @@
-import { expect, test } from 'claude-code/testing'
+import { expect } from 'claude-code/testing'
 
 import { versionFromDescribe } from '../scripts/version'
+import { test } from './kit'
 
 test('each commit since the tag is a patch', () => {
   expect(versionFromDescribe('v0.2.0-0-gabc1234\n')).toBe('0.2.0')

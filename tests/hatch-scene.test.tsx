@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import { TICK_MS } from '../src/creatures/model/animation'
@@ -10,6 +10,7 @@ import { shadowIndex, shadowOf } from '../src/ui/hatch/shadow'
 import { HATCH_SIZE } from '../src/ui/styles/terminal'
 import { TIERS } from '../src/ui/styles/theme'
 import { petName, wordsIn } from '../src/words'
+import { test } from './kit'
 
 const ALL = Object.values(CREATURES)
 const SHADOWS = ALL.map(({ still }) => shadowOf(still))

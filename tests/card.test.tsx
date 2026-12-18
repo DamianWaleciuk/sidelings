@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import beaver from '../src/creatures/catalog/beaver'
@@ -13,6 +13,7 @@ import { drawFacts, portraitColumns } from '../src/ui/panel/card-art'
 import { scaleIn } from '../src/ui/grid'
 import { spacingIn } from '../src/ui/panes/card'
 import { CARD, PANE_ROWS } from '../src/ui/styles/panes'
+import { test } from './kit'
 
 const PANE = {
   plugin: 'sidelings',

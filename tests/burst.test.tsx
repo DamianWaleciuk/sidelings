@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { BURST_HEIGHT, RISE_AFTER_MS } from '../src/click-rules'
 import { CREATURES } from '../src/creatures/catalog'
@@ -12,6 +12,7 @@ import { LAMPS, LAMP_PALETTE } from '../src/pet/lamp'
 import { toSvg } from '../src/ui/panel/svg'
 import type { Mood } from '../types'
 import { brailleOf } from './boxes'
+import { test } from './kit'
 
 const CELL = {
   plugin: 'sidelings',

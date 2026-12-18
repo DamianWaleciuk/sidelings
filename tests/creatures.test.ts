@@ -1,4 +1,4 @@
-import { expect, test } from 'claude-code/testing'
+import { expect } from 'claude-code/testing'
 
 import { EMPTY } from '../src/creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH, SIDE_ROOM, paint } from '../src/creatures/model/paint'
@@ -16,6 +16,7 @@ import { layoutBubble } from '../src/ui/bubble-layout'
 import { DISH_SIZE, IDLE_ACTS } from '../src/creatures/model/creature'
 import type { Animation } from '../src/creatures/model/creature'
 import type { Personality } from '../src/creatures/model/personality'
+import { test } from './kit'
 
 /** Every line of a personality, those on topics included. */
 const linesOf = ({ topics, ...occasions }: Personality) => [...Object.values(occasions), ...Object.values(topics)].flat()
@@ -45,8 +46,8 @@ for (const [id, creature] of Object.entries(CREATURES)) {
   test(`${id} is of a size that leaves room for its bubble`, () => {
     // Without the room on its sides, which is blank but for a shake.
     expect([20, 24, 28]).toContain(creature.width - 2 * SIDE_ROOM)
-    // With the four rows kept for a hop. The rabbit came before the rule; Wolfit is taller on purpose, by the owner's decision of 2026-12-18.
-    const TALL: Readonly<Record<string, number>> = { rabbit: 28, wolfit: 32 }
+    // With the four rows kept for a hop. The rabbit came before the rule; Wolfit and the fire fox are taller on purpose, by the owner's decision of 2026-12-18.
+    const TALL: Readonly<Record<string, number>> = { rabbit: 28, wolfit: 32, 'fire-fox': 28 }
     expect(TALL[id] !== undefined ? [TALL[id]] : [20, 24]).toContain(creature.height)
     // The eyes are under what a bubble may cover, and over the blanket.
     const eyes = creature.acts.breathe[0].grid.flatMap((row, y) => (row.includes('E') ? [y] : []))

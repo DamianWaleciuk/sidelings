@@ -150,21 +150,21 @@ const told = (text: string) => `${blank}<div class="row">● ${text}</div>`
 
 const FIX = 'the login loops back to itself, fix it and commit'
 
-/** A whole turn: a prompt, an error taken on the chest, a commit it likes, and power charged at the end. */
+/** A whole turn: a prompt it grumbles at, an error, a commit it nearly likes, and a ball of dark light at the end. */
 const work = (): Scene =>
-  terminalScene('wolfit', { rows: 24, isLifted: true }, 25_400, 48_200, [
-    [0, { say: 'Coach on deck! Set one: a big smile.' }],
+  terminalScene('fire-fox', { rows: 24, isLifted: true }, 24_900, 48_200, [
+    [0, { say: 'Hmph. The brat is back. My cage was quieter without you.' }],
     [1_800, { type: FIX }],
     [3_400, { say: null }],
-    [4_500, { typed: '', add: said(FIX), isWorking: true, say: 'Badge in, bag down, first set begins. Welcome!', mood: 'idle' }],
+    [4_500, { typed: '', add: said(FIX), isWorking: true, say: 'Another seal on another gate. I know how the gate feels.', mood: 'idle' }],
     [7_700, { say: null }],
-    [8_700, { add: did('<b>Bash</b>(npm test)', '2 failed, 41 passed', 'bad'), mood: 'sad', say: 'Took it on the chest. Nothing! Next.' }],
+    [8_700, { add: did('<b>Bash</b>(npm test)', '2 failed, 41 passed', 'bad'), mood: 'sad', say: 'An error? I have levelled mountains for less. Fix it.' }],
     [12_200, { mood: 'idle', say: null }],
     [13_000, { add: did('<b>Update</b>(src/auth/session.ts)', 'Added 3 lines, removed 1 line') }],
     [14_600, { add: did('<b>Bash</b>(npm test)', '43 passed') }],
-    [15_800, { add: did('<b>Bash</b>(git commit -m "fix: keep the session")', '1 file changed'), mood: 'happy', say: 'Committed! Like to a training plan. Proud of you.' }],
+    [15_800, { add: did('<b>Bash</b>(git commit -m "fix: keep the session")', '1 file changed'), mood: 'happy', say: 'Sealed. Good. Seals are only bad when I am inside them.' }],
     [19_600, { add: told('Fixed and committed. The session was read before it was saved.'), isWorking: false, mood: 'special', say: null }],
-    [24_400, { mood: 'idle' }],
+    [23_480, { mood: 'idle' }],
   ])
 
 /** The menu opens, and what is picked lands in the bowl. */

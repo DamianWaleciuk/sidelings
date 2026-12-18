@@ -1,9 +1,10 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import { HATCH_MS, HOLD_MS, OPENING_MS, SPIN, hatchAt } from '../src/creatures/model/hatch-timeline'
 import { linesFor } from '../src/pet/line'
 import { wordsIn } from '../src/words'
+import { test } from './kit'
 
 const SURFACES = ['terminal', 'desktop', 'vscode'] as const
 const FULL = { title: 'Pets', isFocused: true, bodyColumns: 100, placement: 'full', scroll: { offset: 0, bodyRows: 40 }, view: {} } as const

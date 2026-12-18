@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { BUBBLE_RANGE, FAST_MS } from '../src/click-rules'
 import { paint } from '../src/creatures/model/paint'
@@ -7,6 +7,7 @@ import rabbit from '../src/creatures/catalog/rabbit'
 import type { Grid } from '../src/creatures/model/creature'
 import type { Mood } from '../types'
 import { brailleOf } from './boxes'
+import { test } from './kit'
 
 const CELL = {
   plugin: 'sidelings',

@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import rabbit from '../src/creatures/catalog/rabbit'
 import { dayOf } from '../src/day'
@@ -7,6 +7,7 @@ import { addToDay, paceOf, showDollars, totalOf, worthOf } from '../src/food/cos
 import { foodsOf, parseTokens } from '../src/food/foods'
 import { HARD_SPACE } from '../src/text-width'
 import { wordsIn } from '../src/words'
+import { test } from './kit'
 
 const PANE = {
   plugin: 'sidelings',

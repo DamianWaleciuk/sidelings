@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { EXP_PER_CLICK, EXP_PER_REMARK } from '../src/exp-rules'
 import { HURT_MS } from '../src/click-rules'
@@ -8,6 +8,7 @@ import { BREATH_MS } from '../src/pet/speech'
 import { linesFor } from '../src/pet/line'
 import type { Growth } from '../src/pet/growth/level'
 import type { Act } from '../types'
+import { test } from './kit'
 
 const BESIDE = { plugin: 'sidelings', component: 'BesidePrompt', props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} } } as const
 const BAND = {

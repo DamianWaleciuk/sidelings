@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { BUBBLE_RANGE, FAST_MS, GRAVE_RANGE, HURT_FROM, HURT_MS, RISE_AFTER_MS } from '../src/click-rules'
 import dragon from '../src/creatures/catalog/dragon'
@@ -9,6 +9,7 @@ import { CELL_WIDTH } from '../src/creatures/model/paint'
 import { linesFor } from '../src/pet/line'
 import { PET_MARGIN, ROWS } from '../src/ui/styles/terminal'
 import type { Act, Bubble, Mood } from '../types'
+import { test } from './kit'
 
 const CELL = {
   plugin: 'sidelings',

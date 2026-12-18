@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import beaver from '../src/creatures/catalog/beaver'
@@ -15,6 +15,7 @@ import type { Grid } from '../src/creatures/model/creature'
 import type { DayOfUse, DaysOfUse } from '../src/profile/use'
 import { placeAll } from './layout'
 import type { Placed } from './layout'
+import { test } from './kit'
 
 // Dates are built from local parts, so these hold in any time zone.
 const at = (year: number, month: number, day: number, hour = 12, minute = 0) => new Date(year, month - 1, day, hour, minute).getTime()

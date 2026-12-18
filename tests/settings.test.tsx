@@ -1,6 +1,7 @@
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { wordsIn } from '../src/words'
+import { test } from './kit'
 
 const PANE = {
   plugin: 'sidelings',

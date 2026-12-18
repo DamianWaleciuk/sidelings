@@ -1,7 +1,8 @@
 import type { TestBody } from 'claude-code/testing'
-import { expect, mock, test } from 'claude-code/testing'
+import { expect, mock } from 'claude-code/testing'
 
 import { AGENT_LIST_EXTRA, AGENT_RECHECK_MS, agentRowsOf } from '../src/pet/agent-rows'
+import { test } from './kit'
 
 const agent = (status: string, hasRow = true) => ({ status, hasRow }) as Parameters<typeof agentRowsOf>[0][number]
 
