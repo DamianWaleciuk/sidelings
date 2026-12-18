@@ -2,8 +2,8 @@ import type { EngineInterface } from 'claude-code'
 import { expect, test } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
-import { CLICK_EVERY_MS, EXP_PER_LEVEL } from '../src/exp-rules'
-import { drawCreature } from '../src/pet/growth/draw'
+import { CLICK_EVERY_MS, EXP_PER_LEVEL, SECOND_EGG_CHANCES, STAR_CHANCES } from '../src/exp-rules'
+import { chancesWith, drawCreature } from '../src/pet/growth/draw'
 import { beginGrowth, clearNews, gain, gainByClick, loadGrowth } from '../src/pet/growth/growth'
 import { eggsOf, expOfTurn, gainExp, readGrowth } from '../src/pet/growth/level'
 
@@ -31,7 +31,10 @@ test('a turn gives its minutes, at most 60', () => {
 
 test('a damaged record keeps the pets: the level is how many there are', () => {
   for (const bad of ['x', null, { level: 0, exp: 5 }, { level: NaN, exp: 5 }, { level: 2, exp: 'x' }, { level: 1.5, exp: 5 }, { level: 2, exp: -1 }]) expect(readGrowth(bad, 5)).toEqual({ level: 5, exp: 0 })
-  expect(readGrowth(undefined, 0)).toEqual({ level: 1, exp: 0 })
+  expect(readGrowth(undefined, 0)).toEqual({ level: 2, exp: 0 })
+  // Who began with one egg and has not opened it gets the other one too.
+  expect(readGrowth({ level: 1, exp: 0 }, 0)).toEqual({ level: 2, exp: 0 })
+  expect(readGrowth({ level: 1, exp: 0 }, 1)).toEqual({ level: 1, exp: 0 })
   // Never fewer levels than pets, as where a start over was cut short or an old session gave them back.
   expect(readGrowth({ level: 1, exp: 9 }, 3)).toEqual({ level: 3, exp: 9 })
   expect(readGrowth({ level: 2, exp: 3, clickedAt: 'x', hasNews: 1, unseen: 7 }, 1)).toEqual({ level: 2, exp: 3 })
@@ -43,6 +46,18 @@ test('stars are drawn by their chances, only where somebody is left', () => {
   // 5 and 1 are left, so five of six.
   expect([0.83, 0.84].map(at => drawCreature(all.slice(3), at, 0))).toEqual(['s4', 's5'])
   expect(drawCreature([], 0, 0)).toBeUndefined()
+})
+
+test('both tables of chances are percents, and the second egg has two or three stars more often, at the cost of one', () => {
+  for (const chances of [STAR_CHANCES, SECOND_EGG_CHANCES]) expect(Object.values(chances).reduce((sum, chance) => sum + chance, 0)).toBe(100)
+  expect([2, 3].every(stars => SECOND_EGG_CHANCES[stars as 2 | 3] > STAR_CHANCES[stars as 2 | 3])).toBe(true)
+  expect([SECOND_EGG_CHANCES[4], SECOND_EGG_CHANCES[5]]).toEqual([STAR_CHANCES[4], STAR_CHANCES[5]])
+})
+
+test('only the second egg has other chances, and every one after it the usual ones', () => {
+  expect([0, 1, 2, 3, 22].map(chancesWith)).toEqual([STAR_CHANCES, SECOND_EGG_CHANCES, STAR_CHANCES, STAR_CHANCES, STAR_CHANCES])
+  const all = ([1, 2, 3, 4, 5] as const).map(rarity => ({ id: `s${rarity}`, rarity }))
+  expect([0, 1, 2].map(owned => drawCreature(all, 0.4, 0, chancesWith(owned)))).toEqual(['s1', 's2', 's1'])
 })
 
 test('creatures of the same stars come alike', () => {
@@ -74,7 +89,7 @@ function start(saved: Record<string, unknown>, isRefusing = false) {
 }
 
 for (const [who, pets, level] of [
-  ['with nobody', undefined, 1],
+  ['with nobody', undefined, 2],
   ['with three pets', THREE, 3],
   ['with one that left the catalog', { gone: 0, ...THREE }, 3],
 ] as const) {
@@ -127,7 +142,7 @@ test('a gain tells of a new level, and the news is cleared', async () => {
 
 for (const [why, saved] of [
   ['before growth has begun', { pets: THREE }],
-  ['with no pet', { growth: { level: 1, exp: 0 } }],
+  ['with no pet', { growth: { level: 2, exp: 0 } }],
 ] as const) {
   test(`nothing is gained ${why}`, async () => {
     const { $, growth } = start(saved)

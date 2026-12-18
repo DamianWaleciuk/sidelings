@@ -76,7 +76,7 @@ export const ja: Words = {
   thisMonth: span => `今月${span}`,
 
   levelUp: 'レベルアップ！/sidelings pets を見てね。',
-  eggFirst: 'まずたまごを開けてください。/sidelings pets で。',
+  eggFirst: '最初のたまごを開けてください。/sidelings pets で。',
   clickEgg: 'たまごをクリック',
   egg: 'たまご',
   openEgg: '開ける',

@@ -164,7 +164,7 @@ const LIST = { plugin: 'sidelings', component: 'Pane', requestId: 'pets', props:
 const BESIDE = { plugin: 'sidelings', component: 'BesidePrompt', surface: 'terminal', props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} } } as const
 
 for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
-  test(`starting over asks, and then leaves an egg and all that is no pet, on ${surface}`, async ($, on) => {
+  test(`starting over asks, and then leaves two eggs and all that is no pet, on ${surface}`, async ($, on) => {
     const saved = start(on)
     await $.command.run({ command: 'sidelings', args: 'language en', origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } })
     const ui = await $.ui.mount({ ...PANE, surface })
@@ -183,7 +183,7 @@ for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
     await ui.unmount()
 
     const list = await $.ui.mount({ ...LIST, surface })
-    expect((await list.findAll({ type: 'Box' })).map(({ key }) => key).filter(key => key?.startsWith('tile-'))).toEqual(['tile-egg-0'])
+    expect((await list.findAll({ type: 'Box' })).map(({ key }) => key).filter(key => key?.startsWith('tile-'))).toEqual(['tile-egg-0', 'tile-egg-1'])
     await list.unmount()
     const beside = await $.ui.mount(BESIDE)
     expect(await beside.find({ type: 'Client' })).toBeUndefined()

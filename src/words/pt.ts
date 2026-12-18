@@ -76,7 +76,7 @@ export const pt: Words = {
   thisMonth: span => `${span} este mês`,
 
   levelUp: 'NOVO NÍVEL! Veja /sidelings pets.',
-  eggFirst: 'Abra primeiro o seu ovo: use /sidelings pets.',
+  eggFirst: 'Abra o seu primeiro ovo: use /sidelings pets.',
   clickEgg: 'Clique no ovo',
   egg: 'Ovo',
   openEgg: 'abrir',

@@ -35,6 +35,7 @@ Owner's decisions of 2026-12-17:
 
 - EXP is for time together, not for spending: a minute of a turn of the main loop with the pet out, a remark it paid for from the bowl, a joyful click at most once in five minutes. Nothing for being fed, for the number of prompts or while hidden. None of it ever costs a token.
 - Every level is one egg, and every egg one new creature: no duplicates, no shop, no levels of single pets. First the stars are drawn, among those with creatures left, then the creature.
+- Everybody starts with two eggs (`FIRST_EGGS`), so at level 2, also after starting over. The second egg somebody opens has better chances of two and three stars (`SECOND_EGG_CHANCES`), at the cost of one star only; every other egg has the usual ones. Which egg is the second is not stored: it is the one opened with one pet. Who had a pet before this gets no egg for it. Owner's decision of 2026-12-18.
 - How many creatures there are is told nowhere. The highest level is MAX; its bar fills once more and waits for a new creature in the catalog.
 - Who had pets before there were eggs keeps them all, at a level for each.
 - Eggs are only in `/sidelings pets`, before all the pets, so that nobody has to scroll for them, each with a button to open it. None beside the prompt or in a band: the terminal takes no button there, and a pane opened by a click on a drawing is not placed in a window below 144 columns.

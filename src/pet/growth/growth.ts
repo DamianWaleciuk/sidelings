@@ -5,7 +5,7 @@ import { CLICK_EVERY_MS, EXP_PER_CLICK } from '../../exp-rules'
 import { loadSettings, saveSettings } from '../../settings'
 import { changeStored } from '../../stored'
 import { forgetAll, loadOwned } from '../collection'
-import { drawCreature } from './draw'
+import { chancesWith, drawCreature } from './draw'
 import { eggsOf, gainExp, readGrowth } from './level'
 import type { Growth } from './level'
 
@@ -19,7 +19,7 @@ export async function loadGrowth($: EngineInterface): Promise<Growth | undefined
   return saved === undefined ? undefined : readGrowth(saved, (await loadOwned($)).length)
 }
 
-/** Has everybody start: with an egg, or where there are pets already at a level for each. What waited at the top goes on where there are new creatures. */
+/** Has everybody start: with the first eggs, or where there are pets already at a level for each. What waited at the top goes on where there are new creatures. */
 export async function beginGrowth($: EngineInterface): Promise<void> {
   const owned = (await loadOwned($)).length
   await changeStored($, KEY, saved => saved, saved => {
@@ -34,7 +34,7 @@ export async function tellGrowth($: EngineInterface): Promise<{ level: number; e
   return { level, exp, isTop: level >= MOST }
 }
 
-/** Takes the pets, the level and the EXP, for good, and leaves an egg. The level goes first: without the pets it would be as many eggs. */
+/** Takes the pets, the level and the EXP, for good, and leaves the first eggs. The level goes first: without the pets it would be as many eggs. It is written as 1, which with no pets reads as the first eggs, and with pets still there gives none. */
 export async function startOver($: EngineInterface): Promise<void> {
   await $.store.set(KEY, { level: 1, exp: 0 } satisfies Growth)
   await forgetAll($)
@@ -70,7 +70,7 @@ export async function drawFromEgg($: EngineInterface): Promise<{ id: string } | 
     const before = await changeStored($, KEY, saved => readGrowth(saved, owned.length), growth => {
       const isKnown = left.some(({ id }) => id === growth.unseen)
       isNew = !isKnown
-      drawn = eggsOf(growth.level, owned.length, MOST) === 0 ? undefined : isKnown ? growth.unseen : drawCreature(left, Math.random(), Math.random())
+      drawn = eggsOf(growth.level, owned.length, MOST) === 0 ? undefined : isKnown ? growth.unseen : drawCreature(left, Math.random(), Math.random(), chancesWith(owned.length))
       return drawn === undefined || isKnown ? undefined : { ...growth, unseen: drawn }
     })
     if (drawn === undefined) return 'none'

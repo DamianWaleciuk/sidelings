@@ -87,7 +87,7 @@ export const en = {
 
   // Levels and eggs.
   levelUp: 'LEVEL UP! Check /sidelings pets.',
-  eggFirst: 'Open your egg first: use /sidelings pets.',
+  eggFirst: 'Open your first egg: use /sidelings pets.',
   clickEgg: 'Click the egg',
   egg: 'Egg',
   openEgg: 'open',

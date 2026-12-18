@@ -15,7 +15,7 @@ type Test = Parameters<Extract<Parameters<typeof test>[1], (...args: never[]) =>
 type Pets = Record<string, number>
 
 const ONE_EGG = { growth: { level: 2, exp: 0 }, pets: { rabbit: 0 } }
-const NEW = { growth: { level: 1, exp: 0 } }
+const NEW = { growth: { level: 2, exp: 0 } }
 
 test('the moments of hatching come in their order', () => {
   expect(OPENING_MS).toBe(6400)
@@ -258,6 +258,16 @@ test('a store that refuses leaves the egg as it is, and the end is tried again',
   await clock.advance(1_000)
   expect(pets()).toHaveLength(2)
   await screen.unmount()
+})
+
+test('somebody new has two eggs, and one left after the first', async (...args) => {
+  const { openEgg, clock, pets, eggs } = start(args, NEW)
+  expect(await eggs()).toEqual(['tile-egg-0', 'tile-egg-1'])
+  const screen = await openEgg()
+  await screen.press({ key: 'open-egg' })
+  await clock.advance(HATCH_MS)
+  await screen.unmount()
+  expect(await eggs()).toEqual(['tile-egg-0', `tile-${pets()[0]}`])
 })
 
 test('the first one comes out and greets once its screen is closed', async (...args) => {

@@ -20,3 +20,9 @@ export const EXP_PER_LEVEL = 1_500
 
 /** How likely an egg has a creature of so many stars, in percent. Where none of some stars is left, the others share what those had. */
 export const STAR_CHANCES: Record<Rarity, number> = { 1: 55, 2: 27, 3: 12, 4: 5, 5: 1 }
+
+/** The same for the second egg somebody opens, and for no other. */
+export const SECOND_EGG_CHANCES: Record<Rarity, number> = { 1: 20, 2: 45, 3: 29, 4: 5, 5: 1 }
+
+/** How many eggs everybody starts with, also after starting over. */
+export const FIRST_EGGS = 2

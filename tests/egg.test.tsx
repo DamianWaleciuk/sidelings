@@ -75,7 +75,7 @@ test('an egg cracks more and more, and light comes out of it', () => {
 test('somebody new is told of the egg, is given nobody, and has nobody beside the prompt', async ($, on) => {
   const { begin, toasts, saved } = start([$, on])
   await begin()
-  expect([saved('growth'), saved('pets'), toasts]).toEqual([{ level: 1, exp: 0 }, undefined, [eggFirst]])
+  expect([saved('growth'), saved('pets'), toasts]).toEqual([{ level: 2, exp: 0 }, undefined, [eggFirst]])
   for (const surface of ['terminal', 'desktop'] as const) {
     const ui = await $.ui.mount({ ...BESIDE, surface })
     expect(await ui.find({ type: 'Client' })).toBeUndefined()
@@ -118,7 +118,7 @@ test('with no pet no model is asked and no time is counted for one', async (...a
   await begin()
   await fail()
   await turn()
-  expect([calls(), saved('together'), saved('growth')]).toEqual([0, undefined, { level: 1, exp: 0 }])
+  expect([calls(), saved('together'), saved('growth')]).toEqual([0, undefined, { level: 2, exp: 0 }])
 })
 
 test('who wants to see nobody is not told of the egg at every start', async (...args) => {

@@ -1,4 +1,4 @@
-import { EXP_PER_LEVEL, EXP_PER_MINUTE, MOST_MINUTES } from '../../exp-rules'
+import { EXP_PER_LEVEL, EXP_PER_MINUTE, FIRST_EGGS, MOST_MINUTES } from '../../exp-rules'
 
 /**
  * How far the person is. The level counts the pets they have and the eggs not opened yet,
@@ -24,13 +24,16 @@ export const eggsOf = (level: number, owned: number, most: number): number => Ma
 /** The EXP of a turn this long. */
 export const expOfTurn = (ms: number): number => (ms > 0 ? Math.min(MOST_MINUTES, ms / MINUTE) * EXP_PER_MINUTE : 0)
 
+/** The lowest level somebody with so many pets can have: one for each, or with none the eggs everybody starts with. */
+const leastLevel = (owned: number): number => (owned === 0 ? FIRST_EGGS : owned)
+
 /** What was saved, for somebody with so many pets. Where it is damaged they keep the pets, and nothing else is known. */
 export function readGrowth(saved: unknown, owned: number): Growth {
   const { level, exp, clickedAt, hasNews, unseen } = (saved ?? {}) as Partial<Record<keyof Growth, unknown>>
-  if (!Number.isInteger(level) || !Number.isFinite(exp) || (level as number) < 1 || (exp as number) < 0) return { level: Math.max(1, owned), exp: 0 }
+  if (!Number.isInteger(level) || !Number.isFinite(exp) || (level as number) < 1 || (exp as number) < 0) return { level: leastLevel(owned), exp: 0 }
   return {
     // Never fewer than the pets: a start over cut short, or an older session that gave them back, would show eggs that are not there.
-    level: Math.max(level as number, owned),
+    level: Math.max(level as number, leastLevel(owned)),
     exp: exp as number,
     ...(Number.isFinite(clickedAt) && { clickedAt: clickedAt as number }),
     ...(hasNews === true && { hasNews }),
