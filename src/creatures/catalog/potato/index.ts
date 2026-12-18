@@ -63,13 +63,17 @@ export default createCreature({
   special: SPECIAL,
   reactions: REACTIONS,
   squashRow: 7, // over the eyes, so that they keep to their characters
-  twitch: { 0: '..........', 1: '.GGG......', 2: 'GGGGGGG...' },
+  twitch: { 0: '..........', 1: '...GGG....', 2: '.....GGGGG' },
   // Its leaves hang, and so does its mouth. No dents where the tear runs.
   sad: {
     0: '..........',
-    1: '....GGGGGG',
-    2: '..GGGG..GG',
-    3: '..GG.....G',
+    1: '.......GGG',
+    2: '.....GGG.G',
+    3: '.....G...G',
+    4: '......OOOO',
+    5: '.GGOOO....',
+    6: 'GGOO......',
+    7: 'GO........',
     12: 'O.......MM',
     13: 'O.......M.',
     14: 'O.........',

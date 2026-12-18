@@ -47,7 +47,8 @@ function outline({ top, left, right = left }: Skin): Grid {
 /** On its head, four rows high. */
 const TOPS = {
   none: [],
-  leaves: ['....GGG......GGG....', '.....GGGG..GGGG.....', '.......GGGGGG.......', '.........GG.........'],
+  // A thin, short shoot: with broad leaves it is a fruit or a turnip.
+  leaves: ['......GG....GG......', '.......GG..GG.......', '........GGGG........', '.........GG.........'],
   perky: ['......GG....GG......', '......GGG..GGG......', '.......GGGGGG.......', '.........GG.........'],
   limp: ['....................', '......GGGGGGGG......', '....GGGG.GG.GGGG....', '....GG...GG...GG....'],
   blownLeft: ['..GGG...............', '...GGGGGG.GG........', '......GGGGGG........', '.........GG.........'],
@@ -78,13 +79,21 @@ const ARMS = {
 } as const satisfies Record<string, { at: number; rows: Grid }>
 
 /** The eyes of a potato: dents with a lid. Those that share a character with the line round it have its colour. */
-const DENT = { side: ['PPP', '..P'], small: ['PP', '.P'], foot: ['OO'] } as const
+const DENT = { small: ['PP', '.P'], foot: ['OO'], brow: ['OOOO'] } as const
 const DENTS = {
-  wide: [['side', 5, 14], ['side', 16, 14, 'flip'], ['foot', 8, 17], ['foot', 14, 17]],
+  sitting: [['small', 4, 14], ['small', 18, 14, 'flip'], ['foot', 8, 17], ['foot', 14, 17]],
+  wide: [['small', 6, 14], ['small', 16, 14, 'flip'], ['foot', 8, 17], ['foot', 14, 17]],
   narrow: [['small', 6, 14], ['foot', 14, 16], ['foot', 10, 17]],
   high: [['small', 6, 14], ['small', 16, 14, 'flip']],
 } as const satisfies Record<string, readonly Placed[]>
-const DENTS_OF: Partial<Record<keyof typeof SKINS, keyof typeof DENTS>> = { sits: 'wide', crouches: 'wide', swells: 'wide', jumps: 'high' }
+const DENTS_OF: Partial<Record<keyof typeof SKINS, keyof typeof DENTS>> = { sits: 'sitting', crouches: 'wide', swells: 'wide', jumps: 'high' }
+
+/** Where it has no arms there is a shoot on each shoulder, which they grow from: one left too long in the cellar. */
+const SHOOT = ['GG.', '.GG', '..G']
+const shootAt = ({ top, left, right = left }: Skin): Placed[] => [
+  ['shoot', inset(left[1]!) - 2, top - 1],
+  ['shoot', WIDTH - 1 - inset(right[1]!), top - 1, 'flip'],
+]
 
 /**
  * What it wears over its skin. Both baked ones lie over its top, from row 0: split open, the skin stands off on both sides and what is inside shows.
@@ -107,15 +116,20 @@ const PARTS = {
   ...TOPS,
   ...Object.fromEntries(Object.entries(SKINS).map(([name, skin]) => [`skin:${name}`, outline(skin)])),
   ...Object.fromEntries(Object.entries(ARMS).map(([name, { rows }]) => [`arm:${name}`, rows])),
+  shoot: SHOOT,
   smile: ['M......M', '.MMMMMM.'],
 } as Record<string, Grid>
 
 /** The potato in those parts, as the two halves a scene and an own act take. */
 export function pose({ skin = 'sits', top = 'leaves', topAt = [0, 0], arms = ['none', 'none'], over = 'plain' }: Parts = {}) {
   const [left, right] = arms
+  const isWhole = over === 'plain'
   const grid = layProps(Array<string>(HEIGHT).fill('.'.repeat(WIDTH)), PARTS, [
     [`skin:${skin}`, 0, 0],
     ...DENTS[DENTS_OF[skin] ?? 'narrow'],
+    // Where its forehead is high enough, a fold in it.
+    ...(isWhole && SKINS[skin].top === 4 ? [['brow', 10, 6] as const] : []),
+    ...(isWhole && left === 'none' && right === 'none' ? shootAt(SKINS[skin]) : []),
     [over, 0, 0],
     ['smile', 8, 12],
     [top, 2 + topAt[0], topAt[1]],
@@ -126,7 +140,7 @@ export function pose({ skin = 'sits', top = 'leaves', topAt = [0, 0], arms = ['n
   return { left: rows(row => row.slice(0, WIDTH / 2)), right: rows(row => turned(row.slice(WIDTH / 2))) }
 }
 
-/** Light of this row of characters and of those under it, in colours that move up with every step. It stays off the face. */
+/** Light of this row of characters and of those under it, in colours that move up with every step. It stays off the face and the dents. */
 const LIGHTS = ['R', 'V', 'A', 'J']
 const glow = (rows: number, step: number): Grid =>
   mirrored(Array.from({ length: HEIGHT }, (_, y) => {
@@ -136,7 +150,9 @@ const glow = (rows: number, step: number): Grid =>
     const beside = cell === 2 || cell === 3 ? 6 : WIDTH / 2
     return colour.repeat(beside).padEnd(WIDTH / 2, '.')
   }))
-const glows = Object.fromEntries([1, 2, 3, 4].flatMap(rows => LIGHTS.map((_, step) => [`glow${rows}${step}`, glow(rows, step)])))
+/** How many rows, and the step: first it climbs, then it stays and runs. */
+const GLOWS = [[1, 0], [1, 1], [2, 2], [3, 3], [4, 0], [4, 1], [4, 2], [4, 3]] as const
+const glows = Object.fromEntries(GLOWS.map(([rows, step]) => [`glow${rows}${step}`, glow(rows, step)]))
 const hot = (rows: number): Grid => glow(rows, 0).map(row => row.replace(/[^.]/g, 'R'))
 
 const props = {
@@ -159,7 +175,8 @@ const props = {
   fanEdge: ['.FF.', '.FF.', '.FF.', '.FFF', '.FFF', '.FF.', '.FF.', '.FF.'],
   butter: ['.YYYYYY.', 'YYYYYYYY', 'YYYYYYYY', 'YYYYYYYY'],
   butterFlat: ['........', '.YYYYYY.', 'YYYYYYYY', 'YY.YY.YY'],
-  butterTall: ['YYYYYY', 'YYYYYY', 'YYYYYY', 'YYYYYY'],
+  butterTall: ['.YYYYYY.', '.YYYYYY.', '.YYYYYY.', '.YYYYYY.'],
+  butterOff: ['YYYYYY', 'YYYYYY', 'YYYYYY', 'YYYYYY'],
 } satisfies Special['props']
 
 const on = (parts: Parts, rest: Omit<SceneStep, 'left' | 'right'>): SceneStep => ({ ...pose(parts), ...rest })
@@ -181,24 +198,25 @@ export const SPECIAL: Special = {
     on({ skin: 'swells', top: 'perky' }, { eyes: 'open', ...lights(2, 2), ms: 100 }),
     // It is lit up, and polishes itself for it.
     on({ skin: 'stands', top: 'perky', arms: ['flexed', 'flexed'] }, { eyes: 'smiling', ...lights(3, 3), ms: 160 }),
-    on({ skin: 'leansLeft', top: 'blownRight', arms: ['hip', 'up'] }, { eyes: 'right', ...lights(4, 4), ms: 100 }),
+    on({ skin: 'leansLeft', top: 'blownRight', arms: ['half', 'up'] }, { eyes: 'right', ...lights(4, 4), ms: 100 }),
     on({ skin: 'leansLeft', top: 'blownRight', arms: ['hip', 'half'] }, { eyes: 'right', ...lights(4, 5), over: [['spark', 14, 4]], ms: 100 }),
-    on({ skin: 'leansRight', top: 'blownLeft', arms: ['up', 'hip'] }, { eyes: 'left', ...lights(4, 6), ms: 100 }),
-    on({ skin: 'leansRight', top: 'blownLeft', arms: ['half', 'hip'] }, { eyes: 'left', ...lights(4, 7), over: [['spark', 2, 4]], ms: 100 }),
+    on({ skin: 'stands', top: 'perky', arms: ['half', 'half'] }, { eyes: 'open', ...lights(4, 6), ms: 80 }),
+    on({ skin: 'leansRight', top: 'blownLeft', arms: ['up', 'hip'] }, { eyes: 'left', ...lights(4, 7), ms: 100 }),
+    on({ skin: 'leansRight', top: 'blownLeft', arms: ['half', 'hip'] }, { eyes: 'left', ...lights(4, 8), over: [['spark', 2, 4]], ms: 100 }),
     // The leaves go in, and something else comes out.
-    on({ skin: 'crouches', top: 'bud', topAt: [0, 2] }, { eyes: 'closed', ...lights(4, 8), ms: 120 }),
-    on({ skin: 'stretches', top: 'fan3', arms: ['down', 'down'] }, { eyes: 'open', ...lights(4, 9), ms: 120 }),
-    ...FANS.map((top, at) => on({ skin: 'stands', top, arms: ['down', 'down'] }, { eyes: at < 2 ? 'left' : 'right', ...lights(4, 10 + at), ms: 100 - at * 5 })),
+    on({ skin: 'crouches', top: 'bud', topAt: [0, 2] }, { eyes: 'closed', ...lights(4, 9), ms: 120 }),
+    on({ skin: 'stretches', top: 'fan3', arms: ['down', 'down'] }, { eyes: 'open', ...lights(4, 10), ms: 120 }),
+    ...FANS.map((top, at) => on({ skin: 'stands', top, arms: ['down', 'down'] }, { eyes: at < 2 ? 'left' : 'right', ...lights(4, 11 + at), ms: 100 - at * 5 })),
     // Steam, and the ground is gone.
     ...(['steam1', 'steam2', 'steam3'] as const).map((steam, at) =>
-      on(at % 2 === 0 ? { skin: 'stands', top: 'blur1' } : { skin: 'stretches', top: 'blur2' }, { eyes: 'closed', ...lights(4, 14 + at), over: sides(steam, 12 - at * 4), ms: 80 }),
+      on(at % 2 === 0 ? { skin: 'stands', top: 'blur1' } : { skin: 'stretches', top: 'blur2' }, { eyes: 'closed', ...lights(4, 15 + at), over: sides(steam, 12 - at * 4), ms: 80 }),
     ),
-    on({ skin: 'stretches', top: 'blur1', arms: ['half', 'half'] }, { eyes: 'open', ...lights(4, 17), over: sides('steam1', 16), ms: 80 }),
-    on({ skin: 'jumps', top: 'blur2', arms: ['down', 'down'] }, { eyes: 'open', ...lights(4, 18), over: [['dust1', -2, 22]], ms: 80 }),
-    on({ skin: 'jumps', top: 'blur1', arms: ['half', 'half'] }, { eyes: 'smiling', ...lights(4, 19, 4), over: [['dust2', -2, 22]], ms: 80 }),
-    on({ skin: 'jumps', top: 'blur2', arms: ['up', 'half'] }, { eyes: 'left', ...lights(4, 20, 4), over: [['dust3', -2, 22]], ms: 80 }),
-    on({ skin: 'jumps', top: 'blur1', arms: ['half', 'up'] }, { eyes: 'right', ...lights(4, 21, 4), over: [['dust1', -2, 22]], ms: 80 }),
-    on({ skin: 'jumps', top: 'blur2', arms: ['up', 'up'] }, { eyes: 'smiling', ...lights(4, 22, 8), over: [['dust2', -2, 22]], ms: 120 }),
+    on({ skin: 'stretches', top: 'blur1', arms: ['half', 'half'] }, { eyes: 'open', ...lights(4, 18), over: sides('steam1', 16), ms: 80 }),
+    on({ skin: 'jumps', top: 'blur2', arms: ['down', 'down'] }, { eyes: 'open', ...lights(4, 19), over: [['dust1', -2, 22]], ms: 80 }),
+    on({ skin: 'jumps', top: 'blur1', arms: ['half', 'half'] }, { eyes: 'smiling', ...lights(4, 20, 4), over: [['dust2', -2, 22]], ms: 80 }),
+    on({ skin: 'jumps', top: 'blur2', arms: ['up', 'half'] }, { eyes: 'left', ...lights(4, 21, 4), over: [['dust3', -2, 22]], ms: 80 }),
+    on({ skin: 'jumps', top: 'blur1', arms: ['half', 'up'] }, { eyes: 'right', ...lights(4, 22, 4), over: [['dust1', -2, 22]], ms: 80 }),
+    on({ skin: 'jumps', top: 'blur2', arms: ['up', 'up'] }, { eyes: 'smiling', ...lights(4, 23, 4), over: [['dust2', -2, 22]], ms: 120 }),
     // Too hot: it splits along the top, and the fan goes on without it.
     on({ skin: 'jumps', top: 'blur1', arms: ['half', 'half'] }, { eyes: 'open', lift: 4, lit: [['hot2', -2, 0]], over: [['dust3', -2, 22]], ms: 80 }),
     on({ skin: 'jumps', top: 'fan1', arms: ['down', 'down'], over: 'crack' }, { eyes: 'crossed', lift: 4, lit: [['hot4', -2, 0]], ms: 100 }),
@@ -207,18 +225,19 @@ export const SPECIAL: Special = {
     on({ skin: 'stretches', top: 'none', over: 'baked' }, { eyes: 'open', over: [['fanEdge', 18, 12]], ms: 80 }),
     on({ skin: 'crouches', top: 'none', over: 'baked' }, { eyes: 'closed', lift: -4, over: [['puff1', -2, 20]], ms: 80 }),
     on({ skin: 'swells', top: 'none', over: 'baked' }, { eyes: 'closed', over: [['puff2', -2, 16]], ms: 100 }),
-    // Two pictures a second.
-    on({ skin: 'leansLeft', top: 'none', over: 'baked' }, { eyes: 'left', ms: 260 }),
+    // Four pictures a second.
+    on({ skin: 'leansLeft', top: 'none', over: 'baked' }, { eyes: 'left', ms: 240 }),
     on({ skin: 'crouches', top: 'none', over: 'baked' }, { eyes: 'open', ms: 240 }),
-    on({ skin: 'leansRight', top: 'none', over: 'baked' }, { eyes: 'right', over: [['butter', 6, -2]], ms: 260 }),
+    on({ skin: 'leansRight', top: 'none', over: 'baked' }, { eyes: 'right', over: [['butter', 6, 0]], ms: 240 }),
     // The pat of butter, which came in between two of them.
     on({ skin: 'crouches', top: 'none', over: 'baked' }, { eyes: 'closed', over: [['butterFlat', 6, 0]], ms: 100 }),
-    on({ skin: 'stretches', top: 'none', over: 'baked' }, { eyes: 'open', over: [['butterTall', 7, -2]], ms: 80 }),
+    on({ skin: 'stretches', top: 'none', over: 'baked' }, { eyes: 'open', over: [['butterTall', 6, 0]], ms: 80 }),
     on({ skin: 'stands', top: 'none', over: 'baked', arms: ['hip', 'hip'] }, { eyes: 'smiling', over: [['butter', 6, 0], ['spark', -2, 0]], ms: 320 }),
     // And it can do it again.
     on({ skin: 'crouches', top: 'none', over: 'splits' }, { eyes: 'closed', over: [['butterFlat', 6, 4]], ms: 100 }),
     on({ skin: 'stretches', top: 'perky', arms: ['up', 'up'] }, { eyes: 'smiling', over: [['butter', 6, 0]], ms: 160 }),
-    on({}, { eyes: 'wink', over: [['butterTall', 16, 20]], ms: 200 }),
+    on({ skin: 'stands', arms: ['half', 'half'] }, { eyes: 'smiling', over: [['butterOff', 16, 8]], ms: 80 }),
+    on({}, { eyes: 'wink', over: [['butterOff', 16, 20]], ms: 200 }),
   ],
 }
 

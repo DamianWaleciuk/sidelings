@@ -65,7 +65,7 @@ export const REACTIONS: Reactions = {
   burst: {
     palette: { Y: '#ffe04a', R: '#ff5a4a', G: '#5fd04a', A: '#4aa8ff', V: '#c77bff' },
     // Fries in their box, a sprout, and one crinkled one.
-    bits: [['Y.Y.Y', 'Y.Y.Y', 'RRRRR', 'RRRRR', '.RRR.'], ['GG.GG', 'GGGGG', '..G..', '..G..'], ['VV..', '.VV.', '..VV', '.VV.', 'VV..']],
+    bits: [['Y.Y.Y', 'Y.Y.Y', 'RRRRR', 'RRRRR', 'RRRRR'], ['GG.GG', 'GGGGG', '..G..', '..G..'], ['YY..', '.YY.', '..YY', '.YY.', 'YY..']],
     way: 'fountain',
   },
   hurt: { left: SLICED, right: PEELED },

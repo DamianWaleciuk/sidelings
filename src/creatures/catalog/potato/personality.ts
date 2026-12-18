@@ -6,7 +6,7 @@ export const PERSONALITY: Personality = {
     'The door opens. Opens. Is shut. Opens. I do the hinges too!',
     'Good morning, a new day. A new day. I loaded it all!',
     'You sat down. You sat down. You sat down. What a cutscene!',
-    'I was warming, warming, warming up. Feel that horsepower!',
+    'I was warming up. Warming up. Warm! Feel that horsepower!',
   ],
   done: [
     'The end is near. Is near. Was. I was only in first gear!',
@@ -34,7 +34,7 @@ export const PERSONALITY: Personality = {
   sleep: [
     'Shutting down in 3, 2, 3, 2, 2. I put on a real show!',
     'Screen saver on. Saver on. It is me, rolling slowly!',
-    'I sleep in a sack, a sack, a sack. First-class cooling!',
+    'I sleep in a crate. A crate. A crate. First-class cooling!',
     'One sheep. One sheep. One sheep. What detail in that wool!',
   ],
   kind: [
@@ -64,7 +64,7 @@ export const PERSONALITY: Personality = {
   topics: {
     tests: ['Test me, test me, test me! I got 12 points. Out of pride!', 'One test, one test at a time. That is called focus!'],
     bug: ['A beetle! A beetle! They only come for the best spuds!', 'I saw it jump, saw it jump. I have it on all three frames!'],
-    login: ['My password is salted, salted, salted. So am I!', 'Who am I? Who am I? Who am I? The most powerful user here!'],
+    login: ['My password is one letter. One letter. One! Uncrackable!', 'Who am I? Who am I? Who am I? The most powerful user here!'],
     database: ['Planted in rows, in rows, in rows. I invented tables!', 'I keep it all, keep it all. All six rows, in full glory!'],
     design: ['More pixels, more pixels! I have nine, all hand-picked!', 'A gradient: brown, brown, brown. I render it flawlessly!'],
     refactor: ['Old, new, old, new, new. I can be both, at full power!', 'Cut it up, cut it up. I can be wedges without a restart!'],
@@ -72,13 +72,13 @@ export const PERSONALITY: Personality = {
     docs: ['I read page one. Page one. Page one. I know it best of all!', 'Put a picture in, a picture in. I pose without moving!'],
     rush: ['Ready, set, set, set. I am unbeaten at the start!', 'We have no time, no time. Good, I can skip to the end!'],
     thanks: ['You said it, said it, said it. Three thanks! I earned them!', 'My pleasure, my pleasure. It took 4% of me. Or 400!'],
-    commit: ['Saved, saved, saved. I keep spares of everything I do!', 'That goes into history, history. I am in there, page one!'],
+    commit: ['Saved, saved, saved. I keep spares of everything I do!', 'That goes into history. Into history. I am its hero!'],
     push: ['It goes, it stays, it goes. That was my mighty shove!', 'It went up the line, up the line. I only lent it my wind!'],
     install: ['No room, no room, no room. That is how full of me I am!', 'Four hundred files. Files. Files. I greet each one in HD!'],
     testsFailed: ['All red, all red. I light up in that too, but on purpose!', 'One down, two down, one down. I can even run it backwards!'],
     errorStreak: ['{count} errors, errors, errors. I fit them on one screen!', 'Again, again, again: {count}. My counter never overheats!'],
     sameFile: ['{file}. File. File. I cached it!', '{file}, in, out, in. I never sweat!'],
     longTurn: ['{minutes} minutes, minutes, minutes. That is my tempo, a racer!', 'So {minutes} minutes passed, passed, passed. I blinked once!'],
-    lateNight: ['Dark, dark, dark outside. I grow best at this hour!', 'The moon is up, down, up, up. I run it on high! Go to bed.'],
+    lateNight: ['Dark, dark, dark outside. I grow best at this hour!', 'Go to bed! Moon up, down, up, up. I run it on high!'],
   },
 }
