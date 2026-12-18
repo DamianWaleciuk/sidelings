@@ -491,3 +491,20 @@ test('a pet is told its own earlier lines, and none of the one before it', async
   expect([asked[0]?.includes(own), asked[1]?.includes(own), asked[1]?.includes(greeting)]).toEqual([true, false, true])
   await ui.unmount()
 })
+
+test('in the desktop app its own words about a prompt are shown, with time enough to think of them', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on, { ...FED, settings: { pet: 'beaver' }, pets: { beaver: 1 } })
+  const limits: unknown[] = []
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('model.complete', (_, e) => {
+    limits.push(e.timeoutMs)
+    return answer('What a dam!')
+  })
+  const ui = await $.ui.mount({ ...CELL, surface: 'desktop' })
+  await $.prompt.submit(typed('fix the login'))
+  await clock.advance(BREATH_MS)
+  expect((await ui.findAll({ type: 'Text', in: 'bubble' })).map(({ text }) => text).join(' ')).toBe('What a dam!')
+  expect(limits).toEqual([20_000])
+  await ui.unmount()
+})

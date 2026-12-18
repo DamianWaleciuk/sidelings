@@ -5,8 +5,8 @@ import { buildQuestion, readReply } from './question'
 import type { Question } from './question'
 
 const MODEL = 'haiku'
-/** A later remark would be about something already gone. */
-const TIMEOUT_MS = 8_000
+/** A later remark would be about something already gone. Haiku at times thinks for more than 8 s, and a request cut short is paid for with nothing said. */
+const TIMEOUT_MS = 20_000
 /** Room for three lines, of which the best is said, in the languages that take the most. */
 const MAX_TOKENS = 250
 
