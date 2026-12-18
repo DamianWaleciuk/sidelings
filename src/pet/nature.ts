@@ -113,10 +113,8 @@ export function barOf(percent: number, cells: number, [full, empty]: readonly [s
   return { done: full.repeat(done), left: empty.repeat(cells - done) }
 }
 
-/** The most stars a creature can have. */
-export const MOST_STARS = 5
-
-export const starsOf = ({ rarity }: Pick<Creature, 'rarity'>): string => '★'.repeat(rarity) + '☆'.repeat(MOST_STARS - rarity)
+/** Its stars in signs: those it has, and nothing for those it has not. */
+export const starsOf = ({ rarity }: Pick<Creature, 'rarity'>): string => '★'.repeat(rarity)
 
 /** What it cares for, each with a name. */
 export function tastesOf({ nature, about, menu }: Pick<Creature, 'nature' | 'about' | 'menu'>, { language, facts, topics }: Wording): Array<readonly [name: string, value: string]> {

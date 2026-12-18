@@ -2,11 +2,11 @@ import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import dragon from '../src/creatures/catalog/dragon'
-import { MOST_STARS, statsOf } from '../src/pet/nature'
+import { statsOf } from '../src/pet/nature'
 import { drawStillPicture } from '../src/ui/panel/card-art'
 import { drawPetsPane } from '../src/ui/panes/pets'
 import { STAR } from '../src/ui/styles/terminal'
-import { COLOURS } from '../src/ui/styles/theme'
+import { TIERS } from '../src/ui/styles/theme'
 import { drawStill } from '../src/ui/terminal/card-art'
 import { wordsIn } from '../src/words'
 import type { Creature } from '../src/creatures/model/creature'
@@ -150,13 +150,15 @@ test('a tile has the large stars and the stats of the card, and its button in th
   const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
   const tile = await ui.find({ key: 'tile-dragon' })
   expect(tile?.text).toContain('Dragon')
-  expect(tile?.text.split(STAR[0])).toHaveLength(MOST_STARS + 1)
+  expect(tile?.text.split(STAR[0])).toHaveLength(dragon.rarity + 1)
   for (const { name, percent } of statsOf(dragon.nature, wordsIn('en'))) {
     expect(tile?.text).toContain(name)
     expect(tile?.text).toContain(`${percent}%`)
   }
-  const gold = (await ui.findAll({ type: 'Text', text: STAR[0] })).filter(({ props }) => props.color === COLOURS.star)
-  expect(gold).toHaveLength(Object.values(CREATURES).reduce((sum, { rarity }) => sum + rarity, 0))
+  // Only those it has, each in the colour of so many.
+  const colours = (await ui.findAll({ type: 'Text', text: STAR[0] })).map(({ props }) => props.color)
+  const wanted = Object.values(CREATURES).flatMap(({ rarity }) => Array.from({ length: rarity }, () => TIERS[rarity]))
+  expect(colours.sort()).toEqual(wanted.sort())
   const rows = (await ui.findAll({ type: 'Box' })).filter(({ text, props }) => /^(✓ chosen|choose)$/.test(text.trim()) && props.justifyContent === 'center')
   expect(rows).toHaveLength(Object.keys(CREATURES).length)
   await ui.unmount()

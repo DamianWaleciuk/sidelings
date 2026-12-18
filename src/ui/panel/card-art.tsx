@@ -3,31 +3,29 @@ import type { Elements, RenderElement } from 'claude-code'
 import type { Act } from '../../../types'
 import { playOf } from '../../creatures/model/play'
 import { CELL_HEIGHT } from '../../creatures/model/paint'
-import type { Creature } from '../../creatures/model/creature'
-import { MOST_STARS, starsOf } from '../../pet/nature'
+import type { Creature, Rarity } from '../../creatures/model/creature'
+import { starsOf } from '../../pet/nature'
 import { columnsOf, wrap } from '../../text-width'
 import type { CardArt, Details } from '../panes/card'
 import { CARD_ART, COLUMN, LINE, LIST_DOT, STILL_MS, cardArtStyles, cardMarks } from '../styles/panel'
 import type { Spacing } from '../styles/panes'
+import { TIERS } from '../styles/theme'
 import { escape } from './bubble'
 import { playing, toSvg } from './svg'
 
 const { star: STAR, words: WORDS, nameWidth: NAME_WIDTH, percentWidth: PERCENT_WIDTH, barHeight: BAR_HEIGHT } = CARD_ART
-const STARS_WIDTH = MOST_STARS * STAR.size + (MOST_STARS - 1) * STAR.gap
+const starsWidth = (rarity: Rarity) => rarity * STAR.size + (rarity - 1) * STAR.gap
 
-/** Five stars in a row, larger than the letters would be: gold for those it has, grey for the rest. */
-export function drawStars(rarity: number): string {
+/** Its stars in a row, larger than the letters would be, in the colour of so many. */
+export function drawStars(rarity: Rarity): string {
   const { size, gap, points: corners, notch } = STAR
   const points = Array.from({ length: 2 * corners }, (_, index) => {
     const radius = index % 2 === 0 ? size / 2 : size / notch
     const angle = (index * Math.PI) / corners - Math.PI / 2
     return `${(size / 2 + radius * Math.cos(angle)).toFixed(1)},${(size / 2 + radius * Math.sin(angle)).toFixed(1)}`
   }).join(' ')
-  const stars = Array.from({ length: MOST_STARS }, (_, index) => {
-    const fill = index < rarity ? cardMarks.star : cardMarks.missingStar
-    return `<polygon points="${points}" transform="translate(${index * (size + gap)})" ${fill}/>`
-  })
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${STARS_WIDTH} ${size}">${stars.join('')}</svg>`
+  const stars = Array.from({ length: rarity }, (_, index) => `<polygon points="${points}" transform="translate(${index * (size + gap)})"/>`)
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${starsWidth(rarity)} ${size}" fill="${TIERS[rarity]}">${stars.join('')}</svg>`
 }
 
 /** Breaks a text into lines of about this many pixels. */
@@ -88,7 +86,7 @@ export function drawStats(stats: Details['stats'], colour: string, columns: numb
 /** The stars of a creature as a picture. */
 export const drawStarsPicture =
   ({ Svg }: Pick<Elements['vscode'], 'Svg'>) =>
-  (creature: Pick<Creature, 'rarity'>): RenderElement => <Svg source={drawStars(creature.rarity)} alt={starsOf(creature)} width={STARS_WIDTH} height={STAR.size} />
+  (creature: Pick<Creature, 'rarity'>): RenderElement => <Svg source={drawStars(creature.rarity)} alt={starsOf(creature)} width={starsWidth(creature.rarity)} height={STAR.size} />
 
 /** The stats as a picture, and as a text for who cannot see it. */
 export const drawStatsPicture =

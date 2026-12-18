@@ -4,24 +4,24 @@ import type { Act } from '../../../types'
 import { playOf } from '../../creatures/model/play'
 import { CELL_HEIGHT } from '../../creatures/model/paint'
 import type { Creature } from '../../creatures/model/creature'
-import { MOST_STARS, barOf } from '../../pet/nature'
+import { barOf } from '../../pet/nature'
 import { columnsOf } from '../../text-width'
 import { drawGrid, drawScaled, scaleIn } from '../grid'
 import type { CardArt } from '../panes/card'
 import { BAR, CARD_ART, STAR, cardArtStyles } from '../styles/terminal'
-import { COLOURS, LOOKS } from '../styles/theme'
+import { COLOURS, LOOKS, TIERS } from '../styles/theme'
 import type { PetProps } from './Pet'
 import { sizeOf } from './standing-pet'
 
-/** Five stars in a row, larger than a letter: gold for those it has, grey for the rest. */
+/** Its stars in a row, larger than a letter, in the colour of so many. */
 export const drawStars =
   ({ Box, Text }: Pick<Elements['terminal'], 'Box' | 'Text'>) =>
   ({ rarity }: Pick<Creature, 'rarity'>): RenderElement => (
     <Box {...cardArtStyles.stars}>
-      {Array.from({ length: MOST_STARS }, (_, index) => (
+      {Array.from({ length: rarity }, (_, index) => (
         <Box key={`star-${index}`} {...cardArtStyles.star}>
           {STAR.map(line => (
-            <Text color={index < rarity ? COLOURS.star : COLOURS.missing}>{line}</Text>
+            <Text color={TIERS[rarity]}>{line}</Text>
           ))}
         </Box>
       ))}

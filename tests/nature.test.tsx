@@ -73,7 +73,7 @@ test('each of its tastes comes up in its turn, and now and then none', () => {
   expect([0, 0.2, 0.4, 0.6, 0.8].map(random => /Your hobby|Your favourite food/.test(tasteOf(rabbit, random, true)))).toEqual([true, true, true, false, false])
   expect([moodAbout(rabbit.nature, 'longTurn'), moodAbout(rabbit.nature, 'rush'), moodAbout(rabbit.nature, 'docs'), moodAbout(rabbit.nature, undefined)]).toEqual(['happy', 'grumpy', undefined, undefined])
   expect(tellNature(rabbit, wordsIn('en')).every(line => line.length <= 66)).toBe(true)
-  expect(tellNature({ ...rabbit, rarity: 4 }, wordsIn('en'))[0]).toBe('Rarity        ★★★★☆')
+  expect(tellNature({ ...rabbit, rarity: 4 }, wordsIn('en'))[0]).toBe('Rarity        ★★★★')
   expect(barOf(25, 10, ['#', '-'])).toEqual({ done: '###', left: '-------' })
   expect([0, 100].map(level => barOf(level, 10, ['#', '-']).done.length)).toEqual([0, 10])
 })

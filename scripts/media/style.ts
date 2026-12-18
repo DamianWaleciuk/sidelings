@@ -58,7 +58,7 @@ img,svg{display:block;flex-shrink:0}
 
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;padding:16px 12px;background:${BACKGROUND};font:13px/18px 'Segoe UI',system-ui,sans-serif}
 .gallery figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:134px}
-.gallery b{margin-top:6px;font-weight:600}.gallery span{color:#ffd75e;letter-spacing:1px;font-size:11px}
+.gallery b{margin-top:6px;font-weight:600}.gallery span{letter-spacing:1px;margin-right:-1px;font-size:11px}
 .gallery .riddle b{color:#5a5a68}
 .icon{width:512px;height:512px;display:flex;align-items:center;justify-content:center;background:${BACKGROUND}}
 .icon .face{width:420px}

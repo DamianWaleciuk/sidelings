@@ -14,9 +14,10 @@ import { PNG } from 'pngjs'
 import { BURST_HEIGHT } from '../src/click-rules'
 import { stepAtTime } from '../src/creatures/model/animation'
 import { DISH_SIZE, EMPTY } from '../src/creatures/model/creature'
-import type { Animation, Creature, Grid, Palette } from '../src/creatures/model/creature'
+import type { Animation, Creature, Grid, Palette, Rarity } from '../src/creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH, DOT_BITS, BRAILLE_BASE, paint } from '../src/creatures/model/paint'
 import { CREATURES } from '../src/creatures/catalog'
+import { TIERS } from '../src/ui/styles/theme'
 import { BACKGROUND, GAP, GIF, PAGE, POSES, TEXT } from './preview-style'
 
 const LENGTH_MS = 9_000
@@ -158,10 +159,10 @@ function preview(id: string, creature: Creature): string[] {
 }
 
 /** A page with the GIF of every creature and the names of what it does. */
-function drawPage(creatures: readonly { id: string; rarity: number; names: readonly string[] }[]): string {
+function drawPage(creatures: readonly { id: string; rarity: Rarity; names: readonly string[] }[]): string {
   const figures = creatures.map(({ id, rarity, names }) => {
     const cells = names.map(name => `<span>${name}</span>`).join('')
-    return `<figure><h2>${id} ${'★'.repeat(rarity)}</h2><img src="${id}.gif" alt="${id}"><figcaption>${cells}</figcaption><img src="${id}-burst.gif" alt="burst of ${id}"><img src="${id}-food.png" alt="food of ${id}"></figure>`
+    return `<figure><h2>${id} <span style="color:${TIERS[rarity]}">${'★'.repeat(rarity)}</span></h2><img src="${id}.gif" alt="${id}"><figcaption>${cells}</figcaption><img src="${id}-burst.gif" alt="burst of ${id}"><img src="${id}-food.png" alt="food of ${id}"></figure>`
   })
   return `<!doctype html><meta charset="utf-8"><title>Sidelings</title><style>${PAGE}</style>${figures.join('')}`
 }

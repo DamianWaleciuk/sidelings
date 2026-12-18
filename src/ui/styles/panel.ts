@@ -102,8 +102,6 @@ export const CARD_ART = {
 
 /** Attributes of what is drawn on the card. What is missing is a grey that reads on light and dark. */
 export const cardMarks = {
-  star: `fill="${COLOURS.star}"`,
-  missingStar: `fill="${COLOURS.grey}" fill-opacity=".3"`,
   missingBar: `fill="${COLOURS.grey}" fill-opacity=".25"`,
   factName: 'opacity=".7"',
   percent: 'text-anchor="end" font-weight="bold"',

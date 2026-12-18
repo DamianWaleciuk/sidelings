@@ -11,6 +11,7 @@ import { OPENING_MS } from '../../src/creatures/model/hatch-timeline'
 import { CELL_HEIGHT, CELL_WIDTH } from '../../src/creatures/model/paint'
 import type { Bowl } from '../../src/food/bowl'
 import { createClicks } from '../../src/pet/clicks'
+import { starsOf } from '../../src/pet/nature'
 import { restingEggAt, sceneAt } from '../../src/ui/hatch/scene'
 import { drawPetBand } from '../../src/ui/panel/band'
 import { createStroll } from '../../src/ui/panel/stroll'
@@ -18,6 +19,7 @@ import { drawCard, spacingIn } from '../../src/ui/panes/card'
 import { drawFeedPane } from '../../src/ui/panes/feed'
 import { PANE_ROWS } from '../../src/ui/styles/panes'
 import { FLOAT_COLUMNS, ROWS } from '../../src/ui/styles/terminal'
+import { TIERS } from '../../src/ui/styles/theme'
 import { drawOnFloor, marginIn } from '../../src/ui/terminal/beside-prompt'
 import { drawCardArt } from '../../src/ui/terminal/card-art'
 import { drawOverPane } from '../../src/ui/terminal/over-pane'
@@ -405,7 +407,7 @@ const UNKNOWN = [
 /** A few creatures with their big scenes, and the rest as a riddle. */
 const creatures = (): Scene => {
   const stage = new Stage('terminal')
-  const figure = (drawing: string, name: string, stars: string, look = '') => `<figure class="${look}"><div class="terminal">${drawing}</div><b>${name}</b><span>${stars}</span></figure>`
+  const figure = (drawing: string, name: string, stars: string, look = '', colour = '') => `<figure class="${look}"><div class="terminal">${drawing}</div><b>${name}</b><span style="color:${colour}">${stars}</span></figure>`
   // Read once: the frames of only one creature are kept, so reading them in `draw` would build all of them each time.
   const pets = KNOWN.map(id => {
     const pet = creature(id)
@@ -421,7 +423,7 @@ const creatures = (): Scene => {
         const into = ms - GALLERY.restMs - index * GALLERY.stagger
         const isOn = into >= 0 && into < lengthOf(special)
         const { grid } = isOn ? stepAtTime(special, into) : rest
-        return figure(stage.draw(drawGrid(terminalElements, grid, pet.palette)), petName(pet, words.language), '★'.repeat(pet.rarity))
+        return figure(stage.draw(drawGrid(terminalElements, grid, pet.palette)), petName(pet, words.language), starsOf(pet), '', TIERS[pet.rarity])
       })
       return `<div class="gallery">${figures.join('')}${riddles}</div>`
     },

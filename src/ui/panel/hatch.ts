@@ -1,10 +1,9 @@
 import type { Creature, Grid, Palette } from '../../creatures/model/creature'
 import { eggGrid, noise } from '../../creatures/model/egg'
 import { HATCH_MS, HOLD_MS, OPENING_MS, SPIN, TELL_MS } from '../../creatures/model/hatch-timeline'
-import { MOST_STARS } from '../../pet/nature'
 import {
   ASIDE_MS, BLINK_MS, CONFETTI_MS, FALL, FLASH_MS, NAME_MS, RARE, RAYS, RAYS_FROM_MS, ROCKING, SCRAPS_FROM, SKETCH,
-  STAR, STAR_HOP, STAR_PITCH, STAR_ROOM, cracksAt, fadingAt, lightAt, rayDensity, raysAt, rockAt, scrapsOf, shakeAt,
+  STAR, STAR_HOP, STAR_PITCH, STAR_ROOM, cracksAt, fadingAt, lightAt, rayDensity, raysAt, rockAt, scrapsOf, shakeAt, starsAside,
 } from '../hatch/motion'
 import { SHADOW_KEY, shadowIndex, shadowOf } from '../hatch/shadow'
 import { HATCH_PICTURE } from '../styles/panel'
@@ -86,11 +85,9 @@ const caption = (words: string, colour: string, id?: string) =>
 
 /** Its stars in a row over the pet. The last one has the id `hop`. */
 function starsOver({ rarity, height }: Creature): string {
-  const [left, top] = [MIDDLE_X - Math.floor((MOST_STARS * STAR_PITCH) / 2), Math.max(0, FLOOR - height * SCALE - STAR_ROOM)]
-  return Array.from({ length: MOST_STARS }, (_, star) => {
-    const drawn = pathsOf(STAR, { X: star < rarity ? COLOURS.star : COLOURS.missing })
-    return `<g transform="translate(${left + star * STAR_PITCH} ${top})"><g${star === rarity - 1 ? ' class="hop"' : ''}>${drawn}</g></g>`
-  }).join('')
+  const [left, top] = [MIDDLE_X - starsAside(rarity), Math.max(0, FLOOR - height * SCALE - STAR_ROOM)]
+  const drawn = pathsOf(STAR, { X: TIERS[rarity] })
+  return Array.from({ length: rarity }, (_, star) => `<g transform="translate(${left + star * STAR_PITCH} ${top})"><g${star === rarity - 1 ? ' class="hop"' : ''}>${drawn}</g></g>`).join('')
 }
 
 /** With reduced motion what plays goes, and the `end` is all there is. */

@@ -13,6 +13,7 @@ import { drawFacts, portraitColumns } from '../src/ui/panel/card-art'
 import { scaleIn } from '../src/ui/grid'
 import { spacingIn } from '../src/ui/panes/card'
 import { CARD, PANE_ROWS } from '../src/ui/styles/panes'
+import { TIERS } from '../src/ui/styles/theme'
 import { test } from './kit'
 
 const PANE = {
@@ -38,14 +39,15 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
       const pictures = await ui.findAll({ type: 'Svg' })
       expect(pictures).toHaveLength(4)
       for (const text of texts.slice(1)) expect(`${pictures[2]?.props.alt}\n${pictures[3]?.props.alt}`).toContain(text)
-      expect(pictures[0]?.props.alt).toBe('★☆☆☆☆')
-      expect(String(pictures[0]?.props.source).split('#ffd75e')).toHaveLength(1 + rabbit.rarity)
+      expect(pictures[0]?.props.alt).toBe('★')
+      expect(String(pictures[0]?.props.source).match(/<polygon/g)).toHaveLength(rabbit.rarity)
+      expect(pictures[0]?.props.source).toContain(TIERS[rabbit.rarity])
     } else {
       for (const text of texts) expect(await ui.find({ type: 'Text', text })).toBeDefined()
     }
-    if (surface === 'desktop') expect((await ui.findAll({ type: 'Svg' })).map(({ props }) => props.alt).slice(0, 2)).toEqual(['★☆☆☆☆', 'rabbit'])
+    if (surface === 'desktop') expect((await ui.findAll({ type: 'Svg' })).map(({ props }) => props.alt).slice(0, 2)).toEqual(['★', 'rabbit'])
     if (surface === 'terminal' || surface === 'mobile') {
-      const lit = (await ui.findAll({ type: 'Text' })).filter(({ props }) => props.color === '#ffd75e')
+      const lit = (await ui.findAll({ type: 'Text' })).filter(({ props }) => props.color === TIERS[rabbit.rarity])
       // Two lines for each star it has.
       expect(lit).toHaveLength(2 * rabbit.rarity)
     }

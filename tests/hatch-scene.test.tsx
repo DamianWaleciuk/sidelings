@@ -7,6 +7,7 @@ import { HATCH_MS, SPIN } from '../src/creatures/model/hatch-timeline'
 import { CELL_HEIGHT, paint } from '../src/creatures/model/paint'
 import { floorOf, sceneAt } from '../src/ui/hatch/scene'
 import { shadowIndex, shadowOf } from '../src/ui/hatch/shadow'
+import { STAR } from '../src/ui/hatch/motion'
 import { HATCH_SIZE } from '../src/ui/styles/terminal'
 import { TIERS } from '../src/ui/styles/theme'
 import { petName, wordsIn } from '../src/words'
@@ -84,6 +85,15 @@ test('the one that hatches keeps its own colours, and the rarer has more to cele
   for (const creature of ALL) expect([creature.id, dots(creature, 5_000, creature.palette.O) > 0]).toEqual([creature.id, true])
   // The rays stay round the rare ones alone.
   expect([1, 2, 3, 4, 5].map(stars => dots(ofStars(stars), 10_000, TIERS[ofStars(stars).rarity]) > 200)).toEqual([false, false, false, true, true])
+})
+
+test('over it are only the stars it has, in the colour of so many', () => {
+  const dotsOfStar = STAR.join('').replaceAll('.', '').length
+  for (const stars of [1, 2, 3, 4, 5]) {
+    const creature = ofStars(stars)
+    const { grid, palette } = at(HATCH_MS + 10_000, creature)
+    expect([grid.join('').replace(/[^x]/g, '').length, palette.x]).toEqual([stars * dotsOfStar, TIERS[creature.rarity]])
+  }
 })
 
 test('every size is whole, however small', () => {

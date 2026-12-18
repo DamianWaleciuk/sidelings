@@ -2,10 +2,9 @@ import type { BoxProps, TextProps } from 'claude-code'
 
 /** The colours that are not a creature's own. */
 export const COLOURS = {
-  star: '#ffd75e',
   /** Reads on light and dark, for pictures: an image knows nothing of the theme around it. */
   grey: '#8e8e99',
-  /** What is missing, of stars and of a stat, in characters. A colour of its own: dimmed text is hardly seen in some terminals. */
+  /** What is missing of a stat, in characters. A colour of its own: dimmed text is hardly seen in some terminals. */
   missing: '#3f3f49',
   /** The terminal's own name for the colour of the prompt's lines. */
   floor: 'promptBorder',
@@ -19,7 +18,7 @@ export const EGG = { S: '#efe3c8', D: '#b99a6b', L: '#f4f0e2' } as const
 
 /** As an egg opens: the rays round the shadows, and the shadows. */
 export const HATCH = { rays: '#6c6c7c', shadow: '#8a8a9a' } as const
-/** What tells how rare a creature is as it hatches, by its stars. */
+/** What tells how rare a creature is, by how many stars it has: their colour everywhere, and that of the light as it hatches. The README has the same. */
 export const TIERS = { 1: '#c3cbd8', 2: '#35c98e', 3: '#5aa9ff', 4: '#b07cff', 5: '#ffd257' } as const
 /** The scraps that fly as a creature hatches. */
 export const CONFETTI = ['#ff6b81', '#ffd257', '#35c98e', '#5aa9ff', '#b07cff'] as const

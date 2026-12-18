@@ -72,5 +72,7 @@ export const STAR = ['...X...', '...X...', 'XXXXXXX', '.XXXXX.', '..XXX..', '.XX
 /** From one star to the next, in dots, and from their top to the pet. */
 export const STAR_PITCH = 11
 export const STAR_ROOM = 16
+/** How far left of the middle a row of so many stars begins, in dots. */
+export const starsAside = (count: number): number => Math.floor(((count - 1) * STAR_PITCH + STAR[0].length) / 2)
 /** The last shadow blinks at this pace. */
 export const BLINK_MS = 80

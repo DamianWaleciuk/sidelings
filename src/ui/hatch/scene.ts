@@ -5,15 +5,14 @@ import type { Creature, Grid, Palette } from '../../creatures/model/creature'
 import { eggGrid, noise } from '../../creatures/model/egg'
 import { OPENING_MS, SPIN, TELL_MS, hatchAt } from '../../creatures/model/hatch-timeline'
 import { CELL_HEIGHT, CELL_WIDTH } from '../../creatures/model/paint'
-import { MOST_STARS } from '../../pet/nature'
-import { COLOURS, CONFETTI, EGG, HATCH, TIERS } from '../styles/theme'
-import { ASIDE_MS, BLINK_MS, CONFETTI_MS, FALL, FLASH_MS, NAME_MS, RARE, RAYS, SCRAPS_FROM, SKETCH, STAR, STAR_HOP, STAR_PITCH, STAR_ROOM, cracksAt, fadingAt, lightAt, rayDensity, raysAt, rockAt, scrapsOf, shakeAt } from './motion'
+import { CONFETTI, EGG, HATCH, TIERS } from '../styles/theme'
+import { ASIDE_MS, BLINK_MS, CONFETTI_MS, FALL, FLASH_MS, NAME_MS, RARE, RAYS, SCRAPS_FROM, SKETCH, STAR, STAR_HOP, STAR_PITCH, STAR_ROOM, cracksAt, fadingAt, lightAt, rayDensity, raysAt, rockAt, scrapsOf, shakeAt, starsAside } from './motion'
 import { shadowIndex, shadowOf } from './shadow'
 
 // The opening of an egg as dots, for any size of screen.
 
 /** The keys of what is no creature's, whose own are capitals. */
-const KEYS = { rays: 'r', light: 'l', shadow: 's', tier: 't', star: 'x', missing: 'm', confetti: ['a', 'b', 'c', 'd', 'e'] } as const
+const KEYS = { rays: 'r', light: 'l', shadow: 's', tier: 't', star: 'x', confetti: ['a', 'b', 'c', 'd', 'e'] } as const
 
 export type Scene = {
   creature: Creature
@@ -98,10 +97,10 @@ function createCanvas({ width, height, scale }: Pick<Scene, 'width' | 'height' |
     /** In a row over a pet so high; the last of them has just hopped as high as `pop`, from 1 to 0. */
     stars(count: number, petHeight: number, pop: number) {
       const top = Math.max(0, floor - petHeight * scale - STAR_ROOM)
-      const left = middleX - Math.floor((MOST_STARS * STAR_PITCH) / 2)
-      for (let star = 0; star < MOST_STARS; star += 1) {
+      const left = middleX - starsAside(count)
+      for (let star = 0; star < count; star += 1) {
         const hop = star === count - 1 ? Math.round(pop * STAR_HOP.dots) : 0
-        STAR.forEach((row, y) => [...row].forEach((dot, x) => dot === 'X' && set(left + star * STAR_PITCH + x, top + y - hop, star < count ? KEYS.star : KEYS.missing)))
+        STAR.forEach((row, y) => [...row].forEach((dot, x) => dot === 'X' && set(left + star * STAR_PITCH + x, top + y - hop, KEYS.star)))
       }
     },
   }
@@ -144,7 +143,7 @@ export function sceneAt(ms: number, { creature, shadows, target, turn, ...size }
   if (moment.part === 'shown') {
     drawShown(canvas, moment.ms, creature, turn)
     const scraps = Object.fromEntries(KEYS.confetti.map((key, index) => [key, CONFETTI[index]!]))
-    return { grid: canvas.toGrid(), palette: { ...creature.palette, ...scraps, [KEYS.rays]: tier, [KEYS.star]: COLOURS.star, [KEYS.missing]: COLOURS.missing } }
+    return { grid: canvas.toGrid(), palette: { ...creature.palette, ...scraps, [KEYS.rays]: tier, [KEYS.star]: tier } }
   }
   const { spin = 0 } = moment
   const isTold = moment.part === 'holding' && moment.ms > TELL_MS

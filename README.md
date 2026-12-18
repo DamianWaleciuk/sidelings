@@ -171,11 +171,11 @@ Your first two eggs wait in `/sidelings pets`. Open one, and whoever hatches mov
 The more stars, the rarer. The chance of each in an egg:
 
 | Stars | Rarity | Chance |
-| --- | --- | ---: |
-| ![1 star](https://img.shields.io/badge/★☆☆☆☆-c3cbd8) | common | 55% |
-| ![2 stars](https://img.shields.io/badge/★★☆☆☆-35c98e) | uncommon | 27% |
-| ![3 stars](https://img.shields.io/badge/★★★☆☆-5aa9ff) | rare | 12% |
-| ![4 stars](https://img.shields.io/badge/★★★★☆-b07cff) | epic | 5% |
+| :---: | --- | ---: |
+| ![1 star](https://img.shields.io/badge/★-c3cbd8) | common | 55% |
+| ![2 stars](https://img.shields.io/badge/★★-35c98e) | uncommon | 27% |
+| ![3 stars](https://img.shields.io/badge/★★★-5aa9ff) | rare | 12% |
+| ![4 stars](https://img.shields.io/badge/★★★★-b07cff) | epic | 5% |
 | ![5 stars](https://img.shields.io/badge/★★★★★-ffd257) | legendary | 1% |
 
 Your level and EXP are on `/sidelings profile`. None of this costs tokens, and the settings can start it all over.
