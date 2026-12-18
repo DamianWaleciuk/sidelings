@@ -28,7 +28,7 @@ export const PERSONALITY: Personality = {
   ],
   hungry: [
     'Stomach returns null. I set that. Regrets. /sidelings feed.',
-    'Ate a boot. Left one. Balance is a setting. /sidelings feed.',
+    'Ate the doorbell. Now I ring. Kept that. /sidelings feed.',
     'Food bar removed from view. Still at zero. /sidelings feed.',
   ],
   sleep: [
@@ -79,6 +79,6 @@ export const PERSONALITY: Personality = {
     errorStreak: ['{count} in a row! I was aiming for a round number.', 'Combo {count}. I added the combo. No prize, as intended.'],
     sameFile: ['{file}, visit {count}. I looped the corridor.', '{file} respawns. I set the timer.'],
     longTurn: ['{minutes} minutes. I stretched the last one. Like dough.', '{minutes} minutes: I set the spinner to scenic route.'],
-    lateNight: ['Sunrise postponed. I tripped over the cable. Deliberately.', 'Midnight has no floor. I took it out, for the view.'],
+    lateNight: ['Sunrise postponed. I tripped over the cable. Deliberately.', 'Dark mode now covers the whole street. I was thorough.'],
   },
 }

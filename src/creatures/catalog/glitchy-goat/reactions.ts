@@ -6,8 +6,8 @@ import type { Reactions } from '../../model/reactions'
 const BROKEN: HalfRows = {
   0: '............',
   1: '............',
-  2: '......HH....',
-  3: '.....HHHH...',
+  2: '............',
+  3: '.......H.H..',
   4: '.......HHH..',
   5: '.......HHOOO',
   6: '.....O......',
@@ -23,9 +23,9 @@ const BROKEN: HalfRows = {
 }
 /** On this one the horn is on the wrong way round. */
 const TURNED: HalfRows = {
-  0: '........HHHH',
-  1: '....HH.HHHHH',
-  2: '....HHHHH...',
+  0: '.....HHHHH..',
+  1: '....HHH..HH.',
+  2: '....HHH.....',
   3: '.....HHHH...',
   4: '......HHHH..',
   11: '.....O....NN',
@@ -68,8 +68,8 @@ export const REACTIONS: Reactions = {
   palette: { S: '#aab3c2', C: '#3fe0e8' },
   burst: {
     palette: { Y: '#fff07a', M: '#ff4fd8', C: '#3fe0e8', G: '#7be04e', H: '#e8873c' },
-    // A horn and a triangle of the mesh it is made of.
-    bits: [['.HHH.', 'HH.HH', 'H..HH', '..HH.', '.HH..'], ['..M..', '.M.M.', '.M.M.', 'M...M', 'MMMMM']],
+    // Its horns and a triangle of the mesh it is made of.
+    bits: [['H....H', 'HH..HH', 'HHHHHH', '.HHHH.'], ['..M..', '.M.M.', '.M.M.', 'M...M', 'MMMMM']],
     way: 'rain',
   },
   hurt: { left: BROKEN, right: TURNED },
