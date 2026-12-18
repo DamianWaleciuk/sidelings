@@ -59,75 +59,29 @@ Put the folder in `~/.claude/settings.json`:
 
 ## ✨ Features
 
-**Reacts to your work**<br>
-It works while Claude works, takes errors to heart, gets bored when nothing happens and naps after a while.
-
----
-
-**Notices what happens**<br>
-Prompts, failing tests, commits, late nights, and the file you have edited for the fifth time.
-
----
-
-**Has a character**<br>
-Every creature has its own stats, tastes, hobby, food, way of speaking and one big scene. Some adore you, some roast you.
-
----
-
-**Hatches from eggs**<br>
-24 creatures, one to an egg. You begin with two eggs, and every level brings another. Who is in it is a surprise, from one star to five.
-
----
-
-**Runs where you do**<br>
-Beside the prompt in the terminal and the desktop app, strolling above it in VS Code.
-
----
-
-**Speaks seven languages**<br>
-English, Polish, German, Spanish, French, Japanese and Brazilian Portuguese.
-
----
-
-**Keeps to its budget**<br>
-It spends only the tokens you put in its bowl. When the bowl is empty, it uses none.
+| Feature | What it means |
+| --- | --- |
+| **Reacts to your work** | It works while Claude works, takes errors to heart, gets bored when nothing happens and naps after a while. |
+| **Notices what happens** | Prompts, failing tests, commits, late nights, and the file you have edited for the fifth time. |
+| **Has a character** | Every creature has its own stats, tastes, hobby, food, way of speaking and one big scene. Some adore you, some roast you. |
+| **Hatches from eggs** | 24 creatures, one to an egg. You begin with two eggs, and every level brings another. Who is in it is a surprise, from one star to five. |
+| **Runs where you do** | Beside the prompt in the terminal and the desktop app, strolling above it in VS Code. |
+| **Speaks seven languages** | English, Polish, German, Spanish, French, Japanese and Brazilian Portuguese. |
+| **Keeps to its budget** | It spends only the tokens you put in its bowl. When the bowl is empty, it uses none. |
 
 ## 🔄 How it works
 
 There is nothing to set up and nothing to look after. You work as always, and the pet follows along:
 
-💬 **You send a prompt**<br>
-The pet may comment on what you are up to.
-
----
-
-🔨 **Claude works**<br>
-The pet works too.
-
----
-
-💥 **A command fails**<br>
-The pet is sad, panics or enjoys it, depending on who it is.
-
----
-
-🎉 **A turn ends**<br>
-The pet is glad, and after a minute or more of work plays its big scene.
-
----
-
-💤 **Nothing happens**<br>
-The pet idles, is bored after a minute and naps two minutes later.
-
----
-
-💛 **You click it**<br>
-The pet is glad, in a burst of confetti, and now and then says something.
-
----
-
-🪦 **You click it far too fast**<br>
-The pet gets hurt, then lies in a grave of its own, from which it rises by itself.
+| When | What the pet does |
+| --- | --- |
+| 💬 **You send a prompt** | The pet may comment on what you are up to. |
+| 🔨 **Claude works** | The pet works too. |
+| 💥 **A command fails** | The pet is sad, panics or enjoys it, depending on who it is. |
+| 🎉 **A turn ends** | The pet is glad, and after a minute or more of work plays its big scene. |
+| 💤 **Nothing happens** | The pet idles, is bored after a minute and naps two minutes later. |
+| 💛 **You click it** | The pet is glad, in a burst of confetti, and now and then says something. |
+| 🪦 **You click it far too fast** | The pet gets hurt, then lies in a grave of its own, from which it rises by itself. |
 
 <div align="center">
 <img src="media/clicks.gif" width="850" alt="A mouse pointer clicking a grumpy cat beside the terminal prompt: it is glad and little fish fly, too many fast clicks hurt it, it lies in a cardboard box with a cross, and then it climbs out and complains">
@@ -173,23 +127,13 @@ Your first two eggs wait in `/sidelings pets`. Open one, and whoever hatches mov
 
 The more stars, the rarer. The chance of each in an egg:
 
-![1 star](https://img.shields.io/badge/★☆☆☆☆-c3cbd8) &nbsp; **common** · 55%
-
----
-
-![2 stars](https://img.shields.io/badge/★★☆☆☆-35c98e) &nbsp; **uncommon** · 27%
-
----
-
-![3 stars](https://img.shields.io/badge/★★★☆☆-5aa9ff) &nbsp; **rare** · 12%
-
----
-
-![4 stars](https://img.shields.io/badge/★★★★☆-b07cff) &nbsp; **epic** · 5%
-
----
-
-![5 stars](https://img.shields.io/badge/★★★★★-ffd257) &nbsp; **legendary** · 1%
+| Stars | Rarity | Chance |
+| --- | --- | ---: |
+| ![1 star](https://img.shields.io/badge/★☆☆☆☆-c3cbd8) | common | 55% |
+| ![2 stars](https://img.shields.io/badge/★★☆☆☆-35c98e) | uncommon | 27% |
+| ![3 stars](https://img.shields.io/badge/★★★☆☆-5aa9ff) | rare | 12% |
+| ![4 stars](https://img.shields.io/badge/★★★★☆-b07cff) | epic | 5% |
+| ![5 stars](https://img.shields.io/badge/★★★★★-ffd257) | legendary | 1% |
 
 Your level and EXP are on `/sidelings profile`. None of this costs tokens, and the settings can start it all over.
 
@@ -217,86 +161,37 @@ Each one has a character card, with what it likes, what it cannot stand and how 
 
 ## 💬 Commands
 
-`/sidelings pets [name | hide]`<br>
-Opens your eggs and creatures; a name chooses who is out, `hide` puts everybody away.
-
----
-
-`/sidelings stats`<br>
-Shows the character card.
-
----
-
-`/sidelings profile`<br>
-Shows your own card: level, EXP, messages, streak, favourite pet and tokens.
-
----
-
-`/sidelings feed [amount]`<br>
-Puts tokens in the bowl, such as `50k`; without an amount it opens the menu.
-
----
-
-`/sidelings punish [amount]`<br>
-Takes tokens back, all of them without an amount.
-
----
-
-`/sidelings pet`<br>
-Pets it; a click does the same.
-
----
-
-`/sidelings sleep`, `wake`<br>
-No remarks and no tokens used until you wake it.
-
----
-
-`/sidelings special`<br>
-Plays its big scene.
-
----
-
-`/sidelings settings`<br>
-The language, how it speaks to you, clearing your profile, and starting over with new eggs.
+| Command | What it does |
+| --- | --- |
+| `/sidelings pets [name \| hide]` | Opens your eggs and creatures; a name chooses who is out, `hide` puts everybody away. |
+| `/sidelings stats` | Shows the character card. |
+| `/sidelings profile` | Shows your own card: level, EXP, messages, streak, favourite pet and tokens. |
+| `/sidelings feed [amount]` | Puts tokens in the bowl, such as `50k`; without an amount it opens the menu. |
+| `/sidelings punish [amount]` | Takes tokens back, all of them without an amount. |
+| `/sidelings pet` | Pets it; a click does the same. |
+| `/sidelings sleep`, `wake` | No remarks and no tokens used until you wake it. |
+| `/sidelings special` | Plays its big scene. |
+| `/sidelings settings` | The language, how it speaks to you, clearing your profile, and starting over with new eggs. |
 
 <details>
 <summary>More commands</summary>
 
-`/sidelings language [name]`<br>
-The language of the pet and its menus.
-
----
-
-`/sidelings gender [he | she | any]`<br>
-How the pet speaks to you in languages whose grammar asks for it; `any`, the default, gives no gender away.
-
----
-
-`/sidelings happy`, `sad`, `bored`, `eat`, `work`, `idle`, `petted`, `hurt`, `grave`, `risen`<br>
-Plays an animation.
+| Command | What it does |
+| --- | --- |
+| `/sidelings language [name]` | The language of the pet and its menus. |
+| `/sidelings gender [he \| she \| any]` | How the pet speaks to you in languages whose grammar asks for it; `any`, the default, gives no gender away. |
+| `/sidelings happy`, `sad`, `bored`, `eat`, `work`, `idle`, `petted`, `hurt`, `grave`, `risen` | Plays an animation. |
 
 </details>
 
 ## 🔒 Tokens and privacy
 
-**Sent for a remark**<br>
-The start of your prompt, short notes of what happened, with file names, the start of Claude's answer without its blocks of code, and your local day and time.
-
----
-
-**Never sent**<br>
-The commands that ran, their output and the contents of your files.
-
----
-
-**Stored**<br>
-On your computer only; there is no server and no account of ours.
-
----
-
-**Spent**<br>
-Only tokens from the bowl, which all your sessions share; none while it is empty, or the pet is hidden or asleep.
+| Tokens and data | What happens |
+| --- | --- |
+| **Sent for a remark** | The start of your prompt, short notes of what happened, with file names, the start of Claude's answer without its blocks of code, and your local day and time. |
+| **Never sent** | The commands that ran, their output and the contents of your files. |
+| **Stored** | On your computer only; there is no server and no account of ours. |
+| **Spent** | Only tokens from the bowl, which all your sessions share; none while it is empty, or the pet is hidden or asleep. |
 
 While you are idle, the pet makes at most one remark of its own words in each session, and only with the window in focus.
 
