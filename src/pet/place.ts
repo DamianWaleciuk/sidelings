@@ -20,6 +20,18 @@ export async function movePetAfterDrawing($: EngineInterface, toPane: boolean): 
   if ((await isPetInPane($)) !== toPane) $.clock.after(0, () => void movePet($, toPane))
 }
 
+const hasSurvey = atom({ plugin: 'sidelings', key: 'hasSurvey' } as const, false as boolean)
+
+/** Whether a question of Claude Code's own is stacked on the prompt: its rows go right across the pet, and nothing can be drawn over them. */
+export async function isSurveyOpen($: EngineInterface): Promise<boolean> {
+  return read($, hasSurvey)
+}
+
+/** Notes it as the band above the prompt is drawn; written right after, as nothing may be while drawing. */
+export async function noteSurvey($: EngineInterface, isOpen: boolean): Promise<void> {
+  if ((await read($, hasSurvey)) !== isOpen) $.clock.after(0, () => void update($, hasSurvey, () => isOpen))
+}
+
 const statusRows = atom({ plugin: 'sidelings', key: 'statusRows' } as const, 0 as number)
 
 const agentRows = atom({ plugin: 'sidelings', key: 'agentRows' } as const, 0 as number)

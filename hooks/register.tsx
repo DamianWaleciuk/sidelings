@@ -13,7 +13,7 @@ import { expOfTurn } from '../src/pet/growth/level'
 import { currentHatching } from '../src/pet/hatching'
 import { moodAbout } from '../src/pet/nature'
 import { petOnCard } from '../src/pet/on-card'
-import { bubbleCuts, footerRows, isPetInPane, noteCuts, movePet, movePetAfterDrawing, countAgents, noteAgentRow, noteStatusLine } from '../src/pet/place'
+import { bubbleCuts, footerRows, isPetInPane, isSurveyOpen, noteCuts, noteSurvey, movePet, movePetAfterDrawing, countAgents, noteAgentRow, noteStatusLine } from '../src/pet/place'
 import { isQueued } from '../src/pet/queue'
 import { currentBubble, hush, notePerson, say } from '../src/pet/speech'
 import { askedToClear, pressClear } from '../src/profile/clearing'
@@ -339,6 +339,7 @@ export const register: Register = on => {
 
   // VS Code has no room beside the prompt; the terminal and the desktop app do.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.surface === 'terminal') await noteSurvey($, e.props.hasSurvey)
     if (e.surface !== 'vscode' || e.props.hasSurvey || e.props.isCollapsed || (await loadSettings($)).isHidden) return next(e)
     const pages = {
       pets: byPerson(() => openPets($)),
@@ -407,7 +408,7 @@ export const register: Register = on => {
       floatRows: e.props.floatRows,
     }
     if (e.surface === 'desktop') return drawBesideBox($.ui.resolve(e), beside)
-    if (e.surface !== 'terminal' || (await isPetInPane($))) return next(e)
+    if (e.surface !== 'terminal' || (await isPetInPane($)) || (await isSurveyOpen($))) return next(e)
     return drawOnFloor($.ui.resolve(e), { ...beside, margin: marginIn(pet, e.props.maxColumns), bowl: await readBowl($), words: await loadWords($), footerRows: await footerRows($), windowRows: e.viewport?.rows, cuts: await bubbleCuts($) })
   })
 }

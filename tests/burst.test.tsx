@@ -372,3 +372,17 @@ for (const creature of Object.values(CREATURES)) {
     expect(Math.max(...sizes)).toBeLessThan(131_072)
   })
 }
+
+test('a survey of Claude Code takes the pet away from the prompt until it is gone', async ($, on) => {
+  const { clock } = setUp($, on)
+  const survey = (hasSurvey: boolean) => ({ ...BAND.props, hasSurvey })
+  const cell = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  const band = await $.ui.mount({ ...BAND, surface: 'terminal', props: survey(false) })
+  for (const isOpen of [true, false]) {
+    await band.redraw(survey(isOpen))
+    await clock.advance(1)
+    expect([isOpen, (await cell.find({ type: 'Client', key: 'pet' })) === undefined]).toEqual([isOpen, isOpen])
+  }
+  await cell.unmount()
+  await band.unmount()
+})
