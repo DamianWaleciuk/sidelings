@@ -1,8 +1,13 @@
 import type { Grid } from '../../model/creature'
 import type { Reactions } from '../../model/reactions'
-import { mirrored } from '../../model/scene'
+import { lay, mirrored } from '../../model/scene'
 import type { Placed, SceneStep } from '../../model/scene'
 import { pose, rowsOf } from './special'
+
+/** A bump on its head, one end cut straight off, and from the other hangs a strip of its peel. */
+const BEATEN: Grid = lay(
+  lay(lay(Object.values(rowsOf({ skin: 'stretches' })), ['..OOO..', '.O   O.', 'O     O', 'O     O', 'O     O', '      O'], 6, 3), ['CC', 'CC', 'CC', 'CC', 'CC', 'CC', 'CC', 'CC', 'CC'], 18, 8),
+  ['....CC', '..CC', 'OOCC', '.OCC', 'OOCC', 'O.CC', 'OO', '.O'], 0, 10)
 
 /** Where a potato lies: a ridge of earth, with a sprout on it and two that somebody forgot. */
 const SHOOT: Grid = mirrored(['..LLLL....', '.LLLLLLL..', '.LL..LLLL.', '..LLL..LLL', '....LLLLLL', '........LL', '.........L', '.........L'])
@@ -18,8 +23,8 @@ const props = {
   clods3: mirrored(['K..KK.......', '............', '.KK...K.....', 'KKK..KKK....']),
 } satisfies Reactions['props']
 
-/** Only its sprout looks out. Behind the ridge it goes up and back again, as that picture came twice. */
-const looking = (lift: number, top: 'stub' | 'dots1' | 'dots2' | 'dots3', ms: number): SceneStep => ({ ...pose({ top }), eyes: lift < -4 ? 'none' : 'open', lift, over: [['ridge', 0, 16]], ms })
+/** Only its back looks out. Behind the ridge it goes up and back again, as that picture came twice. */
+const looking = (lift: number, top: 'none' | 'dots1' | 'dots2' | 'dots3', ms: number): SceneStep => ({ ...pose({ top }), eyes: 'none', lift, over: [['ridge', 0, 16]], ms })
 const clods = (name: 'clods1' | 'clods2' | 'clods3', y: number): Placed[] => [[name, -2, y]]
 
 export const REACTIONS: Reactions = {
@@ -31,28 +36,28 @@ export const REACTIONS: Reactions = {
     way: 'fountain',
   },
   // Half peeled, and its upper end is cut off. It smiles as it always does.
-  hurt: { left: rowsOf({ skin: 'cut', top: 'limp', over: 'beaten' }) },
+  hurt: { left: BEATEN },
   grave: [...SHOOT, ...RIDGE],
   props,
   risen: [
     { isGone: true, over: [['grave', 0, 0]], ms: 240 },
     { isGone: true, over: [['shoot', 0, 4], ['ridge', 0, 16]], ms: 80 },
     // Up, back, up, back: it hangs.
-    looking(-8, 'stub', 80),
-    looking(-4, 'stub', 120),
+    looking(-8, 'none', 80),
+    looking(0, 'none', 120),
     looking(-8, 'dots1', 120),
-    looking(-4, 'dots2', 120),
+    looking(0, 'dots2', 120),
     looking(-8, 'dots3', 120),
-    looking(-4, 'dots1', 120),
+    looking(0, 'dots1', 120),
     // Then all the rest at once.
-    { ...pose({ skin: 'jumps', top: 'perky', arms: ['up', 'up'] }), lift: 4, behind: clods('clods1', 8), over: [['ridgeOpen', 0, 16]], ms: 120 },
-    { ...pose({ skin: 'jumps', top: 'stub', arms: ['half', 'half'] }), lift: 4, eyes: 'smiling', behind: clods('clods2', 16), ms: 120 },
-    { ...pose({ skin: 'crouches', top: 'limp' }), eyes: 'closed', behind: clods('clods3', 20), ms: 120 },
+    { ...pose({ skin: 'jumps', arms: ['up', 'up'] }), lift: 4, behind: clods('clods1', 8), over: [['ridgeOpen', 0, 16]], ms: 120 },
+    { ...pose({ skin: 'jumps', arms: ['half', 'half'] }), lift: 4, eyes: 'smiling', behind: clods('clods2', 16), ms: 120 },
+    { ...pose({ skin: 'crouches' }), eyes: 'closed', behind: clods('clods3', 20), ms: 120 },
     // It shakes the earth off.
-    { ...pose({ skin: 'leansLeft', top: 'blownRight' }), eyes: 'closed', behind: clods('clods1', 8), ms: 80 },
-    { ...pose({ skin: 'leansRight', top: 'blownLeft' }), eyes: 'closed', behind: clods('clods1', 12), ms: 80 },
-    { ...pose({ skin: 'leansLeft', top: 'blownRight' }), eyes: 'closed', behind: clods('clods3', 20), ms: 80 },
-    { ...pose({ skin: 'stands', top: 'perky', arms: ['hip', 'hip'] }), eyes: 'smiling', ms: 240 },
+    { ...pose({ skin: 'leansLeft' }), eyes: 'closed', behind: clods('clods1', 8), ms: 80 },
+    { ...pose({ skin: 'leansRight' }), eyes: 'closed', behind: clods('clods1', 12), ms: 80 },
+    { ...pose({ skin: 'leansLeft' }), eyes: 'closed', behind: clods('clods3', 20), ms: 80 },
+    { ...pose({ skin: 'stands', arms: ['hip', 'hip'] }), eyes: 'smiling', ms: 240 },
     { ms: 240 },
   ],
 }

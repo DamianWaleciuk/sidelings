@@ -43,7 +43,7 @@ export const LINES: Lines = {
       'Mucha leci. Mucha leci. Nie ma muchy. Nadążyłem!',
       'Ja się nie zacinam, nie zacinam, nie zacinam. Celebruję!',
       'Pyra, grula, grula, grula, kartofel. Tyle mam wersji!',
-      'Stonka przyszła. Nie ma. Przyszła. Zna się na mocy!',
+      'Stonka przyszła. Nie ma. Przyszła. Pyra się nie boi!',
       'Jestem tak szybki, że jestem tak szybki, że jestem tak',
       'Wiatrak. Biurko. Sufit! Jedno mrugnięcie i już latam!',
     ],
