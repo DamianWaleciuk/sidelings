@@ -5,6 +5,8 @@ import { BACKGROUND, TEXT } from '../preview-style'
 export const CHAR = { width: 8, height: 16 } as const
 /** Pictures are taken at twice their size, so that they stay sharp on dense screens. */
 export const DENSITY = 2
+/** Those that would fill the README at that size, as Markdown cannot make a picture smaller: taken as large as they are to be seen. */
+export const SMALL: ReadonlySet<string> = new Set(['clicks', 'panel', 'egg', 'creatures', 'card'])
 
 /** How much higher a bubble over the head is drawn in some GIFs, in pixels before `DENSITY`: the terminal moves it only by whole rows, and there its arrow touches the head of some pets. */
 export const BUBBLE_LIFT = 12

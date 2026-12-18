@@ -16,9 +16,9 @@ const PLACES = [
 const START_TRIES = 100
 const START_MS = 100
 
-export type Camera = { shoot: (html: string) => Promise<Buffer>; aim: (width: number, height: number) => Promise<void>; close: () => Promise<void> }
+export type Camera = { shoot: (html: string) => Promise<Buffer>; aim: (width: number, height: number, density: number) => Promise<void>; close: () => Promise<void> }
 
-export async function openCamera(css: string, density: number): Promise<Camera> {
+export async function openCamera(css: string): Promise<Camera> {
   const path = PLACES.find(place => place !== undefined && existsSync(place))
   if (path === undefined) throw new Error('No Chrome found: give its path in CHROME.')
   const profile = mkdtempSync(join(tmpdir(), 'sidelings-'))
@@ -60,7 +60,7 @@ export async function openCamera(css: string, density: number): Promise<Camera> 
 
   await run(`document.head.innerHTML = ${JSON.stringify(`<meta charset="utf-8"><style>${css}</style>`)}`)
   return {
-    aim: async (width, height) => void (await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: density, mobile: false })),
+    aim: async (width, height, density) => void (await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: density, mobile: false })),
     async shoot(html) {
       await run(`document.body.innerHTML = ${JSON.stringify(html)}; Promise.all([...document.images].map(image => image.decode()))`)
       const shot = await send('Page.captureScreenshot', { format: 'png' })
