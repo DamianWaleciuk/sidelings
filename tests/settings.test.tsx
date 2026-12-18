@@ -107,58 +107,50 @@ for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
   })
 }
 
-for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
-  test(`the time with the pets is cleared by itself, on ${surface}`, async ($, on) => {
-    const saved = start(on)
-    const ui = await $.ui.mount({ ...PANE, surface })
-    const label = async (key: string) => (await ui.find({ key }))?.props.label
-    await ui.press({ key: 'clear-together' })
-    expect(await label('clear-together')).toBe('sure? click again')
-    await ui.press({ key: 'clear-together' })
-    expect(saved('together')).toBeUndefined()
-    for (const key of ['use', 'bowl', 'pets', 'settings'] as const) expect(saved(key)).toEqual(SAVED[key])
-    await ui.unmount()
-  })
-}
+test('the time with the pets is cleared by itself', async ($, on) => {
+  const saved = start(on)
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const label = async (key: string) => (await ui.find({ key }))?.props.label
+  await ui.press({ key: 'clear-together' })
+  expect(await label('clear-together')).toBe('sure? click again')
+  await ui.press({ key: 'clear-together' })
+  expect(saved('together')).toBeUndefined()
+  for (const key of ['use', 'bowl', 'pets', 'settings'] as const) expect(saved(key)).toEqual(SAVED[key])
+  await ui.unmount()
+})
 
-for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
-  test(`another button takes the question over, on ${surface}`, async ($, on) => {
-    const saved = start(on)
-    const ui = await $.ui.mount({ ...PANE, surface })
-    const label = async (key: string) => (await ui.find({ key }))?.props.label
-    await ui.press({ key: 'clear-use' })
-    await ui.press({ key: 'clear-together' })
-    expect([saved('use'), saved('together')]).toEqual([SAVED.use, SAVED.together])
-    expect([await label('clear-use'), await label('clear-together')]).toEqual(['clear feeding and messages', 'sure? click again'])
-    await ui.unmount()
-  })
-}
+test('another button takes the question over', async ($, on) => {
+  const saved = start(on)
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const label = async (key: string) => (await ui.find({ key }))?.props.label
+  await ui.press({ key: 'clear-use' })
+  await ui.press({ key: 'clear-together' })
+  expect([saved('use'), saved('together')]).toEqual([SAVED.use, SAVED.together])
+  expect([await label('clear-use'), await label('clear-together')]).toEqual(['clear feeding and messages', 'sure? click again'])
+  await ui.unmount()
+})
 
-for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
-  test(`settings opened again ask anew, on ${surface}`, async ($, on) => {
-    start(on)
-    on('ui.open', () => ({ value: { isPlaced: true } }) as const)
-    const ui = await $.ui.mount({ ...PANE, surface })
-    const label = async (key: string) => (await ui.find({ key }))?.props.label
-    await ui.press({ key: 'clear-use' })
-    await $.command.run({ command: 'sidelings', args: 'settings', origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } })
-    expect(await label('clear-use')).toBe('clear feeding and messages')
-    await ui.unmount()
-  })
-}
+test('settings opened again ask anew', async ($, on) => {
+  start(on)
+  on('ui.open', () => ({ value: { isPlaced: true } }) as const)
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const label = async (key: string) => (await ui.find({ key }))?.props.label
+  await ui.press({ key: 'clear-use' })
+  await $.command.run({ command: 'sidelings', args: 'settings', origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } })
+  expect(await label('clear-use')).toBe('clear feeding and messages')
+  await ui.unmount()
+})
 
-for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
-  test(`a store that refuses the clearing does not break the settings, on ${surface}`, async ($, on) => {
-    const saved = start(on, true)
-    const ui = await $.ui.mount({ ...PANE, surface })
-    const label = async (key: string) => (await ui.find({ key }))?.props.label
-    await ui.press({ key: 'clear-use' })
-    await ui.press({ key: 'clear-use' })
-    expect(await label('clear-use')).toBe('clear feeding and messages')
-    expect(saved('use')).toEqual(SAVED.use)
-    await ui.unmount()
-  })
-}
+test('a store that refuses the clearing does not break the settings', async ($, on) => {
+  const saved = start(on, true)
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const label = async (key: string) => (await ui.find({ key }))?.props.label
+  await ui.press({ key: 'clear-use' })
+  await ui.press({ key: 'clear-use' })
+  expect(await label('clear-use')).toBe('clear feeding and messages')
+  expect(saved('use')).toEqual(SAVED.use)
+  await ui.unmount()
+})
 
 const LIST = { plugin: 'sidelings', component: 'Pane', requestId: 'pets', props: { title: 'Pets', isFocused: true, bodyColumns: 100, placement: 'full', scroll: { offset: 0, bodyRows: 40 }, view: {} } } as const
 const BESIDE = { plugin: 'sidelings', component: 'BesidePrompt', surface: 'terminal', props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} } } as const

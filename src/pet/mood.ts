@@ -46,6 +46,9 @@ export async function currentAct($: EngineInterface): Promise<Act> {
   return now
 }
 
+/** A pet with nothing else to do works along while Claude does. */
+export const moodToShow = (mood: Mood, isWorking: boolean): Mood => (isWorking && (mood === 'idle' || mood === 'bored' || mood === 'sleep') ? 'work' : mood)
+
 /** Takes the pet over from whatever it is at, at once. Only a grave keeps it silent. */
 export function begin(kind: Playing['kind']): Playing {
   settling?.cancel()

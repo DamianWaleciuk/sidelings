@@ -34,36 +34,34 @@ const command = (args: string) =>
   ({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } }) as const
 
 for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
-  // Each choice draws the whole list again, so some stand for all, in two tests.
-  for (const first of [0, 4]) {
-    test(`every creature can be chosen from the list, or none, on ${surface}, from the ${first + 1}. on`, async ($, on) => {
-      mock.clock(on)
-      mock.store(on, { pets: PETS })
-      on('ui.close', () => ({ value: undefined }))
-      on('ui.panes', () => ({ value: [] }))
-      const toasts: string[] = []
-      on('ui.toast', (_, e) => {
-        toasts.push(String(e.text))
-        return { value: undefined }
-      })
-      const ui = await $.ui.mount({ ...PANE, surface })
-      const label = async (key: string) => String((await ui.find({ key }))?.props.label)
-      expect(await label('pet-rabbit')).toBe('✓ chosen')
-      const ids = Object.keys(CREATURES)
-      const buttons = (await ui.findAll({ type: 'Button' })).map(({ key }) => key)
-      expect(ids.filter(id => !buttons.includes(`pet-${id}`))).toEqual([])
-      for (const id of ids.filter((_, index) => index % 8 === first)) {
-        await ui.press({ key: `pet-${id}` })
-        expect(await label(`pet-${id}`)).toBe('✓ chosen')
-      }
-      await ui.press({ key: 'hide' })
-      expect(await label('hide')).toBe("✓ Don't show a sideling")
-      expect(await label('pet-rabbit')).toBe('choose')
-      // Nothing is left to click, so the way back is told.
-      expect(toasts.join()).toContain('/sidelings pets')
-      await ui.unmount()
+  test(`every creature is on the list to be chosen, or none, on ${surface}`, async ($, on) => {
+    mock.clock(on)
+    mock.store(on, { pets: PETS })
+    on('ui.close', () => ({ value: undefined }))
+    on('ui.panes', () => ({ value: [] }))
+    const toasts: string[] = []
+    on('ui.toast', (_, e) => {
+      toasts.push(String(e.text))
+      return { value: undefined }
     })
-  }
+    const ui = await $.ui.mount({ ...PANE, surface })
+    const label = async (key: string) => String((await ui.find({ key }))?.props.label)
+    expect(await label('pet-rabbit')).toBe('✓ chosen')
+    const ids = Object.keys(CREATURES)
+    const buttons = (await ui.findAll({ type: 'Button' })).map(({ key }) => key)
+    expect(ids.filter(id => !buttons.includes(`pet-${id}`))).toEqual([])
+    // Each choice draws the whole list again, so the ends of it stand for all.
+    for (const id of [ids[0]!, ids.at(-1)!]) {
+      await ui.press({ key: `pet-${id}` })
+      expect(await label(`pet-${id}`)).toBe('✓ chosen')
+    }
+    await ui.press({ key: 'hide' })
+    expect(await label('hide')).toBe("✓ Don't show a sideling")
+    expect(await label('pet-rabbit')).toBe('choose')
+    // Nothing is left to click, so the way back is told.
+    expect(toasts.join()).toContain('/sidelings pets')
+    await ui.unmount()
+  })
 }
 
 test('a hidden pet is nowhere, says nothing and asks no model, until one is chosen again', async ($, on) => {

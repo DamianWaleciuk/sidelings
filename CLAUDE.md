@@ -19,7 +19,9 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 
 | Folder | What is in it |
 | --- | --- |
-| `src/command.ts` | what `/sidelings` answers, and what buttons do |
+| `src/command.ts` | reads what is typed after `/sidelings` and answers it |
+| `src/screens/` | a file for each place of Claude Code that is drawn in: gathers what it shows and what its buttons do, and has `ui/` draw it |
+| `src/actions/` | what commands and buttons both do: `panes.ts` opens and closes panes, `pets.ts` chooses, hides and clears, `feeding.ts`, `egg.ts` |
 | `src/ui/` | drawing: `terminal/` (and the desktop app), `panel/` (VS Code), `panes/` (menu, settings, card, profile, list), `styles/` for all looks |
 | `src/pet/` | what the pet does (`mood.ts`, `clicking.ts`), says (`speech.ts`, `question.ts`, `remark.ts`) and notices (`awareness/`), and which one is out (`collection.ts`) |
 | `src/click-rules.ts` | all numbers of clicking |
@@ -35,7 +37,7 @@ Why things are as they are, what the owner decided and which file does what is i
 
 Rules:
 
-- Imports go one way: `hooks` > `command` > `ui` > `pet` > `food`, `profile`, `settings`, `stored`, `day` > `words` > `creatures` > `language`, `text-width`, `click-rules`, `exp-rules`. The surfaces in `ui/` never import from each other.
+- Imports go one way: `hooks` > `command`, `screens` > `actions` > `ui` > `pet` > `food`, `profile`, `settings`, `stored`, `day` > `words` > `creatures` > `language`, `text-width`, `click-rules`, `exp-rules`. The surfaces in `ui/` never import from each other.
 - Somebody may have no pet at all, only an egg: ask `isAway($)` before anything that needs one.
 - Drawing (`ui/`) takes what it shows and what its buttons do as arguments: no `$` there. No looks in the drawing code either: they have a name in `src/ui/styles/`. Where none there fits, ask the owner before adding one.
 - Logic that needs no `$` goes in a file of its own, with a test. Only code that must touches `$`.

@@ -1,7 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { BUBBLE_RANGE, FAST_MS, GRAVE_RANGE, HURT_FROM, HURT_MS, RISE_AFTER_MS } from '../src/click-rules'
-import { CREATURES } from '../src/creatures/catalog'
 import dragon from '../src/creatures/catalog/dragon'
 import ghost from '../src/creatures/catalog/ghost'
 import { burstMsOf } from '../src/creatures/model/burst-scene'

@@ -14,7 +14,7 @@ paths:
 | what is written, and how it is read back | `src/profile/log.ts`: `use` (by day) and `together` (by pet) in `$.store`; a value that is damaged is read as nothing |
 | the sums: week, month, streak, best day | `src/profile/use.ts`, pure, with `src/day.ts` for local days |
 | the level and its EXP | `tellGrowth` in `src/pet/growth/growth.ts`; how they are earned: `growth.md` |
-| the question before clearing | `src/profile/clearing.ts`, what is cleared then: `clear` in `src/command.ts`; its buttons are in `src/ui/panes/settings.tsx` |
+| the question before clearing | `src/profile/clearing.ts`, what is cleared then: `clear` in `src/actions/pets.ts`; its buttons are in `src/ui/panes/settings.tsx` |
 | the card | `src/ui/panes/profile.tsx`, its looks in `PROFILE` of `src/ui/styles/panes.ts` |
 
 - `/sidelings profile` is a card about the person, as `stats` is about the pet. Nothing on it goes to the model: only numbers, days and the ids of creatures are written, never a prompt, an answer or a file.

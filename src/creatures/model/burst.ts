@@ -60,7 +60,7 @@ type Moment = { out: number; time: number }
 type Place = { x: number; y: number }
 type Path = (piece: Piece, moment: Moment) => Place
 
-const { PI, abs, ceil, cos, floor, max, min, round, sin, sqrt } = Math
+const { PI, abs, cos, floor, max, min, round, sin, sqrt } = Math
 /** From -1 to 1, so that the pieces are side by side. */
 const sideOf = ({ share }: Piece) => share * 2 - 1
 /** Evenly from the middle outwards, but with few right at the bang. */

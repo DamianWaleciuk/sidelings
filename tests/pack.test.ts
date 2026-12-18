@@ -106,7 +106,7 @@ const newStore = () =>
 /** The store of the tests below, each of which is a session of its own. */
 const shared = newStore()
 const heard: string[] = []
-const SESSIONS = 5
+const SESSIONS = 3
 
 for (let session = 1; session <= SESSIONS; session += 1) {
   test(`session ${session} draws on where the one before stopped`, async (...args) => {

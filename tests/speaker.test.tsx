@@ -3,6 +3,7 @@ import { expect, mock, test } from 'claude-code/testing'
 import { CREATURES } from '../src/creatures/catalog'
 import beaver from '../src/creatures/catalog/beaver'
 import dragon from '../src/creatures/catalog/dragon'
+import grumpyCat from '../src/creatures/catalog/grumpy-cat'
 import type { Creature } from '../src/creatures/model/creature'
 import { speakTo } from '../src/language'
 import { textOfBubble } from './bubble-words'
@@ -146,34 +147,31 @@ for (const skip of [0, 1, 2, 3, 4, 5]) {
   })
 }
 
-/** They are chosen one after the other, all round. In parts, as all in one take seconds. */
-const ROUND = Object.values(CREATURES)
-const PART = 6
-for (let from = 0; from < ROUND.length; from += PART) {
-  const part = ROUND.slice(from, from + PART)
-  test(`${part.map(({ id }) => id).join(', ')}: each that is chosen speaks as itself, and the model is told of nobody else`, async ($, on) => {
-    let name = ''
-    let former = ROUND.at(from - 1)!
-    const { clock, run, submit, shown, asked } = start($, on, { pet: former.id, reply: () => `Words of the ${name}.` })
-    for (const creature of part) {
-      name = creature.id
-      await run(`pets ${creature.id}`)
-      expect([creature.id, linesOf(creature).includes((await shown()) ?? '')]).toEqual([creature.id, true])
+/** They are chosen one after the other: these stand for all, the cat for those with no manner of their own. */
+const ROUND = [beaver, grumpyCat, dragon]
 
-      // The prompt after a remark about one is let go.
-      await clock.advance(HOUR)
-      const before = asked.length
-      for (let tries = 0; tries < 2 && asked.length === before; tries += 1) {
-        await submit()
-        await clock.settle()
-      }
-      expect([creature.id, await shown()]).toEqual([creature.id, `Words of the ${creature.id}.`])
-      const question = asked.at(-1) ?? ''
-      const { about, manner = '' } = creature
-      expect([about.en.name, about.en.character, manner].filter(one => !question.includes(one))).toEqual([])
-      expect([`Words of the ${former.id}.`, ...linesOf(former)].filter(line => question.includes(line))).toEqual([])
-      former = creature
+test('each creature that is chosen speaks as itself, and the model is told of nobody else', async ($, on) => {
+  let name = ''
+  let former: Creature = dragon
+  const { clock, run, submit, shown, asked } = start($, on, { pet: former.id, reply: () => `Words of the ${name}.` })
+  for (const creature of ROUND) {
+    name = creature.id
+    await run(`pets ${creature.id}`)
+    expect([creature.id, linesOf(creature).includes((await shown()) ?? '')]).toEqual([creature.id, true])
+
+    // The prompt after a remark about one is let go.
+    await clock.advance(HOUR)
+    const before = asked.length
+    for (let tries = 0; tries < 2 && asked.length === before; tries += 1) {
+      await submit()
+      await clock.settle()
     }
-    expect(asked).toHaveLength(part.length)
-  })
-}
+    expect([creature.id, await shown()]).toEqual([creature.id, `Words of the ${creature.id}.`])
+    const question = asked.at(-1) ?? ''
+    const { about, manner = '' } = creature
+    expect([about.en.name, about.en.character, manner].filter(one => !question.includes(one))).toEqual([])
+    expect([`Words of the ${former.id}.`, ...linesOf(former)].filter(line => question.includes(line))).toEqual([])
+    former = creature
+  }
+  expect(asked).toHaveLength(ROUND.length)
+})

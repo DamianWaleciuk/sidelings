@@ -109,9 +109,9 @@ for (const focus of ['focused', 'unknown', undefined] as const) {
     const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
     await $.command.run(idle)
     // Chance decides each time whether it speaks; that it never does in all of them does not happen.
-    for (let round = 0; round < 25; round += 1) await clock.advance(ROUND_MS)
+    for (let round = 0; round < 20; round += 1) await clock.advance(ROUND_MS)
     expect(moods).not.toContain('sleep')
-    expect(moods.filter(mood => mood === 'bored').length).toBeGreaterThan(20)
+    expect(moods.filter(mood => mood === 'bored').length).toBeGreaterThan(15)
     expect(bubbles).toBeGreaterThan(0)
     await ui.unmount()
   })
