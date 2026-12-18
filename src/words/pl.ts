@@ -41,6 +41,7 @@ export const pl: Words = {
   wake: 'obudź',
   close: 'zamknij',
   choose: 'wybierz',
+  showStats: 'pokaż statystyki',
   chosen: 'wybrany',
   hide: 'Nie pokazuj zwierzaka',
   takeHalf: 'zabierz połowę',

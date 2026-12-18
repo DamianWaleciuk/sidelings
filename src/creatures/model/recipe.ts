@@ -3,7 +3,7 @@ import { EMPTY } from './creature'
 import { GAITS } from './gait'
 import { createIdler } from './idle'
 import { slownessOf } from './nature'
-import { CELL_HEIGHT } from './paint'
+import { CELL_HEIGHT, SIDE_ROOM } from './paint'
 import { createJoy, createReactions, MAX_BIT, MIN_COLOURS, PAIN } from './reactions'
 import type { Animation, Creature, CreaturePalette, Grid, Menu, Palette, Rarity, Step } from './creature'
 import type { GaitName } from './gait'
@@ -14,15 +14,18 @@ import type { Mood } from '../../../types'
 import type { Abouts } from './about'
 import type { Personality } from './personality'
 import { lay, layProps } from './scene'
-import type { Special } from './scene'
+import type { Placed, Special } from './scene'
 
 /** Rows to replace in a drawing, by row number. */
 export type HalfRows = Readonly<Record<number, string>>
 
-/** Where the eyes look or how they are shut. `bored` ones are half shut, `crossed` ones an X each. */
-export type Gaze = 'open' | 'closed' | 'smiling' | 'left' | 'right' | 'boredLeft' | 'boredRight' | 'crossed'
+/** Where the eyes look or how they are shut. `bored` ones are half shut, `crossed` ones an X each, and a `wink` shuts the left one only. */
+export type Gaze = 'open' | 'closed' | 'smiling' | 'left' | 'right' | 'boredLeft' | 'boredRight' | 'crossed' | 'wink'
 
-/** A pose of a creature's own: what changes on each side, both as LEFT halves. From the side, `left` holds it all. */
+/**
+ * A pose of a creature's own: what changes on each side, both as LEFT halves. From the side, `left` holds it all.
+ * A row may be up to `SIDE_ROOM` dots longer than the half: those first dots go into the blank room on its side, for a paw held out.
+ */
 export type OwnPose = { left?: HalfRows; right?: HalfRows; eyes?: Gaze; ms: number }
 
 /**
@@ -44,6 +47,10 @@ export type Recipe = {
   half: Grid
   /** Only for a creature seen from the side, facing left: the columns from the left that its face takes, an even number. The eyes and the mouth are mirrored in them alone. */
   faceWidth?: number
+  /** Only from the side: one eye shows, which is not mirrored. The mouth still is. */
+  hasOneEye?: boolean
+  /** The open eye is a dash, as half shut; it is round only while it looks about. */
+  hasEyeLine?: boolean
   /** Top left dot of the left eye, which is 2 by 2 dots. */
   eye: { x: number; y: number }
   /** The row right under the nose. The mouth takes three rows from here, best all in one character row. */
@@ -115,13 +122,16 @@ function createBlanket(width: number): Grid {
   return [`.${filled}.`, side, `B${filled}B`, side, dots, side, side, `.${filled}.`]
 }
 
-const sizeOf = ({ half, faceWidth }: Recipe) => ({ width: (half[0]?.length ?? 0) * (faceWidth === undefined ? 2 : 1), height: half.length + HOP })
+/** How wide the creature itself is. */
+const innerOf = ({ half, faceWidth }: Recipe) => (half[0]?.length ?? 0) * (faceWidth === undefined ? 2 : 1)
+/** How large every frame is: the creature with room on both sides, and the rows for the hop. */
+const sizeOf = (recipe: Recipe) => ({ width: innerOf(recipe) + 2 * SIDE_ROOM, height: recipe.half.length + HOP })
 
 const coloursOf = ({ palette, special, reactions }: Recipe): CreaturePalette => ({ ...FACE, ...palette, ...special.palette, ...reactions.palette })
 
 /** Refuses what no drawing shows at once: a colour that is taken, a prop that is not there, a burst that is no confetti, or a grave that does not fit. */
 function refuseMistakes(recipe: Recipe): void {
-  const { id, palette, special, reactions } = recipe
+  const { id, half, palette, special, reactions } = recipe
   const refuseTaken = (added: Palette = {}, what: string, used: Palette) => {
     const taken = Object.keys(added).find(key => key in FACE || key in used)
     if (taken !== undefined) throw new Error(`${id}: the colour ${taken} of its ${what} is taken`)
@@ -145,8 +155,12 @@ function refuseMistakes(recipe: Recipe): void {
   const unknown = bits.flatMap(bit => [...bit.join('')]).find(key => key !== EMPTY && !(key in confetti))
   if (unknown !== undefined) throw new Error(`${id}: its burst has no colour ${unknown}`)
 
-  const { width, height } = sizeOf(recipe)
+  const [width, height] = [innerOf(recipe), sizeOf(recipe).height]
   const { grave } = reactions
+  // A pose of its own or of a scene may reach into the room at the sides, but no further.
+  const reach = (half[0]?.length ?? 0) + SIDE_ROOM
+  const ownRows = [...recipe.signature, ...special.steps, ...reactions.risen].flatMap(({ left = {}, right = {} }) => [...Object.values(left), ...Object.values(right)])
+  if (ownRows.some(row => row.length > reach)) throw new Error(`${id}: a row of its own act or a scene is longer than ${reach} dots`)
   // Without the rows for the hop, it would have no room to drop from.
   if (grave.length > height - HOP || grave.some(row => row.length > width)) throw new Error(`${id}: its grave is larger than ${width} x ${height - HOP} dots`)
 }
@@ -186,31 +200,38 @@ export function createCreature(recipe: Recipe): Creature {
 
 /** The means to put a creature into a pose, and the first one: it sits with its eyes open. */
 function createPoser(recipe: Recipe) {
-  const { half, faceWidth, eye, mouthRow } = recipe
+  const { half, faceWidth, hasOneEye = false, hasEyeLine = false, eye, mouthRow } = recipe
   const { width, height } = sizeOf(recipe)
+  const inner = innerOf(recipe)
   const isFromSide = faceWidth !== undefined
-  const face = faceWidth ?? width
+  const face = faceWidth ?? inner
   const blank = EMPTY.repeat(width)
+  const room = EMPTY.repeat(SIDE_ROOM)
+  /** The creature in the middle of a frame as wide as all of them. */
+  const widen = (body: Grid): Grid => body.map(row => room + row + room)
 
   const mirror = ([x, y]: Dot): Dot => [face - 1 - x, y]
   const both = (dots: readonly Dot[]) => [...dots, ...dots.map(mirror)]
+  const eyed = (dots: readonly Dot[]) => (hasOneEye ? [...dots] : both(dots))
   const square = (x: number, y: number): Dot[] => [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]
 
   const { x, y } = eye
   // In one row of characters with nothing else in it, or the outline near it takes half of it.
   const crossRow = Math.min(y, Math.floor(y / CELL_HEIGHT) * CELL_HEIGHT + CELL_HEIGHT - 3)
-  const socket = both([0, 1, 2].flatMap((row): Dot[] => [[x - 1, crossRow + row], [x, crossRow + row], [x + 1, crossRow + row]]))
-  const open = both(square(x, y))
-  const lids = both([[x - 1, y], [x, y], [x + 1, y]])
+  const socket = eyed([0, 1, 2].flatMap((row): Dot[] => [[x - 1, crossRow + row], [x, crossRow + row], [x + 1, crossRow + row]]))
+  const round = eyed(square(x, y))
+  const dash: Dot[] = [[x - 1, y], [x, y], [x + 1, y]]
+  const lids = eyed(dash)
   const eyes: Record<Gaze, readonly Dot[]> = {
-    open,
-    closed: both([[x - 1, y + 1], [x, y + 1], [x + 1, y + 1]]),
-    smiling: both([[x, y], [x + 1, y], [x - 1, y + 1], [x + 2, y + 1]]),
-    left: open.map(([ex, ey]): Dot => [ex - 1, ey]),
-    right: open.map(([ex, ey]): Dot => [ex + 1, ey]),
-    boredLeft: [...lids, [x - 1, y + 1], [x, y + 1], [face - 2 - x, y + 1], [face - 1 - x, y + 1]],
-    boredRight: [...lids, [x, y + 1], [x + 1, y + 1], [face - 1 - x, y + 1], [face - x, y + 1]],
-    crossed: both([[x - 1, crossRow], [x + 1, crossRow], [x, crossRow + 1], [x - 1, crossRow + 2], [x + 1, crossRow + 2]]),
+    open: hasEyeLine ? lids : round,
+    closed: eyed([[x - 1, y + 1], [x, y + 1], [x + 1, y + 1]]),
+    smiling: eyed([[x, y], [x + 1, y], [x - 1, y + 1], [x + 2, y + 1]]),
+    wink: hasOneEye ? [[x - 1, y + 1], [x, y + 1], [x + 1, y + 1]] : [[x - 1, y + 1], [x, y + 1], [x + 1, y + 1], ...(hasEyeLine ? dash : square(x, y)).map(mirror)],
+    left: round.map(([ex, ey]): Dot => [ex - 1, ey]),
+    right: round.map(([ex, ey]): Dot => [ex + 1, ey]),
+    boredLeft: hasOneEye ? [...lids, [x - 1, y + 1], [x, y + 1]] : [...lids, [x - 1, y + 1], [x, y + 1], [face - 2 - x, y + 1], [face - 1 - x, y + 1]],
+    boredRight: hasOneEye ? [...lids, [x, y + 1], [x + 1, y + 1]] : [...lids, [x, y + 1], [x + 1, y + 1], [face - 1 - x, y + 1], [face - x, y + 1]],
+    crossed: eyed([[x - 1, crossRow], [x + 1, crossRow], [x, crossRow + 1], [x - 1, crossRow + 2], [x + 1, crossRow + 2]]),
   }
   // Open, the mouth is a ring closed at the top by the nose.
   const middle = face / 2 - 1
@@ -226,18 +247,29 @@ function createPoser(recipe: Recipe) {
   const look = (body: Grid, gaze: Gaze) => stamp(gaze === 'crossed' ? stamp(body, socket, EMPTY) : body, eyes[gaze], 'E')
   const place = (body: Grid, lift = 0): Grid => [
     ...Array<string>(height - body.length - lift).fill(blank),
-    ...body,
+    ...widen(body),
     ...Array<string>(lift).fill(blank),
   ]
-  return { isFromSide, width, height, blank, mouths, compose, sitting, look, place, sit: place(look(sitting, 'open')) }
+  return { isFromSide, width, inner, height, blank, widen, mouths, compose, sitting, look, place, sit: place(look(sitting, 'open')) }
 }
 
 /** Builds every frame and animation of a creature. */
 function drawFrames(recipe: Recipe): Frames {
   const { half, eye: { x, y }, gait, step, nature, signature, special, reactions, squashRow, sad, twitch } = recipe
-  const { isFromSide, width, height, blank, mouths, compose, sitting, look, place, sit } = createPoser(recipe)
+  const { isFromSide, inner, height, blank, widen, mouths, compose, sitting, look, place, sit } = createPoser(recipe)
 
   const twitching = compose(edit(half, twitch), half)
+
+  // A pose of its own or of a scene, whose rows may reach into the room at the sides.
+  const halfWidth = half[0]?.length ?? 0
+  const within = (rows: HalfRows): HalfRows => Object.fromEntries(Object.entries(rows).map(([at, row]) => [at, row.slice(-halfWidth)]))
+  const outside = (rows: HalfRows, at: number) => (rows[at] ?? '').slice(0, -halfWidth)
+  const top = height - half.length
+  const reachOut = (left: HalfRows, right: HalfRows, gaze: Gaze): Grid =>
+    place(look(compose(edit(half, within(left)), edit(half, within(right))), gaze)).map((row, at) => {
+      const [out, back] = [outside(left, at - top), reverse(outside(right, at - top))]
+      return row.slice(0, SIDE_ROOM - out.length) + out + row.slice(SIDE_ROOM, row.length - SIDE_ROOM) + back + row.slice(row.length - SIDE_ROOM + back.length)
+    })
   const drooping = compose(edit(half, sad), edit(half, sad))
   const speak = (gaze: Gaze, mouth: keyof typeof mouths) => stamp(look(sitting, gaze), mouths[mouth], 'M')
 
@@ -258,8 +290,8 @@ function drawFrames(recipe: Recipe): Frames {
   const asleep = look(twitching, 'closed')
 
   // In bed the pet sits a character row higher, with the blanket over all below its face.
-  const tucked = asleep.slice(0, height - BLANKET_ROWS)
-  const blanket = createBlanket(width)
+  const tucked = widen(asleep.slice(0, height - BLANKET_ROWS))
+  const blanket = widen(createBlanket(inner))
   const bed: Animation = [
     { grid: [...tucked, ...blanket], ms: 1800 },
     { grid: [blank, ...tucked.slice(0, -1), ...blanket], ms: 1400 },
@@ -292,19 +324,20 @@ function drawFrames(recipe: Recipe): Frames {
       { grid: place(squash(look(sitting, 'closed'))), ms: 220 },
       { grid: place(smile), ms: 500 },
     ],
-    signature: signature.map(({ left, right, eyes: gaze = 'open', ms }) => ({
-      grid: place(look(compose(edit(half, left), edit(half, right)), gaze)),
-      ms,
-    })) as [Step, ...Step[]],
+    signature: signature.map(({ left = {}, right = {}, eyes: gaze = 'open', ms }) => ({ grid: reachOut(left, right, gaze), ms })) as [Step, ...Step[]],
   }
 
   const ground = Array<string>(height).fill(blank)
-  const play = (steps: Special['steps'], props: Special['props']) => steps.map(({ left, right, eyes: gaze = 'open', mouth, isGone, x: aside = 0, lift = 0, behind, over, ms }): Step => {
-    const body = compose(edit(half, left), edit(half, right))
+  const play = (steps: Special['steps'], props: Special['props']) => steps.map(({ left = {}, right = {}, eyes: gaze = 'open', mouth, isGone, x: aside = 0, lift = 0, behind, over, ms }): Step => {
+    const body = compose(edit(half, within(left)), edit(half, within(right)))
     const eyed = gaze === 'none' ? body : look(body, gaze)
-    const posed = mouth === undefined ? eyed : stamp(eyed, mouths[mouth], 'M')
-    const back = layProps(ground, props, behind)
-    return { grid: layProps(isGone ? back : lay(back, posed, aside, HOP - lift), props, over), ms }
+    const stamped = mouth === undefined ? eyed : stamp(eyed, mouths[mouth], 'M')
+    // With the room on its sides, where a paw held out reaches; `.` lets through what is behind.
+    const posed = stamped.map((row, at) => outside(left, at).padStart(SIDE_ROOM, EMPTY) + row + reverse(outside(right, at)).padEnd(SIDE_ROOM, EMPTY))
+    // Props are laid at dots of the frame without the room on its sides.
+    const shifted = (placed: readonly Placed[] = []) => placed.map(([name, at, top, flip]): Placed => [name, at + SIDE_ROOM, top, flip])
+    const back = layProps(ground, props, shifted(behind))
+    return { grid: layProps(isGone ? back : lay(back, posed, aside, HOP - lift), props, shifted(over)), ms }
   }) as [Step, ...Step[]]
   const scene = play(special.steps, special.props)
 

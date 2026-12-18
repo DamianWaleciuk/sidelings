@@ -26,11 +26,12 @@ import { REACTIONS as RUBBER_DUCK } from '../src/creatures/catalog/rubber-duck/r
 import { REACTIONS as SHIBA } from '../src/creatures/catalog/shiba/reactions'
 import { REACTIONS as SNAIL } from '../src/creatures/catalog/snail/reactions'
 import { REACTIONS as WEDNESDAY_FROG } from '../src/creatures/catalog/wednesday-frog/reactions'
+import { REACTIONS as WOLFIT } from '../src/creatures/catalog/wolfit/reactions'
 import { TICK_MS, inTicks } from '../src/creatures/model/animation'
 import { createBurst } from '../src/creatures/model/burst'
 import { burstMsOf, createBurstScene } from '../src/creatures/model/burst-scene'
 import { EMPTY } from '../src/creatures/model/creature'
-import { CELL_HEIGHT, CELL_WIDTH } from '../src/creatures/model/paint'
+import { CELL_HEIGHT, CELL_WIDTH, SIDE_ROOM } from '../src/creatures/model/paint'
 import { MAX_BIT, MIN_COLOURS, WAYS } from '../src/creatures/model/reactions'
 import { createCreature } from '../src/creatures/model/recipe'
 import type { Animation, Grid, Palette } from '../src/creatures/model/creature'
@@ -61,6 +62,7 @@ const OWN: Readonly<Record<string, Reactions>> = {
   shiba: SHIBA,
   snail: SNAIL,
   'wednesday-frog': WEDNESDAY_FROG,
+  wolfit: WOLFIT,
 }
 const REACTING = ['petted', 'hurt', 'grave', 'risen'] as const
 
@@ -199,6 +201,9 @@ function insideOf(grid: Grid): { x: number; y: number }[] {
   })
 }
 
+/** Seen from the side, with the far eye hidden. */
+const ONE_EYED = new Set(['capybara'])
+
 for (const [id, { animations, palette, width, height, burst }] of Object.entries(CREATURES)) {
   test(`${id} answers clicks in frames of its size and its colours`, () => {
     for (const mood of REACTING) {
@@ -214,8 +219,8 @@ for (const [id, { animations, palette, width, height, burst }] of Object.entries
     expect(lengthOf(animations.hurt)).toBe(HURT_MS)
     for (const { grid } of animations.hurt) {
       const eyes = dotsOf(grid, 'E').sort((a, b) => a.x - b.x)
-      expect(eyes.length).toBe(10)
-      for (const eye of [eyes.slice(0, 5), eyes.slice(5)]) {
+      expect(eyes.length).toBe(ONE_EYED.has(id) ? 5 : 10)
+      for (const eye of [eyes.slice(0, 5), eyes.slice(5)].filter(one => one.length > 0)) {
         const [left, top] = [Math.min(...eye.map(({ x }) => x)), Math.min(...eye.map(({ y }) => y))]
         const drawn = eye.map(({ x, y }) => `${x - left},${y - top}`).sort()
         expect(drawn).toEqual(['0,0', '0,2', '1,1', '2,0', '2,2'])
@@ -266,8 +271,10 @@ for (const [id, { animations, palette, width, height, burst }] of Object.entries
     const { burst: own } = reactionsOf(id)
     // Many particles are fewer and larger pieces than scraps.
     const pieces = own.count === undefined ? 14 : 10
-    const flight = createBurst(own, { width, height: skyOver(height) })
-    expect([...faultsOf(flight, own.palette, width, skyOver(height)), ...dullnessOf(flight, width, pieces)]).toEqual([])
+    // It flies over the creature, not over the room on its sides.
+    const over = width - 2 * SIDE_ROOM
+    const flight = createBurst(own, { width: over, height: skyOver(height) })
+    expect([...faultsOf(flight, own.palette, over, skyOver(height)), ...dullnessOf(flight, over, pieces)]).toEqual([])
   })
 
   test(`${id} plays its joy before the burst, and nothing of that is on it`, () => {
@@ -429,7 +436,7 @@ test('a grave stands at the foot in the middle, and rising finds it at 0, 0', ()
   })
   const standing = pet.animations.grave.at(-1)!.grid
   // On whole characters, so one this narrow is a dot off the middle.
-  expect(standing.slice(-4)).toEqual(['GG', 'G.', 'GG', 'GG'].map(row => `........${row}..........`))
+  expect(standing.slice(-4)).toEqual(['GG', 'G.', 'GG', 'GG'].map(row => `${'.'.repeat(8 + SIDE_ROOM)}${row}${'.'.repeat(10 + SIDE_ROOM)}`))
   expect(pet.animations.risen[0].grid).toEqual(standing)
 })
 
@@ -496,9 +503,9 @@ function createWatched() {
   const pet = createCreature({
     ...PLAIN,
     // Only drawing reads it.
-    get signature() {
+    get squashRow() {
       drawn += 1
-      return PLAIN.signature
+      return PLAIN.squashRow
     },
   })
   return { pet, timesDrawn: () => drawn }
@@ -506,7 +513,7 @@ function createWatched() {
 
 test('a creature is drawn when its frames are first asked for, and once', () => {
   const { pet, timesDrawn } = createWatched()
-  expect([pet.id, pet.width, pet.height, pet.palette.O, pet.still.length, timesDrawn()]).toEqual(['dragon', 20, 20, '#111111', 20, 0])
+  expect([pet.id, pet.width, pet.height, pet.palette.O, pet.still.length, timesDrawn()]).toEqual(['dragon', 20 + 2 * SIDE_ROOM, 20, '#111111', 20, 0])
   const { animations } = pet
   expect([pet.acts.breathe.length > 0, pet.idles.length > 0, pet.stride.left.length > 0, pet.burst.animation.length > 0]).toEqual([true, true, true, true])
   expect([pet.animations === animations, pet.still === pet.still]).toEqual([true, true])

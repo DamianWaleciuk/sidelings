@@ -8,6 +8,7 @@ import { foodsOf, parseTokens } from './food/foods'
 import { GENDERS, LANGUAGES, LANGUAGE_CODES, isGender, readLanguage } from './language'
 import { currentPet, loadOwned } from './pet/collection'
 import { tellNature } from './pet/nature'
+import { showOnCard } from './pet/on-card'
 import { countEggs, hasNoPet, startOver, tellGrowth } from './pet/growth/growth'
 import { endHatching, leaveEgg, pressEgg, showEgg } from './pet/hatching'
 import { bury, petIt, rise } from './pet/clicking'
@@ -86,11 +87,12 @@ async function runPunish($: EngineInterface, amount: string): Promise<string> {
   return `${words.gaveBack(words.count(await punish($, tokens)))} ${describeBowl(await readBowl($), words)}`
 }
 
-/** Opens the card of the pet, over the whole window where there is one, and answers with what to do next. */
-export async function openCard($: EngineInterface): Promise<string> {
+/** Opens the card of the pet, or of another creature of the person's, over the whole window where there is one, and answers with what to do next. */
+export async function openCard($: EngineInterface, creature?: Creature): Promise<string> {
   const words = await loadWords($)
+  await showOnCard($, creature?.id)
   const { isPlaced } = await $.ui.open({ id: CARD_PANE, title: capital(words.statsTitle), ...DIALOG, rows: PANE_ROWS.card, placement: 'full' })
-  const pet = await currentPet($)
+  const pet = creature ?? (await currentPet($))
   return isPlaced ? words.meet(petName(pet, words.language)) : [pet.about[words.language].character, ...tellNature(pet, words)].join('\n')
 }
 

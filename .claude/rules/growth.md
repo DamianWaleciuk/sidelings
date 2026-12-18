@@ -40,7 +40,7 @@ Owner's decisions of 2026-12-17:
 - Eggs are only in `/sidelings pets`, before all the pets, so that nobody has to scroll for them, each with a button to open it. None beside the prompt or in a band: the terminal takes no button there, and a pane opened by a click on a drawing is not placed in a window below 144 columns.
 - The bubble of a new level only informs, in every session, as each reads the store whenever it draws, a new one from its start. Another session's change shows at its next drawing: nothing polls, as the owner chose (the store tells nobody of a change, and a message of a peer would go to the model). A click closes it and opens nothing; opening an egg, in any session, closes it too, everywhere; opening the list does not. Owner's decision of 2026-12-17.
 - Nothing skips the opening, as the owner missed who came out: while it plays there are no buttons, and a click on the egg changes nothing. It ends by the timer of the hooks module, or where that was lost with a reload of the code, as the drawing of the terminal tells that it has played, or at a click after its time in VS Code. Closing the screen leaves the same creature in the egg. Owner's decision of 2026-12-17.
-- Nothing before the last shadow blinks may tell how rare the creature is: the light is cream for all. The shadows are of the whole catalog, so a new creature is among them at once.
+- Nothing before the last shadow blinks may tell how rare the creature is: the light is cream for all. The shadows are of the whole catalog, so a new creature is among them at once. In a small window the floor is low enough for the tallest of them, Wolfit, to stand whole (`floorOf` in `src/ui/hatch/scene.ts`).
 - The rays go over the whole screen, thinner towards the middle, and only the shape of the egg or the pet covers them, never a rectangle.
 
 And what follows from them:
@@ -52,3 +52,4 @@ And what follows from them:
 - Starting over tells where the egg is, as the first start does. It writes the level first and takes the pets after it: the other way round a failure between the two would leave an egg for every level.
 - VS Code plays a picture from its start whenever it likes, so the end is a picture of its own with no opening in it. A picture may have 131,072 characters at most; the opening grows by some 700 with each creature. It has a dark background, as the egg would not be seen on a light theme.
 - With reduced motion the end is shown at once.
+- Who came out has a button for its card (`stats`), beside `choose` and `close`. The card is of that creature (`src/pet/on-card.ts`, of this session), and has `choose` in place of `feed` where it is not the one out. Owner's decision of 2026-12-18.

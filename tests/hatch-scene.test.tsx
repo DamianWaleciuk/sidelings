@@ -4,9 +4,10 @@ import { CREATURES } from '../src/creatures/catalog'
 import { TICK_MS } from '../src/creatures/model/animation'
 import type { Creature } from '../src/creatures/model/creature'
 import { HATCH_MS, SPIN } from '../src/creatures/model/hatch-timeline'
-import { paint } from '../src/creatures/model/paint'
-import { sceneAt } from '../src/ui/hatch/scene'
+import { CELL_HEIGHT, paint } from '../src/creatures/model/paint'
+import { floorOf, sceneAt } from '../src/ui/hatch/scene'
 import { shadowIndex, shadowOf } from '../src/ui/hatch/shadow'
+import { HATCH_SIZE } from '../src/ui/styles/terminal'
 import { TIERS } from '../src/ui/styles/theme'
 import { petName, wordsIn } from '../src/words'
 
@@ -145,7 +146,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
     // The drawing tells when it is at its end, also where the timer of the hooks module was lost.
     await ui.advance(HATCH_MS)
     await ui.advance(1_000)
-    expect([await read(), (await ui.findAll({ type: 'Button' })).map(({ key }) => key)]).toEqual([expect.stringContaining(name), ['choose', 'close']])
+    expect([await read(), (await ui.findAll({ type: 'Button' })).map(({ key }) => key)]).toEqual([expect.stringContaining(name), ['choose', 'stats', 'close']])
     await ui.unmount()
   })
 
@@ -155,10 +156,20 @@ for (const surface of ['terminal', 'desktop'] as const) {
     await click()
     await ui.advance(40)
     expect(await read()).toContain(await hatched())
-    expect((await ui.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['choose', 'close'])
+    expect((await ui.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['choose', 'stats', 'close'])
     const still = JSON.stringify(await ui.drawn({ in: 'hatch' }))
     await ui.advance(2_000)
     expect(JSON.stringify(await ui.drawn({ in: 'hatch' })) === still).toBe(true)
     await ui.unmount()
   })
 }
+
+test('in the smallest window the tallest creature and its shadow stand on the floor whole', () => {
+  const tallest = Math.max(...ALL.map(({ height }) => height))
+  for (const rows of [HATCH_SIZE.least.rows, HATCH_SIZE.least.rows + 1, HATCH_SIZE.large.rows, HATCH_SIZE.most.rows]) {
+    const height = rows * CELL_HEIGHT
+    expect([rows, floorOf(height) >= tallest, floorOf(height) <= height, floorOf(height) % CELL_HEIGHT]).toEqual([rows, true, true, 0])
+  }
+  // Where there is room, the floor is where the sketch has it.
+  expect(floorOf(HEIGHT)).toBe(FLOOR)
+})

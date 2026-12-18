@@ -23,17 +23,20 @@ export type EggProps = {
   rows?: number
   open: () => Promise<unknown>
   choose: () => Promise<unknown>
+  /** Opens the card of who came out. */
+  stats: () => Promise<unknown>
   close: () => Promise<unknown>
 }
 
-/** The screen of the large egg, with the keys for who has no mouse: to open it, and then to choose who came out. While it opens there are none, so that nobody misses who it is. */
-export function drawEggPane({ Box, Button }: Parts, { art, phase, isFirst, words, columns, rows, open, choose, close }: EggProps): RenderElement {
+/** The screen of the large egg, with the keys for who has no mouse: to open it, and then to choose who came out or see its card. While it opens there are none, so that nobody misses who it is. */
+export function drawEggPane({ Box, Button }: Parts, { art, phase, isFirst, words, columns, rows, open, choose, stats, close }: EggProps): RenderElement {
   return (
     <Box {...eggStyles.pane} width={columns} minHeight={rows}>
       {art}
       <Box {...eggStyles.buttons}>
         {phase === 'egg' && <Button key="open-egg" hotkey="o" label={words.openEgg} onPress={open} />}
         {phase === 'shown' && !isFirst && <Button key="choose" hotkey="p" label={words.choose} onPress={choose} />}
+        {phase === 'shown' && <Button key="stats" hotkey="s" label={words.showStats} onPress={stats} />}
         {phase === 'shown' && <Button key="close" hotkey="c" role="dismiss" label={words.close} onPress={close} />}
       </Box>
     </Box>

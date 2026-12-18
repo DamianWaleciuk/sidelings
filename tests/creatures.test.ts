@@ -1,10 +1,11 @@
 import { expect, test } from 'claude-code/testing'
 
 import { EMPTY } from '../src/creatures/model/creature'
-import { CELL_HEIGHT, CELL_WIDTH, paint } from '../src/creatures/model/paint'
+import { CELL_HEIGHT, CELL_WIDTH, SIDE_ROOM, paint } from '../src/creatures/model/paint'
 import { CREATURES } from '../src/creatures/catalog'
 import duck from '../src/creatures/catalog/rubber-duck'
 import snail from '../src/creatures/catalog/snail'
+import wolfit from '../src/creatures/catalog/wolfit'
 import { GAITS, STRIDE } from '../src/creatures/model/gait'
 import { createIdler } from '../src/creatures/model/idle'
 import { OWN_LINES } from '../src/creatures/model/lines'
@@ -42,9 +43,11 @@ for (const [id, creature] of Object.entries(CREATURES)) {
   })
 
   test(`${id} is of a size that leaves room for its bubble`, () => {
-    expect([20, 24, 28]).toContain(creature.width)
-    // With the four rows kept for a hop. The rabbit came before the rule.
-    expect(id === 'rabbit' ? [28] : [20, 24]).toContain(creature.height)
+    // Without the room on its sides, which is blank but for a shake.
+    expect([20, 24, 28]).toContain(creature.width - 2 * SIDE_ROOM)
+    // With the four rows kept for a hop. The rabbit came before the rule; Wolfit is taller on purpose, by the owner's decision of 2026-12-18.
+    const TALL: Readonly<Record<string, number>> = { rabbit: 28, wolfit: 32 }
+    expect(TALL[id] !== undefined ? [TALL[id]] : [20, 24]).toContain(creature.height)
     // The eyes are under what a bubble may cover, and over the blanket.
     const eyes = creature.acts.breathe[0].grid.flatMap((row, y) => (row.includes('E') ? [y] : []))
     expect([Math.min(...eyes) >= 8, Math.max(...eyes) < creature.height - 4]).toEqual([true, true])
@@ -188,6 +191,28 @@ test('idling goes through all four acts in an order that changes, the same for t
   expect(actsOf(1)).toEqual(orders[0])
 })
 
+test('an own act may hold a paw out into the room at the side, and wink with one eye', () => {
+  const { signature } = wolfit.acts
+  const isOut = (row: string) => row.slice(0, SIDE_ROOM) !== EMPTY.repeat(SIDE_ROOM) || row.slice(-SIDE_ROOM) !== EMPTY.repeat(SIDE_ROOM)
+  expect(signature.some(({ grid }) => grid.some(isOut))).toBe(true)
+  expect(signature.every(({ grid }) => grid.every(row => row.length === wolfit.width))).toBe(true)
+  // A wink: an eye shut on the left, the right one round.
+  const eyes = (grid: readonly string[]) => grid.map(row => [...row].map(key => (key === 'E' ? 'E' : '.')).join(''))
+  const winks = signature.map(({ grid }) => eyes(grid)).filter(rows => {
+    const dots = rows.flatMap((row, y) => [...row].flatMap((key, x) => (key === 'E' ? [[x, y] as const] : [])))
+    const [left, right] = [dots.filter(([x]) => x < wolfit.width / 2), dots.filter(([x]) => x >= wolfit.width / 2)]
+    return new Set(left.map(([, y]) => y)).size === 1 && new Set(right.map(([, y]) => y)).size === 2
+  })
+  expect(winks.length).toBeGreaterThan(0)
+})
+
+test('a scene may hold a paw out into the room at the side too', () => {
+  const { special } = wolfit.animations
+  expect(special.every(({ grid }) => grid.every(row => row.length === wolfit.width))).toBe(true)
+  // The grey of its arm, and not only light of the scene, in the room on its right.
+  expect(special.some(({ grid }) => grid.some(row => row.slice(-SIDE_ROOM).includes('O')))).toBe(true)
+})
+
 test('a floating creature rises and sinks without a squat', () => {
   const [sit, squashed, lifted, leftUp, rightUp] = [['s'], ['q'], ['l'], ['a'], ['b']] as const
   expect(GAITS.float({ sit, squashed, lifted, leftUp, rightUp })).toEqual([
@@ -201,7 +226,7 @@ test('a floating creature rises and sinks without a squat', () => {
 test('a creature seen from the side keeps its face on the left, and turns round to go right', () => {
   const { acts, stride, width } = snail
   const eyes = acts.breathe[0].grid.flatMap(row => [...row].flatMap((key, x) => (key === 'E' ? [x] : [])))
-  expect([Math.min(...eyes), Math.max(...eyes)]).toEqual([3, 8])
+  expect([Math.min(...eyes), Math.max(...eyes)]).toEqual([3 + SIDE_ROOM, 8 + SIDE_ROOM])
   expect(Math.max(...eyes)).toBeLessThan(width / 2)
   const turned = stride.left.map(step => ({ ...step, grid: step.grid.map(row => [...row].reverse().join('')) }))
   expect(stride.right).toEqual(turned)

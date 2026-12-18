@@ -5,6 +5,8 @@ import type { Grid, Palette } from './creature'
 /** A braille character holds a block of dots this size. */
 export const CELL_WIDTH = 2
 export const CELL_HEIGHT = 4
+/** Blank dots on either side of every frame of a creature, so that it can shake and rock without losing a side. */
+export const SIDE_ROOM = CELL_WIDTH
 
 export const BRAILLE_BASE = 0x2800
 /** The bit of each dot, by row and then column, as Unicode numbers them. */

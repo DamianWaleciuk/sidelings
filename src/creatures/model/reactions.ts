@@ -1,7 +1,7 @@
 import { HURT_MS } from '../../click-rules'
 import { inTicks } from './animation'
 import { EMPTY } from './creature'
-import { CELL_HEIGHT, CELL_WIDTH } from './paint'
+import { CELL_HEIGHT, CELL_WIDTH, SIDE_ROOM } from './paint'
 import { CLEAR } from './scene'
 import type { Animation, Creature, Grid, Palette } from './creature'
 import type { HalfRows } from './recipe'
@@ -153,6 +153,7 @@ export function createReactions({ grave, props, risen }: Reactions, poses: Poses
     petted: createPetted(createJoy(poses)),
     hurt: createHurt(poses),
     grave: createGrave(standing.map(row => row.replaceAll(CLEAR, EMPTY)), standing.length - grave.length),
-    risen: inTicks(poses.play(risen, { ...props, grave: standing })),
+    // The scene lays its props beside the room on the sides of the frame.
+    risen: inTicks(poses.play(risen, { ...props, grave: standing.map(row => row.slice(SIDE_ROOM, row.length - SIDE_ROOM)) })),
   }
 }

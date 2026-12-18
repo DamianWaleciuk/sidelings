@@ -12,6 +12,7 @@ import { beginGrowth, countEggs, hasNoPet, isAway } from '../src/pet/growth/grow
 import { expOfTurn } from '../src/pet/growth/level'
 import { currentHatching } from '../src/pet/hatching'
 import { moodAbout } from '../src/pet/nature'
+import { petOnCard } from '../src/pet/on-card'
 import { bubbleCuts, footerRows, isPetInPane, noteCuts, movePet, movePetAfterDrawing, countAgents, noteAgentRow, noteStatusLine } from '../src/pet/place'
 import { isQueued } from '../src/pet/queue'
 import { currentBubble, hush, notePerson, say } from '../src/pet/speech'
@@ -42,10 +43,12 @@ import { parseMessage } from '../src/ui/terminal/messages'
 import { drawOverPane } from '../src/ui/terminal/over-pane'
 import { drawQueued } from '../src/ui/terminal/queued'
 import { sizeOf } from '../src/ui/terminal/standing-pet'
-import type { Mood } from '../types'
+import type { Act, Mood } from '../types'
 
 /** How long the way back stays on the screen after the pet was hidden. */
 const HIDDEN_MS = 12_000
+/** A creature on the card that is not out. */
+const STILL: Act = { mood: 'idle', id: 0 }
 /** And how long it is told where the egg is, to somebody with no pet. */
 const EGG_TOLD_MS = 12_000
 /** Prompts that come from the person; the others, such as those on a schedule, come also with nobody there. */
@@ -206,8 +209,10 @@ export const register: Register = on => {
     const { placement, bodyColumns, scroll } = e.props
     // The card has the pet on it, so the one it would cover beside the prompt goes.
     if (e.surface === 'terminal') await movePetAfterDrawing($, placement === 'inline')
-    const act = await currentAct($)
-    const pet = await currentPet($)
+    const pet = await petOnCard($)
+    const isOut = !(await loadSettings($)).isHidden && (await currentPet($)).id === pet.id
+    // Another one stands still, as it is not out to do anything.
+    const act = isOut ? await currentAct($) : STILL
     return drawCard($.ui.resolve(e), {
       pet,
       words: await loadWords($),
@@ -221,6 +226,12 @@ export const register: Register = on => {
         await closePane($, CARD_PANE)
         await openMenu($)
       },
+      choose: isOut
+        ? undefined
+        : async () => {
+            await closePane($, CARD_PANE)
+            await choosePet($, pet.id)
+          },
       close: () => closePane($, CARD_PANE),
     })
   })
@@ -284,6 +295,10 @@ export const register: Register = on => {
       choose: async () => {
         await closeEgg($)
         if (creature !== undefined) await choosePet($, creature.id)
+      },
+      stats: async () => {
+        await closeEgg($)
+        if (creature !== undefined) await openCard($, creature)
       },
       close: () => closeEgg($),
     })

@@ -190,7 +190,10 @@ export class Stage {
       isMotionReduced: false,
       beneath: [],
     }
-    return this.box({ width, height, flexShrink: 0 }, this.draw(draw(props, surface)))
+    const drawn = this.box({ width, height, flexShrink: 0 }, this.draw(draw(props, surface)))
+    // A bubble over the head, which a scene may draw higher (`BUBBLE_LIFT`).
+    const isOverHead = module === './Bubble.tsx' && typeof (props as { tip?: unknown } | undefined)?.tip === 'number'
+    return isOverHead ? drawn.replace('class="box"', 'class="box over-head"') : drawn
   }
 
   /** A picture stopped at its moment, in the colour of the editor's text. One played once is drawn anew each time, so it is at its start. */

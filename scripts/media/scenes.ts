@@ -80,10 +80,10 @@ const px = (columns: number, rows: number) => ({ x: columns * CHAR.width, y: row
 const titled = (body: string) =>
   `<div class="title"><i style="left:12px;background:#ff5f57"></i><i style="left:28px;background:#febc2e"></i><i style="left:44px;background:#28c840"></i>claude</div>${body}`
 
-type Window = { rows: number; columns?: number; /** What is drawn over all of it at a moment. */ over?: (ms: number) => string }
+type Window = { rows: number; columns?: number; /** What is drawn over all of it at a moment. */ over?: (ms: number) => string; /** Whether a bubble over the head is drawn a little higher (`BUBBLE_LIFT`). */ isLifted?: boolean }
 
 /** A window of the terminal with its prompt, the pet beside it or on top of the pane, whichever is open. */
-function terminalScene(id: string, { rows, columns = COLUMNS, over = () => '' }: Window, lengthMs: number, tokens: number, cues: readonly Cue[]): Scene {
+function terminalScene(id: string, { rows, columns = COLUMNS, over = () => '', isLifted = false }: Window, lengthMs: number, tokens: number, cues: readonly Cue[]): Scene {
   const pet = creature(id)
   const stage = new Stage('terminal', FOOTER + ROWS.box)
   const at = play(cues, tokens)
@@ -133,7 +133,7 @@ function terminalScene(id: string, { rows, columns = COLUMNS, over = () => '' }:
         : ''
       const body = `${talk.join('')}${spinner}<div class="row"> </div>${open}${prompt.join('')}`
       return titled(
-        `<div class="terminal" style="height:${size.y}px;margin:0 ${CHAR.width}px"><div style="position:absolute;bottom:0;left:0;right:0">${body}</div>${beside}${over(ms)}</div>`,
+        `<div class="terminal${isLifted ? ' lift' : ''}" style="height:${size.y}px;margin:0 ${CHAR.width}px"><div style="position:absolute;bottom:0;left:0;right:0">${body}</div>${beside}${over(ms)}</div>`,
       )
     },
   }
@@ -147,19 +147,19 @@ const told = (text: string) => `${blank}<div class="row">● ${text}</div>`
 
 const FIX = 'the login loops back to itself, fix it and commit'
 
-/** A whole turn: a prompt, an error, a commit it likes, and fire at the end. */
+/** A whole turn: a prompt, an error taken on the chest, a commit it likes, and power charged at the end. */
 const work = (): Scene =>
-  terminalScene('dragon', { rows: 24 }, 25_400, 48_200, [
-    [0, { say: 'Sound the fanfare! ...A paper clip fell down. It will do.' }],
+  terminalScene('wolfit', { rows: 24, isLifted: true }, 25_400, 48_200, [
+    [0, { say: 'Coach on deck! Set one: a big smile.' }],
     [1_800, { type: FIX }],
     [3_400, { say: null }],
-    [4_500, { typed: '', add: said(FIX), isWorking: true, say: 'Lower the drawbridge! It is a ruler. So are we.', mood: 'idle' }],
+    [4_500, { typed: '', add: said(FIX), isWorking: true, say: 'Badge in, bag down, first set begins. Welcome!', mood: 'idle' }],
     [7_700, { say: null }],
-    [8_700, { add: did('<b>Bash</b>(npm test)', '2 failed, 41 passed', 'bad'), mood: 'sad', say: 'An uprising in the logs! Our armour! The left walnut!' }],
+    [8_700, { add: did('<b>Bash</b>(npm test)', '2 failed, 41 passed', 'bad'), mood: 'sad', say: 'Took it on the chest. Nothing! Next.' }],
     [12_200, { mood: 'idle', say: null }],
     [13_000, { add: did('<b>Update</b>(src/auth/session.ts)', 'Added 3 lines, removed 1 line') }],
     [14_600, { add: did('<b>Bash</b>(npm test)', '43 passed') }],
-    [15_800, { add: did('<b>Bash</b>(git commit -m "fix: keep the session")', '1 file changed'), mood: 'happy', say: 'A commit! Into the hoard! We shall sleep on that one.' }],
+    [15_800, { add: did('<b>Bash</b>(git commit -m "fix: keep the session")', '1 file changed'), mood: 'happy', say: 'Committed! Like to a training plan. Proud of you.' }],
     [19_600, { add: told('Fixed and committed. The session was read before it was saved.'), isWorking: false, mood: 'special', say: null }],
     [24_400, { mood: 'idle' }],
   ])

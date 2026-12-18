@@ -49,6 +49,7 @@ export const en = {
   wake: 'wake',
   close: 'close',
   choose: 'choose',
+  showStats: 'show stats',
   chosen: 'chosen',
   hide: "Don't show a sideling",
   takeHalf: 'take half back',

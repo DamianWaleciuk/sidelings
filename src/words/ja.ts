@@ -41,6 +41,7 @@ export const ja: Words = {
   wake: '起こす',
   close: '閉じる',
   choose: '選ぶ',
+  showStats: 'ステータスを見る',
   chosen: '選択中',
   hide: 'ペットを表示しない',
   takeHalf: '半分戻す',

@@ -56,12 +56,14 @@ export type CardProps = {
   limit?: number
   spacing: Spacing
   feed: () => Promise<unknown>
+  /** Brings the pet out, where the card is of one that is not. */
+  choose?: () => Promise<unknown>
   close: () => Promise<unknown>
 }
 
 /** The pet as a character card: its name and stars on top, then its picture beside its tastes, and under them its character and its stats, as wide as the card. */
 export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderElement {
-  const { pet, words, since, art, columns, rows, limit = Infinity, spacing, feed, close } = card
+  const { pet, words, since, art, columns, rows, limit = Infinity, spacing, feed, choose, close } = card
   const colour = pet.palette.O
   const { name, character } = pet.about[words.language]
   const facts = [...tastesOf(pet, words), ...(since === undefined ? [] : [[words.facts.since, words.day(since)] as const])]
@@ -101,7 +103,7 @@ export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderE
         {art.stats(stats, inside, spacing)}
       </Box>
       <Box {...cardStyles.buttons}>
-        <Button key="card-feed" hotkey="f" label={words.feed} onPress={feed} />
+        {choose === undefined ? <Button key="card-feed" hotkey="f" label={words.feed} onPress={feed} /> : <Button key="choose" hotkey="p" label={words.choose} onPress={choose} />}
         <Button key="close" hotkey="c" role="dismiss" label={words.close} onPress={close} />
       </Box>
     </Box>

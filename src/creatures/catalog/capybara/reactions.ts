@@ -4,43 +4,34 @@ import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Reactions } from '../../model/reactions'
 
-const EAR_DOWN: HalfRows = {
-  0: '..............',
-  1: '..............',
-  2: '....OOOOOOOOOO',
-  3: '.OOOO.........',
-  4: '.OO.O.........',
-}
-
-/** The orange has slid off the middle and lies on the other ear. */
-const SLID: HalfRows = {
-  0: '.AAAAAA.......',
-  1: 'AAAAAAAA......',
-  2: 'AAAAAAAAOOOOOO',
-  3: '.AAAAAA.......',
+/** A bump has come up on its flat head, and the ear is knocked flat behind it. */
+const BUMPED: HalfRows = {
+  0: '....OO..................',
+  1: '...O..O...OOOO..........',
+  2: '..O....OOO....OOOO......',
 }
 
 /** A tub of staves with a cross cut out of it. */
 const TUB: Grid = mirrored([
-  'KKKKKKKKKKKKKK',
-  'KKKKKKKKKKKKKK',
-  '.KKK KKK KKKK ',
-  '.KKK KKK KKKK ',
-  '.KKK KKK K    ',
-  '.KKK KKK K    ',
-  '.KKKKKKKKKKKK ',
-  '.KKKKKKKKKKKK ',
-  '..KK KKK KKKK ',
-  '..KK KKK KKKK ',
-  '..KK KKK KKKKK',
-  '..KKKKKKKKKKKK',
+  'KKKKKKKKKKKK',
+  'KKKKKKKKKKKK',
+  '.KK KKK KKK ',
+  '.KK KKK KKK ',
+  '.KK KKK K   ',
+  '.KK KKK K   ',
+  '.KKKKKKKKKK ',
+  '.KKKKKKKKKK ',
+  '..K KKK KKK ',
+  '..K KKK KKK ',
+  '..K KKK KKKK',
+  '..KKKKKKKKKK',
 ])
 /** Its orange floats in the water, just where it is on its head. */
 const ORANGE: Grid = ['.AAAAAA.', 'AAAAAAAA', 'AAAAAAAA', 'AAAAAAAA']
-const WATER: Grid = ['.'.repeat(28), '.'.repeat(28), '..WW..WW............WW..WW..', '.WWWWWWWWW........WWWWWWWWW.']
+const WATER: Grid = ['.'.repeat(24), '.'.repeat(24), '..WW..WW........WW..WW..', '.WWWWWWW........WWWWWWW.']
 
 /** All that shows of it over the tub. */
-const INSIDE: HalfRows = Object.fromEntries(Array.from({ length: 8 }, (_, row) => [row + 8, '..............']))
+const INSIDE: HalfRows = Object.fromEntries(Array.from({ length: 8 }, (_, row) => [row + 8, '.'.repeat(24)]))
 
 const props = {
   ...PROPS,
@@ -56,19 +47,18 @@ export const REACTIONS: Reactions = {
     bits: [['AAAAA', 'A.A.A', '.AAA.'], ['..A..', '.AAA.', 'A.AAA', 'AAAAA', '.AAA.'], ['.SS', 'S..', '.S.', '..S', 'SS.']],
     way: 'float',
   },
-  hurt: { left: EAR_DOWN, right: SLID },
-  grave: [...lay(WATER, ORANGE, 10, 0), ...TUB],
+  hurt: { left: BUMPED, mouth: 'smile' },
+  grave: [...lay(WATER, ORANGE, 8, 0), ...TUB],
   props,
   risen: [
-    { isGone: true, over: [['grave', 0, 0]], ms: 300 },
-    { left: INSIDE, right: INSIDE, eyes: 'closed', over: [['tub', 0, 8]], ms: 300 },
-    { left: INSIDE, right: INSIDE, eyes: 'closed', lift: 4, over: [['tub', 0, 8]], ms: 350 },
-    { left: INSIDE, right: INSIDE, eyes: 'boredLeft', lift: 4, over: [['tub', 0, 8]], ms: 350 },
-    { eyes: 'closed', lift: 8, over: [['jet', 0, 12]], ms: 200 },
-    { eyes: 'closed', lift: 8, over: [['jet', 0, 12, 'flip']], ms: 150 },
-    { eyes: 'closed', lift: 8, over: [['jet', 0, 13]], ms: 150 },
-    { eyes: 'closed', lift: 4, over: [['low', 0, 16]], ms: 150 },
-    { eyes: 'boredLeft', over: [['puddle', 0, 19]], ms: 300 },
-    { ms: 200 },
+    { isGone: true, over: [['grave', 0, 0]], ms: 320 },
+    { left: INSIDE, eyes: 'closed', over: [['tub', 0, 8]], ms: 320 },
+    { left: INSIDE, eyes: 'closed', lift: 4, over: [['tub', 0, 8]], ms: 360 },
+    { left: INSIDE, eyes: 'boredLeft', lift: 4, over: [['tub', 0, 8]], ms: 360 },
+    { eyes: 'open', lift: 4, over: [['jet', 0, 16]], ms: 200 },
+    { eyes: 'open', lift: 4, over: [['jet', 0, 16, 'flip']], ms: 160 },
+    { eyes: 'closed', over: [['low', 0, 16]], ms: 160 },
+    { eyes: 'boredLeft', over: [['puddle', 0, 19]], ms: 320 },
+    { ms: 160 },
   ],
 }

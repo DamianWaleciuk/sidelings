@@ -153,7 +153,7 @@ test('a click draws once, and the pet is met at the end', async (...args) => {
   await clock.advance(20)
   expect([pets(), read('growth')]).toEqual([['rabbit', drawn], { level: 2, exp: 0 }])
   expect(await eggs()).toEqual(['tile-rabbit', `tile-${drawn}`])
-  expect((await screen.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['choose', 'close'])
+  expect((await screen.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['choose', 'stats', 'close'])
   await screen.unmount()
 })
 
@@ -175,7 +175,7 @@ for (const surface of SURFACES) {
     await click()
     await clock.advance(HATCH_MS)
     expect([pets(), read('pets')]).toEqual(after)
-    expect((await screen.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['choose', 'close'])
+    expect((await screen.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['choose', 'stats', 'close'])
     await screen.unmount()
   })
 }
@@ -187,7 +187,7 @@ test('two clicks at once, at a clock that goes on between them, still come to th
   for (let ms = 0; ms < 20; ms++) await clock.advance(1)
   await both
   await clock.advance(HATCH_MS + 1_000)
-  expect([pets().length, (await screen.findAll({ type: 'Button' })).map(({ key }) => key)]).toEqual([2, ['choose', 'close']])
+  expect([pets().length, (await screen.findAll({ type: 'Button' })).map(({ key }) => key)]).toEqual([2, ['choose', 'stats', 'close']])
   await screen.unmount()
 })
 
@@ -268,7 +268,7 @@ test('the first one comes out and greets once its screen is closed', async (...a
   await clock.advance(HATCH_MS + 10)
   const [first = ''] = pets()
   expect(read('settings')).toMatchObject({ pet: first, isHidden: false, isAsleep: false })
-  expect([(await screen.findAll({ type: 'Button' })).map(({ key }) => key), said()]).toEqual([['close'], undefined])
+  expect([(await screen.findAll({ type: 'Button' })).map(({ key }) => key), said()]).toEqual([['stats', 'close'], undefined])
   await screen.press({ key: 'close' })
   await screen.unmount()
   expect([[...open], linesFor(CREATURES[first]!, 'en', 'hello').includes(said()!)]).toEqual([[], true])
@@ -288,6 +288,28 @@ test('a later one comes out only where it is chosen', async (...args) => {
     await screen.unmount()
     expect([(read('settings') as { pet: string }).pet === pets().at(-1), said() !== undefined]).toEqual([isOut, isOut])
   }
+})
+
+test('the card of who came out can be opened, and brings it out where it is not', async (...args) => {
+  const [$] = args
+  const { openEgg, pets, said, read, open, clock } = start(args, { ...ONE_EGG, settings: { pet: 'rabbit' } })
+  const screen = await openEgg()
+  await screen.press({ key: 'open-egg' })
+  await clock.advance(HATCH_MS)
+  const drawn = pets().at(-1)!
+  await screen.press({ key: 'stats' })
+  await screen.unmount()
+  expect([...open]).toEqual(['stats'])
+  const card = await $.ui.mount(pane('stats'))
+  expect((await card.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['choose', 'close'])
+  expect(await card.find({ type: 'Text', text: CREATURES[drawn]!.about.en.name.toUpperCase() })).toBeDefined()
+  await card.press({ key: 'choose' })
+  await card.unmount()
+  expect([(read('settings') as { pet: string }).pet, said() !== undefined, [...open]]).toEqual([drawn, true, []])
+  // The pet that is out has its card as before.
+  const again = await $.ui.mount(pane('stats'))
+  expect((await again.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['card-feed', 'close'])
+  await again.unmount()
 })
 
 /** What two sessions have in common. */

@@ -14,6 +14,9 @@ import type { PetProps } from './Pet'
 /** How much room a creature takes, in characters. */
 export const sizeOf = ({ width, height }: Creature) => ({ columns: width / CELL_WIDTH, rows: height / CELL_HEIGHT })
 
+/** The row of characters, from the top of the creature's frame, that its eyes are in. `still` is drawn alone, so this builds no other frame. */
+export const eyeRowOf = ({ still }: Creature): number => Math.floor(Math.max(0, still.findIndex(row => row.includes('E'))) / CELL_HEIGHT)
+
 export type StandingPet = {
   pet: Creature
   act: Act

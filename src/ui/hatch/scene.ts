@@ -1,3 +1,4 @@
+import { CREATURES } from '../../creatures/catalog'
 import { momentAt } from '../../creatures/model/animation'
 import { EMPTY } from '../../creatures/model/creature'
 import type { Creature, Grid, Palette } from '../../creatures/model/creature'
@@ -27,8 +28,12 @@ export type Scene = {
   turn: number
 }
 
-/** The row of dots everything stands on: where a row of characters ends. */
-export const floorOf = (height: number): number => Math.round((height * SKETCH.floor) / SKETCH.height / CELL_HEIGHT) * CELL_HEIGHT
+/** The highest frame of any creature, in dots: Wolfit's. */
+const TALLEST = Math.max(...Object.values(CREATURES).map(creature => creature.height))
+
+/** The row of dots everything stands on: where a row of characters ends, and low enough in a small window that the tallest creature and its shadow stand there whole. */
+export const floorOf = (height: number): number =>
+  Math.min(height, Math.max(TALLEST, Math.round((height * SKETCH.floor) / SKETCH.height / CELL_HEIGHT) * CELL_HEIGHT))
 
 /** The dots of one picture, and what is drawn on them. */
 function createCanvas({ width, height, scale }: Pick<Scene, 'width' | 'height' | 'scale'>) {

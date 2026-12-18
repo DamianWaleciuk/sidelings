@@ -6,6 +6,9 @@ export const CHAR = { width: 8, height: 16 } as const
 /** Pictures are taken at twice their size, so that they stay sharp on dense screens. */
 export const DENSITY = 2
 
+/** How much higher a bubble over the head is drawn in the GIF of Wolfit, in pixels before `DENSITY`: the terminal moves it only by whole rows, and there its arrow touches the ears. */
+export const BUBBLE_LIFT = 12
+
 /** The terminal's own names for colours. */
 export const THEME: Readonly<Record<string, string>> = { promptBorder: '#7d7d8a', text: TEXT }
 
@@ -34,6 +37,7 @@ img,svg{display:block;flex-shrink:0}
 .pointer{position:absolute;width:1px;height:1px;overflow:visible;fill:#fff;stroke:#111;stroke-width:1.2;stroke-linejoin:round}
 .pointer .press{fill:none;stroke:${ACCENT};stroke-width:2.5}
 .cursor{background:${TEXT};color:${BACKGROUND}}
+.lift .over-head{transform:translateY(-${BUBBLE_LIFT}px)}
 
 .panel{font:13px/18px 'Segoe UI',system-ui,sans-serif;background:#181818;color:#ccc;position:relative;overflow:hidden;display:flex;flex-direction:column}
 .panel .tab{height:35px;line-height:35px;padding:0 16px;border-bottom:1px solid #2b2b2b;font-size:12px;letter-spacing:.3px}

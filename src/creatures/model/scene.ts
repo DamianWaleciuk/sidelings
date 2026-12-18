@@ -5,7 +5,7 @@ import type { Gaze, HalfRows } from './recipe'
 /** A prop by name, with the dots from the left and from the top to put it at; they may be outside of the frame. `flip` mirrors it. */
 export type Placed = readonly [prop: string, x: number, y: number, flip?: 'flip']
 
-/** One step of a scene: the creature, if it is there, moved by `x` dots to the right and `lift` up, with props behind and over it. */
+/** One step of a scene: the creature, if it is there, moved by `x` dots to the right and `lift` up, with props behind and over it. Its rows may reach into the room at the sides, as those of an own act. */
 export type SceneStep = {
   left?: HalfRows
   right?: HalfRows

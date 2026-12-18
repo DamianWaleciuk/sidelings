@@ -41,6 +41,7 @@ export const fr: Words = {
   wake: 'réveiller',
   close: 'fermer',
   choose: 'choisir',
+  showStats: 'voir les stats',
   chosen: 'choisi',
   hide: "N'afficher aucun animal",
   takeHalf: 'reprendre la moitié',

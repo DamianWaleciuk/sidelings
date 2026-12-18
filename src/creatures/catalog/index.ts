@@ -23,6 +23,7 @@ import rubberDuck from './rubber-duck'
 import shiba from './shiba'
 import snail from './snail'
 import wednesdayFrog from './wednesday-frog'
+import wolfit from './wolfit'
 
 export const CREATURES: Readonly<Record<string, Creature>> = {
   axolotl,
@@ -48,4 +49,5 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   shiba,
   snail,
   'wednesday-frog': wednesdayFrog,
+  wolfit,
 }

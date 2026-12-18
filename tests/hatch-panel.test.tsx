@@ -99,6 +99,6 @@ test('in the panel a click plays it, a second one changes nothing, and then it i
   await clock.advance(HATCH_MS)
   const { source, alt } = await picture()
   expect([source.includes('id="s0"'), ALL.some(one => petName(one, 'en') === alt)]).toEqual([false, true])
-  expect((await ui.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['choose', 'close'])
+  expect((await ui.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['choose', 'stats', 'close'])
   await ui.unmount()
 })

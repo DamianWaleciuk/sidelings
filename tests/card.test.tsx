@@ -3,6 +3,7 @@ import { expect, mock, test } from 'claude-code/testing'
 import { CREATURES } from '../src/creatures/catalog'
 import beaver from '../src/creatures/catalog/beaver'
 import rabbit from '../src/creatures/catalog/rabbit'
+import wolfit from '../src/creatures/catalog/wolfit'
 import { CELL_WIDTH, paintSolid } from '../src/creatures/model/paint'
 import { STATS } from '../src/creatures/model/nature'
 import { wordsIn } from '../src/words'
@@ -11,7 +12,7 @@ import { columnsOf } from '../src/text-width'
 import { drawFacts, portraitColumns } from '../src/ui/panel/card-art'
 import { scaleIn } from '../src/ui/grid'
 import { spacingIn } from '../src/ui/panes/card'
-import { PANE_ROWS } from '../src/ui/styles/panes'
+import { CARD, PANE_ROWS } from '../src/ui/styles/panes'
 
 const PANE = {
   plugin: 'sidelings',
@@ -60,7 +61,7 @@ test('a lower window takes the room from between the stats first, then from betw
 test('the card is as wide as its tastes ask for, and its bars with it', async ($, on) => {
   mock.clock(on)
   mock.store(on, { pets: { rabbit: 1 } })
-  for (const [bodyColumns, cells, scale] of [[200, 37, 2], [80, 37, 2], [40, 15, 1]] as const) {
+  for (const [bodyColumns, cells, scale] of [[200, 41, 2], [80, 41, 2], [40, 15, 1]] as const) {
     const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, bodyColumns } })
     const bars = (await ui.findAll({ type: 'Text', text: /^▆+$/ })).map(({ text }) => text.length)
     expect((await ui.find({ key: 'pet' }))?.props.width).toBe((rabbit.width / CELL_WIDTH) * scale)
@@ -142,6 +143,20 @@ test('the largest pet is no wider than its card', async ($, on) => {
     const width = Number((await ui.find({ type: 'Client', key: 'pet' }))?.props.width)
     // The card is 70 columns at most, with its frame and the room inside it.
     expect([bodyColumns, width > 0, width % cells, width <= Math.min(bodyColumns, 70) - 6]).toEqual([bodyColumns, true, 0, true])
+    await ui.unmount()
+  }
+})
+
+test('the tallest pet fits its card, in a full window and a narrow one', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { settings: { pet: 'wolfit' }, pets: { wolfit: 1 } })
+  const tallest = Math.max(...Object.values(CREATURES).map(({ height }) => height))
+  expect(wolfit.height).toBe(tallest)
+  for (const [bodyColumns, most] of [[100, CARD.pictureRows.most], [40, CARD.pictureRows.stacked]] as const) {
+    const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, bodyColumns } })
+    const pet = (await ui.find({ type: 'Client', key: 'pet' }))?.props
+    const [width, height] = [Number(pet?.width), Number(pet?.height)]
+    expect([bodyColumns, height > 0, height <= most, width <= Math.min(bodyColumns, 70) - 6]).toEqual([bodyColumns, true, true, true])
     await ui.unmount()
   }
 })

@@ -41,6 +41,7 @@ export const pt: Words = {
   wake: 'acordar',
   close: 'fechar',
   choose: 'escolher',
+  showStats: 'ver dados',
   chosen: 'escolhido',
   hide: 'Não mostrar nenhum pet',
   takeHalf: 'retirar metade',

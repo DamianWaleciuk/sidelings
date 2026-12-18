@@ -13,7 +13,7 @@ import { COLOURS } from '../styles/theme'
 import type { BubbleProps } from './Bubble'
 import type { ShieldProps } from './Shield'
 import { fitBetween } from './cuts'
-import { drawLamp, drawPet, drawStandingPet, sizeOf, widthOf } from './standing-pet'
+import { drawLamp, drawPet, drawStandingPet, eyeRowOf, sizeOf, widthOf } from './standing-pet'
 
 export type BesideProps = {
   pet: Creature
@@ -69,8 +69,10 @@ export type Placed = { speech: BubbleProps; place: BoxProps }
 /**
  * The bubble over the pet, its arrow always in one place: the row of the top of the
  * pet that shows (or lower, where three lines would not fit over that in a full
- * room), so that the bubble grows upwards from it and stands as far from the pet
- * whatever its lines. It is anchored above the prompt and all that is stacked on it,
+ * room) but never lower than the row right over the eyes, so that the bubble grows
+ * upwards from it and stands as far from the pet whatever its lines. A pet so tall
+ * that this row is on it (Wolfit) has over its head only what fits above all of it;
+ * the rest goes beside it, and only where that fits nowhere over its ears. It is anchored above the prompt and all that is stacked on it,
  * so the footer does not matter, and never reaches over `floatRows`.
  *
  * Where not all of the text fits there, it goes beside the pet if that shows more at
@@ -85,21 +87,30 @@ export function placeBubble({ pet, bubble, floatColumns, floatRows, windowRows, 
 
   // What is stacked on the prompt, which the footer does not tell of.
   const stacked = reachOf(floatRows, windowRows) - floatRows
-  const arrowAt = Math.max(0, Math.min(rows - ROWS.hop - ROWS.box, ROWS.float - (BUBBLE_LINES + BORDERS + TIP_ROWS)) - stacked)
+  // Rows over the prompt's upper line: the top of the pet that shows, and the row right over its eyes, which the arrow may come down to and no further (Wolfit).
+  const top = rows - ROWS.hop - ROWS.box
+  const overEyes = rows + ROWS.floor - ROWS.box - eyeRowOf(pet)
+  const fullRoom = ROWS.float - (BUBBLE_LINES + BORDERS + TIP_ROWS)
+  // So tall that the arrow would come down onto it (Wolfit): over the head goes only what fits above all of it, the rest beside it.
+  const isTall = overEyes > fullRoom && overEyes < top
+  const arrowAt = Math.max(0, (isTall ? top : Math.min(top, Math.max(fullRoom, overEyes))) - stacked)
   const overHead = { right: 0, columns: floatColumns, tipRows: TIP_ROWS, tipColumns: 0, most: floatRows }
   const petRight = margin.right + columns
   const atSide = { right: petRight, columns: floatColumns - petRight, tipRows: 0, tipColumns: ARROW_COLUMNS, most: floatRows }
-  const over = fitBetween(bubble.text, cuts, { ...overHead, bottoms: [arrowAt] })
+  const clear = fitBetween(bubble.text, cuts, { ...overHead, bottoms: [arrowAt] })
+  const over = isTall && clear?.layout.pages.length !== 1 ? fitBetween(bubble.text, cuts, { ...overHead, bottoms: [Math.max(0, overEyes - stacked)] }) : clear
+  const isClear = over === clear && clear?.layout.pages.length === 1
 
   // The rows of the pet over what is stacked: the arrow of a bubble beside it must not point over its head.
   const highest = rows - ROWS.box + ROWS.floor - ROWS.hop - stacked - ARROW_REACH
   const beside = highest >= 0 || over === undefined ? fitBetween(bubble.text, cuts, { ...atSide, bottoms: upTo(Math.max(0, highest)) }) : undefined
 
-  if (isBetterBeside(over?.layout, beside?.layout) && beside) {
+  const isBeside = isTall && !isClear ? beside?.layout.pages.length === 1 || isBetterBeside(over?.layout, beside?.layout) : isBetterBeside(over?.layout, beside?.layout)
+  if (isBeside && beside) {
     const { layout, bottom } = beside
     return { speech: { ...layout, ...look, tip: 'beside' }, place: { ...standingStyles.bubbleBeside, bottom, right: petRight } }
   }
-  const head = over ?? fitBetween(bubble.text, cuts, { ...overHead, bottoms: upTo(floatRows).slice(arrowAt) })
+  const head = over ?? fitBetween(bubble.text, cuts, { ...overHead, bottoms: upTo(floatRows).slice(Math.min(arrowAt, Math.max(0, overEyes - stacked))) })
   return head && { speech: { ...head.layout, ...look, tip: margin.right + columns / 2 }, place: { ...standingStyles.bubbleOverHead, bottom: head.bottom } }
 }
 

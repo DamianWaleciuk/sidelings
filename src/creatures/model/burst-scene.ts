@@ -1,7 +1,7 @@
 import { BURST_HEIGHT } from '../../click-rules'
 import { BURST_LENGTH_MS, createBurst } from './burst'
 import { EMPTY } from './creature'
-import { CELL_HEIGHT, CELL_WIDTH } from './paint'
+import { CELL_HEIGHT, CELL_WIDTH, SIDE_ROOM } from './paint'
 import { moved } from './reactions'
 import type { Animation, Creature, Grid, Palette, Step } from './creature'
 import type { Burst, Move } from './reactions'
@@ -77,7 +77,9 @@ export function createBurstScene(burst: Burst, joy: readonly [Move, ...Move[]], 
     covers.set(pose, cover)
     return { grid: moved(pose, x, lift), cover: moved(cover, x, lift), ms }
   })
-  const sky = createBurst(burst, { width, height: BURST_HEIGHT + joy[0].pose.length })
+  // Over the creature itself, as it was before its frames had room on their sides.
+  const room = EMPTY.repeat(SIDE_ROOM)
+  const sky = createBurst(burst, { width: width - 2 * SIDE_ROOM, height: BURST_HEIGHT + joy[0].pose.length }).map(step => ({ ...step, grid: step.grid.map(row => room + row + room) }))
   const steps = inStep(sky, pets).map(({ some: { grid: behind }, other: { grid: pet, cover }, ms }): Step => ({
     grid: behind.map((row, y) =>
       [...row].map((key, x) => {

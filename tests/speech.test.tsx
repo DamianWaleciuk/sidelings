@@ -10,9 +10,14 @@ import { OCCASIONS, TOPICS } from '../src/creatures/model/personality'
 import type { Occasion, Personality } from '../src/creatures/model/personality'
 import { bottomEdge, layoutBubble, pageBubble } from '../src/ui/bubble-layout'
 import { marginIn, placeBubble, reachOf } from '../src/ui/terminal/beside-prompt'
-import { placeAround } from '../src/ui/terminal/standing-pet'
+import { eyeRowOf, placeAround } from '../src/ui/terminal/standing-pet'
 import { PET_MARGIN } from '../src/ui/styles/terminal'
 import { wrap } from '../src/text-width'
+
+/** Wolfit, the tallest, has its eyes so high that over its head the arrow stays above them with room for two lines only: three go beside it. */
+const LINES_OVER: Readonly<Record<string, number>> = { wolfit: 1 }
+/** The rows of what shows of a creature that the frame of a bubble over it covers: the tips of the rabbit's ears. */
+const COVERED: Readonly<Record<string, number>> = { rabbit: 1 }
 
 const CELL = {
   plugin: 'sidelings',
@@ -377,12 +382,16 @@ test('a bubble stands over what shows of every creature, whatever its size', () 
     for (const count of [1, 2, 3]) {
       const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
       const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows: 8, windowRows: 50 })
+      if (count > (LINES_OVER[pet.id] ?? 3)) {
+        expect([pet.id, count, placed?.speech.tip, placed?.speech.pages.length]).toEqual([pet.id, count, 'beside', 1])
+        continue
+      }
       expect(placed?.speech.pages.map(page => page.length)).toEqual([count])
       // Over the footer and the floor, without the empty row kept for a hop.
       const shown = pet.height / 4 - 1
       // `bottom` counts from the line clear of the prompt, which is the box and the footer over the floor here. The frame stands over the arrow.
       const covered = Math.max(0, shown - (Number(placed?.place.bottom) + 1 + 2))
-      expect([pet.id, count, covered]).toEqual([pet.id, count, pet.id === 'rabbit' ? 1 : 0])
+      expect([pet.id, count, covered]).toEqual([pet.id, count, COVERED[pet.id] ?? 0])
     }
   }
 })
@@ -429,6 +438,12 @@ test('a bubble over a creature has its arrow whatever its lines, and the arrow s
         const bottom = Number(placed?.place.bottom)
         // The rows of the pet from its top that the arrow is on, where the head is `rows - 2` over the anchor, less what is stacked.
         const arrowRow = rows - 2 - (8 - floatRows) - bottom - 1
+        if (count > (LINES_OVER[pet.id] ?? 3)) {
+          // Beside the pet, or over it a page at a time, never over the eyes.
+          const isClear = placed?.speech.tip === 'beside' || (placed !== undefined && placed.speech.pages.length > 1 && arrowRow < eyeRow)
+          expect([pet.id, count, floatRows, isClear]).toEqual([pet.id, count, floatRows, true])
+          continue
+        }
         expect([pet.id, count, floatRows, typeof placed?.speech.tip, bottom + count + 3 <= floatRows, arrowRow < eyeRow]).toEqual([pet.id, count, floatRows, 'number', true, true])
       }
     }
@@ -440,7 +455,7 @@ test('the arrow of a bubble stays in one place whatever its lines, and the bubbl
   for (const pet of Object.values(CREATURES)) {
     for (const windowRows of [24, 50]) {
       for (const floatRows of [8, 7]) {
-        const bottoms = [1, 2, 3].map(count => {
+        const bottoms = [1, 2, 3].slice(0, LINES_OVER[pet.id] ?? 3).map(count => {
           const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
           return placeBubble({ pet, bubble, floatColumns: 40, floatRows, windowRows })?.place.bottom
         })
@@ -478,13 +493,19 @@ test('in a low window the arrow stays off the eyes too, or is beside the pet', (
 
 // A test for each creature, as all in one take seconds.
 for (const pet of Object.values(CREATURES)) {
+  // Its frames have room for a shake on their sides, so in a low window a long line may turn a page, as the owner chose.
   test(`in a window of 18 rows no line of ${pet.id} is cut`, () => {
     for (const [code, own] of Object.entries(pet.lines)) {
       const cut = Object.values(own).flat().flatMap(line => GENDERS.map(gender => speakTo(gender, line))).filter(text => {
         const placed = placeBubble({ pet, bubble: { id: 1, text }, floatColumns: 40, floatRows: 6, windowRows: 18 })
-        return placed === undefined || placed.speech.pages.length > 1
+        return placed === undefined || placed.speech.pages.length > 2
       })
       expect([code, cut]).toEqual([code, []])
     }
   })
 }
+
+test('the eyes are found in the still drawing, whatever the height of the creature', () => {
+  const wolfit = CREATURES['wolfit']
+  expect([eyeRowOf(rabbit), wolfit && eyeRowOf(wolfit)]).toEqual([4, 3])
+})

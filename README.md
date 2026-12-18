@@ -9,7 +9,7 @@
 ![7 languages](https://img.shields.io/badge/speaks-7_languages-7fc98b)
 ![Everything stays on your computer](https://img.shields.io/badge/storage-local_only-8e8e99)
 
-<img src="media/terminal.gif" width="850" alt="A dragon beside the terminal prompt: it greets, works along, panics at failing tests, cheers a commit and breathes fire when the work is done">
+<img src="media/terminal.gif" width="850" alt="A wolf coach in a blue hoodie beside the terminal prompt: it greets, works along, takes failing tests on the chest, cheers a commit and charges up its power when the work is done">
 
 [Features](#features) · [Install](#install) · [How it works](#how-it-works) · [Feeding](#feeding) · [Eggs](#eggs-and-levels) · [Creatures](#creatures) · [Commands](#commands) · [Privacy](#tokens-and-privacy)
 
@@ -20,7 +20,7 @@
 - **Reacts to your work.** It works while Claude works, is sad about errors, gets bored when nothing happens and naps after a while.
 - **Comments in its own words.** It notices your prompts, failing tests, commits, late nights and the file you have edited for the fifth time.
 - **Has a character.** Every creature has its own stats, tastes, hobby, food and way of speaking. Some adore you, some roast you.
-- **Puts on a show.** Each has one big scene of its own, such as breathing fire, for when a long turn is over.
+- **Puts on a show.** Each has one big scene of its own, such as charging up its power, for when a long turn is over.
 - **Answers every click.** Pet it and confetti flies. Overdo it and it ends up in a grave, but never for long.
 - **Hatches from eggs.** You begin with one, and every level brings another. Who is in it is a surprise, from one star to five.
 - **Lives where you do.** Beside the prompt in the terminal and the desktop app, strolling above it in VS Code.
@@ -96,13 +96,15 @@ The emptier the bowl, the rarer the remarks, and `/sidelings punish` takes token
 
 Your first egg waits in `/sidelings pets`. Open it, and whoever hatches moves in beside your prompt.
 
-After that you earn EXP together: for the time Claude works with your pet out, for its own remarks and, now and then, for petting it. 1,500 EXP are a level, and every level is an egg with somebody you do not have yet. The more stars, the rarer. An egg never gets lost: close the window half way, and it waits with the same creature in it.
+After that you earn EXP together: for the time Claude works with your pet out, for its own remarks and, now and then, for petting it. 1,500 EXP are a level, and every level is an egg with somebody you do not have yet. The more stars, the rarer. A new level is told in a bubble beside the prompt, which only tells: the egg waits in `/sidelings pets`, opened when you like.
+
+An egg opens all the way: nothing skips it, so you never miss who comes out. Then pick the newcomer with **choose**, see their character card with **show stats**, or **close**. An egg never gets lost: close the window half way, and it waits with the same creature in it.
 
 Nothing about it costs tokens, and nothing is given for being fed. How far you are is on `/sidelings profile`, and the settings can start it all over.
 
 ## Creatures
 
-Some are common and some are very rare. Here are four of them. The others you will have to meet yourself.
+Some are common and some are very rare. Here are a few more. The others you will have to meet yourself.
 
 <div align="center">
 <img src="media/creatures.gif" width="720" alt="A rubber duck, a beaver, a grumpy cat and a dragon, each in its big scene, above four question marks">
