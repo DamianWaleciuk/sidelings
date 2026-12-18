@@ -2,8 +2,9 @@ import { expect, mock, test } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
+import wolfit from '../src/creatures/catalog/wolfit'
 import { paint } from '../src/creatures/model/paint'
-import { lay, layProps, mirrored } from '../src/creatures/model/scene'
+import { lay, layProps, light, mirrored } from '../src/creatures/model/scene'
 import { createWalk } from '../src/ui/panel/walk'
 import type { Animation } from '../src/creatures/model/creature'
 import type { Mood } from '../types'
@@ -27,6 +28,21 @@ test('a prop is laid over what is there, cut at the edges, and a blank in it wip
   expect(mirrored(['AB', 'C'])).toEqual(['ABBA', 'C..C'])
   expect(layProps(['....'], { one: ['AB'] }, [['one', 0, 0], ['one', 2, 0, 'flip']])).toEqual(['ABBA'])
   expect(() => layProps(['....'], {}, [['none', 0, 0]])).toThrow()
+})
+
+test('a light colours what is drawn and nothing else', () => {
+  expect(light(['A.A', 'AAA'], ['ZZ.'])).toEqual(['Z.A', 'AAA'])
+})
+
+test('Wolfit is electrified from the ears down before it turns golden, with no light between its legs', () => {
+  const { special } = wolfit.animations
+  const first = (key: string, from = 0, to = wolfit.height) => special.findIndex(({ grid }) => grid.slice(from, to).some(row => row.includes(key)))
+  const [ears, shoes, gold] = [first('Z', 0, 12), first('Z', 28), first('Y')]
+  expect(ears).toBeGreaterThan(0)
+  expect(shoes).toBeGreaterThan(ears)
+  expect(gold).toBeGreaterThan(shoes)
+  const middle = wolfit.width / 2
+  for (const { grid } of special) expect(grid.slice(-5).map(row => row.slice(middle - 2, middle + 2)).join('')).not.toMatch(/[ZGYA]/)
 })
 
 for (const [id, { animations, idles, acts }] of Object.entries(CREATURES)) {

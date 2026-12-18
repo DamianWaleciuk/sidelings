@@ -41,13 +41,13 @@ export function drawLamp(elements: Elements['terminal'] | Elements['desktop'], a
 
 /**
  * The pet itself, at the foot of a box that grows upwards. It has its burst where there
- * are rows for that over it and no bubble, and its joy alone where not.
+ * are rows for that over it and no bubble, its top cut where they are few, and its joy alone where not.
  */
 export function drawPet({ Client }: Elements['terminal'] | Elements['desktop'], { pet, act: { mood, id, hasBurst = false }, bubble }: Pick<StandingPet, 'pet' | 'act' | 'bubble'>, rowsOver: number): RenderElement {
   const { columns, rows } = sizeOf(pet)
-  const isBursting = hasBurst && bubble === null && rowsOver >= ROWS.burst
-  const props: PetProps = { creature: pet.id, mood, id, ...(isBursting && { hasBurst: true }) }
-  return <Client key="pet" module="./Pet.tsx" props={props} width={columns} height={rows + (isBursting ? ROWS.burst : 0)} />
+  const burstRows = hasBurst && bubble === null && rowsOver >= ROWS.burstLeast ? Math.min(ROWS.burst, rowsOver) : 0
+  const props: PetProps = { creature: pet.id, mood, id, ...(burstRows > 0 && { hasBurst: true, burstRows }) }
+  return <Client key="pet" module="./Pet.tsx" props={props} width={columns} height={rows + burstRows} />
 }
 
 /** How wide a bubble is, with the column of its arrow. */
@@ -60,7 +60,7 @@ export const widthOf = ({ width, tip }: BubbleProps): number => width + (tip ===
 export function placeAround({ pet, bubble, room, beside }: Omit<StandingPet, 'act'>): { speech: BubbleProps; place: BoxProps } | undefined {
   if (bubble === null) return undefined
   const { columns, rows } = sizeOf(pet)
-  const look = { id: bubble.id, outline: pet.palette.O }
+  const look = { id: bubble.id, outline: pet.accent }
 
   const over = pageBubble(bubble.text, { columns: room.columns, rows: room.rows + ROWS.hop - TIP_ROWS })
   const next = beside.isLevel || over === undefined ? pageBubble(bubble.text, { columns: room.columns - columns - ARROW_COLUMNS, rows: beside.rows }) : undefined

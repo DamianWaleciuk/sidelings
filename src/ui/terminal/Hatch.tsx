@@ -85,7 +85,7 @@ const Hatch: ClientModule<HatchProps, Playing> = ({ phase, creature: drawn, id, 
 
   const { part, ms: partMs } = hatchAt(shown)
   const words = creature === undefined ? caption : part === 'spinning' ? '?' : part === 'holding' ? '!' : part === 'shown' && partMs > NAME_MS ? (name ?? '') : ''
-  const look = creature === undefined ? LOOKS.faint : { ...LOOKS.title, color: part === 'shown' ? creature.palette.O : undefined }
+  const look = creature === undefined ? LOOKS.faint : { ...LOOKS.title, color: part === 'shown' ? creature.accent : undefined }
   const said = words === '' ? '' : `${HARD_SPACE}${words.replaceAll(' ', HARD_SPACE)}${HARD_SPACE}`
   const from = Math.max(0, Math.floor((columns - columnsOf(said)) / 2))
 

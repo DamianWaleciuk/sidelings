@@ -98,7 +98,7 @@ export function drawPetBand(elements: Elements['vscode'], band: BandProps): Rend
     ? toSvg(stroll.go(walk, now), pet.palette, { width: track, isOnce: true, still: walk[0] })
     : drawPlay(grid => (isBursting ? grid.slice(BURST_HEIGHT) : grid))
 
-  const speech = bubble === null ? undefined : drawBubble(bubble.text, { trackWidth, middle: (x + pet.width / 2) * BAND.dot, outline: pet.palette.O })
+  const speech = bubble === null ? undefined : drawBubble(bubble.text, { trackWidth, middle: (x + pet.width / 2) * BAND.dot, outline: pet.accent })
   const lamp = LAMPS[mood]
   const roomRows = Math.ceil((speech?.height ?? roomForBubble(trackWidth)) / BAND.dot)
   const drawAbove = () => {

@@ -44,6 +44,8 @@ export type Creature = {
   width: number
   height: number
   palette: CreaturePalette
+  /** Its main colour, for frames, its name and bars: that of the outline unless it has another. */
+  accent: string
   /** It just sits: the one picture of it where it does not move, such as the list. Asking for anything below builds all of its frames. */
   still: Grid
   animations: Readonly<Record<Mood, Animation>>

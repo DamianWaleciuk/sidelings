@@ -3,6 +3,7 @@ import { expect, mock, test } from 'claude-code/testing'
 import { BURST_HEIGHT, RISE_AFTER_MS } from '../src/click-rules'
 import { CREATURES } from '../src/creatures/catalog'
 import dragon from '../src/creatures/catalog/dragon'
+import wolfit from '../src/creatures/catalog/wolfit'
 import { TICK_MS, momentAt, stepAtTime } from '../src/creatures/model/animation'
 import { BURST_STILL_MS } from '../src/creatures/model/burst-scene'
 import { CELL_HEIGHT, CELL_WIDTH, paint } from '../src/creatures/model/paint'
@@ -39,10 +40,10 @@ const BURST_ROWS = BURST_HEIGHT / CELL_HEIGHT
 const { animation: SCENE, palette: COLOURS } = dragon.burst
 const lengthOf = (animation: Animation) => animation.reduce((sum, { ms }) => sum + ms, 0)
 
-/** The dragon is out, and does what it is told. */
-function setUp($: Test[0], on: Test[1]) {
+/** The dragon is out, or another one, and does what it is told. */
+function setUp($: Test[0], on: Test[1], pet = 'dragon') {
   const clock = mock.clock(on, { now: 1_000_000 })
-  mock.store(on, { settings: { pet: 'dragon' }, pets: { dragon: 1, ghost: 2 }, bowl: { tokens: 1_000_000, days: {} } })
+  mock.store(on, { settings: { pet }, pets: { [pet]: 1, ghost: 2 }, bowl: { tokens: 1_000_000, days: {} } })
   const run = (args: string) => $.command.run({ command: 'sidelings', args, origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } })
   return { clock, run }
 }
@@ -151,22 +152,33 @@ for (const site of ['terminal', 'desktop', 'a pane'] as const) {
   })
 }
 
-test('where the rows over the pet are too few it has its joy without a burst', async ($, on) => {
+test('where the rows over the pet are few the top of the burst is cut, and where they are too few there is joy alone', async ($, on) => {
   const { run } = setUp($, on)
   // The floor is level with the lower line of the prompt, so two of the rows of the pet are no higher than the upper one.
   const least = ROWS - 2 + BURST_ROWS
-  for (const [surface, floatRows, hasBurst] of [['terminal', least, true], ['terminal', least - 1, false], ['desktop', ROWS - 4 + BURST_ROWS, true], ['desktop', ROWS - 5 + BURST_ROWS, false]] as const) {
+  const cut = (rows: number) => textOf(stepAtTime(SCENE, 0).grid.slice((BURST_ROWS - rows) * CELL_HEIGHT), COLOURS)
+  for (const [surface, floatRows, burst] of [['terminal', least, 3], ['terminal', least - 1, 2], ['terminal', least - 2, 0], ['desktop', ROWS - 4 + BURST_ROWS, 3], ['desktop', ROWS - 5 + BURST_ROWS, 2], ['desktop', ROWS - 6 + BURST_ROWS, 0]] as const) {
     const ui = await $.ui.mount({ ...CELL, surface, props: { ...CELL.props, floatRows } })
     await run('petted')
-    expect([surface, floatRows, await sizeOf(ui), await shown(ui)]).toEqual([surface, floatRows, [COLUMNS, ROWS + (hasBurst ? BURST_ROWS : 0)], hasBurst ? ofScene(0) : ofMood('petted')])
+    expect([surface, floatRows, await sizeOf(ui), await shown(ui)]).toEqual([surface, floatRows, [COLUMNS, ROWS + burst], burst ? cut(burst) : ofMood('petted')])
     await ui.unmount()
   }
-  for (const [bodyRows, hasBurst] of [[ROWS + BURST_ROWS, true], [ROWS + BURST_ROWS - 1, false]] as const) {
+  for (const [bodyRows, burst] of [[ROWS + BURST_ROWS, 3], [ROWS + BURST_ROWS - 1, 2], [ROWS + BURST_ROWS - 2, 0]] as const) {
     const ui = await $.ui.mount({ ...PANE, props: { ...PANE.props, scroll: { offset: 0, bodyRows } } })
     await run('petted')
-    expect([bodyRows, await sizeOf(ui)]).toEqual([bodyRows, [COLUMNS, ROWS + (hasBurst ? BURST_ROWS : 0)]])
+    expect([bodyRows, await sizeOf(ui)]).toEqual([bodyRows, [COLUMNS, ROWS + burst]])
     await ui.unmount()
   }
+})
+
+test('a click on the tallest of all in the terminal brings its burst too', async ($, on) => {
+  const { run } = setUp($, on, 'wolfit')
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  await run('petted')
+  const { animation, palette } = wolfit.burst
+  expect(await sizeOf(ui)).toEqual([wolfit.width / CELL_WIDTH, wolfit.height / CELL_HEIGHT + 2])
+  expect(await shown(ui)).toBe(textOf(stepAtTime(animation, 0).grid.slice(CELL_HEIGHT), palette))
+  await ui.unmount()
 })
 
 test('the notice of an update, stacked on the prompt, takes no room from a burst', async ($, on) => {

@@ -64,7 +64,7 @@ export type CardProps = {
 /** The pet as a character card: its name and stars on top, then its picture beside its tastes, and under them its character and its stats, as wide as the card. */
 export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderElement {
   const { pet, words, since, art, columns, rows, limit = Infinity, spacing, feed, choose, close } = card
-  const colour = pet.palette.O
+  const colour = pet.accent
   const { name, character } = pet.about[words.language]
   const facts = [...tastesOf(pet, words), ...(since === undefined ? [] : [[words.facts.since, words.day(since)] as const])]
   const stats = statsOf(pet.nature, words)

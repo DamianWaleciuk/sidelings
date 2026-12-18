@@ -57,7 +57,7 @@ export function drawStillEgg({ Box, Text }: Omit<Parts, 'Button'>, { creature, w
     <Box key="hatched" {...eggStyles.still}>
       {stars(creature)}
       {portrait(creature)}
-      <Text {...LOOKS.title} color={creature.palette.O}>{petName(creature, words.language)}</Text>
+      <Text {...LOOKS.title} color={creature.accent}>{petName(creature, words.language)}</Text>
     </Box>
   )
 }

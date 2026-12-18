@@ -119,7 +119,7 @@ export function drawCardPictures({ Box, Svg }: Elements['vscode'], pet: Creature
     ),
     // The words again as a text, for who cannot see the pictures.
     facts: (facts, columns) => <Svg source={drawFacts(facts, columns)} alt={facts.map(([name, value]) => `${name}: ${value}`).join('\n')} />,
-    stats: drawStatsPicture({ Svg }, pet.palette.O),
+    stats: drawStatsPicture({ Svg }, pet.accent),
   }
 }
 

@@ -17,6 +17,8 @@ export type SceneStep = {
   /** Best a multiple of 4, for the same reason. Below 0 it sinks into the ground. */
   lift?: number
   behind?: readonly Placed[]
+  /** Props that only give their colour to the dots that are under them, such as a light on the creature. */
+  lit?: readonly Placed[]
   over?: readonly Placed[]
   ms: number
 }
@@ -56,6 +58,11 @@ export function lay(under: Grid, over: Grid, x: number, y: number): Grid {
     }
     return laid
   })
+}
+
+/** Gives what is drawn the colours of what is laid over it; where nothing is drawn nothing comes. */
+export function light(under: Grid, over: Grid): Grid {
+  return under.map((row, y) => [...row].map((key, x) => (key === EMPTY ? key : (over[y]?.[x] ?? EMPTY) === EMPTY ? key : over[y]![x]!)).join(''))
 }
 
 /** Lays the props of a step, one over the other. */

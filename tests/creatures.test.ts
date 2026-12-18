@@ -242,6 +242,11 @@ test('a slithering creature never leaves the ground', () => {
   ])
 })
 
+test('frames have the colour of the outline, and those of Wolfit its blue', () => {
+  expect(duck.accent).toBe(duck.palette.O)
+  expect(wolfit.accent).toBe('#2f7cf0')
+})
+
 test('the rubber duck only asks', () => {
   const { lines, personality } = duck
   const spoken = [...Object.values(lines).flatMap(own => Object.values(own).flat()), ...linesOf(personality)]

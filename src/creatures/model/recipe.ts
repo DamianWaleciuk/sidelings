@@ -13,7 +13,7 @@ import type { Nature } from './nature'
 import type { Mood } from '../../../types'
 import type { Abouts } from './about'
 import type { Personality } from './personality'
-import { lay, layProps } from './scene'
+import { lay, layProps, light } from './scene'
 import type { Placed, Special } from './scene'
 
 /** Rows to replace in a drawing, by row number. */
@@ -43,6 +43,8 @@ export type Recipe = {
   manner?: string
   /** Colours of the drawing's keys. `O` (outline) also colours the bubble; `E` (eyes), `T` (tear), `M` (mouth) and `B` (blanket) have defaults. */
   palette: CreaturePalette
+  /** Its main colour, for frames, its name and bars, where that is not the outline's. */
+  accent?: string
   /** The left half, sitting. Its number of rows is a multiple of 4. */
   half: Grid
   /** Only for a creature seen from the side, facing left: the columns from the left that its face takes, an even number. The eyes and the mouth are mirrored in them alone. */
@@ -143,7 +145,7 @@ function refuseMistakes(recipe: Recipe): void {
   refuseTaken(reactions.palette, 'reactions', { ...palette, ...special.palette })
 
   const refuseMissing = (steps: Special['steps'], names: readonly string[]) => {
-    const missing = steps.flatMap(({ behind = [], over = [] }) => [...behind, ...over]).find(([name]) => !names.includes(name))
+    const missing = steps.flatMap(({ behind = [], lit = [], over = [] }) => [...behind, ...lit, ...over]).find(([name]) => !names.includes(name))
     if (missing !== undefined) throw new Error(`${id}: there is no prop "${missing[0]}"`)
   }
   refuseMissing(special.steps, Object.keys(special.props))
@@ -184,11 +186,12 @@ function framesOf(recipe: Recipe): Frames {
  */
 export function createCreature(recipe: Recipe): Creature {
   refuseMistakes(recipe)
-  const { id, about, personality, manner, menu, lines, foodIcon, rarity, nature } = recipe
+  const { id, about, personality, manner, menu, lines, foodIcon, rarity, nature, palette } = recipe
   let still: Grid | undefined
   return {
     id, about, personality, manner, ...sizeOf(recipe), menu, lines, foodIcon, rarity, nature,
     palette: coloursOf(recipe),
+    accent: recipe.accent ?? palette.O,
     get still() { return (still ??= createPoser(recipe).sit) },
     get animations() { return framesOf(recipe).animations },
     get acts() { return framesOf(recipe).acts },
@@ -328,7 +331,7 @@ function drawFrames(recipe: Recipe): Frames {
   }
 
   const ground = Array<string>(height).fill(blank)
-  const play = (steps: Special['steps'], props: Special['props']) => steps.map(({ left = {}, right = {}, eyes: gaze = 'open', mouth, isGone, x: aside = 0, lift = 0, behind, over, ms }): Step => {
+  const play = (steps: Special['steps'], props: Special['props']) => steps.map(({ left = {}, right = {}, eyes: gaze = 'open', mouth, isGone, x: aside = 0, lift = 0, behind, lit, over, ms }): Step => {
     const body = compose(edit(half, within(left)), edit(half, within(right)))
     const eyed = gaze === 'none' ? body : look(body, gaze)
     const stamped = mouth === undefined ? eyed : stamp(eyed, mouths[mouth], 'M')
@@ -337,7 +340,9 @@ function drawFrames(recipe: Recipe): Frames {
     // Props are laid at dots of the frame without the room on its sides.
     const shifted = (placed: readonly Placed[] = []) => placed.map(([name, at, top, flip]): Placed => [name, at + SIDE_ROOM, top, flip])
     const back = layProps(ground, props, shifted(behind))
-    return { grid: layProps(isGone ? back : lay(back, posed, aside, HOP - lift), props, shifted(over)), ms }
+    const placed = isGone ? back : lay(back, posed, aside, HOP - lift)
+    const shone = lit === undefined ? placed : light(placed, layProps(ground, props, shifted(lit)))
+    return { grid: layProps(shone, props, shifted(over)), ms }
   }) as [Step, ...Step[]]
   const scene = play(special.steps, special.props)
 

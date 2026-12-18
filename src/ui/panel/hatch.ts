@@ -161,7 +161,7 @@ export function hatchSvg({ creature, shadows, target, name, play }: Hatched & { 
       ...flitting,
       `<g id="blink">${stand(shadows[target] ?? [], { [SHADOW_KEY]: tier }, { isSolid: true })}</g>`,
       `${light.svg}${caption('?', EGG.L, 'asks')}${caption('!', EGG.L, 'tells')}</g>`,
-      `<g class="end">${stand(creature.still, creature.palette)}${starsOver(creature)}${caption(name, creature.palette.O)}</g>`,
+      `<g class="end">${stand(creature.still, creature.palette)}${starsOver(creature)}${caption(name, creature.accent)}</g>`,
     ].join(''),
     play,
   )
@@ -200,7 +200,7 @@ export function hatchedSvg({ creature, name, play }: Hatched): string {
   const light = flash(tier, 0)
   return toPicture(
     css.join('') + light.css,
-    `${raysWith('rays', tier)}${drawn.join('')}<g id="fall">${scraps.join('')}</g>${light.svg}<g class="late">${starsOver(creature)}${caption(name, creature.palette.O)}</g>`,
+    `${raysWith('rays', tier)}${drawn.join('')}<g id="fall">${scraps.join('')}</g>${light.svg}<g class="late">${starsOver(creature)}${caption(name, creature.accent)}</g>`,
     play,
   )
 }

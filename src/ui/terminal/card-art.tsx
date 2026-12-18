@@ -99,7 +99,7 @@ export function drawCardArt(elements: Elements['terminal'] | Elements['desktop']
         ))}
       </Box>
     ),
-    stats: drawStats(elements, pet.palette.O),
+    stats: drawStats(elements, pet.accent),
   }
 }
 

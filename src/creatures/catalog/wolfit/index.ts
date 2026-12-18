@@ -23,6 +23,7 @@ export default createCreature({
     N: '#e8e8f0', // nose
     M: '#e8e8f0', // mouth, in the character of the nose
   },
+  accent: '#2f7cf0', // its blue, not the grey of the fur
   // The tallest of all, 28 rows, by the owner's decision of 2026-12-18. Long arms, three dots, for the bicep.
   half: [
     '.OO.......',
@@ -68,9 +69,9 @@ export default createCreature({
   lines: LINES,
   foodIcon: '🥤',
   rarity: 5,
-  // Motivation and energy are who it is; a roast is not in it. It knows about everything, so debugger is high; talker gave way, to stay at least 80 points from every other creature.
+  // Motivation and energy are who it is; a roast is not in it. Debugger, motivation and talker are as the owner chose on 2026-12-18; the rest keeps it 80 points from the octopus.
   nature: {
-    stats: { debugger: 75, motivation: 100, roastMaster: 10, talker: 50, energy: 90, courage: 75 },
+    stats: { debugger: 65, motivation: 90, roastMaster: 0, talker: 70, energy: 100, courage: 75 },
     bonus: { motivation: 20, energy: 20 },
     likes: 'push',
     dislikes: 'lateNight',

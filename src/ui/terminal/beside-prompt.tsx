@@ -83,7 +83,7 @@ export type Placed = { speech: BubbleProps; place: BoxProps }
 export function placeBubble({ pet, bubble, floatColumns, floatRows, windowRows, cuts = [], margin = PET_MARGIN }: PlaceProps): Placed | undefined {
   if (bubble === null) return undefined
   const { columns, rows } = sizeOf(pet)
-  const look = { id: bubble.id, outline: pet.palette.O }
+  const look = { id: bubble.id, outline: pet.accent }
 
   // What is stacked on the prompt, which the footer does not tell of.
   const stacked = reachOf(floatRows, windowRows) - floatRows

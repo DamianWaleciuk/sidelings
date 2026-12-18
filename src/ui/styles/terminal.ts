@@ -20,6 +20,8 @@ export const ROWS = {
   hop: 1,
   /** What a burst goes up over the pet. */
   burst: BURST_HEIGHT / CELL_HEIGHT,
+  /** The fewest of them that still look like a burst, its top cut: all there are over Wolfit. */
+  burstLeast: 2,
   /** The most that floats above the prompt, what is stacked on it included, and the share of a low window it is. */
   float: 8,
   floatShare: 1 / 3,

@@ -61,15 +61,15 @@ export function drawPetsPane({ Box, Text, Button }: Parts, pets: PetsProps): Ren
             </Box>
           ))}
           {owned.map(({ creature, since }, index) => {
-            const { id, palette } = creature
+            const { id, accent } = creature
             const isOut = id === chosen
             return (
-              <Box key={`tile-${id}`} {...petsStyles.tile} borderColor={isOut ? palette.O : undefined} borderDimColor={!isOut}>
+              <Box key={`tile-${id}`} {...petsStyles.tile} borderColor={isOut ? accent : undefined} borderDimColor={!isOut}>
                 {portrait(creature)}
-                <Text {...LOOKS.title} color={palette.O}>{petName(creature, words.language)}</Text>
+                <Text {...LOOKS.title} color={accent}>{petName(creature, words.language)}</Text>
                 {stars(creature)}
                 <Text {...LOOKS.faint}>{words.day(since)}</Text>
-                <Box {...petsStyles.stats}>{stats(palette.O)(statsOf(creature.nature, words), TILE.inside, TILE.spacing)}</Box>
+                <Box {...petsStyles.stats}>{stats(accent)(statsOf(creature.nature, words), TILE.inside, TILE.spacing)}</Box>
                 <Box {...petsStyles.choice}>
                   <Button key={`pet-${id}`} hotkey={index < 9 ? String(index + 1) : undefined} label={isOut ? `${CHOSEN}${words.chosen}` : words.choose} onPress={() => choose(id)} />
                 </Box>
