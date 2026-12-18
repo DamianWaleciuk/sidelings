@@ -14,6 +14,7 @@ import { REACTIONS as GOOSE } from '../src/creatures/catalog/goose/reactions'
 import { REACTIONS as GRUMPY_CAT } from '../src/creatures/catalog/grumpy-cat/reactions'
 import { REACTIONS as HEDGEHOG } from '../src/creatures/catalog/hedgehog/reactions'
 import { REACTIONS as HONEY_BADGER } from '../src/creatures/catalog/honey-badger/reactions'
+import { REACTIONS as KURAMA } from '../src/creatures/catalog/kurama/reactions'
 import { REACTIONS as OCTOPUS } from '../src/creatures/catalog/octopus/reactions'
 import { REACTIONS as OPOSSUM } from '../src/creatures/catalog/opossum/reactions'
 import { REACTIONS as OWL } from '../src/creatures/catalog/owl/reactions'
@@ -50,6 +51,7 @@ const OWN: Readonly<Record<string, Reactions>> = {
   'grumpy-cat': GRUMPY_CAT,
   hedgehog: HEDGEHOG,
   'honey-badger': HONEY_BADGER,
+  kurama: KURAMA,
   octopus: OCTOPUS,
   opossum: OPOSSUM,
   owl: OWL,

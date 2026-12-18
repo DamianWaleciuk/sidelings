@@ -16,7 +16,7 @@ import { wrap } from '../src/text-width'
 import { textOfBubble } from './bubble-words'
 
 /** The lines that fit at once over the two tallest without the frame on them; more turn their pages there. */
-const LINES_OVER: Readonly<Record<string, number>> = { rabbit: 2, wolfit: 1 }
+const LINES_OVER: Readonly<Record<string, number>> = { rabbit: 2, wolfit: 1, kurama: 2 }
 
 const CELL = {
   plugin: 'sidelings',

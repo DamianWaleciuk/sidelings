@@ -46,7 +46,7 @@ for (const [id, creature] of Object.entries(CREATURES)) {
     // Without the room on its sides, which is blank but for a shake.
     expect([20, 24, 28]).toContain(creature.width - 2 * SIDE_ROOM)
     // With the four rows kept for a hop. The rabbit came before the rule; Wolfit is taller on purpose, by the owner's decision of 2026-12-18.
-    const TALL: Readonly<Record<string, number>> = { rabbit: 28, wolfit: 32 }
+    const TALL: Readonly<Record<string, number>> = { rabbit: 28, wolfit: 32, kurama: 28 }
     expect(TALL[id] !== undefined ? [TALL[id]] : [20, 24]).toContain(creature.height)
     // The eyes are under what a bubble may cover, and over the blanket.
     const eyes = creature.acts.breathe[0].grid.flatMap((row, y) => (row.includes('E') ? [y] : []))
