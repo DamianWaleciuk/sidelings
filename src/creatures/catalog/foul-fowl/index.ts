@@ -5,15 +5,13 @@ import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
 import { REACTIONS } from './reactions'
-import { CREST_UP, SCREAM, SPECIAL } from './special'
+import { pose, SPECIAL } from './special'
 
-/** The crest lies flat before it goes up. */
-const CREST_DOWN: HalfRows = {
-  0: '............',
-  1: '............',
-  2: '....OOO.CCCC',
-  3: '...O....CCCC',
-}
+/** Yapping at somebody on one side: the beak open, shut, open again and slowly shut. */
+const yap = (gaze: 'left' | 'right', wings: readonly ['rest' | 'half', 'rest' | 'half']) =>
+  ([['wide', 'up', 120], ['shut', 'half', 80], ['wide', 'wide', 120], ['ajar', 'up', 80], ['shut', 'half', 120]] as const).map(
+    ([beak, crest, ms]) => ({ ...pose({ beak, crest, wings, turn: gaze === 'left' ? -2 : 2 }), eyes: gaze, ms }),
+  )
 
 export default createCreature({
   id: 'foul-fowl',
@@ -58,14 +56,18 @@ export default createCreature({
   hasEyeLine: true, // it looks at people with its lids half down
   mouthRow: 12,
   gait: 'walk',
-  // A wing half up and the foot under it off the ground.
+  // A swagger: the wing is flung up and the foot under it comes high off the ground.
   step: {
-    12: 'W..O........',
-    13: 'WWWO........',
-    14: 'WWWO........',
-    15: '.W.O........',
-    16: '...ONN..PPPP',
-    17: '...NNNN.PPPP',
+    8: 'W..O....NNNN',
+    9: 'WW.OKK...NNN',
+    10: 'WWWOKKK..NNN',
+    11: 'WWWOKK....NN',
+    12: '.WWO........',
+    13: '..WO........',
+    14: '...O........',
+    15: '...O........',
+    16: '..NNNN..PPPP',
+    17: '.NNNNNN.PPPP',
     18: '....O.PPPPPP',
     19: '.....OOOOOOO',
   },
@@ -80,19 +82,30 @@ export default createCreature({
     dislikes: 'thanks', // it has a name to lose
     favourite: 'cracker',
   },
-  // The crest shoots up, and it screams abuse at somebody on either side.
+  // It looks somebody over, mocks them to both sides, waves them off, blows a raspberry and turns its beak up, with one eye on what they say to that.
   signature: [
-    { left: CREST_DOWN, right: CREST_DOWN, eyes: 'left', ms: 400 },
-    { left: CREST_UP, right: CREST_UP, eyes: 'left', ms: 200 },
-    { left: SCREAM, right: SCREAM, eyes: 'left', ms: 500 },
-    { left: CREST_UP, right: CREST_UP, eyes: 'right', ms: 160 },
-    { left: SCREAM, right: SCREAM, eyes: 'right', ms: 500 },
-    { left: CREST_DOWN, right: CREST_DOWN, eyes: 'closed', ms: 500 },
+    { ...pose({ crest: 'flat' }), eyes: 'left', ms: 300 },
+    { ...pose({ crest: ['half', 'flat'] }), eyes: 'left', ms: 80 },
+    { ...pose({ crest: ['up', 'half'] }), eyes: 'open', ms: 80 },
+    { ...pose({ crest: 'wide' }), eyes: 'open', ms: 200 },
+    ...yap('left', ['half', 'rest']),
+    ...yap('right', ['rest', 'half']),
+    { ...pose({ crest: 'half', wings: ['rest', 'out'] }), eyes: 'closed', ms: 100 },
+    { ...pose({ crest: 'half', wings: ['rest', 'up'] }), eyes: 'closed', ms: 140 },
+    { ...pose({ beak: 'tongueLong', crest: 'up' }), eyes: 'smiling', ms: 160 },
+    { ...pose({ beak: 'tongue', crest: 'wide', wings: 'half' }), eyes: 'smiling', ms: 120 },
+    { ...pose({ beak: 'tongueOver', crest: 'up', wings: 'out' }), eyes: 'smiling', ms: 120 },
+    { ...pose({ beak: 'tongue', crest: 'wide', wings: 'half' }), eyes: 'smiling', ms: 120 },
+    { ...pose({ crest: 'flat' }), eyes: 'open', ms: 120 },
+    { ...pose({ beak: 'up', crest: 'back' }), eyes: 'closed', ms: 240 },
+    // Is anybody still looking?
+    { ...pose({ beak: 'up', crest: 'back' }), eyes: 'wink', ms: 280 },
+    { ...pose({ beak: 'up', crest: 'back', wings: ['out', 'rest'] }), eyes: 'closed', ms: 320 },
   ],
   special: SPECIAL,
   reactions: REACTIONS,
   squashRow: 3, // under the crest, so that the face keeps to its characters
-  twitch: { 0: '........CC.C', 1: '.....CCCCCCC' },
+  twitch: { 0: '.CCC....CC.C', 1: '..CCCCCCCCCC' },
   // The crest lies flat, the cheeks have no colour and the wings are on the ground.
   sad: {
     0: '............',
