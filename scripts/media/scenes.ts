@@ -281,24 +281,24 @@ const card = (): Scene => {
 }
 
 const PANEL = { width: 640, height: 480, columns: 84 } as const
-/** Into its walk, where the goose is just setting off. */
+/** Into its walk, where the duck is just setting off. */
 const WALKED_MS = 12_600
 const RENAME = 'rename the button and run the tests'
 
 /** The pet strolls above the prompt of the editor, stops to speak and goes on. */
 const panel = (): Scene => {
-  const pet = creature('goose')
+  const pet = creature('rubber-duck')
   const elements = panelElements as Elements['vscode']
   const stage = new Stage('panel')
   const stroll = createStroll()
   const at = play([
     [0, { add: `<div class="asked">${RENAME}</div>`, isWorking: true }],
     [1_500, { add: '<div class="step"><b>Edit</b> <code>src/ui/SaveButton.tsx</code></div>' }],
-    [4_200, { add: '<div class="step bad"><b>Bash</b> <code>npm test</code><br><span class="bad">1 failed, 17 passed</span></div>', mood: 'sad', say: "Shout at it. I'll hold its coat." }],
+    [4_200, { add: '<div class="step bad"><b>Bash</b> <code>npm test</code><br><span class="bad">1 failed, 17 passed</span></div>', mood: 'sad', say: 'What did you expect, and what came out instead?' }],
     [8_800, { mood: 'idle', say: null }],
     [11_000, { add: '<div class="step"><b>Bash</b> <code>npm test</code><br><span class="faint">18 passed</span></div>' }],
     [12_600, { add: '<div>Renamed, and the tests pass again.</div>', isWorking: false, mood: 'special' }],
-    [17_100, { mood: 'happy', say: "Clap. Once. That's plenty. Now tip the goose." }],
+    [17_100, { mood: 'happy', say: 'What would break first, and shall we look there together?' }],
   ], 48_200)
   const actions = { feed: nothing, stats: nothing, pets: nothing, profile: nothing, pet: nothing, sleep: nothing, wake: nothing, settings: nothing, hush: nothing }
   // It has walked already when the scene begins.
