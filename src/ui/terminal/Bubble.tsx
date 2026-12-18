@@ -7,6 +7,7 @@ import { FRAME, PAGE_MS, SIDES } from '../styles/bubble'
 import { CELL_WIDTH } from '../../creatures/model/paint'
 import { drawBoxes } from '../grid'
 import { ARROWS, ARROW_COLUMNS, boxedStyles, bubbleStyles } from '../styles/terminal'
+import { APP_BUBBLE } from '../styles/theme'
 import type { UiMessage } from './messages'
 
 export type BubbleProps = PagedBubble & {
@@ -65,7 +66,7 @@ const SpeechBubble: ClientModule<BubbleProps, Turning> = ({ id, width, pages, ti
       <Box {...(isBeside ? boxedStyles.beside : boxedStyles.over)}>
         <Box {...boxedStyles.frame} borderColor={outline}>
           {lines.map(line => (
-            <Text>{line === '' ? '\u00a0' : line}</Text>
+            <Text color={APP_BUBBLE.words}>{line === '' ? '\u00a0' : line}</Text>
           ))}
         </Box>
         <Box {...(isBeside ? boxedStyles.level : boxedStyles.foot)} marginRight={typeof tip === 'number' ? Math.max(0, tip - ARROWS.down[0].length / CELL_WIDTH / 2) : 0}>

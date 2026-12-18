@@ -11,6 +11,9 @@ export const COLOURS = {
   floor: 'promptBorder',
 } as const
 
+/** A bubble of the desktop app: its ground and its words, both its own, so that they read on a light theme and a dark one. */
+export const APP_BUBBLE = { ground: '#16161c', words: '#f4f0e2' } as const
+
 /** The egg a creature comes from: its shell, the spots on it, and the light in its cracks, which tells nothing of who is inside. */
 export const EGG = { S: '#efe3c8', D: '#b99a6b', L: '#f4f0e2' } as const
 

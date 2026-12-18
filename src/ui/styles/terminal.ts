@@ -2,6 +2,7 @@ import type { BoxProps } from 'claude-code'
 
 import { BURST_HEIGHT } from '../../click-rules'
 import { CELL_HEIGHT } from '../../creatures/model/paint'
+import { APP_BUBBLE } from './theme'
 
 /** Rows of the prompt and what is around it. */
 export const ROWS = {
@@ -112,7 +113,7 @@ export const ARROWS = { down: ['XXXXXX', '.XXXX.', '..XX..', '......'], right: [
 export const boxedStyles = {
   over: { flexDirection: 'column', alignItems: 'flex-end', width: '100%' },
   beside: { flexDirection: 'row', flexWrap: 'nowrap', justifyContent: 'flex-end', alignItems: 'flex-end', width: '100%' },
-  frame: { flexDirection: 'column', flexShrink: 0, borderStyle: 'round', paddingX: 1 },
+  frame: { flexDirection: 'column', flexShrink: 0, borderStyle: 'round', paddingX: 1, backgroundColor: APP_BUBBLE.ground },
   foot: { flexDirection: 'row', flexWrap: 'nowrap', columnGap: 1, flexShrink: 0 },
   level: { flexShrink: 0, marginBottom: 1 },
 } as const satisfies Record<string, BoxProps>

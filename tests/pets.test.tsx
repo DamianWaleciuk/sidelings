@@ -211,6 +211,8 @@ test('in the desktop app the bubble has the frame of the app, with room for wide
   const props = bubble?.props.props as { width: number; isBoxed?: boolean }
   expect([props.isBoxed, Number(bubble?.props.width) > props.width]).toEqual([true, true])
   const drawn = JSON.stringify(await ui.drawn({ in: 'bubble' }))
+  // What is behind it must not show through.
+  expect(drawn).toContain('"backgroundColor":"#16161c"')
   expect([drawn.includes('"borderStyle":"round"'), /[╭╮╰╯│]/.test(drawn)]).toEqual([true, false])
   await ui.unmount()
 })
