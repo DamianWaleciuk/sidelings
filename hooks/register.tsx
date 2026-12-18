@@ -21,6 +21,7 @@ import { renderMenu } from '../src/screens/feed'
 import { renderPets } from '../src/screens/pets'
 import { renderProfile } from '../src/screens/profile'
 import { renderQueued } from '../src/screens/queued'
+import { notePetFault } from '../src/screens/revival'
 import { renderSettings } from '../src/screens/settings'
 import { renderUnder } from '../src/screens/under'
 import { loadSettings, loadWords } from '../src/settings'
@@ -149,6 +150,12 @@ export const register: Register = on => {
 
   // VS Code has no room beside the prompt; the terminal and the desktop app do.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => (await renderBand($, e, stroll)) ?? next(e))
+
+  // The app gave up on the pet that moves; it draws again after this.
+  on('ui.fault', { component: 'BesidePrompt', surface: 'desktop' }, async ($, e, next) => {
+    notePetFault($, e.element)
+    return next(e)
+  })
 
   // Only looked at, to know where the prompt's lower line is.
   on('ui.render', { component: 'StatusLine' }, async ($, e, next) => {

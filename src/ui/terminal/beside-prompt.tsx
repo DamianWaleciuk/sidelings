@@ -13,6 +13,7 @@ import type { BubbleProps } from './Bubble'
 import type { ShieldProps } from './Shield'
 import { fitBetween } from './cuts'
 import { drawLamp, drawPet, drawStandingPet, eyeRowOf, sizeOf, widthOf } from './standing-pet'
+import type { StandingPet } from './standing-pet'
 
 export type BesideProps = {
   pet: Creature
@@ -28,10 +29,10 @@ export type BesideProps = {
  * the box, so they count as room. The app lets no picture stand there, and its font
  * has no braille, so the pet is made of small boxes.
  */
-export function drawBesideBox(elements: Elements['desktop'], { pet, act, bubble, floatColumns, floatRows }: BesideProps): RenderElement {
+export function drawBesideBox(elements: Elements['desktop'], { pet, act, bubble, floatColumns, floatRows, isStill, petKey }: BesideProps & Pick<StandingPet, 'isStill' | 'petKey'>): RenderElement {
   const { rows } = sizeOf(pet)
   const beside = { rows: floatRows, place: standingStyles.bubbleBeside, isLevel: rows - ROWS.prompt - ROWS.hop >= ARROW_REACH }
-  return drawStandingPet(elements, { pet, act, bubble, room: { columns: floatColumns, rows: floatRows + ROWS.prompt - rows }, beside, hasNoBraille: true }, CELL)
+  return drawStandingPet(elements, { pet, act, bubble, room: { columns: floatColumns, rows: floatRows + ROWS.prompt - rows }, beside, hasNoBraille: true, isStill, petKey }, CELL)
 }
 
 export type Margin = { left: number; right: number }

@@ -3,6 +3,7 @@ import type { BoxProps, Elements, RenderElement } from 'claude-code'
 import type { Act, Bubble } from '../../../types'
 import type { Creature } from '../../creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH } from '../../creatures/model/paint'
+import { playOf } from '../../creatures/model/play'
 import { LAMPS, LAMP_PALETTE } from '../../pet/lamp'
 import { isBetterBeside, pageBubble } from '../bubble-layout'
 import { drawBoxes, drawGrid } from '../grid'
@@ -29,6 +30,10 @@ export type StandingPet = {
   beside: { rows: number; place: BoxProps; isLevel: boolean }
   /** Whether the font has no braille, as in the desktop app: then all is drawn in small boxes. */
   hasNoBraille?: boolean
+  /** Whether it stands still, as where the app gave up on the one that moves. */
+  isStill?: boolean
+  /** The key of the pet that moves in small boxes. */
+  petKey?: string
 }
 
 /** The lamp at bedtime, over a pet this wide whose head is at `bottom`, where there are rows for it. */
@@ -47,14 +52,19 @@ export function drawLamp(elements: Elements['terminal'] | Elements['desktop'], a
  * The pet itself, at the foot of a box that grows upwards. Its burst plays where
  * there is no bubble, the top cut where the rows over it are few: with none it is still seen in the row of the hop and around the pet.
  */
-export function drawPet({ Client }: Elements['terminal'] | Elements['desktop'], { pet, act: { mood, id, hasBurst = false }, bubble, hasNoBraille = false }: Pick<StandingPet, 'pet' | 'act' | 'bubble' | 'hasNoBraille'>, rowsOver: number): RenderElement {
+export function drawPet(elements: Elements['terminal'] | Elements['desktop'], { pet, act: { mood, id, hasBurst = false }, bubble, hasNoBraille = false, isStill = false, petKey = 'pet' }: Pick<StandingPet, 'pet' | 'act' | 'bubble' | 'hasNoBraille' | 'isStill' | 'petKey'>, rowsOver: number): RenderElement {
+  const { Client } = elements
   const { columns, rows } = sizeOf(pet)
   const isBursting = hasBurst && bubble === null
   const burstRows = isBursting ? Math.max(0, Math.min(ROWS.burst, rowsOver)) : 0
   const props: PetProps = { creature: pet.id, mood, id, ...(isBursting && { hasBurst: true, burstRows }) }
+  if (isStill) {
+    const { still, palette } = playOf(pet, { mood, id })
+    return drawBoxes(elements, still.grid, palette)
+  }
   if (hasNoBraille) {
     const reel: ReelProps = { ...props, reel: reelOf(pet, props) }
-    return <Client key="pet" module="./PetReel.tsx" props={reel} width={columns} height={rows + burstRows} />
+    return <Client key={petKey} module="./PetReel.tsx" props={reel} width={columns} height={rows + burstRows} />
   }
   return <Client key="pet" module="./Pet.tsx" props={props} width={columns} height={rows + burstRows} />
 }
@@ -82,7 +92,7 @@ export function placeAround({ pet, bubble, room: given, beside, hasNoBraille = f
 }
 
 /** The pet at the foot of a box, with its lamp or bubble above it, all floating up from there. */
-export function drawStandingPet(elements: Elements['terminal'] | Elements['desktop'], { pet, act, bubble, room, beside, hasNoBraille }: StandingPet, box: BoxProps): RenderElement {
+export function drawStandingPet(elements: Elements['terminal'] | Elements['desktop'], { pet, act, bubble, room, beside, hasNoBraille, isStill, petKey }: StandingPet, box: BoxProps): RenderElement {
   const { Box, Client } = elements
   const { columns, rows } = sizeOf(pet)
   const placed = placeAround({ pet, bubble, room, beside, hasNoBraille })
@@ -90,7 +100,7 @@ export function drawStandingPet(elements: Elements['terminal'] | Elements['deskt
   return (
     <Box width={columns} {...box}>
       <Box {...standingStyles.pet}>
-        {drawPet(elements, { pet, act, bubble, hasNoBraille }, room.rows)}
+        {drawPet(elements, { pet, act, bubble, hasNoBraille, isStill, petKey }, room.rows)}
       </Box>
       {drawLamp(elements, act, { columns, bottom: rows, rows: room.rows, hasNoBraille })}
       {placed && (

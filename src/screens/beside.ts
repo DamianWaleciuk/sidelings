@@ -10,6 +10,7 @@ import { loadWords } from '../settings'
 import { drawBesideBox, drawOnFloor, marginIn } from '../ui/terminal/beside-prompt'
 import type { BesideProps } from '../ui/terminal/beside-prompt'
 import { sizeOf } from '../ui/terminal/standing-pet'
+import { lifeOfPet } from './revival'
 
 /** The pet beside the prompt, or nothing where it has no room or is elsewhere. */
 export async function renderBeside($: EngineInterface, e: RenderInput<'BesidePrompt'>): Promise<RenderElement | undefined> {
@@ -24,7 +25,7 @@ export async function renderBeside($: EngineInterface, e: RenderInput<'BesidePro
     floatColumns: e.props.floatColumns,
     floatRows: e.props.floatRows,
   }
-  if (e.surface === 'desktop') return drawBesideBox($.ui.resolve(e), beside)
+  if (e.surface === 'desktop') return drawBesideBox($.ui.resolve(e), { ...beside, ...lifeOfPet() })
   if (e.surface !== 'terminal' || (await isPetInPane($)) || (await isSurveyOpen($))) return undefined
   return drawOnFloor($.ui.resolve(e), { ...beside, margin: marginIn(pet, e.props.maxColumns), bowl: await readBowl($), words: await loadWords($), footerRows: await footerRows($), windowRows: e.viewport?.rows, cuts: await bubbleCuts($) })
 }
