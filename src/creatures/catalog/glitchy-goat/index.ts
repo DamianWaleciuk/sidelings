@@ -4,7 +4,7 @@ import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
 import { REACTIONS } from './reactions'
-import { EYE, HALF, slideHead, SPECIAL } from './special'
+import { EYE, HALF, SIGNATURE, SPECIAL } from './special'
 
 export default createCreature({
   id: 'glitchy-goat',
@@ -37,25 +37,16 @@ export default createCreature({
     dislikes: 'tests', // they spoil all the fun
     favourite: 'traffic-cone',
   },
-  // Its head slides off its neck, trembles there and snaps back. The eyes are late, so for a while there are too many.
-  signature: [
-    { eyes: 'left', ms: 300 },
-    { ...slideHead(4), eyes: 'left', ms: 700 },
-    { ...slideHead(3), eyes: 'left', ms: 80 },
-    { ...slideHead(4), eyes: 'left', ms: 80 },
-    { ...slideHead(3), eyes: 'left', ms: 80 },
-    { ...slideHead(4), eyes: 'left', ms: 500 },
-    { eyes: 'closed', ms: 200 },
-    { eyes: 'smiling', ms: 800 },
-  ],
+  signature: SIGNATURE,
   special: SPECIAL,
   reactions: REACTIONS,
   squashRow: 4, // in the horns, so that the face keeps to its characters
+  // The ear stands up.
   twitch: {
-    4: 'OO.....HHH..',
-    5: '.OPO...HHOOO',
-    6: '..PPOO......',
-    7: '..OPPO......',
+    4: 'OPO....HHH..',
+    5: 'OPPO...HHOOO',
+    6: '.OPPOO......',
+    7: '..OOOO......',
   },
   // The ears hang, and the jaw as well.
   sad: {
