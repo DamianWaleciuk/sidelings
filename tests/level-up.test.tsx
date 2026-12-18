@@ -86,7 +86,7 @@ function start([$, on]: Test, growth: Growth | undefined, saved: Record<string, 
       const text =
         surface === 'vscode'
           ? String((await ui.findAll({ type: 'Svg' }))[0]?.props.alt)
-          : ((await ui.find({ key: 'bubble' })) && (await ui.find({ type: 'Box', in: 'bubble' }))?.text)?.replace(/[│╭╮╰╯─\s]+/g, ' ').trim()
+          : ((await ui.find({ key: 'bubble' })) && (surface === 'desktop' ? (await ui.findAll({ type: 'Text', in: 'bubble' })).map(line => line.text).join(' ') : (await ui.find({ type: 'Box', in: 'bubble' }))?.text))?.replace(/[│╭╮╰╯─\s]+/g, ' ').trim()
       await ui.unmount()
       return text || undefined
     },

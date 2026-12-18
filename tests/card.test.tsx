@@ -41,6 +41,9 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
       expect(String(pictures[0]?.props.source).split('#ffd75e')).toHaveLength(1 + rabbit.rarity)
     } else {
       for (const text of texts) expect(await ui.find({ type: 'Text', text })).toBeDefined()
+    }
+    if (surface === 'desktop') expect((await ui.findAll({ type: 'Svg' })).map(({ props }) => props.alt).slice(0, 2)).toEqual(['★☆☆☆☆', 'rabbit'])
+    if (surface === 'terminal' || surface === 'mobile') {
       const lit = (await ui.findAll({ type: 'Text' })).filter(({ props }) => props.color === '#ffd75e')
       // Two lines for each star it has.
       expect(lit).toHaveLength(2 * rabbit.rarity)

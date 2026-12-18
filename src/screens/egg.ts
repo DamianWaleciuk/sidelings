@@ -22,9 +22,9 @@ export async function renderEgg($: EngineInterface, e: RenderInput<'Pane'>): Pro
   const creature = phase === 'shown' && hatching.creature !== undefined ? CREATURES[hatching.creature] : undefined
   const open = () => clickEgg($)
   const art =
-    e.surface === 'vscode'
-      ? drawHatchingPicture($.ui.resolve(e), { hatching, words, columns: bodyColumns, open })
-      : e.surface === 'terminal' || e.surface === 'desktop'
+    e.surface === 'vscode' || e.surface === 'desktop'
+      ? drawHatchingPicture($.ui.resolve(e), { hatching, words, columns: bodyColumns, open, isButton: e.surface === 'desktop' })
+      : e.surface === 'terminal'
         ? drawHatching($.ui.resolve(e), hatching, words, { columns: bodyColumns, rows: scroll.bodyRows })
         : drawStillEgg($.ui.resolve(e), { creature, words, egg: drawEgg($.ui.resolve(e), 'large'), portrait: drawStill($.ui.resolve(e)), stars: drawStars($.ui.resolve(e)) })
   return drawEggPane($.ui.resolve(e), {

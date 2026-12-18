@@ -8,6 +8,7 @@ import { countEggs } from '../pet/growth/growth'
 import { loadSettings, loadWords } from '../settings'
 import { drawStarsPicture, drawStatsPicture, drawStillPicture } from '../ui/panel/card-art'
 import { drawEggPicture } from '../ui/panel/egg'
+import { drawAppStats, drawAppStill } from '../ui/panel/in-app'
 import { PETS_PANE, drawPetsPane } from '../ui/panes/pets'
 import { PANE_ROWS } from '../ui/styles/panes'
 import { drawStars, drawStats, drawStill } from '../ui/terminal/card-art'
@@ -33,13 +34,13 @@ export async function renderPets($: EngineInterface, e: RenderInput<'Pane'>): Pr
   const pets = drawPetsPane($.ui.resolve(e), {
     owned: await loadOwned($),
     eggs: await countEggs($),
-    egg: e.surface === 'vscode' ? (key: string) => drawEggPicture($.ui.resolve(e), { key, alt: words.egg, open }) : drawEggTile($.ui.resolve(e), words.egg, open),
+    egg: e.surface === 'vscode' || e.surface === 'desktop' ? (key: string) => drawEggPicture($.ui.resolve(e), { key, alt: words.egg, open, isButton: e.surface === 'desktop' }) : drawEggTile($.ui.resolve(e), words.egg, open),
     openEgg: open,
     words,
     chosen: isHidden ? undefined : (await currentPet($)).id,
-    portrait: e.surface === 'vscode' ? drawStillPicture($.ui.resolve(e)) : drawStill($.ui.resolve(e)),
-    stars: e.surface === 'vscode' ? drawStarsPicture($.ui.resolve(e)) : drawStars($.ui.resolve(e)),
-    stats: colour => (e.surface === 'vscode' ? drawStatsPicture($.ui.resolve(e), colour) : drawStats($.ui.resolve(e), colour)),
+    portrait: e.surface === 'vscode' ? drawStillPicture($.ui.resolve(e)) : e.surface === 'desktop' ? drawAppStill($.ui.resolve(e)) : drawStill($.ui.resolve(e)),
+    stars: e.surface === 'vscode' || e.surface === 'desktop' ? drawStarsPicture($.ui.resolve(e)) : drawStars($.ui.resolve(e)),
+    stats: colour => (e.surface === 'vscode' ? drawStatsPicture($.ui.resolve(e), colour) : e.surface === 'desktop' ? drawAppStats($.ui.resolve(e), colour) : drawStats($.ui.resolve(e), colour)),
     columns: bodyColumns,
     rows: placement === 'full' ? scroll.bodyRows : undefined,
     choose: id => pick(choosePet($, id)),

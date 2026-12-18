@@ -9,6 +9,7 @@ import { petOnCard } from '../pet/on-card'
 import { movePetAfterDrawing } from '../pet/place'
 import { loadSettings, loadWords } from '../settings'
 import { drawCardPictures } from '../ui/panel/card-art'
+import { drawAppCard } from '../ui/panel/in-app'
 import { CARD_PANE, drawCard, spacingIn } from '../ui/panes/card'
 import { PANEL_SPACING } from '../ui/styles/panel'
 import { drawCardArt } from '../ui/terminal/card-art'
@@ -29,7 +30,12 @@ export async function renderCard($: EngineInterface, e: RenderInput<'Pane'>): Pr
     pet,
     words: await loadWords($),
     since: (await loadOwned($)).find(({ creature }) => creature.id === pet.id)?.since,
-    art: e.surface === 'vscode' ? drawCardPictures($.ui.resolve(e), pet, act) : drawCardArt($.ui.resolve(e), pet, act),
+    art:
+      e.surface === 'vscode'
+        ? drawCardPictures($.ui.resolve(e), pet, act)
+        : e.surface === 'desktop'
+          ? drawAppCard($.ui.resolve(e), pet, act, drawCardArt($.ui.resolve(e), pet, act))
+          : drawCardArt($.ui.resolve(e), pet, act),
     columns: bodyColumns,
     rows: placement === 'full' ? scroll.bodyRows : undefined,
     limit: e.surface === 'vscode' ? undefined : scroll.bodyRows,

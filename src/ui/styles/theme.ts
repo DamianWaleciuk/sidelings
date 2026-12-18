@@ -31,5 +31,12 @@ export const LOOKS = {
 /** A still drawing: its lines under each other. */
 export const DRAWING = { flexDirection: 'column' } as const satisfies BoxProps
 
+/** A drawing in small boxes, which are never made narrower. */
+export const DOTS = {
+  drawing: { flexDirection: 'column', flexShrink: 0 },
+  row: { flexDirection: 'row', flexWrap: 'nowrap', flexShrink: 0 },
+  run: { flexShrink: 0, height: '100%' },
+} as const satisfies Record<string, BoxProps>
+
 /** Before what is chosen in a list. */
 export const CHOSEN = '✓ '

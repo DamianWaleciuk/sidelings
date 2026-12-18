@@ -112,7 +112,7 @@ test('a frame is drawn within its tick', () => {
 const PANE = { title: 'Egg', isFocused: true, bodyColumns: 100, placement: 'full', scroll: { offset: 0, bodyRows: 34 }, view: {} } as const
 const words = wordsIn('en')
 
-for (const surface of ['terminal', 'desktop'] as const) {
+for (const surface of ['terminal'] as const) {
   const open = async ([$, on]: Parameters<Extract<Parameters<typeof test>[1], (...args: never[]) => unknown>>) => {
     mock.clock(on, { now: 1_000_000 })
     mock.store(on, { growth: { level: 2, exp: 0 }, pets: { rabbit: 0 } })

@@ -14,7 +14,7 @@ import { label } from './label'
 import { toSvg } from './svg'
 
 /** The menu for the VS Code panel, which draws no more of a button than its words: a card for each food, with its button at the foot. */
-export function drawFeedCards({ Box, Text, Button, Svg }: Elements['vscode'], pet: Creature, bowl: Bowl, words: Wording, { feed, take, close }: FeedActions): RenderElement {
+export function drawFeedCards({ Box, Text, Button, Svg }: Elements['vscode'] | Elements['desktop'], pet: Creature, bowl: Bowl, words: Wording, { feed, take, close }: FeedActions): RenderElement {
   return (
     <Box {...menuStyles.menu}>
       <Box {...menuStyles.heading}>

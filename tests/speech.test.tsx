@@ -166,11 +166,12 @@ test('petting the rabbit opens a bubble and a click on it closes it', async ($, 
   for (const surface of ['terminal', 'desktop'] as const) {
     const ui = await $.ui.mount({ ...CELL, surface })
     await petUntilItSpeaks(ui, clock)
-    const said = (await ui.find({ type: 'Box', in: 'bubble' }))?.text
+    // The frame of the desktop app is no text, so there each line is one.
+    const said = surface === 'desktop' ? (await ui.findAll({ type: 'Text', in: 'bubble' })).map(({ text }) => text).join(' ') : (await ui.find({ type: 'Box', in: 'bubble' }))?.text
     expect(isOneOf(said, lines('pet'))).toBe(true)
 
     // The arrow goes down to the pet.
-    expect((await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' }))?.props).toMatchObject({ color: rabbit.palette.O })
+    if (surface === 'terminal') expect((await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' }))?.props).toMatchObject({ color: rabbit.palette.O })
 
     await ui.pointer(BUBBLE_CLICK)
     expect(await ui.find({ key: 'bubble' })).toBeUndefined()

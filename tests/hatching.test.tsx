@@ -109,7 +109,7 @@ for (const surface of SURFACES) {
     await list.unmount()
     const screen = await openEgg(surface)
     expect([...open]).toEqual(['egg'])
-    expect((await screen.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['open-egg'])
+    expect((await screen.findAll({ type: 'Button' })).map(({ key }) => key).filter(key => key !== 'egg')).toEqual(['open-egg'])
     await screen.unmount()
   })
 
@@ -162,9 +162,10 @@ for (const surface of SURFACES) {
     const { openEgg, clock, pets, read } = start(args, ONE_EGG)
     const screen = await openEgg(surface)
     await screen.press({ key: 'open-egg' })
-    expect((await screen.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual([])
-    // The terminal and the desktop app draw the egg themselves; in VS Code it is a picture with a link over it.
-    const click = () => (surface === 'vscode' ? screen.press({ key: 'egg-0', link: { href: 'https://egg.invalid' } }) : (screen as unknown as { post: (data: unknown) => Promise<void> }).post({ type: 'egg' }))
+    // In the desktop app the picture of the egg is a button itself.
+    expect((await screen.findAll({ type: 'Button' })).map(({ key }) => key).filter(key => key !== 'egg')).toEqual([])
+    // The terminal draws the egg itself; in VS Code it is a picture with a link over it.
+    const click = () => surface === 'desktop' ? screen.press({ key: 'egg' }) : (surface === 'vscode' ? screen.press({ key: 'egg-0', link: { href: 'https://egg.invalid' } }) : (screen as unknown as { post: (data: unknown) => Promise<void> }).post({ type: 'egg' }))
     await click()
     await clock.advance(HATCH_MS - 10)
     await click()
@@ -175,7 +176,7 @@ for (const surface of SURFACES) {
     await click()
     await clock.advance(HATCH_MS)
     expect([pets(), read('pets')]).toEqual(after)
-    expect((await screen.findAll({ type: 'Button' })).map(({ key }) => key)).toEqual(['choose', 'stats', 'close'])
+    expect((await screen.findAll({ type: 'Button' })).map(({ key }) => key).filter(key => key !== 'egg')).toEqual(['choose', 'stats', 'close'])
     await screen.unmount()
   })
 }

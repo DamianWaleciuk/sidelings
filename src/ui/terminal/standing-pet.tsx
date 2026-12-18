@@ -5,11 +5,13 @@ import type { Creature } from '../../creatures/model/creature'
 import { CELL_HEIGHT, CELL_WIDTH } from '../../creatures/model/paint'
 import { LAMPS, LAMP_PALETTE } from '../../pet/lamp'
 import { isBetterBeside, pageBubble } from '../bubble-layout'
-import { drawGrid } from '../grid'
+import { drawBoxes, drawGrid } from '../grid'
 import { BORDERS, TIP_ROWS } from '../styles/bubble'
-import { ARROW_COLUMNS, ROWS, standingStyles } from '../styles/terminal'
+import { ARROW_COLUMNS, BOXED_SPARE, ROWS, standingStyles } from '../styles/terminal'
 import type { BubbleProps } from './Bubble'
 import type { PetProps } from './Pet'
+import { reelOf } from './reel'
+import type { ReelProps } from './PetReel'
 
 /** How much room a creature takes, in characters. */
 export const sizeOf = ({ width, height }: Creature) => ({ columns: width / CELL_WIDTH, rows: height / CELL_HEIGHT })
@@ -25,16 +27,18 @@ export type StandingPet = {
   room: { columns: number; rows: number }
   /** What there is for a bubble beside the pet, where it would stand, and whether its arrow would point at the pet there. */
   beside: { rows: number; place: BoxProps; isLevel: boolean }
+  /** Whether the font has no braille, as in the desktop app: then all is drawn in small boxes. */
+  hasNoBraille?: boolean
 }
 
 /** The lamp at bedtime, over a pet this wide whose head is at `bottom`, where there are rows for it. */
-export function drawLamp(elements: Elements['terminal'] | Elements['desktop'], act: Act, { columns, left = 0, bottom, rows }: { columns: number; left?: number; bottom: number; rows: number }): RenderElement | undefined {
+export function drawLamp(elements: Elements['terminal'] | Elements['desktop'], act: Act, { columns, left = 0, bottom, rows, hasNoBraille = false }: { columns: number; left?: number; bottom: number; rows: number; hasNoBraille?: boolean }): RenderElement | undefined {
   const lamp = LAMPS[act.mood]
   if (lamp === undefined || lamp.length / CELL_HEIGHT > rows) return undefined
   const { Box } = elements
   return (
     <Box {...standingStyles.lamp} bottom={bottom} left={left + (columns - (lamp[0]?.length ?? 0) / CELL_WIDTH) / 2}>
-      {drawGrid(elements, lamp, LAMP_PALETTE)}
+      {hasNoBraille ? drawBoxes(elements, lamp, LAMP_PALETTE) : drawGrid(elements, lamp, LAMP_PALETTE)}
     </Box>
   )
 }
@@ -43,11 +47,15 @@ export function drawLamp(elements: Elements['terminal'] | Elements['desktop'], a
  * The pet itself, at the foot of a box that grows upwards. Its burst plays where
  * there is no bubble, the top cut where the rows over it are few: with none it is still seen in the row of the hop and around the pet.
  */
-export function drawPet({ Client }: Elements['terminal'] | Elements['desktop'], { pet, act: { mood, id, hasBurst = false }, bubble }: Pick<StandingPet, 'pet' | 'act' | 'bubble'>, rowsOver: number): RenderElement {
+export function drawPet({ Client }: Elements['terminal'] | Elements['desktop'], { pet, act: { mood, id, hasBurst = false }, bubble, hasNoBraille = false }: Pick<StandingPet, 'pet' | 'act' | 'bubble' | 'hasNoBraille'>, rowsOver: number): RenderElement {
   const { columns, rows } = sizeOf(pet)
   const isBursting = hasBurst && bubble === null
   const burstRows = isBursting ? Math.max(0, Math.min(ROWS.burst, rowsOver)) : 0
   const props: PetProps = { creature: pet.id, mood, id, ...(isBursting && { hasBurst: true, burstRows }) }
+  if (hasNoBraille) {
+    const reel: ReelProps = { ...props, reel: reelOf(pet, props) }
+    return <Client key="pet" module="./PetReel.tsx" props={reel} width={columns} height={rows + burstRows} />
+  }
   return <Client key="pet" module="./Pet.tsx" props={props} width={columns} height={rows + burstRows} />
 }
 
@@ -58,10 +66,11 @@ export const widthOf = ({ width, tip }: BubbleProps): number => width + (tip ===
  * The bubble over the pet, coming down over the empty row kept for a hop where the rows
  * are few, or beside it where that shows more of the text at once.
  */
-export function placeAround({ pet, bubble, room, beside }: Omit<StandingPet, 'act'>): { speech: BubbleProps; place: BoxProps } | undefined {
+export function placeAround({ pet, bubble, room: given, beside, hasNoBraille = false }: Omit<StandingPet, 'act'>): { speech: BubbleProps; place: BoxProps } | undefined {
   if (bubble === null) return undefined
   const { columns, rows } = sizeOf(pet)
-  const look = { id: bubble.id, outline: pet.accent }
+  const look = { id: bubble.id, outline: pet.accent, ...(hasNoBraille && { isBoxed: true }) }
+  const room = hasNoBraille ? { ...given, columns: given.columns - BOXED_SPARE } : given
 
   const over = pageBubble(bubble.text, { columns: room.columns, rows: room.rows + ROWS.hop - TIP_ROWS })
   const next = beside.isLevel || over === undefined ? pageBubble(bubble.text, { columns: room.columns - columns - ARROW_COLUMNS, rows: beside.rows }) : undefined
@@ -73,20 +82,20 @@ export function placeAround({ pet, bubble, room, beside }: Omit<StandingPet, 'ac
 }
 
 /** The pet at the foot of a box, with its lamp or bubble above it, all floating up from there. */
-export function drawStandingPet(elements: Elements['terminal'] | Elements['desktop'], { pet, act, bubble, room, beside }: StandingPet, box: BoxProps): RenderElement {
+export function drawStandingPet(elements: Elements['terminal'] | Elements['desktop'], { pet, act, bubble, room, beside, hasNoBraille }: StandingPet, box: BoxProps): RenderElement {
   const { Box, Client } = elements
   const { columns, rows } = sizeOf(pet)
-  const placed = placeAround({ pet, bubble, room, beside })
+  const placed = placeAround({ pet, bubble, room, beside, hasNoBraille })
 
   return (
     <Box width={columns} {...box}>
       <Box {...standingStyles.pet}>
-        {drawPet(elements, { pet, act, bubble }, room.rows)}
+        {drawPet(elements, { pet, act, bubble, hasNoBraille }, room.rows)}
       </Box>
-      {drawLamp(elements, act, { columns, bottom: rows, rows: room.rows })}
+      {drawLamp(elements, act, { columns, bottom: rows, rows: room.rows, hasNoBraille })}
       {placed && (
         <Box {...placed.place}>
-          <Client key="bubble" module="./Bubble.tsx" props={placed.speech} width={widthOf(placed.speech)} />
+          <Client key="bubble" module="./Bubble.tsx" props={placed.speech} width={widthOf(placed.speech) + (hasNoBraille ? BOXED_SPARE : 0)} />
         </Box>
       )}
     </Box>

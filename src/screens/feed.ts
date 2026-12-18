@@ -11,7 +11,7 @@ import type { FeedActions } from '../ui/panes/feed'
 import { PANE_ROWS } from '../ui/styles/panes'
 import { withPet } from './over-pane'
 
-/** The menu. In VS Code its foods are pictures. */
+/** The menu. In VS Code and the desktop app its foods are pictures. */
 export async function renderMenu($: EngineInterface, e: RenderInput<'Pane'>): Promise<RenderElement> {
   const pet = await currentPet($)
   const bowl = await readBowl($)
@@ -21,6 +21,6 @@ export async function renderMenu($: EngineInterface, e: RenderInput<'Pane'>): Pr
     take: tokens => punish($, tokens),
     close: () => closePane($, FEED_PANE),
   }
-  if (e.surface === 'vscode') return drawFeedCards($.ui.resolve(e), pet, bowl, words, actions)
+  if (e.surface === 'vscode' || e.surface === 'desktop') return drawFeedCards($.ui.resolve(e), pet, bowl, words, actions)
   return withPet($, e, PANE_ROWS.feed, drawFeedPane($.ui.resolve(e), pet, bowl, words, actions))
 }

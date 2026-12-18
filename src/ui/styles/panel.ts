@@ -147,3 +147,18 @@ export const menuStyles = {
   words: { flexDirection: 'column' },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 1, rowGap: 0.4 },
 } as const satisfies Record<string, BoxProps>
+
+/** What is drawn in the panes of the desktop app, in columns. */
+export const APP = {
+  nameColumns: CARD_ART.nameWidth / COLUMN + 2,
+  percentColumns: 6,
+} as const
+
+export const appStyles = {
+  portrait: { flexShrink: 0 },
+  list: { flexDirection: 'column' },
+  line: { flexDirection: 'row', flexWrap: 'nowrap', alignItems: 'center' },
+  name: { width: APP.nameColumns, flexShrink: 0 },
+  bar: { flexShrink: 0, height: 1, alignItems: 'center' },
+  percent: { width: APP.percentColumns, flexShrink: 0, justifyContent: 'flex-end' },
+} as const satisfies Record<string, BoxProps>

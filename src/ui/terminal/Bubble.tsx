@@ -4,7 +4,9 @@ import { columnsOf } from '../../text-width'
 import { bottomEdge, markPage } from '../bubble-layout'
 import type { PagedBubble } from '../bubble-layout'
 import { FRAME, PAGE_MS, SIDES } from '../styles/bubble'
-import { ARROW_COLUMNS, bubbleStyles } from '../styles/terminal'
+import { CELL_WIDTH } from '../../creatures/model/paint'
+import { drawBoxes } from '../grid'
+import { ARROWS, ARROW_COLUMNS, boxedStyles, bubbleStyles } from '../styles/terminal'
 import type { UiMessage } from './messages'
 
 export type BubbleProps = PagedBubble & {
@@ -16,6 +18,8 @@ export type BubbleProps = PagedBubble & {
   tip: number | 'beside'
   /** The pet's own colour, so the two read as one drawing. */
   outline: string
+  /** Whether its frame is the app's own, not characters, which the font of the desktop app draws in other widths. */
+  isBoxed?: boolean
 }
 
 /** The page that shows, of how many, and how long each stays. */
@@ -24,7 +28,7 @@ type Turning = { id: number; count: number; ms: number; page: number }
 const { topLeft, topRight, bottomLeft, bottomRight, across, down } = FRAME
 
 /** A speech bubble above the pet or beside it; a click anywhere on it closes it. A text too long for the room turns its pages by itself, round and round, with a dot for each in the border. Its frame is drawn in characters, so the arrow is part of the line. */
-const SpeechBubble: ClientModule<BubbleProps, Turning> = ({ id, width, pages, tip, outline }, surface) => {
+const SpeechBubble: ClientModule<BubbleProps, Turning> = ({ id, width, pages, tip, outline, isBoxed = false }, surface) => {
   const { Box, Text } = surface.elements
   const isBeside = tip === 'beside'
   const [border, arrow] = typeof tip === 'number' ? bottomEdge(width, tip) : [`${bottomLeft}${across.repeat(isBeside ? width - 1 : width - 2)}${bottomRight}`]
@@ -54,6 +58,23 @@ const SpeechBubble: ClientModule<BubbleProps, Turning> = ({ id, width, pages, ti
   if (!isCurrent) surface.setState({ id, count, ms, page: 0 })
   const page = isCurrent ? turning.page : 0
   const lines = pages[page] ?? []
+
+  if (isBoxed) {
+    const marks = markPage(FRAME.across.repeat(count + 1) + bottomRight, page, count).slice(0, count)
+    return (
+      <Box {...(isBeside ? boxedStyles.beside : boxedStyles.over)}>
+        <Box {...boxedStyles.frame} borderColor={outline}>
+          {lines.map(line => (
+            <Text>{line === '' ? '\u00a0' : line}</Text>
+          ))}
+        </Box>
+        <Box {...(isBeside ? boxedStyles.level : boxedStyles.foot)} marginRight={typeof tip === 'number' ? Math.max(0, tip - ARROWS.down[0].length / CELL_WIDTH / 2) : 0}>
+          {count > 1 && !isBeside && <Text color={outline}>{marks}</Text>}
+          {drawBoxes(surface.elements, isBeside ? ARROWS.right : ARROWS.down, { X: outline })}
+        </Box>
+      </Box>
+    )
+  }
 
   // Hard spaces keep the conversation behind from showing through; a fill would stick out around the frame.
   return (

@@ -104,6 +104,19 @@ export const bubbleStyles = {
   bubble: { flexDirection: 'column' },
 } as const satisfies Record<string, BoxProps>
 
+/** Columns the words of a bubble in the desktop app may be wider than the cells they are counted in, with its border. */
+export const BOXED_SPARE = 6
+/** The arrow of such a bubble, in dots. */
+export const ARROWS = { down: ['XXXXXX', '.XXXX.', '..XX..', '......'], right: ['X.', 'XX', 'XX', 'X.'] } as const
+/** That bubble is as wide as its words, at the right end of its region. */
+export const boxedStyles = {
+  over: { flexDirection: 'column', alignItems: 'flex-end', width: '100%' },
+  beside: { flexDirection: 'row', flexWrap: 'nowrap', justifyContent: 'flex-end', alignItems: 'flex-end', width: '100%' },
+  frame: { flexDirection: 'column', flexShrink: 0, borderStyle: 'round', paddingX: 1 },
+  foot: { flexDirection: 'row', flexWrap: 'nowrap', columnGap: 1, flexShrink: 0 },
+  level: { flexShrink: 0, marginBottom: 1 },
+} as const satisfies Record<string, BoxProps>
+
 /** The hatching over the window, in characters: no larger than this, and twice as large a pet from `large` on. */
 export const HATCH_SIZE = { most: { columns: 120, rows: 36 }, large: { columns: 70, rows: 26 }, least: { columns: 20, rows: 8 }, buttonRows: 2 } as const
 /** Its words: so many rows under the floor. */

@@ -6,6 +6,7 @@ import { sadMsOf } from '../src/pet/nature'
 import rabbit from '../src/creatures/catalog/rabbit'
 import type { Grid } from '../src/creatures/model/creature'
 import type { Mood } from '../types'
+import { brailleOf } from './boxes'
 
 const CELL = {
   plugin: 'sidelings',
@@ -19,8 +20,9 @@ const SURFACES = ['terminal', 'desktop'] as const
 const textOf = (grid: Grid) => paint(grid, rabbit.palette).flatMap(runs => runs.map(run => run.text)).join('')
 const frame = (mood: Mood, step: number) => textOf(rabbit.animations[mood][step]!.grid)
 
-type Drawing = { find: (query: { type: 'Box'; in: string }) => Promise<{ text: string } | undefined> }
-const shown = async (ui: Drawing) => (await ui.find({ type: 'Box', in: 'pet' }))?.text.replaceAll('\n', '')
+type Drawing = { find: (query: { type: 'Box'; in: string }) => Promise<{ text: string } | undefined>; drawn: (query?: { in: string }) => Promise<unknown> }
+/** In characters, also where it is drawn in boxes, as in the desktop app. */
+const shown = async (ui: Drawing) => (await ui.find({ type: 'Box', in: 'pet' }))?.text.replaceAll('\n', '') || brailleOf(await ui.drawn({ in: 'pet' }))
 
 test('the rabbit idles, frame after frame, on both surfaces', async ($, on) => {
   mock.clock(on)

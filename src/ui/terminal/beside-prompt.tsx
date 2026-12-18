@@ -25,12 +25,13 @@ export type BesideProps = {
 /**
  * The pet beside the message box of the desktop app. A cell taller than the box
  * is cut, so the pet floats up from a one-row cell. It stands beside the rows of
- * the box, so they count as room.
+ * the box, so they count as room. The app lets no picture stand there, and its font
+ * has no braille, so the pet is made of small boxes.
  */
 export function drawBesideBox(elements: Elements['desktop'], { pet, act, bubble, floatColumns, floatRows }: BesideProps): RenderElement {
   const { rows } = sizeOf(pet)
   const beside = { rows: floatRows, place: standingStyles.bubbleBeside, isLevel: rows - ROWS.prompt - ROWS.hop >= ARROW_REACH }
-  return drawStandingPet(elements, { pet, act, bubble, room: { columns: floatColumns, rows: floatRows + ROWS.prompt - rows }, beside }, CELL)
+  return drawStandingPet(elements, { pet, act, bubble, room: { columns: floatColumns, rows: floatRows + ROWS.prompt - rows }, beside, hasNoBraille: true }, CELL)
 }
 
 export type Margin = { left: number; right: number }

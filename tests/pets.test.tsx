@@ -188,3 +188,29 @@ test('the list draws one still picture of every creature, and builds the animati
   // It is the pose that idling starts with.
   expect(Object.values(CREATURES).filter(({ still, animations }) => still.join() !== animations.idle[0].grid.join()).map(({ id }) => id)).toEqual([])
 })
+
+test('in the desktop app nothing is drawn in braille or blocks, as its font has none', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { pets: PETS, growth: { level: 30, exp: 0 } })
+  for (const requestId of ['pets', 'stats', 'feed', 'profile']) {
+    const ui = await $.ui.mount({ ...PANE, surface: 'desktop', requestId })
+    expect([requestId, (await ui.findAll({ type: 'Text' })).map(({ text }) => text).join('').match(/[\u2580-\u259f\u2801-\u28ff]/g)]).toEqual([requestId, null])
+    // And none of it brings the catalog along, which the app does not always load in time.
+    expect(await ui.find({ type: 'Client' })).toBeUndefined()
+    await ui.unmount()
+  }
+})
+
+test('in the desktop app the bubble has the frame of the app, with room for wider letters', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { pets: PETS })
+  const ui = await $.ui.mount({ ...BESIDE, surface: 'desktop', props: { ...BESIDE.props, floatRows: 20, floatColumns: 60 } })
+  await $.command.run(command('pets rabbit'))
+  await $.command.run(command('pets dragon'))
+  const bubble = await ui.find({ type: 'Client', key: 'bubble' })
+  const props = bubble?.props.props as { width: number; isBoxed?: boolean }
+  expect([props.isBoxed, Number(bubble?.props.width) > props.width]).toEqual([true, true])
+  const drawn = JSON.stringify(await ui.drawn({ in: 'bubble' }))
+  expect([drawn.includes('"borderStyle":"round"'), /[╭╮╰╯│]/.test(drawn)]).toEqual([true, false])
+  await ui.unmount()
+})

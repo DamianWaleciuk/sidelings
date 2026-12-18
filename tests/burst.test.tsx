@@ -11,6 +11,7 @@ import type { Animation, Grid, Palette } from '../src/creatures/model/creature'
 import { LAMPS, LAMP_PALETTE } from '../src/pet/lamp'
 import { toSvg } from '../src/ui/panel/svg'
 import type { Mood } from '../types'
+import { brailleOf } from './boxes'
 
 const CELL = {
   plugin: 'sidelings',
@@ -52,8 +53,9 @@ const textOf = (grid: Grid, palette: Palette = dragon.palette) => paint(grid, pa
 const ofScene = (ms: number) => textOf(stepAtTime(SCENE, ms).grid, COLOURS)
 const ofMood = (mood: Mood, ms = 0) => textOf(momentAt(dragon.animations[mood], ms, true).step.grid)
 
-type Drawing = { find: (query: { type: 'Box' | 'Client'; in?: string; key?: string }) => Promise<{ text: string; props: Record<string, unknown> } | undefined>; drawn: () => Promise<unknown> }
-const shown = async (ui: Drawing) => (await ui.find({ type: 'Box', in: 'pet' }))?.text.replaceAll('\n', '')
+type Drawing = { find: (query: { type: 'Box' | 'Client'; in?: string; key?: string }) => Promise<{ text: string; props: Record<string, unknown> } | undefined>; drawn: (query?: { in: string }) => Promise<unknown> }
+/** In characters, also where it is drawn in boxes, as in the desktop app. */
+const shown = async (ui: Drawing) => (await ui.find({ type: 'Box', in: 'pet' }))?.text.replaceAll('\n', '') || brailleOf(await ui.drawn({ in: 'pet' }))
 const sizeOf = async (ui: Drawing) => {
   const { props } = (await ui.find({ type: 'Client', key: 'pet' }))!
   return [props['width'], props['height']]

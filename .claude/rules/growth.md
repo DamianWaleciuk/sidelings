@@ -28,7 +28,7 @@ paths:
 | what is stored, and who has no pet yet | `src/pet/growth/growth.ts`: one entry, `growth` |
 | what a click on the large egg does, and leaving it half way | `src/pet/hatching.ts` |
 | when what happens as an egg opens | `src/creatures/model/hatch-timeline.ts` |
-| how it moves | `src/ui/hatch/motion.ts`, the numbers for all surfaces; `scene.ts` draws the frames of the terminal and the desktop app (`Hatch.tsx` plays them), `src/ui/panel/hatch.ts` the pictures of VS Code |
+| how it moves | `src/ui/hatch/motion.ts`, the numbers for all surfaces; `scene.ts` draws the frames of the terminal (`Hatch.tsx` plays them), `src/ui/panel/hatch.ts` the pictures of VS Code and the desktop app |
 | how the egg looks | `src/creatures/model/egg.ts`; its colours and those of the stars are in `src/ui/styles/theme.ts` |
 
 Owner's decisions of 2026-12-17:
