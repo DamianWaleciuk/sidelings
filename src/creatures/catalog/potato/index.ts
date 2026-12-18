@@ -4,7 +4,11 @@ import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
 import { REACTIONS } from './reactions'
-import { pose, SITTING, SPECIAL } from './special'
+import { pose, rowsOf, SITTING, SPECIAL } from './special'
+
+/** Its sprout hangs, and it lies in its own tear, which has the colour of the characters under the eye. */
+const SULKING = rowsOf({ skin: 'sulks', top: 'limp', mouth: 'frown' })
+const SAD = { ...SULKING, 19: SULKING[19]!.slice(0, 4) + 'TTTT' + SULKING[19]!.slice(8) }
 
 export default createCreature({
   id: 'potato',
@@ -14,13 +18,14 @@ export default createCreature({
     'In each line the picture freezes: whole words come two or three times, at another place every time, never parts of words. Then a proud end about how powerful you are.',
   palette: {
     O: '#c99a5b', // skin
-    P: '#8a6236', // the dents it calls eyes
-    G: '#7ccf5a', // sprout
+    P: '#86603f', // the earth it came out of
+    G: '#b9a2d8', // sprout: that of a potato is pale and purple, green ones are leaves
     M: '#e8806a',
     E: '#f5f5f5',
   },
   half: SITTING,
-  eye: { x: 5, y: 8 },
+  faceWidth: 20, // drawn whole, as it is crooked
+  eye: { x: 5, y: 12 },
   mouthRow: 13, // the mouth that is always there is its upper lip
   gait: 'hop',
   menu: MENU,
@@ -36,9 +41,9 @@ export default createCreature({
   },
   // A dashing dance, of which some pictures are missing: it hangs, goes back, catches up in one leap and bows for how smooth that was.
   signature: [
-    { ...pose({ skin: 'crouches', top: 'limp', topAt: [0, 2] }), eyes: 'left', ms: 240 },
+    { ...pose({ skin: 'crouches', top: 'limp' }), eyes: 'left', ms: 240 },
     { ...pose({ skin: 'stands', top: 'perky', arms: ['flexed', 'flexed'] }), eyes: 'smiling', ms: 200 },
-    { ...pose({ skin: 'crouches', top: 'limp', topAt: [0, 2] }), eyes: 'closed', ms: 120 },
+    { ...pose({ skin: 'crouches', top: 'limp' }), eyes: 'closed', ms: 120 },
     { ...pose({ skin: 'leansLeft', top: 'blownRight', arms: ['hip', 'half'] }), eyes: 'left', ms: 100 },
     { ...pose({ skin: 'stands', arms: ['half', 'down'] }), eyes: 'open', ms: 100 },
     { ...pose({ skin: 'leansRight', top: 'blownLeft', arms: ['up', 'hip'] }), eyes: 'right', ms: 120 },
@@ -51,32 +56,18 @@ export default createCreature({
     { ...pose({ skin: 'leansRight', top: 'dots3', arms: ['up', 'hip'] }), eyes: 'right', ms: 160 },
     // Back to the start, and all that is missing at once.
     { ...pose({ skin: 'leansLeft', top: 'dots1', arms: ['hip', 'half'] }), eyes: 'left', ms: 120 },
-    { ...pose({ skin: 'crouches', top: 'dots2', topAt: [0, 2] }), eyes: 'closed', ms: 160 },
+    { ...pose({ skin: 'crouches', top: 'dots2' }), eyes: 'closed', ms: 160 },
     { ...pose({ skin: 'jumps', top: 'perky', arms: ['up', 'up'] }), eyes: 'open', ms: 140 },
-    { ...pose({ skin: 'crouches', top: 'limp', topAt: [0, 2] }), eyes: 'closed', ms: 80 },
+    { ...pose({ skin: 'crouches', top: 'limp' }), eyes: 'closed', ms: 80 },
     { ...pose({ skin: 'stretches', top: 'perky', arms: ['up', 'up'] }), eyes: 'smiling', ms: 280 },
     { ...pose({ skin: 'stands', arms: ['half', 'half'] }), eyes: 'closed', ms: 80 },
-    { ...pose({ skin: 'bows', top: 'bowed', topAt: [0, 4], arms: ['hip', 'half'] }), eyes: 'closed', ms: 320 },
+    { ...pose({ skin: 'bows', top: 'limp', arms: ['hip', 'half'] }), eyes: 'closed', ms: 320 },
     { ...pose({ skin: 'stands', arms: ['hip', 'half'] }), eyes: 'open', ms: 100 },
     { ...pose({ skin: 'leansLeft', top: 'blownLeft', arms: ['hip', 'hip'] }), eyes: 'wink', ms: 320 },
   ],
   special: SPECIAL,
   reactions: REACTIONS,
-  squashRow: 7, // over the eyes, so that they keep to their characters
-  twitch: { 0: '..........', 1: '...GGG....', 2: '.....GGGGG' },
-  // Its leaves hang, and so does its mouth. No dents where the tear runs.
-  sad: {
-    0: '..........',
-    1: '.......GGG',
-    2: '.....GGG.G',
-    3: '.....G...G',
-    4: '......OOOO',
-    5: '.GGOOO....',
-    6: 'GGOO......',
-    7: 'GO........',
-    12: 'O.......MM',
-    13: 'O.......M.',
-    14: 'O.........',
-    15: 'O.........',
-  },
+  squashRow: 11, // over the eyes, where its sides are plain
+  twitch: rowsOf({ top: 'blownLeft' }),
+  sad: SAD,
 })

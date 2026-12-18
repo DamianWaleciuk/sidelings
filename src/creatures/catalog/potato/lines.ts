@@ -43,7 +43,7 @@ export const LINES: Lines = {
       'Mucha leci. Mucha leci. Nie ma muchy. Nadążyłem!',
       'Ja się nie zacinam, nie zacinam, nie zacinam. Celebruję!',
       'Pyra, grula, grula, grula, kartofel. Tyle mam wersji!',
-      'Stonka daleko. Stonka na mnie. Wie, gdzie jest moc!',
+      'Stonka przyszła. Nie ma. Przyszła. Zna się na mocy!',
       'Jestem tak szybki, że jestem tak szybki, że jestem tak',
       'Wiatrak. Biurko. Sufit! Jedno mrugnięcie i już latam!',
     ],
@@ -62,7 +62,7 @@ export const LINES: Lines = {
     done: ['Schluss. Schluss. Schluss. Und ich bin nicht mal lauwarm!', 'Es fing an und ist vorbei. Die Mitte? Die war mir zu lahm!', 'Es steht. Es steht. Es steht. Ich dagegen, ich rase!'],
     error: ['Rot, rot. So ein Rot schafft nicht jede Knolle!', 'Es war ganz. Brei. Es war ganz. Ich bin festkochend!', 'Das ist nicht mein Chip, mein Chip. Meine sind gesalzen!'],
     pet: ['Mehr, mehr, mehr. Das Gehäuse ist Natur, mit Schale!', 'Genau da. Noch nicht. Genau da. Fast in Echtzeit gespürt!', 'Das war ein Auge, ein Auge, ein Auge. Ich hab noch zehn!'],
-    sleep: ['Ruhezustand. Wach. Ruhezustand. Selbst das auf Ultra!', 'Ich träum vom Keller. Vom Keller. Bestes Schwarz der Welt!'],
+    sleep: ['Ruhezustand. Wach. Ruhezustand. Auf Ultra, versteht sich!', 'Ich träum vom Keller. Vom Keller. Bestes Schwarz der Welt!'],
     idle: [
       'Das Gras ist an, ist an. Beide Halme, in Grün!',
       'Eins, zwei, zwei, zwei, hundert! Alles im Kopf gerechnet!',
