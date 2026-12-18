@@ -4,7 +4,7 @@ import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
 import { REACTIONS } from './reactions'
-import { BOUNCE, DROOP, FISH, FOLD, SPECIAL } from './special'
+import { DROOP, FISH, SIGNATURE, SLIPPED, SPECIAL } from './special'
 
 export default createCreature({
   id: 'golden-fish',
@@ -39,19 +39,10 @@ export default createCreature({
     dislikes: 'database', // it looks like a net
     favourite: 'pearl',
   },
-  // Two slow waves of its tail, and the crown hops a little later.
-  signature: [
-    { left: FOLD, eyes: 'left', ms: 280 },
-    { left: BOUNCE, eyes: 'left', ms: 200 },
-    { eyes: 'left', ms: 360 },
-    { left: FOLD, eyes: 'left', ms: 280 },
-    { left: BOUNCE, eyes: 'closed', ms: 200 },
-    { eyes: 'closed', ms: 120 },
-    { eyes: 'smiling', ms: 800 },
-  ],
+  signature: SIGNATURE,
   special: SPECIAL,
   reactions: REACTIONS,
   squashRow: 5, // in the spikes of the crown, so that the face keeps to its characters
-  twitch: FOLD,
+  twitch: SLIPPED,
   sad: DROOP,
 })
