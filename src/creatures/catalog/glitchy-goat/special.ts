@@ -31,80 +31,89 @@ const HEAD: Grid = [
 ]
 
 /** A leg on a hoof with two toes. */
-const LEG: Grid = ['...OO', '...OO', '...OO', '..KKKK', '..KKKK', '.KK..KK', '.KK..KK']
-const LEG_TOP = HEAD.length - LEG.length
+export const LEG: Grid = ['...OO', '...OO', '...OO', '..KKKK', '..KKKK', '.KK..KK', '.KK..KK']
+export const LEG_TOP = HEAD.length - LEG.length
 
 export const HALF: Grid = lay(HEAD, LEG, 0, LEG_TOP)
 
 // All below is drawn on a canvas as wide as the pet with the two dots of room on its sides.
-const [WIDTH, HEIGHT, SIDE] = [28, 20, 2]
+const [WIDTH, HEIGHT] = [28, 20]
+export const SIDE = 2
 /** Rows that tear off as one, and dots in a square of the check: whole characters, so that no colour spills. */
 const BAND = 4
 
 const BLANK: Grid = Array<string>(HEIGHT).fill('.'.repeat(WIDTH))
 /** Left halves with the room at the side, from the row `top` down. */
 const whole = (rows: Grid, top = 0): Grid => lay(BLANK, mirrored(rows.map(row => row.padEnd(WIDTH / 2, '.'))), 0, top)
-const roomy = (half: Grid): Grid => half.map(row => '.'.repeat(SIDE) + row)
+export const roomy = (half: Grid): Grid => half.map(row => '.'.repeat(SIDE) + row)
 const moved = (grid: Grid, x: number, y = 0): Grid => lay(BLANK, grid, x, y)
 export const over = (...grids: Grid[]): Grid => grids.reduce((under, grid) => lay(under, grid, 0, 0))
-const turned = (row: string) => [...row].reverse().join('')
+export const turned = (row: string) => [...row].reverse().join('')
 
 const LOOSE_HEAD = whole(roomy(HEAD))
 export const LEGS = whole(roomy(LEG), LEG_TOP)
 export const EYES = whole(['EE', 'EE'].map(row => '.'.repeat(SIDE + EYE.x) + row), EYE.y)
 const GOAT = over(LEGS, LOOSE_HEAD, EYES)
 
-/** The two halves a scene and an own act take. */
-export function pose(grid: Grid): { left: HalfRows; right: HalfRows } {
-  const half = (rows: Grid): HalfRows => Object.fromEntries(rows.map((row, at) => [at, row.slice(0, WIDTH / 2)]))
+/** The two halves a scene and an own act take. A pose that may not reach into the room at the sides goes without it, `from` the side of the pet. */
+export function pose(grid: Grid, from = 0): { left: HalfRows; right: HalfRows } {
+  const half = (rows: Grid): HalfRows => Object.fromEntries(rows.map((row, at) => [at, row.slice(from, WIDTH / 2)]))
   return { left: half(grid), right: half(grid.map(turned)) }
 }
 
 /** Torn into bands, each so many dots to the right of its place. */
-export const tear = (grid: Grid, by: readonly number[]): Grid => by.reduce<Grid>((torn, x, band) => lay(torn, grid.slice(band * BAND, (band + 1) * BAND), x, band * BAND), grid.map(row => '.'.repeat(row.length)))
+export function tear(grid: Grid, by: readonly number[]): Grid {
+  const empty: Grid = grid.map(row => '.'.repeat(row.length))
+  return by.reduce((torn, x, band) => lay(torn, grid.slice(band * BAND, (band + 1) * BAND), x, band * BAND), empty)
+}
 /** Pressed flat: only every `nth` row is left, the last of them over the row `foot`. */
 const squeezed = (grid: Grid, nth: number, foot = HEIGHT): Grid => {
   const left = grid.filter((_, y) => y % nth === 0)
   return moved(left, 0, foot - left.length)
 }
-/** No dots in the characters where the recipe puts the eyes, which stay where they are whatever the head does. */
-const eyeless = (grid: Grid): Grid => lay(grid, mirrored(Array<string>(BAND).fill(`${'.'.repeat(8)}    ..`)), 0, 8)
+/** No dots in the characters where the recipe puts the eyes, which stay where they are whatever the head does. A look aside takes half of them. */
+const SOCKETS = { both: '....    ....    ....', left: '....  ......  ......', right: '......  ......  ....' }
+const eyeless = (grid: Grid, gaze = ''): Grid => {
+  const sockets = gaze === 'left' || gaze === 'right' ? SOCKETS[gaze] : SOCKETS.both
+  return lay(grid, Array<string>(BAND).fill(sockets), BAND, 8)
+}
 
 export const UPSIDE_DOWN = [...LOOSE_HEAD].reverse()
 
-/** Its legs on their own, under a hip: both down, or one of them kicked out. */
-const HIP: Grid = ['.OOOOOOOOOO.', 'OOOOOOOOOOOO']
-const LEG_DOWN: Grid = ['.OO.', '.OO.', 'KKKK', 'KKKK', 'K..K', 'K..K']
-const LEG_OUT: Grid = ['KK.OO', 'KKKO.', 'KK...']
-const trousers = (out: 'none' | 'left' | 'right'): Grid => {
-  const left = lay(lay(BLANK, HIP, 8, 12), out === 'left' ? LEG_OUT : LEG_DOWN, out === 'left' ? 4 : 8, out === 'left' ? 13 : 14)
-  return lay(left, out === 'right' ? LEG_OUT.map(turned) : LEG_DOWN, out === 'right' ? 19 : 16, out === 'right' ? 13 : 14)
+/** Its legs on their own, under a hip: each down, half raised or kicked out. */
+const HIP = lay(BLANK, ['.OOOOOOOOOO.', 'OOOOOOOOOOOO'], 8, 12)
+const LEFT_LEG = {
+  down: lay(BLANK, ['.OO.', '.OO.', 'KKKK', 'KKKK', 'K..K', 'K..K'], 8, 14),
+  half: lay(BLANK, ['..OO', '.OO.', 'KKKK', 'KK.K'], 6, 14),
+  out: lay(BLANK, ['KK.OO', 'KKKO.', 'KK...'], 4, 13),
 }
+const trousers = (left: keyof typeof LEFT_LEG, right: keyof typeof LEFT_LEG): Grid => over(HIP, LEFT_LEG[left], LEFT_LEG[right].map(turned))
 
-const act = (grid: Grid, eyes: 'open' | 'left' | 'right' | 'closed' | 'smiling', ms: number) => ({ ...pose(eyeless(grid)), eyes, ms })
+const act = (grid: Grid, eyes: 'open' | 'left' | 'right' | 'closed' | 'smiling', ms: number) => ({ ...pose(eyeless(grid, eyes)), eyes, ms })
 
 /** Its head slides off and drops, and the eyes stay in the air. The legs go for a walk, the head comes back in bands and upside down, and the last band is late. */
 export const SIGNATURE = [
   { eyes: 'left', ms: 200 },
-  act(over(LEGS, moved(LOOSE_HEAD, 2)), 'left', 80),
-  act(over(LEGS, moved(LOOSE_HEAD, 4)), 'left', 240),
+  act(over(LEGS, moved(LOOSE_HEAD, 4)), 'left', 80),
+  act(over(LEGS, moved(LOOSE_HEAD, 2)), 'right', 280),
   act(over(LEGS, moved(LOOSE_HEAD, 8, 4)), 'right', 80),
   act(over(LEGS, moved(LOOSE_HEAD, 12, 8)), 'right', 80),
-  act(over(LEGS, moved(LOOSE_HEAD, 14, 16)), 'right', 80),
   act(LEGS, 'open', 240),
-  act(trousers('none'), 'open', 160),
-  act(moved(trousers('left'), -2), 'left', 100),
-  act(moved(trousers('none'), -4), 'left', 100),
-  act(trousers('right'), 'open', 100),
-  act(moved(trousers('none'), 4), 'right', 100),
-  act(moved(trousers('right'), 2), 'right', 100),
+  act(trousers('down', 'down'), 'open', 160),
+  act(moved(trousers('half', 'down'), -2), 'left', 80),
+  act(moved(trousers('out', 'down'), -2), 'left', 100),
+  act(moved(trousers('down', 'down'), -4), 'left', 80),
+  act(trousers('down', 'half'), 'open', 80),
+  act(trousers('down', 'out'), 'right', 100),
+  act(moved(trousers('down', 'half'), 4), 'right', 80),
+  act(moved(trousers('down', 'out'), 2), 'right', 100),
   act(over(LEGS, tear(UPSIDE_DOWN, [-12, -20, -8, -16, -4])), 'left', 80),
   act(over(LEGS, tear(UPSIDE_DOWN, [4, -4, 2, -4, 4])), 'left', 80),
   act(over(LEGS, UPSIDE_DOWN), 'open', 320),
-  act(over(LEGS, moved(UPSIDE_DOWN, 2)), 'closed', 120),
+  act(over(LEGS, moved(UPSIDE_DOWN, 2)), 'right', 120),
   act(over(LEGS, squeezed(UPSIDE_DOWN, 2, 15)), 'open', 80),
   act(over(LEGS, squeezed(LOOSE_HEAD, 2, 15)), 'open', 80),
-  act(tear(over(LEGS, LOOSE_HEAD), [4, -4, 2, -2]), 'closed', 80),
+  act(tear(over(LEGS, LOOSE_HEAD), [4, -4, 0, -2]), 'closed', 80),
   act(over(LEGS, tear(LOOSE_HEAD, [0, 0, 0, 6, 6])), 'smiling', 320),
   act(over(LEGS, tear(LOOSE_HEAD, [0, 0, 0, -2, -2])), 'closed', 80),
   { eyes: 'smiling', ms: 400 },
@@ -119,6 +128,21 @@ const T_DOWN = standing(['....OOOO', '...OOO', '..OO', 'KKKK', 'KKKK', 'K..K'], 
 const FALLING = over(LOOSE_HEAD, whole(['K.K.', 'KKKK', 'KKKK', 'KKKK', '.OO.', '.OO.', '.OO.', '.OO.', '..OO', '..OO', '...OO', '....OOO']))
 const PANCAKE = whole(['..HHHH', 'HHH.HHHHH', 'HH.....HHHHOOO', '.OOOOO..E.E...', 'OO.......E..NN', 'OO......E.E.NN', 'KKKKOOOOOOOOVV'], 13)
 const PAPER = whole(['HHHHHHHH', '..HHHHHHOOOOOO', 'KKKKOOOOOOOOOO'], 17)
+/** Down to half its height, for a moment. */
+const SQUASHED = whole([
+  '..HHHHH',
+  '..H..HHH',
+  '......HHH',
+  '......HHHOOOOO',
+  '.OOOO..O',
+  'OPPPO..OEE..NN',
+  'OOPP...OEE..NN',
+  '.......O',
+  '..KKKK..OO..VV',
+  '..KKKK....OOVV',
+  '..K..K......VV',
+  '..K..K.......V',
+], 8)
 /** Four rows higher than the canvas. */
 const TALL: Grid = mirrored([
   '.....HHH......',
@@ -154,15 +178,18 @@ const WIRE = FILLED.map((row, y) =>
   }).join(''),
 )
 
+/** The middle of its head, without horns, ears and beard. */
+const FACE_ONLY = LOOSE_HEAD.map((row, y) => (y < 8 || y > 15 ? BLANK[y]! : row))
+
 /** Put together in a hurry: the beard on top, hooves for ears, and it stands on its horns. */
 const WRONG = over(
-  LOOSE_HEAD.map((row, y) => (y < 8 || y > 15 ? BLANK[y]! : row)),
+  FACE_ONLY,
   whole(['.............V', '............VV', '............VV', '............VV', '', '.......OOOOOOO', 'KKKKKKO', 'KKKKKKKO']),
   moved(LOOSE_HEAD.slice(0, 4).reverse(), 0, 16),
 )
 /** On its horns it springs: they bend, and the beard nods a step late. */
 const WRONG_BENT = over(
-  LOOSE_HEAD.map((row, y) => (y < 8 || y > 15 ? BLANK[y]! : row)),
+  FACE_ONLY,
   whole(['', '', '.............V', '............VV', '', 'KK.....OOOOOOO', 'KKKKKKO', '..KKKKKO']),
   whole(['.........HHH', 'HHHHHHHHHHH', 'HHHHHHHHH'], 16),
 )
@@ -181,8 +208,8 @@ const props = {
 /** Falls out of the top of the frame while it still leaves by the bottom. */
 const falls = (...at: number[]): SceneStep => ({ isGone: true, over: at.map((y): Placed => ['falling', -SIDE, y]), ms: 80 })
 
-/** Where it is at each beat; every copy is where the one before it was a beat ago, and a little higher. */
-const PATH = [[0, 4], [2, 8], [0, 12], [-2, 12], [0, 8], [2, 12]] as const
+/** Where it is at each beat; every copy is where the one before it was a beat ago, and a little higher. It sinks into the floor to make room for them, and comes up whole as they close in. */
+const PATH = [[0, 4], [2, 8], [0, 12], [-2, 12], [2, 8], [0, 4]] as const
 const COPIES = 3
 const cascade = (beat: number): SceneStep => ({
   isGone: true,
@@ -210,7 +237,7 @@ export const SPECIAL: Special = {
     shown(PAPER, 80),
     shown(PANCAKE, 160),
     { isGone: true, over: [['tall', -SIDE, 0]], ms: 160 },
-    shown(squeezed(GOAT, 2), 80),
+    shown(SQUASHED, 80),
     // The texture is gone.
     shown(eyeless(checked(0)), 160, { eyes: 'open' }),
     shown(eyeless(checked(1)), 80, { eyes: 'left' }),
