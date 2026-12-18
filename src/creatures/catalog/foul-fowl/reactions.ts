@@ -2,7 +2,7 @@ import { layProps } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Reactions } from '../../model/reactions'
-import { BEATS, FLAT, LOW, pose } from './special'
+import { BEATS, boxed, CROUCHING, FLAT, LOW, pose } from './special'
 
 /** Plucked on this side: the crest and half of the wing are gone. */
 const PLUCKED: HalfRows = {
@@ -64,15 +64,13 @@ const props = {
   perch: PERCH,
   perchOver: [...PERCH].reverse(),
   /** Upside down, as it fell. */
-  bowl: ['..ZZZZ..', '.ZZZZZZ.', 'ZZZZZZZZ', 'ZZZZZZZZ'],
-  bowlOver: ['ZZZZZZZZ', 'ZZZZZZZZ', '.ZZZZZZ.', '..ZZZZ..'],
+  bowl: boxed(['..ZZZZ..', '.ZZZZZZ.', 'ZZZZZZZZ', 'ZZZZZZZZ']),
+  bowlOver: boxed(['ZZZZZZZZ', 'ZZZZZZZZ', '.ZZZZZZ.', '..ZZZZ..']),
   /** All the seeds that were in it. */
   heap: ['.......G..G.........G...', '...GG.GGG.GGGG.GGGG.GG..', '.GGGGGGGGGGGGGGGGGGGGGG.', 'GGGGGGGGGGGGGGGGGGGGGGGG'],
   seeds: ['G.........G..........G..', '....G..........G........', '.G.....G..........G...G.'],
   plume: ['.C..', 'CC.C', '.CCC', 'CC..', '.CCC', '.C..', '.C..', '.C..'],
 } satisfies Reactions['props']
-
-const CROUCHING = pose({ body: 'crouches', crest: 'flat', wings: 'none' })
 
 /** It throws its perch out, the bowl falls back on its head, and it has something to say about that. */
 export const REACTIONS: Reactions = {
@@ -94,16 +92,17 @@ export const REACTIONS: Reactions = {
     { isGone: true, over: [['perch', 0, -4, 'flip'], ['plume', 22, 8], ['bowl', 4, 12], ['heap', 0, 20]], ms: 80 },
     { lift: -16, eyes: 'closed', over: [['perchOver', 2, -8], ['plume', 22, 0], ['bowl', 8, 8], ['heap', 0, 20]], ms: 80 },
     { lift: -12, eyes: 'closed', over: [['perchOver', 6, -14, 'flip'], ['bowl', 8, 0], ['heap', 0, 20]], ms: 80 },
-    { ...CROUCHING, lift: FLAT, over: [['bowl', 8, -2], ['heap', 0, 20]], ms: 120 },
-    { ...CROUCHING, lift: -12, eyes: 'closed', over: [['bowl', 8, 13], ['heap', 0, 20]], ms: 100 },
-    { lift: FLAT, eyes: 'left', over: [['bowl', 8, 9], ['heap', 0, 20]], ms: 240 },
-    { lift: FLAT, eyes: 'right', over: [['bowl', 8, 9], ['heap', 0, 20]], ms: 200 },
-    { ...CROUCHING, lift: -12, eyes: 'closed', over: [['bowl', 8, 13], ['heap', 0, 20]], ms: 80 },
-    { ...BEATS[0], over: [['bowl', 10, -2], ['seeds', 0, 14]], ms: 100 },
+    // Where is the bowl?
+    { ...CROUCHING, lift: FLAT, over: [['heap', 0, 20]], ms: 120 },
+    { ...CROUCHING, lift: -12, eyes: 'closed', over: [['bowl', 8, 12], ['heap', 0, 20]], ms: 100 },
+    { lift: FLAT, eyes: 'left', over: [['bowl', 8, 8], ['heap', 0, 20]], ms: 240 },
+    { lift: FLAT, eyes: 'right', over: [['bowl', 8, 8], ['heap', 0, 20]], ms: 200 },
+    { ...CROUCHING, lift: -12, eyes: 'closed', over: [['bowl', 8, 12], ['heap', 0, 20]], ms: 80 },
+    { ...BEATS[0], over: [['bowl', 10, 0], ['seeds', 0, 12]], ms: 100 },
     { ...BEATS[1], over: [['bowlOver', 16, 0], ['seeds', 0, 8, 'flip']], ms: 100 },
     { ...BEATS[2], over: [['bowlOver', 20, 12], ['seeds', 0, 12]], ms: 100 },
-    { ...BEATS[3], over: [['bowl', 22, 18], ['seeds', 0, 18, 'flip']], ms: 100 },
-    { ...CROUCHING, lift: LOW, over: [['seeds', 0, 21]], ms: 100 },
+    { ...BEATS[3], over: [['bowl', 22, 20], ['seeds', 0, 16, 'flip']], ms: 100 },
+    { ...CROUCHING, lift: LOW, over: [['seeds', 0, 20]], ms: 100 },
     { ...pose({ crest: 'up' }), eyes: 'left', ms: 160 },
     { ms: 240 },
   ],

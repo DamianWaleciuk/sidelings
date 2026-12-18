@@ -34,6 +34,9 @@ const CRESTS = {
   wide: ['CC..CC..CC..CC', '.CC..CC.CC..CC', '..CCCCCCCCCCCC', '......CCCCCCCC'],
   // Laid back, to leave room for a beak in the air.
   back: ['..CC', '.CC.CC', '..CCCCCC', '....CCCC'],
+  backWide: ['CC..CC', '.CC.CCCC', '..CCCCCC', '....CCCC'],
+  // The same beside a wing that is up.
+  tucked: ['', '....CC', '....CCCC', '.....CCC'],
   hangs: ['', '....CC.CCCC', '..CCC.CCCCCCCC', '.CC......CCCCC', 'CC'],
 } as const
 
@@ -111,16 +114,18 @@ export function pose({ body = 'sits', beak = 'shut', turn = 0, crest = 'rest', w
 export const LOW = -4
 export const FLAT = -8
 
-/** Screaming in the air and on the ground, its wings on their way up, down and between. */
+export const CROUCHING = pose({ body: 'crouches', crest: 'flat', wings: 'none' })
+
+/** Screaming to both sides, in the air and on the ground, its wings on their way up, down and between. They take all the room there is, so it stays at its place. */
 export const BEATS = [
-  { ...pose({ body: 'jumps', beak: 'wide', crest: 'wide', wings: 'up' }), lift: 4 },
-  { ...pose({ body: 'jumps', beak: 'wide', crest: 'up', wings: 'out' }), lift: 4 },
-  { ...pose({ body: 'sits', beak: 'wide', crest: 'half', wings: 'down' }), lift: 0 },
-  { ...pose({ body: 'sits', beak: 'wide', crest: 'up', wings: 'half' }), lift: 0 },
+  { ...pose({ body: 'jumps', beak: 'wide', turn: -2, crest: 'wide', wings: 'up' }), eyes: 'left', lift: 4 },
+  { ...pose({ body: 'jumps', beak: 'wide', turn: -2, crest: 'up', wings: 'out' }), eyes: 'left', lift: 4 },
+  { ...pose({ body: 'sits', beak: 'wide', turn: 2, crest: 'half', wings: 'down' }), eyes: 'right', lift: 0 },
+  { ...pose({ body: 'sits', beak: 'wide', turn: 2, crest: 'up', wings: 'half' }), eyes: 'right', lift: 0 },
 ] as const
 
 /** Blanks round it, so that it can be read over the feathers. */
-const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.map(({ length }) => length)), '.').replaceAll('.', ' '))
+export const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.map(({ length }) => length)), '.').replaceAll('.', ' '))
 
 /** So many rows of the whole frame from below in red; the bill and the eyes keep their colours. */
 const red = (rows: number): Grid =>
@@ -141,7 +146,7 @@ const props = {
   star: boxed(['...V....', 'V..V..V.', '.VVVVV..', '..VVV...', '.VVVVV..', 'V..V..V.', '...V....', '........']),
   starSpun: boxed(['.V...V..', '..V.V...', '..VVV...', 'VVVVVVV.', '..VVV...', '..V.V...', '.V...V..', '........']),
   // The last word, upright, and tumbling.
-  curse: ['.HHHHHH.', 'HHHHHHHH', 'HHHHHHHH', 'HHHHHHHH', '.HHHHHH.', '.HHHHHH.', '.HHHHHH.', '..HHHH..', '..HHHH..', '........', '..HHHH..', '.HHHHHH.', '.HHHHHH.', '..HHHH..'],
+  curse: ['.HHHHHH.', 'HHHHHHHH', 'HHHHHHHH', 'HHHHHHHH', '.HHHHHH.', '.HHHHHH.', '..HHHH..', '..HHHH..', '........', '.HHHHHH.', '.HHHHHH.', '..HHHH..'],
   curseTilted: ['.........HHHH.', '.......HHHHHHH', '......HHHHHHHH', '.....HHHHHHHH.', '....HHHHHHHH..', '...HHHHHHH....', '...HHHHH......', '..............', '.HHH..........', 'HHHHH.........', 'HHHHH.........', '.HHH..........'],
   curseSquashed: ['....HH', '.HHHHH', 'HHHHHH', 'HHHHHH', 'HHHHHH', 'HHHHHH', 'HHHHHH', '.HHHHH', '.HHHHH', '......', '.HHHHH', 'HHHHHH', '.HHHHH'],
   featherBlue: ['..WW', '.WWW', 'WWW.', 'W...'],
@@ -153,8 +158,8 @@ const props = {
 
 /** Up from the beak, over the shoulder and down, larger and turning. On the right; the left is the same turned round. */
 const ARC = [
-  { x: 18, y: 12, look: 'Small' },
-  { x: 18, y: 8, look: '' },
+  { x: 20, y: 12, look: 'Small' },
+  { x: 20, y: 8, look: '' },
   { x: 18, y: 0, look: 'Spun' },
   { x: 20, y: 4, look: '' },
   { x: 20, y: 12, look: 'Spun' },
@@ -174,16 +179,16 @@ function flying(beat: number, last: number): Placed[] {
 /** One feather after the other comes down, beside the bird. */
 function shed(beat: number): Placed[] {
   const [side, at] = [Math.floor(beat / 4), beat % 4]
-  const name = (['featherBlue', 'featherPink', 'featherGreen', 'featherBlue'] as const)[side]!
-  return at === 0 ? [] : [side % 2 === 0 ? [name, -2, at * 8 - 4] : [name, 22, at * 8 - 4, 'flip']]
+  const name = (['featherBlue', 'featherPink', 'featherGreen'] as const)[side]
+  return name === undefined || at === 0 ? [] : [side % 2 === 0 ? [name, -2, at * 8 - 4] : [name, 22, at * 8 - 4, 'flip']]
 }
 
 const breath = (parts: Parts, level: number, ms: number): SceneStep => ({ ...pose(parts), eyes: 'closed', ...(level > 0 ? { lit: [[`red${level}`, -SIDE, 0]] } : {}), ms })
+const SHAKING = pose({ body: 'fuller', crest: 'up', wings: 'none' })
 const BURSTING = pose({ body: 'bursting', crest: 'wide', wings: 'tiny' })
 const ROUND = pose({ body: 'round', crest: 'wide', wings: 'tiny' })
 const LYING = pose({ body: 'lies', beak: 'panting', crest: 'hangs', wings: 'flat' })
 const GASPING = pose({ body: 'lies', beak: 'gasping', crest: 'hangs', wings: 'flat' })
-const CROUCHING = pose({ body: 'crouches', crest: 'flat', wings: 'none' })
 
 const BEATING = 13
 
@@ -201,24 +206,24 @@ export const SPECIAL: Special = {
     breath({ body: 'round', crest: 'up', wings: 'tiny' }, 2, 100),
     breath({ body: 'fuller', crest: 'up', wings: 'tiny' }, 2, 100),
     breath({ body: 'round', crest: 'wide', wings: 'tiny' }, 3, 100),
-    // It trembles.
-    ...([[2, 3], [-2, 4], [2, 4], [-2, 4], [2, 5]] as const).map(([x, level], at): SceneStep => ({ ...(at % 2 === 0 ? BURSTING : ROUND), x, eyes: at % 2 === 0 ? 'right' : 'left', lit: [[`red${level}`, x - SIDE, 0]], ms: 80 })),
+    // It trembles. Only the narrow one has room to move.
+    ...([[SHAKING, 2, 3], [BURSTING, 0, 4], [SHAKING, -2, 4], [ROUND, 0, 4], [SHAKING, 2, 5]] as const).map(
+      ([body, x, level], at): SceneStep => ({ ...body, x, eyes: at % 2 === 0 ? 'right' : 'left', lit: [[`red${level}`, x - SIDE, 0]], ms: 80 }),
+    ),
     { ...BURSTING, eyes: 'crossed', lit: [['red5', -SIDE, 0]], ms: 320 },
     { ...CROUCHING, lift: LOW, eyes: 'closed', ms: 80 },
     ...Array.from({ length: BEATING }, (_, beat): SceneStep => ({
       ...BEATS[beat % BEATS.length]!,
-      x: beat % 4 < 2 ? -2 : 2,
-      eyes: beat % 4 < 2 ? 'open' : 'closed',
       over: [...flying(beat, BEATING - 4), ...shed(beat)],
       ms: 100,
     })),
     // The last one hits the edge, comes back and lands on its head.
-    { ...BEATS[0], x: -2, over: [['curseTilted', 12, 8]], ms: 100 },
-    { ...BEATS[2], x: -2, eyes: 'right', over: [['curseSquashed', 20, 4]], ms: 100 },
+    { ...pose({ body: 'jumps', beak: 'wide', turn: 2, crest: 'up', wings: 'out' }), lift: 4, eyes: 'right', over: [['curseTilted', 12, 8]], ms: 100 },
+    { ...BEATS[2], over: [['curseSquashed', 20, 4]], ms: 100 },
     { ...pose({ beak: 'ajar', crest: 'up', wings: 'half' }), eyes: 'right', over: [['curseTilted', 10, -4, 'flip']], ms: 120 },
     { ...CROUCHING, lift: LOW, eyes: 'closed', over: [['curse', 8, -4]], ms: 80 },
-    { ...LYING, lift: FLAT, eyes: 'crossed', over: [['curse', 8, -1], ['stars', 0, 4], ['stars', 16, 4]], ms: 160 },
-    { ...GASPING, lift: FLAT, eyes: 'crossed', over: [['curseTilted', 16, 4], ['featherPink', 2, 0]], ms: 100 },
+    { ...LYING, lift: FLAT, eyes: 'crossed', over: [['curse', 8, 0], ['stars', 0, 4], ['stars', 16, 4]], ms: 160 },
+    { ...GASPING, lift: FLAT, eyes: 'crossed', over: [['curseTilted', 16, 0], ['featherPink', 2, 0]], ms: 100 },
     // Out of breath, while a feather comes down.
     ...[4, 0, 4, 0].map((x, at): SceneStep => ({
       ...(at % 2 === 0 ? LYING : GASPING),
@@ -229,7 +234,7 @@ export const SPECIAL: Special = {
     })),
     { ...CROUCHING, lift: LOW, eyes: 'open', ms: 120 },
     { ...pose({ crest: 'flat' }), eyes: 'open', ms: 280 },
-    { ...pose({ beak: 'ajar', crest: 'half' }), eyes: 'open', over: [['starSmall', 18, 12]], ms: 120 },
-    { eyes: 'open', over: [['starSmall', 20, 4]], ms: 160 },
+    { ...pose({ beak: 'ajar', crest: 'half' }), eyes: 'open', over: [['starSmall', 16, 16]], ms: 120 },
+    { eyes: 'open', over: [['starSmall', 22, 4]], ms: 160 },
   ],
 }
