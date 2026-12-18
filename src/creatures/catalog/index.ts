@@ -8,6 +8,7 @@ import defaultCube from './default-cube'
 import dragon from './dragon'
 import fireFox from './fire-fox'
 import fireSalamander from './fire-salamander'
+import floppy from './floppy'
 import foulFowl from './foul-fowl'
 import ghost from './ghost'
 import glitchyGoat from './glitchy-goat'
@@ -40,6 +41,7 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   dragon,
   'fire-fox': fireFox,
   'fire-salamander': fireSalamander,
+  floppy,
   'foul-fowl': foulFowl,
   ghost,
   'glitchy-goat': glitchyGoat,

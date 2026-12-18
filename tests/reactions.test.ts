@@ -11,6 +11,7 @@ import { REACTIONS as DEFAULT_CUBE } from '../src/creatures/catalog/default-cube
 import { REACTIONS as DRAGON } from '../src/creatures/catalog/dragon/reactions'
 import { REACTIONS as FIRE_FOX } from '../src/creatures/catalog/fire-fox/reactions'
 import { REACTIONS as FIRE_SALAMANDER } from '../src/creatures/catalog/fire-salamander/reactions'
+import { REACTIONS as FLOPPY } from '../src/creatures/catalog/floppy/reactions'
 import { REACTIONS as FOUL_FOWL } from '../src/creatures/catalog/foul-fowl/reactions'
 import { REACTIONS as GHOST } from '../src/creatures/catalog/ghost/reactions'
 import { REACTIONS as GLITCHY_GOAT } from '../src/creatures/catalog/glitchy-goat/reactions'
@@ -54,6 +55,7 @@ const OWN: Readonly<Record<string, Reactions>> = {
   dragon: DRAGON,
   'fire-fox': FIRE_FOX,
   'fire-salamander': FIRE_SALAMANDER,
+  floppy: FLOPPY,
   'foul-fowl': FOUL_FOWL,
   ghost: GHOST,
   'glitchy-goat': GLITCHY_GOAT,
