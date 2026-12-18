@@ -33,7 +33,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 | `types/index.d.ts` | what is kept in `$.state` |
 | `tests/` | a file per area |
 
-Why things are as they are, what the owner decided and which file does what is in `.claude/rules/`, a file per area. Each loads by itself once a file of its area is read; before planning a change there, read it. Record a new decision in the file of its area, not here. What comes next: `docs/roadmap.md`.
+Why things are as they are, what the owner decided and which file does what is in `.claude/rules/`, a file per area. Each loads by itself once a file of its area is read; before planning a change there, read it. Record a new decision in the file of its area, not here. What comes next, with the plans and designs, is in `docs/`, which only the owner has: it is not in git, so refer to nothing there from what is.
 
 Rules:
 
