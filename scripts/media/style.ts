@@ -58,4 +58,11 @@ img,svg{display:block;flex-shrink:0}
 .gallery figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:134px}
 .gallery b{margin-top:6px;font-weight:600}.gallery span{color:#ffd75e;letter-spacing:1px;font-size:11px}
 .gallery .riddle b{color:#5a5a68}
+.icon{width:512px;height:512px;display:flex;align-items:center;justify-content:center;background:${BACKGROUND}}
+.icon .face{width:420px}
+.social{width:640px;height:320px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:${BACKGROUND};font:16px/24px 'Segoe UI',system-ui,sans-serif}
+.social h1{margin:0 0 10px;font-size:50px;line-height:56px}.social p{margin:0;color:${FAINT}}
+.social .speaker{display:flex;flex-direction:column;align-items:center;gap:18px;width:224px}
+.social q{quotes:none;border:1.5px solid #f7b7c8;border-radius:12px;padding:10px 14px;font-size:14px;line-height:20px}
+.social .face{width:210px}
 `

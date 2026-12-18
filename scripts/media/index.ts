@@ -1,6 +1,6 @@
 /**
  * Makes the pictures of the README: npm run media [-- <scene>].
- * Writes media/<scene>.gif. With `--at <ms>` after the scene it writes .preview/<scene>-<ms>.png instead, to look at one moment.
+ * Writes media/<scene>.gif, and the icon and the picture of the repository as they are (`stills.ts`). With `--at <ms>` after the scene it writes .preview/<scene>-<ms>.png instead, to look at one moment.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -9,6 +9,7 @@ import { openCamera } from './browser'
 import { toGif } from './gif'
 import type { Frame } from './gif'
 import { SCENES } from './scenes'
+import { STILLS } from './stills'
 import { DENSITY, PAGE } from './style'
 
 /** As often as the pet itself looks at the clock. */
@@ -16,12 +17,19 @@ const TICK_MS = 40
 const ROOT = join(import.meta.dirname, '..', '..')
 
 const [only, , at] = process.argv.slice(2)
-const names = only === undefined ? Object.keys(SCENES) : [only]
+const names = only === undefined ? [...Object.keys(SCENES), ...Object.keys(STILLS)] : [only]
 const camera = await openCamera(PAGE, DENSITY)
 try {
   for (const name of names) {
+    const still = STILLS[name]?.()
+    if (still !== undefined) {
+      await camera.aim(still.width, still.height)
+      writeFileSync(join(ROOT, still.path), await camera.shoot(still.html))
+      console.log(still.path)
+      continue
+    }
     const open = SCENES[name]
-    if (open === undefined) throw new Error(`No scene "${name}". There are: ${Object.keys(SCENES).join(', ')}`)
+    if (open === undefined) throw new Error(`No scene "${name}". There are: ${[...Object.keys(SCENES), ...Object.keys(STILLS)].join(', ')}`)
     const { width, height, lengthMs, draw } = open()
     await camera.aim(width, height)
 

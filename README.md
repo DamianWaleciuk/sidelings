@@ -11,9 +11,9 @@ It lives beside your prompt, follows your work and has opinions about it.
 ![7 languages](https://img.shields.io/badge/speaks-7_languages-7fc98b)
 ![Everything stays on your computer](https://img.shields.io/badge/storage-local_only-8e8e99)
 
-<img src="media/terminal.gif" width="850" alt="A wolf coach in a blue hoodie beside the terminal prompt: it greets, works along, takes failing tests on the chest, cheers a commit and charges up its power when the work is done">
+![A wolf coach in a blue hoodie beside the terminal prompt: it greets, works along, takes failing tests on the chest, cheers a commit and charges up its power when the work is done](media/terminal.gif)
 
-[Install](#-install) · [Features](#-features) · [How it works](#-how-it-works) · [Feeding](#-feeding) · [Eggs and levels](#-eggs-and-levels) · [Creatures](#-creatures) · [Commands](#-commands) · [Privacy](#-tokens-and-privacy) · [Development](#-development) · [License](#-license)
+[Install](#-install) · [Features](#-features) · [How it works](#-how-it-works) · [Feeding](#-feeding) · [Eggs and levels](#-eggs-and-levels) · [Creatures](#-creatures) · [Commands](#-commands) · [Privacy](#-tokens-and-privacy) · [Your save](#-your-save) · [Development](#-development) · [License](#-license)
 
 </div>
 
@@ -29,21 +29,44 @@ Sidelings adds a pet, drawn in braille dots, to the place where you already work
 
 ## 📦 Install
 
-Sidelings is not in a marketplace yet. Get the code and point Claude Code at it:
+It needs Claude Code 2.1.287 or later, in VS Code 2.1.299. Choose one of the two ways:
+
+### From the marketplace
+
+In Claude Code, type:
+
+```
+/plugin install sidelings --marketplace DamianWaleciuk/sidelings
+```
+
+<details>
+<summary>From the shell, updates and removing it</summary>
+
+```sh
+claude plugin marketplace add DamianWaleciuk/sidelings
+claude plugin install sidelings@sidelings
+
+claude plugin update sidelings@sidelings       # get a new version
+claude plugin uninstall sidelings@sidelings    # remove it
+```
+
+Claude Code can update it by itself: turn on auto-update for the marketplace in `/plugin`.
+
+</details>
+
+### Or from a clone
+
+Get the code and point Claude Code at it:
 
 ```sh
 git clone https://github.com/DamianWaleciuk/sidelings.git
 claude --plugin-dir ./sidelings
 ```
 
-Then open your first egg:
-
-```
-/sidelings pets
-```
+`git pull` brings a new version.
 
 <details>
-<summary>Use it in every session, VS Code included</summary>
+<summary>Use the clone in every session, VS Code included</summary>
 
 Put the folder in `~/.claude/settings.json`:
 
@@ -56,6 +79,18 @@ Put the folder in `~/.claude/settings.json`:
 ```
 
 </details>
+
+### Then open your first egg
+
+```
+/sidelings pets
+```
+
+Three things to try next:
+
+1. **Work as always.** Ask Claude to fix a failing test, and watch what your pet makes of it.
+2. **Let it speak for itself.** `/sidelings feed 50k` fills the bowl, and from then on it comments on your work in its own words.
+3. **Get to know it.** `/sidelings stats` shows its character, `/sidelings special` its big scene.
 
 ## ✨ Features
 
@@ -84,7 +119,9 @@ There is nothing to set up and nothing to look after. You work as always, and th
 | 🪦 **You click it far too fast** | The pet gets hurt, then lies in a grave of its own, from which it rises by itself. |
 
 <div align="center">
-<img src="media/clicks.gif" width="850" alt="A mouse pointer clicking a grumpy cat beside the terminal prompt: it is glad and little fish fly, too many fast clicks hurt it, it lies in a cardboard box with a cross, and then it climbs out and complains">
+
+![A mouse pointer clicking a grumpy cat beside the terminal prompt: it is glad and little fish fly, too many fast clicks hurt it, it lies in a cardboard box with a cross, and then it climbs out and complains](media/clicks.gif)
+
 </div>
 
 It never holds you up: there is one bubble at a time, a click closes it, and no hook waits for the pet to think.
@@ -94,7 +131,9 @@ It never holds you up: there is one bubble at a time, a click closes it, and no 
 The panel has no room beside the prompt, so the pet strolls above it, with buttons for everything you would otherwise type. Here a rubber duck does what rubber ducks do best: it listens, and asks the question that leads to the bug.
 
 <div align="center">
-<img src="media/panel.gif" width="640" alt="A rubber duck with headphones strolling above the prompt of the VS Code panel: it stops at a failed test to ask what was expected and what came out instead">
+
+![A rubber duck with headphones strolling above the prompt of the VS Code panel: it stops at a failed test to ask what was expected and what came out instead](media/panel.gif)
+
 </div>
 
 ## 🍪 Feeding
@@ -106,7 +145,9 @@ Out of the box a pet says lines written for it. Feed it, and it comments on your
 ```
 
 <div align="center">
-<img src="media/feed.gif" width="850" alt="The menu of a beaver: twig, bark, birch and log, each with its tokens and its estimated price">
+
+![The menu of a beaver: twig, bark, birch and log, each with its tokens and its estimated price](media/feed.gif)
+
 </div>
 
 - **Nothing is bought.** A dish is leave to use up to that many tokens.
@@ -116,7 +157,9 @@ Out of the box a pet says lines written for it. Feed it, and it comments on your
 ## 🥚 Eggs and levels
 
 <div align="center">
-<img src="media/egg.gif" width="480" alt="A speckled egg drawn in dots: it rocks, shakes harder and harder and cracks, and rays of light come out of it">
+
+![A speckled egg drawn in dots: it rocks, shakes harder and harder and cracks, and rays of light come out of it](media/egg.gif)
+
 </div>
 
 Your first two eggs wait in `/sidelings pets`. Open one, and whoever hatches moves in beside your prompt. The second egg you open has better chances of two or three stars; from the third on, the chances are the usual ones.
@@ -142,7 +185,9 @@ Your level and EXP are on `/sidelings profile`. None of this costs tokens, and t
 There are **24 creatures**, some common and some epic. Here are a few; the others you will have to meet yourself.
 
 <div align="center">
-<img src="media/creatures.gif" width="720" alt="A rubber duck, a beaver, a grumpy cat and a dragon, each in its big scene, above four question marks">
+
+![A rubber duck, a beaver, a grumpy cat and a dragon, each in its big scene, above four question marks](media/creatures.gif)
+
 </div>
 
 ### Everyone has a personality
@@ -150,13 +195,17 @@ There are **24 creatures**, some common and some epic. Here are a few; the other
 No two of them talk alike. Here are the same few minutes of work beside a grumpy cat, who expected nothing better of you, and beside an axolotl, for whom every day is the first day at work:
 
 <div align="center">
-<img src="media/characters.gif" width="850" alt="Two terminals side by side. At failing tests the grumpy cat says: I knew about that error. I preferred to watch. The axolotl says: An error! My first one up close. May I take a photo?">
+
+![Two terminals side by side. At failing tests the grumpy cat says: I knew about that error. I preferred to watch. The axolotl says: An error! My first one up close. May I take a photo?](media/characters.gif)
+
 </div>
 
 Each one has a character card, with what it likes, what it cannot stand and how much mercy you can expect:
 
 <div align="center">
-<img src="media/card.gif" width="480" alt="The character card of the grumpy cat: four stars, likes failing tests, dislikes being thanked, roast master 100%">
+
+![The character card of the grumpy cat: four stars, likes failing tests, dislikes being thanked, roast master 100%](media/card.gif)
+
 </div>
 
 ## 💬 Commands
@@ -190,10 +239,25 @@ Each one has a character card, with what it likes, what it cannot stand and how 
 | --- | --- |
 | **Sent for a remark** | The start of your prompt, short notes of what happened, with file names, the start of Claude's answer without its blocks of code, and your local day and time. |
 | **Never sent** | The commands that ran, their output and the contents of your files. |
-| **Stored** | On your computer only; there is no server and no account of ours. |
+| **Stored** | On your computer only; there is no server and no account of ours. No prompts or answers, only counts, settings and your creatures. |
 | **Spent** | Only tokens from the bowl, which all your sessions share; none while it is empty, or the pet is hidden or asleep. |
 
-While you are idle, the pet makes at most one remark of its own words in each session, and only with the window in focus.
+While you are idle, the pet makes at most one remark of its own words in each session, and only with the window in focus. The details are in the [privacy policy](PRIVACY.md).
+
+## 💾 Your save
+
+Your creatures, level, EXP, bowl, statistics and settings are all in one small file, in `~/.claude/plugins/store/`. Its name depends on how you installed Sidelings:
+
+| Installed | File |
+| --- | --- |
+| From the marketplace | `sidelings_sidelings-f108c7731010.json` |
+| From a clone | `sidelings_inline-f416a8829568.json` |
+
+- **Back it up.** Copy the file somewhere safe.
+- **Move to another computer.** Install Sidelings there, close Claude Code and put the file in the same folder.
+- **Change the way you installed it.** The two do not share a save, so you would begin with new eggs. Close Claude Code and copy the file under the other name.
+
+A copy replaces the save that is already there, so keep that one first if you want it.
 
 ## 🔧 Development
 

@@ -1,6 +1,19 @@
 {
   "name": "sidelings",
-  "version": "0.13.17",
+  "displayName": "Sidelings",
+  "version": "1.0.1",
   "description": "Little pets drawn in dots that sit beside your prompt and react to your work.",
+  "author": {
+    "name": "Damian Walęciuk",
+    "url": "https://github.com/DamianWaleciuk"
+  },
+  "homepage": "https://github.com/DamianWaleciuk/sidelings#readme",
+  "repository": "https://github.com/DamianWaleciuk/sidelings",
+  "keywords": ["pet", "companion", "mod", "braille", "fun"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/DamianWaleciuk/sidelings#readme",
+  "supportUrl": "https://github.com/DamianWaleciuk/sidelings/issues",
+  "privacyPolicyUrl": "https://github.com/DamianWaleciuk/sidelings/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/DamianWaleciuk/sidelings/blob/main/LICENSE",
   "types": "./types/index.d.ts"
 }

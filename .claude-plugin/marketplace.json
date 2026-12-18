@@ -1,0 +1,15 @@
+{
+  "name": "sidelings",
+  "description": "Sidelings, a small companion that lives beside your Claude Code prompt.",
+  "owner": {
+    "name": "Damian Walęciuk",
+    "url": "https://github.com/DamianWaleciuk"
+  },
+  "plugins": [
+    {
+      "name": "sidelings",
+      "source": "./",
+      "description": "Little pets drawn in dots that sit beside your prompt and react to your work."
+    }
+  ]
+}
