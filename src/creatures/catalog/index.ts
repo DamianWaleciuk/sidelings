@@ -4,6 +4,7 @@ import axolotl from './axolotl'
 import beaver from './beaver'
 import brokerHamster from './broker-hamster'
 import capybara from './capybara'
+import defaultCube from './default-cube'
 import dragon from './dragon'
 import fireFox from './fire-fox'
 import fireSalamander from './fire-salamander'
@@ -34,6 +35,7 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   beaver,
   'broker-hamster': brokerHamster,
   capybara,
+  'default-cube': defaultCube,
   dragon,
   'fire-fox': fireFox,
   'fire-salamander': fireSalamander,

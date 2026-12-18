@@ -7,6 +7,7 @@ import { REACTIONS as AXOLOTL } from '../src/creatures/catalog/axolotl/reactions
 import { REACTIONS as BEAVER } from '../src/creatures/catalog/beaver/reactions'
 import { REACTIONS as BROKER_HAMSTER } from '../src/creatures/catalog/broker-hamster/reactions'
 import { REACTIONS as CAPYBARA } from '../src/creatures/catalog/capybara/reactions'
+import { REACTIONS as DEFAULT_CUBE } from '../src/creatures/catalog/default-cube/reactions'
 import { REACTIONS as DRAGON } from '../src/creatures/catalog/dragon/reactions'
 import { REACTIONS as FIRE_FOX } from '../src/creatures/catalog/fire-fox/reactions'
 import { REACTIONS as FIRE_SALAMANDER } from '../src/creatures/catalog/fire-salamander/reactions'
@@ -48,6 +49,7 @@ const OWN: Readonly<Record<string, Reactions>> = {
   beaver: BEAVER,
   'broker-hamster': BROKER_HAMSTER,
   capybara: CAPYBARA,
+  'default-cube': DEFAULT_CUBE,
   dragon: DRAGON,
   'fire-fox': FIRE_FOX,
   'fire-salamander': FIRE_SALAMANDER,
