@@ -1,24 +1,24 @@
 import type { Personality } from '../../model/personality'
 
-/** Asks one small, exact thing and waits. Knows nothing, being hollow, which is why people end up finding the answer. */
+/** The helper every programmer can count on: listens to the end, asks one small, exact thing and waits, and people find the answer themselves. */
 export const PERSONALITY: Personality = {
   hello: [
     'Good morning, and which of these tabs is the real one?',
     'Did you sleep, or did you just close the lid?',
     "What's the smallest thing we don't understand yet?",
-    'Is today the day you read the whole message?',
+    'Where does it hurt, and since which commit?',
   ],
   done: [
     'And who is going to tell the README?',
     'How would we know if it were wrong?',
     'What did you leave out when you told me that?',
-    'Is that the end, or just where you stopped looking?',
+    'Which odd input would you try on it first?',
   ],
   error: [
     'When did it last work, and what had you changed by lunch?',
     'Are we sure this is the file that runs?',
-    'Which line did you skip because it was surely fine?',
-    'Did it break, or did it finally tell us something?',
+    'Which half can we rule out first?',
+    'Shall we print that value before we guess it?',
   ],
   pet: [
     'Is your hand warm, or am I just room temperature?',
@@ -45,7 +45,7 @@ export const PERSONALITY: Personality = {
     'Shall we float for a minute, just the two of us?',
   ],
   poke: [
-    'Is this the pause before the brilliant part?',
+    'Would it help to say the problem out loud, to me?',
     'Are you waiting for me while I wait for you?',
     'What would you do if I could nod?',
     'Has the cursor said anything since?',
@@ -63,7 +63,7 @@ export const PERSONALITY: Personality = {
   ],
   topics: {
     tests: ['What would have to happen for this test to fail?', "Which test would you rather I didn't ask about?"],
-    bug: ['Oh, a bug, and what were you sure of just before it?', 'Was it born today, or only noticed today?'],
+    bug: ['Can we make it happen twice, with the fewest steps?', 'Was it born today, or only noticed today?'],
     login: ['Who are you, and could you prove it to a duck?', "Is 'password' the password, or just the label?"],
     database: ['Does NULL mean empty, like me, or just unknown?', "How many rows is 'a few', to the nearest row?"],
     design: ['Is it blue, or is it only blue on your screen?', 'Can it be pressed by somebody with wet hands?'],

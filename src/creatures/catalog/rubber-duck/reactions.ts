@@ -2,23 +2,23 @@ import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Reactions } from '../../model/reactions'
 
-/** This side has gone limp and lies in folds, and the bill is askew. */
+/** This side has gone limp and lies in folds, one cup of the headphones has slipped, and the bill is askew. */
 const LEAKING: HalfRows = {
   0: '..........',
-  1: '.....OOOOO',
-  2: '...OO.....',
-  3: '..O.......',
+  1: '.....HHHHH',
+  2: '...HH.....',
+  3: '..H.......',
   4: '..O.......',
-  5: '.O........',
-  6: '.O........',
-  7: '.O........',
-  8: '.O..N..NNN',
-  9: '.O..NNNNNN',
-  10: '.OO...NNNN',
-  11: 'O..O......',
-  12: '.OO.......',
-  13: 'O..O......',
-  14: '.OO.......',
+  5: '..O.......',
+  6: '..O.......',
+  7: '..O.......',
+  8: 'HHO.N..NNN',
+  9: 'HHO.NNNNNN',
+  10: 'HHO...NNNN',
+  11: 'HHO.......',
+  12: '.OOOOOOOOO',
+  13: 'O..OOOOOOO',
+  14: '.OO..OOOOO',
   15: 'O..OOOOOOO',
 }
 
@@ -26,16 +26,16 @@ const LEAKING: HalfRows = {
 const DENTED: HalfRows = {
   0: '..........',
   1: '..........',
-  2: '...OOO....',
-  3: '..O...OO..',
-  4: '..O.....OO',
+  2: '...HHH....',
+  3: '..H...HH..',
+  4: 'HHO.....HH',
   8: '..O......N',
   9: '..OO..NNNN',
   10: '...O.NNNNN',
   11: '...O..NNN.',
-  12: 'SS.O......',
-  13: '..O.......',
-  14: 'SS.O......',
+  12: 'SS.OOOOOOO',
+  13: '..OO..OOOO',
+  14: 'SS.OOOOOOO',
   15: '...OOOOOOO',
 }
 
@@ -61,6 +61,8 @@ const BATHTUB: Grid = [
 
 const props = {
   tub: BATHTUB.slice(8),
+  // With blanks, so that the body does not show under it.
+  fullTub: BATHTUB.slice(8).map(row => row.replaceAll('.', ' ')),
   mark: BATHTUB.slice(0, 8).map(row => row.slice(0, 12)),
   tap: BATHTUB.slice(4, 8).map(row => row.slice(14)),
   splash: ['..S....S....S....S..', 'S....S...SS...S....S', '.SS.SSS.SSSS.SSS.SS.', 'SSSSSSSSSSSSSSSSSSSS'],
@@ -100,8 +102,8 @@ export const REACTIONS: Reactions = {
     { isGone: true, over: [['jet', 0, 0], ['tub', 0, 12]], ms: 130 },
     { eyes: 'closed', lift: 4, over: [['splash', 0, 16]], ms: 130 },
     { mouth: 'open', lift: 4, over: [['splash', 0, 16, 'flip']], ms: 250 },
-    { eyes: 'closed', over: [['splash', 0, 8], ['tub', 0, 12]], ms: 130 },
-    { eyes: 'smiling', over: [['tub', 0, 12]], ms: 550 },
+    { eyes: 'closed', over: [['splash', 0, 8], ['fullTub', 0, 12]], ms: 130 },
+    { eyes: 'smiling', over: [['fullTub', 0, 12]], ms: 550 },
     { ms: 200 },
   ],
 }

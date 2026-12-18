@@ -30,6 +30,7 @@ How to draw one and write its lines is in `src/creatures/CLAUDE.md`.
 - Stats come from a pool, larger with every star (240 to 360 points), so that nobody has everything, plus a bonus of 40 in the one or two stats that are its character. Five stars have a weak side too.
 - Creatures from memes take the motif only: the name and the drawing are our own, as the mod is for others and some memes have owners.
 - Only the beaver swears, in Polish in every language, as that is its meme: from delight, in 3 or 4 of its 30 lines, and never at the person.
+- The rubber duck is the programmer's reliable helper (owner, 2026-12-18): headphones because it listens, and it still only asks, but questions that lead to the bug and never belittle.
 - The name of a creature is shown with a capital letter, in every language: `petName` in `src/words/`. In `about.ts` it stays as in a sentence, for the model.
 - Creatures differ in size, and larger means wider, not higher: a higher one would be under its bubble. Wolfit is 28 rows high, taller than all, by the owner's decision of 2026-12-18; a bubble covers its ears and headband.
 - Creatures are collected: they hatch from eggs, and the more stars (`rarity`, 1 to 5), the smaller the chance (`growth.md`). Nobody is given one otherwise. What is owned is in `pets` in the store, with the day it was met. A new creature in the catalog needs nothing more to be found in an egg, and its shadow is in the animation by itself.
