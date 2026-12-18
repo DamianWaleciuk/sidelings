@@ -38,6 +38,14 @@ export const GAITS = {
     { grid: squashed, ms: 320, x: (STRIDE / 4) * 3 },
     { grid: sit, ms: 320, x: STRIDE },
   ],
+  // Jumps ahead, snaps back, jumps again and still arrives: a bug in its walk.
+  glitch: ({ sit, squashed, lifted }) => [
+    { grid: sit, ms: 240, x: STRIDE / 4 },
+    { grid: lifted, ms: 80, x: STRIDE },
+    { grid: sit, ms: 240, x: STRIDE / 4 },
+    { grid: squashed, ms: 80, x: (STRIDE / 4) * 3 },
+    { grid: sit, ms: 240, x: STRIDE },
+  ],
 } satisfies Record<string, (poses: MovingPoses) => Animation>
 
 export type GaitName = keyof typeof GAITS

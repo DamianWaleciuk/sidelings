@@ -94,7 +94,7 @@ Ask as a stranger: is it beaten, whose grave is this, is it an explosion? `tests
 
 ## Where in `model/`
 
-`recipe.ts` builds the frames, `scene.ts` lays the props of the special scene and of the rising, `reactions.ts` moves what clicks bring, `burst.ts` has the confetti fly and `burst-scene.ts` puts the creature before it, `play.ts` tells what is played for a mood, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (`hop`; `walk`, which needs the rows of a raised paw in `step`; `float`, slowly up and down without a squat; `slither`, in and out along the ground, which it never leaves), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
+`recipe.ts` builds the frames, `scene.ts` lays the props of the special scene and of the rising, `reactions.ts` moves what clicks bring, `burst.ts` has the confetti fly and `burst-scene.ts` puts the creature before it, `play.ts` tells what is played for a mood, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (`hop`; `walk`, which needs the rows of a raised paw in `step`; `float`, slowly up and down without a squat; `slither`, in and out along the ground, which it never leaves; `glitch`, a jump ahead, a snap back and a jump on, which still arrives), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
 
 ## Committing
 

@@ -243,6 +243,17 @@ test('a slithering creature never leaves the ground', () => {
   ])
 })
 
+test('a glitching creature jumps ahead, snaps back and still arrives', () => {
+  const [sit, squashed, lifted, leftUp, rightUp] = [['s'], ['q'], ['l'], ['a'], ['b']] as const
+  expect(GAITS.glitch({ sit, squashed, lifted, leftUp, rightUp })).toEqual([
+    { grid: sit, ms: 240, x: 2 },
+    { grid: lifted, ms: 80, x: 8 },
+    { grid: sit, ms: 240, x: 2 },
+    { grid: squashed, ms: 80, x: 6 },
+    { grid: sit, ms: 240, x: 8 },
+  ])
+})
+
 test('frames have the colour of the outline, and those of Wolfit its blue', () => {
   expect(duck.accent).toBe(duck.palette.O)
   expect(wolfit.accent).toBe('#2f7cf0')
