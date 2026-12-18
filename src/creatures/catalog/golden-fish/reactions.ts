@@ -1,5 +1,5 @@
 import { lay } from '../../model/scene'
-import { BEATEN, FISHES } from './special'
+import { at, BEATEN, FISHES } from './special'
 import type { Grid } from '../../model/creature'
 import type { Reactions } from '../../model/reactions'
 
@@ -44,7 +44,7 @@ const props = {
   /** The lower half of the bowl, which floats. */
   boat: ['GG                          GG', '.GG                        GG.', '  GGGG                  GGGG  ', '     GGGGGGGGGGGGGGGGGGGG     '],
   flood: ['WW  WW  WW  WW  WW  WW  WW  WW  ', '  WW  WW  WW  WW  WW  WW  WW  WW', ' '.repeat(32), 'WW  WW  WW  WW  WW  WW  WW  WW  '],
-  ebb: ['', '', '  WW      WW    WW      WW      ', 'WW  WW  WW  WW  WW  WW  WW  WW  '],
+  ebb: [' '.repeat(32), ' '.repeat(32), '  WW      WW    WW      WW      ', 'WW  WW  WW  WW  WW  WW  WW  WW  '],
   wall: ['WW....WW........WW....WW', '..WW....WW....WW....WW..', '.WWWW..WWWW..WWWW..WWWW.', 'WWWWWWWWWWWWWWWWWWWWWWWW', 'WWWWWWWWWWWWWWWWWWWWWWWW', '.WW..WWWW..WWWW..WWWW.WW', 'WW..WW..WW..WW..WW..WW..', '..WW..WW..WW..WW..WW..WW'],
 } satisfies Reactions['props']
 
@@ -68,12 +68,12 @@ export const REACTIONS: Reactions = {
     { isGone: true, over: [['bowl', 2, 4], ['lost', 8, 0], ['eyeShut', 8, 12], ['crack', 18, 4]], ms: 80 },
     { isGone: true, over: [['bowl', 2, 4], ['lost', 8, 0], ['eye', 8, 12], ['crackLonger', 18, 4], ['jet', 22, 12]], ms: 120 },
     { isGone: true, over: [['wall', 2, 12], ['leftGlass', -2, 4], ['leftGlass', 26, 4, 'flip'], ['lost', 8, 0]], ms: 80 },
-    { isGone: true, over: [['soars', -2, -4], ['boat', -2, 16], ['flood', -2, 20]], ms: 120 },
-    { isGone: true, over: [['leaps', -2, -2], ['boat', -2, 18], ['ebb', -2, 20]], ms: 120 },
-    { isGone: true, over: [['soars', -2, -4], ['boat', -2, 16], ['flood', -2, 20]], ms: 120 },
-    { isGone: true, over: [['leaps', -2, 0], ['boat', -2, 18], ['ebb', -2, 20]], ms: 120 },
+    { isGone: true, over: [at('soars', 0, -2), ['boat', -2, 16], ['flood', -2, 20]], ms: 120 },
+    { isGone: true, over: [at('dips', 0, -2), ['boat', -2, 16], ['ebb', -2, 20]], ms: 120 },
+    { isGone: true, over: [at('soars', 0, -2), ['boat', -2, 16], ['flood', -2, 20]], ms: 120 },
+    { isGone: true, over: [at('dips', 0, -2), ['boat', -2, 16], ['ebb', -2, 20]], ms: 120 },
     { lift: 4, over: [['boat', -2, 20]], ms: 160 },
-    { isGone: true, over: [['lands', -2, 10]], ms: 120 },
+    { isGone: true, over: [at('lands', 0, 6)], ms: 120 },
     { lift: 4, eyes: 'smiling', ms: 120 },
     { eyes: 'smiling', ms: 200 },
     { ms: 160 },

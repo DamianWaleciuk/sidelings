@@ -165,18 +165,18 @@ export const SIGNATURE = [
   act({ tail: 'halfDown', fin: 'leans' }, 'open', 80),
   act({ body: 'puffed', tail: 'folded', fin: 'leans' }, 'open', 120),
   act({ body: 'puffed', tail: 'up', fin: 'up', crown: 'hops' }, 'closed', 280),
-  act({ body: 'gapes', tail: 'down', fin: 'flat' }, 'closed', 80),
+  act({ body: 'gapes', tail: 'folded', fin: 'flat' }, 'closed', 80),
   act({ body: 'gapes', tail: 'halfDown', fin: 'flat', ...blown('tiny', 0, 8) }, 'left', 100),
   act({ tail: 'folded', fin: 'leans', ...blown('tiny', 0, 4) }, 'left', 100),
   act({ tail: 'halfUp', crown: 'high', ...blown('tiny', 4, 4) }, 'left', 100),
   act({ tail: 'up', crown: 'high', ...blown('under', 4, 4) }, 'open', 120),
   act({ tail: 'wide', crown: 'high', ...blown('swollen', 2, 4) }, 'right', 320),
   act({ body: 'gapes', tail: 'folded', fin: 'flat', crown: 'high', ...blown('popped', 2, 4) }, 'open', 80),
-  act({ body: 'gapes', tail: 'folded', fin: 'flat', crown: 'high' }, 'open', 240),
+  act({ body: 'gapes', tail: 'halfDown', fin: 'flat', crown: 'high' }, 'open', 240),
   act({ tail: 'down', fin: 'flat', crown: 'askew' }, 'closed', 160),
-  act({ tail: 'halfUp', fin: 'leans', crown: 'askewBack' }, 'closed', 80),
+  act({ tail: 'folded', fin: 'leans', crown: 'askewBack' }, 'closed', 80),
   act({ tail: 'halfDown', fin: 'flat', crown: 'askew' }, 'closed', 80),
-  act({ tail: 'up', fin: 'leans', crown: 'hops' }, 'closed', 80),
+  act({ tail: 'halfUp', fin: 'leans', crown: 'hops' }, 'closed', 80),
   act({ tail: 'folded', fin: 'flat' }, 'left', 320),
   act({ tail: 'wide', fin: 'flat' }, 'right', 320),
   act({ body: 'gapes', tail: 'up', crown: 'hops', ...blown('tiny', 0, 8) }, 'open', 160),
@@ -193,9 +193,14 @@ const grown = (grid: Grid, times: number): Grid => grid.flatMap(row => Array<str
 
 /** Rows over and under a pose that leans. */
 const LEAN_ROOM = 4
+/** The columns of the eye, and one that stands for all of them. */
+const [EYE_FROM, EYE_TO, EYE_AT] = [SIDE + 2, SIDE + 7, SIDE + 4]
 /** Leans by so many dots in all, with the nose up; below 0 it is down. Both columns of a character go together, and all of the eye. */
 function leaning(grid: Grid, by: number): Grid {
-  const shifts = Array.from({ length: WIDTH }, (_, x) => Math.round((Math.floor((x > 3 && x < 10 ? 6 : x) / 2) / (WIDTH / 2 - 1) - 0.5) * by))
+  const shifts = Array.from({ length: WIDTH }, (_, x) => {
+    const character = Math.floor((x >= EYE_FROM && x <= EYE_TO ? EYE_AT : x) / 2)
+    return Math.round((character / (WIDTH / 2 - 1) - 0.5) * by)
+  })
   return Array.from({ length: HEIGHT + 2 * LEAN_ROOM }, (_, y) => shifts.map((shift, x) => grid[y - LEAN_ROOM - shift]?.[x] ?? EMPTY).join(''))
 }
 /** A quarter of a turn: the nose up, or down. */
@@ -205,6 +210,8 @@ const noseDown = (grid: Grid): Grid => [...grid[0]!].map((_, x) => grid.map(row 
 const squashed = (grid: Grid): Grid => grid.filter((_, y) => ![1, 5, 6, 9, 13, 15].includes(y))
 
 const STAR: Grid = ['...YY...', 'YYYYYYYY', '.YYYYYY.', '..YYYY..', '.YYYYYY.', '.YY..YY.', 'YY....YY']
+/** Larger, as far down as the back of the fish before it. */
+const rising = (times: number): Grid => grown(STAR, times).slice(0, 12)
 const SMALL: Grid = ['....CC..C...', '..OOOOOOO.FF', '.O......OFF.', 'O..O....FFF.', 'O.......FFF.', '.O......OFF.', '..OOOOOO..FF', '............']
 
 /** The frame with the room on both its sides. */
@@ -222,25 +229,27 @@ const rays = (from: number, to: number, keys: string): Grid =>
 
 const wave = (row: string) => row.repeat(FRAME_WIDTH / row.length)
 export const FISHES = {
-  ready: solid(leaning(fish({ fin: 'flat', tail: 'down', eye: 'left' }), 6)),
+  ready: solid(leaning(fish({ fin: 'flat', tail: 'halfDown', eye: 'left' }), 4)),
   leaps: solid(leaning(fish({ fin: 'leans', tail: 'halfUp', eye: 'left' }), -10)),
   dives: solid(noseDown(within(fish({ fin: 'flat', eye: 'closed' })))),
   shoots: solid(noseUp(within(fish({ fin: 'flat', eye: 'closed' })))),
-  soars: solid(leaning(fish({ tail: 'down', fin: 'leans', eye: 'smiling' }), 10)),
+  soars: solid(leaning(fish({ tail: 'halfDown', fin: 'leans', eye: 'smiling' }), 8)),
+  dips: solid(leaning(fish({ fin: 'leans', eye: 'left' }), -6)),
   lands: solid(squashed(fish({ tail: 'wide', fin: 'flat', eye: 'closed' }))),
 } satisfies Special['props']
 
 const props = {
   ...FISHES,
   // With the fin laid down, which leaves the air over it to the stars.
-  proud: solid(fish({ tail: 'down', fin: 'none', eye: 'smiling' })),
+  proud: solid(fish({ tail: 'folded', fin: 'none', eye: 'smiling' })),
   flicks: solid(fish({ tail: 'up', fin: 'none', eye: 'right' })),
   rich: solid(fish({ body: 'gapes', tail: 'halfDown', fin: 'none', eye: 'smiling' })),
   richer: solid(fish({ body: 'gapes', tail: 'wide', fin: 'none', eye: 'smiling' })),
   puzzled: solid(fish({ tail: 'folded', fin: 'none', eye: 'open' })),
   soaked: solid(fish({ tail: 'limp', fin: 'none', eye: 'closed' })),
-  soakedMore: solid(leaning(fish({ tail: 'limp', fin: 'none', crown: 'askew', eye: 'closed' }), -4)),
-  shakes: solid(leaning(fish({ tail: 'up', fin: 'flat', crown: 'askewBack', eye: 'closed' }), 4)),
+  soakedLow: solid(squashed(fish({ tail: 'limp', fin: 'none', eye: 'closed' }))),
+  soakedCross: solid(fish({ body: 'puffed', tail: 'limp', fin: 'none', eye: 'closed' })),
+  shakes: solid(leaning(fish({ tail: 'wide', fin: 'flat', eye: 'closed' }), 4)),
   sly: solid(fish({ tail: 'folded', fin: 'none', eye: 'sly' })),
   slyer: solid(fish({ body: 'puffed', tail: 'up', fin: 'none', eye: 'sly' })),
   worried: solid(squashed(fish({ tail: 'wide', fin: 'flat', eye: 'left' }))),
@@ -251,15 +260,16 @@ const props = {
   charredUp: charred(solid(fish({ tail: 'folded', fin: 'torn', crown: 'none', eye: 'open' }))),
   charredLooks: charred(solid(fish({ body: 'gapes', tail: 'halfDown', fin: 'torn', crown: 'none', eye: 'right' }))),
   dusted: solid(leaning(fish({ tail: 'halfUp', fin: 'leans', crown: 'none', eye: 'closed' }), 4)),
-  bows: solid(leaning(fish({ tail: 'up', fin: 'flat', crown: 'none', eye: 'smiling' }), -8)),
-  bowsLower: solid(leaning(fish({ tail: 'halfDown', fin: 'leans', crown: 'none', eye: 'closed' }), -10)),
+  bows: solid(leaning(fish({ tail: 'wide', fin: 'flat', crown: 'none', eye: 'smiling' }), -6)),
+  bowsLower: solid(leaning(fish({ tail: 'folded', fin: 'leans', crown: 'none', eye: 'closed' }), -8)),
   tosses: solid(fish({ tail: 'up', fin: 'leans', crown: 'none', eye: 'right' })),
+  tossed: solid(fish({ tail: 'halfUp', fin: 'up', crown: 'none', eye: 'open' })),
   star: STAR,
   starRed: keyed(STAR, 'R'),
-  starTwice: grown(STAR, 2),
-  starTwiceRed: keyed(grown(STAR, 2), 'R'),
-  starHuge: grown(STAR, 3),
-  starHugeRed: keyed(grown(STAR, 3), 'R'),
+  starTwice: rising(2),
+  starTwiceRed: keyed(rising(2), 'R'),
+  starHuge: rising(3),
+  starHugeRed: keyed(rising(3), 'R'),
   glint: ['...YY...', '..Y..Y..', '..Y..Y..', '...YY...'],
   spark: ['.Y..', 'YYY.', '.Y..'],
   coin: ['.YY.', 'Y  Y', 'Y  Y', '.YY.'],
@@ -283,20 +293,21 @@ const props = {
   crownOver: upsideDown(CROWN),
   crownRight: noseDown(CROWN),
   dust: ['..DD..............DD..', 'DD..DD..........DD..DD', '.DDDD............DDDD.', 'DDDDDD..........DDDDDD'],
-  ash: ['D....D.........D....D.', '..D......D........D...', '', '.D....D.....D.....D..D'],
+  // Beside the fish only.
+  ash: ['D...D...............D....D...', '..D...................D....D.', '', '.D...D..............D...D...D'],
 } satisfies Special['props']
 
 /** One of the fishes, at its place unless moved; those that lean begin higher. */
-const LEANING: readonly string[] = ['ready', 'leaps', 'soars', 'soakedMore', 'shakes', 'charredOver', 'charredBack', 'dusted', 'bows', 'bowsLower']
-const at = (name: keyof typeof props, x = 0, y = 0): Placed => [name, x - SIDE, y + 4 - (LEANING.includes(name) ? LEAN_ROOM : 0)]
+export const at = (name: keyof typeof props, x = 0, y = 0): Placed => [name, x - SIDE, y + 4 - (props[name].length > HEIGHT ? LEAN_ROOM : 0)]
 const shown = (ms: number, ...over: Placed[]): SceneStep => ({ isGone: true, over, ms })
 
 const STARS: Placed[] = [['star', 0, 0], ['star', 10, 0], ['star', 20, 0]]
-/** Coins, so many beats after the first, and what lies there already. */
-const raining = (beat: number): Placed[] => [
+/** Coins behind the fish, each from its column and the beat it begins at, and before it what lies there already. */
+const raining = (beat: number, on: keyof typeof props): Placed[] => [
   ...[[20, 0], [26, 0], [12, 0], [-2, 1], [16, 1], [24, 1], [6, 2], [20, 2], [10, 3], [26, 3]].flatMap(([x = 0, late = 0]): Placed[] =>
     beat < late ? [] : [[(beat + x / 2) % 2 === 0 ? 'coin' : 'coinTurned', x, (beat - late) * 8 + (x < 20 ? 8 : 0)]],
   ),
+  at(on),
   ...(beat > 1 ? [['hoard', -SIDE, 20] as const] : []),
 ]
 const SPIN = ['crown', 'crownRight', 'crownOver', 'crownLeft'] as const
@@ -309,7 +320,7 @@ export const SPECIAL: Special = {
   props,
   steps: [
     // Over, down, and out of the water again.
-    shown(120, at('ready', 0, 2)),
+    shown(120, at('ready')),
     shown(100, at('leaps', 0, -4)),
     shown(80, ['splash', 4, 16], ['dives', 4, -8], ['water', -SIDE, 20]),
     shown(80, ['splashHigh', 4, 12], ['dives', 4, 4], ['waterMore', -SIDE, 20]),
@@ -321,12 +332,12 @@ export const SPECIAL: Special = {
     shown(200, at('proud'), ...STARS),
     // The first one, with a flick of the tail.
     shown(80, at('flicks'), ['star', 0, 0], ['star', 10, 0], ['glint', 20, 0]),
-    ...[0, 1, 2, 3].map(beat => shown(100, at(beat % 2 === 0 ? 'rich' : 'richer'), ['star', 0, 0], ['star', 10, 0], ...raining(beat))),
+    ...[0, 1, 2, 3].map(beat => shown(100, ['star', 0, 0], ['star', 10, 0], ...raining(beat, beat % 2 === 0 ? 'rich' : 'richer'))),
     // The second one is for the fish alone.
     shown(120, at('puzzled'), ['star', 0, 0], ['cloud', 8, 0], ['hoard', -SIDE, 20]),
-    shown(100, at('soaked', 0, 2), ['star', 0, 0], ['cloud', 8, 0], ['rain', 8, 4]),
-    shown(100, at('soakedMore', 0, 4), ['star', 0, 0], ['cloud', 8, 0], ['rainMore', 8, 4]),
-    shown(100, at('soaked', 0, 4), ['star', 0, 0], ['cloud', 8, 0], ['rain', 8, 4]),
+    shown(100, at('soaked'), ['star', 0, 0], ['cloud', 8, 0], ['rain', 8, 4]),
+    shown(100, at('soakedLow', 0, 6), ['star', 0, 0], ['cloud', 8, 0], ['rainMore', 8, 4]),
+    shown(100, at('soakedCross'), ['star', 0, 0], ['cloud', 8, 0], ['rain', 8, 4]),
     shown(80, at('shakes'), ['star', 0, 0], ['drops', -SIDE, 4]),
     // The third one takes some thought.
     shown(260, at('sly'), ['star', 0, 0]),
@@ -337,20 +348,20 @@ export const SPECIAL: Special = {
     shown(160, ['starHugeRed', 0, 0], at('worriedMore', 0, 6)),
     shown(80, ['flash', -SIDE, 0]),
     shown(80, ['blast', -SIDE, 0], ['small', 18, 4]),
-    shown(80, ['smoke', -SIDE, 0], ['smallTurned', 24, -4], spun(0, 10, 12)),
+    shown(80, ['smoke', -SIDE, 0], ['smallTurned', 20, 0], spun(0, 10, 12)),
     // The crown is all that is left.
-    ...[8, 4, 0, 0].map((y, beat) => shown(beat === 3 ? 160 : 80, spun(beat + 1, 10, y), [beat < 2 ? 'dust' : 'ash', 4, 20])),
+    ...[8, 4, 0, 0].map((y, beat) => shown(beat === 3 ? 160 : 80, spun(beat + 1, 10, y), beat < 2 ? ['dust', 4, 20] : ['ash', -SIDE, 20])),
     shown(100, at('charredOver', 4, -14), spun(1, 12, 0)),
     shown(100, at('charredBack', -2, -4), spun(2, 14, 0)),
     shown(160, at('charredFlat', 0, 6), ['dust', 2, 20], spun(3, 16, 0)),
     shown(80, at('charredUp', 0, 0), spun(4, 18, 0)),
     // Down it comes, over the wrong end.
     shown(220, at('charredLooks', 0, 0), ['crown', 18, 8]),
-    shown(80, at('dusted'), ['crown', 18, 2], ['ash', 2, 18]),
-    shown(100, at('bows', 0, -2), ['crown', 20, 0]),
-    shown(160, at('bowsLower', 0, -4), ['crown', 18, 0]),
+    shown(80, at('dusted'), ['crown', 18, 4], ['ash', -SIDE, 20]),
+    shown(100, at('bows'), ['crown', 20, 0]),
+    shown(160, at('bowsLower'), ['crown', 18, 0]),
     shown(80, at('tosses'), spun(1, 16, 0)),
-    shown(80, at('tosses'), spun(2, 8, 0)),
+    shown(80, at('tossed'), spun(2, 8, 0)),
     { left: rowsOf(fish({ crown: 'askew', tail: 'halfDown' })), eyes: 'closed', ms: 80 },
     { eyes: 'smiling', ms: 260 },
   ],
