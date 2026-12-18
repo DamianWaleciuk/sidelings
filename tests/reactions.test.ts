@@ -13,6 +13,7 @@ import { REACTIONS as FIRE_SALAMANDER } from '../src/creatures/catalog/fire-sala
 import { REACTIONS as FOUL_FOWL } from '../src/creatures/catalog/foul-fowl/reactions'
 import { REACTIONS as GHOST } from '../src/creatures/catalog/ghost/reactions'
 import { REACTIONS as GLITCHY_GOAT } from '../src/creatures/catalog/glitchy-goat/reactions'
+import { REACTIONS as GOLDEN_FISH } from '../src/creatures/catalog/golden-fish/reactions'
 import { REACTIONS as GOOSE } from '../src/creatures/catalog/goose/reactions'
 import { REACTIONS as GRUMPY_CAT } from '../src/creatures/catalog/grumpy-cat/reactions'
 import { REACTIONS as HEDGEHOG } from '../src/creatures/catalog/hedgehog/reactions'
@@ -53,6 +54,7 @@ const OWN: Readonly<Record<string, Reactions>> = {
   'foul-fowl': FOUL_FOWL,
   ghost: GHOST,
   'glitchy-goat': GLITCHY_GOAT,
+  'golden-fish': GOLDEN_FISH,
   goose: GOOSE,
   'grumpy-cat': GRUMPY_CAT,
   hedgehog: HEDGEHOG,
@@ -209,7 +211,7 @@ function insideOf(grid: Grid): { x: number; y: number }[] {
 }
 
 /** Seen from the side, with the far eye hidden. */
-const ONE_EYED = new Set(['capybara'])
+const ONE_EYED = new Set(['capybara', 'golden-fish'])
 
 for (const [id, { animations, palette, width, height, burst }] of Object.entries(CREATURES)) {
   test(`${id} answers clicks in frames of its size and its colours`, () => {
