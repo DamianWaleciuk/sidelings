@@ -8,6 +8,20 @@ import type { Animation, Creature, Step } from '../../creatures/model/creature'
 const TRIPS = 2
 /** Any number: the walk is the same each time it is drawn, so that the pet can be found on it. */
 const SEED = 7
+/** How far it moves at once, in dots: a pixel, as a dot takes two. */
+const GLIDE = 0.5
+
+/** The same walk with no leaps: to the place of each step it glides from the one before, for as long as that step takes. */
+function glided(steps: readonly Step[]): Step[] {
+  let from = steps.at(-1)?.x ?? 0
+  return steps.flatMap(step => {
+    const way = (step.x ?? 0) - from
+    const count = Math.max(1, Math.round(Math.abs(way) / GLIDE))
+    const start = from
+    from += way
+    return Array.from({ length: count }, (_, n) => ({ ...step, ms: step.ms / count, x: start + (way * (n + 1)) / count }))
+  })
+}
 
 /**
  * A stroll over a track `track` dots wide: from its right end to the left and
@@ -40,5 +54,5 @@ export function createWalk(creature: Creature, track: number): Animation {
       }
     }
   }
-  return steps as [Step, ...Step[]]
+  return glided(steps) as [Step, ...Step[]]
 }

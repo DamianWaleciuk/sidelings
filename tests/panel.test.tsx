@@ -79,10 +79,38 @@ test('a stroll stays on its track and ends where it began', () => {
   }
 })
 
+test('a strolling pet glides: never more than a pixel at once', () => {
+  for (const creature of Object.values(CREATURES)) {
+    const steps = createWalk(creature, TRACK)
+    const leaps = steps.map(({ x = 0 }, index) => Math.abs(x - (steps.at(index - 1)?.x ?? 0)))
+    expect([creature.id, Math.max(...leaps)]).toEqual([creature.id, 0.5])
+  }
+})
+
+test('what does not move has no animation, as the editor would paint it again and again', () => {
+  const svg = toSvg([{ grid: ['A.'], ms: 100, x: 3 }], { A: '#111111' }, { width: 10 })
+  expect(svg).not.toMatch(/animation|<style/)
+  expect(svg).toContain('<g transform="translate(3)"><path fill="#111111" d="M0 0h1v1h-1z"/></g>')
+})
+
+test('in a panel of another width the pet stays where it is seen', () => {
+  for (const ms of [5_000, 20_000, 33_000]) {
+    for (const track of [TRACK - 7, TRACK + 30]) {
+      const other = createWalk(rabbit, track)
+      const stroll = createStroll()
+      stroll.go(walk, 0)
+      const fromHome = HOME - stroll.stop(walk, ms)
+      const most = Math.max(...other.map(({ x = 0 }) => track - rabbit.width - x))
+      const now = track - rabbit.width - stroll.stop(other, ms)
+      expect([ms, track, Math.abs(now - Math.min(fromHome, most)) <= 0.5]).toEqual([ms, track, true])
+    }
+  }
+})
+
 // A test for each creature, as all in one take seconds.
 for (const creature of Object.values(CREATURES)) {
   test(`every animation of ${creature.id} fits in a picture`, () => {
-    const sizes = [...Object.values(creature.animations), createWalk(creature, 240)].map(animation => toSvg(animation, creature.palette, { width: 240 }).length)
+    const sizes = [...Object.values(creature.animations), pieceAt(createWalk(creature, 240), 0)].map(animation => toSvg(animation, creature.palette, { width: 240 }).length)
     expect(Math.max(...sizes)).toBeLessThan(131_072)
   })
 }

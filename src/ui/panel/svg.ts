@@ -27,10 +27,19 @@ export const playing = ({ isOnce, still }: Play, id: number): PictureOptions => 
  * the pose unless told how wide. Played once, it stays on its last step. With
  * reduced motion it shows the `still` step, the first one unless told. The
  * editor leaves a picture as it is while its source is the same, so each `play`
- * has a number in it: another one begins from the start.
+ * has a number in it: another one begins from the start. The editor paints what has
+ * any animation in it 30 times a second, out of the little time it gives a mod, so
+ * a drawing of one step has none.
  */
 export function toSvg(animation: Animation, palette: Palette, options: PictureOptions = {}): string {
   const { width = animation[0].grid[0]?.length ?? 0, isOnce = false, still = animation[0], play } = options
+  const toPicture = (content: string) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${animation[0].grid.length}" shape-rendering="crispEdges"${play === undefined ? '' : ` data-play="${play}"`}>${content}</svg>`
+  if (animation.length === 1) {
+    const { grid, x = 0 } = animation[0]
+    return toPicture(`<g${x === 0 ? '' : ` transform="translate(${x})"`}>${pathsOf(grid, palette)}</g>`)
+  }
+
   const length = animation.reduce((sum, { ms }) => sum + ms, 0)
   let ms = 0
   const steps = animation.map(step => {
@@ -55,5 +64,5 @@ export function toSvg(animation: Animation, palette: Palette, options: PictureOp
     '@media(prefers-reduced-motion:reduce){g{animation:none!important}#p0{visibility:visible}}',
   ].join('')
   const groups = poses.map(([, grid], index) => `<g class="p" id="p${index}">${pathsOf(grid, palette)}</g>`).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${animation[0].grid.length}" shape-rendering="crispEdges"${play === undefined ? '' : ` data-play="${play}"`}><style>${css}</style><g id="m">${groups}</g></svg>`
+  return toPicture(`<style>${css}</style><g id="m">${groups}</g>`)
 }

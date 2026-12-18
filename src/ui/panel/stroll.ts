@@ -34,6 +34,21 @@ export function pieceAt(walk: Animation, ms: number): Animation {
   return steps as [Step, ...Step[]]
 }
 
+/** How far into another walk the pet is at the same place, told from the right end, where the track stands: the time nearest to `share` of it, so that it mostly goes on the same way. */
+function placeOn(walk: Animation, fromHome: number, share: number): number {
+  const home = walk[0].x ?? 0
+  const length = lengthOf(walk)
+  let best = { off: Infinity, late: Infinity, ms: 0 }
+  let ms = 0
+  for (const step of walk) {
+    const off = Math.abs(home - (step.x ?? 0) - fromHome)
+    const late = Math.abs(ms - share * length)
+    if (off < best.off || (off === best.off && late < best.late)) best = { off, late, ms }
+    ms += step.ms
+  }
+  return best.ms
+}
+
 /**
  * Keeps where the pet is on its walk. It is drawn as a picture that plays by
  * itself and cannot be asked, so the place is told from the time since it set
@@ -45,20 +60,31 @@ export function pieceAt(walk: Animation, ms: number): Animation {
 export function createStroll(): Stroll {
   let walked = 0
   let on: { walk: Animation; since: number } | undefined
+  let last: Animation | undefined
 
   const halt = (now: number) => {
     if (on) walked = (walked + Math.max(0, now - on.since)) % lengthOf(on.walk)
     on = undefined
   }
+  /** A panel of another width has another walk: the pet stays where it is seen. */
+  const moveTo = (walk: Animation) => {
+    if (last !== undefined && lengthOf(last) !== lengthOf(walk)) {
+      const fromHome = (last[0].x ?? 0) - (stepAtTime(last, walked).x ?? 0)
+      walked = placeOn(walk, fromHome, walked / lengthOf(last))
+    }
+    last = walk
+  }
 
   return {
     go(walk, now) {
       halt(now)
+      moveTo(walk)
       on = { walk, since: now }
       return pieceAt(walk, walked)
     },
     stop(walk, now) {
       halt(now)
+      moveTo(walk)
       return stepAtTime(walk, walked).x ?? 0
     },
     isGoing: () => on !== undefined,
