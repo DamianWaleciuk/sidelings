@@ -20,6 +20,7 @@ import octopus from './octopus'
 import opossum from './opossum'
 import owl from './owl'
 import penguin from './penguin'
+import potato from './potato'
 import prairieDog from './prairie-dog'
 import rabbit from './rabbit'
 import raccoon from './raccoon'
@@ -51,6 +52,7 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   opossum,
   owl,
   penguin,
+  potato,
   'prairie-dog': prairieDog,
   rabbit,
   raccoon,

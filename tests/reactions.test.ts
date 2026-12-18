@@ -23,6 +23,7 @@ import { REACTIONS as OCTOPUS } from '../src/creatures/catalog/octopus/reactions
 import { REACTIONS as OPOSSUM } from '../src/creatures/catalog/opossum/reactions'
 import { REACTIONS as OWL } from '../src/creatures/catalog/owl/reactions'
 import { REACTIONS as PENGUIN } from '../src/creatures/catalog/penguin/reactions'
+import { REACTIONS as POTATO } from '../src/creatures/catalog/potato/reactions'
 import { REACTIONS as PRAIRIE_DOG } from '../src/creatures/catalog/prairie-dog/reactions'
 import { REACTIONS as RABBIT } from '../src/creatures/catalog/rabbit/reactions'
 import { REACTIONS as RACCOON } from '../src/creatures/catalog/raccoon/reactions'
@@ -65,6 +66,7 @@ const OWN: Readonly<Record<string, Reactions>> = {
   opossum: OPOSSUM,
   owl: OWL,
   penguin: PENGUIN,
+  potato: POTATO,
   'prairie-dog': PRAIRIE_DOG,
   rabbit: RABBIT,
   raccoon: RACCOON,
