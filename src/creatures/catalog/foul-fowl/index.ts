@@ -20,7 +20,7 @@ export default createCreature({
   about: ABOUT,
   personality: PERSONALITY,
   manner:
-    'Every line insults the person, whatever happened, thanks and praise too. Never a kind word. A swear word shows only its first letters, the rest are asterisks: "dumba**".',
+    'Every line calls the person a rude name, after thanks and praise too; no kind word, none on health or body. Often swear, in your own language: first letters, then asterisks, never the whole word.',
   palette: {
     O: '#7bd84f', // feathers
     C: '#ff6bb5', // crest
