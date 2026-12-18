@@ -81,6 +81,18 @@ function mark(grid: Grid, marks: readonly Mark[]): Grid {
   }, grid)
 }
 
+/** Every other dot of a side, from its first corner towards the next two. In plain numbers, as this is most of the work when the catalog loads. */
+function shadeSide(shade: (x: number, y: number) => void, corners: readonly Dot[]) {
+  const [[x, y], [acrossX, acrossY], [downX, downY]] = [corners[0]!, corners[1]!, corners[2]!]
+  for (let u = 0.02; u < 1; u += 0.045) {
+    for (let v = 0.02; v < 1; v += 0.045) {
+      const column = Math.round(x + (acrossX - x) * u + (downX - x) * v)
+      const row = Math.round(y + (acrossY - y) * u + (downY - y) * v)
+      if ((column + row) % 2 === 0) shade(column, row)
+    }
+  }
+}
+
 /** The middles of its front and of its frame when it sits. */
 const [HALF_WIDE, HALF_HIGH, MIDDLE] = [7.5, 5.5, 11.5]
 
@@ -120,15 +132,7 @@ export function cube(shape: Shape = {}): Grid {
 
   const shaded = seen.find(side => turned(side, shape)[0] > 0.6)
   if (shaded !== undefined) {
-    const [[x, y], [acrossX, acrossY], [downX, downY]] = CORNERS.flatMap((corner, at) => (isOn(corner, shaded) ? [places[at]!] : [])) as unknown as readonly [Dot, Dot, Dot]
-    // Plain numbers, as this is most of the work when the catalog loads.
-    for (let u = 0.02; u < 1; u += 0.045) {
-      for (let v = 0.02; v < 1; v += 0.045) {
-        const column = Math.round(x + (acrossX - x) * u + (downX - x) * v)
-        const row = Math.round(y + (acrossY - y) * u + (downY - y) * v)
-        if ((column + row) % 2 === 0) shade(column, row)
-      }
-    }
+    shadeSide(shade, places.filter((_, at) => isOn(CORNERS[at]!, shaded)))
   }
   const isTurnedAway = !seen.some(([, , z]) => z === -1)
   return isTurnedAway ? toGrid() : mark(toGrid(), marks.map(([drawing, x, y]): Mark => [drawing, ...place([x / HALF_WIDE, y / HALF_HIGH, -1])]))
@@ -168,32 +172,30 @@ export const DROOP = rowsOf(lay(cube({ bent: { 4: [-2, 3], 5: [0, 3], 7: [0, 2] 
 /** Corners pushed in and pulled out, like those of a net somebody leant on. */
 export const BEATEN = rowsOf(cube({ bent: { 0: [2, -2], 4: [1, 3], 5: [-5, 2], 7: [1, 4], 1: [-1, 2] }, marks: NOSE }), SIDE)
 
-/** Two strips, crossed, which leave the eyes free. */
-const PLASTER: Mark[] = [[[
-  'LLL......LLL',
-  '.LLL....LLL.',
-  '..LLL..LLL..',
-  '....LLLL....',
-  '....L..L....',
-  '....L..L....',
-  '....LLLL....',
-  '..LLL..LLL..',
-  '.LLL....LLL.',
-  'LLL......LLL',
-], 0, 0]]
+/** Two strips, crossed, over one eye: in one row of characters, between its upper edge and its eyes. */
+const PLASTER: Grid = [
+  'LLL..LLL',
+  '..LLLL..',
+  '..LLLL..',
+  'LLL..LLL',
+]
+/** They end over the last row of characters, which belongs to its lower edge, and their tips are between the eyes. */
 const HEART: Grid = [
-  '..NNNN....NNNN..',
-  '.NN..NN..NN..NN.',
-  'NN....NNNN....NN',
-  'NN.....NN.....NN',
-  'NN............NN',
-  'NN............NN',
-  'NN............NN',
-  'NN............NN',
-  '.NNN........NNN.',
-  '...NNN....NNN...',
-  '.....NNNNNN.....',
-  '.......NN.......',
+  '..NNN..NNN..',
+  'NNNNNNNNNNNN',
+  '.NNNNNNNNNN.',
+  '...NNNNNN...',
+  '....NNNN....',
+  '....NNNN....',
+  '.....NN.....',
+]
+const HEARTBEAT: Grid = [
+  '.NN..NN.',
+  'NNNNNNNN',
+  '.NNNNNN.',
+  '..NNNN..',
+  '..NNNN..',
+  '...NN...',
 ]
 
 /** The recipe draws the eyes where they always are, whatever is turned under them, so shade and plaster make room there. */
@@ -206,8 +208,11 @@ const act = (shape: Shape, eyes: Gaze, ms: number) => ({ left: rowsOf(makeRoom(c
 /** Turned around itself, or rolled onto a corner, it takes more room: so much smaller it fits. */
 const round = { wide: 7, high: 4.8, tall: 1.7 }
 const onCorner = { wide: 6.8, high: 4.2, deep: 1.7, tall: 1.7 }
-/** Its chest out, so that the heart has room on it. */
-const loving = (by: number, eyes: Gaze, ms: number) => ({ left: rowsOf(lay(cube({ wide: 9.5, high: 6, deep: 1, tall: by, x: 10.5 }), HEART, 2, 8)), eyes, ms })
+/** Its chest out, so that there is room on it over the eyes. */
+const showing = (thing: Grid, left: number, shape: Shape, eyes: Gaze, ms: number) => {
+  const front = { wide: 9.5, high: 6, deep: 1, tall: 1, x: 10.5, ...shape }
+  return { left: rowsOf(makeRoom(lay(cube(front), thing, left, 8))), eyes, ms }
+}
 
 /** Turns over its edges to show what else it has to offer: nothing, a plaster, and all its heart. Its eyes never leave the one who might delete it. */
 export const SIGNATURE = [
@@ -222,13 +227,13 @@ export const SIGNATURE = [
   act({ ...onCorner, roll: 25 }, 'closed', 80),
   act({ ...onCorner, roll: 50 }, 'open', 80),
   act({ ...onCorner, roll: -20 }, 'open', 80),
-  act({ marks: PLASTER }, 'left', 320),
-  act({ marks: PLASTER, yaw: -10, high: 5 }, 'closed', 120),
+  showing(PLASTER, 10, {}, 'left', 320),
+  showing(PLASTER, 10, { tall: 0.5 }, 'closed', 120),
   act({ ...round, yaw: 30 }, 'closed', 80),
   act({ ...round, yaw: -40 }, 'closed', 80),
-  loving(1, 'smiling', 240),
-  loving(0.5, 'closed', 100),
-  loving(1.5, 'smiling', 280),
+  showing(HEART, 4, {}, 'smiling', 240),
+  showing(HEARTBEAT, 6, { tall: 0.5 }, 'closed', 100),
+  showing(HEART, 4, { tall: 1.5 }, 'smiling', 280),
   act({ ...round, yaw: 40 }, 'open', 80),
   act({ ...round, yaw: -45 }, 'right', 80),
   act({ ...round, yaw: -18 }, 'right', 80),
@@ -312,7 +317,7 @@ const props = {
   ball: ball({ x: ASIDE, wide: 7.5, high: 7, marks: [...near('open', -1, 3), [MOUTHS.smile, 0, 1.5]] }),
   ballUp: ball({ x: ASIDE, up: 5, wide: 6, high: 7, marks: near('open', -2, 3) }),
   ballFlat: ball({ x: ASIDE, wide: 7.5, high: 5, marks: near('closed', -1, 3) }),
-  donut: donut({ x: ASIDE, marks: near('open', 2, 5) }),
+  donut: donut({ x: 15, wide: 8, marks: near('open', 2, 4.5) }),
   donutTall: donut({ x: ASIDE, up: 3, wide: 5.5, high: 8 }),
   cone: cone({ x: ASIDE, marks: near('open', 0, 2) }),
   coneLow: cone({ x: ASIDE, high: 6, wide: 8, marks: near('closed', 0, 2.5) }),

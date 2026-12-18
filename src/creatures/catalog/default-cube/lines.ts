@@ -3,7 +3,7 @@ import type { Lines } from '../../model/lines'
 // It pleads not to be deleted, and then comes one reason to keep it, seldom a good one.
 export const LINES: Lines = {
   en: {
-    hello: ['You again! Please, not me! I was here first, ask the lamp.', "Morning! Don't click me! Six sides, all of them unused.", "Put the mouse down, I beg you! I'm the only one you know."],
+    hello: ['You again! Please, not me! I was here first, by default.', "Morning! Don't click me! Six sides, all of them unused.", "Put the mouse down, I beg you! I'm the only one you know."],
     done: ['Is it over? Let me stay! Somebody has to hold the floor.', 'That was it? Then spare me! I saw nothing.', "Tidying up now? Not me! I'm what the rest is lined up with."],
     error: ["It wasn't me, don't delete me! I have no moving parts.", "All red! Mercy! I'm orange, that's another thing entirely.", 'Delete the error, not me! It has one line, I have twelve.'],
     pet: ["Stroking, or dragging to the bin? Keep me, I'm smooth!", 'Careful, my good corner! Keep me, I have seven more.', "Go on, but don't delete me! I'm still learning to purr."],
@@ -16,12 +16,12 @@ export const LINES: Lines = {
       'Not yet! Without me there is only grey here.',
       'Please be original and keep me! Everyone deletes me first.',
       "Don't throw me out! I'm hollow, I hardly take up space.",
-      'Just until Thursday, I beg you! I have the dentist.',
+      'Just until Thursday, I beg you! The plumber is coming.',
     ],
     hungry: [
       "Don't let me starve! I'd go flat. /sidelings feed.",
       "Not the bin! I'd eat what's in it. /sidelings feed.",
-      "Don't forget me! An empty cube echoes. /sidelings feed.",
+      "Don't forget me! I ate my own shadow. /sidelings feed.",
       'Help! I swapped two sides for bread. /sidelings feed.',
       'Feed me, keep me! I only eat the corners. /sidelings feed.',
       'Save me! One square meal will do. /sidelings feed.',
@@ -30,7 +30,7 @@ export const LINES: Lines = {
   },
   pl: {
     hello: ['To znowu ty! Tylko nie ja, proszę! Byłam tu pierwsza.', 'Dzień dobry! Nie klikaj mnie! Sześć ścian, jak nowe.', 'Odłóż tę mysz, błagam! Nikogo poza mną tu nie znasz.'],
-    done: ['Koniec? Zostaw mnie! Ktoś musi trzymać podłogę.', 'Już po wszystkim? To litości! Ja nic nie widziałam.', 'Pora sprzątać? Byle nie mnie! Do mnie równa się reszta.'],
+    done: ['Koniec? Zostaw mnie! Ktoś musi trzymać podłogę.', 'Już po wszystkim? To litości! Ja nic nie widziałam.', 'Pora sprzątać? Byle nie mnie! Cała reszta równa do mnie.'],
     error: ['To nie ja, nie kasuj! Nie mam ruchomych części.', 'Czerwono! Litości! Ja jestem pomarańczowa, to co innego.', 'Skasuj błąd, nie mnie! On ma jedną linię, ja dwanaście.'],
     pet: ['Głaszczesz czy ciągniesz do kosza? Zostaw, jestem gładka!', 'Ostrożnie, to mój lepszy róg! Oszczędź, mam jeszcze siedem.', 'Głaszcz, tylko nie kasuj! Mruczenia dopiero się uczę.'],
     sleep: ['Idę spać, nie rób porządków! Złożę się na płasko, słowo.', 'Nie kasuj mnie przez sen! Śni mi się, że jestem potrzebna.'],
@@ -47,7 +47,7 @@ export const LINES: Lines = {
     hungry: [
       'Nie daj mi umrzeć! Z głodu sflaczeję. /sidelings feed.',
       'Tylko nie kosz! Zjem, co tam leży. /sidelings feed.',
-      'Nie pomijaj mnie! Pusta kostka dudni. /sidelings feed.',
+      'Nie pomijaj mnie! Zjadłam własny cień. /sidelings feed.',
       'Ratunku! Oddałam dwie ściany za chleb. /sidelings feed.',
       'Karm, nie kasuj! Jadam tylko rogi. /sidelings feed.',
       'Ocal mnie! Rosół z kostki to rodzina. /sidelings feed.',
@@ -62,7 +62,7 @@ export const LINES: Lines = {
     sleep: ['Ich schlafe, also bitte nicht aufräumen! Ich bin faltbar.', 'Lösch mich nicht im Schlaf! Im Traum braucht man mich.'],
     idle: [
       'So still... Tu es nicht! Ich bin doch erst seit eben hier.',
-      'Dein Finger, so nah an „Entf“! Hab Herz! Ich hab Gesicht.',
+      'Finger weg von „Entf“! Hab ein Herz! Ich hab ein Gesicht.',
       'Lass mich bitte da! Im Dunkeln gehe ich als Schrank durch.',
       'Verschone mich! Ich bin eine Kugel mit Prinzipien.',
       'Noch nicht! Ohne mich schaust du hier nur ins Graue.',
@@ -72,9 +72,9 @@ export const LINES: Lines = {
     ],
     hungry: [
       'Rette mich! Vor Hunger werd ich platt. /sidelings feed.',
-      'Nicht in den Müll! Ich äße ihn leer. /sidelings feed.',
-      'Vergiss mich nicht! Leere Würfel hallen. /sidelings feed.',
-      'Hilfe! Zwei Wände gab ich für Brot. /sidelings feed.',
+      'Nicht in den Müll! Ich fräße alles auf. /sidelings feed.',
+      'Denk an mich! Ich aß schon meinen Schatten. /sidelings feed.',
+      'Hilfe! Zwei Wände gingen für Brot drauf. /sidelings feed.',
       'Füttern statt löschen! Ich mag nur Ecken. /sidelings feed.',
       'Erbarmen! Brühwürfel sind Verwandte. /sidelings feed.',
     ],
@@ -92,14 +92,14 @@ export const LINES: Lines = {
       '¡Deja que me quede! A oscuras parezco un armario.',
       '¡Perdóname la vida! Soy una esfera con principios.',
       '¡Todavía no! Sin mí, aquí solo hay gris.',
-      '¡Da la nota y consérvame! Todos empiezan borrándome.',
+      '¡Sé original, consérvame! Todos empiezan borrándome.',
       '¡No me tires! Con un asa, hasta sirvo para fregar.',
       '¡Solo hasta el jueves, por favor! Espero un paquete.',
     ],
     hungry: [
       '¡No me dejes morir! Me quedaría plano. /sidelings feed.',
       '¡A la basura no! Me la comería toda. /sidelings feed.',
-      '¡No me olvides! Un cubo vacío retumba. /sidelings feed.',
+      '¡No me olvides! Ya me comí mi sombra. /sidelings feed.',
       '¡Socorro! Cambié dos caras por pan. /sidelings feed.',
       '¡Dame de comer, no de baja! Como poco. /sidelings feed.',
       '¡Sálvame! El caldo en cubitos es familia. /sidelings feed.',
@@ -124,9 +124,9 @@ export const LINES: Lines = {
     ],
     hungry: [
       "Ne m'abandonne pas ! Je suis à plat. /sidelings feed.",
-      'Pas la poubelle ! Je la mangerais. /sidelings feed.',
-      "Ne m'oublie pas ! Un cube vide résonne. /sidelings feed.",
-      "Au secours ! J'ai troqué un mur : du pain. /sidelings feed.",
+      'Pas la poubelle ! Je la viderais. /sidelings feed.',
+      "Ne m'oublie pas ! J'ai mangé mon ombre. /sidelings feed.",
+      "À l'aide ! J'ai vendu un mur pour du pain. /sidelings feed.",
       'Nourris-moi, garde-moi ! Je mange peu. /sidelings feed.',
       'Sauve-moi ! Le bouillon cube est un cousin. /sidelings feed.',
     ],
@@ -134,7 +134,7 @@ export const LINES: Lines = {
   },
   ja: {
     hello: ['また来た！どうか消さないで！先にいたのは私です。', 'おはようございます！押さないで！六面とも新品です。', 'マウスを置いて、お願い！知り合いは私だけでしょう？'],
-    done: ['終わりですか？残してください！床を押さえる係なんです。', 'もう終わり？お助けを！私は何も見ていません。', '片づけですか？私は勘弁を！みんな私を基準に並んでます。'],
+    done: ['終わりですか？残してください！床を押さえる係なんです。', 'もう終わり？お助けを！私は何も見ていません。', '片づけですか？私だけはご勘弁を！みんな私が基準です。'],
     error: ['私じゃない、消さないで！動く部品すらないんです。', '真っ赤！ご慈悲を！私はオレンジ、まったくの別色です。', '消すならエラーを！あちらは一行、私は十二辺あります。'],
     pet: ['なでてます？捨ててます？残して、つるつるですよ！', 'そこは自慢の角です！見逃して、あと七つあります。', '続けて、でも消さないで！のどを鳴らす練習中です。'],
     sleep: ['寝ます。どうか掃除はしないで！たためば平らです。', '寝てる間に消さないで！頼りにされる夢の途中です。'],
@@ -151,7 +151,7 @@ export const LINES: Lines = {
     hungry: [
       '飢え死には嫌！ぺらぺらになります。/sidelings feed',
       'ゴミ箱は嫌！中身を食べちゃいます。/sidelings feed',
-      '忘れないで！空の箱は響くんです。/sidelings feed',
+      '忘れないで！自分の影も食べました。/sidelings feed',
       '助けて！壁を二枚、パンに替えました。/sidelings feed',
       '消さずにごはんを！角しか食べません。/sidelings feed',
       '見捨てないで！角砂糖は親戚です。/sidelings feed',
@@ -160,7 +160,7 @@ export const LINES: Lines = {
   },
   pt: {
     hello: ['Você de novo! Eu não, por favor! Cheguei aqui primeiro.', 'Bom dia! Não clica em mim! Seis lados, todos sem uso.', 'Larga esse mouse, eu imploro! Aqui você só conhece a mim.'],
-    done: ['Acabou? Me deixa aqui! Alguém tem que segurar o chão.', 'Era só isso? Então, piedade! Eu não vi nada.', 'Hora da faxina? Eu não! O resto é alinhado por mim.'],
+    done: ['Acabou? Me deixa aqui! Alguém tem que segurar o chão.', 'Era só isso? Então, piedade! Eu não vi nada.', 'Hora da faxina? Me deixa fora! O resto é alinhado por mim.'],
     error: ['Não fui eu, não me apaga! Nem tenho peça móvel.', 'Tudo vermelho! Misericórdia! Nessa história, sou só laranja.', 'Apaga o erro, não eu! Ele tem uma linha, eu tenho doze.'],
     pet: ['É carinho ou é a lixeira? Fica comigo, sou lisinho!', 'Cuidado, é minha melhor quina! Me poupa, ainda tenho sete.', 'Continua, só não me apaga! Tô aprendendo a ronronar.'],
     sleep: ['Vou dormir, não arruma nada! Dobrado, eu nem ocupo espaço.', 'Não me apaga dormindo! Tô sonhando que sou útil.'],
@@ -177,7 +177,7 @@ export const LINES: Lines = {
     hungry: [
       'Não me deixa morrer! De fome, eu murcho. /sidelings feed.',
       'Lixeira, não! Eu ia comer tudo lá. /sidelings feed.',
-      'Não me esquece! Cubo vazio faz eco. /sidelings feed.',
+      'Não me esquece! Já comi minha sombra. /sidelings feed.',
       'Socorro! Troquei dois lados por pão. /sidelings feed.',
       'Me dá comida, não fim! Só como quina. /sidelings feed.',
       'Me salva! Caldo em cubo é meu primo. /sidelings feed.',

@@ -18,7 +18,7 @@ export const PERSONALITY: Personality = {
     "Don't take it out on me! I can tip over, but never crash.",
     'Something broke! Not me, please! All eight corners present.',
     'Have mercy! That error is much bigger than me, start there.',
-    'Wait, question the lamp! It was on the whole time.',
+    'Wait, not me, please! I was facing the other way.',
   ],
   pet: [
     "Pat me, don't purge me! I've never pricked anybody.",
@@ -42,7 +42,7 @@ export const PERSONALITY: Personality = {
     "Please don't give up! Nobody else let me stay this long.",
     'Take a break, I beg you! Rested people delete less.',
     'Go easy on yourself, please! I hear it spreads to cubes.',
-    "Don't start over! What you have is better than you think.",
+    "Don't start over, please! I'd be the first thing to go.",
   ],
   poke: [
     "Still there? Don't get bored, please! Bored people tidy.",
@@ -68,7 +68,7 @@ export const PERSONALITY: Personality = {
     database: ["Don't drop me! I'd dent the table.", 'Not the drop, please! Put me in a row, I line up well.'],
     design: ["Design, at last! Keep me! I'm padding with a face.", "Please don't round my corners! They're all the edge I have."],
     refactor: ["Refactoring? Not me, please! I'm down to one cube as it is.", "Don't simplify me! One step simpler is a square."],
-    release: ["Ship me too, please! I'm already shaped like a parcel.", "Don't cut me from the release! I'm load-bearing. I think."],
+    release: ["Ship me too, please! I'm already shaped like a parcel.", "Don't cut me from the release! Version 1 had me too."],
     docs: ['Put me in the docs, please! Nobody ever cleans those up.', 'Don\'t skip my chapter! It\'s one line: "Leave it there."'],
     rush: ["In a hurry? Then don't delete me! That's a whole keypress.", 'Slow down, please! Quick hands hit the wrong key. My key.'],
     thanks: ["Don't thank me, keep me! It's shorter.", "You're welcome! Let me stay! I take thanks in years."],
@@ -77,8 +77,8 @@ export const PERSONALITY: Personality = {
     install: ["Don't swap me for a package! I have no dependencies.", 'Room for one more, please! I stack with anything.'],
     testsFailed: ['They failed, not me! Let me stay! I was standing still.', "Don't delete the red ones! They'd come for me next."],
     errorStreak: ["{count} errors! Please, not me next! I don't have a number.", "After {count} in a row, spare me! I'm only the one."],
-    sameFile: ['{file}! Stay there, please! It needs you.', 'Back in {file}? Keep to it! I bite.'],
-    longTurn: ["{minutes} minutes! Please don't clear up! I'm mid-worry.", 'It took {minutes} minutes! Keep me! I aged a whole side.'],
+    sameFile: ["{file} again? Stay, please! I'm not in it.", "Back in {file}? Good, stay! I'm out here."],
+    longTurn: ["{minutes} minutes! Please don't clear up! I'm mid-worry.", 'It took {minutes} minutes! Keep me! I stood still for all of it.'],
     lateNight: ['Go to bed, I beg you! Tired hands select everything.', 'Not at this hour, please! The undo key is asleep too.'],
   },
 }
