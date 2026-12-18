@@ -1,5 +1,5 @@
 import { BUBBLE_COLUMNS, columnsOf, wrap } from '../text-width'
-import { BORDERS, FRAME, MIN_TEXT, SIDES, TIP_ROWS } from './styles/bubble'
+import { BORDERS, FRAME, MIN_TEXT, PAGE_DOTS, SIDES, TIP_ROWS } from './styles/bubble'
 
 export type BubbleLayout = { width: number; lines: string[] }
 /** A text in pages of as many lines each, shown one after another; one page wherever there is room for all of it. */
@@ -60,4 +60,23 @@ export function bottomEdge(width: number, tipRight: number): readonly [string, s
     `${bottomLeft}${across.repeat(left - 1)}${topRight}${topLeft}${across.repeat(tipRight - 2)}${bottomRight}`,
     `${' '.repeat(left)}${bottomLeft}${bottomRight}`,
   ]
+}
+
+/**
+ * Puts a dot for each page at the right end of the bottom border, where they take no room
+ * from the words: `╰──╮╭──●○─╯`. Where there are too many for the line right of the arrow
+ * it tells them in digits, `2/7`. One page has none.
+ */
+export function markPage(border: string, page: number, count: number): string {
+  if (count < 2) return border
+  const { across, bottomRight } = FRAME
+  const end = border.length - bottomRight.length
+  let start = end
+  while (border[start - 1] === across) start -= 1
+
+  const dots = Array.from({ length: count }, (_, n) => (n === page ? PAGE_DOTS.shown : PAGE_DOTS.other)).join('')
+  const mark = [dots, `${page + 1}/${count}`].find(({ length }) => length <= end - start)
+  if (mark === undefined) return border
+  const gap = end - start > mark.length ? across : ''
+  return border.slice(0, end - mark.length - gap.length) + mark + gap + bottomRight
 }

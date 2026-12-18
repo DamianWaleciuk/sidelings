@@ -5,6 +5,7 @@ import beaver from '../src/creatures/catalog/beaver'
 import dragon from '../src/creatures/catalog/dragon'
 import type { Creature } from '../src/creatures/model/creature'
 import { speakTo } from '../src/language'
+import { textOfBubble } from './bubble-words'
 
 const CELL = {
   plugin: 'sidelings',
@@ -69,9 +70,9 @@ function start($: Engine, on: On, { pet = 'dragon', tokens = 1_000_000, reply = 
     /** What is in the bubble on the screen. */
     shown: async () => {
       const ui = await $.ui.mount(CELL)
-      const drawn = (await ui.find({ key: 'bubble' })) && (await ui.find({ type: 'Box', in: 'bubble' }))?.text
+      const words = textOfBubble(await ui.find({ key: 'bubble' }))
       await ui.unmount()
-      return drawn?.replace(/[│╭╮╰╯─\s]+/g, ' ').trim()
+      return words
     },
     chooseElsewhere: (pet: string) => {
       const { value, version } = entries.get('settings')!

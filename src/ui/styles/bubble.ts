@@ -8,6 +8,8 @@ export const BORDERS = 2
 export const TIP_ROWS = 1
 /** How long a page of a text too long for the room stays: a second to find it, and one for each of its lines. */
 export const PAGE_MS = 1_000
+/** A dot for each page in the bottom border, that of the one that shows full. */
+export const PAGE_DOTS = { shown: '●', other: '○' } as const
 
 /** The round frame in characters. */
 export const FRAME = { topLeft: '╭', topRight: '╮', bottomLeft: '╰', bottomRight: '╯', across: '─', down: '│' } as const

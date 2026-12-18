@@ -6,6 +6,7 @@ import { burstMsOf } from '../src/creatures/model/burst-scene'
 import { linesFor } from '../src/pet/line'
 import { BREATH_MS, PATIENCE_MS } from '../src/pet/speech'
 import type { Act, Bubble, Mood, SpokenBubble } from '../types'
+import { textOfBubble } from './bubble-words'
 
 const CELL = {
   plugin: 'sidelings',
@@ -134,9 +135,9 @@ function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, focus = ['
     /** What is in the bubble on the screen. */
     shown: async () => {
       const ui = await $.ui.mount(CELL)
-      const drawn = (await ui.find({ key: 'bubble' })) && (await ui.find({ type: 'Box', in: 'bubble' }))?.text
+      const words = textOfBubble(await ui.find({ key: 'bubble' }))
       await ui.unmount()
-      return drawn?.replace(/[│╭╮╰╯─\s]+/g, ' ').trim()
+      return words
     },
     /** Has reads of the key answer only once they are let go. */
     holdStore: (key: string) => {

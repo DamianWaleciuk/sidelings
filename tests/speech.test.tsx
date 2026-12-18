@@ -8,16 +8,15 @@ import rabbit from '../src/creatures/catalog/rabbit'
 import { CREATURES } from '../src/creatures/catalog'
 import { OCCASIONS, TOPICS } from '../src/creatures/model/personality'
 import type { Occasion, Personality } from '../src/creatures/model/personality'
-import { bottomEdge, layoutBubble, pageBubble } from '../src/ui/bubble-layout'
+import { bottomEdge, layoutBubble, markPage, pageBubble } from '../src/ui/bubble-layout'
 import { marginIn, placeBubble, reachOf } from '../src/ui/terminal/beside-prompt'
 import { eyeRowOf, placeAround } from '../src/ui/terminal/standing-pet'
 import { PET_MARGIN } from '../src/ui/styles/terminal'
 import { wrap } from '../src/text-width'
+import { textOfBubble } from './bubble-words'
 
-/** Wolfit, the tallest, has its eyes so high that over its head the arrow stays above them with room for two lines only: three go beside it. */
-const LINES_OVER: Readonly<Record<string, number>> = { wolfit: 1 }
-/** The rows of what shows of a creature that the frame of a bubble over it covers: the tips of the rabbit's ears. */
-const COVERED: Readonly<Record<string, number>> = { rabbit: 1 }
+/** The lines that fit at once over the two tallest without the frame on them; more turn their pages there. */
+const LINES_OVER: Readonly<Record<string, number>> = { rabbit: 2, wolfit: 1 }
 
 const CELL = {
   plugin: 'sidelings',
@@ -38,7 +37,7 @@ const NO_ANSWER = {
 
 const lines = (occasion: Occasion) => linesFor(rabbit, 'en', occasion)
 /** The words in a drawn bubble, without the frame around them. */
-const wordsOf = (drawn = '') => drawn.replace(/[│╭╮╰╯─\s]+/g, ' ').trim()
+const wordsOf = (drawn = '') => drawn.replace(/[│╭╮╰╯─●○\s]+/g, ' ').trim()
 const isOneOf = (drawn: string | undefined, pool: readonly string[]) => pool.includes(wordsOf(drawn))
 
 const PET_CLICK = { type: 'down', x: 4, y: 4, button: 'left', in: 'pet' } as const
@@ -130,6 +129,14 @@ test('a text too long for the room turns its pages by itself', async ($, on) => 
     if (page !== pages.at(-1)) pages.push(page)
   }
   expect(pages.length).toBeGreaterThan(2)
+  // The dots go round with the pages.
+  const dots = async () => /[●○]+/.exec((await ui.find({ type: 'Box', in: 'bubble' }))?.text ?? '')?.[0]
+  const seen = new Set<string | undefined>()
+  for (let turn = 0; turn < 20; turn += 1) {
+    await ui.advance(1_000)
+    seen.add(await dots())
+  }
+  expect([...seen].sort()).toEqual(['●○○', '○●○', '○○●'].sort())
   expect(pages.join(' ').startsWith(`${LONGEST} ${pages[0]}`)).toBe(true)
   await ui.unmount()
 })
@@ -138,6 +145,15 @@ test('Japanese takes two columns a letter and breaks anywhere but before what cl
   expect(wrap('もう終わり？耳が寝た。', 10)).toEqual(['もう終わ', 'り？耳が寝', 'た。'])
   expect(wrap('皿の底 /sidelings feed だ。', 16)).toEqual(['皿の底', '/sidelings feed', 'だ。'])
   expect(layoutBubble('もう終わり？', { columns: 80, rows: 13 })).toEqual({ width: 16, lines: ['もう終わり？'] })
+})
+
+test('a dot for each page is in the right corner of the border, or digits where they do not fit beside the arrow', () => {
+  const [border] = bottomEdge(16, 7)
+  expect(markPage(border, 0, 1)).toBe(border)
+  expect(markPage(border, 0, 2)).toBe('╰───────╮╭──●○─╯')
+  expect(markPage(border, 1, 2)).toBe('╰───────╮╭──○●─╯')
+  expect(markPage(border, 4, 5)).toBe('╰───────╮╭○○○○●╯')
+  expect(markPage(border, 1, 7)).toBe('╰───────╮╭─2/7─╯')
 })
 
 test('the arrow is one line with the border', () => {
@@ -192,9 +208,9 @@ test('what is stacked on the prompt takes no rows from a bubble over the pet', (
   expect([reachOf(4, 12), reachOf(6, 18), reachOf(3)]).toEqual([4, 6, 3])
 })
 
-for (const [name, text] of [
-  ['two lines stand over the pet with their arrow', 'Pour me some fresh lemon juice at last, you hopeless person.'],
-  ['three lines stand over the pet with their arrow, in the place of two', 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.'],
+for (const [name, text, dots] of [
+  ['two lines stand over the pet with their arrow', 'Pour me some fresh lemon juice at last, you hopeless person.', undefined],
+  ['three lines over the rabbit, the arrow in the same place, have a page for the last', 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.', '●○'],
 ] as const) {
   test(`${name}, also while Claude works`, async ($, on) => {
     mock.clock(on)
@@ -203,11 +219,12 @@ for (const [name, text] of [
     on('model.complete', () => ({ value: { ...NO_ANSWER.value, isAnswered: true, text } }) as const)
     const ui = await $.ui.mount({ ...CELL, surface: 'terminal', props: { ...CELL.props, isWorking: true } })
     await $.prompt.submit(typed('fix the login'))
-    expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe(text)
+    expect(textOfBubble(await ui.find({ key: 'bubble' }))).toBe(text)
+    const drawn = (await ui.find({ type: 'Box', in: 'bubble' }))?.text ?? ''
+    expect(/[●○]+/.exec(drawn)?.[0]).toBe(dots)
     expect(await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' })).toBeDefined()
-    // The arrow is in one place, and the bubble grows upwards from it: the rabbit's three lines need the top row of eight over the prompt.
     const box = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.position === 'absolute' && props.right === 0 && props.bottom !== 0)
-    expect(box?.props).toMatchObject({ anchor: 'above', bottom: 2 })
+    expect(box?.props).toMatchObject({ anchor: 'above', bottom: 3 })
     await ui.unmount()
   })
 }
@@ -256,13 +273,13 @@ test('the drawing tells what the terminal draws over bubbles, and the bubble mov
   await $.command.run(GREET)
   const bubbleAt = async () => (await ui.findAll({ type: 'Box' })).find(({ props }) => props.anchor === 'above' && props.bottom !== 0)?.props
   const before = await bubbleAt()
-  expect(before).toMatchObject({ right: 0, bottom: 2 })
+  expect(before).toMatchObject({ right: 0, anchor: 'above' })
   // A full line right over the pet, where the words were.
-  await ui.setBeneath([{ x: 0, y: 4, columns: 40, rows: 1, kind: 'interface' }], { in: 'lookout' })
-  expect(await bubbleAt()).not.toMatchObject({ right: 0, bottom: 2 })
+  await ui.setBeneath([{ x: 0, y: 2, columns: 40, rows: 1, kind: 'interface' }], { in: 'lookout' })
+  expect(await bubbleAt()).not.toEqual(before)
   // What is only said in the conversation may be covered.
-  await ui.setBeneath([{ x: 0, y: 4, columns: 40, rows: 1, kind: 'conversation' }], { in: 'lookout' })
-  expect(await bubbleAt()).toMatchObject({ right: 0, bottom: 2 })
+  await ui.setBeneath([{ x: 0, y: 2, columns: 40, rows: 1, kind: 'conversation' }], { in: 'lookout' })
+  expect(await bubbleAt()).toEqual(before)
   await ui.unmount()
 })
 
@@ -383,7 +400,7 @@ test('a bubble stands over what shows of every creature, whatever its size', () 
       const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
       const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows: 8, windowRows: 50 })
       if (count > (LINES_OVER[pet.id] ?? 3)) {
-        expect([pet.id, count, placed?.speech.tip, placed?.speech.pages.length]).toEqual([pet.id, count, 'beside', 1])
+        expect([pet.id, count, placed?.speech.tip, placed?.speech.pages.length]).toEqual([pet.id, count, PET_MARGIN.right + pet.width / 4, Math.ceil(count / (LINES_OVER[pet.id] ?? 3))])
         continue
       }
       expect(placed?.speech.pages.map(page => page.length)).toEqual([count])
@@ -391,7 +408,7 @@ test('a bubble stands over what shows of every creature, whatever its size', () 
       const shown = pet.height / 4 - 1
       // `bottom` counts from the line clear of the prompt, which is the box and the footer over the floor here. The frame stands over the arrow.
       const covered = Math.max(0, shown - (Number(placed?.place.bottom) + 1 + 2))
-      expect([pet.id, count, covered]).toEqual([pet.id, count, COVERED[pet.id] ?? 0])
+      expect([pet.id, count, covered]).toEqual([pet.id, count, 0])
     }
   }
 })
@@ -450,16 +467,18 @@ test('a bubble over a creature has its arrow whatever its lines, and the arrow s
   }
 })
 
-test('the arrow of a bubble stays in one place whatever its lines, and the bubble grows upwards from it', () => {
+test('the arrow ends right over a creature, or on its top row where all of the text fits only then', () => {
   const word = 'x'.repeat(30)
   for (const pet of Object.values(CREATURES)) {
-    for (const windowRows of [24, 50]) {
-      for (const floatRows of [8, 7]) {
-        const bottoms = [1, 2, 3].slice(0, LINES_OVER[pet.id] ?? 3).map(count => {
-          const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
-          return placeBubble({ pet, bubble, floatColumns: 40, floatRows, windowRows })?.place.bottom
-        })
-        expect([pet.id, windowRows, floatRows, new Set(bottoms).size]).toEqual([pet.id, windowRows, floatRows, 1])
+    // The top row that shows, over the prompt's upper line.
+    const top = pet.height / 4 - 4
+    for (const floatRows of [8, 7]) {
+      for (const count of [1, 2, 3]) {
+        const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
+        const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows, windowRows: 50 })
+        const stacked = 8 - floatRows
+        const isClear = top + 1 + count + 3 <= 8
+        expect([pet.id, floatRows, count, placed?.place.bottom]).toEqual([pet.id, floatRows, count, Math.max(0, top + (isClear ? 1 : 0) - stacked)])
       }
     }
   }

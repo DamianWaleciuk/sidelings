@@ -12,6 +12,7 @@ import { voiceOf } from '../src/pet/line'
 import { quietOf } from '../src/pet/nature'
 import { anglesFor, buildQuestion, readReply } from '../src/pet/question'
 import { BREATH_MS } from '../src/pet/speech'
+import { textOfBubble } from './bubble-words'
 
 const CELL = {
   plugin: 'sidelings',
@@ -262,7 +263,7 @@ test('a fed pet says what the model answers, in its own character', async ($, on
   const ui = await $.ui.mount(CELL)
 
   await $.prompt.submit(typed('the client is angry'))
-  expect(wordsOf((await ui.find({ type: 'Box', in: 'bubble' }))?.text)).toBe(LONG)
+  expect(textOfBubble(await ui.find({ key: 'bubble' }))).toBe(LONG)
   expect(asked).toHaveLength(1)
   expect(asked[0]?.system).toContain(rabbit.about.en.character)
   expect(asked[0]?.prompt).toContain('the client is angry')
