@@ -191,6 +191,11 @@ test('a heading is no line however it is dressed up, and a line is said without 
   for (const line of ['*yawns* Login again.', '*yawns* Login *again*', 'I call __init__ that.', 'They say it is "done"', 'I would rather write C#']) expect(readReply(line)).toBe(line)
 })
 
+test('asterisks that hide a swear word stay in the line', () => {
+  expect(readReply('Ty zj****!\nNo i co, k****?\nZnowu ty.\n1')).toBe('Ty zj****!')
+  expect(readReply('k****, znowu ty, zj****\nInna linia.\nTrzecia linia.\n1')).toBe('k****, znowu ty, zj****')
+})
+
 test('a row that ends in a colon is no line', () => {
   expect(readReply('Ideas:\nLogin again.')).toBe('Login again.')
   expect(readReply('Ideas:')).toBeUndefined()

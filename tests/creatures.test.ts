@@ -277,3 +277,23 @@ test('only the beaver swears, and not all the time', () => {
     expect([id, count, allowed.personality.includes(count)]).toEqual([id, count, true])
   }
 })
+
+/** A word of which only the first letters show. */
+const CENSORED = /\p{L}\*{2,}/u
+
+test('only the foul fowl has swear words, each with most of it hidden', () => {
+  for (const { id, lines, personality } of Object.values(CREATURES)) {
+    const spoken = [...LANGUAGE_CODES.map(code => Object.values(lines[code]).flat()), linesOf(personality)]
+    if (id !== 'foul-fowl') {
+      expect([id, spoken.flat().filter(line => line.includes('*'))]).toEqual([id, []])
+      continue
+    }
+    for (const said of spoken.slice(0, -1)) {
+      const count = said.filter(line => CENSORED.test(line)).length
+      expect([count, count >= 8 && count <= 12]).toEqual([count, true])
+    }
+    // No asterisk but those that hide a word, and no word hidden in full.
+    expect(spoken.flat().filter(line => line.replace(/\p{L}\*{2,}/gu, '').includes('*'))).toEqual([])
+    expect(spoken.flat().filter(line => /\b(kurw|zjeb|pierdol|chuj|fuck|shit|asshole|scheiß|arschloch|puta|mierda|merde|connard|putain|porra|caralho|merda)/iu.test(line))).toEqual([])
+  }
+})

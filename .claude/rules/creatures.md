@@ -29,7 +29,7 @@ How to draw one and write its lines is in `src/creatures/CLAUDE.md`.
 - Every creature has a personality of its own, which nobody can change.
 - Stats come from a pool, larger with every star (240 to 360 points), so that nobody has everything, plus a bonus of 40 in the one or two stats that are its character. Five stars have a weak side too.
 - Creatures from memes take the motif only: the name and the drawing are our own, as the mod is for others and some memes have owners.
-- Only the beaver swears, in Polish in every language, as that is its meme: from delight, in 3 or 4 of its 30 lines, and never at the person.
+- Only the beaver swears, in Polish in every language, as that is its meme: from delight, in 3 or 4 of its 30 lines, and never at the person. The one exception is the foul fowl (owner, 2026-12-18): it swears at the person, always with asterisks after the first letters, in 8 to 12 of its 30 lines, and insults them in all the others too, thanks and petting included. What a roast leaves out (origin, faith, gender, orientation, weight, health) is not under the asterisks either.
 - The rubber duck is the programmer's reliable helper (owner, 2026-12-18): headphones because it listens, and it still only asks, but questions that lead to the bug and never belittle.
 - The name of a creature is shown with a capital letter, in every language: `petName` in `src/words/`. In `about.ts` it stays as in a sentence, for the model.
 - Creatures differ in size, and larger means wider, not higher: a higher one would be under its bubble. Wolfit is 28 rows high, taller than all, by the owner's decision of 2026-12-18; so a bubble over it has one line at a time. The fire fox is 24, as the rabbit, by the same decision (its PR, #1): two lines.
