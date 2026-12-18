@@ -68,10 +68,10 @@ export default createCreature({
   menu: MENU,
   lines: LINES,
   foodIcon: '🥤',
-  rarity: 5,
-  // Motivation and energy are who it is; a roast is not in it. Debugger, motivation and talker are as the owner chose on 2026-12-18; the rest keeps it 80 points from the octopus.
+  rarity: 3,
+  // Motivation and energy are who it is; a roast is not in it. Three stars, debugger and motivation are as the owner chose on 2026-12-18; the rest keeps it 80 points from the octopus.
   nature: {
-    stats: { debugger: 65, motivation: 90, roastMaster: 0, talker: 70, energy: 100, courage: 75 },
+    stats: { debugger: 65, motivation: 90, roastMaster: 0, talker: 40, energy: 80, courage: 65 },
     bonus: { motivation: 20, energy: 20 },
     likes: 'push',
     dislikes: 'lateNight',
