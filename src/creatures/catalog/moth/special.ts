@@ -126,7 +126,7 @@ const GLASS_OFF: Grid = [
   '...SSSSSS...',
 ]
 
-const props = once(() => ({
+export const props = once(() => ({
   bulb: BULB,
   glass: BULB.slice(SOCKET),
   glassOff: GLASS_OFF,

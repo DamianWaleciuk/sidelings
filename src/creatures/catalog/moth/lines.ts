@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'I only open the fridge for its lamp. /sidelings feed.',
     ],
     risen: ["'Don't go into the light,' they said. I caught 'light'.", "I'm back to finish my sentence. It went: 'Ooh.'"],
+    special: [
+      'The bulb and I are through. It went dark on me, and... on!',
+      'Two laps, and one thing is clear: the light is... where?',
+    ],
+    encore: [
+      'This is the new me. You can tell by the... was that a flash?',
+      'Before and after! The secret is in the... what a frame!',
+    ],
   },
   pl: {
     hello: ['Dzień dobry! Mam dla ciebie ważną wia- ten suwak świeci?', 'Mam ci coś do powiedzenia. Zaraz po tym reflektorze.', 'Gość w dom, lampa w... właśnie, gdzie tu jest lampa?'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Zjadłabym konia z rzędem latarni. /sidelings feed.',
     ],
     risen: ['„Nie idź w stronę światła”, mówili. Usłyszałam „światła”.', 'Wróciłam dokończyć zdanie. Szło tak: „Ojej”.'],
+    special: [
+      'Z tą żarówką koniec. Zgasła, więc między nami... o, świeci!',
+      'Dwa okrążenia i jeden wniosek: światło jest... gdzie?',
+    ],
+    encore: [
+      'Nowa ja. Prawda, że widać? Najbardziej po... ktoś błysnął!',
+      'Zdjęcie przed, zdjęcie po. Różnica leży w... jaka ramka!',
+    ],
   },
   de: {
     hello: ['Guten Morgen! Ich muss dir dringend was sa- glänzt da was?', 'Ich muss mit dir reden. Gleich nach dem Fahrradlicht da.', 'Morgenstund hat Gold im... Gold? Wo?'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Dinner bei Kerzenschein. Dinner egal. /sidelings feed.',
     ],
     risen: ['„Geh nicht ins Licht“, hieß es. Verstanden habe ich „Licht“.', 'Ich wollte noch meinen Satz beenden. Er ging so: „Oh“.'],
+    special: [
+      'Mit der Birne ist Schluss. Sie ging aus, und damit... an!',
+      'Zwei Runden, eine Erkenntnis: Das Licht ist... wo?',
+    ],
+    encore: [
+      'Das ist mein neues Ich. Man erkennt es am... ein Blitz!',
+      'Vorher, nachher. Der Unterschied liegt im... toller Rahmen!',
+    ],
   },
   es: {
     hello: ['¡Buenas! Vengo a decirte algo muy impor- ¿eso brilla?', 'Tengo que hablar contigo. En cuanto pase esa moto.', 'A quien madruga, Dios le... ¡cómo brilla ese tirador!'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       'Iba a por pan y acabé en un semáforo. /sidelings feed.',
     ],
     risen: ['«No vayas hacia la luz», decían. Yo oí «luz».', 'He vuelto para terminar la frase. Era así: «Oh».'],
+    special: [
+      'Con esa bombilla he terminado. Se apagó, así que... ¡luz!',
+      'Dos vueltas y una conclusión: la luz está... ¿dónde está?',
+    ],
+    encore: [
+      'Te presento a mi nueva yo. Se me nota en... ¡un flash!',
+      'Antes y después. La diferencia está en el... ¡qué marco!',
+    ],
   },
   fr: {
     hello: ["Bonjour ! J'ai une chose capitale à te di- ça brille, là ?", 'Il faut que je te parle. Juste après ce scooter.', "L'avenir appartient à ceux qui... oh, une enseigne !"],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       'À table ! Non, au-dessus : le lustre. /sidelings feed.',
     ],
     risen: ["« Ne va pas vers la lumière. » J'ai retenu le dernier mot.", "Je reviens finir ma phrase. C'était : « Oh »."],
+    special: [
+      "L'ampoule, c'est fini. Elle s'est éteinte, donc... oh !",
+      'Deux tours, une conclusion : la lumière est... où ça ?',
+    ],
+    encore: [
+      'Voici la nouvelle moi. Ça se voit surtout aux... un flash !',
+      'Avant, après. La différence est dans le... beau cadre !',
+    ],
   },
   ja: {
     hello: ['おはよう！大事な話があって、あれ、ファスナー光ってる？', '話があるんだ。あのバイクのライトが通りすぎたらね。', '早起きは三文の... その三文、光ってる？'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       '花より団子、団子より電球。 /sidelings feed',
     ],
     risen: ['「光のほうへ行くな」の「光」だけ聞こえた。', '言いかけた続きを言いに戻りました。「わあ」。'],
+    special: [
+      'あの電球とはもう終わり。消えちゃったし... あ、ついた！',
+      '2周してわかったんだ。光というのは... どこ行った？',
+    ],
+    encore: [
+      'これが新しいわたし。どこが違うかって... 今、光った？',
+      '使用前、使用後。違いはずばり... この額縁、ぴかぴか！',
+    ],
   },
   pt: {
     hello: ['Bom dia! Preciso te contar uma coisa urgen- isso brilha?', 'Preciso falar com você. Assim que essa moto passar.', 'Deus ajuda quem cedo ma... olha o brilho dessa maçaneta!'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Hoje janto fora. No poste da esquina. /sidelings feed.',
     ],
     risen: ['"Não vá para a luz", disseram. Só ouvi "luz".', 'Voltei pra terminar a frase. Ela era assim: "Oh".'],
+    special: [
+      'Larguei a lâmpada. Ela apagou, e por isso... acendeu!',
+      'Duas voltas e uma conclusão: a luz fica... cadê?',
+    ],
+    encore: [
+      'Esta é a nova eu. Dá pra notar pelas... isso foi um flash?',
+      'Antes e depois. A diferença está toda na... que moldura!',
+    ],
   },
 }

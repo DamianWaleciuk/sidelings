@@ -1,5 +1,6 @@
 import { createCreature } from '../../model/recipe'
 import { ABOUT } from './about'
+import { ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -36,6 +37,7 @@ export default createCreature({
   },
   signature: SIGNATURE,
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 3, // in the crown, so that only what is over the eyes moves
   twitch: () => within(pose({ feelers: 'half' }).left),
