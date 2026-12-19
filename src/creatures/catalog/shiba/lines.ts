@@ -26,6 +26,14 @@ export const LINES: Lines = {
       'Smell roast. So neighbour. Such wall. /sidelings feed.',
     ],
     risen: ['Was dead. Very dark. Found bone there! Good trip.', 'Such heaven. Much dog. No you. So I come back.'],
+    special: [
+      'So spin. Much wind. Very dizzy. Tail win. Again?',
+      'Room still go round. Very carousel. Dog has no ticket. Shh.',
+    ],
+    encore: [
+      'Small bone. Big bone. Bone with face! Now is hat.',
+      'Very chicken. So big. Much old. I keep one toe.',
+    ],
   },
   pl: {
     hello: ['Bardzo drzwi. Takie otwarte. A w nich ty! Dobre drzwi.', 'Ty! Znowu ty! Bardzo ty! Najlepsze ty!', 'Taka ręka. Dużo wącham. Pachnie szynka. Ręka, gdzie byłaś?'],
@@ -52,6 +60,14 @@ export const LINES: Lines = {
       'Czuję schabowy. Bardzo sąsiad. Taka ściana. /sidelings feed.',
     ],
     risen: ['Byłem martwy. Bardzo ciemno. Ale była kość! Dobry wyjazd.', 'Takie niebo. Dużo pies. Ciebie brak. To wróciłem.'],
+    special: [
+      'Tyle kręć. Bardzo wiatr. Ogon wygrał. Rewanż?',
+      'Pokój dalej jedzie. Taka karuzela. Pies bez bilet. Ćśś.',
+    ],
+    encore: [
+      'Mała kość. Duża kość. Kość z twarzą! Teraz czapka.',
+      'Bardzo kurczak. Taki wielki. Dużo stary. Wziąłem palec.',
+    ],
   },
   de: {
     hello: ['Sehr Tür. Ganz doll auf. Dahinter: du! Feine Tür.', 'Du! Wieder du! Ganz viel du! Bestes du!', 'Viel Hand. Sehr schnupper. Riecht Leberwurst. Hand, erzähl!'],
@@ -78,6 +94,14 @@ export const LINES: Lines = {
       'Riecht Schnitzel. Sehr Nachbar. So Wand. /sidelings feed.',
     ],
     risen: ['War tot. Sehr dunkel. Aber Knochen gefindet! Feine Reise.', 'So Himmel. Viel Hund. Kein du. Bin wieder heim.'],
+    special: [
+      'So viel dreh. Ganz doll Wind. Hinten hat gewinnt. Nochmal?',
+      'Zimmer dreht noch. Sehr Karussell. Hund ohne Ticket. Pst.',
+    ],
+    encore: [
+      'Klein Knochen. Groß Knochen. Einer mit Gesicht! Jetzt Hut.',
+      'Sehr Huhn. So groß. Ganz doll alt. Ein Zeh ist meins.',
+    ],
   },
   es: {
     hello: ['Muy puerta. Tan abierta. Y detrás, ¡tú! Buena puerta.', '¡Tú! ¡Otra vez tú! ¡Muy tú! ¡El mejor tú!', 'Tanta mano. Muy huelo. Huele a jamón. Mano, ¿dónde fuiste?'],
@@ -104,6 +128,14 @@ export const LINES: Lines = {
       'Cayó croqueta. Muy rápido yo. Fue en mayo. /sidelings feed.',
     ],
     risen: ['Estuve muerto. Muy oscuro. ¡Pero había hueso! Buen viaje.', 'Tan cielo. Mucho perro. Tú no estabas. Pues vuelvo.'],
+    special: [
+      'Tanto giro. Mucho viento. Ganó lo de atrás. ¿Otra?',
+      'El cuarto aún gira. Muy tiovivo. Perro sin billete. Chist.',
+    ],
+    encore: [
+      'Hueso chico. Hueso grande. ¡Hueso con cara! Ahora gorro.',
+      'Muy pollo. Tan grande. Mucho viejo. Me quedo un dedito.',
+    ],
   },
   fr: {
     hello: ['Très porte. Si ouverte. Et derrière : toi ! Bonne porte.', 'Toi ! Encore toi ! Très toi ! Meilleur toi !', 'Tellement main. Je renifle. Ça sent fromage. Main, avoue.'],
@@ -130,6 +162,14 @@ export const LINES: Lines = {
       'Baguette sur table. Chien trop court. /sidelings feed.',
     ],
     risen: ["J'étais mort. Très noir. Mais y avait un os ! Bon voyage.", 'Si paradis. Que de chien. Mais pas toi. Alors demi-tour.'],
+    special: [
+      'Tellement tourne. Si vent. Derrière a gagné. Encore ?',
+      'Pièce tourne encore. Très manège. Chien sans ticket. Chut.',
+    ],
+    encore: [
+      'Petit os. Grand os. Os avec figure ! Maintenant chapeau.',
+      'Très poulet. Si grand. Trop vieux. Je garde un orteil.',
+    ],
   },
   ja: {
     hello: ['とてもドア。すごく開いた。むこうに、あなた！いいドア。', 'あなた！またあなた！とてもあなた！いちばんあなた！', 'とても手。すごくくんくん。ハムだ。手、どこ行ってた。'],
@@ -156,6 +196,14 @@ export const LINES: Lines = {
       'カレーのにおい。とても隣。すごく壁。/sidelings feed',
     ],
     risen: ['しんでた。とても暗い。でも骨あった！いい旅。', 'すごく天国。犬たくさん。あなた、いない。帰ってきた。'],
+    special: [
+      'すごくぐるぐる。とても風。しっぽの勝ち。もう一回？',
+      '部屋、まだ回る。とても遊園地。犬、切符ない。しーっ。',
+    ],
+    encore: [
+      '小さい骨。大きい骨。顔ついてる骨！いまは帽子。',
+      'とてもにわとり。すごく大きい。たくさん昔。指一本もらう。',
+    ],
   },
   pt: {
     hello: ['Muito porta. Tão aberta. E atrás, você! Porta boa.', 'Você! De novo você! Muito você! Melhor você!', 'Bastante mão. Muito cheiro. É pão de queijo. Mão, conta.'],
@@ -182,5 +230,13 @@ export const LINES: Lines = {
       'Cheiro de churrasco. Muito vizinho. /sidelings feed.',
     ],
     risen: ['Fiquei morto. Muito escuro. Mas tinha osso! Boa viagem.', 'Tão céu. Muito cachorro. Você não tinha. Aí voltei.'],
+    special: [
+      'Tanto giro. Muito vento. O de trás ganhou. De novo?',
+      'A sala ainda gira. Muito carrossel. Eu sem bilhete. Xiu.',
+    ],
+    encore: [
+      'Osso pequeno. Osso grande. Osso com cara! Agora é chapéu.',
+      'Muito galinha. Tão grande. Tanto velha. Fiquei com um dedo.',
+    ],
   },
 }
