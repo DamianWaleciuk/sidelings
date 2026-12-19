@@ -1,26 +1,12 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
 import { ABOUT } from './about'
+import { ARM_LOW, ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
 import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
-
-/** The raised arm lies down along the others. */
-const ARM_LOW: HalfRows = {
-  1: '........OO....',
-  2: '.......O......',
-  3: '......O.......',
-  4: '......O.......',
-  5: '......O.......',
-  6: '......O.......',
-  7: '......O.......',
-  8: '.......O...N..',
-  9: '.......O....NN',
-  10: '..OO...O......',
-  11: '.O..OOOO......',
-}
 
 /** The raised arm uncurls and points at the ceiling. */
 const ARM_UP: HalfRows = {
@@ -131,6 +117,7 @@ export default createCreature({
     { left: THIRD_UP, right: THIRD_UP, eyes: 'smiling', ms: 800 },
   ],
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 10,
   twitch: ARM_UP,

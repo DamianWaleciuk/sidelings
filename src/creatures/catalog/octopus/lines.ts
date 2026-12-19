@@ -42,6 +42,14 @@ export const LINES: Lines = {
       'I ate the low-hanging fruit. It was wax. /sidelings feed.',
     ],
     risen: ['I was offline. Arm four answered for me. Faster, they say.', "They closed me along with the topic. I'm reopening it."],
+    special: [
+      'We had full transparency. I have now fixed that.',
+      "That wasn't panic. I was printing something confidential.",
+    ],
+    encore: [
+      'Eight calls, one outcome: a knot. Arm three signed it off.',
+      'Call nine was for arm two. It was tied up. With arm six.',
+    ],
   },
   pl: {
     hello: [
@@ -84,6 +92,14 @@ export const LINES: Lines = {
       'Slajd drugi: pusta miska. Pierwszy zjadłam. /sidelings feed.',
     ],
     risen: ['Byłam offline. Macka czwarta odpisywała za mnie. Szybciej.', 'Zamknęli mnie razem z tematem. Otwieram go ponownie.'],
+    special: [
+      'Mieliśmy pełną transparentność. Już to naprawiłam.',
+      'Żadna panika. Drukowałam coś poufnego. Na cały pokój.',
+    ],
+    encore: [
+      'Osiem rozmów, jeden wniosek: supeł. Autor: macka trzecia.',
+      'Dziewiąty telefon był do macki nr 2. Była zajęta. Szóstą.',
+    ],
   },
   de: {
     hello: [
@@ -126,6 +142,14 @@ export const LINES: Lines = {
       'Beim Essen bin ich ganz bei dir. Achtarmig. /sidelings feed.',
     ],
     risen: ['Ich war offline. Arm vier hat geantwortet. Sogar schneller.', 'Man hat mich zu den Akten gelegt. Bitte um Wiedervorlage.'],
+    special: [
+      'Wir hatten volle Transparenz. Das hab ich behoben.',
+      'Das war keine Panik. Das war ein vertraulicher Ausdruck.',
+    ],
+    encore: [
+      'Acht Anrufe, ein Ergebnis: Knoten. Federführend: Arm drei.',
+      'Anruf neun war für Arm zwei. Der war gebunden. An Arm sechs.',
+    ],
   },
   es: {
     hello: [
@@ -168,6 +192,14 @@ export const LINES: Lines = {
       'El tema está sobre la mesa. El plato, no. /sidelings feed.',
     ],
     risen: ['Estuve offline. El brazo cuatro contestó por mí. Mejor.', 'Me archivaron junto con el tema. Pido reabrirlo.'],
+    special: [
+      'Teníamos transparencia total. Ya lo he solucionado.',
+      'Pánico, ninguno. Estaba imprimiendo algo confidencial.',
+    ],
+    encore: [
+      'Ocho llamadas, una conclusión: un nudo. Lo firma el tres.',
+      'La novena era para el brazo dos. Estaba liado. Con el seis.',
+    ],
   },
   fr: {
     hello: [
@@ -210,6 +242,14 @@ export const LINES: Lines = {
       'Tout est sur la table. Sauf le plat. /sidelings feed.',
     ],
     risen: ["J'étais hors ligne. Le bras quatre a répondu. En mieux.", "On m'a classé avec le dossier. Je rouvre le dossier."],
+    special: [
+      'On avait une transparence totale. Je viens de corriger ça.',
+      "Aucune panique. J'imprimais un document confidentiel.",
+    ],
+    encore: [
+      'Huit appels, une conclusion : un nœud. Signé, le bras trois.',
+      "Le neuvième, c'était pour le bras deux. Pris. Dans le six.",
+    ],
   },
   ja: {
     hello: ['お疲れさまです。ご相談が八件あります。腕一本に一件です。', 'お世話になります。握手した二番の腕が取れません。', '九時はあなたの枠です。前後は私と私の打ち合わせです。'],
@@ -236,6 +276,14 @@ export const LINES: Lines = {
       '空腹が最優先です。昼食の期限は昨日でした。/sidelings feed',
     ],
     risen: ['不在中は四番の腕が返信していました。好評でした。', '私ごと「完了」にされました。差し戻しをお願いします。'],
+    special: [
+      '完全に透明な状態でしたので、改善しておきました。',
+      '慌てたのではありません。社外秘の資料を印刷しました。',
+    ],
+    encore: [
+      '電話八件、結論は一つ。結び目です。担当は三番の腕。',
+      '九件目は二番の腕あてでした。六番から手が離せず。',
+    ],
   },
   pt: {
     hello: [
@@ -278,5 +326,13 @@ export const LINES: Lines = {
       'Mandei minha fome por e-mail, com anexo. /sidelings feed.',
     ],
     risen: ['Fiquei offline. O braço quatro respondeu por mim. Melhor.', 'Me arquivaram junto com o assunto. Estou reabrindo.'],
+    special: [
+      'Estava tudo muito transparente. Já resolvi isso.',
+      'Não foi pânico. Eu estava imprimindo algo confidencial.',
+    ],
+    encore: [
+      'Oito ligações, uma conclusão: um nó. Quem assina é o três.',
+      'A nona era pro braço dois. Estava enrolado. Com o seis.',
+    ],
   },
 }
