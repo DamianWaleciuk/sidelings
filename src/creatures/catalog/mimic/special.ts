@@ -11,7 +11,7 @@ const [WIDTH, HEIGHT, SIDE, TOP] = [32, 24, 2, 4]
 const CANVAS: Grid = Array<string>(HEIGHT).fill(EMPTY.repeat(WIDTH))
 const NOTHING = EMPTY.repeat(CELL_WIDTH)
 
-const whole = (half: Grid): Grid => mirrored(half.map(row => row.padEnd(WIDTH / 2, EMPTY)))
+export const whole = (half: Grid): Grid => mirrored(half.map(row => row.padEnd(WIDTH / 2, EMPTY)))
 const turned = (row: string) => [...row].reverse().join('')
 const flipped = (grid: Grid): Grid => grid.map(row => turned(row.padEnd(WIDTH, EMPTY)))
 
@@ -35,7 +35,7 @@ export function claim(under: Grid, over: Grid, x = 0, y = 0): Grid {
 
 type Dot = readonly [x: number, y: number]
 /** Something as thick as a tongue, along a path. */
-function thick(path: readonly Dot[], key = 'R'): Grid {
+export function thick(path: readonly Dot[], key = 'R'): Grid {
   const rows = CANVAS.map(row => [...row])
   const dab = (x: number, y: number) => {
     for (let dy = 0; dy < 4; dy++) {
@@ -124,12 +124,12 @@ export function chest({ gap = 0, box = 'plain', teeth = 'none', eyes, isPeeking 
   return tongue === undefined ? grid : claim(grid, TONGUES[tongue])
 }
 
-const SITTING: Parts = { gap: 4, box: 'toothed', teeth: 'long', tongue: 'rests' }
+export const SITTING: Parts = { gap: 4, box: 'toothed', teeth: 'long', tongue: 'rests' }
 /** The left half as it sits, without the room at its side. */
 export const HALF: Grid = chest({ ...SITTING, eyes: 'open' }).slice(TOP).map(row => row.slice(SIDE, WIDTH / 2).replaceAll('E', EMPTY))
 
 /** A pose as the two halves an own act takes. */
-const halvesOf = (grid: Grid): { left: HalfRows; right: HalfRows } => {
+export const halvesOf = (grid: Grid): { left: HalfRows; right: HalfRows } => {
   const rows = grid.slice(TOP)
   return {
     left: Object.fromEntries(rows.map((row, y) => [y, row.slice(0, WIDTH / 2)])),

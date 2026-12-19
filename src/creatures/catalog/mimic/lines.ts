@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'Sock storage. No sock ever complained. /sidelings feed.',
     ],
     risen: ['They buried a chest. Pirates do it all the time. Hello!', 'Somebody dug me up and hoped for gold. I hoped for a spade.'],
+    special: [
+      'Chest, lamp and chair, three in one! One boot included.',
+      'Bait comes with a coin. The coin no longer comes with it.',
+    ],
+    encore: [
+      'Surprise gift! Contents: a smaller me. It took the glove.',
+      "'Lovely ribbon, a bit damp.' Thank you. That was my tongue.",
+    ],
   },
   pl: {
     hello: ['Dzień dobry! Jestem skrzynią. Zwykłą. Proszę bliżej.', 'Lity dąb, mosiężne okucia, w środku miejsce na rękę. Na koc!', 'Proszę się rozgościć. Płaszcz tu, szalik tu, rękaw też tu.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Przechowam skarpetkę. Z chrzanem. /sidelings feed.',
     ],
     risen: ['Zakopali skrzynię, jak to piraci. Dzień dobry ponownie!', 'Skarb? To ja. A krzyżyk na mapie był całkiem chrupki.'],
+    special: [
+      'Skrzynia, lampa i krzesło, trzy w jednym! But w prezencie.',
+      'Przynęta z monetą w zestawie. Monety już nie ma. Mlask.',
+    ],
+    encore: [
+      'Prezent z niespodzianką! W środku mniejszy ja. Też głodny.',
+      '„Ładna kokarda, trochę mokra”. Dziękuję. To był mój język.',
+    ],
   },
   de: {
     hello: ['Guten Tag! Ich bin eine Truhe. Ganz normal. Näher, bitte.', 'Massive Eiche, Messing, Platz für einen Arm. Für Decken!', 'Nur herein! In den Raum. Fürs Erste nur in den Raum.'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Ich lagere Socken ein. Gern mit Senf. /sidelings feed.',
     ],
     risen: ['Sie haben eine Truhe vergraben. Wie Piraten. Da bin ich!', 'Ich lag als Schatz im Beet. Die Harke war auch ein Schatz.'],
+    special: [
+      'Truhe, Lampe, Stuhl: drei in einem! Ein Stiefel liegt bei.',
+      'Köder mit Münze. Die Münze ist leider nicht mehr dabei.',
+    ],
+    encore: [
+      'Überraschung! Inhalt: ich, nur kleiner. Und genauso hungrig.',
+      '„Schöne Schleife, etwas feucht.“ Danke. Das war die Zunge.',
+    ],
   },
   es: {
     hello: ['¡Hola! Soy un cofre. Normal y corriente. Acércate más.', 'Roble macizo, latón y sitio para un brazo. ¡Para mantas!', 'Pasa, pasa, como en tu casa. Yo aquí, de mueble. En ayunas.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       'Guardo calcetines. De uno en uno. Con ajo. /sidelings feed.',
     ],
     risen: ['Enterraron un cofre. Cosas de piratas. ¡Hola otra vez!', 'Me enterraron con la pala al lado. De postre, supongo.'],
+    special: [
+      '¡Cofre, lámpara y silla, tres en uno! De regalo, una bota.',
+      'Cebo con moneda incluida. La moneda ya no va incluida. Ñam.',
+    ],
+    encore: [
+      '¡Caja sorpresa! Dentro vengo yo, en pequeño. Y con hambre.',
+      '«Precioso lazo, algo húmedo». Gracias. Era mi lengua.',
+    ],
   },
   fr: {
     hello: ['Bonjour ! Je suis un coffre. Tout simple. Approche encore.', 'Chêne massif, laiton, place pour un bras. Pour des draps !', "Entre donc ! Ça ne bave pas, c'est de la cire. Fraîche."],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       'Chaussettes : une entre, aucune ne sort. /sidelings feed.',
     ],
     risen: ['On enterre un coffre, comme chez les pirates. Me revoilà !', 'Chassez le coffre, il revient au galop. Avec la pelle.'],
+    special: [
+      'Coffre, lampe et chaise, trois en un ! La botte est offerte.',
+      'Appât livré avec sa pièce. Enfin, sans. Elle croquait bien.',
+    ],
+    encore: [
+      'Cadeau surprise ! Dedans : moi, en plus petit. Même appétit.',
+      "« Joli ruban, un peu humide. » Merci. C'était ma langue.",
+    ],
   },
   ja: {
     hello: ['いらっしゃいませ。ただの宝箱です。もっと近くへどうぞ。', '総オーク材、角は真ちゅう。腕が、いえ毛布が入ります。', 'よだれではございません。ニスです。塗りたてのニスです。'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       '靴下お預かりします。片方ずつ、塩で。/sidelings feed',
     ],
     risen: ['埋められました。宝箱にはよくあることです。ただいま。', '金貨目当てのお客様でした。こちらはシャベル目当てです。'],
+    special: [
+      '箱にも、ランプにも、椅子にもなります。長靴のおまけつき。',
+      '金貨つきのおとりです。金貨はもうついておりません。げふ。',
+    ],
+    encore: [
+      'びっくり箱です。中身は小さい私。手袋はいただきました。',
+      '「すてきなリボン。少し湿り気あり」それは私の舌です。',
+    ],
   },
   pt: {
     hello: ['Oi! Eu sou um baú. Comum, bem comum. Chega mais perto.', 'Madeira maciça, latão, e cabe um braço. Um cobertor!', 'Pode entrar! Na sala, claro. Por enquanto, só na sala.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Guardo meia. Uma por vez. Com queijo. /sidelings feed.',
     ],
     risen: ['Enterraram um baú. Coisa de pirata. Oi de novo!', 'Me desenterraram atrás de ouro. Eu estava atrás da pá.'],
+    special: [
+      'Baú, abajur e cadeira, três em um! A bota vem de brinde.',
+      'Isca com moeda inclusa. A moeda não está mais inclusa. Nhac.',
+    ],
+    encore: [
+      'Presente surpresa! Dentro venho eu, menorzinho. E com fome.',
+      '"Laço lindo, meio úmido." Obrigado. Era a minha língua.',
+    ],
   },
 }
