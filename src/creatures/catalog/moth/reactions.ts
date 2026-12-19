@@ -35,9 +35,10 @@ const HAT: Grid = lit(SHADE).map(row => row.replaceAll(' ', 'G'))
 const props = {
   shade: SHADE,
   shadeLit: lit(SHADE),
-  /** On its head, and turned over in the air. */
   hat: HAT,
-  hatOver: [...HAT].reverse(),
+  /** Thrown off, upside down, and smaller the further it is. */
+  hatFar: ['GGGGGGGGGG', '.GGGGGGGG.', '.GGGGGGGG.', '..GGGGGG..', '..GGGGGG..', '...GGGG...'],
+  hatFarther: ['..GG..', '.GGGG.', '.GGGG.', 'GGGGGG'],
   stand: STAND,
 } satisfies Reactions['props']
 
@@ -65,10 +66,10 @@ export const REACTIONS: Reactions = {
     { lift: 0, eyes: 'left', over: [['hat', 2, -4]], ms: 160 },
     { ...pose({ wings: ['half', 'rest'] }), lift: 0, eyes: 'right', over: [['hat', 2, -4]], ms: 160 },
     { ...pose({ wings: 'down' }), lift: -4, eyes: 'closed', over: [['hat', 2, 0]], ms: 80 },
-    { ...pose({ wings: 'up', feelers: 'up', body: 'hangs' }), lift: 4, eyes: 'open', over: [['hat', 6, -12]], ms: 120 },
-    { ...pose({ wings: 'half', feelers: 'out', body: 'hangs' }), lift: 4, eyes: 'right', over: [['hatOver', 18, -4]], ms: 80 },
-    { ...pose({ wings: 'down', feelers: 'out', body: 'hangs' }), lift: 4, eyes: 'right', over: [['hatOver', 22, 8]], ms: 80 },
-    { ...pose({ wings: 'half', feelers: 'half' }), lift: -4, eyes: 'closed', over: [['hat', 22, 20]], ms: 80 },
+    { ...pose({ wings: 'up', feelers: 'up', body: 'hangs' }), lift: 4, eyes: 'open', over: [['hat', 4, -8]], ms: 120 },
+    { ...pose({ wings: 'half', feelers: 'out', body: 'hangs' }), lift: 4, eyes: 'right', over: [['hatFar', 18, 0]], ms: 80 },
+    { ...pose({ wings: 'down', feelers: 'out', body: 'hangs' }), lift: 4, eyes: 'right', over: [['hatFarther', 22, 0]], ms: 80 },
+    { ...pose({ wings: 'half', feelers: 'half' }), lift: -4, eyes: 'closed', ms: 80 },
     { ...pose({ wings: 'rest', feelers: ['spread', 'out'] }), eyes: 'right', ms: 160 },
     { eyes: 'open', ms: 240 },
   ],

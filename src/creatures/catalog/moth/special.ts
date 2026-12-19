@@ -133,39 +133,49 @@ const props = {
   /** Rays to both sides and below, and those between them. */
   rays: ['GG......................GG', '..GG..................GG..', '', '', '', '', 'GGGG..................GGGG', '', '', '', '..GG..................GG..', 'GG......................GG'],
   raysMore: ['', '..GG..................GG..', '....GG..............GG....', '', '..GGG................GGG..', '', '', '', '..GGG................GGG..', '....GG..............GG....', '..GG..................GG..'],
-  /** From the side, flying to the right: the wings up, and down. */
+  /** Small, as it flies: its face, feelers to both sides and a ring on each wing. The wings up, and down. */
   flies: [
-    'WWWW............',
-    'WWWWWW.....O.O..',
-    '.WWWWWW....O.O.O',
-    '.WWWWWWW....OOO.',
-    '..YYWWWW..BBBB..',
-    '..YYWWW.BBBBBBB.',
-    '....WWBBBBB  BBB',
-    '..BBBBBBBBB  BBB',
-    '.BBB.BBBBBBBBBB.',
-    '..B.BBB.BBBBBB..',
-    '........BBBB....',
+    '.O.O................O.O.',
+    'OOOOOO............OOOOOO',
+    '..O.OO.BBBBBBBBBB.OO.O..',
+    '......BBBBBBBBBBBB......',
+    'WW.YY..B........B..YY.WW',
+    'WWY..Y.B.EE..EE.B.Y..YWW',
+    'WWY..Y.B.EE..EE.B.Y..YWW',
+    'WW.YY..B........B..YY.WW',
+    '.WWWWWBBBBBBBBBBBBWWWWW.',
+    '.WWWWWBBBBBBBBBBBBWWWWW.',
+    '...WWW.BBBBBBBBBB.WWW...',
+    '.......B.B.BB.B.B.......',
   ],
   flaps: [
-    '',
-    '...........O.O..',
-    '...........O.O.O',
-    '............OOO.',
-    '..........BBBB..',
-    '.......BBBBBBBB.',
-    '..BBBBBBBBB  BBB',
-    '.BBBBBBBBBB  BBB',
-    '..WWYYWWWWBBBBB.',
-    '.WWWYYWWWWBBBB..',
-    'WWWWWWWW........',
-    'WWWWW...........',
+    'O.O.O..............O.O.O',
+    '.OOOOO............OOOOO.',
+    '...O.O.BBBBBBBBBB.O.O...',
+    '......BBBBBBBBBBBB......',
+    '.......B........B.......',
+    '.....W.B.EE..EE.B.W.....',
+    '...WWW.B.EE..EE.B.WWW...',
+    '..WWWW.B........B.WWWW..',
+    'WW.YY.BBBBBBBBBBBB.YY.WW',
+    'WWY..YBBBBBBBBBBBBY..YWW',
+    'WWY..Y.BBBBBBBBBB.Y..YWW',
+    'WW.YY..B.B.BB.B.B..YY.WW',
   ],
-  /** Its face flat against the glass. */
+  /** Its cheek flat against the glass. */
   bumps: [
-    'WWWW........', 'WWWWWW..O.O.', '.WWWWWW..OOO', '..WWWWW...OO',
-    '...WWWWWBBBB', '....WWWBBBBB', '...BBBBBB BB', '..BBBBBBBB B',
-    '..BBBBBBB BB', '...BBBBBBBBB', '.....BBBBBBB', '........BBBB',
+    '.O.O........O.O.',
+    'OOOOOO......OOO.',
+    '..O.OO.BBBBBOOO.',
+    '......BBBBBBBBBB',
+    'WW.YY..B.......B',
+    'WWY..Y.B..EE..EE',
+    'WWY..Y.B..EE..EE',
+    'WW.YY..B.......B',
+    '.WWWWWBBBBBBBBBB',
+    '.WWWWWBBBBBBBBBB',
+    '...WWW.BBBBBBBBB',
+    '.......B.B.B.B..',
   ],
   clink: ['.F..F.', '..FF..', 'FFFFFF', '..FF..', '.F..F.'],
   stars: ['.F........', 'FFF.....F.', '.F.....FFF', '........F.'],
@@ -182,23 +192,23 @@ const lamp = (y: number, x = 8): Placed[] => [['cord', 13 + (x - 8) / 2, y - 24]
 
 /** Round the lamp, in front of it to the right and behind it to the left, closer with each turn. */
 const ORBIT = [
-  [-2, 12, 'front'], [6, 12, 'front'], [14, 12, 'front'],
-  [16, 4, 'back'], [8, 0, 'back'], [0, 0, 'back'],
-  [-2, 8, 'front'], [6, 12, 'front'], [14, 8, 'front'],
-  [12, 4, 'back'], [4, 0, 'back'],
+  [-4, 12, 'front'], [2, 12, 'front'], [8, 12, 'front'],
+  [10, 4, 'back'], [2, 0, 'back'], [-6, 0, 'back'],
+  [-6, 8, 'front'], [2, 12, 'front'], [10, 8, 'front'],
+  [8, 4, 'back'], [-4, 0, 'back'],
 ] as const
 const circling = (from: number, to?: number): SceneStep[] =>
   ORBIT.slice(from, to).map(([x, y, side], at): SceneStep => {
-    const moth: Placed = [at % 2 === 0 ? 'flies' : 'flaps', x, y, ...(side === 'back' ? (['flip'] as const) : [])] as Placed
+    const moth: Placed = [at % 2 === 0 ? 'flies' : 'flaps', x, y]
     return { isGone: true, behind: side === 'back' ? [moth, ...lamp(4)] : lamp(4), over: side === 'back' ? [] : [moth], ms: 80 }
   })
 
 /** From one side, then from the other; the lamp swings away from it. */
 const clinks: SceneStep[] = [
-  { isGone: true, behind: lamp(4, 10), over: [['bumps', -2, 4], ['clink', 8, 0]], ms: 100 },
-  { isGone: true, behind: lamp(4, 6), over: [['flies', -8, 8]], ms: 80 },
-  { isGone: true, behind: lamp(4, 6), over: [['bumps', 18, 4, 'flip'], ['clink', 14, 0]], ms: 100 },
-  { isGone: true, behind: lamp(4, 10), over: [['flaps', 20, 8, 'flip']], ms: 80 },
+  { isGone: true, behind: lamp(4, 14), over: [['bumps', -2, 4], ['clink', 12, 0]], ms: 100 },
+  { isGone: true, behind: lamp(4, 10), over: [['flaps', -4, 12]], ms: 80 },
+  { isGone: true, behind: lamp(4, 2), over: [['bumps', 14, 4, 'flip'], ['clink', 10, 0]], ms: 100 },
+  { isGone: true, behind: lamp(4, 6), over: [['flaps', 8, 12]], ms: 80 },
 ]
 
 /** On top of the bulb, with the wings round it. */
@@ -247,7 +257,7 @@ export const SPECIAL: Special = {
     { ...pose({ feelers: 'out', wings: 'half' }), eyes: 'open', lift: LOW, behind: [...lamp(0), ['raysMore', 1, 0]], ms: 200 },
     ...circling(0, 3),
     clinks[0]!,
-    { isGone: true, behind: lamp(-4, 10), over: [['flies', -2, 0]], ms: 80 },
+    { isGone: true, behind: lamp(-4, 10), over: [['flies', 2, 8]], ms: 80 },
     { ...pose({ feelers: 'half', wings: 'half' }), eyes: 'smiling', ms: 100 },
     { eyes: 'smiling', ms: 220 },
   ],

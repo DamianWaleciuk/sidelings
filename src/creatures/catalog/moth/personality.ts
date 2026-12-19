@@ -22,13 +22,13 @@ export const PERSONALITY: Personality = {
   ],
   pet: [
     "Gently, I'm mostly fluff and - is that nail varnish?",
-    "I'll remember this for as long as I... foil wrapper.",
+    "I'll remember this for as long as I... belt buckle.",
     'Scratch between the feelers. They point at the window. Hm.',
-    "Do stroke the wool. It's mine. The other wool was yours.",
+    'Do stroke the fur. Go with the grain, go with the... neon!',
   ],
   hungry: [
-    'A cardigan simmers on the... blue flame! /sidelings feed.',
-    'A button a day keeps the - brass one! /sidelings feed.',
+    'A casserole simmers on the... blue flame! /sidelings feed.',
+    'Is that a gold rim on the bowl? Empty bowl. /sidelings feed.',
     'Lunch was dull. Matt, even. No shine. /sidelings feed.',
   ],
   sleep: [
@@ -56,7 +56,7 @@ export const PERSONALITY: Personality = {
     "You're not the brightest, and believe me, I've checked.",
     'Your best side is the one with the window behind it.',
     'I had a cutting remark about your hair. Then: hairspray!',
-    'I ate one sleeve of that jumper. As a favour to us all.',
+    'Star quality, yes: far away, and mostly burnt ou- comet!',
     'Your ideas rarely light up. I sit here nights, waiting.',
     'Your code has one weak spot, and it is - glasses! Tilt them!',
     'Dark theme, dark circles. I have nothing to fly at here.',
