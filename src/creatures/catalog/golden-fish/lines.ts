@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'Hungry, I mishear. Enjoy world peas. /sidelings feed.',
     ],
     risen: ['"Rest in peace." Granted. Nobody wrote down how long.', 'You wished me back. Granted. That was your third wish.'],
+    special: [
+      '"I could use a shower." Granted. The cloud came with it.',
+      '"Go out with a bang." Granted. The crown came back first.',
+    ],
+    encore: [
+      'You wished for a bigger tank. Granted. Briefly, it was me.',
+      '"Just a sip." Granted. The size was left to me.',
+    ],
   },
   pl: {
     hello: ['Towarzystwo? Spełnione. Że ludzkie, nikt nie dopisał.', 'Masz trzy życzenia. „Zaraz, co?” było pierwsze.', '„Zacząć od zera”? Spełnione. Zostało zero plików.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Góra złota? Z głodu wyszła kura złota. /sidelings feed.',
     ],
     risen: ['„Spoczywaj w pokoju”. Spełnione. Pokój był za mały.', 'Mój powrót? Spełnione. To było trzecie życzenie.'],
+    special: [
+      '„Przydałby się prysznic”. Spełnione. Chmura w zestawie.',
+      '„Byle z hukiem”. Spełnione. Korona wróciła pierwsza.',
+    ],
+    encore: [
+      'Większe akwarium? Spełnione. Przez chwilę byłam nim ja.',
+      '„Tylko jeden łyczek”. Spełnione. Rozmiaru nikt nie podał.',
+    ],
   },
   de: {
     hello: ['Gesellschaft? Erfüllt. Mit beschränkter Haftung.', 'Du hast drei Wünsche. „Moment, was?“ war der erste.', '„Frischer Wind hier!“ Erfüllt. Deine Zettel sind in Ulm.'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Weltfrieden? Hungrig las ich Fritten. /sidelings feed.',
     ],
     risen: ['„Ruhe in Frieden.“ Erfüllt. Wie lange, stand nirgends.', 'Meine Rückkehr? Erfüllt. Das war dein dritter Wunsch.'],
+    special: [
+      '„Eine Dusche wäre nett.“ Erfüllt. Die Wolke gab es dazu.',
+      '„Bitte mit Knalleffekt.“ Erfüllt. Die Krone kam zuerst an.',
+    ],
+    encore: [
+      'Ein größeres Aquarium? Erfüllt. Kurz war ich selbst eins.',
+      '„Nur ein Schlückchen.“ Erfüllt. Zur Größe stand da nichts.',
+    ],
   },
   es: {
     hello: ['¿Compañía? Concedido. De seguros. Lee la letra pequeña.', 'Tienes tres deseos. «Espera, ¿qué?» ha sido el primero.', '«Empezar de cero». Concedido. Quedan cero archivos.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       '¿Paz mundial? Con hambre, entendí pan. /sidelings feed.',
     ],
     risen: ['«Descansa en paz». Concedido. Nadie puso hasta cuándo.', '¿Que volviera? Concedido. Era tu tercer deseo.'],
+    special: [
+      '«Una duchita, por favor». Concedido. Con nube incluida.',
+      '«Un final explosivo». Concedido. La corona volvió antes.',
+    ],
+    encore: [
+      '¿Un acuario mayor? Concedido. Por un rato, lo fui yo.',
+      '«Solo un sorbito». Concedido. Nadie indicó el tamaño.',
+    ],
   },
   fr: {
     hello: ["De la compagnie ? Exaucé. D'assurances. Signe ici.", 'Tu as trois vœux. « Attends, quoi ? » était le premier.', '« Faisons table rase. » Exaucé. Il te manque une table.'],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       "La fortune ? Affamé, j'ai lu « prune ». /sidelings feed.",
     ],
     risen: ["« Repose en paix. » Exaucé. La durée n'était pas précisée.", "Mon retour ? Exaucé. C'était ton troisième vœu."],
+    special: [
+      '« Une petite douche ? » Exaucé. Le nuage était compris.',
+      '« Un final explosif ! » Exaucé. La couronne a atterri avant.',
+    ],
+    encore: [
+      "Un aquarium plus grand ? Exaucé. Un instant, c'était moi.",
+      "« Juste une gorgée. » Exaucé. La taille n'était pas dite.",
+    ],
   },
   ja: {
     hello: ['「話し相手がほしい」、かなえました。魚ですが。', '願いは三つまでです。「え、なに？」で一つ目です。', '「心機一転したい」、かなえました。設定も全部消えました。'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       '空腹で「お金」が「おかゆ」に。/sidelings feed',
     ],
     risen: ['「安らかに眠れ」、かなえました。期間は空欄でした。', '「帰ってきて」、かなえました。これで三つ目です。'],
+    special: [
+      '「ひと浴びしたい」、かなえました。雲ごとお届けです。',
+      '「派手に締めて」、かなえました。冠だけ先に戻りました。',
+    ],
+    encore: [
+      '「大きな水槽を」、かなえました。しばらく私が水槽でした。',
+      '「ほんのひと口」、かなえました。水槽で、ひと口です。',
+    ],
   },
   pt: {
     hello: ['Companhia? Concedido. De seguros. Leia as letras miúdas.', 'Você tem três desejos. "Oi? Como assim?" foi o primeiro.', '"Quero começar do zero." Concedido. Zerei a pasta.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Paz mundial? Com fome, entendi pastel. /sidelings feed.',
     ],
     risen: ['"Descanse em paz." Concedido. Não escreveram até quando.', 'Minha volta? Concedido. Era o seu terceiro desejo.'],
+    special: [
+      '"Uma chuveirada ia bem." Concedido. A nuvem foi de brinde.',
+      '"Quero um final explosivo." Concedido. A coroa voltou antes.',
+    ],
+    encore: [
+      'Um aquário maior? Concedido. Por um instante, fui eu.',
+      '"Só um golinho." Concedido. Ninguém disse o tamanho.',
+    ],
   },
 }

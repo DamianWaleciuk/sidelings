@@ -91,7 +91,7 @@ const TAILS = {
   limp: { at: 8, rows: ['.FF', '.FFFF', '.FFFFFF', '..FFFFFFF', '...FF..FFF', '...FFF..FFF', '....FF...FF', '....FF...FF', '....SS...SS', '.....S....S'] },
 } satisfies Record<string, { at: number; rows: Grid }>
 
-const CROWN: Grid = ['C..CC..C', 'CC.CC.CC', 'CCCCCCCC', 'CCCCCCCC']
+export const CROWN: Grid = ['C..CC..C', 'CC.CC.CC', 'CCCCCCCC', 'CCCCCCCC']
 /** Knocked askew, to either side. */
 const ASKEW: Grid = ['.......C', '....C.CC', '...CC.CC', 'C..CCCCC', 'CCCCCC..', 'CCCC....', 'CC......']
 const CROWNS = {
@@ -114,7 +114,7 @@ const EYES = {
   dazed: ['E.E', '.E.', 'E.E'],
 } satisfies Record<string, Grid>
 
-type Parts = {
+export type Parts = {
   body?: keyof typeof BODIES
   fin?: keyof typeof FINS
   tail?: keyof typeof TAILS
@@ -124,7 +124,7 @@ type Parts = {
   bubble?: { rows: Grid; x: number; y: number }
 }
 
-function fish({ body = 'rests', fin = 'up', tail = 'wide', crown = 'on', eye, bubble }: Parts = {}): Grid {
+export function fish({ body = 'rests', fin = 'up', tail = 'wide', crown = 'on', eye, bubble }: Parts = {}): Grid {
   const parts = { body: BODIES[body], fin: FINS[fin], tail: TAILS[tail].rows, crown: CROWNS[crown].rows, eye: eye ? EYES[eye] : [''], bubble: bubble?.rows ?? [''] }
   return layProps(Array<string>(HEIGHT).fill(EMPTY.repeat(WIDTH)), parts, [
     ['body', 0, 0],
@@ -136,7 +136,7 @@ function fish({ body = 'rests', fin = 'up', tail = 'wide', crown = 'on', eye, bu
   ])
 }
 
-const rowsOf = (grid: Grid): HalfRows => Object.fromEntries(grid.entries())
+export const rowsOf = (grid: Grid): HalfRows => Object.fromEntries(grid.entries())
 /** Without the room before its lips, which not every pose may reach into. */
 const within = (grid: Grid): Grid => grid.map(row => row.slice(SIDE))
 
@@ -146,7 +146,7 @@ export const SLIPPED = once(() => rowsOf(within(fish({ fin: 'flat', tail: 'folde
 export const DROOP = once(() => rowsOf(within(fish({ fin: 'none', tail: 'limp' }))))
 export const BEATEN = once(() => rowsOf(within(fish({ fin: 'torn', tail: 'limp', crown: 'askew' }))))
 
-const BUBBLES = {
+export const BUBBLES = {
   tiny: ['.WW.', 'W..W', 'W..W', '.WW.'],
   /** Under the crown, which it carries. */
   under: ['..WWWW..', '.W....W.', '.W....W.', '..WWWW..'],

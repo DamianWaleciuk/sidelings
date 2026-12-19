@@ -1,5 +1,6 @@
 import { createCreature } from '../../model/recipe'
 import { ABOUT } from './about'
+import { ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -41,6 +42,7 @@ export default createCreature({
   },
   signature: SIGNATURE,
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 5, // in the spikes of the crown, so that the face keeps to its characters
   twitch: SLIPPED,
