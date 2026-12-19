@@ -19,7 +19,6 @@ const props = () => ({
   hole: ['WWUUUUUUUUUUUUUUUUUUUUWW', 'WWUUUUUUUUUUUUUUUUUUUUWW', 'WWWUUUUUUUUUUUUUUUUUUWWW', 'WWWWWWWWWWWWWWWWWWWWWWWW'],
   rod: ['HH..', 'S.H.', 'S.HH', 'S..H', 'S..HH', 'S...H', 'S...H', 'S...HH', 'S....H', 'S....H', 'S', 'S', 'S', 'S', 'S'],
   bent: ['..HHHH', '.HH..H', 'HH...H', 'H....H', 'S....H', 'S....H', 'S....H', 'S....H', 'S', 'S', 'S'],
-  snapped: ['HHH.....', 'S.HHH...', 'S...HHH.', 'S.....HH', 'S.......', 'S.......', 'S.......'],
   float: ['RR', 'RR'],
   drops: ['S....S......S.....S....S', '..S......S......S.......', '.......S......S......S..', 'S...........S...........'],
   bubbles: ['....WW..', '....WW..', '........', 'WW......', 'WW......'],
