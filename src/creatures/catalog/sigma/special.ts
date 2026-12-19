@@ -278,10 +278,11 @@ const GLINTS = {
   flare: FLARE,
   /** Its rays tremble. */
   flareMore: FLARE.map((row, y) => row.slice(y % 3)),
-  moustache: ['          ', ' OOO  OOO ', ' OOOOOOOO ', ' OO    OO '],
+  /** With a mouth under it, or it would be taken for one. */
+  moustache: ['          ', ' OOO  OOO ', ' OOOOOOOO ', ' OOOOOOOO ', ' OO    OO ', '.. MMMM ..', '.. MMMM ..', '..      ..', '...    ...'],
 } satisfies Special['props']
 type Act = Omit<Front, 'eyes'> & { glint?: keyof typeof GLINTS }
-const PLACES = { small: [0, 16], large: [-2, 16], flare: [0, 8], flareMore: [0, 8], moustache: [SIDE + 3, 16] } as const
+const PLACES = { small: [0, 16], large: [-2, 16], flare: [0, 8], flareMore: [0, 8], moustache: [SIDE + 3, 15] } as const
 const act = ({ glint, ...parts }: Act, eyes: Gaze, ms: number) => ({
   left: rowsOf(glint === undefined ? front(parts) : layProps(front(parts), GLINTS, [[glint, ...PLACES[glint]]])),
   eyes,
@@ -324,11 +325,20 @@ function mirror(side?: Side): Grid {
   const parts = { top: ['', 'G'.repeat(GLASS), 'G'.repeat(GLASS)], edge: ['', ...block('G', 2, HEIGHT - 1)], other: side ? keyed(solid(reversed(profile(side))), IN_GLASS) : [''] }
   return layProps(block(EMPTY, GLASS + 2, HEIGHT), parts, [['top', 0, 0], ['other', GLASS + SIDE - WIDTH, 0], ['edge', GLASS, 0]]).map(row => row.replaceAll(EMPTY, ' '))
 }
+/** A prop as wide as the frame, dot by dot. */
+const drawn = (rows: number, keyAt: (x: number, y: number) => string): Grid =>
+  Array.from({ length: rows }, (_, y) => Array.from({ length: WIDTH }, (__, x) => keyAt(x, y)).join(''))
 /** From the jaw up and through the bar, a character at a time. */
-const SLASH: Grid = Array.from({ length: HEIGHT }, (_, y) => Array.from({ length: WIDTH }, (__, x) => (Math.floor(y / 4) === 5 - Math.floor((x / WIDTH) * 6) ? (y % 4 === 0 || y % 4 === 3 ? ' ' : 'W') : EMPTY)).join(''))
-const BAR: Grid = ['DD..DD..DD..DD..DD..DD..DD..', 'DD..DD..DD..DD..DD..DD..DD..', 'DDDDDDDDDDDDDDDDDDDDDDDDDDDD', ' '.repeat(WIDTH)].map(row => row.replaceAll(EMPTY, ' '))
-/** Not where the lips are from the side. */
-const BEAM: Grid = Array.from({ length: HEIGHT - 4 }, (_, y) => Array.from({ length: WIDTH }, (__, x) => (Math.abs(x - 13.5) < 4 + y * 0.6 && (x + y * 2) % 4 === 0 && ![1, 12].includes(Math.floor(x / 2)) ? 'Y' : EMPTY)).join(''))
+const SLASH = drawn(HEIGHT, (x, y) => {
+  const isOnIt = Math.floor(y / 4) === 5 - Math.floor((x / WIDTH) * 6)
+  const isEdge = y % 4 === 0 || y % 4 === 3
+  return isOnIt ? (isEdge ? ' ' : 'W') : EMPTY
+})
+const BAR: Grid = [...block('DD  ', WIDTH / 4, 2), ...block('D', WIDTH), ...block(' ', WIDTH)]
+const BEAM = drawn(HEIGHT - 4, (x, y) => {
+  const isInCone = Math.abs(x - 13.5) < 4 + y * 0.6
+  return isInCone && (x + y * 2) % 4 === 0 ? 'Y' : EMPTY
+})
 
 const DUCKED: Front = { hair: 'limp', jaw: 'slack', eyes: 'left', isWorried: true, brows: [5, 5] }
 const LIGHTS_OUT = { O: 'K', H: 'K', M: 'K' }
@@ -361,6 +371,8 @@ const props = {
   squints: stare(['......', ...block('E', 6, 2), '......']),
   lamp: ['..DDDDDD', '.DDDDDDDD', 'DDDDDDDDDD', '.        '],
   beam: BEAM,
+  /** Keeps the beam off the lips. */
+  shade: block(' ', 7, 4),
   bar: BAR,
   barUnder: [...BAR].reverse(),
   barLeft: BAR.map(row => row.slice(0, 14)),
@@ -375,9 +387,19 @@ const props = {
   /** The eyebrow in the glass, out of the glass. */
   pokes: ['RRRRRRRRRR', 'RRRRRRRRRR', '          ', '          '],
   crack: ['', '', '', '', '', '', '', '', '....WW......', '.....WW.....', '......WW....', '.....WW.....'],
-  cracks: ['', '', '', '', 'WW..........', '.WW.......WW', '...WW....WW.', '....WW..WW..', '....WWWWW...', '.....WWW....', 'WWWWWWWWWWWW', '.....WWW....', '....WW.WW...', '...WW...WW..', '..WW.....WW.', '.WW.......WW', 'WW..........'],
-  shards: ['WWW.........', 'WWW.....WW..', 'WW.....WWWW.', 'W.......WWWW', '............', '....WW......', '...WWWW.....', '..WWWWWW....', '............', 'WWW.......WW', '.WWW....WWWW', '..WW......WW'],
-  shardsMore: ['...WW.......', '..WWWW......', '....WW......', '............', 'WW........WW', 'WWWW....WWWW', '.WW......WW.', '............', '....WWW.....', '.....WW.....', '.....W......'],
+  cracks: [
+    '', '', '', '', 'WW..........', '.WW.......WW',
+    '...WW....WW.', '....WW..WW..', '....WWWWW...', '.....WWW....', 'WWWWWWWWWWWW', '.....WWW....',
+    '....WW.WW...', '...WW...WW..', '..WW.....WW.', '.WW.......WW', 'WW..........',
+  ],
+  shards: [
+    'WWW.........', 'WWW.....WW..', 'WW.....WWWW.', 'W.......WWWW', '............', '....WW......',
+    '...WWWW.....', '..WWWWWW....', '............', 'WWW.......WW', '.WWW....WWWW', '..WW......WW',
+  ],
+  shardsMore: [
+    '...WW.......', '..WWWW......', '....WW......', '............', 'WW........WW', 'WWWW....WWWW',
+    '.WW......WW.', '............', '....WWW.....', '.....WW.....', '.....W......',
+  ],
   dark: keyed(solid(front(DUCKED)), LIGHTS_OUT),
   darkLooks: keyed(solid(front({ ...DUCKED, eyes: 'right' })), LIGHTS_OUT),
   darkBlinks: keyed(solid(front({ ...DUCKED, eyes: 'closed' })), LIGHTS_OUT),
@@ -403,14 +425,14 @@ export const SPECIAL: Special = {
     onStage(120, at('flinches')),
     onStage(120, at('faces')),
     // Left, right, and once round, as it all looks good.
-    onStage(80, at('turns')),
-    onStage(200, at('juts'), at('small', 0, 16)),
+    onStage(80, at('shade', 2, 16), at('turns')),
+    onStage(200, at('shade', 2, 16), at('juts'), at('small', 0, 16)),
     onStage(80, at('faces')),
-    onStage(80, at('turns', 0, 0, 'flip')),
-    onStage(160, at('juts', 0, 0, 'flip'), at('small', 24, 16)),
+    onStage(80, at('shade', 19, 16), at('turns', 0, 0, 'flip')),
+    onStage(160, at('shade', 19, 16), at('juts', 0, 0, 'flip'), at('small', 24, 16)),
     onStage(100, at('behind')),
-    onStage(80, at('wind')),
-    onStage(80, at('gust')),
+    onStage(80, at('shade', 2, 16), at('wind')),
+    onStage(80, at('shade', 2, 16), at('gust')),
     shown(80, at('wind'), at('bar', 0, -2), at('barUnder', 0, 22)),
     onFilm(80, at('gust')),
     onFilm(120, at('stares', 0, 4)),
@@ -419,7 +441,7 @@ export const SPECIAL: Special = {
     onFilm(80, at('gust'), at('slash')),
     shown(80, at('wind'), at('barLeft', -4, 4), at('barRight', 18, 0), at('barUnder', 0, 22)),
     shown(80, at('windy'), at('barLeft', -6, 12), at('barRight', 18, 4)),
-    shown(120, at('bonked', 0, 2), at('barRight', 18, 12), at('barLeft', -6, 20)),
+    shown(120, at('bonked'), at('barRight', 18, 12), at('barLeft', -6, 20)),
     // Somebody is there.
     shown(80, at('turns', 4), at('glass', -8)),
     shown(80, at('gapes', 8), at('glass', -4)),

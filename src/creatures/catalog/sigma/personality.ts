@@ -57,7 +57,7 @@ export const PERSONALITY: Personality = {
     "You type with your whole face. Sigma's is for photographs.",
     'Your code has no good side. Sigma has three. It miscounted.',
     'That jumper wins every argument. Sigma had to sit down.',
-    'Your chair does all the sitting. Sigma poses on a footstool.',
+    'You lean like a tower. Sigma stands tall. On a book.',
     'Your plan lacks a hero. Sigma is free. All week, in fact.',
     'Sigma would look at your desk, but the kettle is shinier.',
   ],
@@ -78,7 +78,7 @@ export const PERSONALITY: Personality = {
     testsFailed: ['They said no. Sigma knows that word. From a casting.', 'Red. The second-best thing on Sigma. After the jaw.'],
     errorStreak: ['{count} in a row. The eyebrow cannot go any higher.', '{count}. Sigma has looked away from itself. It is serious.'],
     sameFile: ['{file} again? It must be the jaw.', '{file}, {count} times. Sigma feels seen. Less.'],
-    longTurn: ['{minutes} minutes. Sigma has grown a beard. It is a scarf.', '{minutes} minutes in profile. The other half is asleep.'],
+    longTurn: ['{minutes} minutes. The best side has changed. Twice.', '{minutes} minutes in profile. The other half is asleep.'],
     lateNight: ['Night at last: every window shows Sigma. Go to bed.', 'It is late. Sigma is not scared. It is checking on you.'],
   },
 }
