@@ -26,6 +26,14 @@ export const LINES: Lines = {
       'Feed the fox, or the fox feeds itself. /sidelings feed.',
     ],
     risen: ['You cannot seal me forever. Nobody can. Ask the Sage.', 'Out of the cage again. It still smells of wet sewer.'],
+    special: [
+      'That was a small one. A big one costs you a mountain, brat.',
+      "I swallowed it for your sake. No. For the carpet's.",
+    ],
+    encore: [
+      'Eight obeyed. The ninth had to be shown some teeth.',
+      'Candles? For you? Hah. It was dark, brat. That is all.',
+    ],
   },
   pl: {
     hello: ['Hmpf. Dzieciak wrócił. Bez ciebie w klatce było ciszej.', 'Nie gap się. Tysiąc lat i nikt nigdy nie zapukał.', 'A, to ty. Liczyłem na Mędrca. Trudno, niech będzie.'],
@@ -52,6 +60,14 @@ export const LINES: Lines = {
       'Nakarm lisa, albo lis nakarmi się sam. /sidelings feed.',
     ],
     risen: ['Nie da się mnie zapieczętować na zawsze. Spytaj Mędrca.', 'Znowu poza klatką. Dalej czuć tam mokry kanał.'],
+    special: [
+      'To była ta mała. Duża kosztuje pasmo górskie, dzieciaku.',
+      'Połknąłem ją, żeby nic ci nie było. Znaczy, dywanowi.',
+    ],
+    encore: [
+      'Osiem posłuchało. Dziewiątemu musiałem pokazać zęby.',
+      'Świeczki? Dla ciebie? Phi. Ciemno było, dzieciaku. I tyle.',
+    ],
   },
   de: {
     hello: ['Pah. Der Grünschnabel ist zurück. Ohne dich war es stiller.', 'Glotz nicht. Tausend Jahre, und nie klopft einer an.', 'Ach, du. Ich hatte auf den Weisen gehofft. Na gut.'],
@@ -78,6 +94,14 @@ export const LINES: Lines = {
       'Füttere den Fuchs, oder er bedient sich. /sidelings feed.',
     ],
     risen: ['Für immer versiegelt mich keiner. Frag den Weisen.', 'Raus aus dem Käfig. Da riecht es immer noch nach Kanal.'],
+    special: [
+      'Das war die kleine. Die große kostet dich ein Gebirge.',
+      'Geschluckt, damit dir nichts passiert. Also, dem Teppich.',
+    ],
+    encore: [
+      'Acht gehorchten. Dem neunten musste ich die Zähne zeigen.',
+      'Kerzen? Für dich? Pah. Es war dunkel, Grünschnabel.',
+    ],
   },
   es: {
     hello: ['Hmph. Ya volviste. La jaula estaba más tranquila sin ti.', 'No me mires así. Mil años y nadie llama a la puerta.', 'Ah, eres tú. Esperaba al Sabio. En fin, me conformo.'],
@@ -104,6 +128,14 @@ export const LINES: Lines = {
       'Alimenta al zorro, o el zorro se sirve. /sidelings feed.',
     ],
     risen: ['Nadie me sella para siempre. Pregúntale al Sabio.', 'Fuera de la jaula. Ahí dentro aún huele a alcantarilla.'],
+    special: [
+      'Esa era la pequeña. La grande te cuesta una cordillera.',
+      'Me la tragué por tu bien. Digo, por el de la alfombra.',
+    ],
+    encore: [
+      'Ocho obedecieron. La novena tuvo que verme los dientes.',
+      '¿Velas? ¿Por ti? Bah. Estaba oscuro. Nada más.',
+    ],
   },
   fr: {
     hello: ['Pff. Te revoilà. La cage était plus calme sans toi.', 'Ne me fixe pas. Mille ans, et personne ne frappe jamais.', "Ah, toi. J'espérais le Sage. Bon, je fais avec."],
@@ -130,6 +162,14 @@ export const LINES: Lines = {
       'Nourris le renard, ou il se sert. /sidelings feed.',
     ],
     risen: ['Personne ne me scelle pour toujours. Demande au Sage.', "Sorti de la cage. Ça sent encore l'égout là-dedans."],
+    special: [
+      "C'était la petite. La grande te coûterait les Alpes.",
+      "Je l'ai avalée pour te protéger. Enfin, pour le tapis.",
+    ],
+    encore: [
+      "Huit ont obéi. Pour la neuvième, j'ai sorti les crocs.",
+      "Des bougies ? Pour toi ? Pff. Il faisait noir, c'est tout.",
+    ],
   },
   ja: {
     hello: ['フン、ガキが戻ったか。お前がいない檻は静かだった。', 'じろじろ見るな。千年、誰も戸を叩かなかった。', 'お前か。仙人かと思ったが、まあいい。'],
@@ -156,6 +196,14 @@ export const LINES: Lines = {
       '狐に食わせろ。さもなくば勝手に食う。/sidelings feed.',
     ],
     risen: ['ワシを永遠に封じられる者などおらん。', '檻から出たぞ。中はまだ下水の匂いがする。'],
+    special: [
+      '今のは小さい方だ。大きいのは山が消えるぞ、ガキ。',
+      '呑み込んだのは、お前のためだ。いや、絨毯のためだ。',
+    ],
+    encore: [
+      '八本は従った。九本目には牙を見せてやった。',
+      'ロウソク？お前のため？フン、暗かっただけだ。',
+    ],
   },
   pt: {
     hello: ['Hmpf. Voltou. A jaula era mais quieta sem você.', 'Não me encara. Mil anos e ninguém bate na porta.', 'Ah, é você. Esperava o Sábio. Tudo bem, serve.'],
@@ -182,5 +230,13 @@ export const LINES: Lines = {
       'Alimenta a raposa, ou ela se serve. /sidelings feed.',
     ],
     risen: ['Ninguém me sela para sempre. Pergunta ao Sábio.', 'Fora da jaula. Lá dentro ainda cheira a esgoto.'],
+    special: [
+      'Essa foi a pequena. A grande te custa uma serra inteira.',
+      'Engoli pra te proteger. Quer dizer, pra proteger o tapete.',
+    ],
+    encore: [
+      'Oito obedeceram. Pra nona, tive que mostrar os dentes.',
+      'Velas? Pra você? Hmpf. Estava escuro, só isso.',
+    ],
   },
 }

@@ -1,5 +1,6 @@
 import { createCreature } from '../../model/recipe'
 import { ABOUT } from './about'
+import { ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -55,6 +56,7 @@ export default createCreature({
     { eyes: 'boredLeft', ms: 500 },
   ],
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 21,
   twitch: EAR_FLICK,
