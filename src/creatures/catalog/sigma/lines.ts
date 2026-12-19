@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'That was no mirror. It was a spoon. /sidelings feed.',
     ],
     risen: ['Sigma is back. The afterlife had poor lighting.', 'It was very dark. I called M... Sigma called nobody.'],
+    special: [
+      'The one in the mirror had a higher eyebrow. Had.',
+      'The lamp failed. Sigma went on shining. It was sweat.',
+    ],
+    encore: [
+      'First Sigma lifted the barbell. Then it was mutual.',
+      'Sigma did not fall. The ground came up to say hello.',
+    ],
   },
   pl: {
     hello: ['Sigma wchodzi. Cisza. Ktoś akurat wyłączył radio.', 'Dzień dobry, Sigmo. Dziękuję, Sigmo. Miło, że ktoś pyta.', 'Lektor: „Wraca o świcie”. Po zapomnianą czapkę.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Taka szczęka, i nic do gryzienia. /sidelings feed.',
     ],
     risen: ['Sigma wraca. W zaświatach jest fatalne światło.', 'Ciemno tam. Mam... Sigma nikogo nie wołała.'],
+    special: [
+      'Ktoś w lustrze miał wyższą brew. Już nie ma. Lustra też.',
+      'Światło zgasło. Sigma lśniła dalej. To był pot.',
+    ],
+    encore: [
+      'Najpierw Sigma podniosła sztangę. Potem było na odwrót.',
+      'Sigma nie spadła. To ziemia podeszła się przywitać.',
+    ],
   },
   de: {
     hello: ['Sigma betritt den Raum. Es ist die Besenkammer.', 'Guten Morgen, Sigma. Gleichfalls, Sigma. Man versteht sich.', 'Stimme aus dem Off: „Er kam allein.“ Es war Sonntag.'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'So ein Kinn, und nichts zu kauen. /sidelings feed.',
     ],
     risen: ['Sigma ist zurück. Drüben war das Licht unvorteilhaft.', 'Es war dunkel. Ich hab... Sigma hat nur laut gesungen.'],
+    special: [
+      'Im Spiegel war eine höhere Braue. Jetzt sind da Scherben.',
+      'Das Licht ging aus. Sigma glänzte weiter. Es war Schweiß.',
+    ],
+    encore: [
+      'Erst hob Sigma die Hantel. Dann hob die Hantel Sigma.',
+      'Sigma ist nicht gestürzt. Der Boden kam ihm entgegen.',
+    ],
   },
   es: {
     hello: ['Sigma entra en silencio. La puerta, no tanto.', 'Buenos días, Sigma. Igualmente, Sigma. Qué educado.', 'Voz en off: «Llegó solo». Su madre espera en el coche.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       'Cena para uno. Falta la cena. /sidelings feed.',
     ],
     risen: ['Sigma ha vuelto. Allí la luz no le hacía justicia.', 'Estaba oscuro. Llamé a mi m... Sigma no llamó a nadie.'],
+    special: [
+      'El del espejo tenía la ceja más alta. Tenía. Y había espejo.',
+      'Se fue la luz. Sigma siguió brillando. Era sudor.',
+    ],
+    encore: [
+      'Primero Sigma levantó la barra. Luego fue al revés.',
+      'Sigma no se cayó. El suelo subió a saludar.',
+    ],
   },
   fr: {
     hello: ['Sigma entre. Personne ne se retourne. Par respect.', 'Bonjour, Sigma. Vous de même, Sigma. Quelle classe.', "Voix off : « Il vint seul. » Il s'était trompé de jour."],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       "Cette mâchoire s'ennuie. Une baguette. /sidelings feed.",
     ],
     risen: ["Sigma est de retour. Là-bas, l'éclairage était cruel.", "Il faisait noir. J'ai eu p... Sigma a été patient."],
+    special: [
+      'Celui du miroir avait le sourcil plus haut. Avait.',
+      'La lampe a lâché. Sigma brillait encore. De sueur.',
+    ],
+    encore: [
+      'Sigma a soulevé la barre. Puis la barre a soulevé Sigma.',
+      'Sigma, tomber ? Non. Le sol est monté lui dire bonjour.',
+    ],
   },
   ja: {
     hello: ['シグマ、登場。拍手はない。日曜だった。', 'おはよう、シグマ。やあ、シグマ。鏡は礼儀正しい。', '語り「彼は一人で来た」。遠足は昨日だった。'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       'このあごに、かむ物がない。 /sidelings feed',
     ],
     risen: ['シグマ、帰還。あの世は照明が悪い。', '暗かった。ぼく、泣...いや、シグマは目を洗っただけだ。'],
+    special: [
+      '鏡の中の眉のほうが高かった。その鏡は、もうない。',
+      '照明が消えた。それでもシグマは輝いた。汗である。',
+    ],
+    encore: [
+      'シグマがバーベルを持ち上げた。途中から逆になった。',
+      'シグマは落ちていない。地面があいさつに来ただけだ。',
+    ],
   },
   pt: {
     hello: ['Sigma chega. Silêncio total na sala. É feriado.', 'Bom dia, Sigma. Igualmente, Sigma. Que voz, hein?', 'Narrador: "Ele veio só." A carona não quis esperar.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Um queixo desses, sem serviço. /sidelings feed.',
     ],
     risen: ['Sigma voltou. A iluminação do além não ajudava.', 'Tava escuro. Eu gritei m... Sigma pediu silêncio.'],
+    special: [
+      'O do espelho tinha a sobrancelha mais alta. Tinha.',
+      'A lâmpada apagou. Sigma continuou brilhando. Era suor.',
+    ],
+    encore: [
+      'Primeiro Sigma ergueu a barra. Depois foi o contrário.',
+      'Sigma não caiu. O chão é que subiu pra dar um oi.',
+    ],
   },
 }
