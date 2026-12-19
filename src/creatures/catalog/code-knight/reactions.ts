@@ -5,7 +5,7 @@ import { pose } from './special'
 
 const props = {
   /** Its sword down to where it goes into the stone, with a feather of the plume tied to it. */
-  sword: mirrored(['..........GG', '.........GGG', '..........GG', '..........GG', '.....GGGGGGG', '.....GGGGGGG', '..........GG', '..........GG', '..........SS', '..........SS', '..........SS', '..........SS', '..........SS']),
+sword: mirrored(['..........GG', '..........GG', '......GGGGGG', '......GGGGGG', ...Array<string>(9).fill('..........SS')]),
   feather: ['PP....', 'PPPP..', '.PPPP.', '..PPP.', '...PPP', '....PP'],
   /** The half of the stone on the left; the other one is this turned round. */
   stone: ['.....DDDDD..', '...DDDDDDD..', '..DDDDDDDDD.', '..DDDDDD.DDD', '.DDDDDDDDDDD', '.DDDD.DDDDDD', 'DDDDDDDDDDDD', 'DDDDDDDDDDDD'],
@@ -24,16 +24,16 @@ export const REACTIONS: Reactions = {
     way: 'fan',
   },
   hurt: {
-    // The dome is dented,
+    // The dome is dented and the guard bent,
     left: {
-      0: '............', 1: '..........PP', 2: '.....PP.PPPP', 3: '......PPPPPP',
-      4: '..OO....PPPP', 5: '.OOOO...PPPP', 6: '..OOOOOOOPPP', 7: '...OO.......',
+      0: '............', 1: '......PPPPPP', 2: '....PPPPPPPP', 3: '....PP..PPPP',
+      4: '..........PP', 5: '..OO....OOPP', 6: '..OOO..OOOPP',
+      12: '...OOO..OOOO', 13: '...OO.O.OOO.', 14: '...OO.OOOO..', 15: '....OOOOO...',
     },
-    // and here the plume is broken, the visor hangs by one hinge and the shoulder is bare.
+    // and here the plume is broken and the visor hangs by one hinge.
     right: {
-      0: '............', 1: '......PPPPPP', 2: '..PPPPPPPPPP', 3: 'PPPPPP..PPPP', 4: 'PPPP.OOOPPPP', 5: 'PP..OOOOPPPP', 6: 'PP.OOOOOOPPP', 7: 'PP.OO.......',
-      8: 'P..OO.......', 9: 'P..OO.......',
-      12: '......SSSSSS', 13: '...SSSS.....', 14: '.SSS.S.S....', 15: '.SS.S.SS....', 16: '..OOOOO.....', 17: '............', 18: '.OO...OOGGGG', 19: 'OOOO...OOGGG',
+      0: '............', 1: '....PPPPPPPP', 2: '..PPPP..PPPP', 3: 'PPPP.....PPP', 4: 'PP....OOOOPP', 5: 'PPP.OOOOOOPP', 6: 'PP.OOOOOOOPP', 7: 'PP.OO.....PP', 8: 'P..OO.....OO',
+      12: '.SSSSS.O..OO', 13: 'SS.SSS.O.OO.', 14: 'SSSSSS.O.O..', 15: 'SS.SSS.O....', 16: 'SSSSSS......', 17: 'SS.SS.GGGGOO', 18: '.SSSS..GGGOO', 19: '..SS....GGOO',
     },
     mouth: 'flat',
   },
@@ -44,7 +44,7 @@ export const REACTIONS: Reactions = {
     { isGone: true, over: [['grave', 2, 0]], ms: 80 },
     { isGone: true, over: [['grave', -2, 0]], ms: 80 },
     // Who has left a sword here?
-    { ...pose({ plume: 'tall' }), lift: -8, eyes: 'none', over: stuck(), ms: 80 },
+    { ...pose({ plume: 'tall', arms: 'out' }), lift: -8, eyes: 'none', over: stuck(), ms: 80 },
     { ...pose({ arms: 'up' }), lift: -4, eyes: 'left', over: stuck(), ms: 160 },
     // Heave, and once more. The stone comes along.
     { ...pose({ plume: 'tall', arms: 'up' }), eyes: 'closed', over: stuck(0, 4), ms: 120 },
@@ -56,7 +56,7 @@ export const REACTIONS: Reactions = {
     { ...pose({ plume: 'rest' }), eyes: 'open', over: [['stone', 0, -4], ['stone', 12, -4, 'flip']], ms: 80 },
     { ...pose({ helmet: 'shut', plume: 'fallen', arms: 'out' }), lift: -4, eyes: 'open', over: [['stone', -8, 4], ['stone', 20, 4, 'flip'], ['crumbs', 0, 0]], ms: 120 },
     { ...pose({ helmet: 'shut', plume: 'jolted', arms: 'out' }), eyes: 'open', over: [['stone', -10, 16], ['stone', 22, 16, 'flip'], ['crumbs', 0, 8]], ms: 240 },
-    { ...pose({ helmet: 'flung', plume: 'tall', arms: 'hip' }), eyes: 'open', over: [['crumbs', 0, 20]], ms: 120 },
+    { ...pose({ helmet: 'flung', plume: 'hanging', arms: 'hip' }), eyes: 'open', over: [['crumbs', 0, 20]], ms: 120 },
     { ms: 240 },
   ],
 }
