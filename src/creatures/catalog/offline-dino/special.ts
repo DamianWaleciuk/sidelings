@@ -162,7 +162,7 @@ const EYES = {
 } satisfies Record<string, Grid>
 
 type Parts = { head?: keyof typeof HEADS; body?: keyof typeof BODIES; tail?: keyof typeof TAILS; arm?: keyof typeof ARMS; eye?: keyof typeof EYES; nod?: number }
-function dino({ head = 'level', body = 'stands', tail = 'up', arm = 'rests', eye = 'none', nod = 0 }: Parts = {}): Grid {
+export function dino({ head = 'level', body = 'stands', tail = 'up', arm = 'rests', eye = 'none', nod = 0 }: Parts = {}): Grid {
   const parts = { head: solid(HEADS[head]), body: solid(BODIES[body]), tail: TAILS[tail], arm: solid(ARMS[arm]), eye: EYES[eye] }
   return layProps(Array<string>(HEIGHT).fill(EMPTY.repeat(WIDTH)), parts, [
     ['body', SIDE, 12],
@@ -355,7 +355,7 @@ export const POSES = once(() => ({
   holds: dino({ head: 'puffed', eye: 'left', arm: 'out', body: 'tiptoe' }),
 } satisfies Special['props']))
 
-const props = once(() => ({
+export const props = once(() => ({
   ...GROUNDS,
   ...CACTI,
   ...POSES(),
@@ -368,7 +368,7 @@ type Name = keyof ReturnType<typeof props>
 /** Counted over the whole frame, with the room on both its sides. */
 export const at = (name: Name, x = 0, y = 4): Placed => [name, x - SIDE, y]
 const shown = (ms: number, ...over: Placed[]) => ({ isGone: true, over, ms }) satisfies SceneStep
-const FLOORS = ['ground0', 'ground1', 'ground2', 'ground3'] as const
+export const FLOORS = ['ground0', 'ground1', 'ground2', 'ground3'] as const
 /** On ground that has run on since the step before. */
 const onFloor = ({ over, ms }: ReturnType<typeof shown>, beat: number): SceneStep => shown(ms, at(FLOORS[beat % FLOORS.length]!, 0, 20), ...over)
 

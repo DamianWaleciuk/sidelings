@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'My tummy growls in Morse. It says soup. /sidelings feed.',
     ],
     risen: ['"Reconnected", it said. It only meant me.', 'Up there they have a cloud each. I did not get the password.'],
+    special: [
+      'The ground ran off. I kept up. For a while I was winning.',
+      'Full signal. Right behind me. I turned round. A cactus.',
+    ],
+    encore: [
+      'A meteor. Oh. It was the wifi. It did not stop.',
+      'All the bars at once. All that reached me was a stone.',
+    ],
   },
   pl: {
     hello: ['Jedna kreska. Nie. To rysa na ekranie.', 'Ktoś przyszedł. Osobiście. Inaczej nic tu nie dociera.', 'Wczoraj wysłałem ci „cześć”. Dalej się wysyła.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'W brzuchu dzwoni. Nikt nie odbiera. /sidelings feed.',
     ],
     risen: ['„Połączono ponownie”. Z siecią? Nie. Tylko mnie.', 'Tam w górze latają satelity. Żaden się nie ukłonił.'],
+    special: [
+      'Ziemia ruszyła. Ja też. Przez chwilę wygrywałem.',
+      'Pełny zasięg. Tuż za mną. Obejrzałem się. Kaktus.',
+    ],
+    encore: [
+      'Meteoryt. A nie. To było wi-fi. Przeleciało obok.',
+      'Wszystkie kreski naraz. Dotarł do mnie tylko kamień.',
+    ],
   },
   de: {
     hello: ['Ein Balken. Ach nein. Ein Kratzer im Display.', 'Besuch. Persönlich. Anders kommt hier nichts an.', 'Ich wollte vorher anrufen. Mein Telefon ist ein Stein.'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Mein Bauch funkt SOS. Auf Kurzwelle. /sidelings feed.',
     ],
     risen: ['„Verbindung wiederhergestellt.“ Damit war nur ich gemeint.', 'Da oben fliegen Satelliten vorbei. Keiner hat gegrüßt.'],
+    special: [
+      'Der Boden lief los. Ich auch. Kurz lag ich vorn.',
+      'Voller Empfang. Direkt hinter mir. Umgedreht. Ein Kaktus.',
+    ],
+    encore: [
+      'Ein Meteorit. Ach nein. Das WLAN. Es hielt nicht an.',
+      'Alle Balken auf einmal. Angekommen ist nur ein Stein.',
+    ],
   },
   es: {
     hello: ['Una rayita. Ah, no. Es una grieta en la pantalla.', 'Una visita. En persona. Aquí no llega otra cosa.', 'Ayer te mandé un hola. Sigue con el relojito.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       'Mi tripa hace ping. Nadie hace pong. /sidelings feed.',
     ],
     risen: ['«Conexión recuperada.» Qué ilusión. Era solo yo.', 'Allá arriba pasan satélites. Ninguno saludó.'],
+    special: [
+      'El suelo echó a correr. Yo también. Iba ganando. Un rato.',
+      'Cobertura total. Justo detrás de mí. Me giré. Un cactus.',
+    ],
+    encore: [
+      'Un meteorito. Ah, no. Era el wifi. Pasó de largo.',
+      'Todas las rayitas a la vez. Solo me llegó una piedra.',
+    ],
   },
   fr: {
     hello: ["Une barre. Ah non. C'est l'écran qui est fêlé.", "De la visite. En vrai. Rien d'autre n'arrive jusqu'ici.", "Je t'ai envoyé un bonjour hier. Il est toujours en route."],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       'Mon ventre sonne. Ça ne décroche pas. /sidelings feed.',
     ],
     risen: ["« Connexion rétablie. » Ah. C'était juste moi.", "Là-haut, des satellites passent. Aucun n'a dit bonjour."],
+    special: [
+      "Le sol s'est mis à courir. Moi aussi. J'ai mené. Un peu.",
+      'Plein signal. Juste derrière moi. Je me tourne. Un cactus.',
+    ],
+    encore: [
+      "Une météorite. Ah non. Le wifi. Il ne s'est pas arrêté.",
+      "Toutes les barres d'un coup. Je n'ai reçu qu'un caillou.",
+    ],
   },
   ja: {
     hello: ['電波が一本。ちがった。画面のひびだった。', '来てくれた。じかに。ほかは何も届かない。', '「もしもし」と言ってみた。来たのは、かめ。'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       'おなかが鳴った。着信じゃなかった。/sidelings feed',
     ],
     risen: ['「再接続しました」。ネットじゃなくて、ぼくが。', '空の上で衛星を見た。あいさつは、なかった。'],
+    special: [
+      '地面が走り出した。ぼくも走った。少しだけ、勝ってた。',
+      '電波、満タン。すぐ後ろに。ふり向いた。サボテンだった。',
+    ],
+    encore: [
+      '隕石だ。ちがった。Wi-Fiだった。止まらなかった。',
+      '電波が全部立った。届いたのは、石がひとつ。',
+    ],
   },
   pt: {
     hello: ['Uma barrinha. Ah, não. É a tela trincada.', 'Uma visita. Ao vivo. Aqui nada mais chega.', 'Ontem te mandei um oi. Até agora, só o reloginho.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Minha barriga chamou. Deu ocupado. /sidelings feed.',
     ],
     risen: ['"Conexão restabelecida." Que bom. Era só eu.', 'Lá em cima passam satélites. Nenhum deu oi.'],
+    special: [
+      'O chão saiu correndo. Eu também. Por um instante, ganhei.',
+      'Sinal cheio. Bem atrás de mim. Virei. Um cacto.',
+    ],
+    encore: [
+      'Um meteoro. Ah, não. Era o wi-fi. Passou direto.',
+      'Todas as barrinhas de uma vez. Só chegou uma pedra.',
+    ],
   },
 }
