@@ -26,6 +26,14 @@ export const LINES: Lines = {
       'Make yourself dinner. Now step back. /sidelings feed.',
     ],
     risen: ['Put those flowers down. I stole them myself.', 'Hand back the shovel. Fine, your shovel. Hand it back.'],
+    special: [
+      'Count your knives. One short? Count again. Slower.',
+      'Put your hands up. Good. Now butter my bread.',
+    ],
+    encore: [
+      "Go back to sleep. Nobody rang. Don't look under my wing.",
+      'Throw the other boot as well. I need the pair.',
+    ],
   },
   pl: {
     hello: ['Mam twoją lewą skarpetkę. Prawą zostaw na wycieraczce.', 'Powiedz „cześć”, ale bez „ć”. „Ć” mam ja.', 'Nie wstawaj. Sama sobie otworzyłam. Deszczowi też.'],
@@ -52,6 +60,14 @@ export const LINES: Lines = {
       'Zrób sobie kolację. I odejdź od stołu. /sidelings feed.',
     ],
     risen: ['Odłóż te kwiatki. Są kradzione. Przeze mnie.', 'Oddaj łopatę. No dobra, twoją łopatę. Ale oddaj.'],
+    special: [
+      'Policz noże. Brakuje jednego? Licz jeszcze raz. Wolniej.',
+      'Ręce do góry. Dobrze. A teraz posmaruj mi bułkę.',
+    ],
+    encore: [
+      'Wracaj spać. Nikt nie dzwonił. Pod skrzydło nie zaglądaj.',
+      'Rzuć też drugi but. Jeden jest mi na nic.',
+    ],
   },
   de: {
     hello: ['Ich habe deine linke Socke. Bring die rechte. Komm allein.', 'Sag „Guten Morgen“. Ohne G. Das G habe ich.', 'Bleib sitzen. Ich bin schon drin. Der Regen jetzt auch.'],
@@ -78,6 +94,14 @@ export const LINES: Lines = {
       'Koch dir was. Und jetzt weg vom Tisch. /sidelings feed.',
     ],
     risen: ['Leg die Blumen wieder hin. Die hab ich selbst geklaut.', 'Gib die Schaufel zurück. Na gut, deine Schaufel. Trotzdem.'],
+    special: [
+      'Zähl deine Messer. Eins fehlt? Zähl noch mal. Langsamer.',
+      'Hände hoch. Gut so. Und jetzt schmier mir ein Brot.',
+    ],
+    encore: [
+      'Schlaf weiter. Es hat nicht geläutet. Finger vom Flügel.',
+      'Wirf den zweiten Stiefel auch. Ich brauche das Paar.',
+    ],
   },
   es: {
     hello: ['Tengo tu calcetín izquierdo. Trae el derecho. Sin testigos.', 'Di «hola» sin hache. ¿Ves? Ni se nota. Me la quedo.', 'No te levantes. Ya he abierto yo. A la lluvia también.'],
@@ -104,6 +128,14 @@ export const LINES: Lines = {
       'Hazte la cena. Ahora aléjate de ella. /sidelings feed.',
     ],
     risen: ['Deja ahí esas flores. Las robé yo. Para mí.', 'Devuelve la pala. Vale, es tu pala. Devuélvela igual.'],
+    special: [
+      'Cuenta los cuchillos. ¿Falta uno? Cuenta otra vez. Lento.',
+      'Manos arriba. Muy bien. Ahora úntame el pan.',
+    ],
+    encore: [
+      'Vuelve a dormir. Nadie ha llamado. No mires bajo el ala.',
+      'Tira también la otra bota. Necesito el par.',
+    ],
   },
   fr: {
     hello: ["J'ai ta chaussette gauche. Apporte la droite. Sans témoin.", 'Dis « bonjour ». Sans le B. Le B, il est chez moi.', "Ne te lève pas. J'ai ouvert moi-même. À la pluie aussi."],
@@ -130,6 +162,14 @@ export const LINES: Lines = {
       'Fais-toi à dîner. Maintenant, recule. /sidelings feed.',
     ],
     risen: ['Repose ces fleurs. Je les ai volées moi-même.', 'Rends la pelle. Bon, ta pelle. Rends-la quand même.'],
+    special: [
+      'Compte tes couteaux. Il en manque un ? Recompte. Doucement.',
+      'Haut les mains. Bien. Maintenant, beurre-moi une tartine.',
+    ],
+    encore: [
+      "Rendors-toi. Personne n'a sonné. Laisse mon aile tranquille.",
+      "Lance aussi l'autre botte. Il me faut la paire.",
+    ],
   },
   ja: {
     hello: ['左の靴下は預かった。右も持ってこい。一人で来い。', '「おはよう」と言え。「お」は抜きだ。もう頂いた。', '立つな。勝手に入った。雨も入れてやった。'],
@@ -156,6 +196,14 @@ export const LINES: Lines = {
       '夕飯を作れ。作ったら離れろ。/sidelings feed',
     ],
     risen: ['花を戻せ。それは自分で盗んできた花だ。', 'スコップを返せ。お前のだが、返せ。'],
+    special: [
+      '包丁を数えろ。一本足りないか。数え直せ。ゆっくりだ。',
+      '手を上げろ。よし。次はパンにバターを塗れ。',
+    ],
+    encore: [
+      '寝直せ。鐘など鳴っていない。羽の下は見るな。',
+      'ブーツをもう片方も投げろ。片方では使えん。',
+    ],
   },
   pt: {
     hello: ['Peguei sua meia esquerda. Traz a direita. Sem testemunha.', 'Fala "bom dia". Sem o B. O B agora é meu.', 'Nem levanta. Eu mesma abri a porta. Pra chuva também.'],
@@ -182,5 +230,13 @@ export const LINES: Lines = {
       'Faz sua janta. Agora se afasta dela. /sidelings feed.',
     ],
     risen: ['Larga essas flores. Quem roubou fui eu.', 'Devolve a pá. Tá, a pá é sua. Devolve assim mesmo.'],
+    special: [
+      'Conta as facas. Falta uma? Conta de novo. Mais devagar.',
+      'Mãos ao alto. Isso. Agora passa manteiga no meu pão.',
+    ],
+    encore: [
+      'Volta a dormir. Ninguém tocou nada. Não olha debaixo da asa.',
+      'Joga a outra bota também. Uma só não me serve.',
+    ],
   },
 }
