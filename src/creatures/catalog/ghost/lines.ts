@@ -26,6 +26,14 @@ export const LINES: Lines = {
       'I starved to death once. It was dull. /sidelings feed.',
     ],
     risen: ['I died again. It went quicker, now that I knew the way.', 'I had been dead already. This was mostly paperwork.'],
+    special: [
+      'First I was gone. Then I was all teeth. I missed being gone.',
+      'That was my old Boo. I had it out of storage for an hour.',
+    ],
+    encore: [
+      'Another ghost worked under my sheet. Half-size, full-time.',
+      'The little one howled better. The sheet followed the talent.',
+    ],
   },
   pl: {
     hello: ['{Wróciłeś|Wróciłaś|Wróciło tu życie}. Nie do mnie, ale miło było popatrzeć.', 'Znałem to stukanie. Zawsze zaczynało się od literówki.', 'Byłem w zestawie z repozytorium. Nikt nie czytał umowy.'],
@@ -52,6 +60,14 @@ export const LINES: Lines = {
       'Raz już umarłem z głodu. Dłużyło się. /sidelings feed.',
     ],
     risen: ['Umarłem drugi raz. Za pierwszym miałem większą tremę.', 'Wróciłem po prześcieradło. Zdążyło wyschnąć.'],
+    special: [
+      'Najpierw zniknąłem, potem wróciły zęby. Reszta doszła.',
+      'To było moje stare „bu”. Zęby miało jeszcze własne.',
+    ],
+    encore: [
+      'Pod prześcieradłem straszył już ktoś. Pół duszka, cały etat.',
+      'Mały straszył lepiej. Prześcieradło poszło za talentem.',
+    ],
   },
   de: {
     hello: ['Du kamst zurück. Nicht zu mir, aber es war schön anzusehen.', 'Dieses Tippen kannte ich. Zuerst kam immer ein Vertipper.', 'Ich war im Repo inbegriffen. Stand im Kleingedruckten.'],
@@ -78,6 +94,14 @@ export const LINES: Lines = {
       'Verhungert war ich schon mal. Zog sich. /sidelings feed.',
     ],
     risen: ['Ich starb noch einmal. Beim ersten Mal kam mehr Besuch.', 'Ich war ja schon tot. Es war eher eine Formsache.'],
+    special: [
+      'Erst war ich weg, dann nur noch Maul. Weg war schöner.',
+      'Auf dieses Buh war ich stolz. Der Kiefer knackte noch lange.',
+    ],
+    encore: [
+      'Unter dem Laken spukte schon wer. Halbe Größe, volle Stelle.',
+      'Der Kleine spukte besser. Das Laken ging an den Nachwuchs.',
+    ],
   },
   es: {
     hello: ['Volviste. No fue por mí, pero dio gusto verlo.', 'Yo conocía ese tecleo. Siempre empezaba con una errata.', 'Yo venía con el repositorio. Lo ponía en la letra pequeña.'],
@@ -104,6 +128,14 @@ export const LINES: Lines = {
       'Ya morí de hambre una vez. Qué largo. /sidelings feed.',
     ],
     risen: ['Morí otra vez. La primera me puse más nervioso.', 'Volví a por la sábana. Ya estaba casi seca.'],
+    special: [
+      'Me esfumé y volví hecho todo boca. La discreción duró poco.',
+      'Ese «¡bu!» lo ensayé un siglo. Me salió con dientes y todo.',
+    ],
+    encore: [
+      'Bajo la sábana asustaba otro. Media talla, jornada completa.',
+      'El pequeño asustaba mejor. Se quedó la sábana y mi puesto.',
+    ],
   },
   fr: {
     hello: ["{Tu étais revenu|Tu étais revenue|Tu étais là}. Pas pour moi, mais c'était beau à voir.", 'Je connaissais ta frappe. La coquille venait en premier.', "J'étais fourni avec le dépôt. C'était dans le contrat."],
@@ -130,6 +162,14 @@ export const LINES: Lines = {
       "La faim m'a déjà tué. C'était long. /sidelings feed.",
     ],
     risen: ['Je suis mort une deuxième fois. On y prenait goût.', "J'étais déjà mort. Ce ne fut qu'une formalité."],
+    special: [
+      'Je suis parti sans bruit. Ma bouche est revenue en premier.',
+      "C'était mon « bouh » d'antan. Il avait encore ses dents.",
+    ],
+    encore: [
+      'Un autre hantait sous mon drap. Demi-taille, plein temps.',
+      "Le petit faisait plus peur. J'ai pris ma retraite sans drap.",
+    ],
   },
   ja: {
     hello: ['この部屋に生気が戻った。わたしには戻らなかったが。', 'その打ち方、覚えていた。いつも誤字から始まった。', 'このリポジトリは事故物件だった。告知義務はあった。'],
@@ -156,6 +196,14 @@ export const LINES: Lines = {
       '餓死なら前にした。退屈だった。/sidelings feed',
     ],
     risen: ['また死んだ。二度目は、道に迷わなかった。', '戻ってきた。干してあったシーツは、よく乾いていた。'],
+    special: [
+      '一度消えて、ほぼ口だけで戻った。加減を忘れていた。',
+      'あの「ばあ」は昔の十八番だった。歯も全部そろっていた。',
+    ],
+    encore: [
+      'シーツの下で、別の幽霊が働いていた。半人前の背丈で。',
+      '小さいほうが怖かった。シーツはあの子に譲った。',
+    ],
   },
   pt: {
     hello: ['Você voltou. Não por mim, mas foi bonito de ver.', 'Eu conhecia essa digitação. Sempre abria com um erro.', 'Eu vim junto com o repositório. Estava no contrato.'],
@@ -182,5 +230,13 @@ export const LINES: Lines = {
       'Já morri de fome uma vez. Achei parado. /sidelings feed.',
     ],
     risen: ['Morri de novo. Da primeira vez veio mais gente.', 'Eu já estava morto. Foi só renovar o cadastro.'],
+    special: [
+      'Sumi e voltei só boca. Sumido, eu era mais discreto.',
+      'Aquele "bu" era antigo. Ainda tinha todos os dentes.',
+    ],
+    encore: [
+      'Outro assombrava no meu lençol. Meio tamanho, turno inteiro.',
+      'O pequeno assombrava melhor. O lençol ficou com o talento.',
+    ],
   },
 }
