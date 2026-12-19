@@ -543,6 +543,17 @@ test('a scene may not name a prop that is not there', () => {
   expect(() => createCreature({ ...PLAIN, reactions: { ...PLAIN_REACTIONS, risen: steps } }).animations).toThrow()
 })
 
+test('a creature without a second scene plays its first in place of it', () => {
+  const { animations } = createCreature(PLAIN)
+  expect(animations.encore).toBe(animations.special)
+})
+
+test('the colours and props of a second scene are checked as those of the first', () => {
+  const encore = (more: object) => () => createCreature({ ...PLAIN, encore: { props: {}, steps: [{ ms: 100 }], ...more } }).animations
+  expect(encore({ palette: { S: '#111111' } })).toThrow(/second scene/) // S is of the special scene
+  expect(encore({ steps: [{ over: [['none', 0, 0]], ms: 100 }] })).toThrow(/no prop/)
+})
+
 /** A plain creature that tells how many times it was drawn. */
 function createWatched() {
   let drawn = 0

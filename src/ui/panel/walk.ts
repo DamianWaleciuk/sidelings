@@ -45,8 +45,6 @@ export function createWalk(creature: Creature, track: number): Animation {
     for (const way of ['left', 'right'] as const) {
       const start = way === 'left' ? home : home - strides * STRIDE
       steps.push(...restAt(start))
-      // At the far end, once in a trip, comes its special scene.
-      if (way === 'right') steps.push(...creature.animations.special.map(step => ({ ...step, x: start })))
       for (let done = 0; done < strides; done += 1) {
         const x = start + done * STRIDE * (way === 'left' ? -1 : 1)
         if (done > 0 && random() < stopChance) steps.push(...restAt(x))

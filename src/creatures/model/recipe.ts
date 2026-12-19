@@ -78,6 +78,8 @@ export type Recipe = {
   signature: Late<readonly [OwnPose, OwnPose, ...OwnPose[]]>
   /** Its one big scene, such as breathing fire, which it plays now and then. */
   special: Special
+  /** Its second big scene, in the same form: the two take turns. Where it has none, the first is played in its place. */
+  encore?: Special
   /** What it does when clicked: its burst of joy, its beaten pose, its grave and how it rises. */
   reactions: Reactions
   /** The row left out to breathe out, and repeated to stretch, best in the belly. */
@@ -89,7 +91,7 @@ export type Recipe = {
 }
 
 /** A recipe with all its parts made. */
-type Drawing = Ready<Omit<Recipe, 'special' | 'reactions'>> & { special: Ready<Special>; reactions: Ready<Reactions> }
+type Drawing = Ready<Omit<Recipe, 'special' | 'encore' | 'reactions'>> & { special: Ready<Special>; encore?: Ready<Special>; reactions: Ready<Reactions> }
 
 const FACE: Palette = { E: 'text', T: '#5cc8ff', M: '#f08fa9', B: '#6f8fdc', ...PAIN }
 /** Dots the pet rises when it hops: one whole character row, so colours stay in their cells. */
@@ -101,10 +103,6 @@ const BLANKET_ROWS = CELL_HEIGHT * 2
 /** How many orders of its idle acts a creature has, and how many acts each is long: all of them, twice. */
 const IDLES = 5
 const IDLE_LENGTH = 8
-/** After how many of these acts its special scene comes. */
-const SPECIAL_AFTER = 5
-/** How many rounds of work come before the special scene. */
-const WORK_ROUNDS = 10
 
 type Dot = readonly [x: number, y: number]
 
@@ -135,11 +133,11 @@ const innerOf = ({ half, faceWidth }: Recipe) => (half[0]?.length ?? 0) * (faceW
 /** How large every frame is: the creature with room on both sides, and the rows for the hop. */
 const sizeOf = (recipe: Recipe) => ({ width: innerOf(recipe) + 2 * SIDE_ROOM, height: recipe.half.length + HOP })
 
-const coloursOf = ({ palette, special, reactions }: Recipe): CreaturePalette => ({ ...FACE, ...palette, ...special.palette, ...reactions.palette })
+const coloursOf = ({ palette, special, encore, reactions }: Recipe): CreaturePalette => ({ ...FACE, ...palette, ...special.palette, ...encore?.palette, ...reactions.palette })
 
 /** Refuses what no drawing shows at once: a colour that is taken, a prop that is not there, a burst that is no confetti, or a grave that does not fit. */
 function refuseMistakes(recipe: Drawing): void {
-  const { id, half, palette, special, reactions } = recipe
+  const { id, half, palette, special, encore, reactions } = recipe
   const refuseTaken = (added: Palette = {}, what: string, used: Palette) => {
     const taken = Object.keys(added).find(key => key in FACE || key in used)
     if (taken !== undefined) throw new Error(`${id}: the colour ${taken} of its ${what} is taken`)
@@ -148,13 +146,15 @@ function refuseMistakes(recipe: Drawing): void {
   const pain = Object.keys(PAIN).find(key => key in palette)
   if (pain !== undefined) throw new Error(`${id}: the colour ${pain} is for pain`)
   refuseTaken(special.palette, 'special scene', palette)
-  refuseTaken(reactions.palette, 'reactions', { ...palette, ...special.palette })
+  refuseTaken(encore?.palette, 'second scene', { ...palette, ...special.palette })
+  refuseTaken(reactions.palette, 'reactions', { ...palette, ...special.palette, ...encore?.palette })
 
   const refuseMissing = (steps: Steps, names: readonly string[]) => {
     const missing = steps.flatMap(({ behind = [], lit = [], over = [] }) => [...behind, ...lit, ...over]).find(([name]) => !names.includes(name))
     if (missing !== undefined) throw new Error(`${id}: there is no prop "${missing[0]}"`)
   }
   refuseMissing(special.steps, Object.keys(special.props))
+  if (encore !== undefined) refuseMissing(encore.steps, Object.keys(encore.props))
   refuseMissing(reactions.risen, ['grave', ...Object.keys(reactions.props ?? {})])
 
   const { palette: confetti, bits } = reactions.burst
@@ -167,7 +167,7 @@ function refuseMistakes(recipe: Drawing): void {
   const { grave } = reactions
   // A pose of its own or of a scene may reach into the room at the sides, but no further.
   const reach = (half[0]?.length ?? 0) + SIDE_ROOM
-  const ownRows = [...recipe.signature, ...special.steps, ...reactions.risen].flatMap(({ left = {}, right = {} }) => [...Object.values(left), ...Object.values(right)])
+  const ownRows = [...recipe.signature, ...special.steps, ...(encore?.steps ?? []), ...reactions.risen].flatMap(({ left = {}, right = {} }) => [...Object.values(left), ...Object.values(right)])
   if (ownRows.some(row => row.length > reach)) throw new Error(`${id}: a row of its own act or a scene is longer than ${reach} dots`)
   // Without the rows for the hop, it would have no room to drop from.
   if (grave.length > height - HOP || grave.some(row => row.length > width)) throw new Error(`${id}: its grave is larger than ${width} x ${height - HOP} dots`)
@@ -264,9 +264,9 @@ function createPoser(recipe: Recipe) {
 
 /** Builds every frame and animation of a creature. */
 function drawFrames(late: Recipe): Frames {
-  const recipe: Drawing = { ...ready(late), special: ready(late.special), reactions: ready(late.reactions) }
+  const recipe: Drawing = { ...ready(late), special: ready(late.special), encore: late.encore && ready(late.encore), reactions: ready(late.reactions) }
   refuseMistakes(recipe)
-  const { half, eye: { x, y }, gait, step, nature, signature, special, reactions, squashRow, sad, twitch } = recipe
+  const { half, eye: { x, y }, gait, step, nature, signature, special, encore, reactions, squashRow, sad, twitch } = recipe
   const { isFromSide, inner, height, blank, widen, mouths, compose, sitting, look, place, sit } = createPoser(recipe)
 
   const twitching = compose(edit(half, twitch), half)
@@ -353,10 +353,12 @@ function drawFrames(late: Recipe): Frames {
     return { grid: layProps(shone, props, shifted(over)), ms }
   }) as [Step, ...Step[]]
   const scene = play(special.steps, special.props)
+  // The very same animation where there is no second scene: that tells which creatures have one.
+  const second = encore === undefined ? scene : play(encore.steps, encore.props)
 
   const idles = Array.from({ length: IDLES }, (_, seed): Animation => {
     const next = createIdler({ acts, nature }, seed)
-    return Array.from({ length: IDLE_LENGTH }, (_, done) => [...(done === SPECIAL_AFTER ? scene : []), ...next()]).flat() as [Step, ...Step[]]
+    return Array.from({ length: IDLE_LENGTH }, () => next()).flat() as [Step, ...Step[]]
   })
 
   const strideTo = (gaze: 'left' | 'right'): Animation => {
@@ -410,6 +412,7 @@ function drawFrames(late: Recipe): Frames {
   const dazed = look(compose(edit(half, hurt.left), edit(half, hurt.right)), 'crossed')
   const animations: Record<Mood, Animation> = {
     special: scene,
+    encore: second,
     idle: idles[0] ?? acts.breathe,
     // Nobody is looking, or nothing happens: -_-
     bored: [
@@ -439,7 +442,7 @@ function drawFrames(late: Recipe): Frames {
       { grid: place(squash(smile)), ms: 260 },
       { grid: place(smile), ms: 300 },
     ],
-    work: [...Array.from({ length: WORK_ROUNDS }, () => working).flat(), ...scene] as [Step, ...Step[]],
+    work: working as [Step, ...Step[]],
     // It squats, shoots up, hangs in the air and lands softly.
     happy: [
       { grid: place(smile), ms: 200 },

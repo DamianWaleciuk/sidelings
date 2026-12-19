@@ -6,7 +6,7 @@ import wolfit from '../src/creatures/catalog/wolfit'
 import { paint } from '../src/creatures/model/paint'
 import { lay, layProps, light, mirrored } from '../src/creatures/model/scene'
 import { createWalk } from '../src/ui/panel/walk'
-import type { Animation } from '../src/creatures/model/creature'
+import type { Animation, Grid } from '../src/creatures/model/creature'
 import type { Mood } from '../types'
 import { test } from './kit'
 
@@ -17,6 +17,7 @@ const CELL = {
   props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} },
 } as const
 
+const same = (one: Animation, grid: Grid) => one.some(step => step.grid === grid)
 const lengthOf = (animation: Animation) => animation.reduce((sum, { ms }) => sum + ms, 0)
 const frame = (mood: Mood) => paint(rabbit.animations[mood][0].grid, rabbit.palette).flatMap(runs => runs.map(run => run.text)).join('')
 
@@ -55,16 +56,14 @@ for (const [id, { animations, idles, acts }] of Object.entries(CREATURES)) {
     const sitting = acts.breathe[0].grid.join('')
     const changed = special.map(({ grid }) => [...grid.join('')].filter((key, at) => key !== sitting[at]).length / sitting.length)
     expect(Math.max(...changed)).toBeGreaterThan(0.25)
-    // It comes once in a round of idling and of work.
-    for (const round of [...idles, work]) expect(round.filter(step => step.grid === special[0].grid).length).toBe(1)
+    // A scene is played by the clock and is in no loop.
+    for (const round of [...idles, work]) expect(same(round, special[0].grid)).toBe(false)
   })
 }
 
-test('in VS Code the scene comes once in a trip, where the pet has stopped', () => {
-  const [first] = rabbit.animations.special
-  const places = createWalk(rabbit, 144).filter(({ grid }) => grid === first.grid).map(({ x }) => x)
-  expect(places.length).toBe(2)
-  expect(new Set(places).size).toBe(1)
+test('the stroll in VS Code has no scene in it', () => {
+  const frames = new Set(createWalk(rabbit, 144).map(({ grid }) => grid))
+  expect(rabbit.animations.special.filter(({ grid }) => frames.has(grid))).toEqual([])
 })
 
 test('the command plays the scene once, to its end', async ($, on) => {

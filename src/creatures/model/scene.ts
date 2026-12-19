@@ -78,3 +78,7 @@ export function layProps(under: Grid, props: Props, placed: readonly Placed[] = 
     return lay(grid, flip ? prop.map(row => [...row.padEnd(width, EMPTY)].reverse().join('')) : prop, x, y)
   }, under)
 }
+
+/** The big scenes of a creature, in the order they take turns. */
+export const SCENES = ['special', 'encore'] as const
+export type Scene = (typeof SCENES)[number]

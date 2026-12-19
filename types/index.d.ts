@@ -1,5 +1,5 @@
-/** `bored` comes before `sleep`, a nap, when nothing happens; `grumpy` is about work it dislikes; `eat` is being fed; `special` is its one big scene; `bedtime`, `lightsOut` and `bed` follow when the person puts the pet to bed; `petted`, `hurt`, `grave` and `risen` are what clicks bring. */
-export type Mood = 'idle' | 'bored' | 'grumpy' | 'work' | 'eat' | 'happy' | 'special' | 'sad' | 'sleep' | 'bedtime' | 'lightsOut' | 'bed' | 'petted' | 'hurt' | 'grave' | 'risen'
+/** `bored` comes before `sleep`, a nap, when nothing happens; `grumpy` is about work it dislikes; `eat` is being fed; `special` is its first big scene and `encore` its second; `bedtime`, `lightsOut` and `bed` follow when the person puts the pet to bed; `petted`, `hurt`, `grave` and `risen` are what clicks bring. */
+export type Mood = 'idle' | 'bored' | 'grumpy' | 'work' | 'eat' | 'happy' | 'special' | 'encore' | 'sad' | 'sleep' | 'bedtime' | 'lightsOut' | 'bed' | 'petted' | 'hurt' | 'grave' | 'risen'
 
 /** What the pet is doing. `id` grows with every change, so a repeated mood restarts its animation. `hasBurst` is joy with the burst of the creature over its head. */
 export type Act = { mood: Mood; id: number; hasBurst?: boolean }
