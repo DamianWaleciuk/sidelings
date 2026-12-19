@@ -31,18 +31,20 @@ const props = () => ({
   rays: mirrored(['Y......Y....', '.Y.....Y...Y', '..Y.....Y..Y', '...Y....Y..Y', '............', 'YY..........', '..YY........', '............']),
   crown: ['I......II......I', 'II....IIII....II', 'III..IIIIII..III', 'IIIIIIIIIIIIIIII', 'RRRRRRRRRRRRRRRR', 'RRRRRRRRRRRRRRRR', 'RRRRRRRRRRRRRRRR', 'IIIIIIIIIIIIIIII'],
   fork: ['I..I', 'I..I', 'I..I', 'IIII', '.II.', '.II.', '.II.', '.II.'],
-  sauce: ['RR', 'RR'],
-  trickle: ['RR', 'RR', 'RR', 'RR', 'RR', 'RR', 'RR', 'RR'],
+  speared: ['.C..C.', '..CC..', '.CCCC.', '.RRRR.', 'RRRRRR', 'RRRRRR', 'RRRRRR', '.RRRR.'],
+  tomato: ['..C..C..', '...CC...', '..CCCC..', '.RRRRRR.', 'RRRRRRRR', 'RRRRRRRR', 'RRRRRRRR', '.RRRRRR.'],
 } satisfies Special['props'])
 
 const BIN: Placed = ['bin', -2, 16]
 const HEAPS: Placed[] = [['heap', -2, 20], ['heap', 22, 20, 'flip']]
+/** What fell out of the crown, on the fork. */
+const ORB: Placed[] = [['fork', -2, 8], ['speared', -2, 0]]
 /** Head first in the bin, only its tail and its feet are out. */
 const dives = (flip: 'flip' | undefined, trash: readonly Placed[]): SceneStep => ({ isGone: true, over: [['rump', 4, 0, flip], BIN, ...trash], ms: 100 })
 /** Nobody to be seen, and the bin shakes. */
 const shakes = (x: number, over: readonly Placed[], ms: number): SceneStep => ({ isGone: true, over: [...over, ['bin', x - 2, 16], ...HEAPS], ms })
 
-/** Dives into a bin and tries on what it finds. With a tin can it goes back in, and comes out a king. There were tomatoes in it. */
+/** Dives into a bin and tries on what it finds. With a tin can it goes back in, and comes out a king. There was still a tomato in it. */
 export const ENCORE: Special = {
   palette: { C: '#4fa77a', I: '#d3dbe8', R: '#ff5a4d' },
   props,
@@ -77,11 +79,11 @@ export const ENCORE: Special = {
     { left: PAW_OUT, right: EARS_FLAT, eyes: 'smiling', over: [['fork', -2, 0], ['crown', 4, 0], BIN, ...HEAPS], ms: 280 },
     { left: PAW_OUT, right: EARS_FLAT, eyes: 'closed', over: [['fork', -2, 0], ['crown', 4, 0], BIN, ...HEAPS], ms: 160 },
     // It was not quite empty.
-    { left: PAW_OUT, right: EARS_FLAT, over: [['fork', -2, 0], ['crown', 4, 0], ['sauce', 12, 8], BIN, ...HEAPS], ms: 160 },
-    { left: PAW_OUT, right: EARS_FLAT, eyes: 'right', over: [['crown', 4, 0], ['trickle', 14, 8], BIN, ...HEAPS], ms: 200 },
-    { ...both(EARS_FLAT), eyes: 'closed', over: [['crown', 4, 0], ['sauce', 14, 12], BIN, ...HEAPS], ms: 120 },
-    { ...both(EARS_FLAT), eyes: 'smiling', over: [['crown', 4, 0], BIN, ...HEAPS], ms: 200 },
-    { ...both(EARS_FLAT), eyes: 'none', over: [['crown', 4, 8], BIN, ...HEAPS], ms: 200 },
+    { left: PAW_OUT, right: EARS_FLAT, over: [['fork', -2, 0], ['crown', 4, -4], ['tomato', 8, 4], BIN, ...HEAPS], ms: 200 },
+    { ...both(EARS_FLAT), eyes: 'closed', over: [['crown', 4, -4], ['tomato', 8, 8], BIN, ...HEAPS], ms: 120 },
+    { left: PAW_OUT, right: EARS_OUT, eyes: 'left', over: [['crown', 6, 0], ...ORB, BIN, ...HEAPS], ms: 200 },
+    { left: PAW_OUT, right: EARS_FLAT, eyes: 'smiling', over: [['crown', 6, 0], ...ORB, BIN, ...HEAPS], ms: 240 },
+    { left: PAW_OUT, right: EARS_FLAT, eyes: 'none', over: [['crown', 4, 8], ...ORB, BIN, ...HEAPS], ms: 200 },
     { eyes: 'smiling', over: [['crown', 4, 16]], ms: 160 },
     { ms: 120 },
   ],
