@@ -21,13 +21,13 @@ export const PERSONALITY: Personality = {
     'It points at one bracket. I point at the rest.',
   ],
   pet: [
-    'Mm. Same again, but designed from the ground up.',
+    'Careful, that leg is a draft. I have seven more drafts.',
     "You've worn a groove in me. I'll put in a new crab.",
-    "Scratch there. That bit's version one, it goes on Monday.",
+    "Scratch there. I'd like that itch again, from the beginning.",
     "I'd purr, but my purr is in parts on the bench.",
   ],
   hungry: [
-    'I took lunch apart to build it better. /sidelings feed.',
+    "I've begun a new word for 'hungry'. /sidelings feed.",
     'Those crumbs were version one. Version two? /sidelings feed.',
     "I'd cook from scratch. Is there scratch? /sidelings feed.",
   ],
@@ -55,7 +55,7 @@ export const PERSONALITY: Personality = {
   roast: [
     "Your desk has history. I'd start again at the Bronze Age.",
     "That haircut works. I'd keep the head and redo the top.",
-    'You type with two fingers. Shall I rewrite the other eight?',
+    "Your typing has a rhythm. I'm writing it again, as a waltz.",
     'Your plan fits on a napkin. I have ordered a new napkin.',
     'Your handwriting runs on no known platform. I could port it.',
     'Nice jumper. I have unravelled it. The next one has types.',
@@ -63,10 +63,10 @@ export const PERSONALITY: Personality = {
   ],
   topics: {
     tests: ["Keep the tests! They're all I need to redo the rest.", 'Tests first. Then the thing. Then the thing, in Rust.'],
-    bug: ["One bug? I'd build a new house, to be on the safe side.", "I have a small fix. It's called 'main, part two'."],
+    bug: ["Six legs? I'd start that bug over with four, for speed.", "I have a small fix. It's called 'main, part two'."],
     login: ['Two boxes and a button. Give me three months, from zero.', "Forgot the password? Forget the door, I'll redo the wall."],
     database: ["I'd replace one table. And what it stands on. The floor.", 'So many rows. I could copy them all out by claw, in neat.'],
-    design: ["Lovely blue. I've mixed it again from nothing. Same blue.", "One pixel to the left? I'll need to begin with the screen."],
+    design: ["Lovely blue. I've mixed it again from nothing. Same blue.", "The logo is nearly there. I've gone back to cave paintings."],
     refactor: ["'Refactor', yes. That's what I call it too, when asked.", 'We only redo the inside. And then, to match, the outside.'],
     release: ['Out it goes! It can hold the fort until the rewrite.', 'Live! Version two is 4% written and has a nicer name.'],
     docs: ["Good docs. They say what it does, so I can do it over.", "The manual stays. It's the machine I'm starting again."],

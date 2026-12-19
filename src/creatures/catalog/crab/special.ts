@@ -32,7 +32,6 @@ const MOUTHS = {
 
 /** The left ones, with the tips up; the arm is added down to the shell. `at` is the row they begin in. */
 const CLAWS = {
-  none: { at: 10, rows: [] },
   open: { at: 0, rows: ['....CC....', '...CCC..CC', '..CCC...CC', '..CCC...CC', '..OOO..OOO', '..OOOOOOOO', '...OOOOOO.', '....OOOO..'] },
   wide: { at: 0, rows: ['..CC....CC', 'CCCC....CC', 'CCC.....CC', 'CCC....CCC', 'OOO...OOO.', 'OOOO.OOOO.', '.OOOOOOOO.', '...OOOOO..'] },
   shut: { at: 0, rows: ['....CCC...', '...CCCCC..', '..CCCCCC..', '..CCCCCC..', '..OOOOOO..', '..OOOOOO..', '...OOOOO..', '....OOOO..'] },
@@ -46,6 +45,9 @@ const CLAWS = {
   overShut: { at: 0, rows: ['....OOOOCCCC', '...OOOOOCCCCCC', '...OOOOOCCCCCC', '....OOOOCCCC', '....OO', '....OO'] },
   // One of its two fingers is gone.
   stump: { at: 0, rows: ['....CC....', '...CCC....', '..CCC.....', '..CCC.....', '..OOO.....', '..OOOOOO..', '...OOOOOO.', '....OOOO..'] },
+  // The same on its way down, and kept low beside the shell, where nobody looks.
+  halfStump: { at: 4, rows: ['..CC....', '.CCC....', 'CCC.....', 'CCC.....', 'OOO.....', 'OOOOOO..', '.OOOOOO.', '...OOO..'] },
+  lowStump: { at: 8, rows: ['..CC', '.CCC', 'CCC', 'CCC', 'OOOO.OO', 'OOOOOOO', '.OOOOO'] },
   overStump: { at: 0, rows: ['....OOOO', '...OOOOO', '...OOOOO', '....OOOO', '....OO', '....OO'] },
   // Laid across its own head, as if it always leaned like that.
   across: { at: 8, rows: ['....OOOOOOOOCCCCCC', '...OOOOOOOOOCCCCCCCC', '...OOOOOOOOOCCCCCCCC', '....OOOOOOOOCCCCCC'] },
@@ -69,7 +71,7 @@ const LOOKS = {
 
 type Body = keyof typeof BODIES
 type Claw = keyof typeof CLAWS
-export type Parts = {
+type Parts = {
   /** One for both sides, or the left and the right one. */
   body?: Body | readonly [Body, Body]
   claws?: Claw | readonly [Claw, Claw]
@@ -83,7 +85,7 @@ export type Parts = {
   /** The finger it cut off, with its top left dot at that column and row. */
   finger?: readonly [x: number, y: number]
 }
-export type Pose = { left: HalfRows; right: HalfRows }
+type Pose = { left: HalfRows; right: HalfRows }
 
 const pair = <T extends string>(one: T | readonly [T, T]) => (typeof one === 'string' ? ([one, one] as const) : one)
 const turned = (row: string) => [...row].reverse().join('')
@@ -92,7 +94,7 @@ const filled = (rows: Grid, width: number): Grid => rows.map(row => row.padEnd(w
 /** A claw with its arm, down to a shell that is `drop` rows lower. */
 function armOf(name: Claw, drop: number): Grid {
   const { at, rows } = CLAWS[name]
-  const length = name === 'none' ? 0 : Math.max(0, SHELL + drop - at - rows.length)
+  const length = Math.max(0, SHELL + drop - at - rows.length)
   const arm = Array.from({ length }, (_, row) => (row === length - 1 ? '.....OOO' : '.....OO'))
   return filled([...rows, ...arm], Math.max(WIDTH / 2, ...rows.map(row => row.length)))
 }
@@ -157,13 +159,13 @@ export const SIGNATURE = [
   act({ claws: ['overStump', 'halfOpen'], mouth: 'oh', finger: [14, 4], body: 'steps' }, 'open', 80),
   act({ claws: ['stump', 'halfOpen'], mouth: 'oh', finger: [14, 8] }, 'open', 280),
   act({ claws: ['stump', 'halfShut'], finger: [14, 8], body: 'steps' }, 'left', 160),
-  act({ claws: ['stump', 'halfShut'], finger: [14, 8] }, 'right', 160),
-  act({ claws: ['none', 'across'], body: ['dips', 'sits'] }, 'closed', 100),
-  act({ claws: ['none', 'across'], mouth: 'grin' }, 'smiling', 280),
+  act({ claws: ['halfStump', 'halfShut'], finger: [14, 8] }, 'right', 160),
+  act({ claws: ['lowStump', 'across'], body: ['dips', 'sits'] }, 'closed', 100),
+  act({ claws: ['lowStump', 'across'], mouth: 'grin' }, 'smiling', 280),
   // Is it still there?
-  act({ claws: ['none', 'halfOpen'], mouth: 'oh', finger: [14, 8], body: 'steps' }, 'left', 160),
-  act({ claws: ['none', 'across'], body: ['dips', 'sits'] }, 'closed', 100),
-  act({ claws: ['none', 'across'], mouth: 'grin' }, 'wink', 280),
+  act({ claws: ['halfStump', 'halfOpen'], mouth: 'oh', finger: [14, 8], body: 'steps' }, 'left', 160),
+  act({ claws: ['lowStump', 'across'], body: ['dips', 'sits'] }, 'closed', 100),
+  act({ claws: ['lowStump', 'across'], mouth: 'grin' }, 'wink', 280),
 ] as const
 
 const props = {
@@ -251,11 +253,11 @@ export const SPECIAL: Special = {
     under(undefined, { body: ['rises', 'dips'], claws: ['open', 'halfOpen'], look: 'shut' }, 80, ['gearTiny', 12, 0]),
     under(undefined, { body: ['rises', 'sits'], claws: ['wide', 'halfOpen'], look: 'smiling', mouth: 'grin' }, 100, ['gearTiny', 22, 0]),
     { ...pose({ look: 'smiling', mouth: 'grin', claws: 'halfOpen' }), eyes: 'none', behind: [['square', 8, -8]], over: [['gearTiny', 26, 4]], ms: 100 },
-    { ...pose({ drop: 4, look: 'crossed', claws: 'halfOpen' }), eyes: 'none', lift: -4, over: [['square', 8, 8]], ms: 140 },
-    { ...pose({ drop: 4, look: 'crossed', claws: 'halfShut' }), eyes: 'none', over: [['square', 8, 8]], ms: 120 },
+    { ...pose({ drop: 4, claws: 'halfOpen' }), eyes: 'none', lift: -4, over: [['square', 8, 8]], ms: 140 },
+    { ...pose({ drop: 4, look: 'crossed', claws: 'halfShut' }), eyes: 'none', over: [['square', 8, 16]], ms: 160 },
     // That one will be better still.
-    { ...pose({ drop: 4, look: 'shut', claws: 'overShut' }), eyes: 'none', over: [['half', 6, 8], ['half', 16, 8, 'flip']], ms: 100 },
+    { ...pose({ drop: 4, look: 'shut', claws: 'overShut' }), eyes: 'none', over: [['half', 6, 16], ['half', 16, 16, 'flip']], ms: 100 },
     { ...pose({ drop: 4, look: 'smiling', claws: 'wide', mouth: 'grin' }), eyes: 'none', over: [['halfTilted', 0, 16], ['halfTilted', 20, 16, 'flip']], ms: 100 },
-    { ...pose({ claws: 'open', look: 'smiling', mouth: 'grin' }), eyes: 'none', ms: 240 },
+    { ...pose({ look: 'smiling', mouth: 'grin' }), eyes: 'none', ms: 240 },
   ],
 }

@@ -1,10 +1,13 @@
-import { createCreature } from '../../model/recipe'
+import { createCreature, type HalfRows } from '../../model/recipe'
 import { ABOUT } from './about'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
 import { REACTIONS } from './reactions'
 import { SIGNATURE, SPECIAL } from './special'
+
+/** The claw on one side snaps shut. */
+const SNAP: HalfRows = { 0: '..CCC.........', 1: '.CCCCC........', 2: 'CCCCCC........', 3: 'CCCCCC........', 4: 'OOOOOO........', 5: 'OOOOOO........' }
 
 export default createCreature({
   id: 'crab',
@@ -46,12 +49,7 @@ export default createCreature({
   gait: 'walk',
   // The feet of one side go ahead, and the claw over them shuts.
   step: {
-    0: '..CCC.........',
-    1: '.CCCCC........',
-    2: 'CCCCCC........',
-    3: 'CCCCCC........',
-    4: 'OOOOOO........',
-    5: 'OOOOOO........',
+    ...SNAP,
     12: '..OOOO........',
     13: 'OO.OOO..PP....',
     15: 'O.O..OO.......',
@@ -75,16 +73,16 @@ export default createCreature({
   special: SPECIAL,
   reactions: REACTIONS,
   squashRow: 3, // in the claws, so that the eyes keep to their characters
-  twitch: { 0: '..CCC.........', 1: '.CCCCC........', 2: 'CCCCCC........', 3: 'CCCCCC........', 4: 'OOOOOO........', 5: 'OOOOOO........' },
-  // The claws hang to the ground, the shell sinks and the eyes hang beside their stalks, where there is room for a tear.
+  twitch: SNAP,
+  // The claws hang to the ground, the shell sinks and the eyes hang off the bent tips of their stalks, with room for a tear under them.
   sad: {
     0: '..............',
     1: '..............',
     2: '..............',
     3: '..............',
-    4: '..............',
-    5: '..............',
-    6: '............O.',
+    4: '............O.',
+    5: '...........EO.',
+    6: '...........EO.',
     7: '............O.',
     8: '..OOO.......O.',
     9: '.OOOOO......O.',

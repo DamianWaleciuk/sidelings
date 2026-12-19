@@ -40,23 +40,23 @@ const RUST_FLAKE: Dish = {
   ],
 }
 
-/** A tower of whorls, each fuller than the one over it, with the door at its foot. */
+/** A nautilus: one coil with dark stripes, and its wide mouth to the right. */
 const SHELL: Dish = {
   id: 'shell',
-  palette: { W: '#f3dcc0', P: '#e58fa8' },
+  palette: { W: '#f3dcc0', P: '#b5603c' },
   grid: [
-    '.....WW.....',
-    '.....WW.....',
-    '....WWWW....',
-    '....WWWW....',
-    '...PPPPP....',
-    '..PPPPPPPP..',
-    '..PPPPPPPP..',
-    '...PPPPPP...',
-    '.WWWWWWWWWW.',
-    'WWWW.....WWW',
-    'WWWW......WW',
-    '.WWWWW..WWW.',
+    '...WPPWW....',
+    '..WWPPWWPP..',
+    '.WWWPPWWPPW.',
+    '.WWWP...PPWW',
+    'PPWW.WWW.WPP',
+    'PPW.WW.W.WPP',
+    'PPW.W..W.WPP',
+    'PPW.WWW.WWP.',
+    'WWPP...PWW..',
+    '.WPPWWPPW...',
+    '..PPWWPP....',
+    '...PWWP.....',
   ],
 }
 

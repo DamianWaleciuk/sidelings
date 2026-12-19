@@ -30,7 +30,8 @@ const props = {
   /** What is left of it, lower each time. */
   heap: ['', '...DD.....DDD.....DD....', '..DDDDD..DDDDDD..DDDDD..', '.DDDDDDDDDDDDDDDDDDDDDD.', 'DDDDDDDDDDDDDDDDDDDDDDDD', 'DDDDDDDDDDDDDDDDDDDDDDDD', 'DDDDDDDDDDDDDDDDDDDDDDDD', 'DDDDDDDDDDDDDDDDDDDDDDDD'],
   low: ['........................', '....DDDD.......DDDDD....', '..DDDDDDDDD..DDDDDDDDD..', 'DDDDDDDDDDDDDDDDDDDDDDDD'],
-  grains: ['D......D........D......D', '...D.......DD.......D...', 'D.....D.........D......D', '..D......D....D......D..'],
+  /** Beside it, so that none is on its face. */
+  grains: ['D...', '..D.', 'D..D', '.D..', '...D', 'D...', '..D.', '.D..'],
 } satisfies Reactions['props']
 
 /** Its castle falls, and it comes out of the sand with the flag, to build the whole of it anew. */
@@ -52,10 +53,10 @@ export const REACTIONS: Reactions = {
     // Two claws come out behind the towers.
     { ...pose({ claws: 'shut', look: 'shut' }), eyes: 'none', lift: -4, over: [['castle', 2, 10], ['flag', 13, 4]], ms: 80 },
     { ...pose({ claws: 'wide', look: 'shut' }), eyes: 'none', over: [['castle', 2, 10], ['flag', 13, 4]], ms: 160 },
-    { ...pose({ claws: 'overShut', look: 'shut', drop: 4 }), eyes: 'none', over: [['heap', 2, 16], ['flag', 13, 8], ['grains', 2, 12]], ms: 80 },
-    { ...pose({ body: 'hangs', claws: ['shut', 'wide'], look: 'open', mouth: 'grin' }), eyes: 'none', lift: 4, over: [['flag', 4, -4], ['grains', 2, 16], ['low', 2, 20]], ms: 120 },
-    { ...pose({ body: 'hangs', claws: ['shut', 'open'], look: 'smiling', mouth: 'grin' }), eyes: 'none', lift: 4, over: [['flag', 4, -4], ['grains', 2, 12, 'flip'], ['low', 2, 20]], ms: 100 },
-    { ...pose({ claws: ['halfShut', 'halfOpen'], look: 'shut', drop: 4 }), eyes: 'none', over: [['flag', 2, 2], ['grains', 2, 20]], ms: 80 },
+    { ...pose({ claws: 'overShut', look: 'shut', drop: 4 }), eyes: 'none', over: [['heap', 2, 16], ['flag', 13, 8], ['grains', -2, 8], ['grains', 26, 8, 'flip']], ms: 80 },
+    { ...pose({ body: 'hangs', claws: ['halfShut', 'wide'], look: 'open', mouth: 'grin' }), eyes: 'none', lift: 4, over: [['flag', 2, 0], ['grains', -2, 12], ['grains', 26, 12, 'flip'], ['low', 2, 20]], ms: 120 },
+    { ...pose({ body: 'hangs', claws: ['halfShut', 'open'], look: 'smiling', mouth: 'grin' }), eyes: 'none', lift: 4, over: [['flag', 2, 0], ['grains', -2, 16], ['grains', 26, 16, 'flip'], ['low', 2, 20]], ms: 100 },
+    { ...pose({ claws: ['halfShut', 'halfOpen'], look: 'shut', drop: 4 }), eyes: 'none', over: [['flag', 2, 2], ['grains', -2, 20], ['grains', 26, 20, 'flip']], ms: 80 },
     // All of that will have to be built again.
     { ...pose({ claws: ['halfShut', 'halfOpen'], look: 'left', body: 'steps' }), eyes: 'none', over: [['flag', 2, 2]], ms: 160 },
     { ...pose({ claws: ['halfShut', 'halfShut'], look: 'right' }), eyes: 'none', over: [['flag', 2, 2]], ms: 160 },
