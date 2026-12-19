@@ -230,6 +230,8 @@ function insideOf(grid: Grid): { x: number; y: number }[] {
 
 /** Seen from the side, with the far eye hidden. */
 const ONE_EYED = new Set(['capybara', 'golden-fish', 'offline-dino'])
+/** Solid drawings, which have no inside for confetti to fall into. */
+const SOLID = new Set(['sigma'])
 
 for (const [id, { animations, palette, width, height, burst }] of Object.entries(CREATURES)) {
   test(`${id} answers clicks in frames of its size and its colours`, () => {
@@ -320,7 +322,7 @@ for (const [id, { animations, palette, width, height, burst }] of Object.entries
     const isConfetti = (key: string) => confetti.includes(key)
     const isPet = (key: string) => key !== EMPTY && !isConfetti(key)
     const inside = insideOf(petted[0].grid)
-    expect(inside.length).toBeGreaterThan(20)
+    if (!SOLID.has(id)) expect(inside.length).toBeGreaterThan(20)
     const wrong: string[] = []
     let isSeenBeside = false
     for (let ms = 0; ms < lengthOf(animation); ms += 10) {

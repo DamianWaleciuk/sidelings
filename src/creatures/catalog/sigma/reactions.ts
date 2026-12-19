@@ -1,26 +1,9 @@
-import { at, BEATEN, POSES } from './special'
+import { at, BEATEN, keyed, POSES, profile, within } from './special'
 import type { Grid } from '../../model/creature'
 import type { Reactions } from '../../model/reactions'
 
 /** Itself in marble, from its better side. It had ordered this long before. */
-const MARBLE: Grid = [
-  '.......LLLLLLLLL........',
-  '.....LLLLLLLLLLLLL......',
-  '....LLLLLLLLLLLLLLL.....',
-  '....LL....LLLLLLLLLL....',
-  '...LLLLLL...LLLLLLLL....',
-  '...LLLLLL..LLLLLLLL.....',
-  '....L.LL...LL.LLLL......',
-  '...L.......L..LLL.......',
-  '..LL.......LL.L.........',
-  '....LLL.......L.........',
-  '....LL........L.........',
-  '...L.......LL.L.........',
-  '...LLLLLLLLL..L.........',
-  '.........L....LL........',
-  '.......LL......LLL......',
-  '.....LLL.........LLL....',
-]
+const MARBLE = keyed(within(profile({ chin: 'juts' })).filter((_, y) => ![1, 5, 10, 18].includes(y)), { O: 'L', H: 'L', M: 'L', E: 'L' })
 const PLINTH: Grid = ['....CCCCCCCCCCCCCCCC....', '......C          C......', '......C          C......', '....CCCCCCCCCCCCCCCC....']
 
 const props = {
@@ -38,7 +21,7 @@ export const REACTIONS: Reactions = {
   burst: {
     palette: { W: '#ffffff', G: '#ffc83d', T: '#3fe0a0', P: '#ff6fa8', B: '#5aa8ff' },
     // A glint, and a hand mirror.
-    bits: [['..W...', '..W...', 'WW.WWW', '..W...', '..W..W'], ['.GG..', 'G..G.', 'G..G.', '.GG..', '...G.', '....G']],
+    bits: [['..W...', '..W...', 'WW.WWW', '..W...', '..W..W'], ['.GGG.', 'G...G', 'G...G', '.GGG.', '..G..', '..G..']],
     way: 'ring',
   },
   hurt: { left: BEATEN, mouth: 'sad' },

@@ -11,7 +11,7 @@ export const PERSONALITY: Personality = {
   done: [
     'It ends. Sigma turns up its collar. It has no collar.',
     'No applause, please. ...None at all? Not even a polite one?',
-    'Credits. Hair: Sigma. Eyebrows: Sigma. Thanks to: Sigma.',
+    'Credits. Hair: Sigma. Light: Sigma. Dropped the lamp: Sigma.',
     'Sigma leaves without looking back. Its scarf is still here.',
   ],
   error: [
@@ -33,7 +33,7 @@ export const PERSONALITY: Personality = {
   ],
   sleep: [
     'Sigma does not snore. It narrates.',
-    'Eyes closed. Eyebrow on duty.',
+    'Eyes closed. The better profile faces the door.',
     "Beauty sleep. Sigma does it for the sleep's sake.",
     'Sigma dreams in black and white. The teddy is brown.',
   ],
@@ -49,7 +49,7 @@ export const PERSONALITY: Personality = {
     'Silence. Sigma mastered it. Then came the hiccups.',
     'You may look at Sigma. ...Oh. The clock is behind it.',
     'One pose, ten minutes. A leg has gone numb. Which? Both.',
-    'Sigma could do it for you. It raises an eyebrow instead.',
+    'Sigma could do it for you. It holds a pen. For the look.',
     'Sigma is not bored. It found a new angle. It is the old one.',
   ],
   roast: [
@@ -57,7 +57,7 @@ export const PERSONALITY: Personality = {
     "You type with your whole face. Sigma's is for photographs.",
     'Your code has no good side. Sigma has three. It miscounted.',
     'That jumper wins every argument. Sigma had to sit down.',
-    'You slouch like a comma. Sigma stands tall. On a book.',
+    'Your chair does all the sitting. Sigma poses on a footstool.',
     'Your plan lacks a hero. Sigma is free. All week, in fact.',
     'Sigma would look at your desk, but the kettle is shinier.',
   ],
@@ -70,7 +70,7 @@ export const PERSONALITY: Personality = {
     refactor: ['Same face, new frame. Sigma does that every morning.', 'Delete what nobody calls. Nobody calls Sigma. ...Wait.'],
     release: ['The world is watching! ...The release. Yes. Of course.', 'Sigma cut a ribbon once. It was on a cake. Not its cake.'],
     docs: ['Chapter one: Sigma. Chapter two: the same, from the left.', 'Sigma needs no manual. The shelf is now a ramp.'],
-    rush: ['Sigma never runs. It strolls, very red in the face.', 'The hair takes forty minutes. That is the hurried version.'],
+    rush: ['Sigma never runs. It strolls, very red in the face.', 'No time to lose. Sigma lost some at a shop window.'],
     thanks: ['Thanks? Sigma has no face ready for that. This one, then.', 'Do not thank Sigma. It goes pink. Pink is not in the plan.'],
     commit: ["'Small fix'? Sigma would call it 'The Return'.", 'Signed. Sigma signs bathroom mirrors. They dry.'],
     push: ['It goes out alone. Sigma respects that. And waves. Twice.', 'Off it went. Sigma has something in its eye. The comb.'],
@@ -78,7 +78,7 @@ export const PERSONALITY: Personality = {
     testsFailed: ['They said no. Sigma knows that word. From a casting.', 'Red. The second-best thing on Sigma. After the jaw.'],
     errorStreak: ['{count} in a row. The eyebrow cannot go any higher.', '{count}. Sigma has looked away from itself. It is serious.'],
     sameFile: ['{file} again? It must be the jaw.', '{file}, {count} times. Sigma feels seen. Less.'],
-    longTurn: ['{minutes} minutes. Sigma has a moustache now. Or an eyebrow.', '{minutes} minutes in profile. The other half is asleep.'],
+    longTurn: ['{minutes} minutes. Sigma has grown a beard. It is a scarf.', '{minutes} minutes in profile. The other half is asleep.'],
     lateNight: ['Night at last: every window shows Sigma. Go to bed.', 'It is late. Sigma is not scared. It is checking on you.'],
   },
 }

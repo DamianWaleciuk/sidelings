@@ -17,13 +17,13 @@ export default createCreature({
     P: '#6fc7a4', // not in the drawing: every palette has it
     H: '#d9ffee', // the light on its hair
     E: '#ffe066', // eyes
-    M: '#f2a08f', // mouth
+    M: '#ff9aa8', // full lips
   },
   // Seen from the side: the face on the left, the ear and the hair on the right.
   half: HEAD,
   faceWidth: 16,
-  eye: { x: 3, y: 8 },
-  mouthRow: 12,
+  eye: { x: 4, y: 8 },
+  mouthRow: 13, // between its lips, which are in the drawing
   gait: 'hop',
   menu: MENU,
   lines: LINES,
