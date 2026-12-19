@@ -1,5 +1,6 @@
 import { createCreature } from '../../model/recipe'
 import { ABOUT } from './about'
+import { ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -69,6 +70,7 @@ export default createCreature({
   },
   signature: SIGNATURE,
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 4, // over the eyes, so that they keep to their characters
   // The flower turns to the side.

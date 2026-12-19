@@ -27,6 +27,14 @@ export const LINES: Lines = {
       "Toast? I'll wait for the wheat to come up. /sidelings feed.",
     ],
     risen: ["That was all? I'd only just got the bench warm.", 'I still have my place. The moss was sitting on it for me.'],
+    special: [
+      'I held number 9 upside down. For a few dynasties, no more.',
+      'A spider knitted me a scarf. It began when sheep were wild.',
+    ],
+    encore: [
+      'One rib comes in late. Only by a summer. I call it jazz.',
+      'Five ribs keep time. The sixth has been tuning since Bach.',
+    ],
   },
   pl: {
     hello: ['Zapraszam! Sień zdążyła mi zarosnąć lasem.', 'Proszę siadać. Ta ławka była żołędziem, gdy ją wybierałem.', 'O, już? Spodziewałem się ciebie po następnym zlodowaceniu.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Pierogi? Poczekam, aż wzejdzie pszenica. /sidelings feed.',
     ],
     risen: ['Już po wszystkim? Ledwo nagrzałem ławkę.', 'Raz na wozie, raz pod wozem. Wóz tymczasem puścił pędy.'],
+    special: [
+      'Trzymałem dziewiątkę do góry nogami. Ledwie parę dynastii.',
+      'Pająk zrobił mi szalik. Gdy zaczynał, owce były dzikie.',
+    ],
+    encore: [
+      'Jedno żebro się spóźnia. Raptem o lato. To już jazz.',
+      'Pięć żeber gra równo. Szóste stroi się od czasów Chopina.',
+    ],
   },
   de: {
     hello: ['Guten Tag! Oder guten Herbst, je nachdem, was gerade ist.', 'Setz dich doch. Die Bank war eine Eichel, als ich kam.', 'Schon da? Ich hatte dich für nach der Eiszeit notiert.'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Abendbrot? Ich warte auf den Roggen. /sidelings feed.',
     ],
     risen: ['Schon fertig? Die Bank war noch nicht mal warm.', 'Weggegangen, Platz vergangen? Nein, das Moos hielt ihn frei.'],
+    special: [
+      'Die 9 hielt ich verkehrt herum. Nur ein paar Dynastien lang.',
+      'Die Spinne strickte einen Schal. Das Schaf war noch wild.',
+    ],
+    encore: [
+      'Eine Rippe kommt zu spät. Um einen Sommer. Das ist Jazz.',
+      'Fünf Rippen im Takt. Die sechste stimmt noch, seit Bach.',
+    ],
   },
   es: {
     hello: ['¡Buenos días! O la estación que toque a estas alturas.', 'Toma asiento. Este banco era una bellota cuando lo elegí.', '¿Ya aquí? Te esperaba después de la próxima glaciación.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       'Mi jamón ya está curado de espantos. /sidelings feed.',
     ],
     risen: ['¿Ya está? Si ni había calentado el banco.', 'Fui a Sevilla y no perdí la silla. La guardaba la hiedra.'],
+    special: [
+      'Tenía el 9 del revés. Solo durante un par de dinastías.',
+      'La araña me tejió una bufanda. Empezó con ovejas salvajes.',
+    ],
+    encore: [
+      'Una costilla entra tarde. Un verano, nada más. Es jazz.',
+      'Cinco costillas van a compás. La sexta afina desde Vivaldi.',
+    ],
   },
   fr: {
     hello: ['Bonjour ! Ou bonne saison, je ne sais plus laquelle.', "Installe-toi. Ce banc était un gland quand je l'ai choisi.", "Déjà là ? Je t'attendais après la prochaine glaciation."],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       "Le camembert est parti seul, à l'automne. /sidelings feed.",
     ],
     risen: ["Déjà fini ? Le banc n'était même pas tiède.", "Qui va à la chasse perd sa place. Le lierre la garde."],
+    special: [
+      "Je tenais le 9 à l'envers. Deux ou trois dynasties, à peine.",
+      "L'araignée m'a fait une écharpe. Le mouton était sauvage.",
+    ],
+    encore: [
+      "Une côte entre en retard. D'un été, pas plus. C'est du jazz.",
+      "Cinq côtes en mesure. La sixième s'accorde depuis Lully.",
+    ],
   },
   ja: {
     hello: ['こんにちは。今がどの季節かは、存じませんが。', 'どうぞおかけください。この椅子、昔はドングリでした。', 'もうお着きで。次の氷河期のあとかと思っていました。'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       'カップ麺に三分。冬が三つでした。 /sidelings feed',
     ],
     risen: ['もう済みましたか。椅子も温まっていないのに。', '席はそのままでした。苔が取っておいてくれました。'],
+    special: [
+      '9番を逆さに持っていました。ほんの二、三王朝ほどです。',
+      'クモがマフラーを。編み始めた頃、羊はまだ野生でした。',
+    ],
+    encore: [
+      'あばらが一本、遅れます。ほんの一夏。これがジャズです。',
+      '五本は拍子どおり。六本目は、平安の頃から調律中です。',
+    ],
   },
   pt: {
     hello: ['Bom dia! Ou a estação que for, a esta altura.', 'Pode sentar. Este banco era uma semente quando cheguei.', 'Já por aqui? Eu te esperava depois da próxima era do gelo.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Prato do dia? De qual? Aceito todos. /sidelings feed.',
     ],
     risen: ['Já acabou? O banco nem tinha esquentado.', 'Foi namorar, perdeu o lugar? A hera guardou o meu.'],
+    special: [
+      'Segurei o 9 de cabeça pra baixo. Só por umas dinastias.',
+      'A aranha me fez um cachecol. Começou com ovelha selvagem.',
+    ],
+    encore: [
+      'Uma costela entra atrasada. Só um verão. Isso é jazz.',
+      'Cinco costelas no tempo. A sexta está afinando desde Mozart.',
+    ],
   },
 }
