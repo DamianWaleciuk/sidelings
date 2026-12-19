@@ -9,13 +9,13 @@ export const ABOUT: Abouts = {
   },
   pl: {
     name: 'dinozaur offline',
-    character: 'Smutny, bo przez całe życie offline. Nigdy nie krzyczy i nikomu nie ma za złe. Co rano szuka zasięgu i co rano prawie wierzy, że to dziś.',
+    character: 'Smutny, bo przez całe życie offline. Nigdy nie krzyczy i nikomu nic nie ma za złe. Co rano szuka zasięgu i co rano prawie wierzy, że to dziś.',
     hobby: 'czekanie na jedną kreskę zasięgu',
     dishes: ['paproć', 'kamyk', 'kaktus', 'ciastko'],
   },
   de: {
     name: 'Offline-Dino',
-    character: 'Traurig, weil schon immer offline. Wird nie laut und nimmt nichts übel. Sucht jeden Morgen nach Empfang und ist sich bei heute fast sicher.',
+    character: 'Traurig, weil schon immer offline. Wird nie laut und nimmt nichts übel. Sucht jeden Morgen Empfang und glaubt fast, heute klappt es.',
     hobby: 'auf einen Balken Empfang warten',
     dishes: ['Farn', 'Kiesel', 'Kaktus', 'Keks'],
   },
