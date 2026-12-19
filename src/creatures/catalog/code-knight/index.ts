@@ -26,7 +26,7 @@ export default createCreature({
     '....PPPPPPPP',
     '...PPP..PPPP',
     '...PP....PPP',
-    '......OOOOPP',
+    '......OOOOOO',
     '....OOOOOOOO',
     '...OOOOOOOOO',
     '...OO.....OO', // open, as the eyes come down into its characters in bed
@@ -79,7 +79,7 @@ export default createCreature({
     1: '............',
     2: '....PPPPPPPP',
     3: '..PPPP..PPPP',
-    4: '.PPP..OOOOPP',
+    4: '.PPP..OOOOOO',
     5: '.PP.OOOOOOOO',
     6: '.PP.OOOOOOOO',
     7: '..P.OO....OO',

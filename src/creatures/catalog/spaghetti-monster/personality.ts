@@ -18,7 +18,7 @@ export const PERSONALITY: Personality = {
     'Red text, red string. It WANTS to be pinned up! Hold this!',
     'One error, one witness: you. Nobody leaves. Not even me!',
     'Aha! I have no idea what it means, so it must be big!',
-    'It broke here, but the bang came from the hall. Two halls!',
+    'It broke without a sound! So who paid for the silence? Mice!',
   ],
   pet: [
     'A hand! Five fingers, five weekdays! Which one is Friday?',

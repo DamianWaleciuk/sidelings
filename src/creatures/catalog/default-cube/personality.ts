@@ -77,7 +77,7 @@ export const PERSONALITY: Personality = {
     install: ["Don't swap me for a package! I have no dependencies.", 'Room for one more, please! I stack with anything.'],
     testsFailed: ['They failed, not me! Let me stay! I was standing still.', "Don't delete the red ones! They'd come for me next."],
     errorStreak: ["{count} errors! Please, not me next! I don't have a number.", "After {count} in a row, spare me! I'm only the one."],
-    sameFile: ["{file} again? Stay, please! I'm not in it.", "Back in {file}? Good, stay! I'm out here."],
+    sameFile: ["{file} again? Spare me! I'm not in it.", "Back in {file}? Delete there, not me!"],
     longTurn: ["{minutes} minutes! Please don't clear up! I'm mid-worry.", 'It took {minutes} minutes! Keep me! I stood still for all of it.'],
     lateNight: ['Go to bed, I beg you! Tired hands select everything.', 'Not at this hour, please! The undo key is asleep too.'],
   },

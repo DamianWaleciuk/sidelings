@@ -27,7 +27,7 @@ export const PERSONALITY: Personality = {
     "Careful, that's the tail. It signs things.",
   ],
   hungry: [
-    "My lunch passed. It was a mock. Don't tell. /sidelings feed.",
+    "I passed off a mock as lunch. To myself. /sidelings feed.",
     "Three drops of sauce. Who's measuring? Me. /sidelings feed.",
     'I nibbled a bracket. It had a twin. /sidelings feed.',
   ],

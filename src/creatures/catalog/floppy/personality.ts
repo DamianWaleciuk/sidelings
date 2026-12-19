@@ -34,7 +34,7 @@ export const PERSONALITY: Personality = {
   sleep: [
     "Laaa... and that's as far as my lullaby goes. Laaa...",
     'I counted all the sheep! The folder says there are 900.',
-    'On clear nights I can see all of my wallpaper.',
+    'I sleep at a grand hotel! On the mint from its pillow.',
     'I know how to snore in stereo! I brought the left side.',
   ],
   kind: [
@@ -47,7 +47,7 @@ export const PERSONALITY: Personality = {
   poke: [
     "Let's play! You be the dice, I'll be the box. Any pieces?",
     "I've got your next idea here! The bulb. No lamp, though.",
-    'I can wait for ever! I have the first five minutes on me.',
+    'I can wait for ever! I know the hold music. Three notes.',
     "I know what you're thinking! I know the font it's in.",
     "Ready, steady, click! ...That's all a button does, it seems.",
     'Ha! ...Sorry, the end is all I have of that joke.',

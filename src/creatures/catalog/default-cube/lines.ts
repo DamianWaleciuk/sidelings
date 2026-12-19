@@ -42,7 +42,7 @@ export const LINES: Lines = {
       'Jeszcze nie teraz! Beze mnie będzie tu samo szare.',
       'Wyłam się i mnie zostaw! Kasuje mnie absolutnie każdy.',
       'Nie wyrzucaj mnie! Ustawisz na mnie paprotkę.',
-      'Daj mi czas do czwartku! Mam numerek do dentysty.',
+      'Daj mi czas do czwartku! Zamówiłam kółka, odjadę sama.',
     ],
     hungry: [
       'Nie daj mi umrzeć! Z głodu sflaczeję. /sidelings feed.',

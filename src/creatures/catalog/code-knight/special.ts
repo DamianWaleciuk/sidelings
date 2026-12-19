@@ -12,8 +12,8 @@ const turned = (row: string) => [...row].reverse().join('')
 const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.map(({ length }) => length)), '.').replaceAll('.', ' '))
 
 const SLOT = '.....OO.....OO'
-/** With the foot of the plume on its top. */
-const DOME = ['........OOOOPP', '......OOOOOOOO', '.....OOOOOOOOO']
+/** All steel: a dot of the plume on its top colours the characters down to the eyes. */
+const DOME = ['........OOOOOO', '......OOOOOOOO', '.....OOOOOOOOO']
 /** The slots for the eyes, the slits in the cheeks, and the guard between them down to the neck. */
 const FACE = [SLOT, SLOT, SLOT, '.....OOO....OO', '.....OOOO...OO', '.....OOOOOO.OO', '.....OO.O.O.OO', '......O.O.O.OO']
 
@@ -22,7 +22,7 @@ const parts = once(() => ({
   open: mirrored([...DOME, SLOT, ...FACE]),
   /** Turned to the left: the guard goes along and is seen from its side, and more of the other cheek shows. */
   turned: [
-    '.......OOOPPPPOOOOO.........', '.....OOOOOOOOOOOOOOOO.......', '....OOOOOOOOOOOOOOOOOOO.....',
+    '.......OOOOOOOOOOOO.........', '.....OOOOOOOOOOOOOOOO.......', '....OOOOOOOOOOOOOOOOOOO.....',
     ...Array<string>(5).fill('....OO......OO......OOOO....'),
     '....OOO...OOOO...OOOOOOO....', '....OOOOO.OOOO.OOOOOOOOO....', '....O.O.O.OOOO.O.O.OOOOO....', '.....O.O..OOOO.O.O.OOOO.....',
   ],

@@ -10,15 +10,15 @@ export const PERSONALITY: Personality = {
   ],
   done: [
     'That took you all this time? Glaciers overtook you, sloth.',
-    'Is that the end or did you just give up, you limp noodle?',
+    'Is that the end or did you give up, you boiled lettuce?',
     "Over. I'd clap, but I'd fall off and you'd laugh, gargoyle.",
     'Call that work? I have dropped better things on a car.',
   ],
   error: [
     "Ha! It hates you! Finally somebody with taste, you smear.",
     'You broke it by looking at it, you walking power cut.',
-    'Read the message, genius. It is the long thing with letters.',
-    'A trained pigeon would have seen that coming, you mole.',
+    'Read the message, Sherlock. The long thing with letters.',
+    'A trained pigeon would have seen that coming, you lamp post.',
   ],
   pet: [
     'Wrong way, you rake! Feathers have a direction. Try one.',
@@ -29,12 +29,12 @@ export const PERSONALITY: Personality = {
   hungry: [
     'Seeds! S, E, E... forget it, dunderhead. /sidelings feed.',
     'A houseplant would be faster, you stump. /sidelings feed.',
-    "I'll eat your F5. It begs me to, you pest. /sidelings feed.",
+    "I'll eat your F5. It begs me, you tortoise. /sidelings feed.",
   ],
   sleep: [
     'Zzz... wrong... zzz... still wrong... you absolute teapot...',
     'Turn that lamp off, moth-face. Some of us need our brains.',
-    "I'm counting your mistakes. I'll be asleep in no time, oaf.",
+    "I'm counting your mistakes. I'll be asleep in no time, twit.",
     'Stop breathing so loud, you broken accordion.',
   ],
   kind: [

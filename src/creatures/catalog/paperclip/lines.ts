@@ -63,7 +63,7 @@ export const LINES: Lines = {
     ],
     error: [
       'Coś się rozleciało! Szybko, dwa brzegi! Reszta to ja.',
-      'Cieknie kran! Już zakręcam. Siebie też, przy okazji.',
+      'Nic się tu kupy nie trzyma? Niech się trzyma mnie!',
       'Coś się nie klei? I dobrze! Klej to konkurencja. Ja spinam.',
     ],
     pet: [

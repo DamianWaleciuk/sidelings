@@ -74,7 +74,8 @@ const squeezed = (grid: Grid, nth: number, foot = HEIGHT): Grid => {
 }
 /** No dots in the characters where the recipe puts the eyes, which stay where they are whatever the head does. A look aside takes half of them. */
 const SOCKETS = { both: '....    ....    ....', left: '....  ......  ......', right: '......  ......  ....' }
-const eyeless = (grid: Grid, gaze = ''): Grid => {
+type Look = 'open' | 'left' | 'right' | 'closed' | 'smiling'
+const eyeless = (grid: Grid, gaze: Look = 'open'): Grid => {
   const sockets = gaze === 'left' || gaze === 'right' ? SOCKETS[gaze] : SOCKETS.both
   return lay(grid, Array<string>(BAND).fill(sockets), BAND, 8)
 }
@@ -90,7 +91,7 @@ const LEFT_LEG = {
 }
 const trousers = (left: keyof typeof LEFT_LEG, right: keyof typeof LEFT_LEG): Grid => over(HIP, LEFT_LEG[left], LEFT_LEG[right].map(turned))
 
-const act = (grid: Grid, eyes: 'open' | 'left' | 'right' | 'closed' | 'smiling', ms: number) => ({ ...pose(eyeless(grid, eyes)), eyes, ms })
+const act = (grid: Grid, eyes: Look, ms: number) => ({ ...pose(eyeless(grid, eyes)), eyes, ms })
 
 /** Its head slides off and drops, and the eyes stay in the air. The legs go for a walk, the head comes back in bands and upside down, and the last band is late. */
 export const SIGNATURE = once(() => [

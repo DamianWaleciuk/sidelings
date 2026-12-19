@@ -87,7 +87,10 @@ const props = once(() => ({
 
 const FLIPPED = once(() => over(LEGS, UPSIDE_DOWN, EYES))
 
-/** The stone cannot load, then finds it after all and falls through the ground. The goat comes up, snaps back, and is the right way up only at the second try, with one wrong picture more before it lands. */
+/**
+ * The stone cannot load, then finds it after all and falls through the ground.
+ * The goat comes up, snaps back, and is the right way up only at the second try, with one wrong picture more before it lands.
+ */
 export const REACTIONS: Reactions = {
   palette: { S: '#aab3c2' },
   burst: {

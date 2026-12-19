@@ -86,13 +86,16 @@ const ARMS = {
   hip: ['.G', 'GG', 'G.', 'G.', 'GG', '.G'],
   flexed: ['.GG.', 'GGG.', 'GG..', 'GG..', 'GGG.', '.GGG', '.GGG', '..GG'],
 } as const satisfies Record<string, Grid>
+/** The columns of its skin where the arms grow. */
+const SHOULDERS = { left: 4, right: 20 } as const
 /** Beside the left end, and on the right one, which is higher and leaves room for what hangs only. */
 function arm(name: keyof typeof ARMS, tops: readonly number[], isRight: boolean): Placed {
   const rows: Grid = ARMS[name]
   const hangs = rows[0]?.length === 2
-  const shoulder = tops[isRight ? 20 : 4]! + 1
+  const width = hangs ? 2 : 4
+  const shoulder = tops[isRight ? SHOULDERS.right : SHOULDERS.left]! + 1
   const y = hangs ? shoulder : shoulder - rows.length + (isRight ? 0 : 1)
-  return isRight ? [`arm:${name}`, hangs ? 22 : 20, y, 'flip'] : [`arm:${name}`, hangs ? 2 : 0, y]
+  return isRight ? [`arm:${name}`, WIDTH - width, y, 'flip'] : [`arm:${name}`, SHOULDERS.left - width, y]
 }
 
 /** What is over its skin, from four rows above it, and each column as high as the skin is there: split open, it stands off on both sides and what is inside shows. */

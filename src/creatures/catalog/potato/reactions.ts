@@ -6,9 +6,11 @@ import type { Placed, SceneStep } from '../../model/scene'
 import { pose, rowsOf } from './special'
 
 /** A bump on its head, one end cut straight off, and from the other hangs a strip of its peel. */
-const BEATEN = once((): Grid => lay(
-  lay(lay(Object.values(rowsOf({ skin: 'stretches' })), ['..OOO..', '.O   O.', 'O     O', 'O     O', 'O     O', '      O'], 6, 3), ['CC', 'CC', 'CC', 'CC', 'CC', 'CC', 'CC', 'CC', 'CC'], 18, 8),
-  ['....CC', '..CC', 'OOCC', '.OCC', 'OOCC', 'O.CC', 'OO', '.O'], 0, 10))
+const BEATEN = once((): Grid => {
+  const bumped = lay(Object.values(rowsOf({ skin: 'stretches' })), ['..OOO..', '.O   O.', 'O     O', 'O     O', 'O     O', '      O'], 6, 3)
+  const cut = lay(bumped, Array<string>(9).fill('CC'), 18, 8)
+  return lay(cut, ['....CC', '..CC', 'OOCC', '.OCC', 'OOCC', 'O.CC', 'OO', '.O'], 0, 10)
+})
 
 /** Where a potato lies: a ridge of earth, with a sprout on it and two that somebody forgot. */
 const SHOOT: Grid = mirrored(['..LLLL....', '.LLLLLLL..', '.LL..LLLL.', '..LLL..LLL', '....LLLLLL', '........LL', '.........L', '.........L'])

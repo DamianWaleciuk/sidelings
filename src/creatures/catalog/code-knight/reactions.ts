@@ -32,7 +32,7 @@ export const REACTIONS: Reactions = {
     },
     // and here the plume is broken and the visor hangs by one hinge.
     right: {
-      0: '............', 1: '....PPPPPPPP', 2: '..PPPP..PPPP', 3: 'PPPP.....PPP', 4: 'PP....OOOOPP', 5: 'PPP.OOOOOOOO', 6: 'PP.OOOOOOOOO', 7: 'PP.OO.....OO', 8: 'P..OO.....OO',
+      0: '............', 1: '....PPPPPPPP', 2: '..PPPP..PPPP', 3: 'PPPP.....PPP', 4: 'PP....OOOOOO', 5: 'PPP.OOOOOOOO', 6: 'PP.OOOOOOOOO', 7: 'PP.OO.....OO', 8: 'P..OO.....OO',
       12: '.SSSSS.O..OO', 13: 'SS.SSS.O.OO.', 14: 'SSSSSS.O.O..', 15: 'SS.SSS.O....', 16: 'SSSSSS.OOOGG', 17: 'SS.SS.OOOOGG', 18: '.SSSS...OOGG', 19: '..SS......GG',
     },
     mouth: 'flat',

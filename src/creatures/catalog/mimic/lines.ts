@@ -172,7 +172,7 @@ export const LINES: Lines = {
       'Abre?',
       'Caiu na rede, é peixe. Caiu no baú, é... bem guardado.',
       'Sou do tempo da vovó. O crochê dela também. Que delícia.',
-      'Mala sem alça, não. Baú com alça, forro e muita fome.',
+      'Mala viaja. Baú espera. De tampa aberta, sem pressa.',
     ],
     hungry: [
       'Fome de leão, cara de cômoda. /sidelings feed.',

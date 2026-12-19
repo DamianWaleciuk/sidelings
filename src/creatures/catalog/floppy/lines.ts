@@ -6,7 +6,7 @@ export const LINES: Lines = {
     hello: ['All the games are here! By "games" I mean the icons.', 'A present for you: "Present - shortcut". It weighs 1 KB.', 'The biscuits I brought you are, on closer look, buttons.'],
     done: ['The result? I have it! Or rather, a number in its queue.', "At my friend's it got this far too! They had the rest.", 'Saved twice, so nothing is lost! Each copy asks the other.'],
     error: ['Relax, the fix is on disk 9 of 14. Guess which one I am.', "It worked at my friend's! ...We only looked at the box.", "There's a helpline, and I have the number! Nearly all of it."],
-    pet: ["Inside I'm all soft. It's a bit of film, and not even mine.", "(That gives me goosebumps, a whole kilobyte. Now I'm full.)", 'Was that my good side? I have one! It says "this way up".'],
+    pet: ["Inside I'm all soft. It's a bit of film, and not even mine.", "Goosebumps, a whole kilobyte of them! And now I'm full.", 'Was that my good side? I have one! It says "this way up".'],
     sleep: ['Shh, I have a film on. Well, the credits. Zzz.', 'I own a four-poster bed. Three posters. Of beds.'],
     idle: [
       'Behold, my ship in a bottle! Not the ship. The bottle, yes.',
@@ -21,7 +21,7 @@ export const LINES: Lines = {
     hungry: [
       "I've read so many menus, I'm nearly full. /sidelings feed.",
       "I saved you the cake's best part, so blow! /sidelings feed.",
-      "Psst... I've a straw. Do you know a juice? /sidelings feed.",
+      "Psst, a straw! Know where there's juice? /sidelings feed.",
       "My soup is famous! So far it's a spoon. /sidelings feed.",
       'I can cook! Step one: "see side B". /sidelings feed.',
       'Fish, chips, salt... fine, salt. /sidelings feed.',
@@ -39,14 +39,14 @@ export const LINES: Lines = {
       'Chcesz kody do gry? Góra, góra, a dalej kartka urwana.',
       'Mam całą encyklopedię! Od „A” do „Abażur”. Dalej pełno.',
       'Na etykiecie stoi „Referat”, a pod spodem, skreślone: „Gry”.',
-      'Z mojego domku widać jezioro, jak się odwróci widokówkę.',
+      'Z mojego domku widać jezioro. Na widokówce. Ucięte.',
       'Mam żaglówkę! Kapok. Gwizdek od kapoka. Ale głośny!',
       'Byłam na wczasach w Bułgarii! W walizce. W piwnicy.',
       'Ile mam książek? Dwa metry. Z tyłu jest napisane: tapeta.',
     ],
     hungry: [
       'Pierogi? Mam cały garnek! Wody. /sidelings feed.',
-      'Mój rosół czuć jeszcze z papierka. /sidelings feed.',
+      'Mój rosół pachnie jeszcze papierkiem. /sidelings feed.',
       'Bigos dochodzi trzeci dzień. U kogoś. /sidelings feed.',
       'Psst... mam słomkę. Znasz jakiś soczek? /sidelings feed.',
       'Schabowy, kapusta, kompot... no, obrus. /sidelings feed.',
@@ -58,7 +58,7 @@ export const LINES: Lines = {
     hello: ['Alle Spiele dabei! Mit Spielen meine ich die Symbole.', 'Ein Geschenk für dich: „Geschenk - Verknüpfung“, 1 KB.', 'Ich kenn hier alle! Dem Namen nach. Dem Dateinamen.'],
     done: ['Das Ergebnis? Klar, hab ich. Also, die Wartenummer dafür.', "Beim Kumpel kam's auch bis hierhin! Er hatte den Rest.", 'Der Ordner ist so ordentlich, weil noch nie was drin war.'],
     error: ['Die Lösung liegt auf Diskette 9 von 14. Ich bin die 1.', 'Beim Kumpel lief das! ...Das Laufwerk. Man hat es gehört.', 'Ich hab das Seepferdchen, nur ins Wasser muss ich noch.'],
-    pet: ['Innen bin ich ganz weich. Ist nur Folie, und die geborgt.', 'Davon krieg ich Gänsehaut, bis das eine Kilobyte voll ist.', 'Schnurren kann ich! ...Konnte das Laufwerk. Ich lag drin.'],
+    pet: ['Innen bin ich ganz weich. Ist nur Folie, und die geborgt.', 'Davon krieg ich Gänsehaut, bis mein Kilobyte voll ist.', 'Schnurren kann ich! ...Konnte das Laufwerk. Ich lag drin.'],
     sleep: ['Die beste Liege ist meine! Das sagt mein Handtuch. Zzz.', 'Ich träum ganz großes Kino. Nur das Plakat, aber gefaltet.'],
     idle: [
       'Ich war auf jeder LAN-Party! In einer Jackentasche.',
@@ -99,7 +99,7 @@ export const LINES: Lines = {
     hungry: [
       '¿Paella? ¡Claro que tengo! El limón. /sidelings feed.',
       '¡Invito a tapas! Traigo los palillos. /sidelings feed.',
-      'Mis churros siguen vivos en la servilleta. /sidelings feed.',
+      'De mis churros queda lo mejor: la mancha. /sidelings feed.',
       'Chis... tengo pajita. ¿Sabes de algún zumo? /sidelings feed.',
       'Jamón, queso, pan... bueno, migas. /sidelings feed.',
       '¿Roscón? Me queda la sorpresa: el haba. /sidelings feed.',

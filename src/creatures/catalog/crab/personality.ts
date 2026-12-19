@@ -53,7 +53,7 @@ export const PERSONALITY: Personality = {
     "Stuck? I know a cure. It's under File, and it's called New.",
   ],
   roast: [
-    "Your desk has history. I'd start again at the Bronze Age.",
+    "Your desk is solid. I'd start it again, from the tree.",
     "That haircut works. I'd keep the head and redo the top.",
     "Your typing has a rhythm. I'm writing it again, as a waltz.",
     'Your plan fits on a napkin. I have ordered a new napkin.',
@@ -72,7 +72,7 @@ export const PERSONALITY: Personality = {
     docs: ["Good docs. They say what it does, so I can do it over.", "The manual stays. It's the machine I'm starting again."],
     rush: ['No time? Then we can do it only once. From scratch.', 'A quick fix? The quickest I know opens an empty file.'],
     thanks: ["You're welcome. Wait, I can say that better. Take two.", "Don't thank me, thank the next version. It's coming along."],
-    commit: ["'Initial commit': my favourite. I've made nine hundred.", "Into history. I'd tell history again, from the first fish."],
+    commit: ["'Initial commit': my favourite. I've made nine hundred.", "Into history. I'd tell history again, with a better start."],
     push: ['Gone? Then the desk is free for the next first draft.', "It has sailed. I'm already sawing planks for the new boat."],
     install: ["Nine hundred crates. I'd write each one again by hand.", "Ready-made? How restful. I'll make it again anyway."],
     testsFailed: ['The tests can stay. Shall we redo what they are about?', 'Red? Then nobody will mind if I start over.'],
