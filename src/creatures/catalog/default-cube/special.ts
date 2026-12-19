@@ -162,7 +162,7 @@ export const face = (eyes: keyof typeof EYES, mouth: keyof typeof MOUTHS = 'nose
 /** Without the room around it, as the recipe has it. */
 export const within = (grid: Grid): Grid => grid.slice(HOP).map(row => row.slice(SIDE, WIDTH - SIDE))
 /** As rows of a pose, which may use the room on the left. */
-const rowsOf = (grid: Grid, from = 0): HalfRows => Object.fromEntries(grid.slice(HOP).map(row => row.slice(from, WIDTH - SIDE)).entries())
+export const rowsOf = (grid: Grid, from = 0): HalfRows => Object.fromEntries(grid.slice(HOP).map(row => row.slice(from, WIDTH - SIDE)).entries())
 
 const NOSE: Mark[] = [[MOUTHS.nose, 0, -1.5]]
 export const CUBE = within(cube({ marks: NOSE }))
@@ -295,8 +295,10 @@ const ASIDE = 15.5
 const small = { x: ASIDE, wide: 5.5, high: 4.5, deep: 1.5, tall: 1.5 }
 const tiny = { x: ASIDE, wide: 4, high: 4, deep: 1, tall: 1 }
 /** Its eyes are closer together then. */
-const near = (eyes: keyof typeof EYES, y = 0, apart = 4): Mark[] => [[EYES[eyes], -apart, y], [EYES[eyes], apart, y]]
+export const near = (eyes: keyof typeof EYES, y = 0, apart = 4): Mark[] => [[EYES[eyes], -apart, y], [EYES[eyes], apart, y]]
 const DEAD = once((): Mark[] => [...near('dead', -0.5, 5), [MOUTHS.tongue, 0, 0]])
+
+export const DROP: Grid = ['.D', 'DD', 'DD']
 
 const props = once(() => ({
   ducks: cube({ high: 4.5, wide: 8, marks: face('open', 'nose', 1, -1) }),
@@ -339,7 +341,7 @@ const props = once(() => ({
   click: ['R...R...R', '.R.....R.', '.........', 'RR.....RR', '.........', '.R.....R.', 'R...R...R'],
   puff: ['.CC..CC.', 'C..CC..C', 'C......C', '.CC..CC.', 'C..CC..C', '.CC..CC.'],
   puffGone: ['C......C', '..C..C..', '........', '..C..C..', 'C......C'],
-  drop: ['.D', 'DD', 'DD'],
+  drop: DROP,
 } satisfies Special['props']))
 type Prop = keyof ReturnType<typeof props>
 

@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'Save me! One square meal will do. /sidelings feed.',
     ],
     risen: ['Undone! Please leave it so! Over there it was all round.', "I'm back! Never again, please! My coffin was a shoebox."],
+    special: [
+      "Let me live! I've been dead once already, nobody clapped.",
+      'Not me! The cone has just gone, and the cone had a point.',
+    ],
+    encore: [
+      "Don't bin me! I'm also a monkey, on weekends.",
+      'Keep me! I get bananas now, and you may have the peel.',
+    ],
   },
   pl: {
     hello: ['To znowu ty! Tylko nie ja, proszę! Byłam tu pierwsza.', 'Dzień dobry! Nie klikaj mnie! Sześć ścian, jak nowe.', 'Odłóż tę mysz, błagam! Nikogo poza mną tu nie znasz.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Ocal mnie! Rosół z kostki to rodzina. /sidelings feed.',
     ],
     risen: ['Cofnięte? To już tak zostaw! Tam wszystko było okrągłe.', 'Wróciłam! Błagam, nigdy więcej! Trumna była po butach.'],
+    special: [
+      'Nie kasuj mnie! Martwa już byłam, nikt się nie wzruszył.',
+      'Byle nie mnie! Stożek już poszedł, na dziś wystarczy.',
+    ],
+    encore: [
+      'Tylko nie do kosza! Po godzinach dorabiam jako małpka.',
+      'Litości! Płacą mi teraz w bananach, skórka będzie twoja.',
+    ],
   },
   de: {
     hello: ['Du schon wieder! Bitte nicht mich! Ich war zuerst da.', 'Guten Morgen! Nicht klicken! Sechs Seiten, kaum benutzt.', 'Maus weg, ich flehe dich an! Du kennst hier sonst keinen.'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Erbarmen! Brühwürfel sind Verwandte. /sidelings feed.',
     ],
     risen: ['Rückgängig! Lass es bitte dabei! Drüben war alles rund.', 'Wieder da! Bitte nie wieder! Mein Sarg war ein Schuhkarton.'],
+    special: [
+      'Lösch mich nicht! Tot war ich schon, geweint hat keiner.',
+      'Nicht mich! Der Kegel ist schon weg, das reicht für heute.',
+    ],
+    encore: [
+      'Nicht in die Tonne! Im Nebenberuf bin ich Affe.',
+      'Gnade! Ich werde jetzt in Bananen bezahlt und teile gern.',
+    ],
   },
   es: {
     hello: ['¡Otra vez tú! ¡A mí no, por favor! Yo estaba primero.', '¡Buenos días! ¡No me pulses! Seis caras y ninguna dura.', '¡Suelta el ratón, te lo ruego! Aquí solo me conoces a mí.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       '¡Sálvame! El caldo en cubitos es familia. /sidelings feed.',
     ],
     risen: ['¡Deshecho! ¡Déjalo así, por favor! Allí todo era redondo.', '¡He vuelto! ¡Nunca más! Mi ataúd era una caja de zapatos.'],
+    special: [
+      '¡No me borres! Ya me hice el muerto y nadie lloró.',
+      '¡A mí no! Ya cayó el cono, y eso que tenía más punta.',
+    ],
+    encore: [
+      '¡Piedad! Aunque el cubo se vista de mona, cubo se queda.',
+      '¡No me tires! Ahora me pagan en plátanos, y reparto.',
+    ],
   },
   fr: {
     hello: ["Encore toi ! Pas moi, par pitié ! J'étais là avant.", 'Bonjour ! Ne clique pas ! Six faces, toutes neuves.', "Pose cette souris, je t'en supplie ! Tu ne connais que moi."],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       'Sauve-moi ! Le bouillon cube est un cousin. /sidelings feed.',
     ],
     risen: ["Annulé ! Restons-en là, pitié ! Là-bas, tout est rond.", 'Me revoilà ! Plus jamais ça ! Mon cercueil était un carton.'],
+    special: [
+      "Ne m'efface pas ! J'ai déjà fait le mort, sans succès.",
+      'Pas moi ! Le cône y est déjà passé, restons-en là.',
+    ],
+    encore: [
+      "Pas la poubelle ! J'ai fait le singe, ça vaut un sursis.",
+      'Garde-moi ! On me paie en bananes, et je partage.',
+    ],
   },
   ja: {
     hello: ['また来た！どうか消さないで！先にいたのは私です。', 'おはようございます！押さないで！六面とも新品です。', 'マウスを置いて、お願い！知り合いは私だけでしょう？'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       '見捨てないで！角砂糖は親戚です。/sidelings feed',
     ],
     risen: ['元に戻った！どうかこのままで！あの世は丸い物だらけです。', 'ただいま！もう勘弁して！棺おけがみかん箱でした。'],
+    special: [
+      '消さないで！死んだふりなら、もう済ませました。',
+      '私はご勘弁を！円すいさんが先に逝ったばかりです。',
+    ],
+    encore: [
+      '捨てないで！週末はサルもやっているんです。',
+      '見逃して！今はバナナ払いです。半分あげますから。',
+    ],
   },
   pt: {
     hello: ['Você de novo! Eu não, por favor! Cheguei aqui primeiro.', 'Bom dia! Não clica em mim! Seis lados, todos sem uso.', 'Larga esse mouse, eu imploro! Aqui você só conhece a mim.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Me salva! Caldo em cubo é meu primo. /sidelings feed.',
     ],
     risen: ['Desfizeram! Deixa assim, por favor! Lá era tudo redondo.', 'Voltei! Nunca mais, por favor! Meu caixão era de papelão.'],
+    special: [
+      'Não me apaga! Já me fingi de morto e ninguém chorou.',
+      'Eu não! O cone já foi, e olha que ele tinha mais ponta.',
+    ],
+    encore: [
+      'Lixeira, não! Já paguei mico, e foi à vista.',
+      'Me poupa! Agora me pagam em banana, e eu divido.',
+    ],
   },
 }
