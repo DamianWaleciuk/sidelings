@@ -1,7 +1,7 @@
 import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
-import { CLEAR, halved, layProps, mirrored } from '../../model/scene'
+import { CLEAR, halved, layProps, mirrored, solid } from '../../model/scene'
 import type { Placed, SceneStep, Special } from '../../model/scene'
 
 /** Poses are put together on a canvas as wide as the frame. */
@@ -47,9 +47,6 @@ function pose({ ears = 'up', eyes = 'open', x = 0, isShouting = false }: Parts, 
   const face: Placed[] = [['head', 4 + x, top], [eyes, 4 + x, top + 3], ...(isShouting ? [['shout', 4 + x, top + 8] as const] : [])]
   return halved(layProps(Array<string>(HEIGHT).fill('.'.repeat(WIDTH)), parts(), [...face, [ears, x, sunk]]))
 }
-
-/** Read over other things: what is let through in it is wiped out. */
-const solid = (rows: Grid): Grid => rows.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll('.', CLEAR)))
 
 const PAW = ['.OOOOOOOOO', 'OOOOOOOOOO', 'OOOOOOOOOO', 'OO......OO']
 /** His ears are pulled long, up to the paw. */

@@ -1,4 +1,4 @@
-import { mirrored } from '../../model/scene'
+import { both, mirrored } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Placed, Special } from '../../model/scene'
@@ -62,7 +62,6 @@ const props = () => ({
   nextFlees: blue(balloon(AGHAST, ['', '....S.......', '..SS........', 'SS..........'])),
 } satisfies Special['props'])
 
-const both = (rows: HalfRows) => ({ left: rows, right: rows })
 const BLOWN = { left: BLOWN_LEFT, right: BLOWN_RIGHT }
 const STRING: Placed = ['string', 0, 3]
 

@@ -54,6 +54,16 @@ export function halved(grid: Grid): { left: HalfRows; right: HalfRows } {
   return { left: rows(row => row.slice(0, row.length / 2)), right: rows(row => [...row.slice(row.length / 2)].reverse().join('')) }
 }
 
+/** The same rows on both halves, for a step in which the creature stays even. */
+export function both(rows: HalfRows): { left: HalfRows; right: HalfRows } {
+  return { left: rows, right: rows }
+}
+
+/** A prop that nothing shows through: what is empty between the ends of a row wipes out. */
+export function solid(rows: Grid): Grid {
+  return rows.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll(EMPTY, CLEAR)))
+}
+
 /** Lays a drawing over another, with its top left dot at `x`, `y`; what is outside is cut. */
 export function lay(under: Grid, over: Grid, x: number, y: number): Grid {
   return under.map((row, at) => {

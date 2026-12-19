@@ -1,4 +1,4 @@
-import { CLEAR } from '../../model/scene'
+import { CLEAR, both } from '../../model/scene'
 import { WINGS_UP } from './special'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
@@ -42,7 +42,6 @@ const props = () => ({
   puff: ['.SS.', 'SSSS', 'SSSS', '.SS.'],
 } satisfies Special['props'])
 
-const both = (rows: HalfRows) => ({ left: rows, right: rows })
 /** Four coins in a row, and the place of the fifth. The one it counts hops. */
 const hoard = (counted?: number): Placed[] => [
   ['floor', -2, 20],

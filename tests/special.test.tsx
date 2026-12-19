@@ -4,7 +4,7 @@ import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
 import wolfit from '../src/creatures/catalog/wolfit'
 import { paint } from '../src/creatures/model/paint'
-import { SCENES, lay, layProps, light, mirrored } from '../src/creatures/model/scene'
+import { SCENES, both, halved, lay, layProps, light, mirrored, solid } from '../src/creatures/model/scene'
 import { LANGUAGE_CODES } from '../src/language'
 import { IDLE_SCENE_MS } from '../src/pet/mood'
 import { createWalk } from '../src/ui/panel/walk'
@@ -32,6 +32,12 @@ test('a prop is laid over what is there, cut at the edges, and a blank in it wip
   expect(mirrored(['AB', 'C'])).toEqual(['ABBA', 'C..C'])
   expect(layProps(['....'], { one: ['AB'] }, [['one', 0, 0], ['one', 2, 0, 'flip']])).toEqual(['ABBA'])
   expect(() => layProps(['....'], {}, [['none', 0, 0]])).toThrow()
+})
+
+test('a whole drawing is cut into halves, each from its outer edge, and a solid prop lets nothing through', () => {
+  expect(halved(['ABCD', '..E.'])).toEqual({ left: { 0: 'AB', 1: '..' }, right: { 0: 'DC', 1: '.E' } })
+  expect(both({ 2: 'AB' })).toEqual({ left: { 2: 'AB' }, right: { 2: 'AB' } })
+  expect(lay(['AAAAAA', 'AAAAAA'], solid(['.B..B.', '..B...']), 0, 0)).toEqual(['AB..BA', 'AABAAA'])
 })
 
 test('a light colours what is drawn and nothing else', () => {

@@ -1,4 +1,4 @@
-import { CLEAR, mirrored } from '../../model/scene'
+import { both, mirrored, solid } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Placed, Special } from '../../model/scene'
@@ -36,15 +36,13 @@ const LOAF: HalfRows = { 14: '.O........', 15: '.O........', 16: 'O.........', 1
 /** A quarter of a bang as large as the frame. */
 const BANG: Grid = ['S..........S', 'SS.........S', '.SSS......SS', '..SSSS....SS', '..SSSSSS.SSS', '...SSSSSSSSS', '...SSSSSSSSS', '....SSSSSSSS', 'SS..SSSSSSSS', 'SSSSSSSSSSSS', '...SSSSSSSSS', '....SSSSSSSS']
 
-const boxed = (rows: Grid): Grid => rows.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll('.', CLEAR)))
-
 const props = () => ({
   box: ['CC............CC', '.CCC........CCC.', '..CCCCCCCCCCCC..', '..CCCCCCCCCCCC..', '..CCCCKKKKCCCC..', '..CCCCKKKKCCCC..', '..CCCCKKKKCCCC..', '..CCCCCCCCCCCC..'],
   /** It had to give a little. */
   bulging: ['CC............CC', 'CCCC........CCCC', 'CCCCCCCCCCCCCCCC', 'CCCCCCCCCCCCCCCC', 'CCCCCCKKKKCCCCCC', 'CCCCCCKKKKCCCCCC', 'CCCCCCKKKKCCCCCC', '.CCCCCCCCCCCCCC.'],
   bursting: ['.CC..............CC.', 'CCCC............CCCC', 'CCCCCCCCCCCCCCCCCCCC', 'CCCCCCCCCCCCCCCCCCCC', 'CCCCCCCCKKKKCCCCCCCC', 'CCCCCCCCKKKKCCCCCCCC', 'CCCCCCCCKKKKCCCCCCCC', '.CCCCCCCCCCCCCCCCCC.'],
   crack: ['.. .', '.  .', '. ..', '  ..', '. ..', '.  .', '.. .', '. ..'],
-  paw: boxed(['.OO.', 'OOOO', 'OOOO', 'OOOO']),
+  paw: solid(['.OO.', 'OOOO', 'OOOO', 'OOOO']),
   tail: ['.OO.', 'OOOO', 'O.OO', '..OO', '.OO.', '.OO.', '.OO.', '..OO'],
   tailBent: ['....', '.OOO', 'OOOO', 'OO..', 'OO..', '.OO.', '.OO.', '..OO'],
   bang: mirrored([...BANG, ...[...BANG].reverse()]),
@@ -60,7 +58,6 @@ const props = () => ({
 } satisfies Special['props'])
 
 const at = (name: 'box' | 'bulging' | 'bursting', x = 0): Placed => [name, name === 'bursting' ? x : x + 2, 16]
-const both = (rows: HalfRows) => ({ left: rows, right: rows })
 const RUIN: Placed = ['ruin', -2, 16]
 const LEFT: Placed = ['ruinLeft', -2, 16]
 
