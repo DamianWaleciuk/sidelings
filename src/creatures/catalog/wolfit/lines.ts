@@ -103,8 +103,8 @@ export const LINES: Lines = {
       'Gold? Nur Schweiß. Trink was, los!',
     ],
     encore: [
-      'Runde an den Sack. Gib ihm die Hand!',
-      'Der Sack boxt zurück! Deckung hoch!',
+      'Punkt für den Boxsack. Handschlag!',
+      'Der Boxsack boxt zurück! Deckung!',
     ],
   },
   es: {
@@ -206,7 +206,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'サンドバッグの勝ち！握手しよう！',
-      'バッグが打ち返した！ガード上げて！',
+      'サンドバッグが反撃！ガード上げて！',
     ],
   },
   pt: {

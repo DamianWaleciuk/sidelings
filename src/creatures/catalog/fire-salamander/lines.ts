@@ -46,8 +46,8 @@ export const LINES: Lines = {
       'Somebody put me out. No harm done, there was a spark left.',
     ],
     special: [
-      'I was the fire for a while. The house was never so snug.',
-      'I was all flame, to the tips. It does wonders for the skin.',
+      'The fire took me in at last. What a warm household!',
+      'I was all flame, to the tips. My skin has never been softer.',
     ],
     encore: [
       'The flame was lovely. The squidgy bit is only wrapping.',
@@ -99,7 +99,7 @@ export const LINES: Lines = {
       'Ktoś mnie zgasił. Nic nie szkodzi, jedna iskra została.',
     ],
     special: [
-      'Przez chwilę to ja byłam ogniem. Ale się domek rozgrzał!',
+      'Ogień wreszcie wziął mnie do siebie. Jaki ciepły dom!',
       'Spłonęłam cała, po czubek ogona. Cera od razu jak nowa.',
     ],
     encore: [
@@ -152,7 +152,7 @@ export const LINES: Lines = {
       'Jemand hat mich gelöscht. Nicht schlimm, ein Funke blieb.',
     ],
     special: [
-      'Eine Weile war ich selbst das Feuer. Das spart den Ofen.',
+      'Das Feuer hat mich endlich aufgenommen. So ein warmes Heim!',
       'Ich stand ganz in Flammen. Die Haut ist danach wie neu.',
     ],
     encore: [
@@ -205,7 +205,7 @@ export const LINES: Lines = {
       'Alguien me apagó. No pasa nada, quedaba una chispa.',
     ],
     special: [
-      'Un ratito fui yo la hoguera. Así no hay que salir por leña.',
+      'El fuego por fin me ha acogido. ¡Qué hogar tan cálido!',
       'Ardí enterita, hasta la cola. Deja un cutis estupendo.',
     ],
     encore: [
@@ -258,7 +258,7 @@ export const LINES: Lines = {
       "On m'a soufflée comme une bougie. Il restait une braise.",
     ],
     special: [
-      "J'ai été le feu, un petit moment. La maison a adoré.",
+      "Le feu m'a enfin accueillie. Quel foyer chaleureux !",
       "J'ai flambé tout entière. Rien de tel pour le teint.",
     ],
     encore: [
@@ -295,11 +295,11 @@ export const LINES: Lines = {
       'どなたかに消されました。大丈夫、火種が残ってましたから。',
     ],
     special: [
-      'しばらく私が火でした。薪を取りに行かずに済みました。',
+      '火がとうとう迎え入れてくれました。温かいご家庭ですね。',
       'しっぽの先まで燃えました。お肌にいいんですよ、これ。',
     ],
     encore: [
-      '炎はおいしくいただきました。白いのは包み紙ですよね。',
+      '炎はおいしくいただきました。ふわふわは包み紙ですよね。',
       'しゃっくり一つで、デザートに火が。便利な家ですね。',
     ],
   },
@@ -348,7 +348,7 @@ export const LINES: Lines = {
       'Alguém me apagou. Não faz mal, sobrou uma faísca.',
     ],
     special: [
-      'Por um tempinho o fogo fui eu. Nem precisou de lenha.',
+      'O fogo enfim me acolheu. Que lar mais caloroso!',
       'Peguei fogo inteirinha. Faz um bem danado pra pele.',
     ],
     encore: [

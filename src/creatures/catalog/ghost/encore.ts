@@ -26,7 +26,7 @@ const CURTAIN: HalfRows = {
 }
 /** The air goes out of it. */
 const SINKING: HalfRows = {
-  ...Object.fromEntries(Array.from({ length: 8 }, (_, row) => [row, '............'])),
+  0: '............', 1: '............', 2: '............', 3: '............', 4: '............', 5: '............', 6: '............', 7: '............',
   8: '.......SSSSS', 9: '.....SSSSSSS', 10: '....SSS..SSS', 11: '...SS.....SS', 12: '...SS.....SS', 13: '..SSSS...SSS', 14: '..SSSSSSSSSS', 15: '.SSSSSSSSSSS', 16: 'SSSSS.SSSSSS', 17: 'SSSS.SSSSSSS', 18: 'SSSSSSSS..SS', 19: '.SSS..SSSSSS',
 }
 
@@ -34,7 +34,7 @@ const DOME = ['.....OOOO.....', '...OO    OO...', '..O        O..', '.O         
 const SIDES = ['O            O', 'O            O']
 const HEM = ['O  OO    OO  O', ' OO  OOOO  OO ']
 
-const props = {
+const props = () => ({
   cloth: mirrored(['SSSSSSSSSSSSSS', 'SSSSSSSSSSSSSS', 'SSSSSS.SSSSSSS', 'SSSSS.SSSSSSSS', 'SSSSS.SSSSS.SS', 'SSSSSSSSSSS.SS', 'SS.SSSSS.SSSSS', 'S...SSS...SS..']),
   /** The other ghost, half as large. */
   small: [...DOME, 'O   EE  EE   O', 'O   EE  EE   O', ...SIDES, ...HEM],
@@ -47,7 +47,7 @@ const props = {
   // It is under the sheet now, which trails behind it.
   train: solid(['..............SSSSSSS...', '............SSSSSSSSSSS.', '...........SSSSSSSSSSSSS', '..........SSS    SS    S', '.........SSSS EE SS EE S', '........SSSSS EE SS EE S', '...SSSSSSSSSS    SS    S', 'SSSSSS.SSSSSSSSSSSSSSSSS', '.SSSSSSSSS.SSSSSSS.SSSS.']),
   peek: solid(['....SSSSSSSS....', '..SSSSSSSSSSSS..', '.SSSSSSSSSSSSSS.', '.SS    SS    SS.', 'SSS EE SS EE SSS', 'SSS EE SS EE SSS', 'SSS    SS    SSS', 'SSSSSSSSSSSSSSSS', 'SSSSSSSSSSSSSSSS', 'SSSS.SSSSSSS.SSS', '.SS...SSS.....S.']),
-} satisfies Special['props']
+} satisfies Special['props'])
 
 const sheet = (rows: Partial<Pick<SceneStep, 'left' | 'right'>>, step: Omit<SceneStep, 'left' | 'right'>): SceneStep => ({ left: SHEET, right: SHEET, ...rows, ...step })
 const SMALL_BY: Placed = ['smallSmiles', -2, 12]
@@ -84,16 +84,16 @@ export const ENCORE: Special = {
     sheet(both({ ...WAVING, ...HOWL }), { x: 10, lift: 4, over: [['smallBoo', -2, 9]], ms: 160 }),
     // That was too much for somebody.
     sheet(both(SINKING), { eyes: 'none', x: 4, over: [['smallRight', -2, 12]], ms: 100 }),
-    { isGone: true, over: [['heap', 2, 16], ['smallRight', -2, 11]], ms: 200 },
+    { isGone: true, over: [['heap', 2, 16], ['smallRight', -2, 12]], ms: 200 },
     { isGone: true, over: [['heap', 2, 16], SMALL_BY], ms: 160 },
-    { isGone: true, over: [['train', -2, 12]], ms: 160 },
-    { left: HAND_UP, eyes: 'right', x: -18, over: [['train', 6, 12]], ms: 120 },
-    { eyes: 'right', x: -12, over: [['train', 12, 12]], ms: 120 },
-    { right: HAND_UP, eyes: 'right', x: -6, over: [['train', 20, 12]], ms: 160 },
+    { isGone: true, over: [['train', -2, 13]], ms: 160 },
+    { left: HAND_UP, eyes: 'right', x: -18, over: [['train', 6, 13]], ms: 120 },
+    { eyes: 'right', x: -12, over: [['train', 12, 13]], ms: 120 },
+    { right: HAND_UP, eyes: 'right', x: -6, over: [['train', 20, 13]], ms: 160 },
     { eyes: 'right', ms: 160 },
-    { left: HAND_UP, x: -10, mouth: 'open', lift: 4, over: [['peek', 14, 12]], ms: 160 },
-    { ...both(HAND_UP), x: -10, mouth: 'open', lift: 4, over: [['peek', 14, 8]], ms: 120 },
-    { ...both(HAND_UP), x: -4, over: [['peek', 20, 12]], ms: 100 },
+    { left: HAND_UP, x: -10, mouth: 'open', lift: 4, over: [['peek', 14, 13]], ms: 160 },
+    { ...both(HAND_UP), x: -10, mouth: 'open', lift: 4, over: [['peek', 14, 9]], ms: 120 },
+    { ...both(HAND_UP), x: -4, over: [['peek', 20, 13]], ms: 100 },
     { eyes: 'boredRight', ms: 200 },
     { ms: 120 },
   ],

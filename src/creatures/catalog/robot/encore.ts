@@ -8,8 +8,13 @@ const ARM_UP: HalfRows = {
   0: 'P.PP........AA', 1: 'PPPP........AA', 2: 'PPPP.........O', 3: '.PP.OOOOOOOOOO', 4: 'OO.O..........', 5: 'OO.O...VVVVVVV', 6: 'OO.O.VV.......', 7: 'OOOO.V........', 8: 'O.OO.V........', 9: 'O.OO.V........', 10: 'O.OO.V........',
   11: 'OO.O.V........', 12: '.OO.OOOOOOOOOO', 13: '..OO.......O..', 14: '...OOOOOOOOOOO', 15: '....OO........', 16: '....O.PPPPPP', 17: '....O.P.PP.P', 18: '....O.PPPPPP',
 }
+/** The same with the lamp out, and with the screen out as well. */
+const ARM_UP_DARK: HalfRows = { ...ARM_UP, 0: 'P.PP........OO', 1: 'PPPP........OO' }
+const ARM_UP_OFF: HalfRows = { ...ARM_UP_DARK, 5: 'OO.O..........', 6: 'OO.O..........', 7: 'OOOO..........', 8: 'O.OO..........', 9: 'O.OO..........', 10: 'O.OO..........', 11: 'OO.O..........' }
 /** Both fists out at the sides. */
 const FIST: HalfRows = { 13: 'PPP......O..', 14: 'PPPOOOOOOOOO', 15: 'PPPOO.......', 16: '....O.PPPPPP', 17: '....O.P.PP.P', 18: '....O.PPPPPP' }
+/** No arm to be seen: its hands are somewhere else. */
+const ARMLESS: HalfRows = { ...FIST, 13: '.........O..', 14: '....OOOOOOOO', 15: '....O.......' }
 const STAMPING: HalfRows = { ...FIST, 18: '..OOO.PPPPPP', 19: '............' }
 /** An arm hangs to the ground. */
 const LIMP: HalfRows = { 15: '...OO.......', 16: '..O.O.PPPPPP', 17: '..O.O.P.PP.P', 18: 'PPP.O.PPPPPP', 19: 'P.P.OO......' }
@@ -73,7 +78,7 @@ export const ENCORE: Special = {
     feels(['heart1', 9, 12], both(FIST)),
     feels(['heart3', 5, 9], both({ ...FIST, ...LAMP_OFF })),
     feels(['heart2', 7, 12], { left: ARM_UP, right: FIST }),
-    feels(['heart4', 4, 7], { ...both({ ...ARM_UP, 0: 'P.PP........OO', 1: 'PPPP........OO' }), x: -2 }),
+    feels(['heart4', 4, 7], { ...both(ARM_UP_DARK), x: -2 }),
     feels(['heart3', 5, 9], { ...both(ARM_UP), x: 2 }),
     feels(['heart5', 1, 4], { ...both(STAMPING), x: -2 }),
     feels(['heart4', 4, 7], { ...both(FIST), x: 2 }),
@@ -86,12 +91,12 @@ export const ENCORE: Special = {
     { ...both(OFF), eyes: 'none', over: [['smoke', 8, 0]], ms: 160 },
     { ...both({ ...OFF, ...DROOPING, 10: 'OO..........', 11: '.O..........' }), eyes: 'none', over: [['smokeThin', 8, 0]], ms: 160 },
     // It has a spare one.
-    { left: { ...ARM_UP, 0: 'P.PP........OO', 1: 'PPPP........OO', 5: 'OO.O..........', 6: 'OO.O..........', 7: 'OOOO..........', 8: 'O.OO..........', 9: 'O.OO..........', 10: 'O.OO..........', 11: 'OO.O..........' }, right: OFF, eyes: 'none', over: [['fuse', -2, 0]], ms: 160 },
-    { left: { ...OFF, ...FIST }, right: OFF, eyes: 'none', over: [['fuse', 8, 20]], ms: 120 },
+    { left: ARM_UP_OFF, right: OFF, eyes: 'none', over: [['fuse', -2, 0]], ms: 160 },
+    { left: { ...OFF, ...FIST, 19: '....OO......' }, right: OFF, eyes: 'none', over: [['fuse', 8, 20]], ms: 120 },
     { ...both(LAMP_OFF), eyes: 'boredLeft', ms: 120 },
     { eyes: 'boredRight', ms: 120 },
     feels(['heart1', 9, 12], { ms: 160 }),
-    { ...both(FIST), eyes: 'none', over: [['hands', 4, 8], ['heart1', 9, 0]], ms: 240 },
+    { ...both(ARMLESS), eyes: 'none', over: [['hands', 4, 8], ['heart1', 9, 0]], ms: 240 },
     { left: ARM_UP, eyes: 'smiling', ms: 160 },
     { ms: 120 },
   ],

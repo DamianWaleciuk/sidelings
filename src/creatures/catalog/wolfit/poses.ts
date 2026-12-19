@@ -88,6 +88,14 @@ export const FLEX_UP: HalfRows = {
   ...NO_ARM,
 }
 
+/** An ear knocked flat. */
+export const EAR_BENT: HalfRows = {
+  0: '..........',
+  1: '..........',
+  2: 'OOOO.O.O.O',
+  3: '.WWWOOOO.O',
+}
+
 // Poses of its special scene, where it charges power.
 
 /** Knees bent out wide, fists at the hips, ready to charge. */

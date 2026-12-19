@@ -31,7 +31,7 @@ export const LINES: Lines = {
       'That was my old Boo. I had it out of storage for an hour.',
     ],
     encore: [
-      'Another ghost worked under my sheet. Half-size, full-time.',
+      'I put the sheet on. It had four eyes. I had brought two.',
       'The little one howled better. The sheet followed the talent.',
     ],
   },
@@ -65,7 +65,7 @@ export const LINES: Lines = {
       'To było moje stare „bu”. Zęby miało jeszcze własne.',
     ],
     encore: [
-      'Pod prześcieradłem straszył już ktoś. Pół duszka, cały etat.',
+      'Włożyłem prześcieradło. Miało czworo oczu. Moich dwoje.',
       'Mały straszył lepiej. Prześcieradło poszło za talentem.',
     ],
   },
@@ -99,7 +99,7 @@ export const LINES: Lines = {
       'Auf dieses Buh war ich stolz. Der Kiefer knackte noch lange.',
     ],
     encore: [
-      'Unter dem Laken spukte schon wer. Halbe Größe, volle Stelle.',
+      'Ich zog das Laken über. Es hatte vier Augen. Ich nur zwei.',
       'Der Kleine spukte besser. Das Laken ging an den Nachwuchs.',
     ],
   },
@@ -133,7 +133,7 @@ export const LINES: Lines = {
       'Ese «¡bu!» lo ensayé un siglo. Me salió con dientes y todo.',
     ],
     encore: [
-      'Bajo la sábana asustaba otro. Media talla, jornada completa.',
+      'Me puse la sábana. Tenía cuatro ojos. Yo había traído dos.',
       'El pequeño asustaba mejor. Se quedó la sábana y mi puesto.',
     ],
   },
@@ -167,7 +167,7 @@ export const LINES: Lines = {
       "C'était mon « bouh » d'antan. Il avait encore ses dents.",
     ],
     encore: [
-      'Un autre hantait sous mon drap. Demi-taille, plein temps.',
+      "J'ai enfilé le drap. Il avait quatre yeux. J'en avais deux.",
       "Le petit faisait plus peur. J'ai pris ma retraite sans drap.",
     ],
   },
@@ -201,7 +201,7 @@ export const LINES: Lines = {
       'あの「ばあ」は昔の十八番だった。歯も全部そろっていた。',
     ],
     encore: [
-      'シーツの下で、別の幽霊が働いていた。半人前の背丈で。',
+      'シーツをかぶった。目が四つあった。持参したのは二つだった。',
       '小さいほうが怖かった。シーツはあの子に譲った。',
     ],
   },
@@ -235,7 +235,7 @@ export const LINES: Lines = {
       'Aquele "bu" era antigo. Ainda tinha todos os dentes.',
     ],
     encore: [
-      'Outro assombrava no meu lençol. Meio tamanho, turno inteiro.',
+      'Vesti o lençol. Tinha quatro olhos. Eu só levei dois.',
       'O pequeno assombrava melhor. O lençol ficou com o talento.',
     ],
   },

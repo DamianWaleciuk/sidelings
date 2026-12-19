@@ -13,7 +13,7 @@ const CHEEKS: HalfRows = { 4: '.OO...........', 5: 'OO............', 6: 'O......
 /** What it has swallowed is on its way down. */
 const GULP: HalfRows = { 6: 'O...........', 7: '.O........NN', 8: '..OOO.......', 9: '...OO.......', 10: '..OO........', 11: '..OO........', 12: '..OOO...PP..' }
 /** Nose up: this is not for eating. */
-const DISGUST: HalfRows = { 5: 'O........N..', 6: 'O........NN.', 7: '.O........NN', 8: '..O......N..', 9: '...OOO......' }
+const DISGUST: HalfRows = { 5: 'O...........', 6: 'O...........', 7: '.O........NN', 8: '..O......N..', 9: '...OOO......' }
 
 const props = () => ({
   log: ['KKKKKKKKKKKKKKKKKKKKKKKKKKKK', 'K..KKKKKKK.KKKKKKKKKK..KKKKK', 'KKKKKK.KKKKKKKK..KKKKKKKKKKK', '.KKKKKKKKKKKKKKKKKKKKKKKKKK.'],
@@ -31,7 +31,7 @@ const props = () => ({
   drawnIn: ['..F.............', '.FGF............', '.FGGF...........', 'FGGGFF..........', 'FGYYGGFFFFFF....', 'FFGYYYYYGGGGFFF.', '.FFGGGYYYYYYYGGF', '....FFFFGGGGGFF.'],
   drawnOut: ['....FFFFFGGFF...', '..FFGGGGYYYGGFF.', '....FFGGYYYYYGGF', '........FFFGGFF.'],
   /** Its cheeks glow. */
-  glow: Array<string>(8).fill('FFFF....................FFFF'),
+  glow: Array<string>(8).fill('FFFF......................FF'),
   ember: ['.FGGGGF.', 'FGYYYYGF', 'FGYYYYGF', '.FGGGGF.'],
   smoke: ['..W...', '.WW...', '..WW..', '...W..'],
   fireball: ['..FF..', '.FGGF.', 'FGYYGF', 'FGYYGF', '.FGGF.', '..FF..'],
@@ -45,7 +45,7 @@ const toasts = (at: number, mallow: string, step: Partial<SceneStep>, ...more: P
 /** Those it has left before lie beside it. */
 const HEAP: Placed[] = [['toasted', 10, 14], ['toasted', 18, 14]]
 const TOP: Placed = ['toasted', 14, 8]
-const leaves = (at: number, step: Partial<SceneStep>, ...more: Placed[]): SceneStep => ({ x: -4, lift: 4, ms: 120, ...step, over: [LOG, [at % 2 ? 'fireHigh' : 'fire', -2, 16], ...HEAP, ...more] })
+const leaves = (at: number, step: Partial<SceneStep>, ...more: Placed[]): SceneStep => ({ x: -2, lift: 4, ms: 120, ...step, over: [LOG, [at % 2 ? 'fireHigh' : 'fire', -2, 16], ...HEAP, ...more] })
 
 /** Toasts a marshmallow. It catches fire, and that is the part worth eating. */
 export const ENCORE: Special = {
@@ -71,18 +71,18 @@ export const ENCORE: Special = {
     toasts(0, 'toasted', { left: { ...CHEEKS, ...ARM_LOW }, right: { ...CHEEKS, ...TAIL_UP }, eyes: 'smiling', lit: [['glow', -2, 4]] }),
     toasts(1, 'toasted', { left: { ...GULP, ...ARM_LOW }, right: GULP, eyes: 'closed' }, ['ember', 10, 8]),
     toasts(0, 'toasted', { left: { ...GULP, ...ARM_LOW }, right: { ...GULP, ...TAIL_UP }, eyes: 'closed' }, ['ember', 10, 14]),
-    toasts(1, 'toasted', { right: TAIL_UP, eyes: 'smiling', ms: 200 }, ['smoke', 18, 8]),
+    toasts(1, 'toasted', { right: TAIL_UP, eyes: 'smiling', ms: 200 }),
     // And this?
     toasts(0, 'toasted', { ms: 160 }),
     toasts(1, 'toasted', { left: { ...DISGUST, ...ARM_LOW }, right: DISGUST, eyes: 'boredLeft', ms: 240 }),
     { left: ARM_HIGH, eyes: 'left', x: 0, lift: 4, over: [LOG, ['fire', -2, 16], ['toasted', 2, -2]], ms: 100 },
-    { left: ARM_OUT, right: ARM_HIGH, eyes: 'right', x: -2, lift: 4, over: [LOG, ['fireHigh', -2, 16], ['toasted', 12, -4]], ms: 100 },
+    { left: ARM_OUT, right: ARM_HIGH, eyes: 'right', x: -2, lift: 4, over: [LOG, ['fireHigh', -2, 16], ...HEAP, ['toasted', 12, -4]], ms: 100 },
     leaves(0, { eyes: 'right' }, ['toasted', 18, 0]),
     leaves(1, { right: ARM_HIGH, eyes: 'right', ms: 160 }, TOP),
     // Oh, pardon.
     leaves(0, { ...both(CHEEKS), eyes: 'closed', ms: 160 }, TOP),
-    leaves(1, { ...both(GULP), eyes: 'closed', mouth: 'open' }, TOP, ['fireball', 10, 6]),
-    leaves(0, { eyes: 'right' }, TOP, ['flame', 14, 5]),
+    leaves(1, { ...both(GULP), eyes: 'closed', mouth: 'open' }, TOP, ['fireball', 12, 6]),
+    leaves(0, { eyes: 'right' }, TOP, ['flame', 12, 5]),
     leaves(1, { left: ARM_HIGH, eyes: 'right', ms: 160 }, TOP, ['flameHigh', 14, 2]),
     leaves(0, { ...both(ARM_HIGH), eyes: 'smiling', ms: 240 }, TOP, ['flameHuge', 14, -2], ['flame', 18, 10]),
     { ...both(CHEEKS), eyes: 'smiling', over: [['smoke', 8, 0]], ms: 160 },

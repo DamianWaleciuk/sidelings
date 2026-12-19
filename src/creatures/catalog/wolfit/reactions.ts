@@ -2,14 +2,11 @@ import { mirrored } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Reactions } from '../../model/reactions'
-import { FLEX_HALF, FLEX_UP } from './poses'
+import { EAR_BENT, FLEX_HALF, FLEX_UP } from './poses'
 
 /** Takes it on the chest: the chest thrown out, the hoodie a dot wider, and an ear knocked flat. Nothing much. */
 const CHEST_OUT: HalfRows = {
-  0: '..........',
-  1: '..........',
-  2: 'OOOO.O.O.O',
-  3: '.WWWOOOO.O',
+  ...EAR_BENT,
   16: '.OHHHHHHHH',
   17: 'O.HHHHHHHH',
   18: 'O.HHHHHHHH',

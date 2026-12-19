@@ -1,5 +1,5 @@
 import { both } from '../../model/scene'
-import { CROUCH, FLEX_HALF, FLEX_UP } from './poses'
+import { CROUCH, EAR_BENT, FLEX_HALF, FLEX_UP } from './poses'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Placed, SceneStep, Special } from '../../model/scene'
@@ -16,7 +16,7 @@ const WIND_UP: HalfRows = { ...FLEX_HALF, 8: 'YYYY........', 9: 'YYYY......NN', 
 const FLEXED: HalfRows = { ...FLEX_UP, 4: 'YYY.HHHHHHHH', 5: 'YYY.HHHHHHHH', 6: 'YYY.........', 7: 'YYY.........' }
 /** An ear bent by what hit it, the arms flung out. */
 const REELING: HalfRows = {
-  0: '..........', 1: '..........', 2: 'OOOO.O.O.O', 3: '.WWWOOOO.O', 16: 'YYYOOHHHHHHH', 17: 'YYYOOHHHHHHH', 18: 'YYY..HHHHHHH', 19: '.....HHHHHHH', 20: '......KKKKKK', 21: '......KKKKKK',
+  ...EAR_BENT, 16: 'YYYOOHHHHHHH', 17: 'YYYOOHHHHHHH', 18: 'YYY..HHHHHHH', 19: '.....HHHHHHH', 20: '......KKKKKK', 21: '......KKKKKK',
   22: '....KKKKKK..', 23: '...KK....K..', 24: '..SSSS......', 25: '.S.S.SS.....', 26: 'SSSSSSSS....', 27: 'SSSSSSS.....',
 }
 
@@ -76,9 +76,9 @@ export const ENCORE: Special = {
     // What is that?
     spars([STILL, ['glove', 8, 20], ['glove', 16, 20]], { ms: 160 }),
     spars([STILL, ['gloveUp', 8, 12], ['gloveUp', 16, 12]], { ...both(BUMP), eyes: 'open', ms: 160 }),
-    spars([['bagBack', 8, 0], ['gloveOut', 8, 12], ['glove', 16, 16]], { ...both(REELING), eyes: 'closed', x: -8, ms: 80 }),
-    spars([STILL, ['glove', 8, 16], ['glove', 16, 12]], { eyes: 'closed', x: -8, ms: 80 }),
-    spars([['bagBack', 8, 0], ['gloveOut', 4, 20], ['glove', 16, 12]], { ...both(CROUCH), eyes: 'closed', mouth: 'open', x: -8, ms: 80 }),
+    spars([['bagBack', 8, 0], ['gloveOut', 10, 12], ['glove', 16, 16]], { ...both(REELING), eyes: 'closed', x: -6, ms: 80 }),
+    spars([STILL, ['glove', 8, 16], ['glove', 16, 12]], { eyes: 'closed', x: -6, ms: 80 }),
+    spars([['bagBack', 8, 0], ['gloveOut', 4, 20], ['glove', 16, 12]], { ...both(CROUCH), eyes: 'closed', mouth: 'open', x: -6, ms: 80 }),
     spars([STILL, ['glove', 8, 24], ['glove', 16, 12]], { ...both(REELING), eyes: 'crossed', ms: 160 }),
     spars([['bagBack', 8, 0], ['gloveUp', 2, 12], ['glove', 16, 16]], { ...both(REELING), eyes: 'crossed', lift: 8 }),
     spars([['bagNudged', 14, 0], ['gloveUp', 6, 4], ['glove', 16, 16]], { ...both(CROUCH), eyes: 'none', lift: 24, ms: 120 }),

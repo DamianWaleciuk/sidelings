@@ -44,12 +44,12 @@ export const LINES: Lines = {
     ],
     risen: ['Cause of death: one index finger. Rebooted. Hello.', '"Pushing up daisies." I pushed. They were up already.'],
     special: [
-      'Launch: complete. Landing: also complete. Rather suddenly.',
+      'Flight time: 2 seconds. I had packed for 3 days.',
       '"The sky is the limit." I checked. The limit was the floor.',
     ],
     encore: [
       'Love: 340%. Fuse: 10 amps. One of them gave way.',
-      'Joy, grief, anger: passed. The fourth one costs me fuses.',
+      '"Follow your heart." I tried. It left by the aerial.',
     ],
   },
   pl: {
@@ -94,7 +94,7 @@ export const LINES: Lines = {
     ],
     risen: ['Przyczyna zgonu: palec wskazujący. Uruchomiono ponownie.', '„Kopnął w kalendarz”. Kalendarz przeprosiłem. Wróciłem.'],
     special: [
-      'Start: zgodny z planem. Lądowanie: zgodne z grawitacją.',
+      'Czas lotu: 2 sekundy. Spakowałem się na 3 dni.',
       '„Twarde lądowanie”. Potwierdzam. Podłoga też.',
     ],
     encore: [
@@ -144,7 +144,7 @@ export const LINES: Lines = {
     ],
     risen: ['Todesursache: ein Zeigefinger. Neustart geglückt. Hallo.', '„Er hat den Löffel abgegeben.“ Ich hätte ihn gern zurück.'],
     special: [
-      'Start: planmäßig. Landung: auch. Nur der Boden kam früher.',
+      'Flugzeit: 2 Sekunden. Gepackt hatte ich für 3 Tage.',
       '„Komm mal wieder runter.“ Erledigt. Mit einer Beule.',
     ],
     encore: [
@@ -194,7 +194,7 @@ export const LINES: Lines = {
     ],
     risen: ['Causa de la muerte: un dedo índice. Reiniciado. Hola.', '«Estiró la pata.» La he medido. Está igual. Sigo aquí.'],
     special: [
-      'Despegue: correcto. Aterrizaje: correcto, pero de golpe.',
+      'Tiempo de vuelo: 2 segundos. Hice la maleta para 3 días.',
       '«Pon los pies en el suelo.» Puestos. El suelo lo ha notado.',
     ],
     encore: [
@@ -244,7 +244,7 @@ export const LINES: Lines = {
     ],
     risen: ['Cause du décès : un index. Redémarrage réussi. Bonjour.', '« Il a cassé sa pipe. » Pipe : aucune. Dossier rouvert.'],
     special: [
-      'Décollage : réussi. Atterrissage : réussi. Surtout rapide.',
+      "Durée du vol : 2 secondes. J'avais une valise pour 3 jours.",
       '« Garde les pieds sur terre. » Ils y sont. Un peu enfoncés.',
     ],
     encore: [
@@ -294,7 +294,7 @@ export const LINES: Lines = {
     ],
     risen: ['死因、人差し指。再起動しました。おはようございます。', '「星になった」とのこと。寒かったので、戻りました。'],
     special: [
-      '打ち上げ、成功。着陸、成功。床だけが驚いていました。',
+      '飛行時間、2秒。荷物は3日分、用意していました。',
       '「天にも昇る気持ち」を確認しました。帰りは早かったです。',
     ],
     encore: [
@@ -344,7 +344,7 @@ export const LINES: Lines = {
     ],
     risen: ['Causa da morte: um dedo indicador. Reiniciado. Olá.', '"Bateu as botas." Não tenho botas. Voltei para esclarecer.'],
     special: [
-      'Decolagem: no horário. Pouso: adiantado. O chão confirma.',
+      'Tempo de voo: 2 segundos. Fiz a mala para 3 dias.',
       '"Pé no chão", disseram. Os dois. Com toda a força.',
     ],
     encore: [
