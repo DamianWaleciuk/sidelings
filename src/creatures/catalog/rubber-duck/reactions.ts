@@ -1,6 +1,7 @@
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Reactions } from '../../model/reactions'
+import { SPLASH } from './special'
 
 /** This side has gone limp and lies in folds, one cup of the headphones has slipped, and the bill is askew. */
 const LEAKING: HalfRows = {
@@ -65,7 +66,7 @@ const props = {
   fullTub: BATHTUB.slice(8).map(row => row.replaceAll('.', ' ')),
   mark: BATHTUB.slice(0, 8).map(row => row.slice(0, 12)),
   tap: BATHTUB.slice(4, 8).map(row => row.slice(14)),
-  splash: ['..S....S....S....S..', 'S....S...SS...S....S', '.SS.SSS.SSSS.SSS.SS.', 'SSSSSSSSSSSSSSSSSSSS'],
+  splash: SPLASH,
   jet: [
     'SS...SSSSSSSSSS...SS',
     '...SSSSSSSSSSSSSS...',

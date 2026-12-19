@@ -4,7 +4,10 @@ import type { Special } from '../../model/scene'
 /** The sea, so many rows deep. */
 export const water = (rows: number): Grid => ['.SS...SSS...SS...SSS', 'SSSS.SSSSS.SSSS.SSSS', ...Array<string>(Math.max(0, rows - 2)).fill('SSSSSSSSSSSSSSSSSSSS')]
 
-const props = {
+/** What anything makes that breaks the water. */
+export const SPLASH: Grid = ['..S....S....S....S..', 'S....S...SS...S....S', '.SS.SSS.SSSS.SSS.SS.', 'SSSSSSSSSSSSSSSSSSSS']
+
+export const props = {
   wave: [
     '......WWWW..........',
     '...WWWWSSSSS........',

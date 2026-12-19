@@ -1,5 +1,5 @@
 import { both, mirrored } from '../../model/scene'
-import { water } from './special'
+import { SPLASH, props as scenery, water } from './special'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Placed, SceneStep, Special } from '../../model/scene'
@@ -20,12 +20,10 @@ const FACE: Grid = [
   'ZZZZSSZZZZZZ', '.ZZZSSZZZ..Z', '.ZZZSSZZ.ZZ.', '..ZZZZZZZZZZ', 'ZZ..ZZZZZZZZ', 'Z.ZZ..ZZZZZZ', 'Z.Z..ZZ..ZZZ', '..Z..Z......',
 ]
 const props = () => ({
+  ...scenery,
+  splash: SPLASH,
   sea: ['....................', ...water(6).slice(1)],
-  shallow: water(4).map(row => row.replaceAll('.', ' ')),
   deep: water(8).map(row => row.replaceAll('.', ' ')),
-  splash: ['..S....S....S....S..', 'S....S...SS...S....S', '.SS.SSS.SSSS.SSS.SS.', 'SSSSSSSSSSSSSSSSSSSS'],
-  drops: ['S........S.........S', '.....S........S.....', '', '..S.........S....S..'],
-  bubbles: ['..WW....', '..WW....', '', '', '......WW', '......WW', '', '', 'WW......', 'WW......'],
   anchor: ['..AAAA..', '..A..A..', '..AAAA..', '...AA...', '.AAAAAA.', '...AA...', 'A..AA..A', 'AAAAAAAA', '.AAAAAA.'],
   bug: ['Z..........Z', '.Z..ZZZZ..Z.', '..ZZZZZZZZ..', '..ZZZZZZZZ..', 'Z.Z..ZZ..Z.Z', '.ZZ..ZZ..ZZ.', 'Z.ZZZZZZZZ.Z', '.Z.Z.ZZ.Z.Z.'],
   wingsUp: ['WWWW.Z....Z.WWWW', 'WWWWW.ZZZZ.WWWWW', '.WWWZZZZZZZZWWW.', '..WWZZZZZZZZWW..', '....Z..ZZ..Z....', '....Z..ZZ..Z....', '....ZZZZZZZZ....', '....Z.Z..Z.Z....'],
@@ -41,7 +39,7 @@ const props = () => ({
 
 const SEA: Placed = ['sea', 0, 14]
 const SHALLOW: Placed = ['shallow', 0, 16]
-const SPLASH: Placed = ['splash', 0, 10]
+const SPRAY: Placed = ['splash', 0, 10]
 const below = (over: readonly Placed[], ms: number): SceneStep => ({ isGone: true, over: [['surface', 0, 0], ['bed', 0, 16], ...over], ms })
 
 /** Dives after a bug, though rubber floats. An anchor takes it down, it hears the bug out, and lets it go. */
@@ -56,10 +54,10 @@ export const ENCORE: Special = {
     { eyes: 'right', lift: -4, over: [['splash', 8, 12], SHALLOW], ms: 160 },
     { ...both(PUFFED), eyes: 'closed', lift: 4, over: [SEA], ms: 160 },
     { ...both(THIN), eyes: 'closed', lift: 4, over: [SEA], ms: 80 },
-    { ...both(FLAT), eyes: 'closed', lift: -4, over: [SPLASH, SEA], ms: 100 },
+    { ...both(FLAT), eyes: 'closed', lift: -4, over: [SPRAY, SEA], ms: 100 },
     { ...both(THIN), eyes: 'open', lift: 4, over: [['drops', 0, 0], SHALLOW], ms: 160 },
     { ...both(PUFFED), eyes: 'closed', over: [SEA], ms: 80 },
-    { ...both(FLAT), eyes: 'closed', lift: -8, over: [SPLASH, SEA], ms: 100 },
+    { ...both(FLAT), eyes: 'closed', lift: -8, over: [SPRAY, SEA], ms: 100 },
     { ...both(THIN), eyes: 'closed', lift: 4, over: [['drops', 0, 0, 'flip'], SHALLOW], ms: 100 },
     { eyes: 'boredLeft', over: [SEA], ms: 200 },
     // It has thought about it.
@@ -81,7 +79,6 @@ export const ENCORE: Special = {
     { left: WING_UP, eyes: 'open', lift: -4, over: [['wingsDown', 2, -4], SHALLOW], ms: 100 },
     { left: WING_UP, eyes: 'right', over: [['far', 14, 0], SEA], ms: 100 },
     { left: WING_OUT, eyes: 'right', over: [['far', 18, -2], SEA], ms: 100 },
-
     { left: WING_OUT, eyes: 'smiling', over: [SHALLOW], ms: 160 },
     // Word gets round.
     { eyes: 'left', lift: -4, over: [SHALLOW, ['small', -2, 0]], ms: 140 },
