@@ -60,23 +60,23 @@ const HOT_SAUCE: Dish = {
   ],
 }
 
-/** Somebody has tried it already. The snake says it was not her. */
+/** Somebody has tried it already, and somebody else lives in it. */
 const FORBIDDEN_APPLE: Dish = {
   id: 'forbidden-apple',
-  palette: { R: '#e8334a', G: '#58d07a', B: '#b07a4a' },
+  palette: { R: '#e8334a', G: '#58d07a', B: '#b07a4a', Y: '#ffe08a' },
   grid: [
-    '.....BB.GGG.',
-    '.....BBGGGG.',
-    '.....BBGGG..',
-    '.....BB.....',
-    '.RRRR..RRRR.',
-    'RRRRRRRRRR..',
-    'RR.RRRRRR...',
-    'RR.RRRRRR...',
-    'RRRRRRRRRR..',
-    '.RRRRRRRRRR.',
-    '.RRRRRRRRR..',
-    '...RRR.RR...',
+    '.GG.BB.GG...',
+    'GGGGBBGGGG..',
+    '.GGGBBGGG...',
+    '....BB......',
+    '.RRRRRR...YY',
+    'RRRRRRRR..YY',
+    'RRRRRRRRYYY.',
+    '..RRRRRRYY..',
+    '...RRRRR....',
+    '..RRRRRR....',
+    'RRRRRRRR....',
+    '.RRR.RR.....',
   ],
 }
 

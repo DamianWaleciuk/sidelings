@@ -12,7 +12,7 @@ const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.
 
 /** From the horns to the chin, with nothing in the face. */
 const FACE_ROWS: Grid = [
-  '..H.........', '.HH...OOO...', '.HHH.O   O..', '..HHO     OO', '....O       ', '....O       ', 'O...O       ', 'OOO.O       ', '.O OO       ', '.O  O       ', '..O O       ', '...OO       ', '.....OO     ',
+  '..H.........', '.HH...OOO...', '.HHH.O   O..', '..HHO     OO', '....O       ', '....O       ', 'O...O       ', 'OO..O       ', '.OOOO       ', '.O  O       ', '..O O       ', '...OO       ', '.....OO     ',
 ]
 const withEars = (rows: Readonly<Record<number, string>>): Grid => mirrored(FACE_ROWS.map((row, at) => rows[at] ?? row))
 
@@ -48,7 +48,7 @@ const PARTS = {
   clawLow: boxed(['O.O.O...', 'OOOOO.OO', 'OOOOOOO.', '.OOOOO..']),
 
   // Its tail: the tip in its claws, and where it goes when nobody holds it.
-  tip: ['...DD...', '..DDDD..', '.DDDDDD.', 'DDDDDDDD', '...OO...', '...OO...', '...OO...', 'OOOOOOOO'],
+  tip: ['...DD...', '..DDDD..', '.DDDDDD.', 'DD.DD.DD', '...OO...', '...OO...', '...OO...', 'OOOOOOOO'],
   /** Trodden on, with a kink in it. */
   kinked: ['...OOO..', '..OO.OO.', '.DDD..OO', 'DDDDD.OO', '.DDD..OO', '..D...OO', 'OOOOOOOO'],
   low: ['....D.', '...DDD', '..DDDDD', '....D..', '....O..', '.OOO...'],
@@ -82,7 +82,6 @@ const PARTS = {
   narrow: ['E..........E', 'EEEE....EEEE'],
   // Round those that the builder draws.
   slits: mirrored(['......EE......', '......EEEEEE..', '........EEEE..']),
-  wide: mirrored(['.......EEEEEE.', '.......EEEEEE.', '.......EEEEEE.', '.......EEEEEE.']),
 } as const satisfies Special['props']
 
 type Part = keyof typeof PARTS
@@ -270,6 +269,7 @@ export const SPECIAL: Special = {
     burns({ look: 'closed', mouth: 'whistle', arms: ['hip', 'out'] }, ['fire', 14, 4], 80),
     burns({ look: 'large', mouth: 'gape', arms: 'up', body: 'flies' }, ['fireOver', 14, 12], 100, SIGNING),
     beats(-2, [['flame', 8, 16]]),
+    burns({ look: 'closed', mouth: 'flat', arms: 'out', body: 'crouches' }, ['flame', 8, 16], 80),
     beats(2, [['flameOver', 8, 16]]),
     beats(2, [['ash', 8, 20], ['puffOfSmoke', -2, 8]]),
     scene({ arms: 'behind', look: 'left', mouth: 'whistle' }, 200, [['smoke', -2, 16], ['smokeOver', 22, 16]]),

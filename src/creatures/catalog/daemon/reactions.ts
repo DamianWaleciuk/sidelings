@@ -40,13 +40,12 @@ const props = {
   circle: CIRCLE,
   /** On its way down into the floor. */
   low: mirrored(['.......LLLLL', '...LLLL.....', '...LLLL.....', '.......LLLLL']),
-  arc: ['....LLL', '..LLL..', '.LL....', 'LL.....', 'L......', 'L......', 'L......', 'LL.....', '.LL....', '..LL...'],
+  closing: mirrored(['', '...LLL', '.LLL..', '...LLL']),
   candle: CANDLE,
   lit: LIT,
   litHigh: ['..F.', '.FF.', '.FFF', '..F.'],
   eyes: ['EE......EE', 'EE......EE'],
   smokeOver: SPECIAL.props.smokeOver!,
-  puffOfSmoke: SPECIAL.props.puffOfSmoke!,
   horns: ['H..........H', 'HH........HH', 'HHH......HHH', '.HH......HH.'],
 } satisfies Reactions['props']
 
@@ -81,9 +80,9 @@ export const REACTIONS: Reactions = {
     called(80, 0, [['horns', 6, 16]]),
     // Two eyes in the star, and it is through.
     called(160, 0, [['eyes', 7, 12]]),
-    { ...pose({ body: 'flies', arms: 'up', mouth: 'broad', head: 'alert' }), lift: 4, over: [['low', 0, 20], ...candles('litHigh').slice(0, 2)], ms: 160 },
-    { ...pose({ body: 'flies', arms: 'out', mouth: 'broad' }), lift: 4, eyes: 'left', over: [['arc', -6, 4], ['arc', 22, 4, 'flip'], ...candles().slice(0, 2)], ms: 120 },
-    { ...pose({ body: 'crouches', head: 'meek' }), eyes: 'closed', over: candles('lit'), ms: 80 },
+    { ...pose({ body: 'flies', arms: 'up', mouth: 'broad', head: 'alert' }), lift: 4, over: [['low', 0, 20], ...candles('litHigh')], ms: 160 },
+    { ...pose({ body: 'flies', arms: 'up', mouth: 'grin' }), lift: 4, eyes: 'left', over: [['closing', 6, 20], ...candles('lit')], ms: 120 },
+    { ...pose({ body: 'crouches', head: 'meek' }), eyes: 'closed', over: candles('litHigh'), ms: 80 },
     // One candle, and the other.
     { ...pose({ mouth: 'puff', arms: 'hip' }), eyes: 'left', over: candles('litHigh', 'lit'), ms: 120 },
     { ...pose({ mouth: 'whistle', arms: ['out', 'hip'] }), eyes: 'left', over: candles('smokeOver', 'lit'), ms: 120 },
