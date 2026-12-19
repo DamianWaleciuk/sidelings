@@ -239,7 +239,7 @@ export const props = {
   bow: ['CC      CC', 'CCC CC CCC', 'CCCCCCCCCC', 'CCC CC CCC', 'CC  CC  CC', '   CCCC   ', '  CC  CC  ', '  C    C  '],
   loops: ['', '..OOO.....OOO...', '.O...O...O...O..', 'O.....O.O.....O.', 'O......OO.....O.', '.O....O..O...O..', '..OOOO....OOO...'],
   loopsMore: ['...OOO...OOO....OOO.....', '..O...O.O...O..O...O....', '.O.....OO....OO.....O...', '.O....O..O...OO.....O...', '..OOOO....OOO..O...O....', '................OOO.....'],
-  fork: [...Array<string>(13).fill('...FF...'), '..FFFF..', '.FFFFFF.', 'FFFFFFFF', 'FF.FF.FF', 'FF.FF.FF', 'FF.FF.FF', 'FF.FF.FF'],
+  fork: [...Array<string>(14).fill('...FF...'), '.FFFFFF.', ...Array<string>(5).fill('FF FF FF')],
   woundLow: wound([4, 6, 8, 10, 12, 13, 14, 14], 0),
   woundMid: wound([4, 6, 7, 8, 9, 9, 10, 10, 11, 11, 12, 12], 1),
   woundHigh: wound([3, 5, 6, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 8, 7], 2),
@@ -282,7 +282,7 @@ const steps = [
   shown(100, at('bang', 10, 0), as({ ...LOW_TOO, eyes: 'huge', arms: 'up' })),
   shown(160, at('question', 10, 0), as({ ...LOW, eyes: 'huge', arms: 'reaches' })),
   // And where does this one go?
-  shown(200, at('question', 10, 0), at('lead'), as({ ...LOW_TOO, eyes: 'right' })),
+  shown(200, at('question', 10, 0), at('lead'), as({ ...LOW_TOO, eyes: 'right', arms: 'out' })),
   shown(120, at('leadHangs'), as({ body: 'slumps', eyes: 'right' })),
   shown(200, as({ isFaceless: true }), at('back', 10, 8), at('leadBack'), at('bow', 12, 16)),
   shown(160, at('leadHangs'), as({ body: 'bristles', eyes: 'wide', isGasping: true })),

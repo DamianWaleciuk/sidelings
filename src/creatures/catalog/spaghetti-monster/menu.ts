@@ -66,9 +66,9 @@ const GARLIC_BREAD: Dish = {
   palette: { D: '#d08a45', Y: '#ffe9a8', G: '#58c26a' },
   grid: [
     '.DDDDDDDDDD.',
-    'DD........DD',
-    'D..........D',
-    'DD........DD',
+    'DDYYYYYYYYDD',
+    'DYYYYYYYYYYD',
+    'DDYYYYYYYYDD',
     '.DGG.YYYGGD.',
     '.DGG.YYYGGD.',
     '.DYYYYYY.YD.',
