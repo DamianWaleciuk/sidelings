@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'One gear, and you get a new kitchen. /sidelings feed.',
     ],
     risen: ["There's a typo on my gravestone. I'm having the hill redone.", 'A second life? I had one planned anyway. In Rust.'],
+    special: [
+      'Square, gear, crumb. Right. Back to the square, then.',
+      "One snip too many. I'll start again, from a mountain.",
+    ],
+    encore: [
+      'Same castle, same crooked tower. Shall I build it again?',
+      'The sea took my castle. At last, a colleague. From the top!',
+    ],
   },
   pl: {
     hello: ['Dzień dobry. Nie. Dobry dzień. Nie. Zacznę jeszcze raz.', 'Wchodź, wchodź! Tylko nie po progu, próg piszę od nowa.', 'Przeczytałem wycieraczkę. Zostawiłbym wykrzyknik.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Jeden trybik i masz całą nową kuchnię. /sidelings feed.',
     ],
     risen: ['Na nagrobku literówka. Zamówiłem nowy, razem z górką.', 'Drugie życie? I tak je miałem w planach. W Ruście.'],
+    special: [
+      'Był kwadrat, był trybik, został okruszek. No to od kwadratu.',
+      'O jedno ciach za dużo. Następny trybik zrobię z całej góry.',
+    ],
+    encore: [
+      'Zamek ten sam, wieża tak samo krzywa. To co, jeszcze raz?',
+      'Morze skasowało mi zamek. Swój chłop. Stawiam od nowa.',
+    ],
   },
   de: {
     hello: ['Guten Tag. Nein. Tag, guter. Nein. Ich fang noch mal an.', 'Deine Fußmatte ist nett. Das W würde ich behalten.', 'Da bist du ja! Dann geht es los. Also, von vorn.'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Ein Zahnrad, und die Küche wird neu. /sidelings feed.',
     ],
     risen: ['Tippfehler auf dem Grabstein. Der Hügel wird neu gemacht.', 'Zweites Leben, erster Satz: Ich fange noch einmal an.'],
+    special: [
+      'Quadrat, Zahnrad, Krümel. Gut, dann zurück zum Quadrat.',
+      'Einmal zu viel gezwickt. Jetzt erfinde ich das Rad neu.',
+    ],
+    encore: [
+      'Dieselbe Burg, derselbe schiefe Turm. Und gleich noch mal.',
+      'Auf Sand gebaut? Klar. So darf ich öfter von vorn anfangen.',
+    ],
   },
   es: {
     hello: ['Hola. No. Muy buenas. No. Espera, lo escribo desde cero.', 'He leído tu felpudo. Yo conservaría la B.', '¡Por fin! Ya podemos empezar. Bueno, volver a empezar.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       'Un engranaje y te hago otra cocina. /sidelings feed.',
     ],
     risen: ['Mi lápida traía una errata. He pedido otro cementerio.', 'Resucité al tercer borrador.'],
+    special: [
+      'Cuadrado, engranaje, migaja. Nada, otra vez al cuadrado.',
+      'Un tijeretazo de más y adiós rueda. Toca reinventarla.',
+    ],
+    encore: [
+      'El mismo castillo, la misma torre torcida. ¿Lo repetimos?',
+      'Vino el mar y lo borró todo. Por fin un colega. ¡De cero!',
+    ],
   },
   fr: {
     hello: ["Bonjour. Non. Bien le bonjour. Non. Attends, je la refais.", "J'ai lu ton paillasson. Je garderais le B.", 'Te voilà ! On peut commencer. Enfin, recommencer.'],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       "Un engrenage, et t'as une cuisine neuve. /sidelings feed.",
     ],
     risen: ['Une coquille sur ma tombe. On regrave tout, crabe compris.', "Une deuxième vie ? C'était prévu. En Rust."],
+    special: [
+      'Carré, engrenage, miette. Bon, je repars du carré.',
+      "Un coup de pince de trop. Je m'en vais réinventer la roue.",
+    ],
+    encore: [
+      'Même château, même tour de travers. Allez, on le refait ?',
+      'La mer efface sans demander. Enfin une collègue ! Je refais.',
+    ],
   },
   ja: {
     hello: ['こんにちは。いや、やあ。いや、どうも。最初からやります。', '玄関マットを読みました。「い」は残しましょう。', '来ましたね。では始めましょう。つまり、また一から。'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       '歯車ひとつで、台所を新築します。 /sidelings feed',
     ],
     risen: ['墓石に誤字がありました。山から切り出し直しです。', '成仏の手引きを読みました。第一章から書き直します。'],
+    special: [
+      '四角、歯車、粒。なるほど。では、四角からやり直します。',
+      'ひと切り多かったです。次は車輪の再発明から始めます。',
+    ],
+    encore: [
+      '同じ城に、同じ傾いた塔です。では、もう一度最初から。',
+      '砂上の楼閣が流れました。いい機会です。また砂からです。',
+    ],
   },
   pt: {
     hello: ['Oi. Não. Olá. Não. Espera aí, vou escrever do zero.', 'Li o seu capacho. Eu ficaria só com o B.', 'Pode entrar, a casa é sua! A próxima versão é comigo.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Uma engrenagem e você ganha outra cozinha. /sidelings feed.',
     ],
     risen: ['Erro de digitação na lápide. Vão refazer o morro inteiro.', 'Segunda vida? Já estava no cronograma. Em Rust.'],
+    special: [
+      'Quadrado, engrenagem, farelo. Bom, de volta ao quadrado.',
+      'Um corte a mais e adeus, roda. Agora é reinventar.',
+    ],
+    encore: [
+      'Mesmo castelo, mesma torre torta. Faço mais uma vez?',
+      'O mar apagou tudo sem perguntar. Que colega! Do zero, então.',
+    ],
   },
 }

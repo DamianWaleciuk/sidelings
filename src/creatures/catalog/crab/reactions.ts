@@ -25,7 +25,7 @@ const CASTLE: Grid = mirrored([
 ])
 const FLAG: Grid = ['FFFFFF.', 'FFFFFFF', 'FFFFFF.', 'FF.....', 'SS.....', 'SS.....']
 
-const props = {
+export const props = {
   castle: CASTLE,
   flag: FLAG,
   /** What is left of it, lower each time. */
