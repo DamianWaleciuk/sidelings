@@ -45,6 +45,14 @@ export const LINES: Lines = {
       "Not 'dead'. 'Frozen'. I had to restart myself by hand.",
       'Down there, somebody asked what I run. I nearly stayed.',
     ],
+    special: [
+      "Not 'sliding'. 'Migrating'. The landing needs a patch.",
+      "That snowdrift wasn't in the manual. I shall add a page.",
+    ],
+    encore: [
+      "I didn't 'fall in'. I 'accepted an invitation'. From a fish.",
+      'A fish in evening dress. Under the ice, they have standards.',
+    ],
   },
   pl: {
     hello: [
@@ -89,6 +97,14 @@ export const LINES: Lines = {
     risen: [
       'Nie „umarł”, tylko „zamarzł”. Restart zrobiłem ręcznie.',
       'Tam na dole ktoś spytał o mój system. O mało nie zostałem.',
+    ],
+    special: [
+      'Nie „ślizgałem się”, tylko „migrowałem”. Z twardym końcem.',
+      'Tej zaspy nie było w dokumentacji. Dopiszę rozdział.',
+    ],
+    encore: [
+      'Nie „wpadłem”, tylko „przyjąłem zaproszenie”. Od ryby.',
+      'Ryba w smokingu. Pod lodem wciąż trzymają poziom.',
     ],
   },
   de: {
@@ -135,6 +151,14 @@ export const LINES: Lines = {
       'Nicht „tot“, sondern „eingefroren“. Neustart von Hand.',
       'Drüben fragte jemand nach meinem System. Fast blieb ich da.',
     ],
+    special: [
+      'Nicht „gerutscht“, sondern „migriert“. Mit harter Landung.',
+      'Die Schneewehe fehlt in der Doku. Ich ergänze ein Kapitel.',
+    ],
+    encore: [
+      'Nicht „reingefallen“. Ich folgte der Einladung eines Fischs.',
+      'Ein Fisch im Smoking. Unter dem Eis hat man noch Niveau.',
+    ],
   },
   es: {
     hello: [
@@ -179,6 +203,14 @@ export const LINES: Lines = {
     risen: [
       'No es «muerto», es «congelado». Me reinicié a mano.',
       'Allí abajo preguntaron por mi sistema. Casi me quedo.',
+    ],
+    special: [
+      'No «resbalé», «migré». Con un aterrizaje algo brusco.',
+      'Ese montón de nieve no sale en la documentación. Lo añadiré.',
+    ],
+    encore: [
+      'No me «caí» al agua. «Acepté una invitación». De un pez.',
+      'Un pez de esmoquin. Bajo el hielo aún guardan las formas.',
     ],
   },
   fr: {
@@ -225,6 +257,14 @@ export const LINES: Lines = {
       'On ne dit pas « mort », mais « gelé ». Redémarré à la main.',
       "En bas, on m'a demandé mon système. J'ai failli rester.",
     ],
+    special: [
+      "Je n'ai pas « glissé », j'ai « migré ». Arrivée brutale.",
+      "Cette congère manque à la documentation. Je l'y ajoute.",
+    ],
+    encore: [
+      'Pas « tombé » : « invité ». Par un poisson fort courtois.',
+      'Un poisson en smoking. Sous la glace, on sait recevoir.',
+    ],
   },
   ja: {
     hello: [
@@ -270,6 +310,14 @@ export const LINES: Lines = {
       '「死んだ」ではなく「フリーズ」です。手動で再起動しました。',
       'あの世でOSのことを聞かれました。危うく残るところでした。',
     ],
+    special: [
+      '「滑った」のではなく「移行」です。着地は少々手荒でした。',
+      'あの雪だまりはドキュメントにありません。追記しておきます。',
+    ],
+    encore: [
+      '「落ちた」のではありません。魚に招待されたのです。',
+      '魚がタキシードでした。氷の下には今も品格がありますね。',
+    ],
   },
   pt: {
     hello: [
@@ -314,6 +362,14 @@ export const LINES: Lines = {
     risen: [
       'Não é "morto", é "congelado". Reiniciei na mão.',
       'Do outro lado perguntaram do meu sistema. Quase fiquei.',
+    ],
+    special: [
+      'Não "escorreguei", "migrei". Com um pouso meio brusco.',
+      'Esse monte de neve não está na documentação. Vou incluir.',
+    ],
+    encore: [
+      'Não "caí" na água. "Aceitei um convite". De um peixe.',
+      'Um peixe de smoking. Debaixo do gelo ainda há etiqueta.',
     ],
   },
 }
