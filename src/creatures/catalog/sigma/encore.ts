@@ -11,7 +11,7 @@ const EYES = {
   open: ['..EE....EE..', '..EE....EE..'],
   wide: ['..EE....EE..', '..EE....EE..', '..EE....EE..'],
   shut: ['............', '..EE....EE..'],
-  left: ['.EE....EE...', '.EE....EE...'],
+  left: ['..E.....E...', '..E.....E...'],
   down: ['............', '............', '..EE....EE..'],
 } satisfies Record<string, Grid>
 // Its eyes and its lips keep to characters of their own.
@@ -22,7 +22,7 @@ const GAPING: Grid = [...FACE.slice(0, 5), 'OO  MMMM  OO', 'OO  M  M  OO', '.O  
 const BODIES = {
   stands: mirrored(['....OOOR', '..OOOORR', '..OO.RRR', '..OO.RRR', '..OO.RRR', '.....OO.', '.....OO.', '....OOO.']),
   /** Both hands before its chest. */
-  claps: mirrored(['..OOOOOR', '..OO.OOO', '...OOOOO', '.....RRR', '.....RRR', '.....OO.', '.....OO.', '....OOO.']),
+  claps: mirrored(['..OOOOOR', '..OO.OOR', '...OOORR', '.....RRR', '.....RRR', '.....OO.', '.....OO.', '....OOO.']),
   squats: mirrored(['..OOOORR', '..OO.RRR', '..OOOOO.', '.OOO..O.']),
   strains: mirrored(['.OOOOORR', 'OOO..RRR', '..OOOOO.', 'OOO...O.']),
   /** One hand on its hip, the other one is up. */

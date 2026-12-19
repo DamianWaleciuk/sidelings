@@ -28,7 +28,7 @@ export const LINES: Lines = {
     ],
     risen: ['They buried a chest. Pirates do it all the time. Hello!', 'Somebody dug me up and hoped for gold. I hoped for a spade.'],
     special: [
-      'Chest, lamp and chair, three in one! One boot included.',
+      'I am also a lamp. The switch is at the back, past the teeth.',
       'Bait comes with a coin. The coin no longer comes with it.',
     ],
     encore: [
@@ -62,7 +62,7 @@ export const LINES: Lines = {
     ],
     risen: ['Zakopali skrzynię, jak to piraci. Dzień dobry ponownie!', 'Skarb? To ja. A krzyżyk na mapie był całkiem chrupki.'],
     special: [
-      'Skrzynia, lampa i krzesło, trzy w jednym! But w prezencie.',
+      'Bywam też lampą. Włącznik jest z tyłu, tuż za zębami.',
       'Przynęta z monetą w zestawie. Monety już nie ma. Mlask.',
     ],
     encore: [
@@ -96,7 +96,7 @@ export const LINES: Lines = {
     ],
     risen: ['Sie haben eine Truhe vergraben. Wie Piraten. Da bin ich!', 'Ich lag als Schatz im Beet. Die Harke war auch ein Schatz.'],
     special: [
-      'Truhe, Lampe, Stuhl: drei in einem! Ein Stiefel liegt bei.',
+      'Lampe bin ich auch. Der Schalter sitzt hinter den Zähnen.',
       'Köder mit Münze. Die Münze ist leider nicht mehr dabei.',
     ],
     encore: [
@@ -130,7 +130,7 @@ export const LINES: Lines = {
     ],
     risen: ['Enterraron un cofre. Cosas de piratas. ¡Hola otra vez!', 'Me enterraron con la pala al lado. De postre, supongo.'],
     special: [
-      '¡Cofre, lámpara y silla, tres en uno! De regalo, una bota.',
+      'También soy lámpara. El interruptor está tras los dientes.',
       'Cebo con moneda incluida. La moneda ya no va incluida. Ñam.',
     ],
     encore: [
@@ -164,7 +164,7 @@ export const LINES: Lines = {
     ],
     risen: ['On enterre un coffre, comme chez les pirates. Me revoilà !', 'Chassez le coffre, il revient au galop. Avec la pelle.'],
     special: [
-      'Coffre, lampe et chaise, trois en un ! La botte est offerte.',
+      "Je fais aussi lampe. L'interrupteur est derrière les dents.",
       'Appât livré avec sa pièce. Enfin, sans. Elle croquait bien.',
     ],
     encore: [
@@ -198,7 +198,7 @@ export const LINES: Lines = {
     ],
     risen: ['埋められました。宝箱にはよくあることです。ただいま。', '金貨目当てのお客様でした。こちらはシャベル目当てです。'],
     special: [
-      '箱にも、ランプにも、椅子にもなります。長靴のおまけつき。',
+      'ランプにもなります。スイッチは奥、歯の向こう側です。',
       '金貨つきのおとりです。金貨はもうついておりません。げふ。',
     ],
     encore: [
@@ -232,7 +232,7 @@ export const LINES: Lines = {
     ],
     risen: ['Enterraram um baú. Coisa de pirata. Oi de novo!', 'Me desenterraram atrás de ouro. Eu estava atrás da pá.'],
     special: [
-      'Baú, abajur e cadeira, três em um! A bota vem de brinde.',
+      'Também sou abajur. O interruptor fica atrás dos dentes.',
       'Isca com moeda inclusa. A moeda não está mais inclusa. Nhac.',
     ],
     encore: [

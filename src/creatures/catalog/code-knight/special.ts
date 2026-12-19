@@ -7,9 +7,9 @@ import type { Placed, SceneStep, Special } from '../../model/scene'
 /** A pose is put together from parts, on a canvas as wide as the knight with the room of two dots on each side. */
 const [WIDTH, HEIGHT] = [28, 20]
 
-const turned = (row: string) => [...row].reverse().join('')
+export const turned = (row: string) => [...row].reverse().join('')
 /** Blanks round it, so that it can be read over other things. */
-const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.map(({ length }) => length)), '.').replaceAll('.', ' '))
+export const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.map(({ length }) => length)), '.').replaceAll('.', ' '))
 
 const SLOT = '.....OO.....OO'
 /** All steel: a dot of the plume on its top colours the characters down to the eyes. */

@@ -9,10 +9,10 @@ const EMPTY_FRAME: Grid = Array<string>(24).fill('.'.repeat(32))
 
 const PRINTS = ['..KKKKKKKKKKKK', '..KK..KKKK..KK', '..KK..KKKK..KK', '..KKKKKKKKKKKK']
 /** From row 8 to the ground, with its own tongue for a ribbon. */
-const PAPER: Grid = whole([
+const PAPER = once((): Grid => whole([
   'KKKKKKKKKKKKKKRR', 'KKKKKKKKKKKKKKRR', 'KKKKKKKKKKKKKKRR', '..............RR',
   ...[...PRINTS, ...PRINTS.map(row => row.replace('KK..KKKK..KK', 'KKKK..KK..KK')), ...PRINTS].map(row => `${row}RR`),
-])
+]))
 const BOW: Grid = mirrored(['..RRR...', '.RRRRRR.', 'RRR..RRR', 'RR....RR', 'RRR.RRRR', '.RRRRRRR', '...RRRRR', '..RRR.RR'])
 /** Torn off as far as that. */
 const RAGGED: Grid = ['KK....KK..........KK......KKKK..', 'KKK..KKKK........KKKK....KKKKK..', 'KKKKKKKKKKK.....KKKKKK..KKKKKKKK', '.KKKKKKKKKKK...KKKKKKKKKKKKKKKKK']
@@ -37,7 +37,7 @@ function cut(under: Grid, over: Grid, x: number, y: number): Grid {
   return under.map((row, at) => (over[at - y] === undefined ? row : row.slice(0, x) + over[at - y]!.replaceAll(CLEAR, '.') + row.slice(x + over[at - y]!.length)))
 }
 const gift = (look?: Look): Grid => {
-  const box = lay(EMPTY_FRAME, PAPER, 0, 8)
+  const box = lay(EMPTY_FRAME, PAPER(), 0, 8)
   return look === undefined ? box : peeping(box, look)
 }
 const tied = (look?: Look): Grid => lay(gift(look), BOW, 8, 0)
@@ -76,12 +76,13 @@ const THINGS = once(() => ({
   /** Something in there goes round and round. */
   rattle: ['Y...', '.YY.', '...Y', '.YY.', 'Y...'],
   ouch: ['Y...Y..Y', '.Y..Y.Y.', '........', 'YY....YY'],
-  small: small('open'),
   smallRight: small('right'),
   smallWide: small('wide'),
   smallShut: small('shut', false),
   smallSmiles: small('smiling', false),
   smallBites: small('shut'),
+  /** The box of the large one, with the small one in it. */
+  brim: solid(chest({ gap: 8 }).slice(16)),
 } satisfies Special['props']))
 
 const at = (name: keyof ReturnType<typeof THINGS>, x: number, y: number, flip?: 'flip'): Placed => framed(name, x, y, flip)
@@ -93,14 +94,15 @@ function step(grid: Grid, ms: number, over: readonly Placed[] = [], x = 0): Scen
   tops[name] = top
   return { ...halvesOf(grid), eyes: 'none', over: [framed(name, x), ...over], ms, x }
 }
-const shown = (ms: number, ...over: Placed[]): SceneStep => ({ isGone: true, over, ms })
+/** From closer by: the lid of the large one is out of sight. */
+const inside = (ms: number, ...over: Placed[]): SceneStep => ({ isGone: true, over: [...over, at('brim', 0, 16)], ms })
 const hands = (x: number, y: number, name: 'hand' | 'grips' = 'hand'): Placed[] => [at(name, x, y), at(name, 22 - x, y, 'flip')]
 
 const steps = once((): Steps => {
-  const wrapped = (rows: number, eyes: 'left' | 'closed' | 'right') => claim(chest({ gap: 4, teeth: 'short', eyes }), PAPER.slice(-rows), 0, 24 - rows)
+  const wrapped = (rows: number, eyes: 'left' | 'closed' | 'right') => claim(chest({ gap: 4, teeth: 'short', eyes }), PAPER().slice(-rows), 0, 24 - rows)
   const tongue = (...path: Parameters<typeof thick>[0]) => claim(gift('left'), thick(path))
   const pulled = (look: Look, y: number) => lay(gift(look), solid(lay(thick([[0, y], [14, 4]]), thick([[28, y], [14, 4]]), 0, 0)), 0, 0)
-  const torn = (from: number, lock: number) => lay(claim(chest({ lock }), PAPER.slice(from - 8), 0, from), RAGGED, 0, from - 4)
+  const torn = (from: number, lock: number) => lay(claim(chest({ lock }), PAPER().slice(from - 8), 0, from), RAGGED, 0, from - 4)
   const hatch = (gap: 4 | 8, rows: number, look: 'open' | 'right', eyes?: 'wide' | 'left') => cut(chest({ gap, eyes }), small(look).slice(0, rows), 8, 16 - rows)
   return [
     { eyes: 'left', ms: 120 },
@@ -128,16 +130,16 @@ const steps = once((): Steps => {
     step(hatch(8, 8, 'open'), 200, hands(-6, 4, 'grips')),
     step(hatch(8, 8, 'right', 'left'), 120, hands(-6, 4)),
     step(hatch(8, 8, 'open', 'wide'), 200),
-    shown(120, at('smallRight', 6, 8), at('hand', 24, 4, 'flip')),
+    inside(120, at('smallRight', 8, 4), at('hand', 24, 0, 'flip')),
     // How sweet.
-    shown(120, at('smallSmiles', 6, 8), at('hand', 18, 6, 'flip')),
-    shown(120, at('smallSmiles', 6, 8), at('hand', 16, 4, 'flip')),
-    shown(80, at('smallWide', 4, 8), at('hand', 18, 12, 'flip')),
-    shown(120, at('hand', 18, 12, 'flip'), at('smallBites', 6, 8), at('ouch', 22, 0)),
-    shown(80, at('hand', 22, 12, 'flip'), at('smallBites', 10, 8)),
-    shown(80, at('hand', 16, 12, 'flip'), at('smallBites', 4, 8)),
-    shown(160, at('bare', 24, 4, 'flip'), at('glove', 18, 12), at('smallRight', 4, 8)),
-    shown(80, at('thumb', 20, 16), at('smallShut', 6, 8)),
+    inside(120, at('smallSmiles', 8, 4), at('hand', 20, 2, 'flip')),
+    inside(120, at('smallSmiles', 8, 4), at('hand', 18, 0, 'flip')),
+    inside(80, at('smallWide', 6, 4), at('hand', 20, 8, 'flip')),
+    inside(120, at('hand', 20, 8, 'flip'), at('smallBites', 8, 4), at('ouch', 24, 0)),
+    inside(80, at('hand', 22, 8, 'flip'), at('smallBites', 10, 4)),
+    inside(80, at('hand', 18, 8, 'flip'), at('smallBites', 6, 4)),
+    inside(160, at('bare', 24, 0, 'flip'), at('glove', 20, 8), at('smallRight', 6, 4)),
+    inside(80, at('thumb', 22, 12), at('smallShut', 8, 4)),
     step(hatch(8, 8, 'open', 'wide'), 120),
     step(chest({ gap: 4, teeth: 'shut', eyes: 'closed' }), 80),
     step(chest({ gap: 8, box: 'toothed', teeth: 'long', eyes: 'left', tongue: 'half' }), 120, [at('thumb', 20, 12)]),

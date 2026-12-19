@@ -1,6 +1,6 @@
 import { once } from '../../model/late'
 import { halved, lay } from '../../model/scene'
-import { boxed, CROUCHING, LOW, pose, props as curses } from './special'
+import { boxed, pose, props as curses } from './special'
 import type { Grid } from '../../model/creature'
 import type { Placed, SceneStep, Special } from '../../model/scene'
 
@@ -76,6 +76,9 @@ function duel(one: Bird, other: Bird, over: readonly Placed[], ms: number): Scen
   const room = lay(Array<string>(20).fill('.'.repeat(28)), reflected(bird(other)), 14, 0)
   return { ...halved(lay(room, bird(one), 0, 0)), eyes: 'none', over: [at('edge', 12, 4), ...over], ms }
 }
+/** In front of where the mirror was. */
+const alone = (one: Bird, over: readonly Placed[], ms: number): SceneStep =>
+  ({ ...halved(lay(Array<string>(20).fill('.'.repeat(28)), bird(one), 0, 0)), eyes: 'none', over, ms })
 const same = (both: Bird, over: readonly Placed[], ms: number) => duel(both, both, over, ms)
 
 /** Mocks whoever is in the mirror, who does all it does, and then one word more. It loses, and breaks the mirror. Now there are four of them. */
@@ -108,14 +111,14 @@ export const ENCORE: Special = {
     duel({ crest: 'up', eye: 'shut', wing: 'up', lean: 2 }, { eye: 'wide', crest: 'flat' }, [at('hit', 12, 8)], 80),
     duel({ crest: 'up', wing: 'up' }, { eye: 'wide', crest: 'flat' }, [at('crack', 14, 6)], 160),
     duel({ crest: 'up', wing: 'hip' }, { eye: 'shut', crest: 'flat' }, [at('cracks', 14, 6)], 120),
-    { ...halved(lay(Array<string>(20).fill('.'.repeat(28)), bird({ crest: 'up', bill: 'open', wing: 'up' }), 0, 0)), eyes: 'none', over: [at('pieces', 14, 4)], ms: 80 },
-    { ...halved(lay(Array<string>(20).fill('.'.repeat(28)), bird({ crest: 'flat', eye: 'shut' }), 0, 0)), eyes: 'none', over: [at('pieces', 14, 10, 'flip')], ms: 80 },
+    alone({ crest: 'up', bill: 'open', wing: 'up' }, [at('pieces', 14, 4)], 80),
+    alone({ crest: 'flat', eye: 'shut' }, [at('pieces', 14, 10, 'flip')], 80),
     // So who has won?
-    { ...pose({ beak: 'up', crest: 'backWide', wings: 'half' }), eyes: 'closed', over: [at('shardLow', 0, 20), at('shardLow', 20, 20, 'flip')], ms: 240 },
-    { ...pose({ beak: 'wide', crest: 'up', wings: ['down', 'down'] }), eyes: 'left', over: [at('shardTalks', 0, 16), at('shard', 20, 16, 'flip'), at('hashSmall', 0, 8)], ms: 160 },
-    { ...pose({ turn: 2, crest: 'half', wings: 'none' }), eyes: 'right', over: [at('shard', 0, 16), at('shardTalks', 20, 16, 'flip'), at('bangSmall', 26, 8)], ms: 160 },
-    { ...pose({ crest: 'hangs', wings: 'none' }), eyes: 'open', over: [at('shardTalks', 0, 16), at('shardTalks', 20, 16, 'flip'), at('shardLow', 10, 20), at('starSmall', 0, 0), at('hashSmall', 22, 0), at('bangSmall', 14, 0)], ms: 240 },
-    { ...CROUCHING(), lift: LOW, eyes: 'closed', over: [at('shardTalks', 0, 16), at('shardTalks', 20, 16, 'flip'), at('hashSmall', 2, 0), at('starSmall', 22, 4)], ms: 160 },
+    alone({ crest: 'up', eye: 'shut', wing: 'hip' }, [at('shardLow', 18, 20, 'flip')], 240),
+    alone({ crest: 'up', eye: 'wide' }, [at('shardTalks', 18, 16, 'flip'), at('hashSmall', 16, 8)], 160),
+    alone({ crest: 'up', bill: 'open', wing: 'points' }, [at('shard', 18, 16, 'flip'), at('shardTalks', 20, 8, 'flip'), at('bangSmall', 14, 4)], 160),
+    alone({ crest: 'flat', eye: 'wide' }, [at('shardTalks', 18, 16, 'flip'), at('shardTalks', 20, 8, 'flip'), at('shardTalks', 18, 0, 'flip'), at('starSmall', 12, 0)], 240),
+    alone({ crest: 'flat', eye: 'shut', wing: 'hip' }, [at('shardTalks', 18, 16, 'flip'), at('shard', 20, 8, 'flip'), at('shardTalks', 18, 0, 'flip'), at('hashSmall', 10, 0)], 160),
     // Out with them.
     { ...pose({ beak: 'ajar', crest: 'up', wings: 'out' }), eyes: 'closed', over: [at('shard', -4, 12), at('shard', 24, 12, 'flip')], ms: 80 },
     { ...pose({ beak: 'up', crest: 'back', wings: 'half' }), eyes: 'closed', ms: 160 },

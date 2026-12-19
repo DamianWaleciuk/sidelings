@@ -28,12 +28,12 @@ export const LINES: Lines = {
     ],
     risen: ['Sigma is back. The afterlife had poor lighting.', 'It was very dark. I called M... Sigma called nobody.'],
     special: [
-      'The one in the mirror had a higher eyebrow. Had.',
-      'The lamp failed. Sigma went on shining. It was sweat.',
+      'Two Sigmas in one mirror. The mirror could not take it.',
+      'The light went out. Sigma did not hide. Sigma stood lower.',
     ],
     encore: [
       'First Sigma lifted the barbell. Then it was mutual.',
-      'Sigma did not fall. The ground came up to say hello.',
+      "Caption: 'Above it all.' The bird could not read.",
     ],
   },
   pl: {
@@ -62,12 +62,12 @@ export const LINES: Lines = {
     ],
     risen: ['Sigma wraca. W zaświatach jest fatalne światło.', 'Ciemno tam. Mam... Sigma nikogo nie wołała.'],
     special: [
-      'Ktoś w lustrze miał wyższą brew. Już nie ma. Lustra też.',
-      'Światło zgasło. Sigma lśniła dalej. To był pot.',
+      'Dwie Sigmy w jednym lustrze. Lustro tego nie uniosło.',
+      'Światło zgasło. Sigma się nie schowała. Stanęła niżej.',
     ],
     encore: [
       'Najpierw Sigma podniosła sztangę. Potem było na odwrót.',
-      'Sigma nie spadła. To ziemia podeszła się przywitać.',
+      'Podpis: „Ponad wszystkim”. Ptak nie umiał czytać.',
     ],
   },
   de: {
@@ -96,12 +96,12 @@ export const LINES: Lines = {
     ],
     risen: ['Sigma ist zurück. Drüben war das Licht unvorteilhaft.', 'Es war dunkel. Ich hab... Sigma hat nur laut gesungen.'],
     special: [
-      'Im Spiegel war eine höhere Braue. Jetzt sind da Scherben.',
-      'Das Licht ging aus. Sigma glänzte weiter. Es war Schweiß.',
+      'Zwei Sigmas, ein Spiegel. Der Spiegel hielt es nicht aus.',
+      'Licht aus. Sigma verschwand nicht. Sigma posierte tiefer.',
     ],
     encore: [
       'Erst hob Sigma die Hantel. Dann hob die Hantel Sigma.',
-      'Sigma ist nicht gestürzt. Der Boden kam ihm entgegen.',
+      'Bildunterschrift: „Ganz oben“. Der Vogel kann nicht lesen.',
     ],
   },
   es: {
@@ -130,12 +130,12 @@ export const LINES: Lines = {
     ],
     risen: ['Sigma ha vuelto. Allí la luz no le hacía justicia.', 'Estaba oscuro. Llamé a mi m... Sigma no llamó a nadie.'],
     special: [
-      'El del espejo tenía la ceja más alta. Tenía. Y había espejo.',
-      'Se fue la luz. Sigma siguió brillando. Era sudor.',
+      'Dos Sigmas en un solo espejo. El espejo no pudo con tanto.',
+      'Se fue la luz. Sigma no se escondió. Solo posó más abajo.',
     ],
     encore: [
       'Primero Sigma levantó la barra. Luego fue al revés.',
-      'Sigma no se cayó. El suelo subió a saludar.',
+      'Pie de foto: «En la cima». El pájaro no sabía leer.',
     ],
   },
   fr: {
@@ -164,12 +164,12 @@ export const LINES: Lines = {
     ],
     risen: ["Sigma est de retour. Là-bas, l'éclairage était cruel.", "Il faisait noir. J'ai eu p... Sigma a été patient."],
     special: [
-      'Celui du miroir avait le sourcil plus haut. Avait.',
-      'La lampe a lâché. Sigma brillait encore. De sueur.',
+      "Deux Sigma dans un seul miroir. Le miroir n'a pas supporté.",
+      'Lumière éteinte. Sigma, se cacher ? Non. Il posait plus bas.',
     ],
     encore: [
       'Sigma a soulevé la barre. Puis la barre a soulevé Sigma.',
-      'Sigma, tomber ? Non. Le sol est monté lui dire bonjour.',
+      "Légende : « Au-dessus du lot. » L'oiseau ne savait pas lire.",
     ],
   },
   ja: {
@@ -198,12 +198,12 @@ export const LINES: Lines = {
     ],
     risen: ['シグマ、帰還。あの世は照明が悪い。', '暗かった。ぼく、泣...いや、シグマは目を洗っただけだ。'],
     special: [
-      '鏡の中の眉のほうが高かった。その鏡は、もうない。',
-      '照明が消えた。それでもシグマは輝いた。汗である。',
+      '一枚の鏡にシグマが二人。鏡のほうが耐えきれなかった。',
+      '照明が消えた。シグマは隠れていない。低く構えただけだ。',
     ],
     encore: [
       'シグマがバーベルを持ち上げた。途中から逆になった。',
-      'シグマは落ちていない。地面があいさつに来ただけだ。',
+      '写真の題「すべてを超えて」。あの鳥は字が読めなかった。',
     ],
   },
   pt: {
@@ -232,12 +232,12 @@ export const LINES: Lines = {
     ],
     risen: ['Sigma voltou. A iluminação do além não ajudava.', 'Tava escuro. Eu gritei m... Sigma pediu silêncio.'],
     special: [
-      'O do espelho tinha a sobrancelha mais alta. Tinha.',
-      'A lâmpada apagou. Sigma continuou brilhando. Era suor.',
+      'Dois Sigmas num espelho só. O espelho não aguentou.',
+      'A luz apagou. Sigma não se escondeu. Só posou mais baixo.',
     ],
     encore: [
       'Primeiro Sigma ergueu a barra. Depois foi o contrário.',
-      'Sigma não caiu. O chão é que subiu pra dar um oi.',
+      'Legenda: "Muito acima do resto." O passarinho não sabia ler.',
     ],
   },
 }

@@ -96,7 +96,7 @@ export const LINES: Lines = {
     risen: ['Teller, Petersilie, ich mittendrin. Das war kein Begräbnis!', 'Ich lag im Grab, und eine Socke verschwand. Alibi!'],
     special: [
       'Sechs Punkte, eine Schnur, am Ende mein Rücken! Eine Falle!',
-      'Ich ziehe am Faden und löse MICH auf! Wer hat mich genäht?',
+      'Ich zieh am Faden, und ICH geh auf! Wer hat mich gestrickt?!',
     ],
     encore: [
       'Lichtjahre für ein Klößchen, und dann ist es ihnen zu fad!',

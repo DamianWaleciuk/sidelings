@@ -164,8 +164,8 @@ export const LINES: Lines = {
     ],
     risen: ["Même mort, je t'entendais. Ce que tu peux faire ch***.", 'Qui a creusé cette tombe ? Bancale comme ton code, boulet !'],
     special: [
-      "Mon gros mot m'est retombé dessus, me*** ! À toi, gourde.",
-      'Moi, je rougis de colère. Et toi, de honte, jamais, moule ?',
+      "Me*** ! Mon juron m'est retombé dessus. Il t'allait, gourde.",
+      "Je rougis de colère. Et toi, moule, de honte, c'est quand ?",
     ],
     encore: [
       "J'ai perdu contre un miroir. Toi, le cadre te bat, endive.",

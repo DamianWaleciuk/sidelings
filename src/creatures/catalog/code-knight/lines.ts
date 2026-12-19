@@ -54,7 +54,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'A worthy giant! But it only goes round and round. So did I.',
-      'Gallant steed! But it came down after me, and on top of me.',
+      'Gallant steed! It found its own way home, but forgot me.',
     ],
   },
   pl: {
@@ -110,7 +110,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Godny olbrzym! Ale kręci się w kółko, i ja razem z nim.',
-      'Dzielny rumak! Ale spadł dopiero po mnie. I prosto na mnie.',
+      'Dzielny rumak! Sam trafił do domu, ale zapomniał o mnie.',
     ],
   },
   de: {
@@ -166,7 +166,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Ein würdiger Riese! Aber er dreht sich im Kreis. Ich auch.',
-      'Tapferes Ross! Aber es landete nach mir, und zwar auf mir.',
+      'Tapferes Ross! Es fand allein heim, aber ohne Reiter.',
     ],
   },
   es: {
@@ -222,7 +222,7 @@ export const LINES: Lines = {
     ],
     encore: [
       '¡Digno gigante! Pero solo sabe dar vueltas, y yo con él.',
-      '¡Bravo corcel! Pero cayó después que yo, y encima de mí.',
+      '¡Bravo corcel! Volvió solo a casa, pero sin jinete.',
     ],
   },
   fr: {
@@ -278,7 +278,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Noble géant ! Mais il tourne en rond, et moi avec.',
-      'Vaillant destrier ! Mais il est tombé après moi, et sur moi.',
+      'Vaillant destrier ! Il est rentré seul, mais sans cavalier.',
     ],
   },
   ja: {
@@ -334,7 +334,7 @@ export const LINES: Lines = {
     ],
     encore: [
       '敵ながらあっぱれな巨人！だが回りすぎだ。私も回った。',
-      '勇敢な愛馬だ！だが私の後から、私の上に落ちてきた。',
+      '勇敢な愛馬だ！自力で帰ってきた。だが、私を忘れている。',
     ],
   },
   pt: {
@@ -390,7 +390,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Digno gigante! Mas ele só gira e gira, e eu fui junto.',
-      'Valente corcel! Mas caiu depois de mim, e em cima de mim.',
+      'Valente corcel! Voltou pra casa sozinho, mas sem cavaleiro.',
     ],
   },
 }

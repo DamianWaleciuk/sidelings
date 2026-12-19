@@ -1,11 +1,9 @@
 import { once } from '../../model/late'
-import { CLEAR, halved, lay, mirrored, solid } from '../../model/scene'
-import { pose } from './special'
+import { halved, lay, mirrored, solid } from '../../model/scene'
+import { boxed, pose, turned } from './special'
 import type { Grid } from '../../model/creature'
 import type { Placed, SceneStep, Special } from '../../model/scene'
 
-const boxed = (rows: Grid): Grid => rows.map(row => row.replaceAll('.', CLEAR))
-const turned = (row: string) => [...row].reverse().join('')
 
 /** A steed: a head, and a broomstick for the rest of it. */
 const HORSE: Grid = ['....HH......', '....HHHH....', 'NN.HHHHHH...', 'NN.HHHHHHH..', 'NNHH..HHHHH.', 'NNHH..HHHHHH', 'NNHHHHHHHHHH', 'NNHHHHHHH.HH', 'NNHHHH.HHHHH', 'NNHHHH.HHHH.', 'NNHHHH......', '..HHHH......']
@@ -76,7 +74,7 @@ const ROUND: readonly Placed[] = [['tinyLeft', -2, 4], ['tiny', 0, 0], ['tiny', 
 const turns = (place: number, turn: number, ...more: Placed[]): SceneStep => shown(80, windmill(turn), ROUND[place]!, ...more)
 const STEED: Placed = ['horse', 14, 0]
 
-/** Charges at a windmill on a stick with the head of a horse. The windmill takes it up, round and round, and gives it back. The steed comes later. */
+/** Charges at a windmill on a stick with the head of a horse. The windmill takes it up, round and round, and gives it back. The steed comes home by itself. */
 export const ENCORE: Special = {
   palette: { H: '#c98a4b', N: '#8a5a34', C: '#ffe3b0', R: '#f0606e' },
   props,
@@ -87,12 +85,12 @@ export const ENCORE: Special = {
     { ...pose({ helmet: 'slipping', plume: 'jolted', arms: ['out', 'up'] }), eyes: 'none', over: [STEED, ['stick', 18, 12]], ms: 80 },
     { ...pose({ helmet: 'shut', plume: 'tall', arms: ['hip', 'up'] }), eyes: 'none', over: [STEED, ['stick', 18, 12], ['glint', 4, 10]], ms: 160 },
     // At a gallop.
-    rides('apart', [], 120, [['farMill', 18, 12]]),
-    rides('leaps', [['dust', -2, 20]], 100, [['farMillTurns', 18, 12]], 4),
-    rides('under', [['puff', -2, 20]], 80, [['farMill', 18, 12]]),
-    rides('apart', [['dust', -2, 20]], 100, [['farMillTurns', 16, 12]]),
-    rides('leaps', [['puff', 0, 20]], 100, [['farMill', 16, 12]], 4),
-    rides('under', [['dust', -2, 20]], 80, [['farMillTurns', 16, 12]]),
+    rides('apart', [], 120, [['farMill', 20, 12]]),
+    rides('leaps', [['dust', -2, 20]], 100, [['farMillTurns', 20, 12]], 4),
+    rides('under', [], 80, [['farMill', 20, 12]]),
+    rides('apart', [], 100, [['farMillTurns', 20, 12]]),
+    rides('leaps', [['puff', 0, 20]], 100, [['farMill', 20, 12]], 4),
+    rides('under', [], 80, [['farMillTurns', 20, 12]]),
     // It is larger than it looked.
     shown(160, windmill(0), ['tinyRides', -8, 16]),
     shown(120, windmill(1), ['tinyRides', -4, 16]),
@@ -123,8 +121,9 @@ export const ENCORE: Special = {
     { ...pose({ helmet: 'turned', plume: 'bent', isTurned: true, arms: 'out' }), eyes: 'none', over: [['stars', 6, 0]], ms: 80 },
     { ...pose({ plume: 'jolted', arms: 'out' }), eyes: 'crossed', over: [['starsMore', 6, 0]], ms: 160 },
     { ...pose({ plume: 'fallen', arms: 'hip' }), eyes: 'open', ms: 160 },
-    { ...pose({ plume: 'jolted', arms: 'out' }), eyes: 'closed', over: [['horse', 6, 0]], ms: 120 },
-    { ...pose({ plume: 'jolted', arms: 'hip' }), eyes: 'boredRight', over: [['horse', 6, 0]], ms: 240 },
+    // The steed has found its own way home.
+    { ...pose({ plume: 'jolted', arms: 'hip' }), eyes: 'right', over: [['horse', 18, 4, 'flip'], ['stick', 24, 16]], ms: 120 },
+    { ...pose({ plume: 'jolted', arms: 'out' }), eyes: 'boredRight', over: [['horse', 14, 0, 'flip'], ['stick', 20, 12]], ms: 240 },
     { ...pose({ plume: 'swept', arms: ['hip', 'up'] }), eyes: 'smiling', over: [STEED, ['stick', 18, 12]], ms: 160 },
     { ...pose({ plume: 'swept' }), eyes: 'smiling', ms: 80 },
     { ms: 160 },

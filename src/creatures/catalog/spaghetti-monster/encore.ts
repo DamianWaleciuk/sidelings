@@ -16,7 +16,7 @@ const ALIEN: Grid = mirrored([
   '.........UUUUUUU', '..........UUUUUU', '.............UUU', '.............UUU', '.......VVVVVVVVV', '.....VVVVVVVVVVV', '....VVVVVVVVVVVV', '....VVVVVVVVVVVV',
 ])
 /** It has tasted it. */
-const ALIEN_SOUR: Grid = lay(ALIEN, mirrored(['UUUUUUUUUUU', 'U UUUUUUUUU', 'U   UUUUUUU', 'UUU    UUUU', 'UUUUUUUUUUU']), 5, 7)
+const alienSour = (): Grid => lay(ALIEN, mirrored(['UUUUUUUUUUU', 'U UUUUUUUUU', 'U   UUUUUUU', 'UUU    UUUU', 'UUUUUUUUUUU']), 5, 7)
 
 const props = () => ({
   ...scenery(),
@@ -32,7 +32,7 @@ const props = () => ({
   /** Noodles where the meatball was. */
   gap: boxed(['O.OO', '.O.O', 'O.O.', '.OO.']),
   alien: ALIEN,
-  alienSour: ALIEN_SOUR,
+  alienSour: alienSour(),
   opens: boxed(['.KKKKKK.', 'KKKKKKKK', 'KKKKKKKK', '.KKKKKK.']),
   shut: boxed(['........', 'KKKKKKKK', '........']),
   chews: boxed(['..KKKK..', '.KK..KK.', '..KKKK..']),

@@ -33,15 +33,15 @@ const MOUTHS = {
 type Close = {
   look: keyof typeof FACES
   mouth?: keyof typeof MOUTHS
-  /** Where its head leans, in dots. */
-  at?: readonly [x: number, y: number]
+  /** How far its head leans to the right, in dots. */
+  leans?: number
   isShrugging?: boolean
 }
 /** Its head, its shoulders and what stands on them. */
-function close({ look, mouth = 'flat', at: [x, y] = [0, 0], isShrugging = false }: Close, over: readonly Placed[], ms: number): SceneStep {
+function close({ look, mouth = 'flat', leans = 0, isShrugging = false }: Close, over: readonly Placed[], ms: number): SceneStep {
   const face = lay(lay(HEAD, FACES[look], 1, 5), MOUTHS[mouth], 1, 8)
   const body = lay(Array<string>(20).fill('.'.repeat(28)), isShrugging ? SHRUGGED : SHOULDERS, 0, 12)
-  return { ...halved(lay(body, face, 8 + x, y)), eyes: 'none', over, ms }
+  return { ...halved(lay(body, face, 8 + leans, 0)), eyes: 'none', over, ms }
 }
 
 const props = () => ({
@@ -81,23 +81,23 @@ export const ENCORE: Special = {
     { ...pose({ head: 'alert', arms: 'up', look: 'large', mouth: 'gape' }), eyes: 'none', over: [['apple', 0, 12]], ms: 80 },
     { ...pose({ arms: 'holds', look: 'large', mouth: 'broad', body: 'crouches' }), eyes: 'none', over: [APPLE], ms: 200 },
     close({ look: 'wide', mouth: 'grin' }, [APPLE], 120),
-    close({ look: 'wide', mouth: 'gape', at: [0, 4] }, [APPLE], 120),
+    close({ look: 'wide', mouth: 'gape' }, [APPLE], 120),
     // One of them turns up, and is all for it.
-    close({ look: 'left', mouth: 'gape', at: [0, 4] }, [APPLE, ['puff', -2, 8]], 80),
+    close({ look: 'left', mouth: 'gape' }, [APPLE, ['puff', -2, 8]], 80),
     close({ look: 'left', mouth: 'small' }, [APPLE, DEVIL], 160),
-    close({ look: 'left', mouth: 'grin', at: [2, 0] }, [APPLE, HOPS], 120),
-    close({ look: 'half', mouth: 'grin', at: [2, 0] }, [APPLE, DEVIL], 120),
-    close({ look: 'wide', mouth: 'gape', at: [0, 4] }, [APPLE, HOPS], 120),
-    close({ look: 'right', mouth: 'gape', at: [0, 4] }, [APPLE, DEVIL, ['shine', 18, 8]], 80),
+    close({ look: 'left', mouth: 'grin', leans: 2 }, [APPLE, HOPS], 120),
+    close({ look: 'half', mouth: 'grin', leans: 2 }, [APPLE, DEVIL], 120),
+    close({ look: 'wide', mouth: 'gape' }, [APPLE, HOPS], 120),
+    close({ look: 'right', mouth: 'gape' }, [APPLE, DEVIL, ['shine', 18, 8]], 80),
     // The other one is against it.
     close({ look: 'right', mouth: 'small' }, [APPLE, DEVIL, ...ANGEL], 200),
     close({ look: 'right' }, [APPLE, DEVIL, ...FLAPS], 120),
     close({ look: 'shut', isShrugging: true }, [APPLE, DEVIL, ...ANGEL], 120),
     close({ look: 'left', mouth: 'grin' }, [APPLE, HOPS, ...ANGEL], 100),
     close({ look: 'right', isShrugging: true }, [APPLE, DEVIL, ...FLAPS], 100),
-    close({ look: 'left', mouth: 'gape', at: [0, 4] }, [APPLE, HOPS, ...ANGEL], 80),
+    close({ look: 'left', mouth: 'gape' }, [APPLE, HOPS, ...ANGEL], 80),
     close({ look: 'right', mouth: 'small', isShrugging: true }, [APPLE, DEVIL, ...FLAPS], 80),
-    close({ look: 'shut', at: [0, 4], isShrugging: true }, [APPLE, DEVIL, ...ANGEL], 200),
+    close({ look: 'shut', isShrugging: true }, [APPLE, DEVIL, ...ANGEL], 200),
     // It is looking the other way just then.
     close({ look: 'left' }, [APPLE, DEVIL, ['hornlets', 18, 4], ['angel', 18, 8, 'flip'], ['halo', 18, 0]], 240),
     close({ look: 'left', mouth: 'small' }, [APPLE, DEVIL, ['hornlets', 18, 4], ['angelFlaps', 18, 8, 'flip'], ['halo', 18, 17]], 160),
