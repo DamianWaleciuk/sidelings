@@ -48,6 +48,12 @@ export function mirrored(half: Grid): Grid {
   })
 }
 
+/** A whole drawing of the creature, best with the two dots of room on each side, as the halves that a step takes. */
+export function halved(grid: Grid): { left: HalfRows; right: HalfRows } {
+  const rows = (cut: (row: string) => string): HalfRows => Object.fromEntries(grid.map((row, at) => [at, cut(row)]))
+  return { left: rows(row => row.slice(0, row.length / 2)), right: rows(row => [...row.slice(row.length / 2)].reverse().join('')) }
+}
+
 /** Lays a drawing over another, with its top left dot at `x`, `y`; what is outside is cut. */
 export function lay(under: Grid, over: Grid, x: number, y: number): Grid {
   return under.map((row, at) => {

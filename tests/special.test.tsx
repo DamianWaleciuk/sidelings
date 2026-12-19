@@ -176,19 +176,20 @@ function start([$, on]: Test, saved: Record<string, unknown> = {}) {
 
 test('the command plays the two scenes in turn', async (...args) => {
   const { clock, run, scenes } = start(args)
-  for (let count = 0; count < 3; count += 1) {
+  const turns = ['special', 'encore', 'special'] as const
+  for (const scene of turns) {
     expect((await run('special'))?.text).toBe('Playing: special')
-    await clock.advance(PLAYED)
+    await clock.advance(lengthOf(rabbit.animations[scene]))
   }
-  expect(scenes().map(({ mood }) => mood)).toEqual(['special', 'encore', 'special'])
+  expect(scenes().map(({ mood }) => mood)).toEqual([...turns])
   expect((await run('encore'))?.text).not.toBe('Playing: encore')
 })
 
 test('a scene ends with a line about it, also said by a hungry pet', async (...args) => {
   const { clock, run, said, moods } = start(args)
-  for (const lines of [OF_SPECIAL, OF_ENCORE]) {
+  for (const [scene, lines] of [['special', OF_SPECIAL], ['encore', OF_ENCORE]] as const) {
     await run('special')
-    await clock.advance(PLAYED - 1)
+    await clock.advance(lengthOf(rabbit.animations[scene]) - 1)
     expect(said()).toBeUndefined()
     await clock.advance(1)
     expect([moods.at(-1)?.mood, lines.includes(said() ?? '')]).toEqual(['idle', true])

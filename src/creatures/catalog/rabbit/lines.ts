@@ -64,6 +64,14 @@ export const LINES: Lines = {
       'Zjadłem własny krzyż. Był z marchewki. Warto było wstać.',
       'Ciemno, cicho, żadnych budzików. Wstałem tylko po poduszkę.',
     ],
+    special: [
+      'Korzeń rósł latami. Ja szarpnąłem parę razy. Praca w duecie.',
+      'Raz pociągnąłem i mam jedzenie na tydzień. To jest kariera.',
+    ],
+    encore: [
+      'Łapie się ich za uszy. Nie znoszą tego. Wiem coś o tym.',
+      'Ten cylinder był do spania. A tu ktoś się już wprowadził.',
+    ],
   },
   de: {
     hello: ['Ohren hoch. Mehr Einsatz gibt es heute nicht.', 'Ich bin hergehoppelt. Einmal. Ich muss liegen.', 'Schon wach? Ich wollte gleich nach dir aufstehen. Morgen.'],
@@ -91,6 +99,14 @@ export const LINES: Lines = {
     risen: [
       'Ich habe mein Grabkreuz gegessen. Möhre. Das war es wert.',
       'Dunkel, still, kein Wecker. Ich hole nur eben mein Kissen.',
+    ],
+    special: [
+      'Sie wuchs jahrelang. Ich zog fünfmal. Echtes Teamwork.',
+      'Einmal gezogen, eine Woche satt. So sieht Karriere aus.',
+    ],
+    encore: [
+      'Man hebt sie an den Ohren hoch. Sie hassen es. Kenne ich.',
+      'Der Zylinder war zum Schlafen da. Jetzt wohnt einer drin.',
     ],
   },
   es: {
@@ -120,6 +136,14 @@ export const LINES: Lines = {
       'Me comí mi propia cruz. Era de zanahoria. Valió la pena.',
       'Oscuro, sin ruido ni despertador. Solo subo por la almohada.',
     ],
+    special: [
+      'Ella creció durante años. Yo di cinco tirones. Vaya equipo.',
+      'Un tirón y como toda la semana. Eso sí es hacer carrera.',
+    ],
+    encore: [
+      'Se les levanta por las orejas. Lo odian. Sé lo que es.',
+      'Esa chistera era para la siesta. Ya tenía inquilino.',
+    ],
   },
   fr: {
     hello: ["Oreilles en l'air. C'est tout pour aujourd'hui.", "Je suis venu d'un bond. Un seul. Je m'allonge.", 'Déjà {levé|levée|debout} ? Je devais me lever juste après toi. Demain.'],
@@ -147,6 +171,14 @@ export const LINES: Lines = {
     risen: [
       "J'ai mangé ma croix. En carottes. Ça valait de se lever.",
       "Noir, calme, sans réveil. Je viens juste prendre l'oreiller.",
+    ],
+    special: [
+      "Elle a poussé des années. J'ai tiré cinq fois. Sacré duo.",
+      'Je tire une fois, je mange huit jours. Belle carrière.',
+    ],
+    encore: [
+      'Ça se soulève par les oreilles. Ils détestent. Je connais.',
+      "Ce chapeau, c'était pour dormir. Quelqu'un y logeait déjà.",
     ],
   },
   ja: {
@@ -176,6 +208,14 @@ export const LINES: Lines = {
       'お墓の十字架、にんじんだった。食べたよ。起きてよかった。',
       '暗くて静かで、目覚ましもない。枕を取りに来ただけだよ。',
     ],
+    special: [
+      'にんじんは何年も育った。ぼくは五回引いた。共同作業だね。',
+      '一回引いたら一週間ごはん。これが出世ってやつだよ。',
+    ],
+    encore: [
+      '人間は耳をつかんで持ち上げるんだ。いやがるよ。わかる。',
+      'あの帽子、昼寝用だったのに。もう誰か住んでたよ。',
+    ],
   },
   pt: {
     hello: ['Orelhas em pé. Por hoje, é todo o meu esforço.', 'Vim num pulo. Um só. Agora preciso deitar.', 'Já {acordado|acordada|de pé}? Eu ia levantar logo depois. Amanhã.'],
@@ -203,6 +243,14 @@ export const LINES: Lines = {
     risen: [
       'Comi a minha própria cruz. Era de cenoura. Valeu levantar.',
       'Escuro, quieto, sem despertador. Só vim pegar o travesseiro.',
+    ],
+    special: [
+      'Ela cresceu por anos. Eu dei cinco puxões. Bela equipe.',
+      'Puxei uma vez, como a semana toda. Isso é que é carreira.',
+    ],
+    encore: [
+      'A gente levanta pelas orelhas. Eles odeiam. Sei como é.',
+      'Essa cartola era para dormir. Já tinha gente morando nela.',
     ],
   },
 }
