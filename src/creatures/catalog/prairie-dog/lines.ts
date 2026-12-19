@@ -29,6 +29,14 @@ export const LINES: Lines = {
       "The widow lifts her veil... It's me. What a lovely funeral.",
       'He is alive! All this time he was hiding... in the popcorn.',
     ],
+    special: [
+      'He vanished without a trace... He did leave three holes.',
+      'They searched to the left, to the right... I was in between.',
+    ],
+    encore: [
+      'At last I know who wore that moustache... I did. It tickled.',
+      'One button on the remote, and a bang... I wanted it quieter.',
+    ],
   },
   pl: {
     hello: ['Szukali cię aż w Argentynie... A ty tylko po herbatę.', 'Muszę ci wyznać prawdę o twoim bucie... Rozwiązany.', 'W progu stanęła postać z przeszłości... Ty. Z kanapką.'],
@@ -57,6 +65,14 @@ export const LINES: Lines = {
     risen: [
       'Wdowa unosi czarny welon... To ja. Piękny miałem pogrzeb.',
       'On żyje! Przez cały ten czas ukrywał się... w popcornie.',
+    ],
+    special: [
+      'Zniknął bez śladu... Zostały po nim tylko trzy dziury.',
+      'Szukali go po lewej. Szukali po prawej... Był pośrodku.',
+    ],
+    encore: [
+      'Wreszcie wiem, kto nosił te wąsy... Ja. Łaskotały.',
+      'Jeden guzik na pilocie i wybuch... A chciałem tylko ciszej.',
     ],
   },
   de: {
@@ -87,6 +103,14 @@ export const LINES: Lines = {
       'Die Witwe hebt den Schleier... Ich bin es. Schöne Feier.',
       'Er lebt! Die ganze Zeit war er versteckt... im Popcorn.',
     ],
+    special: [
+      'Er verschwand spurlos... bis auf drei Löcher.',
+      'Man suchte links, man suchte rechts... Er war dazwischen.',
+    ],
+    encore: [
+      'Nun weiß ich, wer den Schnurrbart trug... Ich. Er kitzelte.',
+      'Ein Knopfdruck, ein Knall... Dabei wollte ich es nur leiser.',
+    ],
   },
   es: {
     hello: ['Te buscaron hasta en Caracas... Y era solo un café.', 'El patrón tiene una hija secreta... y tú, un hilo suelto.', 'Tras veinte años, alguien cruza la puerta... Con un yogur.'],
@@ -115,6 +139,14 @@ export const LINES: Lines = {
     risen: [
       'La viuda se levanta el velo... Soy yo. Qué bonito entierro.',
       '¡Está vivo! Todo este tiempo se ocultó... en las palomitas.',
+    ],
+    special: [
+      'Desapareció sin dejar rastro... Bueno, tres agujeros.',
+      'Lo buscaron a la izquierda, a la derecha... Estaba en medio.',
+    ],
+    encore: [
+      'Ya sé quién llevaba aquel bigote... Yo. Hacía cosquillas.',
+      'Un botón y todo estalló... Solo quería bajar el volumen.',
     ],
   },
   fr: {
@@ -145,6 +177,14 @@ export const LINES: Lines = {
       "La veuve lève son voile... C'est moi. Bel enterrement.",
       'Il est vivant ! Caché tout ce temps... dans le pop-corn.',
     ],
+    special: [
+      'Il a disparu sans laisser de trace... sauf trois trous.',
+      'On le cherche à gauche, à droite... Il était au milieu.',
+    ],
+    encore: [
+      'Je sais enfin qui portait la moustache... Moi. Ça piquait.',
+      'Un bouton, et tout explose... Je voulais juste moins fort.',
+    ],
   },
   ja: {
     hello: ['二十年ぶりの再会…と思ったら、お茶をいれてただけ。', 'ずっと言えなかったことがある…靴ひも、ほどけてます。', '扉の前に立つ謎の影…あなたでした。寝ぐせつきの。'],
@@ -174,6 +214,14 @@ export const LINES: Lines = {
       '喪服の女がベールを上げる・・・私です。いいお葬式でした。',
       '彼は生きていた！ずっと隠れていたのだ・・・ポップコーンに。',
     ],
+    special: [
+      '男は跡形もなく消えた・・・穴を三つ残して。',
+      '右を捜した。左も捜した・・・真ん中にいました。',
+    ],
+    encore: [
+      'あの口ひげの男の正体は・・・私です。くすぐったかった。',
+      'リモコンを押すと、大爆発・・・音を下げたかっただけです。',
+    ],
   },
   pt: {
     hello: ['O Brasil inteiro te procurava... E era a fila do café.', 'Você precisa saber a verdade... O seu cadarço desamarrou.', 'Vinte anos depois, a porta se abre... É você, de chinelo.'],
@@ -202,6 +250,14 @@ export const LINES: Lines = {
     risen: [
       'A viúva levanta o véu... Sou eu. Que enterro bonito.',
       'Ele está vivo! O tempo todo se escondeu... na pipoca.',
+    ],
+    special: [
+      'Sumiu sem deixar rastro... Tá, deixou três buracos.',
+      'Procuraram à esquerda, à direita... Ele estava no meio.',
+    ],
+    encore: [
+      'Enfim sei quem usava aquele bigode... Eu. Fazia cócegas.',
+      'Apertei um botão e tudo explodiu... Só queria baixar o som.',
     ],
   },
 }
