@@ -1,0 +1,340 @@
+import type { Lines } from '../../model/lines'
+
+export const LINES: Lines = {
+  en: {
+    hello: [
+      "A noble entrance! But I'd have oiled the hinge. My hinge.",
+      'Hail, brave friend! My steed awaits. It swivels, but waits.',
+      'What a morning! And now the... how did it go? Ah, yes: but.',
+    ],
+    done: [
+      "Nobly ended, truly! But I'd have left one blank line.",
+      'I kneel in awe. But now somebody has to help me up.',
+      'An end worth singing! But the refrain is short of a comma.',
+    ],
+    error: [
+      "Most bravely fallen! But I fall louder. It's the tin.",
+      "Such splendid red! I'd put it on my shield, but with a trim.",
+      'Courage, dear friend! I stand behind you. But quite far.',
+    ],
+    pet: [
+      'Such gentle hands! But that was my shoulder. There it rolls.',
+      'I squeak with joy. But with dignity, and on the beat.',
+      'A knight is never ticklish! But a little lower, he might be.',
+    ],
+    sleep: [
+      'A well-made night. But I would have centred the moon.',
+      'I sleep in full armour. So stately! But so itchy.',
+    ],
+    idle: [
+      "Magnificent silence! But I'd indent it.",
+      "I duelled a semicolon. Great fight! But it's still standing.",
+      'Such fine post... CLANG. My visor. ...ure! But it leans.',
+      "I swear a solemn oath: I'll never say 'but' again. However.",
+      'Seven years I sought a lost bracket. Found! But it opens.',
+      'My shield bears a lion. Fierce! But one dot too far left.',
+      "But! ...Forgive me, I'm early. First: how well you sit.",
+      'A fine cloud, that. But clouds should go by size.',
+    ],
+    hungry: [
+      'A spotless bowl! But mutton would suit it. /sidelings feed.',
+      'Bold, hearty soup! But the peas lean left. /sidelings feed.',
+      'The grail, at last! But there is no tea. /sidelings feed.',
+      "I'd fast until dawn, but it's only noon. /sidelings feed.",
+      'A dragon growls! Fearsome, but it was me. /sidelings feed.',
+      'One crouton, cut square. Superb. But one. /sidelings feed.',
+    ],
+    risen: [
+      'Handsome grave, this! But the sword in that stone is mine.',
+      'I lay perfectly straight. But the stone did not. So: up.',
+    ],
+  },
+  pl: {
+    hello: [
+      'Zacne wejście, doprawdy! Ale ja bym naoliwił zawias. Swój.',
+      'Czołem, dzielna duszo! Rumak czeka. Na kółkach, ale czeka.',
+      'Piękny mamy dzień! I to... jak to szło... A, już wiem: ale.',
+    ],
+    done: [
+      'Czapki z głów! Ale mój hełm zaciął się na uszach.',
+      'Klękam z uznaniem. Ale teraz niech mnie ktoś podniesie.',
+      'Trąbcie, skończone! Ładnie. Ale trąby niech staną w rządku.',
+    ],
+    error: [
+      'Piękna, rycerska klęska! Ale ja padam głośniej. To blacha.',
+      'Cóż za czerwień! Wziąłbym ją na tarczę, ale z obwódką.',
+      'Odwagi! Stoję za tobą murem. Ale raczej za murem.',
+    ],
+    pet: [
+      'Jaka lekka dłoń! Ale to był naramiennik. O, toczy się.',
+      'Skrzypię z rozkoszy. Ale z godnością, proszę to odnotować.',
+      'Rycerz nie ma łaskotek! Ale pod kolanem ma luźną śrubkę.',
+    ],
+    sleep: [
+      'Dostojna, cicha noc. Ale księżyc dałbym na środek.',
+      'Śpię w pełnej zbroi. Szykownie! Ale swędzi. Ale gdzie!',
+    ],
+    idle: [
+      'Wyborna cisza! Ale dałbym jej wcięcie.',
+      'Pojedynek ze średnikiem? Piękny. Ale to on jeszcze stoi.',
+      'Cóż za posta... BRZDĘK. Przyłbica. ...wa! Ale garbata.',
+      "Ślubuję uroczyście: nigdy więcej 'ale'. Aczkolwiek.",
+      'Kto pod kim dołki kopie... Zacny dołek! Ale brzeg nierówny.',
+      'Stara miłość nie rdzewieje? Pięknie! Ale ja owszem.',
+      'Siedem lat szukałem nawiasu. Jest! Ale nie do pary.',
+      'Słowo się rzekło, kobyłka u płotu. Ładna! Ale płot dziurawy.',
+    ],
+    hungry: [
+      'Miska lśni jak tarcza! Ale udźca brak. /sidelings feed.',
+      'Sześć kucharek? Zacnie! Ale gdzie zupa? /sidelings feed.',
+      'Graal, nareszcie! Ale bez herbaty. /sidelings feed.',
+      'Pościłbym do świtu, ale jest południe. /sidelings feed.',
+      'Smok ryczy? Pięknie, ale to mój brzuch. /sidelings feed.',
+      'Rzodkiewka? Mężna! Ale jakże samotna. /sidelings feed.',
+    ],
+    risen: [
+      'Piękny, równy grób! Ale miecz w tym kamieniu jest mój.',
+      'Leżałem prosto, jak należy. Ale kamień krzywo. Więc wstałem.',
+    ],
+  },
+  de: {
+    hello: [
+      'Welch edler Auftritt! Aber mein Knie hätte ich geölt.',
+      'Seid gegrüßt! Mein Ross steht bereit. Aber es rollt weg.',
+      'Ein herrlicher Morgen! Und nun... wie hieß es? Ah ja: aber.',
+    ],
+    done: [
+      'Mein lieber Gesangsverein! Aber der Tenor steht schief.',
+      'Ich knie vor Achtung. Aber wer hilft mir wieder hoch?',
+      'Schluss, aus, Ende! Kraftvoll. Aber dreimal dasselbe.',
+    ],
+    error: [
+      'Ehrenvoll gefallen! Aber ich falle lauter. Liegt am Blech.',
+      'Welch prächtiges Rot! Ins Wappen damit, aber mit Rand.',
+      'Nur Mut! Ich stehe hinter dir. Aber recht weit.',
+    ],
+    pet: [
+      'Was für Hände! Aber das war meine Schulter. Da rollt sie.',
+      'Ich quietsche vor Glück. Aber standesgemäß.',
+      'Ritterlich gekrault! Aber das Scharnier mag es andersherum.',
+    ],
+    sleep: [
+      'Schöne stille Nacht! Aber der Mond gehört in die Mitte.',
+      'Ich ruhe in voller Rüstung. Wie edel! Aber wie das juckt.',
+    ],
+    idle: [
+      'Vorzüglich geschwiegen! Aber ich hätte es eingerückt.',
+      'Duell mit dem Semikolon: Ich war glänzend. Aber es steht.',
+      'Welch edle Halt... KLONG. Das Visier. ...ung! Aber schief.',
+      "Ich gelobe feierlich: nie wieder 'aber'! Allerdings.",
+      'Ich sitze auf hohem Ross. Aber es ist ein Drehstuhl.',
+      'Wer rastet, der rostet? Weise! Aber ich roste auch so.',
+      'Die verlorene Klammer! Aber es war eine Haarklammer.',
+      'Herrliche Aussicht! Aber erst Himmel, dann Wiese. Nach ABC.',
+    ],
+    hungry: [
+      'Blitzblanke Schüssel! Aber die Keule fehlt. /sidelings feed.',
+      'Kühne Suppe! Aber die Erbsen drängeln. /sidelings feed.',
+      'Der Gral, endlich! Aber ohne Tee. /sidelings feed.',
+      'Fasten bis abends? Gern! Aber es ist elf. /sidelings feed.',
+      'Ein Drache knurrt! Edel, aber das bin ich. /sidelings feed.',
+      'Es geht um die Wurst! Aber Keule geht auch. /sidelings feed.',
+    ],
+    risen: [
+      'Ein würdiges Grab! Aber das Schwert im Stein ist meins.',
+      'Ich lag tadellos gerade. Aber der Stein nicht. Also hoch.',
+    ],
+  },
+  es: {
+    hello: [
+      '¡Noble entrada! Pero yo habría engrasado la bisagra. La mía.',
+      '¡Salud y honor! Mi corcel espera. Da vueltas, pero espera.',
+      '¡Qué hermosa mañana! Y ahora... ¿cómo era? Ah, sí: pero.',
+    ],
+    done: [
+      '¡Final muy digno! Pero yo dejaría una línea en blanco.',
+      'Me arrodillo, admirado. Pero ahora, ¿quién me levanta?',
+      'Cerramos con broche de oro. Pero yo lo habría bruñido.',
+    ],
+    error: [
+      '¡Qué caída tan digna! Pero yo hago más ruido. Es la lata.',
+      '¡Qué rojo tan noble! A mi escudo, pero con ribete.',
+      '¡Valor! Yo te cubro las espaldas. Pero desde lejos.',
+    ],
+    pet: [
+      '¡Qué mano tan fina! Pero eso era mi hombrera. Ahí va.',
+      'Chirrío de gusto. Pero con porte y a compás.',
+      'A un caballero no se le rasca. Pero nadie mira. Sigue.',
+    ],
+    sleep: [
+      '¡Noche bien hecha! Pero yo pondría la luna en el centro.',
+      'Duermo con la armadura puesta. ¡Qué porte! Pero qué picor.',
+    ],
+    idle: [
+      '¡Magnífico silencio! Pero le falta sangría. La del margen.',
+      'Me batí con un punto y coma. Gané el punto, pero no la coma.',
+      '¡Qué noble pos... CLONC. La visera. ...tura! Pero torcida.',
+      '¡No hay pero que valga! Bien dicho. Pero uno pequeñito...',
+      'A caballo regalado... ¡Sabio! Pero el mío tiene ruedas.',
+      'Siete años tras un paréntesis. ¡Aquí está! Pero no cierra.',
+      'Fui por lana y volví trasquilado. Buen corte, pero desigual.',
+      'Tres molinos, muy firmes. Pero yo los pondría por altura.',
+    ],
+    hungry: [
+      '¡Cuenco reluciente! Pero le falta cordero. /sidelings feed.',
+      '¡Sopa valiente! Pero el guisante va suelto. /sidelings feed.',
+      '¡El grial, por fin! Pero viene sin té. /sidelings feed.',
+      'Ayunaría hasta el alba, pero es mediodía. /sidelings feed.',
+      '¡Qué fiero rugido! Pero era mi panza. /sidelings feed.',
+      'Las penas con pan... Sí, pero ¿y el pan? /sidelings feed.',
+    ],
+    risen: [
+      '¡Bonita tumba! Pero la espada de esa piedra es mía.',
+      'Yo yacía bien recto. Pero la lápida, no. Así que arriba.',
+    ],
+  },
+  fr: {
+    hello: [
+      "Noble entrée, vraiment ! Mais j'aurais huilé mon genou.",
+      'Salut et honneur ! Mon destrier attend. Il pivote, mais bon.',
+      'Quel beau matin ! Et puis... comment déjà ? Ah oui : mais.',
+    ],
+    done: [
+      "Fin très chevaleresque ! Mais il manque une ligne vide.",
+      "Je m'agenouille, ému. Mais qui va me relever ?",
+      "Point final, bravo ! Mais je l'aurais fait plus rond.",
+    ],
+    error: [
+      "Chute fort digne ! Mais la mienne sonne mieux : la tôle.",
+      'Quel rouge superbe ! Sur mon blason, mais avec un liseré.',
+      'Courage ! Je couvre tes arrières. Mais de très loin.',
+    ],
+    pet: [
+      "Quelle main légère ! Mais c'était mon épaulière. Elle roule.",
+      'Je grince de plaisir. Mais avec panache : il y tient.',
+      "Main de fer, gant de velours ? Joli. Mais j'ai l'inverse.",
+    ],
+    sleep: [
+      "Belle nuit, certes. Mais la lune n'est pas centrée.",
+      'Je dors en armure. Quelle allure ! Mais comme ça gratte.',
+    ],
+    idle: [
+      "Superbe silence ! Mais il y manque l'alinéa.",
+      "Duel avec un point-virgule. Sublime ! Mais il tient debout.",
+      'Quel beau maint... CLONG. La visière. ...ien ! Mais tordu.',
+      "Il n'y a pas de mais qui tienne ! Mais le mien tient bien.",
+      "En mai, fais ce qu'il te plaît. Joli ! Mais il manque un s.",
+      'Mon cheval de bataille ? Fougueux ! Mais il a des roulettes.',
+      'Sept ans à chercher une parenthèse ! La voici, mais fermée.',
+      'Lance superbe, longue, fière. Mais la porte est basse.',
+    ],
+    hungry: [
+      'Écuelle étincelante ! Mais sans gigot. /sidelings feed.',
+      'Soupe fort hardie ! Mais un pois dépasse. /sidelings feed.',
+      'Le Graal, enfin ! Mais il est vide. /sidelings feed.',
+      "Je jeûne jusqu'à l'aube. Mais il est midi. /sidelings feed.",
+      "Un dragon gronde ! Beau, mais c'est moi. /sidelings feed.",
+      "Revenons à nos moutons. Mais avec de l'ail. /sidelings feed.",
+    ],
+    risen: [
+      "Belle tombe, ma foi ! Mais l'épée dans la pierre est à moi.",
+      'Je gisais bien droit. Mais la dalle penchait. Donc, debout.',
+    ],
+  },
+  ja: {
+    hello: [
+      '見事なご登場！だが油を差したい。私の膝に。',
+      'よくぞ参られた！愛馬も待つ。だが椅子だ。よく回る。',
+      '良い朝である。そして…何だったか…そうだ、「だが」だ。',
+    ],
+    done: [
+      '堂々たる幕切れ！だが、空行がひとつ欲しい。',
+      '感服して膝をついた。だが立てぬ。どなたか手を。',
+      '有終の美である。だが、美の字が少し右に寄った。',
+    ],
+    error: [
+      '潔い倒れ方！だが音なら私が上だ。なにしろ鉄板。',
+      'なんと気高い赤！盾に欲しい。だが縁取りは要る。',
+      '恐れるな、背中は守る！だが、かなり後ろからだ。',
+    ],
+    pet: [
+      '優しい手つきだ！だが今のは肩当て。転がっていった。',
+      'きしむのは喜びだ。だが許せ、騎士だけに、きしむ。',
+      'くすぐったくはない！だが、そこは、もう一度だけ。',
+    ],
+    sleep: [
+      '静かな良い夜だ。だが月は中央に置くべきである。',
+      '鎧のまま眠る。凛々しい！だが背中がかゆい。',
+    ],
+    idle: [
+      '見事な沈黙！だが字下げがない。',
+      'セミコロンと決闘した。善戦！だが点を取られた。',
+      '美しい姿勢！だ…ガシャン。兜の面が。…が、猫背だ。',
+      '「だが」は二度と言わぬ、と誓った。しかしながら。',
+      '七年探した括弧を見つけた！だが、全角だった。',
+      '我が剣の名は「ab」。短く鋭い！だが悔いている。',
+      '武士に二言なし。名言だ！だが私は騎士、三言ある。',
+      '立派な雲だ！だが五十音順に並んでほしい。',
+    ],
+    hungry: [
+      '磨かれた器だ！だが肉がない。 /sidelings feed',
+      '勇ましい汁だ！だが豆が列を乱す。 /sidelings feed',
+      'ついに聖杯だ！だが茶がない。 /sidelings feed',
+      '夜明けまで断食だ。だがまだ昼だ。 /sidelings feed',
+      '竜のうなりか！だが私の腹だった。 /sidelings feed',
+      '腹八分目、良い教えだ。だが今は零分。 /sidelings feed',
+    ],
+    risen: [
+      '立派な墓だった。だが、石に刺さった剣は私のだ。',
+      'まっすぐ眠れた。だが墓石が傾いていた。ゆえに起きた。',
+    ],
+  },
+  pt: {
+    hello: [
+      'Nobre entrada, hein! Mas eu teria posto óleo no meu joelho.',
+      'Salve, alma valente! Meu corcel espera. De rodinha, mas vai.',
+      'Que bela manhã! E agora... como era mesmo? Ah, é: mas.',
+    ],
+    done: [
+      'Um final e tanto! Mas cabia ali uma linha em branco.',
+      'De joelhos, com respeito! Mas agora quem me levanta?',
+      'Ponto final, que elegância! Mas eu poria outro, de reserva.',
+    ],
+    error: [
+      'Queda muito digna! Mas a minha faz mais barulho. É a lata.',
+      'Que vermelho nobre! Vai pro meu escudo, mas com borda.',
+      'Coragem! Eu vou na frente. Mas na frente de quem foge.',
+    ],
+    pet: [
+      'Que mão gentil! Mas isso era minha ombreira. Lá vai ela.',
+      'Ranjo de alegria. Mas é um rangido de respeito.',
+      'Cafuné em cavaleiro? Que audácia! Mas não precisa parar.',
+    ],
+    sleep: [
+      'Noite muito caprichada. Mas a lua ficou fora do centro.',
+      'Durmo de armadura. Que garbo! Mas que coceira.',
+    ],
+    idle: [
+      'Que belo silêncio! Mas faltou o recuo.',
+      'Duelei com um ponto e vírgula. Foi lindo! Mas ele ganhou.',
+      'Que nobre post... CLANC. A viseira. ...ura! Mas torta.',
+      "Juro solenemente: nunca mais digo 'mas'. Porém.",
+      'Cavalo dado não se olha os dentes. Mas o meu só tem rodinha.',
+      'Sete anos atrás de um parêntese! Achei, mas era um :)',
+      'Casa de ferreiro, espeto de pau. Belo espeto! Mas sem fio.',
+      'Meu brasão tem um leão. Feroz! Mas saiu com cara de poodle.',
+    ],
+    hungry: [
+      'Tigela brilhando! Mas cabia um pernil. /sidelings feed.',
+      'Sopa valente! Mas a ervilha furou a fila. /sidelings feed.',
+      'O Graal, enfim! Mas veio sem café. /sidelings feed.',
+      'Jejuo até o amanhecer. Mas é meio-dia. /sidelings feed.',
+      'Que rugido feroz! Mas foi minha barriga. /sidelings feed.',
+      'Mesa posta com nobreza! Mas só a mesa. /sidelings feed.',
+    ],
+    risen: [
+      'Belo túmulo! Mas a espada naquela pedra é minha.',
+      'Eu jazia bem reto. Mas a lápide, torta. Aí levantei.',
+    ],
+  },
+}
