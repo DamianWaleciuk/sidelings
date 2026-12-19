@@ -1,6 +1,7 @@
 import { once } from '../../model/late'
 import { createCreature } from '../../model/recipe'
 import { ABOUT } from './about'
+import { ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -67,6 +68,7 @@ export default createCreature({
     { ...pose({ skin: 'leansLeft', arms: ['hip', 'hip'] }), eyes: 'wink', ms: 320 },
   ]),
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 11, // over the eyes, where its sides are plain
   twitch: once(() => rowsOf({ skin: 'dozes' })),

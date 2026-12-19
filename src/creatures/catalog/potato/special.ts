@@ -153,11 +153,13 @@ const GLOWS = [[1, 0], [1, 1], [2, 2], [3, 3], [4, 0], [4, 1], [4, 2], [4, 3]] a
 const glows = once(() => Object.fromEntries(GLOWS.map(([rows, step]) => [`glow${rows}${step}`, glow(rows, step)])))
 const hot = (rows: number): Grid => glow(rows, 0).map(row => row.replace(/[^.]/g, 'R'))
 
+export const SPARK: Grid = ['..S.', '.SSS', '..S.', '....']
+
 const props = once(() => ({
   ...glows(),
   hot2: hot(2),
   hot4: hot(4),
-  spark: ['..S.', '.SSS', '..S.', '....'],
+  spark: SPARK,
   // Steam from its sides: out, up and apart.
   steam1: ['....', '....', '....', '....', '..SS', '.SSS', '.SSS', '..S.'],
   steam2: ['....', '.SS.', 'SSSS', 'SSS.', '.SSS', '..S.', '...S', '....'],
@@ -177,7 +179,7 @@ const props = once(() => ({
   butterOff: ['YYYYYY', 'YYYYYY', 'YYYYYY', 'YYYYYY'],
 } satisfies Special['props']))
 
-const on = (parts: Parts, rest: Omit<SceneStep, 'left' | 'right'>): SceneStep => ({ ...pose(parts), ...rest })
+export const on = (parts: Parts, rest: Omit<SceneStep, 'left' | 'right'>): SceneStep => ({ ...pose(parts), ...rest })
 /** The same prop on both sides of it, at that row of the frame. */
 const sides = (name: keyof ReturnType<typeof props>, y: number): Placed[] => [[name, -2, y], [name, 18, y, 'flip']]
 const lights = (rows: number, step: number, lift = 0): Pick<SceneStep, 'lit' | 'lift'> => ({ lit: [[`glow${rows}${step % LIGHTS.length}`, -2, 4 - lift]], lift })

@@ -30,6 +30,14 @@ export const LINES: Lines = {
       'Burp! Now the gravy. I do the end first! /sidelings feed.',
     ],
     risen: ['Buried. Out. Buried. Out. I took root access!', 'I was gone for a frame. A frame. A frame. The best one!'],
+    special: [
+      'I fly. I land. I fly. I land. Butter up, ready for more!',
+      'Warm. Hot. Hot. Baked! And that was only half my power!',
+    ],
+    encore: [
+      'Potato. Fries. Fries. Potato. I restart in one piece!',
+      'Mouth, eye, eye. Eye, mouth, eye! I sort myself live!',
+    ],
   },
   pl: {
     hello: ['Dzień dobry. Dzień dobry. Dzień dobry. Taki jestem płynny!', 'Jesteś. Nie ma. Jesteś. Wszystko w jednym ujęciu!', 'Do widzenia! Miło było. Dzień dobry! Wyprzedzam epokę!'],
@@ -56,6 +64,14 @@ export const LINES: Lines = {
       'Najadłem się! To teraz kefir. Ale tempo! /sidelings feed.',
     ],
     risen: ['Pod ziemią. Nad ziemią. Pod. Nad. Wzeszedłem wzorowo!', 'Nie było mnie jedną klatkę. Jedną. Jedną. Tę najlepszą!'],
+    special: [
+      'Lecę. Stoję. Lecę. Stoję. Ląduję gładko jak po maśle!',
+      'Ciepło. Gorąco. Gorąco. Upiekłem się! A to pół mocy!',
+    ],
+    encore: [
+      'Pyra. Frytki. Frytki. Pyra. Wstaję z powrotem w całości!',
+      'Usta, oko, oko. Oko, usta, oko! Sortuję się na żywo!',
+    ],
   },
   de: {
     hello: ['Guten Tag. Guten Tag. Guten Tag. So flüssig grüße nur ich!', 'Da. Weg. Da. Weg. Da! Ich hab dich in einem Take drauf!', "Tschüss! Schön war's. Hallo! Ich bin meiner Zeit voraus!"],
@@ -82,6 +98,14 @@ export const LINES: Lines = {
       'Null im Napf. Null. Null. In Ultrascharf! /sidelings feed.',
     ],
     risen: ['Unten. Oben. Unten. Oben. Ich hab prächtig ausgetrieben!', 'Ich war ein Bild lang weg. Ein Bild. Ein Bild. Das schönste!'],
+    special: [
+      'Flug. Landung. Flug. Landung. Und zwar butterweich!',
+      'Warm. Heiß. Heiß. Geplatzt! Und das war nur Halbgas!',
+    ],
+    encore: [
+      'Knolle. Pommes. Pommes. Knolle. Neustart am Stück!',
+      'Mund, Auge, Auge. Auge, Mund, Auge! Live sortiert!',
+    ],
   },
   es: {
     hello: ['Buenas. Buenas. Buenas. ¡Nadie saluda con tanta fluidez!', 'Estás. No estás. Estás. ¡Todo en una sola toma!', '¡Adiós! Un placer. ¡Hola! ¡Voy por delante de mi época!'],
@@ -108,6 +132,14 @@ export const LINES: Lines = {
       '¡Sal, sal, sal! ¡Así se acelera un chip! /sidelings feed.',
     ],
     risen: ['Abajo. Arriba. Abajo. Arriba. ¡Eché raíces de campeona!', 'Falté un fotograma. Un fotograma. ¡El mejor de todos!'],
+    special: [
+      'Vuelo. Aterrizo. Vuelo. Aterrizo. ¡Como la mantequilla!',
+      'Tibia. Caliente. Caliente. ¡Asada! ¡Y a media potencia!',
+    ],
+    encore: [
+      'Patata. Fritas. Fritas. Patata. ¡Me reinicio enterita!',
+      'Boca, ojo, ojo. ¡Ojo, boca, ojo! ¡Me ordeno en directo!',
+    ],
   },
   fr: {
     hello: ['Salut. Salut. Salut. Admire un peu cette fluidité !', 'Te voilà. Plus là. Te voilà. Le tout en une seule prise !', 'Au revoir ! Ravie. Bonjour ! Je suis en avance sur tout !'],
@@ -134,6 +166,14 @@ export const LINES: Lines = {
       'Du sel, du sel ! Mon turbo vient de là ! /sidelings feed.',
     ],
     risen: ["Dessous. Dessus. Dessous. Dessus. Résultat : j'ai poussé !", "J'ai manqué une image. Une image. Forcément la plus belle !"],
+    special: [
+      'Je vole. Au sol. Je vole. Au sol. Posée sur du beurre !',
+      'Tiède. Chaude. Chaude. Au four ! Et à mi-puissance !',
+    ],
+    encore: [
+      'Patate. Frites. Frites. Patate. Je redémarre entière !',
+      'Bouche, œil, œil. Œil, bouche, œil ! Triée en direct !',
+    ],
   },
   ja: {
     hello: ['おはよう。おはよう。おはよう。なめらかでしょう、私！', '来た。いない。来た。全部ワンカットで映せました！', 'さようなら。楽しかった。こんにちは！時代の先を行く私です！'],
@@ -160,6 +200,14 @@ export const LINES: Lines = {
       '満腹！では、でんぷんを。仕事が早い！/sidelings feed',
     ],
     risen: ['土の中。外。土の中。外。立派に育って帰りました！', '一コマだけ消えてました。一コマ。一コマ。名場面です！'],
+    special: [
+      '離陸。着陸。離陸。着陸。バターのようになめらか！',
+      'ぬるい。熱い。熱い。焼けた！これでまだ半分の力です！',
+    ],
+    encore: [
+      '芋。ポテト。ポテト。芋。丸ごと再起動しました！',
+      '口、目、目。目、口、目！並べ替えも生中継です！',
+    ],
   },
   pt: {
     hello: ['Oi. Oi. Oi. Ninguém dá oi tão liso assim!', 'Chegou. Sumiu. Chegou. Peguei tudo numa tomada só!', 'Tchau! Foi ótimo. Oi! Eu vivo à frente do meu tempo!'],
@@ -186,5 +234,13 @@ export const LINES: Lines = {
       'Sal, sal, sal! É assim que se turbina chip! /sidelings feed.',
     ],
     risen: ['Embaixo. Em cima. Embaixo. Em cima. Brotei potente!', 'Sumi por um quadro. Um quadro. Um quadro. O melhor deles!'],
+    special: [
+      'Voei. Pousei. Voei. Pousei. Macio feito manteiga!',
+      'Morna. Quente. Quente. Assada! E foi só meia potência!',
+    ],
+    encore: [
+      'Batata. Frita. Frita. Batata. Reiniciei inteirinha!',
+      'Boca, olho, olho. Olho, boca, olho! Me ordeno ao vivo!',
+    ],
   },
 }
