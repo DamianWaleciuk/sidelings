@@ -57,6 +57,8 @@ test('Wolfit is electrified from the ears down before it turns golden, with no l
   for (const { grid } of special) expect(grid.slice(-5).map(row => row.slice(middle - 2, middle + 2)).join('')).not.toMatch(/[ZGYA]/)
 })
 
+const hasEye = (grid: Grid) => grid.some(row => row.includes('E'))
+
 for (const [id, pet] of Object.entries(CREATURES)) {
   const { animations, lines, acts, idles } = pet
   const { special, encore, work } = animations
@@ -68,8 +70,12 @@ for (const [id, pet] of Object.entries(CREATURES)) {
       const changeIn = (grid: Grid) => [...grid.join('')].filter((key, at) => key !== sitting[at]).length / sitting.length
       const height = Math.max(...scene.map(({ grid }) => changeIn(grid)))
       expect(height).toBeGreaterThan(0.25)
-      // With reduced motion that step is all there is of it, so that the line after it is about something seen.
-      expect(changeIn(playOf(pet, { mood, id: 1 }).still.grid)).toBe(height)
+      // With reduced motion one step is all there is of it: the highest in which its eyes show, so that the line after it is about something seen.
+      const { grid: still } = playOf(pet, { mood, id: 1 }).still
+      const seen = scene.filter(({ grid }) => hasEye(grid))
+      expect(hasEye(still) || seen.length === 0).toBe(true)
+      expect(changeIn(still)).toBe(Math.max(...(seen.length > 0 ? seen : scene).map(({ grid }) => changeIn(grid))))
+      expect(changeIn(still)).toBeGreaterThan(0.25)
       // It is played by the clock and is in no loop. A few poses it may share, as it begins or ends as the creature sits.
       const loops = [...idles, work].flat().map(({ grid }) => grid)
       expect(scene.filter(({ grid }) => loops.includes(grid))).toEqual([])

@@ -73,8 +73,8 @@ export function playPet(
 
   const play = find({ creature, mood, id, hasBurst })
   if (!play) return <Box />
-  const { animation, palette, isOnce, still } = play
-  const { grid } = surface.isMotionReduced ? still : momentAt(animation, ms, isOnce).step
+  const { animation, palette, isOnce } = play
+  const { grid } = surface.isMotionReduced ? play.still : momentAt(animation, ms, isOnce).step
   const cutDots = hasBurst ? (ROWS.burst - burstRows) * CELL_HEIGHT : 0
 
   return (

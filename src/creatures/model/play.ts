@@ -10,11 +10,12 @@ const ONCE: readonly Mood[] = [...SCENES, 'petted', 'hurt', 'grave', 'risen']
 /** How an act is played, on every surface. `still` is the one picture of it for reduced motion. */
 export type Play = { animation: Animation; palette: Palette; isOnce: boolean; still: Step }
 
-/** The step of a scene at its height: the one least like the creature as it sits, which is how a scene begins. */
+/** The step of a scene at its height: the one least like the creature as it sits, which is how a scene begins. Of those where an eye shows, as the others are often a burst or water that hides who it is. */
 function heightOf(scene: Animation, sitting: Grid): Step {
   const before = sitting.join('')
   const changesIn = ({ grid }: Step) => [...grid.join('')].filter((key, at) => key !== before[at]).length
-  return scene.map(step => ({ step, changes: changesIn(step) })).reduce((most, one) => (one.changes > most.changes ? one : most)).step
+  const seen = scene.filter(({ grid }) => grid.some(row => row.includes('E')))
+  return (seen.length > 0 ? seen : scene).map(step => ({ step, changes: changesIn(step) })).reduce((most, one) => (one.changes > most.changes ? one : most)).step
 }
 
 /** What a creature plays for an act: each time it idles, its acts come in another order. With a burst it is the whole scene, `BURST_HEIGHT` higher than the creature. */
@@ -30,7 +31,7 @@ export function playOf(pet: Creature, { mood, id, hasBurst = false }: Act): Play
     animation,
     palette,
     isOnce,
-    // Looked for only where it is shown.
+    // Not looked for while a creature loads.
     get still() {
       if ((SCENES as readonly Mood[]).includes(mood)) return heightOf(animation, pet.still)
       // The grave falls from the air at first.
