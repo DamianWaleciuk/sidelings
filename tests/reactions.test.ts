@@ -530,6 +530,13 @@ test('a burst with too few colours, or with particles that are large or of no co
   expect(withBurst({ bits: [['S?']] })).toThrow(/dragon/)
 })
 
+test('an own act may hide the eyes, as a scene may', () => {
+  const steps = [{ eyes: 'none', ms: 100 }, { ms: 100 }] as const
+  const { acts, animations } = createCreature({ ...PLAIN, signature: steps, special: { props: {}, steps } })
+  const areSeen = (animation: Animation) => animation.map(({ grid }) => dotsOf(grid, 'E').length > 0)
+  expect([areSeen(acts.signature), areSeen(animations.special)]).toEqual([[false, true], [false, true]])
+})
+
 test('a scene may not name a prop that is not there', () => {
   const steps = [{ over: [['none', 0, 0]], ms: 100 }] as const
   expect(() => createCreature({ ...PLAIN, special: { props: {}, steps } }).animations).toThrow()

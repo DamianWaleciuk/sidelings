@@ -11,27 +11,27 @@ const turned = (row: string) => [...row].reverse().join('')
 /** Blanks round it, so that it can be read over other things. */
 const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.map(({ length }) => length)), '.').replaceAll('.', ' '))
 
-/** With the foot of the plume in the middle. */
-const DOME = ['........OOOOPP', '......OOOOOOPP', '.....OOOOOOOPP']
-const BROW = '.....OO.....PP'
-/** The slots for the eyes, the slits in the cheeks, and the guard down to the collar. */
-const FACE = [...Array<string>(4).fill('.....OO.....OO'), '.....OOOO...OO', '.....OOOOOO.OO', '.....OO.O.O.OO', '......OOOOO.OO', ...Array<string>(4).fill('............OO')]
+const SLOT = '.....OO.....OO'
+/** With the foot of the plume on its top. */
+const DOME = ['........OOOOPP', '......OOOOOOOO', '.....OOOOOOOOO']
+/** The slots for the eyes, the slits in the cheeks, and the guard between them down to the neck. */
+const FACE = [SLOT, SLOT, SLOT, '.....OOO....OO', '.....OOOO...OO', '.....OOOOOO.OO', '.....OO.O.O.OO', '......O.O.O.OO']
 
 const parts = once(() => ({
   // Helmets, from the dome to the chin, as wide as the canvas.
-  open: mirrored([...DOME, BROW, ...FACE]),
+  open: mirrored([...DOME, SLOT, ...FACE]),
   /** Turned to the left: the guard goes along and is seen from its side, and more of the other cheek shows. */
   turned: [
-    '.......OOOPPPPOOOOO.........', '.....OOOOOPPPPOOOOOOO.......', '....OOOOOOPPPPOOOOOOOOO.....', '....OO....PPPP......OOOO....',
-    ...Array<string>(4).fill('....OO......OO......OOOO....'),
-    '....OOO...OOOO...OOOOOOO....', '....OOOOO.OOOO.OOOOOOOOO....', '....O.O.O.OOOO.O.O.OOOOO....', '.....OOOO.OOOO.OOOOOOOO.....', ...Array<string>(4).fill('..........OOOO..............'),
+    '.......OOOPPPPOOOOO.........', '.....OOOOOOOOOOOOOOOO.......', '....OOOOOOOOOOOOOOOOOOO.....',
+    ...Array<string>(5).fill('....OO......OO......OOOO....'),
+    '....OOO...OOOO...OOOOOOO....', '....OOOOO.OOOO.OOOOOOOOO....', '....O.O.O.OOOO.O.O.OOOOO....', '.....O.O..OOOO.O.O.OOOO.....',
   ],
   /** The bright visor on its way down, over the brow. */
   slipping: mirrored(['.......SSSSSSS', '.....SSSSSSSSS', '....SSSSSSSSSS', '....SSSSSSSSSS', ...FACE]),
-  /** Shut: one plate from ear to ear with a dark line to look out of. The builder's eyes drown in the steel. */
-  shut: mirrored([...DOME, '.....OOOOOOOPP', '....SS........', ...Array<string>(4).fill('....SSSSSSSSSS'), '.....SS.SS.SSS', '......SS.SS.SS', '........SSSSSS']),
+  /** Shut: one plate from ear to ear with a dark line to look out of. */
+  shut: mirrored([...DOME, '.....OOOOOOOOO', '....SS........', ...Array<string>(4).fill('....SSSSSSSSSS'), '.....SS.SS.SSS', '......SS.SS.SS', '........SSSSSS']),
   /** Flung up too far, it stands over the dome. */
-  flung: mirrored(['......SS.SS.SS', '.....SSSSSSSSS', '....SSSSSSSSSS', '....SSSSSSSSSS', '........OOOOOO', '......OOOOOOOO', '.....OOOOOOOOO', FACE[0]!, ...FACE]),
+  flung: mirrored(['......SS.SS.SS', '.....SSSSSSSSS', '....SSSSSSSSSS', '....SSSSSSSSSS', '........OOOOOO', '......OOOOOOOO', '.....OOOOOOOOO', SLOT, ...FACE]),
 
   // Plumes, 24 dots wide, in two sweeps from the top of the dome.
   rest: mirrored(['......PPPP..', '....PPPPPPPP', '...PPP..PPPP', '...PP....PPP']),
@@ -45,7 +45,7 @@ const parts = once(() => ({
   hanging: [...['', 'PP..', 'PPPP', '.PPP', 'PPPP', 'PP.P', 'PPPP', '.PPP', 'PPPP', '.PPP', 'PPP.', 'PP..'].map(row => row.padEnd(24, '.'))],
 
   // From the neck down, without the arms.
-  collar: mirrored(['........GGGGGG', '........GGGGGG', '..........GGGG', '............GG']),
+  collar: mirrored(['.......OOOOOOO', '..........GGGG', '........GGGGGG', '..........GGGG']),
   // The left arms, from the shoulder; the right ones are these turned round.
   down: ['...OOO..', '..OOOOO.', '..OO.OO.', '..OOOOO.'],
   hip: ['...OOO..', '.OOOOOSS', 'OO..OSSS', '.OOO.SSS'],
@@ -103,13 +103,13 @@ export const SIGNATURE = once(() => [
   act({}, 'open', 160),
   act({ plume: 'tall' }, 'right', 120),
   act({ helmet: 'slipping', plume: 'tall', arms: 'out' }, 'open', 80),
-  act({ helmet: 'shut', plume: 'jolted', arms: 'out' }, 'open', 240),
-  act({ helmet: 'shut' }, 'open', 240),
-  act({ helmet: 'shut', arms: ['out', 'hip'] }, 'open', 80),
-  act({ ...KNOCKING, front: raised('left', 4) }, 'open', 120),
-  act({ ...KNOCKING, plume: 'swept', isTurned: true, front: raised('left', 4, 4) }, 'open', 80),
-  act({ ...KNOCKING, front: raised('left', 4) }, 'open', 120),
-  act({ ...KNOCKING, plume: 'bent', isTurned: true, front: raised('left', 4, 4) }, 'open', 80),
+  act({ helmet: 'shut', plume: 'jolted', arms: 'out' }, 'none', 240),
+  act({ helmet: 'shut' }, 'none', 240),
+  act({ helmet: 'shut', arms: ['out', 'hip'] }, 'none', 80),
+  act({ ...KNOCKING, front: raised('left', 4) }, 'none', 120),
+  act({ ...KNOCKING, plume: 'swept', isTurned: true, front: raised('left', 4, 4) }, 'none', 80),
+  act({ ...KNOCKING, front: raised('left', 4) }, 'none', 120),
+  act({ ...KNOCKING, plume: 'bent', isTurned: true, front: raised('left', 4, 4) }, 'none', 80),
   // Now it is up, and the plume is off.
   act({ ...KNOCKING, helmet: 'flung', plume: 'hanging', isTurned: true, front: raised('left', 4) }, 'open', 240),
   act({ plume: 'fallen', isTurned: true, arms: ['out', 'hip'] }, 'open', 80),
@@ -130,8 +130,8 @@ export const SIGNATURE = once(() => [
 
 /** The knight from head to foot, 14 dots wide, as it has to get about. */
 const SWEEPS = ['...PPPPPPPP...', '.PPPPPPPPPPPP.', 'PPP..PPPP..PPP', 'PP....PP....PP']
-const CROWN = boxed(['...OOOPPOOO...', '.OOOOOPPOOOOO.', 'OOOOOOPPOOOOOO', 'OOOOOOPPOOOOOO'])
-const JAW = boxed(['OOOOO.OO.OOOOO', 'O.O.O.OO.O.O.O', 'OOOOO.OO.OOOOO', '.OOOO.OO.OOOO.'])
+const CROWN = boxed(['...OOOOOOOO...', '.OOOOOOOOOOOO.', 'OOOOOOOOOOOOOO', 'OOOOOOOOOOOOOO'])
+const JAW = boxed(['OOOO..OO..OOOO', 'OOOOO.OO.OOOOO', 'O.O.O.OO.O.O.O', '..O.O.OO.O.O..'])
 /** A head with such eyes, each in a slot of four dots. */
 const faced = (eye: readonly [string, string, string, string], plume: Grid = SWEEPS): Grid => [...plume, ...CROWN, ...boxed(eye.map(row => `OO${row}OO${row}OO`)), ...JAW]
 

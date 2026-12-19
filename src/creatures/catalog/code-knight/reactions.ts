@@ -27,13 +27,13 @@ export const REACTIONS: Reactions = {
     // The dome is dented and the guard bent,
     left: {
       0: '............', 1: '......PPPPPP', 2: '....PPPPPPPP', 3: '....PP..PPPP',
-      4: '..........PP', 5: '..OO....OOPP', 6: '..OOO..OOOPP',
-      12: '...OOO..OOOO', 13: '...OO.O.OOO.', 14: '...OO.OOOO..', 15: '....OOOOO...',
+      4: '..........PP', 5: '..OO....OOOO', 6: '..OOO..OOOOO',
+      12: '...OOOO..OOO', 13: '...OOOOOOOO.', 14: '...OO.OOOO..', 15: '....O.O.OO..',
     },
     // and here the plume is broken and the visor hangs by one hinge.
     right: {
-      0: '............', 1: '....PPPPPPPP', 2: '..PPPP..PPPP', 3: 'PPPP.....PPP', 4: 'PP....OOOOPP', 5: 'PPP.OOOOOOPP', 6: 'PP.OOOOOOOPP', 7: 'PP.OO.....PP', 8: 'P..OO.....OO',
-      12: '.SSSSS.O..OO', 13: 'SS.SSS.O.OO.', 14: 'SSSSSS.O.O..', 15: 'SS.SSS.O....', 16: 'SSSSSS......', 17: 'SS.SS.GGGGOO', 18: '.SSSS..GGGOO', 19: '..SS....GGOO',
+      0: '............', 1: '....PPPPPPPP', 2: '..PPPP..PPPP', 3: 'PPPP.....PPP', 4: 'PP....OOOOPP', 5: 'PPP.OOOOOOOO', 6: 'PP.OOOOOOOOO', 7: 'PP.OO.....OO', 8: 'P..OO.....OO',
+      12: '.SSSSS.O..OO', 13: 'SS.SSS.O.OO.', 14: 'SSSSSS.O.O..', 15: 'SS.SSS.O....', 16: 'SSSSSS.OOOOO', 17: 'SS.SS...GGGG', 18: '.SSSS.GGGGGG', 19: '..SS....GGGG',
     },
     mouth: 'flat',
   },
@@ -54,8 +54,8 @@ export const REACTIONS: Reactions = {
     { ...pose({ plume: 'swept', arms: 'out' }), eyes: 'open', over: [['crumbs', 0, 0]], ms: 160 },
     // Where are they?
     { ...pose({ plume: 'rest' }), eyes: 'open', over: [['stone', 0, -4], ['stone', 12, -4, 'flip']], ms: 80 },
-    { ...pose({ helmet: 'shut', plume: 'fallen', arms: 'out' }), lift: -4, eyes: 'open', over: [['stone', -8, 4], ['stone', 20, 4, 'flip'], ['crumbs', 0, 0]], ms: 120 },
-    { ...pose({ helmet: 'shut', plume: 'jolted', arms: 'out' }), eyes: 'open', over: [['stone', -10, 16], ['stone', 22, 16, 'flip'], ['crumbs', 0, 8]], ms: 240 },
+    { ...pose({ helmet: 'shut', plume: 'fallen', arms: 'out' }), lift: -4, eyes: 'none', over: [['stone', -8, 4], ['stone', 20, 4, 'flip'], ['crumbs', 0, 0]], ms: 120 },
+    { ...pose({ helmet: 'shut', plume: 'jolted', arms: 'out' }), eyes: 'none', over: [['stone', -10, 16], ['stone', 22, 16, 'flip'], ['crumbs', 0, 8]], ms: 240 },
     { ...pose({ helmet: 'flung', plume: 'hanging', arms: 'hip' }), eyes: 'open', over: [['crumbs', 0, 20]], ms: 120 },
     { ms: 240 },
   ],

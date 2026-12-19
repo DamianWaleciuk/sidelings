@@ -21,8 +21,8 @@ import type { Placed, Props, Special, Steps } from './scene'
 /** Rows to replace in a drawing, by row number. */
 export type HalfRows = Readonly<Record<number, string>>
 
-/** Where the eyes look or how they are shut. `bored` ones are half shut, `crossed` ones an X each, and a `wink` shuts the left one only. */
-export type Gaze = 'open' | 'closed' | 'smiling' | 'left' | 'right' | 'boredLeft' | 'boredRight' | 'crossed' | 'wink'
+/** Where the eyes look or how they are shut. `bored` ones are half shut, `crossed` ones an X each, a `wink` shuts the left one only, and `none` are not to be seen, as behind a visor. */
+export type Gaze = 'open' | 'closed' | 'smiling' | 'left' | 'right' | 'boredLeft' | 'boredRight' | 'crossed' | 'wink' | 'none'
 
 /**
  * A pose of a creature's own: what changes on each side, both as LEFT halves. From the side, `left` holds it all.
@@ -239,6 +239,7 @@ function createPoser(recipe: Recipe) {
     right: round.map(([ex, ey]): Dot => [ex + 1, ey]),
     boredLeft: hasOneEye ? [...lids, [x - 1, y + 1], [x, y + 1]] : [...lids, [x - 1, y + 1], [x, y + 1], [face - 2 - x, y + 1], [face - 1 - x, y + 1]],
     boredRight: hasOneEye ? [...lids, [x, y + 1], [x + 1, y + 1]] : [...lids, [x, y + 1], [x + 1, y + 1], [face - 1 - x, y + 1], [face - x, y + 1]],
+    none: [],
     crossed: eyed([[x - 1, crossRow], [x + 1, crossRow], [x, crossRow + 1], [x - 1, crossRow + 2], [x + 1, crossRow + 2]]),
   }
   // Open, the mouth is a ring closed at the top by the nose.
@@ -340,7 +341,7 @@ function drawFrames(late: Recipe): Frames {
   const ground = Array<string>(height).fill(blank)
   const play = (steps: Steps, props: Props) => steps.map(({ left = {}, right = {}, eyes: gaze = 'open', mouth, isGone, x: aside = 0, lift = 0, behind, lit, over, ms }): Step => {
     const body = compose(edit(half, within(left)), edit(half, within(right)))
-    const eyed = gaze === 'none' ? body : look(body, gaze)
+    const eyed = look(body, gaze)
     const stamped = mouth === undefined ? eyed : stamp(eyed, mouths[mouth], 'M')
     // With the room on its sides, where a paw held out reaches; `.` lets through what is behind.
     const posed = stamped.map((row, at) => outside(left, at).padStart(SIDE_ROOM, EMPTY) + row + reverse(outside(right, at)).padEnd(SIDE_ROOM, EMPTY))

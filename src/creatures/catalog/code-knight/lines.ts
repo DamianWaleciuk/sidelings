@@ -61,7 +61,7 @@ export const LINES: Lines = {
       'Fanfary, proszę! Cudnie. Trąby stoją krzywo, ale milczę.',
     ],
     error: [
-      'Piękna, rycerska klęska! Ale ja padam głośniej. To blacha.',
+      'Piękna, rycerska klęska! Ja padam głośniej, ale to blacha.',
       'Do wesela się zagoi! Zacnie, ale kto dziś bierze ślub?',
       'Odwagi! Stoję za tobą murem, ale raczej za murem.',
     ],
@@ -85,7 +85,7 @@ export const LINES: Lines = {
       'Słowo się rzekło, kobyłka u płotu. Ładna, ale płot dziurawy.',
     ],
     hungry: [
-      'Miska lśni jak tarcza! Ale udźca brak. /sidelings feed.',
+      'Miska lśni jak tarcza, ale udźca tu brak. /sidelings feed.',
       'Kucharek sześć? Zacnie! Ale co tu jeść? /sidelings feed.',
       'Graal! Ale ktoś w nim parzył herbatę. /sidelings feed.',
       'Pościłbym do świtu, ale jest południe. /sidelings feed.',
@@ -226,7 +226,7 @@ export const LINES: Lines = {
       "En mai, fais ce qu'il te plaît. Joli, mais il manque un s.",
       'Mon cheval de bataille ? Fougueux, mais il a des roulettes.',
       'Sept ans à chercher une parenthèse ! La voici, mais fermée.',
-      'Lance superbe, mais la porte est basse. Enfin, était.',
+      "Ma lance est superbe, mais le plafond n'a pas aimé.",
     ],
     hungry: [
       'Écuelle étincelante ! Mais sans gigot. /sidelings feed.',
