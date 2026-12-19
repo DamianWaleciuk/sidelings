@@ -77,6 +77,23 @@ A recipe is the LEFT HALF of the sitting pose, where the eyes and the mouth are,
 - The first drawing mostly looks like something else. Say what a stranger would see, beside the other creatures, and change the one thing that misleads.
 - Draw everything ourselves. No art from asciiart.eu (personal use only) and none that copies `/buddy`.
 
+### Motion
+
+The owner finds still or sparse animations boring, and wants each scene to be a small film. The creatures of 2026-12-18 keep to these numbers, so a new one does too:
+
+| | Steps | Different frames | Length |
+| --- | --- | --- | --- |
+| `signature` | 14 to 24 | 10 or more | 3 to 4.5 s |
+| `special` | 28 to 45 | 22 or more, with 8 drawings of the body itself | 4.4 to 5 s |
+| `risen` | 12 or more | | 1.2 to 2.5 s |
+
+- A step takes 80 to 400 ms, only the last one may take longer. Quick, a short stop, quick again.
+- The body acts, and props answer to it. It winds up before a large move and goes past it, then settles; crest, ears and tail follow a step late.
+- A limb goes through the poses in between, up and down.
+- A scene has a set-up, gets worse and ends in what nobody expects, best with a small gag after it seems over. Two steps in a row with the same body read as a freeze.
+- A pose moved by `x` is cut off at the edge of the frame: count what is left of it. A prop that meets the creature must not wipe out its face.
+- The picture of the panel holds every frame, so a rich one grows: `idle`, which has the scene in it, stays under 115,000 characters, as 131,072 are the most.
+
 ### Computed drawings
 
 All creatures are loaded at once, in at most 1000 ms, and only one is drawn. So nothing is worked out while a file loads: `npm run check` counts the calls (`scripts/check-load.ts`). A plain drawing is written as it is, and so is one `mirrored`. What functions such as a `pose()` of your own make, waits (`model/late.ts`):
@@ -94,7 +111,7 @@ Ask as a stranger: is it beaten, whose grave is this, is it an explosion? `tests
 - Where a thing is to be the burst itself, such as the fish of the cat, give it a `count` of 5 to 8; more melt into one. With `isSteered` it flies nose first and is also turned on its side and upside down: look at all of these.
 - `way` is the shape of the explosion (`WAYS` in `model/reactions.ts`). `swirl` looks like a round cloud on a still picture: its turning shows only from step to step.
 - **Beaten.** What only this animal would suffer, such as a bent aerial. Change the outline, and one side more than the other. Keep dots out of the characters of the crossed eyes and of the mouth, or the colours mix. The eyes stay where they are when it sits, so the head cannot move.
-- **The face of a beaten one** is one of four, as the owner wants them spread about evenly, by character: a smile (axolotl, beaver, capybara, robot, rubber duck), sad (cat, ghost, octopus, rabbit, shiba, snail), flat (dragon, fire fox, fire salamander, frog, goose, owl) or a ring (badger, hamster, hedgehog, opossum, penguin, prairie dog, raccoon). `mouth` in `hurt` draws it: `smile`, `sad`, `flat` or `open`, which is a ring only under a narrow nose. Where the half has a mouth of its own, leave `mouth` out and draw the right one in the rows: both at once are a smudge.
+- **The face of a beaten one** is one of four, as the owner wants them spread about evenly, by character: a smile (axolotl, beaver, capybara, floppy, goat, paperclip, potato, robot, rubber duck), sad (cat, dino, ghost, golden fish, moth, octopus, rabbit, shiba, sigma, snail), flat (crab, daemon, dragon, fire fox, fire salamander, frog, goose, knight, owl, skeleton) or a ring (badger, cube, foul fowl, hamster, hedgehog, mimic, opossum, penguin, prairie dog, raccoon, spaghetti monster). `mouth` in `hurt` draws it: `smile`, `sad`, `flat` or `open`, which is a ring only under a narrow nose. Where the half has a mouth of its own, leave `mouth` out and draw the right one in the rows: both at once are a smudge.
 - **Grave.** One large thing that tells at once whose it is; a cross or grass only so that it reads as a grave. A plain tombstone or mound with a small sign is anybody's. It stands upright and is best symmetric: a long thing lying down reads as an animal. It is no larger than the sitting pose. A blank in it hides what is behind, so that a creature can look out over its edge.
 - **Rising.** It begins with `['grave', 0, 0]`, the grave where it stood and without the creature, and ends as the creature sits with its eyes open, after 1.2 to 2.5 seconds. The builder ends each step at a tick of the terminal, of 40 ms, so give multiples of 40 where the pace matters, and no step less. Put the parts of the grave in `props` too, so that they can fly off, sink or be eaten.
 - There is a jump of 4 dots or more in it, with the eyes open: shut ones sit a dot lower, so the jump is short of one.
