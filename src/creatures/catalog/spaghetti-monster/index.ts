@@ -1,5 +1,6 @@
 import { createCreature } from '../../model/recipe'
 import { ABOUT } from './about'
+import { ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -38,6 +39,7 @@ export default createCreature({
   },
   signature: SIGNATURE,
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 1, // in the hat, whose peak grows, so that the face keeps to its characters
   twitch: () => rowsOf(halfOf({ body: 'sways' })),

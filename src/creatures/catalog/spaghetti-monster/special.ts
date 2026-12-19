@@ -125,7 +125,7 @@ const SCOPES = {
   sees: ['..OOEEOO', '.OOOEEOO', '.OOOEEOO', '..OOEEOO', '....OO', '.....OO', '....OO', '....OO'],
 } satisfies Record<string, Grid>
 
-type Parts = {
+export type Parts = {
   body?: Body
   hat?: keyof typeof HATS | 'tiltsBack' | 'gone'
   eyes?: keyof typeof EYES
@@ -136,7 +136,7 @@ type Parts = {
   isFaceless?: boolean
 }
 /** The monster in those parts, on the ground. */
-function pose({ body = 'sits', hat = 'rests', eyes = 'none', isGasping = false, arms = 'none', scope, isFaceless = false }: Parts = {}): Grid {
+export function pose({ body = 'sits', hat = 'rests', eyes = 'none', isGasping = false, arms = 'none', scope, isFaceless = false }: Parts = {}): Grid {
   const face = HEIGHT - BODIES[body].length
   const [left, right] = typeof arms === 'string' ? [arms, arms] : arms
   const parts = {
@@ -161,7 +161,7 @@ function pose({ body = 'sits', hat = 'rests', eyes = 'none', isGasping = false, 
 
 const turned = (row: string) => [...row].reverse().join('')
 /** A pose as the two halves an own act takes. */
-const halvesOf = (grid: Grid): { left: HalfRows; right: HalfRows } => {
+export const halvesOf = (grid: Grid): { left: HalfRows; right: HalfRows } => {
   const rows = grid.slice(TOP)
   return {
     left: Object.fromEntries(rows.map((row, y) => [y, row.slice(0, WIDTH / 2)])),

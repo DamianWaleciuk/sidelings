@@ -26,6 +26,14 @@ export const LINES: Lines = {
       "Shepherd's pie. Does he KNOW it's gone? /sidelings feed.",
     ],
     risen: ['A plate, parsley, me in the middle. That was no funeral!', 'While I was dead another sock vanished. I have an alibi!'],
+    special: [
+      'Six dots, one string, and it ends at MY back! I was framed!',
+      'I pulled the thread and came undone! Who knitted me?!',
+    ],
+    encore: [
+      "Light years for one meatball, and it 'needs salt'! It DID!",
+      "Flying SAUCER, stolen meatball. Who's bringing the SAUCE?!",
+    ],
   },
   pl: {
     hello: ['Ty o dziewiątej, tramwaj o dziewiątej. Kto was umówił?!', 'Drzwi skrzypią i wchodzisz ty. Przypadek? Nie sądzę.', 'Właź, tylko nie zerwij nitki! Wisisz tuż obok gołębia!'],
@@ -52,6 +60,14 @@ export const LINES: Lines = {
       'Bigos się dusi. Kto go dusi?! /sidelings feed.',
     ],
     risen: ['Talerz, pietruszka, a w środku ja. To nie był pogrzeb!', 'Leżę w grobie, a skarpetka i tak znika. Mam alibi!'],
+    special: [
+      'Sześć kropek, jeden sznurek, a na końcu moje plecy! Wrobili!',
+      'Ciągnę za nitkę, a to ja się pruję! Kto mnie wydziergał?!',
+    ],
+    encore: [
+      'Pół galaktyki po jednego klopsa, a oni: „mdły”! Podejrzane!',
+      'Latający talerz, a na nim mój klops! Wszystko pasuje!',
+    ],
   },
   de: {
     hello: ['Du um neun, der Bus um neun. Wer hat das eingefädelt?!', 'Die Tür quietscht, du kommst. Zufall? Ich glaube nicht.', 'Komm rein! Dein Foto hängt schon, gleich neben der Taube!'],
@@ -78,6 +94,14 @@ export const LINES: Lines = {
       'Hier ist was faul. Es ist die Tomate. /sidelings feed.',
     ],
     risen: ['Teller, Petersilie, ich mittendrin. Das war kein Begräbnis!', 'Ich lag im Grab, und eine Socke verschwand. Alibi!'],
+    special: [
+      'Sechs Punkte, eine Schnur, am Ende mein Rücken! Eine Falle!',
+      'Ich ziehe am Faden und löse MICH auf! Wer hat mich genäht?',
+    ],
+    encore: [
+      'Lichtjahre für ein Klößchen, und dann ist es ihnen zu fad!',
+      'Fliegende Untertasse! Wer hat die Tasse? Und wer das Salz?!',
+    ],
   },
   es: {
     hello: ['Tú a las nueve, el autobús a las nueve. ¿Quién lo organiza?', 'Chirría la puerta y entras tú. ¿Coincidencia? ¡No lo creo!', '¡Pasa! Tu foto ya está en la pared, junto a la paloma.'],
@@ -104,6 +128,14 @@ export const LINES: Lines = {
       'Ajo sin pan, pan sin ajo. ¿Quién gana? /sidelings feed.',
     ],
     risen: ['Un plato, perejil y yo en medio. ¡Eso no era un entierro!', 'Yo en la tumba, y falta otro calcetín. ¡Tengo coartada!'],
+    special: [
+      'Seis puntos, un hilo, ¡y al final mi espalda! ¡Una trampa!',
+      '¡Tiré del hilo y me deshice yo! ¿Quién me ha tejido?',
+    ],
+    encore: [
+      '¡Años luz por una albóndiga, y la ven sosa! ¡Sospechoso!',
+      '¡Platillo volante! ¡Y mi albóndiga, de plato principal!',
+    ],
   },
   fr: {
     hello: ['Toi à neuf heures, le bus à neuf heures. Qui organise ça ?', 'La porte grince, te voilà. Coïncidence ? Je ne crois pas.', 'Entre ! Ta photo est déjà au mur, à côté du pigeon.'],
@@ -130,6 +162,14 @@ export const LINES: Lines = {
       "Le chat d'à côté se lèche. Il sait ! /sidelings feed.",
     ],
     risen: ["Une assiette, du persil, moi. Ce n'était pas une tombe !", "J'étais sous terre, une chaussette a filé. J'ai un alibi !"],
+    special: [
+      'Six points, une ficelle, au bout mon dos ! Un coup monté !',
+      "Je tire sur le fil et je me défais ! Qui m'a tricoté ?!",
+    ],
+    encore: [
+      'Des années-lumière pour une boulette, et elle est fade ?!',
+      "Soucoupe volante, boulette volante. C'est la même cuisine !",
+    ],
   },
   ja: {
     hello: ['茶柱が立った。君が来た。お茶が手引きしたな！', 'ドアが鳴って、君が来た。偶然？いいえ、必然です。', 'ようこそ！君の写真はもう壁にある。ハトのとなりだ！'],
@@ -156,6 +196,14 @@ export const LINES: Lines = {
       '味噌汁の具が毎日違う。暗号だ！/sidelings feed.',
     ],
     risen: ['皿とパセリ、真ん中に自分。あれは葬式じゃない！', '墓にいた間にも靴下は消えた！アリバイ成立だ！'],
+    special: [
+      '点が六つ、糸が一本、先は自分の背中！はめられた！',
+      '糸を引いたら、ほどけたのは自分！編んだのは誰だ！',
+    ],
+    encore: [
+      '何光年も飛んできて「塩が足りない」！これは陰謀だ！',
+      '空飛ぶ円盤に、空飛ぶ肉団子。偶然？いいえ、出前です！',
+    ],
   },
   pt: {
     hello: ['Você às nove, o ônibus às nove. Quem combinou isso?!', 'A porta range e você entra. Coincidência? Acho que não.', 'Entra! Sua foto já está na parede, ao lado do pombo!'],
@@ -182,5 +230,13 @@ export const LINES: Lines = {
       'Gato por lebre! E os dois negam tudo! /sidelings feed.',
     ],
     risen: ['Um prato, salsinha e eu no meio. Aquilo não era enterro!', 'Eu estava na cova e sumiu outra meia. Tenho álibi!'],
+    special: [
+      'Seis pontos, um barbante, e no fim as minhas costas! Cilada!',
+      'Puxei o fio e quem desfiou fui eu! Quem me tricotou?!',
+    ],
+    encore: [
+      'Anos-luz por uma almôndega, e acharam sem sal! É um complô!',
+      'Disco voador, almôndega voadora. É tudo da mesma cozinha!',
+    ],
   },
 }
