@@ -76,10 +76,10 @@ export type Placed = { speech: BubbleProps; place: BoxProps }
  * above the prompt and all that is stacked on it, so the footer does not matter, and never
  * reaches over `floatRows`.
  *
- * What does not fit there at once turns its pages there; only in a low window it goes
- * beside the pet if that shows more at once, above all that is stacked on the prompt. It
- * always has its arrow and never cuts the text. It keeps clear of `cuts`: where they leave
- * no room in either place it goes as much higher as it must.
+ * What does not fit there at once goes beside the pet where that takes fewer pages, above
+ * all that is stacked on the prompt, in a window of any height; where neither holds it all
+ * it turns its pages over the head. It always has its arrow and never cuts the text. It
+ * keeps clear of `cuts`: where they leave no room in either place it goes as much higher as it must.
  */
 export function placeBubble({ pet, bubble, floatColumns, floatRows, windowRows, cuts = [], margin = PET_MARGIN }: PlaceProps): Placed | undefined {
   if (bubble === null) return undefined
@@ -88,7 +88,6 @@ export function placeBubble({ pet, bubble, floatColumns, floatRows, windowRows, 
 
   // What is stacked on the prompt, which the footer does not tell of.
   const stacked = reachOf(floatRows, windowRows) - floatRows
-  const isFull = reachOf(floatRows, windowRows) === ROWS.float
   // Rows over the line clear of all that: the top of the pet that shows, and the row right over its eyes, which the arrow may never come under.
   const top = Math.max(0, rows - ROWS.hop - ROWS.box - stacked)
   const overEyes = Math.max(0, rows + ROWS.floor - ROWS.box - eyeRowOf(pet) - stacked)
@@ -101,7 +100,7 @@ export function placeBubble({ pet, bubble, floatColumns, floatRows, windowRows, 
   const highest = rows - ROWS.box + ROWS.floor - ROWS.hop - stacked - ARROW_REACH
   const beside = highest >= 0 || over === undefined ? fitBetween(bubble.text, cuts, { ...atSide, bottoms: upTo(Math.max(0, highest)) }) : undefined
 
-  if (beside && (over === undefined || (!isFull && isBetterBeside(over.layout, beside.layout)))) {
+  if (beside && (over === undefined || isBetterBeside(over.layout, beside.layout))) {
     const { layout, bottom } = beside
     return { speech: { ...layout, ...look, tip: 'beside' }, place: { ...standingStyles.bubbleBeside, bottom, right: petRight } }
   }

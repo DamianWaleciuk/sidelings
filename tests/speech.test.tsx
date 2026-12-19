@@ -16,7 +16,7 @@ import { wrap } from '../src/text-width'
 import { textOfBubble } from './bubble-words'
 import { test } from './kit'
 
-/** The lines that fit at once over the three tallest without the frame on them; more turn their pages there. */
+/** The lines that fit at once over the three tallest without the frame on them; more go beside the pet. */
 const LINES_OVER: Readonly<Record<string, number>> = { rabbit: 2, wolfit: 1, 'fire-fox': 2 }
 
 const CELL = {
@@ -210,9 +210,9 @@ test('what is stacked on the prompt takes no rows from a bubble over the pet', (
   expect([reachOf(4, 12), reachOf(6, 18), reachOf(3)]).toEqual([4, 6, 3])
 })
 
-for (const [name, text, dots] of [
-  ['two lines stand over the pet with their arrow', 'Pour me some fresh lemon juice at last, you hopeless person.', undefined],
-  ['three lines over the rabbit, the arrow in the same place, have a page for the last', 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.', '●○'],
+for (const [name, text, isBeside] of [
+  ['two lines stand over the pet with their arrow', 'Pour me some fresh lemon juice at last, you hopeless person.', false],
+  ['three lines go beside the rabbit, all on one page', 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.', true],
 ] as const) {
   test(`${name}, also while Claude works`, async ($, on) => {
     mock.clock(on)
@@ -223,10 +223,12 @@ for (const [name, text, dots] of [
     await $.prompt.submit(typed('fix the login'))
     expect(textOfBubble(await ui.find({ key: 'bubble' }))).toBe(text)
     const drawn = (await ui.find({ type: 'Box', in: 'bubble' }))?.text ?? ''
-    expect(/[●○]+/.exec(drawn)?.[0]).toBe(dots)
-    expect(await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' })).toBeDefined()
-    const box = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.position === 'absolute' && props.right === 0 && props.bottom !== 0)
-    expect(box?.props).toMatchObject({ anchor: 'above', bottom: 3 })
+    expect(/[●○]+/.exec(drawn)?.[0]).toBeUndefined()
+    // Over the head the arrow is a line of its own; beside the pet it is in the border.
+    expect((await ui.find({ type: 'Text', text: /^ +╰╯$/, in: 'bubble' })) !== undefined).toBe(!isBeside)
+    const boxes = (await ui.findAll({ type: 'Box' })).filter(({ props }) => props.anchor === 'above' && (props.right === 0) !== isBeside && (isBeside || props.bottom !== 0))
+    expect(boxes).toHaveLength(1)
+    expect(boxes[0]?.props).toMatchObject(isBeside ? {} : { right: 0, bottom: 3 })
     await ui.unmount()
   })
 }
@@ -402,7 +404,8 @@ test('a bubble stands over what shows of every creature, whatever its size', () 
       const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
       const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows: 8, windowRows: 50 })
       if (count > (LINES_OVER[pet.id] ?? 3)) {
-        expect([pet.id, count, placed?.speech.tip, placed?.speech.pages.length]).toEqual([pet.id, count, PET_MARGIN.right + pet.width / 4, Math.ceil(count / (LINES_OVER[pet.id] ?? 3))])
+        // Beside the pet all of it is on one page: the owner's wish of 2026-12-19.
+        expect([pet.id, count, placed?.speech.tip, placed?.speech.pages.length]).toEqual([pet.id, count, 'beside', 1])
         continue
       }
       expect(placed?.speech.pages.map(page => page.length)).toEqual([count])
@@ -478,6 +481,8 @@ test('the arrow ends right over a creature, or on its top row where all of the t
       for (const count of [1, 2, 3]) {
         const bubble = { id: 1, text: Array<string>(count).fill(word).join(' ') }
         const placed = placeBubble({ pet, bubble, floatColumns: 40, floatRows, windowRows: 50 })
+        // Where all of it does not fit over the head, it is beside the pet.
+        if (placed?.speech.tip === 'beside') continue
         const stacked = 8 - floatRows
         const isClear = top + 1 + count + 3 <= 8
         expect([pet.id, floatRows, count, placed?.place.bottom]).toEqual([pet.id, floatRows, count, Math.max(0, top + (isClear ? 1 : 0) - stacked)])
@@ -524,7 +529,45 @@ for (const pet of Object.values(CREATURES)) {
       expect([code, cut]).toEqual([code, []])
     }
   })
+
+  test(`in a high window every line of ${pet.id} shows at once`, () => {
+    for (const [code, own] of Object.entries(pet.lines)) {
+      const paged = Object.values(own).flat().flatMap(line => GENDERS.map(gender => speakTo(gender, line))).filter(text => {
+        const placed = placeBubble({ pet, bubble: { id: 1, text }, floatColumns: 40, floatRows: 8, windowRows: 50 })
+        return placed?.speech.pages.length !== 1
+      })
+      expect([code, paged]).toEqual([code, []])
+    }
+  })
 }
+
+test('a bubble goes back over the head as soon as all of it fits there', () => {
+  const word = 'x'.repeat(30)
+  const tipOf = (count: number) => placeBubble({ pet: rabbit, bubble: { id: 1, text: Array<string>(count).fill(word).join(' ') }, floatColumns: 40, floatRows: 8, windowRows: 50 })
+  expect(typeof tipOf(1)?.speech.tip).toBe('number')
+  for (const count of [3]) {
+    const placed = tipOf(count)
+    expect([count, placed?.speech.tip, placed?.speech.pages.length]).toEqual([count, 'beside', 1])
+  }
+})
+
+test('an open bubble follows the size of the window', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, FED)
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  const answer = 'Instead of files with styles pour me some fresh lemon juice at last, you hopeless member of staff.'
+  on('model.complete', () => ({ value: { ...NO_ANSWER.value, isAnswered: true, text: answer } }) as const)
+  const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
+  await $.prompt.submit(typed('fix the login'))
+  const drawn = async () => (await ui.find({ type: 'Box', in: 'bubble' }))?.text ?? ''
+  const isWhole = async () => wordsOf(await drawn()) === answer && !/[●○]/.test(await drawn())
+  expect(await isWhole()).toBe(true)
+  await ui.redraw({ ...CELL.props, floatRows: 4 })
+  expect(/[●○]/.test(await drawn())).toBe(true)
+  await ui.redraw({ ...CELL.props, floatRows: 8 })
+  expect(await isWhole()).toBe(true)
+  await ui.unmount()
+})
 
 test('the eyes are found in the still drawing, whatever the height of the creature', () => {
   const wolfit = CREATURES['wolfit']
