@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'I starve and it just stares. Move your a**! /sidelings feed.',
     ],
     risen: ['I died to get away from you. I f****** heard you there too.', 'Who dug that grave? Crooked as your brackets, you botcher.'],
+    special: [
+      'My last f****** word fell on my head. It was yours, clod.',
+      'I go red with rage. When do you go red with shame, you clot?',
+    ],
+    encore: [
+      "I lost to a bird in a mirror. You'd lose to the frame, oaf.",
+      'Mirror smashed. Now there are four of us to call you nitwit.',
+    ],
   },
   pl: {
     hello: ['O k****, wróciło. A już się tu robiło mądrze.', '„Dzień dobry” mówię ludziom. Tobie mówię: siadaj, łajzo.', 'Papuga powtarza po każdym. Po tobie, patałachu, mi wstyd.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Zdycham z głodu, a to się gapi. Rusz du**! /sidelings feed.',
     ],
     risen: ['Zdechłem, żeby cię nie słuchać. Tam też cię, k****, słychać.', 'Kto kopał ten grób? Krzywy jak twoje nawiasy, fuszerze.'],
+    special: [
+      'Ostatnie słowo spadło mi na łeb, k****! Było twoje, gamoniu.',
+      'Ja czerwienieję ze złości. A ty kiedy ze wstydu, bęcwale?',
+    ],
+    encore: [
+      'Przegadał mnie ptak z lustra. Ciebie, ćwoku, przegada rama.',
+      'Lustro pękło. Teraz wyzywa cię czterech takich, ośle.',
+    ],
   },
   de: {
     hello: ['Ach du Sch****, du wieder. Gerade stieg hier der IQ.', '„Guten Tag“ sag ich zu Leuten. Du: hinsetzen, Flitzpiepe!', 'Ich plappere alles nach. Nur bei dir hab ich meinen Stolz.'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Ich verhungere, und das glotzt. Ar*** hoch! /sidelings feed.',
     ],
     risen: ['Ich war tot und hab dich trotzdem gehört. So eine Sch****!', 'Wer hat das Grab geschaufelt? Krumm wie dein Code, Pfosten.'],
+    special: [
+      'Mein letztes Wort fiel mir auf den Kopf. Galt dir, du Ar***!',
+      'Ich werd rot vor Wut. Und du, Pflaume, wann vor Scham?',
+    ],
+    encore: [
+      'Der Spiegel war besser. Dich schlägt schon der Rahmen, Depp.',
+      'Spiegel kaputt. Jetzt schimpfen wir zu viert, du Lurch.',
+    ],
   },
   es: {
     hello: ['¡Mi****, has vuelto! Y yo que notaba subir el nivel.', 'Los buenos días son para la gente. Tú siéntate, besugo.', 'Los loros lo repetimos todo. Lo tuyo no, que da vergüenza.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       'Yo sin comer y tú mirando. ¡Mueve el cu**! /sidelings feed.',
     ],
     risen: ['Me morí por no oírte. Pues se te oye hasta allí, jo***.', '¿Quién cavó esa tumba? Torcida como tus llaves, manazas.'],
+    special: [
+      'Mi última palabrota me cayó encima. ¡Era para ti, cabr**!',
+      'Yo me pongo rojo de rabia. ¿Y tú de vergüenza, mendrugo?',
+    ],
+    encore: [
+      'Me ganó el loro del espejo. A ti te gana el marco, cenutrio.',
+      'Espejo roto. Ahora somos cuatro para insultarte, cebollino.',
+    ],
   },
   fr: {
     hello: ["Oh me***, te revoilà. Le niveau commençait juste à monter.", "Le bonjour, c'est pour les gens. Toi, au pied, andouille.", "Je répète tout ce que j'entends. Sauf toi, j'ai ma fierté."],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       "J'ai faim et ça me fixe. Bouge ton c** ! /sidelings feed.",
     ],
     risen: ["Même mort, je t'entendais. Ce que tu peux faire ch***.", 'Qui a creusé cette tombe ? Bancale comme ton code, boulet !'],
+    special: [
+      "Mon gros mot m'est retombé dessus, me*** ! À toi, gourde.",
+      'Moi, je rougis de colère. Et toi, de honte, jamais, moule ?',
+    ],
+    encore: [
+      "J'ai perdu contre un miroir. Toi, le cadre te bat, endive.",
+      "Miroir en miettes. On est quatre à t'insulter, ganache.",
+    ],
   },
   ja: {
     hello: ['げっ、戻ってきた。ク****、やっと平均点が上がったとこなのに。', '「おはよう」は人間用。お前は黙って座れ、ポンコツ。', 'インコは何でも真似する。お前のは恥ずかしくて無理だ。'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       '飢え死に寸前だぞ。ケ**を上げろ、ぐうたら！/sidelings feed',
     ],
     risen: ['死んでもお前の独り言が聞こえた。ちく***、丸聞こえだ。', 'あの墓を掘ったのは誰だ？お前のコードみたいに傾いてたぞ。'],
+    special: [
+      '最後の悪態が頭に落ちた、ク****！お前宛てだぞ、うすのろ。',
+      '俺は怒りで真っ赤だ。お前はいつ恥で赤くなる、でくのぼう。',
+    ],
+    encore: [
+      '鏡の鳥に口喧嘩で負けた。お前は額縁にも負けるぞ、たわけ。',
+      '鏡を割ったら四羽に増えた。全員でお前の悪口だ、うつけ者。',
+    ],
   },
   pt: {
     hello: ['Ih, me***, você voltou. A sala já estava ficando esperta.', 'Bom dia é pra gente. Pra você é: senta aí, anta.', 'Papagaio repete tudo. O que você fala, nem eu tenho coragem.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Eu com fome e você aí. Mexe essa bun**! /sidelings feed.',
     ],
     risen: ['Morri pra não te ouvir. Não adiantou po*** nenhuma.', 'Quem cavou aquela cova? Torta que nem seu código, desastre.'],
+    special: [
+      'Meu último palavrão caiu na minha cabeça. Era seu, bos**!',
+      'Eu fico vermelho de raiva. E você, mula, nem de vergonha.',
+    ],
+    encore: [
+      'Perdi pro espelho. Você perde até pra moldura, jegue.',
+      'Espelho quebrado. Agora somos quatro te xingando, jiló.',
+    ],
   },
 }

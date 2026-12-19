@@ -136,7 +136,7 @@ const red = (rows: number): Grid =>
     return mirrored(['A'.repeat(beside).padEnd(WIDTH / 2, '.')])[0]!
   })
 
-const props = once(() => ({
+export const props = once(() => ({
   hashSmall: boxed(['.H..H.', 'HHHHHH', '.H..H.', 'HHHHHH']),
   hash: boxed(['..H..H..', '..H..H..', 'HHHHHHHH', '..H..H..', '..H..H..', 'HHHHHHHH', '..H..H..', '..H..H..']),
   hashSpun: boxed(['...H..H.', '...H..H.', 'HHHHHHHH', '..H..H..', '..H..H..', 'HHHHHHHH', '.H..H...', '.H..H...']),
