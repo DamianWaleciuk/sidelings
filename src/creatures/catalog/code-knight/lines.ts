@@ -48,6 +48,14 @@ export const LINES: Lines = {
       'A handsome grave! I would stay, but that sword is mine.',
       'I lay perfectly straight, but the stone did not. So: up.',
     ],
+    special: [
+      'Three cuts, three straight lines! But one moved. I saw it.',
+      'That sword flies superbly, but it comes back. To my helmet.',
+    ],
+    encore: [
+      'A worthy giant! But it only goes round and round. So did I.',
+      'Gallant steed! But it came down after me, and on top of me.',
+    ],
   },
   pl: {
     hello: [
@@ -95,6 +103,14 @@ export const LINES: Lines = {
     risen: [
       'Piękny, równy grób! Miecz zabieram, ale kamień nie puszcza.',
       'Leżałem prosto, jak należy, ale kamień krzywo. Więc wstałem.',
+    ],
+    special: [
+      'Trzy cięcia, trzy proste linie! Ale środkowa drgnęła.',
+      'Cóż za lot miecza! Ale lądowanie wypadło mi na hełm.',
+    ],
+    encore: [
+      'Godny olbrzym! Ale kręci się w kółko, i ja razem z nim.',
+      'Dzielny rumak! Ale spadł dopiero po mnie. I prosto na mnie.',
     ],
   },
   de: {
@@ -144,6 +160,14 @@ export const LINES: Lines = {
       'Würdiges Grab! Ich bliebe ja, aber das Schwert ist meins.',
       'Ich lag tadellos gerade, aber der Stein nicht. Also hoch.',
     ],
+    special: [
+      'Drei Hiebe, drei gerade Linien! Aber die mittlere zuckte.',
+      'Das Schwert fliegt prächtig! Aber es landet auf meinem Helm.',
+    ],
+    encore: [
+      'Ein würdiger Riese! Aber er dreht sich im Kreis. Ich auch.',
+      'Tapferes Ross! Aber es landete nach mir, und zwar auf mir.',
+    ],
   },
   es: {
     hello: [
@@ -191,6 +215,14 @@ export const LINES: Lines = {
     risen: [
       '¡Bonita tumba! Me quedaría, pero esa espada es mía.',
       'Yo yacía bien recto, pero la lápida no. Así que arriba.',
+    ],
+    special: [
+      '¡Tres tajos, tres líneas rectas! Pero la del medio tembló.',
+      '¡Qué noble vuelo el de mi espada! Pero aterrizó en mi casco.',
+    ],
+    encore: [
+      '¡Digno gigante! Pero solo sabe dar vueltas, y yo con él.',
+      '¡Bravo corcel! Pero cayó después que yo, y encima de mí.',
     ],
   },
   fr: {
@@ -240,6 +272,14 @@ export const LINES: Lines = {
       "Belle tombe ! J'y serais resté, mais l'épée est à moi.",
       'Je gisais bien droit, mais la dalle penchait. Donc, debout.',
     ],
+    special: [
+      'Trois coups, trois lignes droites ! Mais une a bougé.',
+      'Mon épée vole avec grâce, mais elle atterrit sur mon heaume.',
+    ],
+    encore: [
+      'Noble géant ! Mais il tourne en rond, et moi avec.',
+      'Vaillant destrier ! Mais il est tombé après moi, et sur moi.',
+    ],
   },
   ja: {
     hello: [
@@ -288,6 +328,14 @@ export const LINES: Lines = {
       '良い墓だった。残りたいが、あの剣は私のだ。',
       'まっすぐ眠れたのだが、墓石が傾いていた。ゆえに起きた。',
     ],
+    special: [
+      '三太刀で三本、見事な直線！だが真ん中が少し動いた。',
+      '剣は美しく飛んだ。だが、降りた先は私の兜だった。',
+    ],
+    encore: [
+      '敵ながらあっぱれな巨人！だが回りすぎだ。私も回った。',
+      '勇敢な愛馬だ！だが私の後から、私の上に落ちてきた。',
+    ],
   },
   pt: {
     hello: [
@@ -335,6 +383,14 @@ export const LINES: Lines = {
     risen: [
       'Belo túmulo! A espada na pedra é minha, mas não sai.',
       'Eu jazia bem reto, mas a lápide, torta. Aí levantei.',
+    ],
+    special: [
+      'Três golpes, três linhas retas! Mas a do meio se mexeu.',
+      'Que voo nobre o da espada! Mas o pouso foi no meu elmo.',
+    ],
+    encore: [
+      'Digno gigante! Mas ele só gira e gira, e eu fui junto.',
+      'Valente corcel! Mas caiu depois de mim, e em cima de mim.',
     ],
   },
 }

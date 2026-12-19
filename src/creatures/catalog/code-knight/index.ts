@@ -1,5 +1,6 @@
 import { createCreature } from '../../model/recipe'
 import { ABOUT } from './about'
+import { ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -70,6 +71,7 @@ export default createCreature({
   },
   signature: SIGNATURE,
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 3, // in the plume: it dips, shoots up, and the steel keeps to its characters
   twitch: { 0: '.PPPPPP.....', 1: 'PPPPPPPPPPPP', 2: 'PP.....PPPPP', 3: '........PPPP' },
