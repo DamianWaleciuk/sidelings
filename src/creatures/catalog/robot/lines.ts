@@ -43,6 +43,14 @@ export const LINES: Lines = {
       'Begging: 1. Big eyes. Mine are 2 by 2. /sidelings feed.',
     ],
     risen: ['Cause of death: one index finger. Rebooted. Hello.', '"Pushing up daisies." I pushed. They were up already.'],
+    special: [
+      'Launch: complete. Landing: also complete. Rather suddenly.',
+      '"The sky is the limit." I checked. The limit was the floor.',
+    ],
+    encore: [
+      'Love: 340%. Fuse: 10 amps. One of them gave way.',
+      'Joy, grief, anger: passed. The fourth one costs me fuses.',
+    ],
   },
   pl: {
     hello: [
@@ -85,6 +93,14 @@ export const LINES: Lines = {
       'Błaganie, krok 1: duże oczy. Mam 2 na 2. /sidelings feed.',
     ],
     risen: ['Przyczyna zgonu: palec wskazujący. Uruchomiono ponownie.', '„Kopnął w kalendarz”. Kalendarz przeprosiłem. Wróciłem.'],
+    special: [
+      'Start: zgodny z planem. Lądowanie: zgodne z grawitacją.',
+      '„Twarde lądowanie”. Potwierdzam. Podłoga też.',
+    ],
+    encore: [
+      'Miłość: 340%. Bezpiecznik: 10 A. Jedno z nich ustąpiło.',
+      '„Serce nie sługa”. Zgadza się. Bezpiecznika też nie słucha.',
+    ],
   },
   de: {
     hello: [
@@ -127,6 +143,14 @@ export const LINES: Lines = {
       'Betteln: 1. Große Augen. Meine: 2 mal 2. /sidelings feed.',
     ],
     risen: ['Todesursache: ein Zeigefinger. Neustart geglückt. Hallo.', '„Er hat den Löffel abgegeben.“ Ich hätte ihn gern zurück.'],
+    special: [
+      'Start: planmäßig. Landung: auch. Nur der Boden kam früher.',
+      '„Komm mal wieder runter.“ Erledigt. Mit einer Beule.',
+    ],
+    encore: [
+      'Liebe: 340 %. Sicherung: 10 Ampere. Die Liebe hat gewonnen.',
+      '„Da brennt einem die Sicherung durch.“ Stimmt. Vor Rührung.',
+    ],
   },
   es: {
     hello: [
@@ -169,6 +193,14 @@ export const LINES: Lines = {
       'Suplicar: 1. Ojos grandes. Son de 2 por 2. /sidelings feed.',
     ],
     risen: ['Causa de la muerte: un dedo índice. Reiniciado. Hola.', '«Estiró la pata.» La he medido. Está igual. Sigo aquí.'],
+    special: [
+      'Despegue: correcto. Aterrizaje: correcto, pero de golpe.',
+      '«Pon los pies en el suelo.» Puestos. El suelo lo ha notado.',
+    ],
+    encore: [
+      'Amor: 340 %. Fusible: 10 amperios. Ganó el amor.',
+      '«Se me fundieron los plomos.» Tal cual. Y por cariño.',
+    ],
   },
   fr: {
     hello: [
@@ -211,6 +243,14 @@ export const LINES: Lines = {
       "Supplier : 1. Grands yeux. J'ai du 2 sur 2. /sidelings feed.",
     ],
     risen: ['Cause du décès : un index. Redémarrage réussi. Bonjour.', '« Il a cassé sa pipe. » Pipe : aucune. Dossier rouvert.'],
+    special: [
+      'Décollage : réussi. Atterrissage : réussi. Surtout rapide.',
+      '« Garde les pieds sur terre. » Ils y sont. Un peu enfoncés.',
+    ],
+    encore: [
+      "Amour : 340 %. Fusible : 10 ampères. L'amour a gagné.",
+      '« Péter les plombs. » Fait, au sens propre. Par tendresse.',
+    ],
   },
   ja: {
     hello: [
@@ -253,6 +293,14 @@ export const LINES: Lines = {
       'おねだり手順一、丸い目。四角いです。/sidelings feed',
     ],
     risen: ['死因、人差し指。再起動しました。おはようございます。', '「星になった」とのこと。寒かったので、戻りました。'],
+    special: [
+      '打ち上げ、成功。着陸、成功。床だけが驚いていました。',
+      '「天にも昇る気持ち」を確認しました。帰りは早かったです。',
+    ],
+    encore: [
+      '愛情、340%。ヒューズ、10アンペア。愛情の勝ちです。',
+      '「胸を焦がす」を実行しました。予備のヒューズに交換済みです。',
+    ],
   },
   pt: {
     hello: [
@@ -295,5 +343,13 @@ export const LINES: Lines = {
       'Implorar: 1. Olhos grandes. Tenho 2 por 2. /sidelings feed.',
     ],
     risen: ['Causa da morte: um dedo indicador. Reiniciado. Olá.', '"Bateu as botas." Não tenho botas. Voltei para esclarecer.'],
+    special: [
+      'Decolagem: no horário. Pouso: adiantado. O chão confirma.',
+      '"Pé no chão", disseram. Os dois. Com toda a força.',
+    ],
+    encore: [
+      'Amor: 340%. Fusível: 10 amperes. O amor levou a melhor.',
+      '"O coração não cabe no peito." Medi. Na tela também não.',
+    ],
   },
 }
