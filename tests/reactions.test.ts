@@ -29,6 +29,7 @@ import { REACTIONS as OCTOPUS } from '../src/creatures/catalog/octopus/reactions
 import { REACTIONS as OFFLINE_DINO } from '../src/creatures/catalog/offline-dino/reactions'
 import { REACTIONS as OPOSSUM } from '../src/creatures/catalog/opossum/reactions'
 import { REACTIONS as OWL } from '../src/creatures/catalog/owl/reactions'
+import { REACTIONS as PAPERCLIP } from '../src/creatures/catalog/paperclip/reactions'
 import { REACTIONS as PENGUIN } from '../src/creatures/catalog/penguin/reactions'
 import { REACTIONS as POTATO } from '../src/creatures/catalog/potato/reactions'
 import { REACTIONS as PRAIRIE_DOG } from '../src/creatures/catalog/prairie-dog/reactions'
@@ -84,6 +85,7 @@ const OWN: Readonly<Record<string, Reactions>> = {
   'offline-dino': OFFLINE_DINO,
   opossum: OPOSSUM,
   owl: OWL,
+  paperclip: PAPERCLIP,
   penguin: PENGUIN,
   potato: POTATO,
   'prairie-dog': PRAIRIE_DOG,

@@ -26,6 +26,7 @@ import octopus from './octopus'
 import offlineDino from './offline-dino'
 import opossum from './opossum'
 import owl from './owl'
+import paperclip from './paperclip'
 import penguin from './penguin'
 import potato from './potato'
 import prairieDog from './prairie-dog'
@@ -68,6 +69,7 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   'offline-dino': offlineDino,
   opossum,
   owl,
+  paperclip,
   penguin,
   potato,
   'prairie-dog': prairieDog,
