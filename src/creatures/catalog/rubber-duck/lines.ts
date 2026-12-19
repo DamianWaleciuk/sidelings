@@ -26,6 +26,14 @@ export const LINES: Lines = {
       'Has that bread over there heard of /sidelings feed?',
     ],
     risen: ['Is it still drowning if I come back up every time?', 'And what was that last click supposed to do?'],
+    special: [
+      'Who merged the whole sea into my bathtub?',
+      'Did you hold your breath for me, or was that a yawn?',
+    ],
+    encore: [
+      'If the bug was crying, who had been shouting at it?',
+      'Does a bug count as fixed if I set it free?',
+    ],
   },
   pl: {
     hello: ['Od czego zaczynamy: od kodu czy od prawdy?', 'W środku mam samo powietrze, więc opowiesz mi wszystko?', 'To którego buga dziś razem łapiemy?'],
@@ -52,6 +60,14 @@ export const LINES: Lines = {
       'Czy ten chleb na blacie słyszał o /sidelings feed?',
     ],
     risen: ['Czy to jeszcze utonięcie, skoro za każdym razem wypływam?', 'A co właściwie miało się stać po tym ostatnim kliknięciu?'],
+    special: [
+      'Kto zmergował całe morze do mojej wanny?',
+      'Ten wstrzymany oddech to przeze mnie czy to było ziewanie?',
+    ],
+    encore: [
+      'Skoro bug płakał, to kto wcześniej na niego krzyczał?',
+      'Czy bug puszczony wolno liczy się jako naprawiony?',
+    ],
   },
   de: {
     hello: ['Fangen wir mit dem Code an oder mit der Wahrheit?', 'Innen bin ich nur Luft, erzählst du mir trotzdem alles?', 'Welchen Bug fangen wir zwei uns heute?'],
@@ -78,6 +94,14 @@ export const LINES: Lines = {
       'Ob das Brot da drüben schon von /sidelings feed weiß?',
     ],
     risen: ['Ist es noch Ertrinken, wenn ich jedes Mal wieder auftauche?', 'Und was sollte nach dem letzten Klick passieren?'],
+    special: [
+      'Wer hat das ganze Meer in meine Badewanne gemergt?',
+      'Hast du für mich die Luft angehalten oder nur gegähnt?',
+    ],
+    encore: [
+      'Wenn der Bug geweint hat, wer hat ihn vorher angeschrien?',
+      'Gilt ein Bug als behoben, wenn ich ihn freilasse?',
+    ],
   },
   es: {
     hello: ['¿Empezamos por el código o por la verdad?', '¿Me lo cuentas todo, aunque por dentro sea solo aire?', '¿Qué bug cazamos hoy entre los dos?'],
@@ -104,6 +128,14 @@ export const LINES: Lines = {
       '¿Ese pan de ahí ya sabe lo de /sidelings feed?',
     ],
     risen: ['¿Sigue siendo ahogarse si siempre salgo a flote?', '¿Y qué tenía que pasar, exactamente, con el último clic?'],
+    special: [
+      '¿Quién ha hecho merge del mar entero en mi bañera?',
+      '¿Aguantabas la respiración por mí o era un bostezo?',
+    ],
+    encore: [
+      'Si el bug lloraba, ¿quién le había gritado antes?',
+      '¿Un bug puesto en libertad cuenta como resuelto?',
+    ],
   },
   fr: {
     hello: ['On commence par le code ou par les aveux ?', 'Je suis creux, alors tu me racontes tout ?', "Alors, quel bug on attrape à deux, aujourd'hui ?"],
@@ -130,6 +162,14 @@ export const LINES: Lines = {
       'Et ce pain, là-bas, il connaît /sidelings feed ?',
     ],
     risen: ['Ça reste une noyade, si je remonte à chaque fois ?', 'Et il devait se passer quoi, au juste, au dernier clic ?'],
+    special: [
+      'Qui a fusionné la mer entière avec ma baignoire ?',
+      'Tu retenais ton souffle pour moi, ou tu bâillais ?',
+    ],
+    encore: [
+      'Si le bug pleurait, qui lui avait crié dessus avant ?',
+      'Un bug remis en liberté, ça compte comme corrigé ?',
+    ],
   },
   ja: {
     hello: ['コードの話から？それとも本当の話から？', '中身は空気だけですが、全部話してくれますか？', '今日は、どのバグを一緒につかまえますか？'],
@@ -156,6 +196,14 @@ export const LINES: Lines = {
       'そこのパン、/sidelings feed のこと知ってますか？',
     ],
     risen: ['毎回浮いてくるのに、溺れたことになりますか？', '最後の一回で、何が起きる予定だったんですか？'],
+    special: [
+      'うちのお風呂に海を丸ごとマージしたのは、誰ですか？',
+      '息を止めて見ていてくれたんですか？それとも、あくび？',
+    ],
+    encore: [
+      'バグが泣いていたなら、先に怒鳴ったのは誰でしょう？',
+      '逃がしてあげたバグも、修正済みに数えますか？',
+    ],
   },
   pt: {
     hello: ['A gente começa pelo código ou pela confissão?', 'Por dentro eu sou só ar, então você me conta tudo?', 'Qual bug a gente vai pegar junto hoje?'],
@@ -182,5 +230,13 @@ export const LINES: Lines = {
       'Aquele pão ali já ouviu falar de /sidelings feed?',
     ],
     risen: ['Ainda é afogamento se eu sempre volto a boiar?', 'E o que era mesmo pra acontecer no último clique?'],
+    special: [
+      'Quem fez merge do mar inteiro na minha banheira?',
+      'Você prendeu a respiração por mim ou era um bocejo?',
+    ],
+    encore: [
+      'Se o bug estava chorando, quem gritou com ele antes?',
+      'Bug solto na natureza conta como bug resolvido?',
+    ],
   },
 }

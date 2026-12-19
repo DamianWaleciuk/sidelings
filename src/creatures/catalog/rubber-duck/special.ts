@@ -1,7 +1,8 @@
 import type { Grid } from '../../model/creature'
 import type { Special } from '../../model/scene'
 
-const water = (rows: number): Grid => ['.SS...SSS...SS...SSS', 'SSSS.SSSSS.SSSS.SSSS', ...Array<string>(Math.max(0, rows - 2)).fill('SSSSSSSSSSSSSSSSSSSS')]
+/** The sea, so many rows deep. */
+export const water = (rows: number): Grid => ['.SS...SSS...SS...SSS', 'SSSS.SSSSS.SSSS.SSSS', ...Array<string>(Math.max(0, rows - 2)).fill('SSSSSSSSSSSSSSSSSSSS')]
 
 const props = {
   wave: [
