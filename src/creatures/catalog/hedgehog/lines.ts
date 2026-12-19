@@ -26,6 +26,14 @@ export const LINES: Lines = {
       "Soup's code name: /sidelings feed. You never heard it here.",
     ],
     risen: ['I faked my death. The worm fell for it. He gave a speech.', "Officially, I'm still down there. You saw a leaf."],
+    special: [
+      'All spines sent out on a mission. All back. File closed.',
+      'You saw nothing. Least of all a bald hedgehog.',
+    ],
+    encore: [
+      'He started it. He wanted a hug. I was never here.',
+      'Bang? What bang? The string on my head is an aerial.',
+    ],
   },
   pl: {
     hello: ['Hasło: „Gruszka nosi skarpetki”. Odzew: „Obie?”', 'Psst. To ty czy ktoś w twoim swetrze? Mrugnij.', 'Nie jestem jeżem. Jestem szczotką. Proszę się rozejść.'],
@@ -52,6 +60,14 @@ export const LINES: Lines = {
       'Kryptonim zupy: /sidelings feed. Nie wiesz tego ode mnie.',
     ],
     risen: ['Upozorowałem własną śmierć. Dżdżownica wygłosiła mowę.', 'Oficjalnie nadal tam leżę. Tu był tylko liść.'],
+    special: [
+      'Wszystkie kolce poszły w teren. Wróciły. Raport zjadłem.',
+      'Nikt nic nie widział. A już na pewno nie łysego jeża.',
+    ],
+    encore: [
+      'On zaczął. Chciał się przytulić. Mnie tu nie było.',
+      'Huk? Jaki huk? Ten sznurek na głowie to antena.',
+    ],
   },
   de: {
     hello: ['Parole: „Die Birne trägt Socken.“ Antwort: „Beide?“', 'Psst. Bist du es, oder steckt wer in deinem Pulli?', 'Ich bin kein Igel. Ich bin eine Bürste. Weitergehen.'],
@@ -78,6 +94,14 @@ export const LINES: Lines = {
       'Deckname Eintopf: /sidelings feed. Von mir weißt du nichts.',
     ],
     risen: ['Mein Tod war vorgetäuscht. Der Regenwurm hielt eine Rede.', 'Offiziell liege ich noch dort. Du sahst nur ein Blatt.'],
+    special: [
+      'Alle Stacheln im Einsatz. Alle zurück. Akte geschlossen.',
+      'Du hast nichts gesehen. Schon gar keinen nackten Igel.',
+    ],
+    encore: [
+      'Er hat angefangen. Er wollte kuscheln. Ich war nie hier.',
+      'Welcher Knall? Die Schnur auf meinem Kopf ist die Antenne.',
+    ],
   },
   es: {
     hello: ['Santo y seña: «La pera lleva calcetines». «¿Los dos?»', 'Chis. ¿Eres tú o alguien con tu jersey? Parpadea.', 'No soy un erizo. Soy un cepillo. Circulen.'],
@@ -104,6 +128,14 @@ export const LINES: Lines = {
       'El guiso, en clave: /sidelings feed. Yo no he dicho nada.',
     ],
     risen: ['Fingí mi muerte. La lombriz picó. Hasta dio un discurso.', 'Oficialmente sigo ahí abajo. Lo que has visto es una hoja.'],
+    special: [
+      'Todas las púas, en misión. Han vuelto. Informe destruido.',
+      'No has visto nada. Y menos aún un erizo calvo.',
+    ],
+    encore: [
+      'Empezó él. Quería un abrazo. Yo nunca estuve aquí.',
+      '¿Qué estallido? El cordel de mi cabeza es la antena.',
+    ],
   },
   fr: {
     hello: ['Code : « La poire est en chaussettes. » « Les deux ? »', "Psst. C'est toi, ou ton pull tout seul ? Cligne des yeux.", 'Je ne suis pas un hérisson. Je suis une brosse. Circulez.'],
@@ -130,6 +162,14 @@ export const LINES: Lines = {
       "Nom de code du potage : /sidelings feed. Je n'ai rien dit.",
     ],
     risen: ["J'ai simulé ma mort. Le ver de terre a fait un discours.", "Officiellement, j'y suis encore. Tu n'as vu qu'une feuille."],
+    special: [
+      'Tous les piquants en mission. Tous rentrés. Dossier clos.',
+      "Tu n'as rien vu. Surtout pas un hérisson chauve.",
+    ],
+    encore: [
+      "C'est lui qui a commencé. Il voulait un câlin. Silence.",
+      "Quel bang ? La ficelle sur ma tête, c'est l'antenne.",
+    ],
   },
   ja: {
     hello: ['合言葉は「梨は靴下をはく」。返事は「両方？」だ。', 'しっ。本人か、同じ服の別人か。まばたきで答えろ。', '私はハリネズミではない。ブラシだ。立ち止まるな。'],
@@ -156,6 +196,14 @@ export const LINES: Lines = {
       '汁物の暗号名は /sidelings feed。私は何も言っていない。',
     ],
     risen: ['死を偽装した。ミミズは信じて弔辞まで読んだ。', '公式には、まだ土の中だ。君が見たのは葉っぱだ。'],
+    special: [
+      '針は全員出動した。全員戻った。報告書は食べた。',
+      '君は何も見ていない。丸裸のハリネズミなど、特にな。',
+    ],
+    encore: [
+      '先に始めたのは向こうだ。抱きつこうとした。私は留守だ。',
+      '破裂音？知らないな。頭のひもはアンテナだ。',
+    ],
   },
   pt: {
     hello: ['Senha: "A pera usa meias." Resposta: "As duas?"', 'Psiu. É você ou alguém com o seu casaco? Pisque.', 'Não sou um ouriço. Sou uma escova. Circulando, gente.'],
@@ -182,5 +230,13 @@ export const LINES: Lines = {
       'Codinome da sopa: /sidelings feed. Eu não disse nada.',
     ],
     risen: ['Forjei minha morte. A minhoca caiu. Até fez discurso.', 'Oficialmente, ainda estou lá embaixo. Você viu uma folha.'],
+    special: [
+      'Todos os espinhos em missão. Todos voltaram. Caso encerrado.',
+      'Você não viu nada. Muito menos um ouriço careca.',
+    ],
+    encore: [
+      'Foi ele que começou. Queria um abraço. Eu nem estava aqui.',
+      'Que estouro? O barbante na minha cabeça é a antena.',
+    ],
   },
 }
