@@ -27,7 +27,7 @@ const NECK_OUT: Grid = [
 const props = () => ({
   bell: ['...YY...', '..YYYY..', '..YYYY..', '.YYYYYY.', '.YYYYYY.', 'YYYYYYYY', '........', '...YY...'],
   swung: ['.....YY.', '...YYYY.', '..YYYYYY', '.YYYYYY.', 'YYYYYY..', '.YYYY...', '..YY....', '.YY.....'],
-  rope: ['SS', 'SS', 'SS', 'SS', 'SS', 'SS', 'SS', 'SS'],
+  rope: ['SS', 'SS', 'SS', 'SS', 'SS', 'SS', 'SS', 'SS', 'SS', 'SS', 'SS', 'SS'],
   taut: ['SS......', '.SS.....', '.SS.....', '..SS....', '..SS....', '...SS...', '...SS...', '....SS..', '....SS..'],
   torn: ['SS..', 'SS..', '.SS.', 'S.SS'],
   din: ['W....W....W..W....W....W....', '.W....W...W..W...W....W.....', '..W....................W....', 'W....W..............W....W..'],
@@ -73,10 +73,10 @@ export const ENCORE: Special = {
   palette: { Y: '#ffe23a', H: '#59618c', L: '#ffe9a3' },
   props,
   steps: () => [
-    { x: 2, eyes: 'left', over: [ROPE, ['bell', -2, 8]], ms: 200 },
-    { x: 2, eyes: 'right', over: [ROPE, ['bell', -2, 8]], ms: 160 },
-    { ...halved(NECK_OUT), eyes: 'none', x: 2, behind: [ROPE, ['bell', -2, 8]], ms: 160 },
-    { ...halved(NECK_OUT), eyes: 'none', x: 4, behind: [['taut', -2, 0], ['swung', 2, 8, 'flip']], ms: 120 },
+    { x: 2, eyes: 'left', over: [ROPE, ['bell', -2, 12]], ms: 200 },
+    { x: 2, eyes: 'right', over: [ROPE, ['bell', -2, 12]], ms: 160 },
+    { ...halved(NECK_OUT), eyes: 'none', x: 2, lift: 2, behind: [ROPE, ['bell', -2, 12]], ms: 160 },
+    { ...halved(NECK_OUT), eyes: 'none', x: 4, lift: 2, behind: [['taut', -2, 0], ['swung', 2, 12, 'flip']], ms: 120 },
     { ...both(WINGS_UP), eyes: 'open', over: [['torn', 1, 0], HELD], ms: 160 },
     run('runs', 6),
     run('strides', 2, [['broom', 20, 4]]),

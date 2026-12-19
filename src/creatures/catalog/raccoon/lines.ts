@@ -32,7 +32,7 @@ export const LINES: Lines = {
     ],
     special: [
       'Three things up, three things down. Catching was extra.',
-      'Ring, gem, coin. Low mileage, and all of it by air.',
+      'One gem for sale. Low mileage, and all of it by air.',
     ],
     encore: [
       'Crown, tin, one previous tomato. Yours for nine corks!',
@@ -69,7 +69,7 @@ export const LINES: Lines = {
     ],
     special: [
       'Trzy rzeczy w górę, trzy w dół. O łapaniu nie było mowy.',
-      'Pierścionek, brylant, moneta. Przebieg mały, tylko lotniczy.',
+      'Brylant sprzedam. Przebieg mały, tylko lotniczy.',
     ],
     encore: [
       'Korona, blacha, po jednym pomidorze. Pięć guzików!',
@@ -106,7 +106,7 @@ export const LINES: Lines = {
     ],
     special: [
       'Drei Sachen rauf, drei runter. Von Fangen war nie die Rede.',
-      'Ring, Klunker, Münze. Kaum Kilometer, und alle geflogen.',
+      'Klunker abzugeben. Kaum Kilometer, und alle geflogen.',
     ],
     encore: [
       'Krone, Blech, Vorbesitzer: eine Tomate. Fünf Knöpfe!',
@@ -143,7 +143,7 @@ export const LINES: Lines = {
     ],
     special: [
       'Tres cosas arriba, tres abajo. De atraparlas no dije nada.',
-      'Anillo, joya, moneda. Pocos kilómetros, y todos volando.',
+      'Vendo joya. Pocos kilómetros, y todos volando.',
     ],
     encore: [
       'Corona de hojalata, antes de un tomate. ¡Cinco botones!',
@@ -180,7 +180,7 @@ export const LINES: Lines = {
     ],
     special: [
       "Trois objets en l'air, trois par terre. Rien de garanti.",
-      'Bague, bijou, pièce. Peu de kilomètres, tous en vol.',
+      'Bijou à vendre. Peu de kilomètres, tous en vol.',
     ],
     encore: [
       'Couronne en fer-blanc, ex-tomates pelées. Cinq boutons !',
@@ -217,7 +217,7 @@ export const LINES: Lines = {
     ],
     special: [
       '三つ投げて、三つ落ちた。受け止めるとは言ってないよ。',
-      '指輪、宝石、コイン。走行距離わずか、しかも空だけだ。',
+      '宝石、売ります。走行距離わずか、しかも空だけだ。',
     ],
     encore: [
       '王冠、ブリキ製、前の持ち主はトマト。ボタン五個でどう！',
@@ -254,7 +254,7 @@ export const LINES: Lines = {
     ],
     special: [
       'Três coisas pra cima, três pro chão. Pegar era à parte.',
-      'Anel, joia, moeda. Baixa quilometragem, e toda pelo ar.',
+      'Vendo joia. Quase não rodou, só voou.',
     ],
     encore: [
       'Coroa de lata, o antigo dono era um tomate. Cinco botões!',

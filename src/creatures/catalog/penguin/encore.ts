@@ -10,8 +10,11 @@ const HOLDING: HalfRows = { 10: '..OOO.....', 11: 'OOOOO.....', 12: 'OOO.O.R..R'
 /** Both reach for the rod that gets away. */
 const REACHING: HalfRows = { 8: '.OO......N', 9: 'OOOO......', 10: 'OOOO......', 11: '..OO......', 12: '...O..R..R', 13: '...O..RRRR', 14: '...O..R..R', 15: '...O......', 16: '...O......', 17: '...O......' }
 const FLUNG_UP: HalfRows = { ...CREST_UP, 5: 'O.O.......', 6: 'OOO.....NN', 7: 'OOO.....NN', 8: 'OOO......N', 9: '.OOO......', 10: '.OOO......', 11: '..OO......', 12: '...O..R..R', 13: '...O..RRRR', 14: '...O..R..R', 15: '...O......', 16: '...O......', 17: '...O......' }
-/** Bent forward, as one does when introduced. */
-const BOWING: HalfRows = { ...HOLDING, 0: '..........', 1: '..........', 2: '......OOOO', 3: '.YYYYY....', 4: 'Y.O.......', 6: '..O.......', 7: '..O.......', 8: '..O.....NN', 9: '...O....NN', 10: '..OOO....N' }
+/** A flipper at the brim of a hat. */
+const TIPPING: HalfRows = {
+  1: '...OOOO.....', 2: '..OOO.......', 3: '.OOO........', 4: '.OO.O.......', 5: '.OO.O.......', 6: '.OO.O.....NN', 7: '.OO.O.....NN', 8: '.OOOO......N', 9: '..OOOO......',
+  10: '...OOO......', 11: '....OO......', 12: '.....O..R..R', 13: '.....O..RRRR', 14: '.....O..R..R', 15: '.....O......', 16: '.....O......', 17: '.....O......',
+}
 
 const props = () => ({
   // From close by: the ice with a hole on the left, and with one in the middle that it fits through.
@@ -87,7 +90,7 @@ export const ENCORE: Special = {
     met('gent', 12, 80, 16),
     { left: CREST_WET, right: HOLDING, eyes: 'right', over: [['drops', 4, 0]], ms: 80 },
     // It has forgotten its hat. No: its youngest.
-    { ...both(BOWING), eyes: 'smiling', over: [['hat', 5, 2]], ms: 160 },
+    { left: TIPPING, eyes: 'smiling', over: [['hat', 5, 2]], ms: 160 },
     { eyes: 'open', lift: -4, over: [['hat', 5, 0], ['fry', 6, 4], ['ground', -2, 22]], ms: 240 },
     { left: FLUNG_UP, eyes: 'left', x: 2, over: [['hat', -8, 12], ['fry', -6, 16]], ms: 120 },
     { left: HOLDING, eyes: 'left', over: [['drops', -10, 0]], ms: 120 },

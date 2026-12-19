@@ -31,7 +31,7 @@ export const LINES: Lines = {
       'Put your hands up. Good. Now butter my bread.',
     ],
     encore: [
-      "Go back to sleep. Nobody rang. Don't look under my wing.",
+      'Go and see who rang. Me. Back to bed. Now go and see again.',
       'Throw again. I have two boots, and both of them are left.',
     ],
   },
@@ -65,7 +65,7 @@ export const LINES: Lines = {
       'Ręce do góry. Dobrze. A teraz posmaruj mi bułkę.',
     ],
     encore: [
-      'Wracaj spać. Nikt nie dzwonił. Pod skrzydło nie zaglądaj.',
+      'Idź zobacz, kto dzwoni. Ja. Wracaj spać. A teraz znowu.',
       'Rzucaj dalej. Mam już dwa buty, i oba lewe.',
     ],
   },
@@ -99,7 +99,7 @@ export const LINES: Lines = {
       'Hände hoch. Gut so. Und jetzt schmier mir ein Brot.',
     ],
     encore: [
-      'Schlaf weiter. Es hat nicht geläutet. Finger vom Flügel.',
+      'Sieh nach, wer läutet. Ich. Zurück ins Bett. Und noch mal.',
       'Wirf noch mal. Zwei Stiefel hab ich schon, beide links.',
     ],
   },
@@ -133,7 +133,7 @@ export const LINES: Lines = {
       'Manos arriba. Muy bien. Ahora úntame el pan.',
     ],
     encore: [
-      'Vuelve a dormir. No ha sonado nada. No mires bajo el ala.',
+      'Ve a ver quién llama. Yo. Vuelve a la cama. Y otra vez.',
       'Tira otra. Ya tengo dos botas, y las dos son izquierdas.',
     ],
   },
@@ -167,7 +167,7 @@ export const LINES: Lines = {
       'Haut les mains. Bien. Maintenant, beurre-moi une tartine.',
     ],
     encore: [
-      "Rendors-toi. Personne n'a sonné. Laisse mon aile tranquille.",
+      'Va voir qui sonne. Moi. Retourne au lit. Et recommence.',
       "Lance encore. J'ai déjà deux bottes, et deux gauches.",
     ],
   },
@@ -201,7 +201,7 @@ export const LINES: Lines = {
       '手を上げろ。よし。次はパンにバターを塗れ。',
     ],
     encore: [
-      '寝直せ。鐘など鳴っていない。羽の下は見るな。',
+      '誰が鳴らしたか見てこい。ガチョウだ。寝ろ。また起きろ。',
       'もっと投げろ。ブーツは二つ取ったが、両方とも左だ。',
     ],
   },
@@ -235,7 +235,7 @@ export const LINES: Lines = {
       'Mãos ao alto. Isso. Agora passa manteiga no meu pão.',
     ],
     encore: [
-      'Volta a dormir. Ninguém tocou nada. Não olha debaixo da asa.',
+      'Vai ver quem tocou. Fui eu. Volta pra cama. Agora de novo.',
       'Joga outra. Já tenho duas botas, as duas do pé esquerdo.',
     ],
   },

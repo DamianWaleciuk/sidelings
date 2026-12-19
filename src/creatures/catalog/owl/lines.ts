@@ -49,7 +49,7 @@ export const LINES: Lines = {
       "'RIP', it said on my grave. No full stops. I had to get up.",
     ],
     special: [
-      'Night patrol over. Three torches confiscated. Lights out.',
+      'Lights out at ten. My eyes are exempt. I wrote the rules.',
       'No flying in the corridor. I have given myself detention.',
     ],
     encore: [
@@ -105,7 +105,7 @@ export const LINES: Lines = {
       'Na grobie napisali „RIP”. Bez kropek. Musiałam wstać.',
     ],
     special: [
-      'Nocny dyżur skończony. Trzy latarki w depozycie.',
+      'Cisza nocna, gasimy światła. Moich oczu to nie dotyczy.',
       'Po korytarzu się nie lata. Wpisałam sobie uwagę.',
     ],
     encore: [
@@ -161,7 +161,7 @@ export const LINES: Lines = {
       'Auf dem Grab stand „RIP“. Ohne Punkte. Ich musste aufstehen.',
     ],
     special: [
-      'Nachtaufsicht beendet. Drei Taschenlampen eingezogen.',
+      'Nachtruhe, Licht aus. Meine Augen sind davon befreit.',
       'Im Flur wird nicht geflogen. Ich darf jetzt nachsitzen.',
     ],
     encore: [
@@ -217,7 +217,7 @@ export const LINES: Lines = {
       'En mi tumba ponía «RIP». Sin puntos. Tuve que levantarme.',
     ],
     special: [
-      'Ronda nocturna terminada. Tres linternas requisadas.',
+      'Hora de dormir, luces fuera. Mis ojos están exentos.',
       'Por el pasillo no se vuela. Ya me he puesto un parte.',
     ],
     encore: [
@@ -273,7 +273,7 @@ export const LINES: Lines = {
       "Sur ma tombe : « RIP ». Sans les points. J'ai dû me lever.",
     ],
     special: [
-      'Ronde de nuit terminée. Trois lampes de poche confisquées.',
+      'Extinction des feux. Mes yeux, eux, ont une dispense.',
       'On ne vole pas dans le couloir. Je me suis mis une colle.',
     ],
     encore: [
@@ -329,7 +329,7 @@ export const LINES: Lines = {
       '墓に「RIP」とあった。点が三つ足りない。寝てはいられない。',
     ],
     special: [
-      '夜の見回り、終了。懐中電灯を三本没収した。',
+      '消灯。ただし先生の目は例外とする。校則にそう書いた。',
       '廊下を飛んではならない。自分に反省文を書かせる。',
     ],
     encore: [
@@ -385,7 +385,7 @@ export const LINES: Lines = {
       'No meu túmulo, "RIP". Sem os pontos. Tive que levantar.',
     ],
     special: [
-      'Ronda noturna encerrada. Três lanternas confiscadas.',
+      'Hora de dormir, luz apagada. Meus olhos têm dispensa.',
       'É proibido voar no corredor. Já me dei uma advertência.',
     ],
     encore: [
