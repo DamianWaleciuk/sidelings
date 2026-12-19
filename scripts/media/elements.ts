@@ -196,9 +196,9 @@ export class Stage {
     return isOverHead ? drawn.replace('class="box"', 'class="box over-head"') : drawn
   }
 
-  /** A picture stopped at its moment, in the colour of the editor's text. One played once is drawn anew each time, so it is at its start. */
+  /** A picture stopped at its moment, in the colour of the editor's text. A stroll is drawn anew each time from where the pet is, so it is at its start; an act played once has a number and goes on. */
   private picture({ source, width, height }: Props): string {
-    const ms = String(source).includes('forwards') ? 0 : this.pictureMs
+    const ms = String(source).includes('forwards') && !String(source).includes('data-play') ? 0 : this.pictureMs
     const still = `<style>svg{color:#ccc}g{animation-delay:-${ms}ms!important;animation-play-state:paused!important}</style></svg>`
     const data = Buffer.from(String(source).replace(/<\/svg>$/, still)).toString('base64')
     const size = width === undefined ? 'width:100%' : `width:${Number(width)}px;height:${Number(height)}px`

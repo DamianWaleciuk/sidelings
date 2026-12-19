@@ -111,10 +111,10 @@ There is nothing to set up and nothing to look after. You work as always, and th
 | When | What the pet does |
 | --- | --- |
 | 💬 **You send a prompt** | The pet may comment on what you are up to. |
-| 🔨 **Claude works** | The pet works too. |
+| 🔨 **Claude works** | The pet works too, and every two minutes takes a break for one of its big scenes. |
 | 💥 **A command fails** | The pet is sad, panics or enjoys it, depending on who it is. |
-| 🎉 **A turn ends** | The pet is glad, and after a minute or more of work plays one of its big scenes. |
-| 💤 **Nothing happens** | The pet idles, is bored after a minute and naps two minutes later. |
+| 🎉 **A turn ends** | The pet is glad, and after a minute or more of work celebrates with a big scene. |
+| 💤 **Nothing happens** | The pet idles, plays a big scene, is bored after a minute and naps two minutes later. |
 | 💛 **You click it** | The pet is glad, in a burst of confetti, and now and then says something. |
 | 🪦 **You click it far too fast** | The pet gets hurt, then lies in a grave of its own, from which it rises by itself. |
 
@@ -123,6 +123,8 @@ There is nothing to set up and nothing to look after. You work as always, and th
 ![A mouse pointer clicking a grumpy cat beside the terminal prompt: it is glad and little fish fly, too many fast clicks hurt it, it lies in a cardboard box with a cross, and then it climbs out and complains](media/clicks.gif)
 
 </div>
+
+Every creature has two big scenes, little stories of about five seconds that it plays in turn, with a line about how that went. It moves less if your system asks for reduced motion.
 
 It never holds you up: there is one bubble at a time, a click closes it, and no hook waits for the pet to think.
 
@@ -263,7 +265,7 @@ A copy replaces the save that is already there, so keep that one first if you wa
 
 ```sh
 npm install
-npm run check      # types, validation and tests
+npm run check      # types, validation, tests and the number of files
 npm run preview    # draws every creature and opens a page with them: spoilers!
 npm run media      # makes the pictures of this page again, with Chrome or Edge
 ```
