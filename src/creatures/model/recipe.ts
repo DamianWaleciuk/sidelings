@@ -34,7 +34,7 @@ export type OwnPose = { left?: HalfRows; right?: HalfRows; eyes?: Gaze; ms: numb
  * All an artist supplies. Drawings are LEFT HALVES, mirrored by the builder,
  * and leave out the eyes: every expression is drawn from where the eyes are.
  * A creature seen from the side has a `faceWidth`, and its drawings are whole.
- * What functions make is a function itself, see `Late`: all creatures are loaded at once, and only one is drawn.
+ * A part that takes work to make is given as a function, see `Late`: all creatures are loaded at once, and only one is drawn.
  */
 export type Recipe = {
   id: string

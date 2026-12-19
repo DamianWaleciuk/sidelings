@@ -41,7 +41,7 @@ export default createCreature({
     favourite: 'butter',
   },
   // A dashing dance, of which some pictures are missing: it hangs, goes back, catches up in one leap and bows for how smooth that was.
-  signature: () => [
+  signature: once(() => [
     { ...pose({ skin: 'crouches' }), eyes: 'left', ms: 240 },
     { ...pose({ skin: 'stands', arms: ['flexed', 'flexed'] }), eyes: 'smiling', ms: 200 },
     { ...pose({ skin: 'crouches' }), eyes: 'closed', ms: 120 },
@@ -65,10 +65,10 @@ export default createCreature({
     { ...pose({ skin: 'bows', arms: ['hip', 'half'] }), eyes: 'closed', ms: 320 },
     { ...pose({ skin: 'stands', arms: ['hip', 'half'] }), eyes: 'open', ms: 100 },
     { ...pose({ skin: 'leansLeft', arms: ['hip', 'hip'] }), eyes: 'wink', ms: 320 },
-  ],
+  ]),
   special: SPECIAL,
   reactions: REACTIONS,
   squashRow: 11, // over the eyes, where its sides are plain
-  twitch: () => rowsOf({ skin: 'dozes' }),
+  twitch: once(() => rowsOf({ skin: 'dozes' })),
   sad: SAD,
 })

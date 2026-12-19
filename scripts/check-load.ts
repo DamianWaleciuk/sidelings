@@ -1,14 +1,17 @@
 /**
  * Refuses a creature that draws while its files load: the host gives the whole catalog 1000 ms for that. It counts the calls
- * all drawings are made of, as time depends on the computer. Not a test of the mod, as the host lets none of them count.
+ * all drawings are made of, as time depends on the computer; `--all` tells those of every creature. Not a test of the mod, as the host lets none of them count.
  */
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 import { CREATURES_DIR, creatureIds } from './registry'
 
-/** Most creatures need 7 to 400. One that works out its poses while it loads needs 10,000 and more. */
-const MOST_CALLS = 1_500
+/**
+ * Far over what creatures need, 7 to 1,282, as on newer versions of Node the loader of tsx runs in this thread and its calls
+ * are counted too. Far under the 9,948 and more of those that worked out their poses while they loaded.
+ */
+const MOST_CALLS = 5_000
 const COUNTED = [
   [Array.prototype, ['map', 'flatMap', 'fill', 'join', 'reverse']],
   [String.prototype, ['slice', 'repeat', 'padEnd', 'padStart', 'replace', 'replaceAll', 'split']],
@@ -25,6 +28,7 @@ for (const [prototype, names] of COUNTED) {
     }
   }
 }
+
 /** Loads a file of the catalog and tells how many calls that took. */
 async function callsOf(file: string): Promise<number> {
   const before = calls
