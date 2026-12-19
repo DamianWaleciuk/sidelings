@@ -247,7 +247,7 @@ export const LINES: Lines = {
       "Aucune panique. J'imprimais un document confidentiel.",
     ],
     encore: [
-      'Huit appels, une conclusion : un nœud. Signé, le bras trois.',
+      'Huit appels, une conclusion : un nœud. Signé : bras trois.',
       "Le neuvième, c'était pour le bras deux. Pris. Dans le six.",
     ],
   },

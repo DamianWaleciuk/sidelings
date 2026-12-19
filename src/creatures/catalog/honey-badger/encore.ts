@@ -15,7 +15,7 @@ const GRAB_LOW: HalfRows = {
 /** One foot off the ground. */
 const STAMP: HalfRows = { ...GRAB, 12: 'WWWWOO........', 13: '.WOOOOO.......', 14: 'C.COOOO.......', 15: '..............' }
 /** A paw that wipes its mouth. */
-const WIPE: HalfRows = { 8: 'WW.OOOO..C.C.C', 9: 'WW..OOO..C.C.C', 10: 'WWW..OO.OOOOOO', 11: 'WWWW..OOOOOOOO', 12: 'WWWWOOOOOOOOO.', 13: 'WWOOOOOOOO....' }
+const WIPE: HalfRows = { 8: 'WW.OOOO...OOOO', 9: 'WW..OOO..OOOOO', 10: 'WWW..OO.OOOOOO', 11: 'WWWW..OOOOOOOO', 12: 'WWWWOOOOOOOOO.', 13: 'WWOOOOOOOO....' }
 
 /** Dark lines between its rings, which hide what is behind. */
 const ringed = (half: Grid): Grid => mirrored(half).map(row => row.replaceAll('_', CLEAR))

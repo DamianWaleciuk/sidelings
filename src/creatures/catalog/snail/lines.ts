@@ -32,7 +32,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Hang out your washing, and the whole garden gets its rain.',
-      'The balcony was in on time. One sock was late. My kind.',
+      'The sock stayed out in the rain. It is braver than I am.',
     ],
   },
   pl: {
@@ -66,7 +66,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Kto wiesza pranie, ten podlewa cały ogród.',
-      'Balkon schowałem na czas. Jedna skarpetka się spóźniła.',
+      'Skarpetka została na deszczu. Odważniejsza ode mnie.',
     ],
   },
   de: {
@@ -100,7 +100,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Wer Wäsche aufhängt, gießt den ganzen Garten.',
-      'Der Balkon war pünktlich drin. Eine Socke kam nach mir.',
+      'Die Socke blieb draußen im Regen. Sie ist mutiger als ich.',
     ],
   },
   es: {
@@ -134,7 +134,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Quien tiende la ropa riega todo el jardín.',
-      'El balcón entró a tiempo. Un calcetín, tarde. Salió a mí.',
+      'El calcetín aguantó la lluvia. Es más valiente que yo.',
     ],
   },
   fr: {
@@ -163,12 +163,12 @@ export const LINES: Lines = {
     ],
     risen: ["J'étais mort. Le temps de m'en apercevoir, c'était fini.", "Ressuscité. Je m'étais mis en route avant l'enterrement."],
     special: [
-      "Je me suis doublé. Maintenant, il faut que je m'attende.",
+      "Je me suis dépassé. Depuis, j'attends que j'arrive.",
       "Qui se presse une fois se repose jusqu'au Nouvel An.",
     ],
     encore: [
       'Qui étend son linge arrose tout le jardin.',
-      'Le balcon est rentré à temps. Une chaussette a traîné.',
+      'La chaussette a bravé la pluie. Moi, je la regardais.',
     ],
   },
   ja: {
@@ -202,7 +202,7 @@ export const LINES: Lines = {
     ],
     encore: [
       '洗濯物を干せば、庭じゅうに雨が降ります。',
-      'ベランダは間に合いました。靴下が片方、遅刻です。',
+      '靴下は雨の中に残りました。私より勇敢です。',
     ],
   },
   pt: {
@@ -236,7 +236,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Quem estende a roupa rega o jardim inteiro.',
-      'A varanda entrou a tempo. Uma meia atrasou. Puxou a mim.',
+      'A meia ficou na chuva. Ela tem mais coragem que eu.',
     ],
   },
 }

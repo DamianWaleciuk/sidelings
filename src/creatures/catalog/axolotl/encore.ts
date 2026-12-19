@@ -1,5 +1,5 @@
 import { CLEAR, both } from '../../model/scene'
-import { PROPS } from './special'
+import { PROPS, TUCKED } from './special'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Special } from '../../model/scene'
@@ -17,9 +17,7 @@ const STUMP: HalfRows = { 9: '.PP..O........', 10: 'P.P...OOO.....', 11: '..OO..
 const BUD: HalfRows = { 8: 'P..PO......NNN', 9: 'OOO..O........', 10: 'OOOO..OOO.....', 11: '.OOOO...O.....', 12: '...OOOOOO.....', 13: '.........OOOOO' }
 const HALF_GROWN: HalfRows = { 4: 'O.O.O.........', 5: 'OOOOO.........', 6: 'OOO.O.........', 7: '.OO.O.....N...', 8: '.OO.O......NNN', 9: '.OOO.O........', 10: '..OOO.OOO.....', 11: '...OOO..O.....', 12: '....OOOOO.....', 13: '.........OOOOO' }
 /** The gills up over its head, to make room beside it. */
-const ASIDE: HalfRows = {
-  0: '...PP.P.......', 1: '....PPP..OOOOO', 2: '..PP..OOO.....', 3: '....OO........', 4: '....O.........', 5: '....O.........', 6: '....O.........', 8: '....O......NNN', 9: '.....O........', 10: '......OOO.....',
-}
+const ASIDE: HalfRows = { ...TUCKED, 0: '...PP.P.......', 1: '....PPP..OOOOO', 2: '..PP..OOO.....' }
 const ASIDE_FLAT: HalfRows = { ...ASIDE, 0: '..............', 1: '..PP.....OOOOO', 2: '.PPPPPOOO.....', 3: '....OO........' }
 
 /** Nothing behind it looks through. */
@@ -40,7 +38,6 @@ const props = () => ({
   tinyPaw: ['O.O.', 'OOO.', '.OO.', '..O.'],
   tiny: whole(['', 'P.OOOO.P', 'PO....OP', '.O....O.', 'POE..EOP', '.OE..EO.', 'PO....OP', '.O....O.', '..OOOO..']),
   tinyWaves: whole(['O.......', 'O.OOOO.P', 'OO....OP', 'OO....O.', '.OE..EOP', '.OE..EO.', '.O....OP', '.O....O.', '..OOOO..']),
-  sparks: ['V....V', '.V..V.', '......', 'VV..VV', '......', '.V..V.', 'V....V'],
 } satisfies Special['props'])
 
 /** Waves so hard that its hand comes off. It grows another, and the hand another axolotl. */
@@ -51,7 +48,7 @@ export const ENCORE: Special = {
     { right: WAVE, eyes: 'smiling', mouth: 'open', ms: 120 },
     { right: WAVE_LOW, eyes: 'smiling', mouth: 'open', lift: 4, ms: 100 },
     { right: WAVE, eyes: 'smiling', mouth: 'open', x: -2, ms: 80 },
-    { right: WAVE_LOW, eyes: 'smiling', mouth: 'open', x: 2, ms: 80 },
+    { right: WAVE_LOW, eyes: 'smiling', mouth: 'open', ms: 80 },
     // Off it goes, over its head.
     { right: STUMP, eyes: 'right', lift: 4, over: [['paw', 23, -2]], ms: 120 },
     { right: STUMP, over: [['pawOver', 12, 0]], ms: 100 },
@@ -62,7 +59,7 @@ export const ENCORE: Special = {
     { right: STUMP, eyes: 'closed', x: -2, lift: 4, over: [['lying', 0, 16]], ms: 100 },
     { right: BUD, eyes: 'closed', x: 2, lift: 4, over: [['lying', 0, 16]], ms: 100 },
     { right: HALF_GROWN, eyes: 'closed', lift: 4, over: [['lyingUp', 0, 16]], ms: 100 },
-    { right: WAVE, eyes: 'smiling', mouth: 'open', lift: 4, over: [['sparks', 22, -2], ['lying', 0, 16]], ms: 240 },
+    { right: WAVE, eyes: 'smiling', mouth: 'open', lift: 4, over: [['lying', 0, 16]], ms: 240 },
     { right: WAVE_LOW, eyes: 'smiling', mouth: 'open', lift: 4, over: [['lying', 0, 16]], ms: 120 },
     // The old one is not done yet.
     { right: WAVE, eyes: 'left', lift: 4, over: [['lyingUp', 0, 16]], ms: 120 },

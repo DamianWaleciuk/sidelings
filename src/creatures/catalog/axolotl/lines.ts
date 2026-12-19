@@ -51,7 +51,7 @@ export const LINES: Lines = {
     ],
     encore: [
       "I dropped a hand! It's a colleague now! It's hiring too!",
-      'I waved goodbye to my own hand! It waved back! So polite!',
+      'I waved goodbye to my own hand! And it waved first!',
     ],
   },
   pl: {
@@ -104,7 +104,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Odpadła mi łapka! Już u nas pracuje! I ma praktykanta!',
-      'Pomachałem własnej łapce na pożegnanie! A ona mi!',
+      'Pomachałem własnej łapce na pożegnanie! A ona mnie!',
     ],
   },
   de: {
@@ -157,7 +157,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Meine Hand ist ab! Sie arbeitet jetzt hier! Mit Praktikant!',
-      'Ich hab meiner eigenen Hand gewinkt! Und sie mir! Wie nett!',
+      'Ich hab meiner eigenen Hand gewinkt! Sie hat angefangen!',
     ],
   },
   es: {
@@ -210,7 +210,7 @@ export const LINES: Lines = {
     ],
     encore: [
       '¡Se me cayó la mano! ¡Ya trabaja aquí! ¡Y tiene becario!',
-      '¡Le dije adiós a mi propia mano! ¡Y ella a mí! ¡Qué detalle!',
+      '¡Le dije adiós a mi propia mano! ¡Y ella saludó primero!',
     ],
   },
   fr: {
@@ -263,7 +263,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Ma main est tombée ! Elle bosse ici ! Elle a un stagiaire !',
-      "J'ai dit au revoir à ma propre main ! Et elle aussi !",
+      "J'ai fait coucou à ma propre main ! Elle m'a répondu !",
     ],
   },
   ja: {
@@ -353,7 +353,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Minha mão caiu! Já trabalha aqui! E tem até estagiário!',
-      'Dei tchau pra minha própria mão! E ela pra mim! Um amor!',
+      'Dei tchau pra minha própria mão! E ela acenou primeiro!',
     ],
   },
 }

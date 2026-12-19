@@ -28,11 +28,11 @@ export const LINES: Lines = {
     ],
     risen: ['Was dead. Too quiet. Came back.', 'Met Death. He limps now.'],
     special: [
-      'The noodle bit me. Ate it. Needed salt.',
-      'That was a cobra. Was.',
+      'The noodle bit me. Then again, from inside.',
+      'The cobra hissed. I swallowed. Now I hiss.',
     ],
     encore: [
-      'Wore a beehive. Warm hat. It hummed.',
+      'Wore a beehive. It hummed. I hummed back.',
       'Grew a beard. Ate it. The tenant flew off.',
     ],
   },
@@ -62,11 +62,11 @@ export const LINES: Lines = {
     ],
     risen: ['Byłem martwy. Nudy. Wróciłem.', 'Spotkałem Śmierć. Teraz kuleje.'],
     special: [
-      'Makaron mnie ugryzł. Zjadłem. Brakowało soli.',
-      'To była kobra. Była.',
+      'Makaron mnie ugryzł. Potem znowu, od środka.',
+      'Kobra syczała. Połknąłem. Teraz ja syczę.',
     ],
     encore: [
-      'Założyłem ul. Ciepła czapka. Brzęczała.',
+      'Założyłem ul. Brzęczał. Odbrzęczałem.',
       'Zapuściłem brodę. Zjadłem. Lokatorka odleciała.',
     ],
   },
@@ -96,11 +96,11 @@ export const LINES: Lines = {
     ],
     risen: ['War tot. Zu ruhig da. Bin zurück.', 'Den Tod getroffen. Er hinkt jetzt.'],
     special: [
-      'Die Nudel hat gebissen. Gegessen. Salz fehlte.',
-      'Das war eine Kobra. War.',
+      'Die Nudel hat gebissen. Dann noch mal. Von innen.',
+      'Die Kobra zischte. Geschluckt. Jetzt zische ich.',
     ],
     encore: [
-      'Bienenstock aufgesetzt. Warme Mütze. Hat gesummt.',
+      'Bienenstock aufgesetzt. Er summte. Ich summte zurück.',
       'Bart wachsen lassen. Aufgegessen. Die Mieterin flog raus.',
     ],
   },
@@ -130,11 +130,11 @@ export const LINES: Lines = {
     ],
     risen: ['Estuve muerto. Mucho silencio. Volví.', 'Me crucé con la Muerte. Ahora cojea.'],
     special: [
-      'El fideo me mordió. Me lo comí. Soso.',
-      'Eso era una cobra. Era.',
+      'El fideo me mordió. Luego otra vez. Por dentro.',
+      'La cobra siseaba. Me la tragué. Ahora siseo yo.',
     ],
     encore: [
-      'Me puse una colmena. Gorro calentito. Zumbaba.',
+      'Me puse una colmena. Zumbaba. Le contesté igual.',
       'Me dejé barba. Me la comí. La inquilina voló.',
     ],
   },
@@ -164,12 +164,12 @@ export const LINES: Lines = {
     ],
     risen: ["J'étais mort. Trop calme. Je suis revenu.", "J'ai croisé la Mort. Elle boite."],
     special: [
-      "La nouille m'a mordu. Mangée. Il manquait du sel.",
-      "C'était un cobra. C'était.",
+      "La nouille m'a mordu. Puis encore. De l'intérieur.",
+      'Le cobra sifflait. Avalé. Maintenant, je siffle.',
     ],
     encore: [
-      "J'ai mis une ruche. Bonnet chaud. Il bourdonnait.",
-      "Barbe poussée. Barbe mangée. La locataire s'est envolée.",
+      "J'ai mis une ruche. Elle bourdonnait. Moi aussi.",
+      "J'ai eu une barbe. Mangée. La locataire s'est envolée.",
     ],
   },
   ja: {
@@ -198,11 +198,11 @@ export const LINES: Lines = {
     ],
     risen: ['死んでいた。静かすぎた。戻った。', '死神に会った。今は足を引きずっている。'],
     special: [
-      '麺にかまれた。食べた。塩が足りない。',
-      'あれはコブラだった。もう違う。',
+      '麺にかまれた。もう一度かまれた。腹の中から。',
+      'コブラがシューと言った。飲みこんだ。今は腹が言う。',
     ],
     encore: [
-      'ハチの巣をかぶった。暖かい帽子だ。うなっていた。',
+      'ハチの巣をかぶった。うなっていた。うなり返した。',
       'ひげが生えた。食べた。住人が一匹、飛んでいった。',
     ],
   },
@@ -232,11 +232,11 @@ export const LINES: Lines = {
     ],
     risen: ['Eu estava morto. Parado demais. Voltei.', 'Encontrei a Morte. Agora ela manca.'],
     special: [
-      'O macarrão me mordeu. Comi. Faltou sal.',
-      'Aquilo era uma naja. Era.',
+      'O macarrão me mordeu. Depois de novo. Por dentro.',
+      'A naja chiava. Engoli. Agora quem chia sou eu.',
     ],
     encore: [
-      'Vesti uma colmeia. Gorro quentinho. Zumbia.',
+      'Vesti uma colmeia. Zumbia. Respondi zumbindo.',
       'Deixei a barba crescer. Comi. A inquilina voou.',
     ],
   },

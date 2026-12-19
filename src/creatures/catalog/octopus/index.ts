@@ -1,7 +1,7 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
 import { ABOUT } from './about'
-import { ARM_LOW, ENCORE } from './encore'
+import { ARM_LOW, ENCORE, SPENT } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -44,19 +44,7 @@ const THIRD_UP: HalfRows = {
 }
 
 /** Every arm hangs, and the corners of the mouth with them. */
-const DROOPING: HalfRows = {
-  ...ARM_LOW,
-  8: '.......O.....N',
-  9: '.......O....N.',
-  10: '.......O......',
-  11: '...OOOOO......',
-  12: '..OOOOO.OO..OO',
-  13: '.OO.OO.OO..OO.',
-  14: '.O..OO.OO..OO.',
-  15: '.O..OO.OO..OO.',
-  16: '.O..O..O...O..',
-  17: '.O..O..O...O..',
-}
+const DROOPING: HalfRows = { ...SPENT, 8: '.......O.....N', 9: '.......O....N.', 10: '.......O......', 17: '.O..O..O...O..' }
 
 export default createCreature({
   id: 'octopus',

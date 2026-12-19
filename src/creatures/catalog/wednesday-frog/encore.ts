@@ -38,7 +38,6 @@ const props = () => ({
   pen: ['....KK', '...KK.', '..KK..', '.KK...', 'KK....'],
   leaf: ['..CCCC', 'CCCCCC', 'CCCCCC', 'CCCC..'],
   leafDown: ['CCC...', 'CCCCCC', '.CCCCC', '...CCC'],
-  rays: ['Y......................Y', '.YY..................YY.', '', 'YY....................YY'],
   wind: ['WWWWWWWWWW......WWWWWWW.....', '............................', '....WWWWWWWWWWWW.......WWWWW'],
   gust: ['......WWWWWWWWWWWWWWW.......', '............................', 'WWWWWW.........WWWWWWWWWWWWW'],
 } satisfies Special['props'])
@@ -46,7 +45,7 @@ const props = () => ({
 /** In front of its belly, and the pages it has thrown. */
 const pad = (page: string, ...leaves: Placed[]): Placed[] => [[page, 4, 12], ...leaves]
 /** Over its head. */
-const held = (x: number, y: number, ...more: Placed[]): Placed[] => [['wednesday', x, y], ...more]
+const held = (x: number, y: number, ...leaves: Placed[]): Placed[] => [['wednesday', x, y], ...leaves]
 
 /** Tears off one day after the other until it has Wednesday. The wind would like that one as well. */
 export const ENCORE: Special = {
@@ -67,7 +66,7 @@ export const ENCORE: Special = {
     { left: OUT, right: UP, eyes: 'smiling', mouth: 'open', lift: -4, over: held(6, 0, ['leafDown', -2, 8]), ms: 120 },
     { left: UP, right: OUT, eyes: 'smiling', mouth: 'open', lift: 4, over: pad('wednesday', ['leaf', 20, 14]), ms: 120 },
     { left: UP, right: OUT, eyes: 'smiling', mouth: 'open', lift: -4, over: held(2, 0), ms: 120 },
-    { left: UP, right: UP, eyes: 'smiling', lift: -4, over: held(4, 0, ['rays', 0, 8]), ms: 240 },
+    { left: UP, right: UP, eyes: 'smiling', lift: -4, over: held(4, 0), ms: 240 },
     // A breath of air.
     { left: UP, right: UP, eyes: 'left', lift: -4, behind: [['wind', -2, 2]], over: [['wednesdayBent', 4, 0]], ms: 160 },
     { left: LEEWARD, right: UP, eyes: 'right', lift: -4, over: [['wednesdayBent', 10, 0], ['gust', -14, 1]], ms: 120 },
@@ -81,7 +80,7 @@ export const ENCORE: Special = {
     { right: OUT, eyes: 'closed', lift: 4, over: pad('halfDrawn', ['pen', 20, 9]), ms: 120 },
     { right: UP, eyes: 'closed', lift: 4, over: pad('drawn', ['pen', 20, 11]), ms: 120 },
     { left: UP, right: UP, eyes: 'smiling', lift: -4, over: [['drawn', 4, 0]], ms: 240 },
-    { left: UP, right: OUT, eyes: 'smiling', mouth: 'open', lift: -4, over: [['drawn', 2, 0], ['rays', 0, 8]], ms: 160 },
+    { left: UP, right: OUT, eyes: 'smiling', mouth: 'open', lift: -4, over: [['drawn', 2, 0]], ms: 160 },
     { left: OUT, right: UP, eyes: 'left', lift: -4, behind: [['wind', -2, 2]], over: [['drawn', 6, 0]], ms: 160 },
     { left: OUT, right: OUT, eyes: 'boredLeft', lift: 4, over: pad('drawn'), ms: 240 },
     { eyes: 'smiling', ms: 120 },

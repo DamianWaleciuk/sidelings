@@ -27,7 +27,7 @@ const SPRUNG: HalfRows = {
   ...ARM_LOW, 0: 'OO........OOOO', 1: 'OOO.....OO....', 2: '..OO...O......', 3: '...OO.O.......', 4: '....OOO.......', 7: 'OOOO..O.......', 8: 'O..OOO.O...N..', 9: '.....OOO....NN', 10: '.......O......', 11: '.OOOOOOO......', 12: 'OO..OOO.OO..OO', 13: 'O..OO..OO..OO.', 14: '..OO..OO...OO.', 15: '.OO..OO....OO.', 16: 'OO..OO....OO..', 17: 'O..OO....OO...',
 }
 /** They hang, and one is still looking for its place. */
-const SPENT: HalfRows = { ...ARM_LOW, 11: '...OOOOO......', 12: '..OOOOO.OO..OO', 13: '.OO.OO.OO..OO.', 14: '.O..OO.OO..OO.', 15: '.O..OO.OO..OO.', 16: '.O..O..O...O..', 17: 'OO..O..O...O..' }
+export const SPENT: HalfRows = { ...ARM_LOW, 11: '...OOOOO......', 12: '..OOOOO.OO..OO', 13: '.OO.OO.OO..OO.', 14: '.O..OO.OO..OO.', 15: '.O..OO.OO..OO.', 16: '.O..O..O...O..', 17: 'OO..O..O...O..' }
 
 const PHONE: Grid = ['        ', 'KKKKKKKK', 'KK    KK', '  KKKK  ', ' KK  KK ', ' KK  KK ', 'KKKKKKKK', '        ']
 const RINGING: Grid = ['  KKKKKK', 'KKKK  KK', 'KK      ', '  KKKK  ', ' KK  KK ', ' KK  KK ', 'KKKKKKKK', '        ']
@@ -85,7 +85,7 @@ export const ENCORE: Special = {
     { left: SPRUNG, right: SPRUNG, mouth: 'open', over: [['flatC', 0, 0], ['flatG', 20, 0], ['flatY', 10, 0]], ms: 120 },
     { left: SPENT, right: SPENT, eyes: 'closed', ms: 240 },
     { left: ARM_LOW, right: SPENT, eyes: 'smiling', ms: 240 },
-    { left: ARM_LOW, right: ARM_LOW, eyes: 'closed', over: [['flatY', 10, 2]], ms: 120 },
+    { left: ARM_LOW, right: ARM_LOW, eyes: 'right', over: [['flatY', 18, 20]], ms: 120 },
     // Yes?
     { left: ARM_LOW, right: ONE, eyes: 'right', mouth: 'open', over: [['handsetY', 22, 4, 'flip']], ms: 240 },
     { left: ARM_LOW, eyes: 'smiling', ms: 80 },
