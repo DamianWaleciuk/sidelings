@@ -168,7 +168,7 @@ export const LINES: Lines = {
     risen: ["Dessous. Dessus. Dessous. Dessus. Résultat : j'ai poussé !", "J'ai manqué une image. Une image. Forcément la plus belle !"],
     special: [
       'Je vole. Au sol. Je vole. Au sol. Posée sur du beurre !',
-      'Tiède. Chaude. Chaude. Au four ! Et à mi-puissance !',
+      'Tiède. Chaude. Chaude. Cuite ! Et à mi-puissance !',
     ],
     encore: [
       'Patate. Frites. Frites. Patate. Je redémarre entière !',

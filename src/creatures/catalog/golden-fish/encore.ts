@@ -22,7 +22,7 @@ function balloon(size: number, lips: keyof typeof LIPS, isFull = false): Grid {
   const isIn = (x: number, y: number) => Math.abs((2 * (x - 2) - wide + 1) / wide) ** 2.4 + Math.abs((2 * (y - HIGH + high) - high + 1) / high) ** 2.4 <= 1
   const body = Array.from({ length: HIGH }, (_, y) =>
     Array.from({ length: LONG }, (__, x) => (isIn(x, y) && !(isIn(x - 1, y) && isIn(x + 1, y) && isIn(x, y - 1) && isIn(x, y + 1)) ? 'O' : EMPTY)).join(''))
-  return layProps(body, { scales: SCALES, tail: TAIL, lips: LIPS[lips] }, [['scales', isFull ? LONG : 13, 8], ['tail', wide, HIGH - high / 2 - 4], ['lips', lips === 'ring' ? 0 : 1, 12]])
+  return layProps(body, { scales: SCALES, tail: TAIL, lips: LIPS[lips] }, [['scales', isFull ? LONG : 13, 8], ['tail', wide, Math.floor(HIGH - high / 2 - 4)], ['lips', lips === 'ring' ? 0 : 1, 12]])
 }
 
 /** Glass on both sides and under it, so many rows high. */
@@ -32,7 +32,7 @@ const tank = (high: number): Grid => [
   ...Array<string>(2).fill('G'.repeat(WIDTH)),
 ]
 /** Its surface, and a glimmer further down. */
-const water = (from: string): Grid => [from, from.slice(4) + from.slice(0, 4), '', '', '', '', '', '.WWW....................WWWW', '', '', '', '', '......WWW............WWW']
+const water = (from: string): Grid => [from, from.slice(4) + from.slice(0, 4), '', '', '', '', '', '.WWW....................WWWW', '', '', '', '', '.....................WWW']
 const WAVE = 'WWWW....'.repeat(4).slice(0, WIDTH - 4)
 
 const props = once(() => ({
@@ -64,7 +64,7 @@ export const ENCORE: Special = {
     { eyes: 'left', ms: 120 },
     acts(160, { tail: 'folded', fin: 'leans' }, 'open', [at('tank4', 0, 0)]),
     acts(100, { tail: 'halfUp', crown: 'hops' }, 'left', [at('tank10', 0, 0), at('water', 2, 18)]),
-    acts(100, { tail: 'up', fin: 'leans' }, 'right', [at('tank16', 0, 0), at('waterMore', 2, 12)]),
+    acts(100, { tail: 'up', fin: 'leans' }, 'right', [at('tank16', 0, 0), at('waterMore', 2, 10)]),
     acts(100, { tail: 'halfUp' }, 'open', [at('tank24', 0, 0), at('water', 2, 6)]),
     acts(160, { tail: 'wide' }, 'smiling', [at('tank24', 0, 0), at('waterMore', 2, 1), at('guest', 20, 4)]),
     acts(100, { tail: 'down', fin: 'leans', bubble: { rows: BUBBLES.tiny, x: 0, y: 4 } }, 'smiling', [at('tank24', 0, 0), at('water', 2, 1), at('guest', 20, 4)]),
@@ -79,24 +79,22 @@ export const ENCORE: Special = {
     swollen(120, 2, 'ring', 'closed', [at('crown', 10, 2)], [at('tank16', 0, 0), at('waterMore', 2, 16)]),
     swollen(120, 3, 'ring', 'closed', [at('crown', 10, 0)], [at('tank10', 0, 0)]),
     swollen(160, 3, 'shut', 'closed', [at('crown', 10, 0)]),
-    full(280, 'right', 0, at('guest', 18, 12)),
-    full(160, 'open', 0, at('guest', 14, 12), 'flip'),
+    full(320, 'right', 0, at('guest', 18, 12)),
+    full(200, 'open', 0, at('guest', 14, 12), 'flip'),
     // It shows what it has got.
-    full(120, 'smiling', -2, at('guest', 14, 12, 'flip')),
-    full(120, 'smiling', 2, at('guest', 18, 12, 'flip'), 'flip'),
-    full(120, 'smiling', -2, at('guest', 18, 12)),
+    full(160, 'smiling', -2, at('guest', 14, 12, 'flip')),
+    full(160, 'smiling', 2, at('guest', 18, 12, 'flip'), 'flip'),
+    full(160, 'smiling', -2, at('guest', 18, 12)),
     // A hiccup.
-    { ...full(120, 'open', 0, at('guest', 16, 12), 'flip'), lift: -2 },
+    { left: rowsOf(balloon(3, 'shut', true)), eyes: 'open', over: [at('crown', 10, -1), at('inside', 12, 8, 'flip'), at('guest', 16, 12)], ms: 160 },
     { left: rowsOf(balloon(3, 'ring', true)), eyes: 'open', over: [at('crown', 10, 0), at('inside', 12, 8), at('guest', 12, 12)], ms: 200 },
-    swollen(100, 2, 'shut', 'closed', [at('jet', 10, 3), at('crown', 10, 0), at('sprays', 6, 2)]),
-    swollen(80, 1, 'shut', 'closed', [at('jet', 10, 4), at('crown', 10, 0), at('sprays', 6, 4)]),
-    swollen(80, 0, 'shut', 'closed', [at('jet', 10, 4), at('crown', 10, 0), at('sprays', 6, 1)]),
-    acts(80, { body: 'puffed', tail: 'folded', fin: 'none', crown: 'none' }, 'closed', [at('puddle', 2, 22)], [at('crown', 9, 0), at('drop', 4, 2), at('drop', 18, 4)]),
-    acts(120, { tail: 'halfDown', fin: 'flat', crown: 'askew' }, 'open', [at('puddle', 2, 22)]),
-    // Somebody is still in there.
-    acts(120, { body: 'puffed', tail: 'halfUp', fin: 'leans' }, 'open', [at('puddle', 2, 22)]),
-    acts(120, { body: 'gapes', tail: 'folded', fin: 'flat' }, 'closed', [], [at('guest', -3, 16)]),
-    acts(200, { tail: 'wide' }, 'left', [], [at('guest', 4, 1)]),
+    // The small one leaves by the same way as the water.
+    swollen(120, 2, 'shut', 'closed', [at('jet', 10, 3), at('crown', 10, 0), at('sprays', 6, 2), at('guest', 18, 0, 'flip')]),
+    swollen(120, 1, 'shut', 'closed', [at('jet', 10, 4), at('crown', 10, 0), at('sprays', 6, 4), at('guest', 20, 0, 'flip')]),
+    swollen(100, 0, 'shut', 'closed', [at('jet', 10, 4), at('crown', 10, 0), at('sprays', 6, 1), at('guest', 24, 4, 'flip')]),
+    acts(100, { body: 'puffed', tail: 'folded', fin: 'none', crown: 'none' }, 'closed', [at('puddle', 2, 22)], [at('crown', 9, 0), at('drop', 4, 2), at('guest', 28, 12, 'flip')]),
+    acts(200, { tail: 'halfDown', fin: 'flat', crown: 'askew' }, 'open', [at('puddle', 2, 22)]),
+    acts(200, { body: 'puffed', tail: 'halfUp', fin: 'leans' }, 'right', [at('puddle', 2, 22)]),
     { eyes: 'smiling', ms: 160 },
     { ms: 120 },
   ],

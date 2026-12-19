@@ -19,7 +19,7 @@ const props = () => ({
   ball: ['....SRRS....', '..SSSRRSSS..', '.SSSSRRSSSS.', '.SSSRRRRSSS.', 'SSEERRRREESS', 'SSEERRRREESS', 'SS  RRRR  SS', 'SS  RRRR  SS', '.SSSRRRRSSS.', '.SSSSRRSSSS.', '..SSSRRSSS..', '....SRRS....'],
   bang: ['R....RR....R', '.RR..RR..RR.', '..RR....RR..', '............', 'RRR......RRR', '............', '..RR....RR..', '.RR..RR..RR.', 'R....RR....R'],
   scraps: ['SS......KK..', '.SS..S...KK.', '............', 'K.........SS', '.........SS.'],
-  cone: ['.....SSSS.....', '.....SSSS.....', '....SSSSSS....', '....SSSSSS....', '....KKKKKK....', '....KKKKKK....', '...KKKKKKKK...', '...KKKKKKKK...', '..SSSSSSSSSS..', '..SSSSSSSSSS..', '              ', 'SSSSSSSSSSSSSS'],
+  cone: ['.....SSSS.....', '.....SSSS.....', '....SSSSSS....', '....SSSSSS....', '....KKKKKK....', '....KKKKKK....', '...KKKKKKKK...', '...  KKKK  ...', '..SEESSSSEES..', '..SEESSSSEES..', '..S  SSSS  S..', '..S  SSSS  S..', 'SSSSSSSSSSSSSS'],
   coneEaten: ['SS........', 'SSSSKKSSSS', 'SSSSKKSSSS', 'SSSSKKSSSS', 'SSSSKKSSSS', 'SS........'],
   mask: ['....VVVVVV....', '..VVVVVVVVVV..', '..VVVVVVVVVV..', '..VVVVVVVVVV..', 'VVVVEEVVEEVVVV', 'VVVVEEVVEEVVVV', 'VV V  VV  V VV', '.V V  VV  V V.', '..LLLLLLLLLL..', '..LL LLLL LL..', '..LLL    LLL..', '...LLLLLLLL...'],
   heart: ['.NN..NN.', 'NNNNNNNN', '.NNNNNN.', '...NN...'],
@@ -40,6 +40,8 @@ const TALL = once(() => aside({ high: 6.5, wide: 5, marks: near('open', -2, 3) }
 const BACK = once(() => aside({ yaw: -40 }))
 /** Under a costume, with its corners out. */
 const DRESSED = once(() => aside({ high: 6 }))
+/** It trembles in there. */
+const SHIVERS = once(() => aside({ high: 5.5 }))
 const CROUCHED = once(() => aside({ high: 3, wide: 6 }))
 const HAPPY = once(() => aside({ high: 4.5, marks: near('smiling', -1.5, 3) }))
 const CHEWS = once(() => aside({ high: 3.5, wide: 6, marks: near('smiling', -1, 3) }))
@@ -80,11 +82,11 @@ export const ENCORE: Special = {
     acts(BACK(), 120, OPEN),
     acts(DRESSED(), 80, BIN, at('mask', 10, 12)),
     acts(DRESSED(), 280, BIN, MASK),
-    acts(DRESSED(), 100, SHUT, MASK, at('heartSmall', 2, 4)),
+    acts(SHIVERS(), 100, SHUT, MASK, at('heartSmall', 2, 4)),
     acts(DRESSED(), 160, BIN, MASK, at('heart', 2, 0)),
-    acts(DRESSED(), 100, OPEN, MASK, at('banana', 2, 5)),
+    acts(SHIVERS(), 100, OPEN, MASK, at('banana', 2, 5)),
     acts(DRESSED(), 100, BIN, MASK, at('banana', 8, 0)),
-    acts(DRESSED(), 100, at('bin', -6, 8), MASK, at('banana', 12, 4)),
+    acts(SHIVERS(), 100, at('bin', -6, 8), MASK, at('banana', 12, 4)),
     // Gone. Or is it?
     acts(LOW(), 120, at('mask', 10, -4), at('bananaUp', 6, 12)),
     acts(CHEWS(), 120, at('mask', 10, -4), at('bananaUp', 8, 13)),

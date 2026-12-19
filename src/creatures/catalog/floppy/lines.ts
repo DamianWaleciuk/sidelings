@@ -168,7 +168,7 @@ export const LINES: Lines = {
       "J'ai installé cent pour cent ! De la barre. Bien verte.",
     ],
     encore: [
-      "Je suis la disquette 2 ! Je le sais, c'est moi qui signe.",
+      "Je suis la disquette 2 ! Je le sais, je l'ai écrit dessus.",
       "Je connais l'ordi de l'intérieur ! Surtout ses dents.",
     ],
   },
@@ -203,7 +203,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'ぼくが2枚目だよ！自分でそう書いたから、間違いない。',
-      'パソコンの中は、くわしいよ！一台だけ。かまれたから。',
+      'パソコンの中なら、くわしいよ！一台だけ。かまれたから。',
     ],
   },
   pt: {

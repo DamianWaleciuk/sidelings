@@ -134,7 +134,7 @@ export const LINES: Lines = {
       '«Un final explosivo». Concedido. La corona volvió antes.',
     ],
     encore: [
-      '¿Un acuario mayor? Concedido. Por un rato, lo fui yo.',
+      '¿Un acuario más grande? Concedido. Por un rato, fui yo.',
       '«Solo un sorbito». Concedido. Nadie indicó el tamaño.',
     ],
   },
@@ -169,7 +169,7 @@ export const LINES: Lines = {
     ],
     encore: [
       "Un aquarium plus grand ? Exaucé. Un instant, c'était moi.",
-      "« Juste une gorgée. » Exaucé. La taille n'était pas dite.",
+      "« Juste une gorgée. » Exaucé. Personne n'a dit sa taille.",
     ],
   },
   ja: {
@@ -236,7 +236,7 @@ export const LINES: Lines = {
       '"Quero um final explosivo." Concedido. A coroa voltou antes.',
     ],
     encore: [
-      'Um aquário maior? Concedido. Por um instante, fui eu.',
+      'Um aquário maior? Concedido. Por uns segundos, era eu.',
       '"Só um golinho." Concedido. Ninguém disse o tamanho.',
     ],
   },

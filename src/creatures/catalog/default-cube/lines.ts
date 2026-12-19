@@ -237,7 +237,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Lixeira, não! Já paguei mico, e foi à vista.',
-      'Me poupa! Agora me pagam em banana, e eu divido.',
+      'Me deixa ficar! Agora me pagam em banana, e eu divido.',
     ],
   },
 }

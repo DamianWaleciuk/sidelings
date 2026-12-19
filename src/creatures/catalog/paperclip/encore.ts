@@ -29,7 +29,7 @@ const props = () => ({
 type Prop = keyof ReturnType<typeof props>
 
 const at = (name: Prop, x: number, y: number, flip?: 'flip'): Placed => [name, x - 2, y, flip]
-const acts = (ms: number, pose: Pose, over: Placed[] = [], x = 0): SceneStep => ({ left: rowsOf(draw(pose)), eyes: 'none', x, behind: over, ms })
+const acts = (ms: number, pose: Pose, behind: Placed[] = [], x = 0): SceneStep => ({ left: rowsOf(draw(pose)), eyes: 'none', x, behind, ms })
 /** With its jaws at the left, where the sheets come from. */
 const bites = (ms: number, pose: Pose, ...sheets: Placed[]) => acts(ms, pose, sheets, 2)
 /** A row of characters over the floor, on what lies there. */
@@ -57,7 +57,10 @@ export const ENCORE: Special = {
     // One more, and it is only a small one.
     bites(160, { shape: 'strains', eyes: 'open', look: -1, mouth: 'flat' }, at('pile8', 0, 6), at('scrap', 4, 0)),
     bites(240, { shape: 'strains', eyes: 'startled', mouth: 'flat' }, at('pile8', 0, 6), at('scrap', 2, 2)),
-    acts(80, { shape: 'straight', x: 1, lean: 4, eyes: 'startled', mouth: 'none' }, [at('ping', 0, 6), at('sheetUp', 0, 0), at('sheet', 4, 17)]),
+    // Drawn back as far as it goes, and off.
+    bites(120, { shape: 'strains', lean: 3, high: 0.95, eyes: 'closed', mouth: 'flat' }, at('pile8', 2, 6)),
+    acts(100, { shape: 'nips', eyes: 'startled', mouth: 'gasp' }, [at('ping', 0, 9), at('pile8', -4, 6)], 4),
+    acts(80, { shape: 'straight', x: 1, lean: 4, eyes: 'startled', mouth: 'none' }, [at('sheetUp', 0, 0), at('sheetFlat', -2, 10), at('sheet', 0, 17)]),
     // Off the ceiling, off the walls.
     flies(80, at('wireFlat', 2, 0), at('sheetUp', 3, 4), at('sheet', 12, 8), at('sheetFlat', 0, 17)),
     flies(80, at('wireBent', 0, 4), at('sheet', 6, 0), at('sheetUp', 15, 2), at('sheetFlat', 10, 15, 'flip')),
@@ -77,7 +80,9 @@ export const ENCORE: Special = {
     drops(200, { up: 5, high: 0.45, wide: 1.1, eyes: 'closed', mouth: 'frown' }, at('below5', 0, 15), at('scrap', 9, 1)),
     drops(120, { up: 5, high: 0.45, wide: 1.1, eyes: 'open', look: -1, mouth: 'flat' }, at('below5', 0, 15), at('scrap', 9, 1)),
     drops(200, { up: 5, high: 0.5, eyes: 'smiling', mouth: 'grin' }, at('below5', 0, 15), at('scrap', 9, 0)),
-    { ...acts(80, { high: 0.8, wide: 1.1, eyes: 'closed', mouth: 'grin' }), over: [at('below3', 0, 19)] },
+    // It is pulled out from under it.
+    acts(80, { high: 0.8, wide: 1.1, eyes: 'closed', mouth: 'grin' }, [at('below3', 8, 19)]),
+    acts(80, { high: 0.9, eyes: 'open', look: 1, mouth: 'grin' }, [at('below3', 18, 19)]),
     { eyes: 'smiling', ms: 160 },
     { ms: 120 },
   ],

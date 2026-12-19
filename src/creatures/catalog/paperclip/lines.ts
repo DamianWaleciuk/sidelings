@@ -54,7 +54,7 @@ export const LINES: Lines = {
       'A trip round the world! I brought you back a page of it.',
     ],
     encore: [
-      'I hold eight sheets with ease. It was the small ninth one.',
+      'Any pile, with ease! It was that small one on top.',
       'Too thick to clip, so I sat on it. That is help as well.',
     ],
   },
@@ -110,7 +110,7 @@ export const LINES: Lines = {
       'Podróż dookoła świata! Przywiozłem ci z niej kartkę.',
     ],
     encore: [
-      'Osiem kartek trzymam bez trudu. To ta mała, dziewiąta.',
+      'Utrzymam każdy stos! Zawiniła ta mała, na wierzchu.',
       'Nie dało się spiąć, więc na tym siadłem. Też pomoc.',
     ],
   },
@@ -166,7 +166,7 @@ export const LINES: Lines = {
       'Einmal um die Welt! Ich hab dir ein Blatt mitgebracht.',
     ],
     encore: [
-      'Acht Blatt halte ich locker. Es war das kleine neunte.',
+      'Ich halte jeden Stapel! Schuld war das Blättchen obendrauf.',
       'Zu dick zum Klammern, also saß ich drauf. Hilft genauso.',
     ],
   },
@@ -222,7 +222,7 @@ export const LINES: Lines = {
       '¡La vuelta al mundo! Te he traído una hoja de recuerdo.',
     ],
     encore: [
-      'Ocho hojas, sin problema. Fue la novena, la pequeñita.',
+      '¡Sujeto lo que sea! La culpa fue de la hojita de arriba.',
       'No cabía tanto, así que me senté encima. También ayuda.',
     ],
   },
@@ -278,8 +278,8 @@ export const LINES: Lines = {
       "Le tour du monde ! Je t'en ai rapporté une feuille.",
     ],
     encore: [
-      "Huit feuilles, ça va. C'est la neuvième qui m'a détendu.",
-      "Trop épais à pincer, alors j'ai fait presse-papiers.",
+      "Une pile, ça va. La petite feuille du dessus m'a détendu.",
+      "Trop épais pour moi, alors j'ai fait presse-papiers.",
     ],
   },
   ja: {
@@ -334,7 +334,7 @@ export const LINES: Lines = {
       '世界一周でしたね。お土産に、紙を一枚どうぞ。',
     ],
     encore: [
-      '八枚までは余裕です。小さな九枚目に、油断しました。',
+      'どんな束でも平気です。上の小さな紙に、油断しました。',
       '挟めない厚さなので、上に座りました。これも手伝いです。',
     ],
   },
@@ -390,7 +390,7 @@ export const LINES: Lines = {
       'Volta ao mundo! Trouxe uma folha de lembrança pra você.',
     ],
     encore: [
-      'Oito folhas eu seguro fácil. A nona é que foi a gota.',
+      "Seguro qualquer pilha! A folhinha de cima foi a gota d'água.",
       'Não deu pra prender, então sentei em cima. Ajuda também.',
     ],
   },

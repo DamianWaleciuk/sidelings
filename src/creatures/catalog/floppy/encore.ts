@@ -68,7 +68,7 @@ export const ENCORE: Special = {
     inside(80, turned(HUB, 18)),
     inside(80, turned(HUB_TURNED, 16)),
     inside(80, { wide: 14, eyes: 'crossed', mouth: 'frown' }),
-    inside(120, { wide: 18, eyes: 'wide', look: 1, mouth: 'flat' }, 0, at('needle', 16, 4)),
+    inside(120, { wide: 18, shutter: { high: 4 }, eyes: 'wide', look: 1, mouth: 'flat' }, 0, at('needle', 16, 4)),
     inside(80, { wide: 18, shutter: { x: -2 }, eyes: 'closed', mouth: 'frown' }, 0, at('needle', 12, 6), at('spark', 8, 8)),
     inside(80, { wide: 18, shutter: { x: 2 }, eyes: 'crossed', mouth: 'grin' }, 0, at('needle', 6, 6), at('spark', 4, 8)),
     wide(100, at('ill', 7, 4), at('smoke', 8, 0)),
