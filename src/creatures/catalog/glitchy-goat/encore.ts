@@ -20,7 +20,7 @@ type Look = keyof typeof LOOKS
 const eyes = (look: Look): Grid => lay(BLANK(), LOOKS[look], 8, look === 'large' ? 8 : 9)
 
 /** A hole with the marks of teeth. */
-const HOLE: Grid = ['..CCCCCC..', '.CCCCCCCC.', 'CCCCCCCCCC', 'CCCCCCCCCC', 'CCCCCCCCCC', 'CCCCCCCCCC', '.CCCCCCCC.', '..CCCCCC..'].map(row => row.replaceAll('C', CLEAR))
+const HOLE: Grid = ['..      ..', '.        .', '          ', '          ', '          ', '          ', '.        .', '..      ..']
 /** Where it bites, on the canvas, in this order: an ear, a horn, a leg and an eye, and then the other side. */
 const BITES: readonly (readonly (readonly [x: number, y: number])[])[] = [
   [[20, 5]], [[15, 0], [19, -2]], [[17, 12], [20, 13]], [[14, 6], [18, 8]],
@@ -29,7 +29,8 @@ const BITES: readonly (readonly (readonly [x: number, y: number])[])[] = [
 /** What is left of its picture after so many bites; the mouth is out for lunch. */
 const left = (bites: number, look: Look = 'open', by: readonly number[] = [0, 0, 0, 0, 0]): Grid => {
   const whole = over(LEGS, HEAD(), eyes(look))
-  const faceless = lay(whole, Array<string>(8).fill(CLEAR.repeat(10)), 9, 12)
+  // The beard stays at home until the last bites.
+  const faceless = lay(whole, Array<string>(bites < BITES.length - 1 ? 4 : 8).fill(CLEAR.repeat(10)), 9, 12)
   return tear(BITES.slice(0, bites).flat().reduce((grid, [x, y]) => lay(grid, HOLE, x, y), faceless), by)
 }
 /** The whole picture, the wrong way up. A hoof is off the ceiling, if told. */
@@ -41,13 +42,12 @@ const flipped = (look: Look, raised?: 'left' | 'right'): Grid => {
   return [...over(legs, HEAD(), eyes(look))].reverse()
 }
 
-const BEARD = ['    VVVV    ', '    VVVV    ', '     VV     ']
 const props = once(() => ({
-  shut: ['....NNNN....', '..OONNNNOO..', '.OO      OO.', '.OOOOOOOOOO.', '..O      O..', '...OOOOOO...', ...BEARD.map(row => row.replaceAll(' ', '.'))],
-  chews: ['....NNNN....', '..OONNNNOO..', 'OO        OO', 'O OOOOOOOO O', 'OO        OO', '..OOOOOOOO..', ...BEARD.map(row => row.replaceAll(' ', '.'))],
-  open: ['....NNNN....', '..OONNNNOO..', '.OO OO OO OO', 'OO  OO OO  O', 'O          O', 'O          O', 'OO OO OO  OO', '.OOOO OOOOO.', '..OOOOOOOO..', '....VVVV....', '....VVVV....', '.....VV.....'],
+  shut: ['....NNNN....', '..OONNNNOO..', '.OO      OO.', '.OO      OO.', '.OOOOOOOOOO.', '..OO    OO..', '...OOOOOO...'],
+  chews: ['....NNNN....', '..OONNNNOO..', 'OO        OO', 'O          O', 'O OOOOOOOO O', 'OO        OO', '..OOOOOOOO..'],
+  open: ['....NNNN....', '..OONNNNOO..', '.OOO    OOO.', 'OOOO    OOOO', 'O          O', 'O   LLLL   O', 'O   LLLL   O', 'OO  LLLL  OO', '.OOOOOOOOOO.'],
   /** Full to the brim. */
-  full: ['......NNNN......', '..OOOONNNNOOOO..', '.OO          OO.', 'OO            OO', 'O   OOOOOOOO   O', 'OO            OO', '.OO          OO.', '..OOOOOOOOOOOO..', '......VVVV......', '......VVVV......', '.......VV.......'],
+  full: ['......NNNN......', '..OOOONNNNOOOO..', '.OO          OO.', 'OO            OO', 'O   OOOOOOOO   O', 'OO            OO', '.OO          OO.', '..OOOOOOOOOOOO..'],
   crumbs: ['XX....CC', 'XX....CC', '...HH...', '...HH...', 'CC....XX', 'CC....XX'],
   crumbsOver: ['..CC....', '..CC..XX', 'HH....XX', 'HH......', '....CC..', '....CC..'],
   horn: ['..HHHH..', '.HHHHHH.', '.HH..HHH', '.H....HH'].reverse(),
@@ -58,14 +58,14 @@ const props = once(() => ({
 } satisfies Special['props']))
 
 type Mouth = 'shut' | 'chews' | 'open'
-/** What is left, and the mouth at a place of its own. At home it is at 6, 16. */
+/** What is left, and the mouth at a place of its own. At home it is at 6, 16, with the beard under it. */
 const eats = (bites: number, look: Look, mouth: Mouth, x: number, y: number, ms: number, more: readonly Placed[] = [], by?: readonly number[]): SceneStep =>
   shown(left(bites, look, by), ms, { over: [...more, [mouth, x, y]] })
 const alone = (ms: number, ...placed: Placed[]): SceneStep => ({ isGone: true, over: placed, ms })
 
 /** Its mouth goes for a walk and eats the goat, bite by bite, to the last eye. All of it comes up again, the wrong way up, so that it walks on the ceiling. */
 export const ENCORE: Special = {
-  palette: { A: '#ff8a3c' },
+  palette: { A: '#ff8a3c', L: '#d8485f' },
   props,
   steps: () => [
     { ms: 120 },
@@ -110,7 +110,10 @@ export const ENCORE: Special = {
     shown(flipped('shut'), 80, { lift: 4, over: [['cone', 6, 4]] }),
     shown(flipped('large'), 200, { lift: 4, over: [['cone', 6, 16]] }),
     shown(tear(flipped('shut'), [-4, 4, -2, 4, -4]), 80, { over: [['cone', 6, 16]] }),
-    { eyes: 'smiling', over: [['cone', 6, 0]], ms: 200 },
+    // It still fits in.
+    shown(left(0, 'right'), 120, { lift: 4, over: [['cone', 6, 16], ['open', 6, 12]] }),
+    shown(left(0, 'smiling'), 160, { over: [['full', 4, 16]] }),
+    shown(left(0, 'shut'), 80, { over: [['chews', 6, 16]] }),
     { ms: 160 },
   ],
 }

@@ -33,7 +33,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Same castle, same crooked tower. Shall I build it again?',
-      'The sea took my castle. At last, a colleague. From the top!',
+      'The sea wiped my castle. It understands me. From the top!',
     ],
   },
   pl: {
@@ -198,7 +198,7 @@ export const LINES: Lines = {
     ],
     risen: ['墓石に誤字がありました。山から切り出し直しです。', '成仏の手引きを読みました。第一章から書き直します。'],
     special: [
-      '四角、歯車、粒。なるほど。では、四角からやり直します。',
+      '四角、歯車、かけら。なるほど。では、四角からやり直します。',
       'ひと切り多かったです。次は車輪の再発明から始めます。',
     ],
     encore: [

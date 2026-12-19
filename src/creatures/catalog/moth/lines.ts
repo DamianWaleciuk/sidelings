@@ -164,7 +164,7 @@ export const LINES: Lines = {
     ],
     risen: ["« Ne va pas vers la lumière. » J'ai retenu le dernier mot.", "Je reviens finir ma phrase. C'était : « Oh »."],
     special: [
-      "L'ampoule, c'est fini. Elle s'est éteinte, donc... oh !",
+      "Fini, l'ampoule. Elle s'est éteinte, alors... ça brille !",
       'Deux tours, une conclusion : la lumière est... où ça ?',
     ],
     encore: [

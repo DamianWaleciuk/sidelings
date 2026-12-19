@@ -54,7 +54,7 @@ const props = once(() => {
     toChest: from(13),
     toChin: from(11),
     /** Only its eyes look out. */
-    slit: COCOON().map((silk, at) => (at > 6 && at < 11 ? silk.slice(0, 4) + '............' + silk.slice(16) : silk)),
+    slit: COCOON().map((silk, at) => (at > 5 && at < 10 ? silk.slice(0, 4) + '............' + silk.slice(16) : silk)),
     cocoon: COCOON(),
     bump: ['...CC', '..CCC', '.CCCC', 'CCCCC', 'CCCCC', '.CCCC', '..CCC', '...CC'],
     shadow: shadowed(['', '', '', '', '', '.....X........X....', '......X......X.....', '.......X....X......', '..XXX...X..X...XXX.', '..XXXXX..XX..XXXXX.', '..XXXXXX.XX.XXXXXX.', '...XXXXXXXXXXXXXX..', '....XXXXXXXXXXXX...', '.......XXXXXX......', '.....XXXXXXXXXX....', '....XXXXX..XXXXX...', '....XXXX....XXXX...', '.....XX......XX....']),
@@ -65,7 +65,6 @@ const props = once(() => {
     scraps: ['CC....C.', '.CC...CC', '......C.', '..CC....', '...CC...', 'C.......', 'CC...CC.', '......CC'],
     flash: mirrored(['FF............FF', '.FFF..........FF', '...FFF........FF', '.....FF.........', '................', '................', '................', 'FFFF............', 'FFFF............', '................', '................', '................', '.....FF.........', '...FFF..........', '.FFF............', 'FF..............']),
     arrow: ['G...', 'GG..', 'GGG.', 'GGGG', 'GGGG', 'GGG.', 'GG..', 'G...'],
-    bow: ['CC    CC', 'CCC  CCC', 'CCCCCCCC', 'CC    CC'],
   } satisfies Special['props']
 })
 
@@ -119,9 +118,9 @@ export const ENCORE: Special = {
     hidden(80, BEFORE, ['photo', 16, 6]),
     hidden(400, BEFORE, ['arrow', 12, 8], AFTER),
     moth({ feelers: 'up', wings: 'none' }, 'right', 160, [['photo', -2, 14], ['photo', 16, 14]]),
-    moth({ feelers: 'spread', wings: 'up' }, 'smiling', 120, [['photo', -2, 18], ['photo', 16, 18], ['bow', 10, 4]]),
-    moth({ feelers: ['spread', 'half'], wings: 'half' }, 'smiling', 120, [['bow', 10, 4]]),
-    moth({ feelers: 'half' }, 'closed', 80, [['bow', 10, 4]]),
+    moth({ feelers: 'spread', wings: 'up' }, 'smiling', 120, [['photo', -2, 18], ['photo', 16, 18]]),
+    moth({ feelers: ['spread', 'half'], wings: 'half' }, 'smiling', 120),
+    moth({ feelers: 'half' }, 'closed', 80),
     { ms: 160 },
   ],
 }

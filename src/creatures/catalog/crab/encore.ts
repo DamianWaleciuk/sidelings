@@ -53,6 +53,8 @@ const props = () => ({
   wave: WAVE.map((row, at) => (at < 4 ? row : row.padEnd(34, 'A'))),
   /** The sea, down to the ground wherever its top is. */
   sea: ['..XXXX......XXXXX.......XXXX....', 'XXXXXXXX..XXXXXXXXX...XXXXXXXX..', 'AAAXXXXXXXXAAAXXXXXXXXXAAAXXXXXX', ...Array<string>(21).fill('A'.repeat(32))],
+  /** Dropped on the sand. */
+  flagLies: ['        FFFF', 'SSSSSSSSFFFF', 'SSSSSSSSFFFF', '        FFFF'],
   pole: Array<string>(8).fill('SS'),
   bubble: [' XX ', 'X  X', 'X  X', ' XX '],
   puddles: ['................................', '...AAAAAA...........AAAAAAAA....', '.AAAAAAAAAAA......AAAAAAAAAAAA..', '...AAAAAAAAA.........AAAAAA.....'],
@@ -87,8 +89,8 @@ export const ENCORE: Special = {
     crab({ claws: 'wide' }, 100, ['sea', -2, 8], ['flag', 20, 2], ['bubble', 10, 16]),
     crab({ claws: ['shut', 'wide'], look: 'shut' }, 100, ['sea', -2, 12], ['flag', 14, 4], ['bubble', 20, 16]),
     crab({ claws: ['wide', 'halfOpen'], look: 'crossed' }, 120, ['sea', -2, 16], ['flag', 2, 2]),
-    crab({ claws: ['halfShut', 'lowStump'], body: 'dips', mouth: 'oh', look: 'open' }, 160, ['puddles', -2, 20], ['flag', 2, 2]),
-    crab({ claws: ['halfShut', 'halfOpen'], mouth: 'frown', look: 'inward' }, 240, ['low', 2, 20], ['flag', 2, 2]),
+    crab({ claws: ['halfShut', 'lowStump'], body: 'dips', mouth: 'oh', look: 'open' }, 160, ['puddles', -2, 20], ['flagLies', 8, 20]),
+    crab({ claws: ['halfShut', 'halfOpen'], mouth: 'frown', look: 'inward' }, 240, ['low', 2, 20], ['flagLies', 8, 20]),
     // A clean beach!
     crab({ claws: ['shut', 'wide'], mouth: 'grin', look: 'smiling', body: 'steps' }, 160, ['low', 2, 20], ['flag', 2, 0]),
     crab({ claws: 'reachShut', look: 'shut' }, 80, ['heap', 2, 16]),

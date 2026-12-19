@@ -20,10 +20,10 @@ const FIRE: Grid = [
 ]
 
 const props = once(() => {
-  const { ground0, ground1, ground2, ground3, signal } = run()
+  const { ground0, ground1, ground2, ground3 } = run()
   return {
     ...POSES(),
-    ground0, ground1, ground2, ground3, signal,
+    ground0, ground1, ground2, ground3,
     glances: dino({ eye: 'right', tail: 'level' }),
     stares: dino({ head: 'half', eye: 'right', tail: 'up', body: 'tiptoe' }),
     flees: dino({ head: 'gapes', eye: 'right', body: 'apart', tail: 'high', arm: 'half' }),
@@ -32,11 +32,10 @@ const props = once(() => {
     cheers: dino({ head: 'gapes', eye: 'smiling', arm: 'out', body: 'tucked', tail: 'level' }),
     loses: dino({ head: 'gapes', eye: 'left', arm: 'out', tail: 'level' }),
     droops: dino({ head: 'sunk', eye: 'left', arm: 'hangs', tail: 'limp' }),
-    struck: dino({ head: 'sunk', eye: 'dazed', arm: 'hangs', tail: 'high', body: 'buckles', nod: 1 }),
     inspects: dino({ head: 'sunk', eye: 'left', arm: 'rests', tail: 'level' }),
     // Seen from further away.
-    far: ['..OOOOO.....', '.OOOOOOO....', 'OO  OOOO....', 'OO  OOOOS...', 'OOOOOOOOS...', '...OOOOOOS..', '.OOOOOOOOS.O', '...OOOOOOOOO', '...OOOOOOOO.', '...OOOOOOO..', '...OO..OO...', '..OOO.OOO...'],
-    farRuns: ['..OOOOO.....', '.OOOOOOO....', 'OO  OOOO....', 'OO  OOOOS...', 'OOOOOOOOS..O', '...OOOOOOS.O', '.OOOOOOOOSOO', '...OOOOOOOO.', '...OOOOOOO..', '..OOOOOOOO..', '.OO.....OO..', '.O.......OO.'],
+    far: ['..OOOOO.....', '.OOOOOOO....', 'OOOO  OO....', 'OOOO  OOS...', 'OOOOOOOOS...', '...OOOOOOS..', '.OOOOOOOOS.O', '...OOOOOOOOO', '...OOOOOOOO.', '...OOOOOOO..', '...OO..OO...', '..OOO.OOO...'],
+    farRuns: ['..OOOOO.....', '.OOOOOOO....', 'OOOO  OO....', 'OOOO  OOS...', 'OOOOOOOOS..O', '...OOOOOOS.O', '.OOOOOOOOSOO', '...OOOOOOOO.', '...OOOOOOO..', '..OOOOOOOO..', '.OO.....OO..', '.O.......OO.'],
     star: ['.YY.', 'YYYY', 'YYYY', '.YY.'],
     meteor: ['......FF..', '.FFFFFF.FF', 'YYYYFFFF..', 'YYYYFF..FF', 'YYYYFFFF..', 'YYYYFFFF.F', '.FFFFF.FF.', '......F...'],
     fire: FIRE,
@@ -58,7 +57,6 @@ const props = once(() => {
     ],
     wifiFar: ['...WWWWWW...', '.WWW....WWW.', 'WW..WWWW..WW', '...WW..WW...', '............', '.....WW.....', '.....WW.....', '............'],
     wifiFarther: ['.WWWW.', 'W....W', '..WW..', '..WW..'],
-    twoBars: run().signal.map(row => `${row.slice(0, 5)}......`),
     /** A real one. */
     pebble: ['......FF', '....FFFF', '...FFFF.', '..FFFF..', '.DD.....', 'DDDD....', 'DDDD....', '.DD.....'],
     stone: ['....', '.DD.', 'DDDD', 'DDDD'],
@@ -97,23 +95,23 @@ export const ENCORE: Special = {
     shown(7, 120, at('flatter', 0, 12), at('sparks'), at('wifi', 4, 0)),
     shown(7, 320, at('flat', 0, 12), at('wifi', 4, 0)),
     shown(7, 160, at('perks', 0, 8), at('wifi', 2, -4)),
-    shown(7, 160, at('reaches'), at('signal', 17, 0)),
-    shown(7, 120, at('cheers', 0, 0), at('signal', 17, 0)),
-    shown(7, 120, at('reaches'), at('signal', 17, 0)),
+    shown(7, 160, at('reaches'), at('wifiFar', 16, 0)),
+    shown(7, 120, at('cheers', 0, 0), at('wifiFar', 16, 0)),
+    shown(7, 120, at('reaches'), at('wifiFar', 16, 0)),
     // It does not stop.
     shown(7, 120, at('far', 14, 12), at('wifi', -2, 0)),
     shown(8, 100, at('farRuns', 12, 12), at('wifiFar', 2, 0)),
     shown(9, 100, at('far', 12, 12), at('wifiFarther', 2, 0)),
     shown(10, 100, at('farRuns', 10, 12), at('wifiFarther', -2, 0)),
     shown(11, 200, at('far', 10, 12)),
-    shown(11, 160, at('loses'), at('twoBars', 20, 0)),
+    shown(11, 160, at('loses')),
     shown(11, 160, at('sits')),
     shown(11, 240, at('droops')),
     // And then a real one.
-    shown(11, 80, at('droops'), at('pebble', 20, 0)),
-    shown(11, 80, at('sits'), at('pebble', 14, 0)),
-    shown(11, 160, at('struck'), at('stone', 12, 0), at('bang', 18, 0)),
-    shown(11, 80, at('struck', 2), at('stone', 2, 4)),
+    shown(11, 80, at('droops', 2), at('pebble', 0, -4)),
+    shown(11, 80, at('sits', 4), at('pebble', 0, 4)),
+    shown(11, 120, at('gasps', 4), at('stone', 0, 20), at('bang', 0, 12)),
+    shown(11, 160, at('perks', 2, 8), at('stone', 0, 20)),
     shown(11, 240, at('inspects', 2), at('stone', 0, 20)),
     { ms: 200 },
   ],

@@ -7,7 +7,7 @@ import type { Placed, Props, SceneStep, Special } from '../../model/scene'
 /** The colour each rib sounds in, and where it is: three on the left from the top down, then three on the right. */
 const PLACES = { F: [2, 12], U: [2, 16], D: [2, 20], N: [14, 12], C: [14, 16], K: [14, 20] } as const
 type Tone = keyof typeof PLACES
-const TONES = Object.keys(PLACES) as Tone[]
+const TONES: readonly Tone[] = ['F', 'U', 'D', 'N', 'C', 'K']
 
 const RIB: Grid = ['.TTTTTT.', 'TTTTTTTT', 'TTTTTTTT', '.TTTTTT.']
 /** The one that has come loose, on its feet. */
@@ -59,7 +59,7 @@ export const ENCORE: Special = {
     strikes(['F', 'K'], { look: 'smiling', skull: [0, 1] }, 120),
     near({ arms: 'up', look: 'closed' }, 160),
     // Who was that?
-    near({ arms: 'up', look: 'large' }, 200, [ringing('C')]),
+    near({ arms: 'half', look: 'large' }, 200, [ringing('C'), ['noteC', 20, 0]]),
     near({ arms: 'half', look: 'right', skull: [2, 0] }, 160),
     strikes(['F'], { look: 'left' }, 80),
     strikes(['U', 'N'], { look: 'smiling', jaw: 'ajar' }, 80),

@@ -134,7 +134,7 @@ export const LINES: Lines = {
       'Orejas cambiadas por pezuñas. Oigo menos, pateo mejor.',
     ],
     encore: [
-      'Me comí mi propia imagen. Volvió del revés. Se queda así.',
+      'Me comí mi propia imagen. Volvió cabeza abajo. Se queda.',
       'Nuevo: paseos por el techo. El cono apareció. Dentro de mí.',
     ],
   },

@@ -165,7 +165,7 @@ export const LINES: Lines = {
     risen: ["Déjà fini ? Le banc n'était même pas tiède.", "Qui va à la chasse perd sa place. Le lierre la garde."],
     special: [
       "Je tenais le 9 à l'envers. Deux ou trois dynasties, à peine.",
-      "L'araignée m'a fait une écharpe. Le mouton était sauvage.",
+      "L'araignée m'a fait une écharpe. En mouton encore sauvage.",
     ],
     encore: [
       "Une côte entre en retard. D'un été, pas plus. C'est du jazz.",

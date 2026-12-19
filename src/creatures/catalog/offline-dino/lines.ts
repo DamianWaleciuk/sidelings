@@ -165,7 +165,7 @@ export const LINES: Lines = {
     risen: ["« Connexion rétablie. » Ah. C'était juste moi.", "Là-haut, des satellites passent. Aucun n'a dit bonjour."],
     special: [
       "Le sol s'est mis à courir. Moi aussi. J'ai mené. Un peu.",
-      'Plein signal. Juste derrière moi. Je me tourne. Un cactus.',
+      'Plein réseau. Juste derrière moi. Je me retourne. Un cactus.',
     ],
     encore: [
       "Une météorite. Ah non. Le wifi. Il ne s'est pas arrêté.",
@@ -203,7 +203,7 @@ export const LINES: Lines = {
     ],
     encore: [
       '隕石だ。ちがった。Wi-Fiだった。止まらなかった。',
-      '電波が全部立った。届いたのは、石がひとつ。',
+      'アンテナが全部立った。届いたのは、石がひとつ。',
     ],
   },
   pt: {
@@ -233,7 +233,7 @@ export const LINES: Lines = {
     risen: ['"Conexão restabelecida." Que bom. Era só eu.', 'Lá em cima passam satélites. Nenhum deu oi.'],
     special: [
       'O chão saiu correndo. Eu também. Por um instante, ganhei.',
-      'Sinal cheio. Bem atrás de mim. Virei. Um cacto.',
+      'Sinal cheio. Bem atrás de mim. Me virei. Um cacto.',
     ],
     encore: [
       'Um meteoro. Ah, não. Era o wi-fi. Passou direto.',
