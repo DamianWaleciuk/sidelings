@@ -32,6 +32,8 @@ export type CardArt = {
   size: (columns: number, rows: number, facts: Details['facts'], factsColumns: number) => { columns: number; rows: number }
   /** The columns before the bar of a stat and after it. */
   besideBar: { left: number; right: number }
+  /** Whether the surface puts the border and the padding of a box around its width, and not inside it. */
+  isFrameAround?: boolean
   stars: RenderElement
   /** Whether the pet and the tastes beside it stand on one line, and not in the middle of each other. */
   isAtFoot?: boolean
@@ -42,6 +44,9 @@ export type CardArt = {
   /** The stats with their bars, across all of `columns`. */
   stats: (stats: Details['stats'], columns: number, spacing: Spacing) => RenderElement
 }
+
+/** The width to give the frame, for a card of this many columns in all. */
+export const frameWidthOf = (columns: number, { isFrameAround = false }: Pick<CardArt, 'isFrameAround'>): number => (isFrameAround ? Math.max(1, columns - CARD.edges) : columns)
 
 export type CardProps = {
   pet: Creature
@@ -84,7 +89,7 @@ export function drawCard({ Box, Text, Button }: Parts, card: CardProps): RenderE
   const pictureRows = Math.min(CARD.pictureRows.most, room)
   return (
     <Box {...cardStyles.pane} width={columns} minHeight={rows} rowGap={spacing.parts}>
-      <Box {...cardStyles.frame} width={width} borderColor={colour} rowGap={spacing.parts}>
+      <Box {...cardStyles.frame} width={frameWidthOf(width, art)} borderColor={colour} rowGap={spacing.parts}>
         <Box {...cardStyles.heading}>
           <Text {...LOOKS.title} color={colour}>{name.toUpperCase()}</Text>
           {art.stars}

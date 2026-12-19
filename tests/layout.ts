@@ -22,7 +22,7 @@ function spread(how: unknown, left: number, count: number): readonly [before: nu
   return [0, 0]
 }
 
-function lay(node: Node, room: number, isStretched: boolean): Laid {
+function lay(node: Node, room: number, isStretched: boolean, isFrameAround: boolean): Laid {
   const { type, key } = node
   const props = node.props ?? {}
   const text = type === 'Button' ? `[ ${String(props['label'])} ]` : textOf(node)
@@ -40,7 +40,7 @@ function lay(node: Node, room: number, isStretched: boolean): Laid {
   const border = props['borderStyle'] === undefined ? 0 : 1
   const [edgeX, edgeY] = [border + number(props['paddingX']), border + number(props['paddingY'])]
   const isRow = props['flexDirection'] !== 'column'
-  const given = typeof props['width'] === 'number' ? props['width'] : isStretched ? room : undefined
+  const given = typeof props['width'] === 'number' ? props['width'] + (isFrameAround ? 2 * edgeX : 0) : isStretched ? room : undefined
   const inner = (given ?? room) - 2 * edgeX
   const children = listOf(childrenOf(node)).filter((child): child is Node => typeof child === 'object')
   const gap = number(props[isRow ? 'columnGap' : 'rowGap'])
@@ -48,7 +48,7 @@ function lay(node: Node, room: number, isStretched: boolean): Laid {
   const isCrossStretched = !isRow && (props['alignItems'] ?? 'stretch') === 'stretch'
   // In a row, what has no width of its own takes what the others leave.
   const fixed = isRow ? children.reduce((sum, child) => sum + number(child.props?.['width']), gaps) : 0
-  const parts = children.map(child => lay(child, inner - (isRow && typeof child.props?.['width'] !== 'number' ? fixed : 0), isCrossStretched))
+  const parts = children.map(child => lay(child, inner - (isRow && typeof child.props?.['width'] !== 'number' ? fixed : 0), isCrossStretched, isFrameAround))
   const marginOf = (index: number) => (isRow ? 0 : number(children[index]?.props?.['marginTop']))
   const sum = (side: 'width' | 'height') => parts.reduce((all, part, index) => all + part[side] + (side === 'height' ? marginOf(index) : 0), gaps)
   const most = (side: 'width' | 'height') => Math.max(0, ...parts.map(part => part[side]))
@@ -69,5 +69,5 @@ function lay(node: Node, room: number, isStretched: boolean): Laid {
   return done(width, height, items)
 }
 
-/** Lays out what was drawn as the surfaces do, as far as the cards need it; for what only the place of things tells. */
-export const placeAll = (drawn: RenderElement, columns: number): Placed[] => lay(drawn as unknown as Node, columns, true).items
+/** Lays out what was drawn as the surfaces do, as far as the cards need it; for what only the place of things tells. With `isFrameAround`, as in VS Code, the border and the padding of a box come around its width. */
+export const placeAll = (drawn: RenderElement, columns: number, isFrameAround = false): Placed[] => lay(drawn as unknown as Node, columns, true, isFrameAround).items

@@ -56,6 +56,21 @@ for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
   })
 }
 
+test('in the panel the frame of a card is no wider than the panel, with what the editor adds to it', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { pets: { rabbit: 1 } })
+  for (const requestId of ['stats', 'profile']) {
+    for (const bodyColumns of [40, 70, 100]) {
+      const ui = await $.ui.mount({ ...PANE, requestId, surface: 'vscode', props: { ...PANE.props, bodyColumns } })
+      const frame = (await ui.findAll({ type: 'Box' })).find(({ props }) => props.borderStyle === 'round')?.props
+      // The editor puts the border and the padding around the width it is told.
+      const width = Number(frame?.width) + 2 * (1 + Number(frame?.paddingX))
+      expect([requestId, bodyColumns, width > 0, width <= bodyColumns]).toEqual([requestId, bodyColumns, true, true])
+      await ui.unmount()
+    }
+  }
+})
+
 test('a lower window takes the room from between the stats first, then from between the parts', () => {
   expect([PANE_ROWS.card, PANE_ROWS.card - 1, 31].map(spacingIn)).toEqual([
     { parts: 1, stats: 1 },

@@ -104,6 +104,7 @@ export function drawCardPictures({ Box, Svg }: Elements['vscode'], pet: Creature
     return { columns: width, rows: (heightOfFacts(facts, factsColumns) / LINE) * (width / wanted) }
   }
   return {
+    isFrameAround: true,
     stars: drawStarsPicture({ Svg })(pet),
     isAtFoot: true,
     factsWidth: facts => Math.ceil((NAME_WIDTH + Math.max(...facts.map(([, value]) => columnsOf(value))) * WORDS.letter) / COLUMN),

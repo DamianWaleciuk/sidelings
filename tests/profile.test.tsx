@@ -431,7 +431,7 @@ test('time and days are written as in the language', () => {
 /** Where all on the profile stands, in a window of this size. */
 async function placed($: Test[0], surface: 'terminal' | 'desktop' | 'vscode', bodyColumns: number, bodyRows = 40, placement: 'full' | 'inline' = 'full') {
   const ui = await $.ui.mount({ ...PANE, surface, props: { ...PANE.props, bodyColumns, placement, scroll: { offset: 0, bodyRows } } })
-  const all = placeAll(await ui.drawn(), bodyColumns)
+  const all = placeAll(await ui.drawn(), bodyColumns, surface === 'vscode')
   await ui.unmount()
   const find = (key: string) => all.find(one => one.key === key)
   const get = (key: string): Placed => {

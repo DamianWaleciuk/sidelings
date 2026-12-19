@@ -13,6 +13,7 @@ import type { Wording } from '../../words'
 import { CARD, PROFILE, cardStyles, profileStyles } from '../styles/panes'
 import type { Spacing } from '../styles/panes'
 import { LOOKS } from '../styles/theme'
+import { frameWidthOf } from './card'
 import type { CardArt, Details } from './card'
 
 export const PROFILE_PANE = 'profile'
@@ -36,7 +37,7 @@ export type ProfileProps = {
   colour: string
   /** Whether there is none yet, so that the numbers are alone. */
   hasNoPet?: boolean
-  art: Pick<CardArt, 'facts' | 'factsWidth' | 'stats' | 'besideBar' | 'portrait' | 'size'>
+  art: Pick<CardArt, 'facts' | 'factsWidth' | 'stats' | 'besideBar' | 'portrait' | 'size' | 'isFrameAround'>
   columns: number
   /** The window to fill, where there is one. */
   rows?: number
@@ -182,7 +183,7 @@ export function drawProfile({ Box, Text, Button }: Parts, { words, details, colo
   const expPlace = bar >= columnsOf(exp) ? { marginLeft: left, width: bar } : { width: inside }
   return (
     <Box {...cardStyles.pane} width={columns} minHeight={rows} rowGap={parts}>
-      <Box key="frame" {...cardStyles.frame} width={columns} borderColor={colour} rowGap={parts}>
+      <Box key="frame" {...cardStyles.frame} width={frameWidthOf(columns, art)} borderColor={colour} rowGap={parts}>
         <Box {...cardStyles.heading}>
           <Text {...LOOKS.title} color={colour}>{words.profileTitle}</Text>
         </Box>
