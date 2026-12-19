@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'shiba',
+    character: 'Overjoyed by the smallest thing, trusting and not very bright. Finds the person magnificent and follows about half of what goes on.',
+    hobby: 'chasing its own tail',
+    dishes: ['biscuit', 'sausage', 'steak', 'bone'],
+  },
+  pl: {
+    name: 'shiba',
+    character: 'Byle drobiazg wprawia go w zachwyt. Ufny, niezbyt bystry. Człowieka uważa za cud świata, a z reszty rozumie mniej więcej połowę.',
+    hobby: 'gonienie własnego ogona',
+    dishes: ['ciastko', 'kiełbasa', 'stek', 'kość'],
+  },
+  de: {
+    name: 'Shiba',
+    character: 'Gerät über jede Kleinigkeit in Verzückung, vertrauensselig und nicht der Hellste. Findet seinen Menschen großartig und versteht etwa die Hälfte.',
+    hobby: 'den eigenen Schwanz jagen',
+    dishes: ['Hundekeks', 'Wurst', 'Steak', 'Knochen'],
+  },
+  es: {
+    name: 'shiba',
+    character: 'Cualquier cosita le entusiasma. Confiado y no muy listo. Su humano le parece una maravilla, y del resto entiende más o menos la mitad.',
+    hobby: 'perseguirse la cola',
+    dishes: ['galleta', 'salchicha', 'bistec', 'hueso'],
+  },
+  fr: {
+    name: 'shiba',
+    character: "Un rien l'émerveille. Confiant, pas très futé. Il trouve son humain magnifique et comprend à peu près la moitié du reste.",
+    hobby: 'courir après sa queue',
+    dishes: ['biscuit', 'saucisse', 'steak', 'os'],
+  },
+  ja: {
+    name: '柴犬',
+    character: 'どんな小さなことにも大喜び。人をすぐ信じ、あまり賢くはない。人間をすばらしいと思い、ほかの話は半分ほどしか分かっていない。',
+    hobby: '自分のしっぽを追いかけること',
+    dishes: ['ビスケット', 'ソーセージ', 'ステーキ', '骨'],
+  },
+  pt: {
+    name: 'shiba',
+    character: 'Qualquer coisinha o deixa encantado. Confiante e não muito esperto. Acha seu humano uma maravilha e do resto entende mais ou menos a metade.',
+    hobby: 'correr atrás do próprio rabo',
+    dishes: ['biscoito', 'linguiça', 'bife', 'osso'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -238,5 +285,88 @@ export const LINES: Lines = {
       'Osso pequeno. Osso grande. Osso com cara! Agora é chapéu.',
       'Muito galinha. Tão grande. Tanto velha. Fiquei com um dedo.',
     ],
+  },
+}
+
+/** Sees every small thing for the first time and is beside itself. Tells it in scraps, and understands it last. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'Is you! Much spin. Now dizzy. Two of you! Even better.',
+    'Such morning. Very leash? No leash. Still such morning.',
+    'So shoe. You wear outside! Much news on this shoe.',
+    'Much bark at key. Key turn. Was you. Sorry, key.',
+  ],
+  done: [
+    'So stopped. You look. I look. What we look at?',
+    'Very end. I roll in it. Now is my end also.',
+    'Such pause. Somebody say walk? Nobody. I heard nobody.',
+    'Much typing, all gone home. One comma stay. Good comma.',
+  ],
+  error: [
+    'Such boom. Tail go under. Tail say sorry. Was not tail.',
+    'Much problem. I dig. Now is problem with hole.',
+    'Very no. So many no. I know no. No is about sofa.',
+    'Red line! I chase. Red line not run. So bad at this.',
+  ],
+  pet: [
+    'Much pat. Very head. Head is bigger now, I think.',
+    'Such scratch. Fur come off. I have more. Take.',
+    'You stop? Hand broken? I push with nose. Fixed.',
+    'So gentle. Eye close. One more. Then hundred.',
+  ],
+  hungry: [
+    'Biscuit fell. Under stove. We wave. /sidelings feed.',
+    'So polite. Drool is outside only. /sidelings feed.',
+    'Steak on TV. I lick TV. Much glass. /sidelings feed.',
+  ],
+  sleep: [
+    'Zzz... much ball... so throw... where throw...',
+    'Paws run. Dog stay. Very cheap travel.',
+    'Sofa not allowed. So I sleep very secret.',
+    'Such blanket. Nose out. Nose has night shift.',
+  ],
+  kind: [
+    'So human. Two leg only! Still not fall. Much respect.',
+    'Bad day? Put face here. Is fur. Is free.',
+    'You thirsty? I share water. Is white bowl. Very flush.',
+    'Such brain. I hear it work. Like far tractor. Big field.',
+    'Much search for best human. Took one sniff.',
+  ],
+  poke: [
+    'You not move. I poke with nose. Warm. Good sign.',
+    'You stare at wall. I also. Very wall. Did wall win?',
+    'Much sun on floor. You busy. I lie in it for you.',
+    'Here ball. Here ball. Here ball. Is same ball.',
+    'So nothing. Very good at it. I wag, you keep going.',
+    'You say something? Chair said. Very chatty chair.',
+  ],
+  roast: [
+    'Such hair. Slept in hedge? I know good hedge.',
+    'So desk. I lost toy there. Then lost desk.',
+    'You sing in shower. Very brave. Whole street howl.',
+    'You throw. Ball go near. Was practice throw, yes?',
+    'You run for bus. Much arm. Bus also impressed.',
+    'Your plant very brown. I water it daily. Own water.',
+    'You dance to ringtone. Much elbow. I hide lamp.',
+  ],
+  topics: {
+    tests: ['Test say sit. Code sit. Test say stay. Oh. Squirrel.', 'So many "expect". I also expect. Mostly walk.'],
+    bug: ['Very bug. Put nose on it. Now is nose bug.', 'Much bark up tree. Such tree. Wrong tree. Still nice.'],
+    login: ['Such password. Dogs use bottom. Never forgot one.', '"Who are you?" So rude, screen. Is YOU! I tell it.'],
+    database: ['So many row. I sit at end of row. Now row has dog.', 'Select all? Very yes. Always select all.'],
+    design: ['One pixel left. Head tilt. Other tilt. Oh! Pretty.', 'Make logo bigger. Make dog bigger. Forget logo.'],
+    refactor: ['Much dig up. Same bury again. Now I understand code.', 'You move sofa. Very new room! Is old room. Very sofa.'],
+    release: ['Gate open! Is out! Run, little version! Who has leash?', 'So release. You let go of ball. Is best part of ball.'],
+    docs: ['Such manual. I ate chapter two. Was very dry.', 'Read to me. Not need plot. Just voice. So voice.'],
+    rush: ['So fast! Where we go? Not know! Faster!', 'Much hurry. I run ahead. I run back. What was it?'],
+    thanks: ['You say thank! Much wag. Lamp fell. Thank again?', 'Very welcome! What did I do? I do it again!'],
+    commit: ['Such commit. Much green. Is little plus. I love plus.', 'So commit. Very forever. Like smell of wet me.'],
+    push: ['You push. I push too. With head. Such door. Oh. Pull.', 'Much remote. I chewed remote. Which one you mean?'],
+    install: ['So many box! I bark at each. Was long day for me.', 'Package come. From who? Very stranger! I lick him.'],
+    testsFailed: ['Test fell down. I lick it. Get up, test.', 'So red. Not bad test. Never bad test. Only tired.'],
+    errorStreak: ['{count} error! Such pack. Who feed them all?', 'Error again. Is {count}. Even my bark is tired.'],
+    sameFile: ['{file}! Round and round. I know game.', '{file}, {count} time. You bury something there?'],
+    longTurn: ['{minutes} minute! Is year for dog. Happy birthday me.', 'Waited {minutes} minute. Very good wait. Who saw?'],
+    lateNight: ['So dark. I told moon off. Moon stay. Go to bed.', 'Very late. Even sofa sleep. You next. Come.'],
   },
 }

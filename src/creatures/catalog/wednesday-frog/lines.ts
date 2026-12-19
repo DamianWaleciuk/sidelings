@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'Wednesday frog',
+    character: 'Loud and solemn. Announces everything to a crowd that is not there, and is the only one impressed.',
+    hobby: 'counting the days to Wednesday',
+    dishes: ['fly', 'beetle', 'worm', 'lily'],
+  },
+  pl: {
+    name: 'środowa żaba',
+    character: 'Głośna i uroczysta. Ogłasza wszystko tłumom, których nie ma, a całe życie ocenia według kalendarza.',
+    hobby: 'odliczanie dni do środy',
+    dishes: ['mucha', 'żuk', 'dżdżownica', 'lilia wodna'],
+  },
+  de: {
+    name: 'Mittwochsfrosch',
+    character: 'Laut und feierlich. Verkündet alles einer Menge, die gar nicht da ist, und beurteilt das ganze Leben nach dem Kalender.',
+    hobby: 'die Tage bis Mittwoch zählen',
+    dishes: ['Fliege', 'Käfer', 'Wurm', 'Seerose'],
+  },
+  es: {
+    name: 'rana miercolera',
+    character: 'Ruidosa y solemne. Lo pregona todo ante un gentío que no existe y juzga la vida entera por el calendario.',
+    hobby: 'contar los días que faltan para el miércoles',
+    dishes: ['mosca', 'escarabajo', 'lombriz', 'nenúfar'],
+  },
+  fr: {
+    name: 'mercrenouille',
+    character: "Sonore et solennelle. Elle annonce tout à une foule qui n'existe pas et juge la vie entière d'après le calendrier.",
+    hobby: "compter les jours jusqu'à mercredi",
+    dishes: ['mouche', 'scarabée', 'ver de terre', 'nénuphar'],
+  },
+  ja: {
+    name: '水曜ガエル',
+    character: '声が大きく、やたらとおごそか。いもしない群衆に何でも布告し、世の中のすべてを暦で判断する。',
+    hobby: '水曜日までの日数を数えること',
+    dishes: ['ハエ', 'コガネムシ', 'ミミズ', 'スイレン'],
+  },
+  pt: {
+    name: 'sapo de quarta',
+    character: 'Barulhento e solene. Anuncia tudo para uma multidão que não existe e julga a vida inteira pelo calendário.',
+    hobby: 'contar os dias até quarta-feira',
+    dishes: ['mosca', 'besouro', 'minhoca', 'vitória-régia'],
+  },
+}
 
 // The mod does not know what day it is, so no line may say or hint at it.
 export const LINES: Lines = {
@@ -239,5 +286,88 @@ export const LINES: Lines = {
       'Segurem o vento! Ele fugiu com uma quarta-feira roubada!',
       'O prefeito desenhou outra quarta! Saiu a cara do prefeito.',
     ],
+  },
+}
+
+/** A town crier with one listener. Life is Wednesday and the queue for it; it never knows, or says, which of the two this is. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'Trumpets! We have no trumpets. Ribbit!',
+    'The session is open! All rise. You may stay seated.',
+    'Make way for the human! ...There. Plenty of way.',
+    'First item on the agenda: who brought snacks?',
+  ],
+  done: [
+    'The bell has rung! I am the bell.',
+    'End of notice. Complaints go in the reeds.',
+    'It stopped! The crowd goes mild.',
+    'Let the records show that something happened.',
+  ],
+  error: [
+    'Everyone out of the water! Only me? Out I get.',
+    'Breaking news! That was the news: it is breaking.',
+    'A red notice! I only ordered green ones.',
+    'I would call for calm, but I only do loud.',
+  ],
+  pet: [
+    'Let it be known: that is the good spot!',
+    'One pat, entered in the minutes! I second it. Again.',
+    'Warts are a rumour! That was a button.',
+    'An official hand! Slightly dry. Approved.',
+  ],
+  hungry: [
+    'Public appeal, page one of one: /sidelings feed!',
+    'The crier has no dinner to cry about. /sidelings feed!',
+    'A motion to eat! Seconded by my belly. /sidelings feed!',
+  ],
+  sleep: [
+    'Zzz... item four... zzz... carried.',
+    'This frog is adjourned.',
+    'Lights out, by order! Moon, that means you.',
+    'I only snore in capital letters.',
+  ],
+  kind: [
+    'A medal for patience! It is a lily. Wear it wet.',
+    'Announcement: the pond is proud of you. All one of us.',
+    'You are the Wednesday of people. I said it aloud.',
+    'Drink some water! Or sit in it. Both are lawful.',
+    'Hereby yours: the best seat by the water. It is a leaf.',
+  ],
+  poke: [
+    'Missing: one human. Last seen right there.',
+    'Is this a minute of silence? Whose?',
+    'Motion to move something! Any finger will do.',
+    'The crowd grows restless! I shuffled a foot.',
+    'By order, one key a day! Any. I recommend R for ribbit.',
+    'Attention! ...No, just checking if I had yours.',
+  ],
+  roast: [
+    'You have the desk of a person who likes Thursdays.',
+    'By decree, that mug is now a pond. I have moved in.',
+    'You named it "final". The town laughed for a week.',
+    'You type like rain: a lot of it, all over the place.',
+    'Your plan was read out in the square. Both words.',
+    'Your tabs have asked for a mayor of their own.',
+    'Hair by the wind, says the notice. Wind denies it.',
+  ],
+  topics: {
+    tests: ['All tests to the square! Form a line. Not that line.', 'Let the tests speak! One at a time, and louder.'],
+    bug: ['A bug! Hand it over. That is lunch, not a problem.', 'Nobody move! I can get it from here with my tongue.'],
+    login: ['Halt! Who goes there? Say it in eight characters.', 'The password was read out to the whole pond. Sorry.'],
+    database: ['Seven columns, one per day. I would keep the middle.', 'Every row, stand in line! You, null, at the back.'],
+    design: ['Make it green! The motion passed, one to nil.', 'A bigger button! Somebody may want to sit on it.'],
+    refactor: ['All lilies move one to the left! Same pond.', 'The old name is abolished! It still gets mail.'],
+    release: ['A release! At last, something to shout about!', 'Ring everything! It is going out among the people!'],
+    docs: ['Why write it down? I can shout it at each of them.', 'Section one: ribbit. The rest is commentary.'],
+    rush: ['Hurry is for tadpoles! I kept the legs and sat down.', 'A week takes seven days. I have tried shouting at it.'],
+    thanks: ['Thanks received! Read aloud! Framed in reeds!', 'A salute of croaks for you! Sorry about your ears.'],
+    commit: ['Carved in stone! Well. In mud. It dries.', 'So noted! The message says "stuff". Historians, good luck.'],
+    push: ['Off it hops! Remote shore, stand by!', 'A delivery for the far bank! Mind the splash!'],
+    install: ['A parade of packages! Stand back, here comes the tail.', 'Packages at the gate! None of them is flies. I asked.'],
+    testsFailed: ['The tests have voted. It was not close.', 'Red flags on the shore! No swimming in that branch.'],
+    errorStreak: ['Error number {count}! We are running out of bells.', '{count} in a row! I shall read them out by surname.'],
+    sameFile: ['All hail {file}! It lives here now.', '{file}, visit {count}! Mind the worn carpet.'],
+    longTurn: ['{minutes} minutes! I have waited longer, for better days.', 'After {minutes} minutes, the crowd has gone home. Not me.'],
+    lateNight: ['This day is used up! Please take a fresh one.', 'Only frogs shout at this hour. Go to bed!'],
   },
 }

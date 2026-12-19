@@ -1,10 +1,8 @@
 import { once } from '../../model/late'
 import { createCreature } from '../../model/recipe'
-import { ABOUT } from './about'
 import { ENCORE } from './encore'
-import { LINES } from './lines'
+import { ABOUT, LINES, PERSONALITY } from './lines'
 import { MENU } from './menu'
-import { PERSONALITY } from './personality'
 import { REACTIONS } from './reactions'
 import { pose, rowsOf, SITTING, SPECIAL } from './special'
 

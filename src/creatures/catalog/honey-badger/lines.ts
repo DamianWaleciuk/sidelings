@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'honey badger',
+    character: 'Blunt, stubborn and bored by danger. Nothing scares or impresses it, least of all itself, and it wastes no words and never turns back halfway.',
+    hobby: 'picking fights with bigger animals',
+    dishes: ['honey', 'scorpion', 'snake', 'beehive'],
+  },
+  pl: {
+    name: 'ratel',
+    character: 'Szorstki, uparty i znudzony niebezpieczeństwem. Nic go nie rusza ani nie zachwyca, a już najmniej on sam. Słów nie marnuje.',
+    hobby: 'zaczepianie większych od siebie',
+    dishes: ['miód', 'skorpion', 'wąż', 'ul'],
+  },
+  de: {
+    name: 'Honigdachs',
+    character: 'Schroff, stur und von Gefahr gelangweilt. Nichts macht ihm Angst, nichts beeindruckt ihn, er selbst am wenigsten. Redet nur das Nötigste.',
+    hobby: 'sich mit Größeren anlegen',
+    dishes: ['Honig', 'Skorpion', 'Schlange', 'Bienenstock'],
+  },
+  es: {
+    name: 'tejón melero',
+    character: 'Seco, terco y aburrido del peligro. Nada lo asusta ni lo impresiona, y él mismo menos que nadie. No malgasta palabras.',
+    hobby: 'buscar pelea con animales más grandes',
+    dishes: ['miel', 'escorpión', 'serpiente', 'colmena'],
+  },
+  fr: {
+    name: 'ratel',
+    character: "Bourru, têtu et blasé par le danger. Rien ne l'effraie, rien ne l'impressionne, et surtout pas lui-même. Économe de ses mots.",
+    hobby: 'chercher querelle à plus gros que lui',
+    dishes: ['miel', 'scorpion', 'serpent', 'ruche'],
+  },
+  ja: {
+    name: 'ラーテル',
+    character: 'ぶっきらぼうで頑固。危険には飽きている。何も怖がらず、何にも感心しない。自分にもだ。言葉は最小限。',
+    hobby: '自分より大きい動物にけんかを売ること',
+    dishes: ['ハチミツ', 'サソリ', 'ヘビ', 'ハチの巣'],
+  },
+  pt: {
+    name: 'texugo-do-mel',
+    character: 'Seco, teimoso e entediado com o perigo. Nada o assusta nem o impressiona, muito menos ele mesmo. Não gasta palavra à toa.',
+    hobby: 'arrumar briga com bicho maior',
+    dishes: ['mel', 'escorpião', 'cobra', 'colmeia'],
+  },
+}
 
 /** No exclamation and no question mark in any language: it is never excited and never curious. */
 export const LINES: Lines = {
@@ -239,5 +286,88 @@ export const LINES: Lines = {
       'Vesti uma colmeia. Zumbia. Respondi zumbindo.',
       'Deixei a barba crescer. Comi. A inquilina voou.',
     ],
+  },
+}
+
+/** Always in the middle of something that would kill anybody else, and bored by it. Counts its words, and never raises its voice. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'Your window is on the lawn. I was late.',
+    'That smell is smoke. Good morning.',
+    'Something growled. I growled. It was an echo.',
+    'Mind the bear trap. I wear it home.',
+  ],
+  done: [
+    'It lies still. Could be a trick.',
+    'Fine. I have a tree to fight.',
+    'Put it down. Step back. Further. Or stay.',
+    'Finished. There is still sand in my teeth.',
+  ],
+  error: [
+    'It fell off a cliff. I call that stairs.',
+    'Lightning hit me once. It limped off.',
+    'The log says panic. I said no.',
+    'On fire again. My feet were cold.',
+  ],
+  pet: [
+    'Get a rake. There. Now I feel it.',
+    'You smell of fear. And soap.',
+    'Mostly mud, that part. It holds me together.',
+    'Felt nothing. Go on. Still nothing. Nice.',
+  ],
+  hungry: [
+    'Ate a boot. Somebody is hopping. /sidelings feed.',
+    'Dug for roots. Hit a pipe. Soup. /sidelings feed.',
+    'Cooked nothing. Burnt it. Ate it. /sidelings feed.',
+  ],
+  sleep: [
+    'Avalanche. Good. Blanket.',
+    'Hyenas laughing outside. Old joke.',
+    'Thunder all night. I snored over it.',
+    'Sleeping in a ditch. It has a view.',
+  ],
+  kind: [
+    'You fell. You got up. Correct.',
+    'Walk behind me. It gets quiet there.',
+    'Somebody was rude to you. The hole is ready.',
+    'You look tired. Lie down. I will growl.',
+    'I took your side. It was uphill.',
+  ],
+  poke: [
+    'Grass grew on you. I walked around.',
+    'A tortoise overtook you. It looked back.',
+    'Your move. The rock already went.',
+    'My tunnel runs under you now. Sit lightly.',
+    'One key since lunch. It was the space bar.',
+    'You froze. Good. The elephant is nearly past.',
+  ],
+  roast: [
+    'A notification made you jump. A small one.',
+    'Your code rolled over. I only looked at it.',
+    'You argue like a cushion. Cushions win more.',
+    'Shook your hand. Thought it was lettuce.',
+    'Your plan has a hole. I live in it.',
+    'You lost a staring contest. To a progress bar.',
+    'You type as if it might bite. It might.',
+  ],
+  topics: {
+    tests: ['I test bridges. I jump. There were three.', 'Poke it. Poke it again. Now run. Or not.'],
+    bug: ['A bug. Crunchy. Leave the legs.', 'Bugs under every log. Finally, a good job.'],
+    login: ['Locked. That is what a head is for.', 'Who goes there, it said. I went there.'],
+    database: ['Big pile. I would bury half.', 'It keeps everything. I keep nothing. Lighter.'],
+    design: ['Round corners. Good. I land on those.', 'It should be uglier. Nobody steals ugly.'],
+    refactor: ['Dig it up. Put it back. Exercise.', 'You moved the walls. I walk straight anyway.'],
+    release: ['Open the cage. Stand wherever you like.', 'Out it goes. It has teeth. Probably.'],
+    docs: ['Ate the map. Got here anyway.', 'Warning signs. I collect them.'],
+    rush: ['A stampede. Keep walking. They go around.', 'The deadline is close. It has short legs.'],
+    thanks: ['Stop that. I was digging there anyway.', 'Thanks is not food. I checked.'],
+    commit: ['Buried. Remember which tree.', 'You signed it. I just rub against things.'],
+    push: ['Pushed a hippo once. He went.', 'Over the edge. No splash yet.'],
+    install: ['A sack came. It hisses. Put it there.', 'Strangers in the burrow. One has my pillow.'],
+    testsFailed: ['All red. I have bled redder. Keep going.', 'They all fell down. Step over them.'],
+    errorStreak: ['{count} of them. One of me. Poor them.', 'Bite {count}. It only itches.'],
+    sameFile: ['{file} again. It flinches now.', '{file}, round {count}. Nobody rang the bell.'],
+    longTurn: ['{minutes} minutes in its jaws. I read a bit.', '{minutes} minutes. I crossed a desert. Sand.'],
+    lateNight: ['Dark out. Eyes in the bushes. Mine.', 'Past midnight. Even the bats went to bed.'],
   },
 }

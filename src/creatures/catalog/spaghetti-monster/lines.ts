@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'spaghetti beast',
+    character: 'Finds a plot in everything and is thrilled each time. Loud, proud of every discovery and completely harmless. Its theories lead back to itself.',
+    hobby: 'pinning photos to a wall with red string',
+    dishes: ['basil', 'tomato', 'parmesan', 'garlic-bread'],
+  },
+  pl: {
+    name: 'potwór spaghetti',
+    character: 'We wszystkim widzi spisek i za każdym razem jest zachwycony. Głośny, dumny z każdego odkrycia, zupełnie niegroźny. Tropy prowadzą do niego.',
+    hobby: 'przypinanie zdjęć do ściany i łączenie ich czerwoną nitką',
+    dishes: ['bazylia', 'pomidor', 'parmezan', 'chleb czosnkowy'],
+  },
+  de: {
+    name: 'Spaghettibiest',
+    character: 'Wittert überall ein Komplott und freut sich jedes Mal. Laut, stolz auf jede Entdeckung und völlig harmlos. Die Spuren führen zu ihm selbst.',
+    hobby: 'Fotos mit rotem Faden an die Wand pinnen',
+    dishes: ['Basilikum', 'Tomate', 'Parmesan', 'Knoblauchbrot'],
+  },
+  es: {
+    name: 'bestia espagueti',
+    character: 'Ve un complot en todo y se emociona cada vez. Ruidosa, orgullosa de cada hallazgo y del todo inofensiva. Las pistas siempre llevan a ella.',
+    hobby: 'clavar fotos en la pared y unirlas con hilo rojo',
+    dishes: ['albahaca', 'tomate', 'parmesano', 'pan de ajo'],
+  },
+  fr: {
+    name: 'bête spaghetti',
+    character: "Voit un complot partout et s'en réjouit à chaque fois. Bruyante, fière de chaque découverte, sans danger. Toutes les pistes mènent à elle.",
+    hobby: 'épingler des photos au mur et les relier de fil rouge',
+    dishes: ['basilic', 'tomate', 'parmesan', "pain à l'ail"],
+  },
+  ja: {
+    name: 'スパゲッティ怪獣',
+    character: '何を見ても陰謀だと思い、そのたびに大喜び。声が大きく、発見が自慢で、まったくの無害。手がかりはなぜか自分に行き着く。',
+    hobby: '写真を壁に貼って赤い糸でつなぐこと',
+    dishes: ['バジル', 'トマト', 'パルメザン', 'ガーリックトースト'],
+  },
+  pt: {
+    name: 'fera espaguete',
+    character: 'Vê trama em tudo e se empolga toda vez. Barulhenta, orgulhosa de cada descoberta e inofensiva. As pistas sempre levam até ela.',
+    hobby: 'prender fotos na parede e ligar tudo com linha vermelha',
+    dishes: ['manjericão', 'tomate', 'parmesão', 'pão de alho'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -238,5 +285,88 @@ export const LINES: Lines = {
       'Anos-luz por uma almôndega, e acharam sem sal! É um complô!',
       'Disco voador, almôndega voadora. É tudo da mesma cozinha!',
     ],
+  },
+}
+
+/** It is all connected, and what a joy that is. It only has to find out to whom. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'You sat down and the chair squeaked. It was tipping me off!',
+    'Two doormats in this street say WELCOME. Who is dictating?',
+    'There you are! Now the wall is full! No, one magnet short.',
+    'Good morning! Says who? Everybody! Word for word!',
+  ],
+  done: [
+    'It ended just as my tea went cold. They share a calendar!',
+    'The very last pin! ...Then what is this spare pin for?',
+    'Over so soon? Somebody had a train to catch. The train!',
+    'It ended with a full stop. Round! Like the moon! Like PEAS!',
+  ],
+  error: [
+    'Red text, red string. It WANTS to be pinned up! Hold this!',
+    'One error, one witness: you. Nobody leaves. Not even me!',
+    'Aha! I have no idea what it means, so it must be big!',
+    'It broke without a sound! So who paid for the silence? Mice!',
+  ],
+  pet: [
+    'A hand! Five fingers, five weekdays! Which one is Friday?',
+    'Oh, lovely. Who sent you? Thank them, all of them!',
+    'You found my favourite noodle in one go. Who has talked?',
+    'That tickles! And the curtain moves! Do it again, for proof!',
+  ],
+  hungry: [
+    'The bread is sliced. By whom, and WHY? /sidelings feed.',
+    'Two tomatoes, one stalk. They know! /sidelings feed.',
+    'My plate is a circle. It all adds up! /sidelings feed.',
+  ],
+  sleep: [
+    'Eight hours, eight planets. I must dream my way out! Zzz!',
+    'Good night. If I snore, write it down. It may be an address.',
+    "I dream of one big knot. It's beautiful. It ticks.",
+    'Lights out! The wall glows on. I used the good pins.',
+  ],
+  kind: [
+    "You're on my wall, right in the middle. It's the best spot!",
+    'Long day? I traced it. It was the day, not you!',
+    'You and I, same room, same lamp. Somebody likes us!',
+    'All my threads are in a knot, and you hold the nice end.',
+    'Drink something. The tap has been trying to tell you!',
+  ],
+  poke: [
+    'You went quiet and so did the fridge. What did you two see?',
+    'Every calendar ends in December. What are they hiding?',
+    'Ducks. Think about it. Then look at my diagram of ducks!',
+    'I counted the stairs. Up: 17. Down: 17. Too neat!',
+    'Shoelaces come undone in pairs! Who gives the signal?',
+    'Nothing happens here, very regularly. I made a chart!',
+  ],
+  roast: [
+    'Your hair and that hedge share a barber. I have photos!',
+    'You hum, and the pipes answer. I have it all on tape!',
+    'That jumper has a pattern. I followed it. It ends in soup!',
+    'Your desk is no mess. It is a wall like mine, lying down!',
+    'Three mugs in a triangle! Either a sign or no dishwasher.',
+    'Your plan has gaps. Mine too, but mine have string across!',
+    'You sit folded like a secret note. I read you in a minute!',
+  ],
+  topics: {
+    tests: ['They pass when you look. And when you look away? Aha!', 'Who tests the tests? I drew it. It is a circle with a hat!'],
+    bug: ['A fly on the wall! Whose wall? MINE! What has it heard?', 'A bug here, a dot on a ladybird. Somebody is counting!'],
+    login: ['It asks who you are. Who wants to know, and since when?', 'Eight characters, one capital. That describes my street!'],
+    database: ['Tables with keys! Mine only has crumbs. What do they lock?', 'A primary key! So where is the primary door? I have a map!'],
+    design: ['Both buttons are blue. So is the sky. Who supplies the blue?', 'Move it left and the eye goes right! Right to my pin!'],
+    refactor: ['You moved the evidence! I had string on that function!', 'Same code, new names. A disguise! I know that moustache!'],
+    release: ['It goes live and the neighbour opens a window. Signal!', 'Version two! So what happened to the first one? Nobody asks!'],
+    docs: ['Page 7 says see page 9. Page 9 says see page 7. Got them!', 'It is all written down, so nobody reads it. Clever. Clever!'],
+    rush: ['The clock is round and runs in circles. From whom?', 'You hurry, the kettle hurries. Who is holding the whistle?'],
+    thanks: ['You thanked it, and the light went green. It can be bribed!', "'Thanks' has six letters. So has 'secret'. Think about it!"],
+    commit: ["'Minor fix'! Who is Minor? What did he break?", 'Every commit points to the one before. A trail! With dates!'],
+    push: ['It goes up to a cloud, and then it rains. Every time!', 'You pushed. Far away a door closed. I heard it! I think!'],
+    install: ['Packages that nobody ordered! They all know each other!', 'One of them needs the other, and that one needs the first!'],
+    testsFailed: ['Nine red ones. Nine buttons on my coat. I own no coat!', 'It failed at noon. Where was the soup at noon? Exactly!'],
+    errorStreak: ['{count} in a row! That is no bad luck, it is a guest list!', '{count}! I have run out of wall. I am using the ceiling!'],
+    sameFile: ['{file}, {count} times! It all starts there!', '{file} again! It has a secret door!'],
+    longTurn: ['{minutes} minutes! My egg needs the same. They are in touch!', '{minutes} minutes. In that time I linked you to a lighthouse.'],
+    lateNight: ['One lit window in the street: ours. WE are the plot! Bed!', 'It is late and the owls say who. Yes! WHO? Go to bed!'],
   },
 }

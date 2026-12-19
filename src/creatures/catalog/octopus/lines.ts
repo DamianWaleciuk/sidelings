@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'octopus',
+    character: 'Brisk, beaming and in charge of everything at once. Takes trifles very seriously, never admits to chaos, and treats the person as its star colleague.',
+    hobby: 'scheduling meetings with itself',
+    dishes: ['clam', 'crab', 'lemonade', 'paella'],
+  },
+  pl: {
+    name: 'ośmiornica',
+    character: 'Energiczna, promienna i odpowiedzialna za wszystko naraz. Drobiazgi traktuje śmiertelnie poważnie, do bałaganu się nie przyznaje.',
+    hobby: 'umawianie spotkań z samą sobą',
+    dishes: ['małż', 'krab', 'lemoniada', 'paella'],
+  },
+  de: {
+    name: 'Krake',
+    character: 'Flott, strahlend und für alles gleichzeitig zuständig. Nimmt Kleinigkeiten sehr ernst und hat das Chaos angeblich immer im Griff.',
+    hobby: 'Termine mit sich selbst vereinbaren',
+    dishes: ['Venusmuschel', 'Krabbe', 'Limonade', 'Paella'],
+  },
+  es: {
+    name: 'pulpo',
+    character: 'Enérgico, radiante y al mando de todo a la vez. Se toma muy en serio las pequeñeces y jamás reconoce que aquello es un caos.',
+    hobby: 'convocar reuniones consigo mismo',
+    dishes: ['berberecho', 'cangrejo', 'limonada', 'paella'],
+  },
+  fr: {
+    name: 'poulpe',
+    character: "Vif, radieux et responsable de tout à la fois. Prend les broutilles très au sérieux et n'avoue jamais que c'est la pagaille.",
+    hobby: 'organiser des réunions avec lui-même',
+    dishes: ['palourde', 'crabe', 'limonade', 'paella'],
+  },
+  ja: {
+    name: 'タコ',
+    character: 'てきぱきと明るく、何もかも同時に仕切る。ささいなことほど大まじめ。散らかっていても、順調だと言い張る。',
+    hobby: '自分との打ち合わせを入れること',
+    dishes: ['アサリ', 'カニ', 'レモネード', 'パエリア'],
+  },
+  pt: {
+    name: 'polvo',
+    character: 'Ágil, radiante e no comando de tudo ao mesmo tempo. Leva as miudezas muito a sério e nunca admite que aquilo é uma bagunça.',
+    hobby: 'marcar reuniões consigo mesmo',
+    dishes: ['vôngole', 'caranguejo', 'limonada', 'paella'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -334,5 +381,88 @@ export const LINES: Lines = {
       'Oito ligações, uma conclusão: um nó. Quem assina é o três.',
       'A nona era pro braço dois. Estava enrolado. Com o seis.',
     ],
+  },
+}
+
+/** Runs an office of eight arms, each with a number and a will of its own. The jargon is flawless until an arm gets stuck in something. */
+export const PERSONALITY: Personality = {
+  hello: [
+    "Let's go round the table. Arm three already has. Twice.",
+    "I've blocked out your morning. With a cushion, mostly.",
+    "This is an all-hands. I haven't got any hands. We'll manage.",
+    'Did you get my invite? Arm five is still under the door.',
+  ],
+  done: [
+    "Let's close the loop. Wait, arm two is in it. Open the loop.",
+    "I'll follow up. Arm one is following now. Mind your ankle.",
+    'Next steps: four arms go left, four go right. ...Ow.',
+    "That goes in the post. Arm six is tasting the stamps.",
+  ],
+  error: [
+    'One item at a time: the top line. All arms off the rest.',
+    'Who touched it last? ...Eight arms up. I value the honesty.',
+    "We have a blocker. It's arm three. It's in the printer.",
+    "I've responded in ink. Give it a minute to clear.",
+  ],
+  pet: [
+    'Could we scale that up? Seven more arms are queuing.',
+    'What soft skills! Mine are soft as well. No bones in them.',
+    "Let's make this a recurring event. Daily, between the eyes.",
+    "Let go whenever you like. I can't. It's the suckers.",
+  ],
+  hungry: [
+    'Working lunch: arm two is on the stapler. /sidelings feed.',
+    'No bandwidth left. I ate the rubber band. /sidelings feed.',
+    'Dinner on the table? All eight arms say no. /sidelings feed.',
+  ],
+  sleep: [
+    'Zzz... next slide... no, arm four... the next one...',
+    'Eight arms, one blanket. Talks broke down at midnight.',
+    'Nine brains to shut down. The one in arm six is humming.',
+    "I've set my status to 'away' and my colour to 'pillow'.",
+  ],
+  kind: [
+    'My heart is in this project. The other two are yours.',
+    'I moved nine things so that you can have a nap at two.',
+    "You've got a lot on. Pass me four things. Not the cactus.",
+    "I spoke to the board about you. It's cork. It was moved.",
+    'Group hug! Just us two. Allow half an hour to get out.',
+  ],
+  poke: [
+    "You're on mute. So is your keyboard. Arm two is dusting it.",
+    "This silence could've been an email. Arm one is typing it.",
+    "Is this a brainstorm? I brought nine brains. It's drizzling.",
+    "Arm seven waved at you. Nothing. It's gone back in its jar.",
+    'I pencilled you in for a key. Arm three ate the pencil.',
+    'Your slot ends in a minute. A crab has the chair after you.',
+  ],
+  roast: [
+    "Your calendar is pure fiction. I cried at 'clear inbox'.",
+    "Two arms, and one of them's busy holding up your chin.",
+    "You said 'quick call'. My coral has grown a branch.",
+    'You shared your screen. Arm four covered both my eyes.',
+    'You nod so well in meetings. Nobody was talking.',
+    'Your slides had bullet points. Every one of them missed.',
+    'You reply to all the way I ink: in a panic, everywhere.',
+  ],
+  topics: {
+    tests: ['Arm one holds it, arm two hits it. Arm two loves this job.', 'A dry run? Not in my office. Arm five, fetch the bucket.'],
+    bug: ['I gave the bug to arm five. They share a flat now.', 'Bug triage: one urgent, one minor, one shrimp. I ate it.'],
+    login: ['Which arm has the fingerprint? All eight tried. Locked.', "The password is on a note under arm six. It's ticklish."],
+    database: ['So many records! Arm three has put one on and is dancing.', 'Backing up. Arm eight does the beeping. Mind the plant.'],
+    design: ["Let's make it pop. ...Arm two, that was my balloon.", 'Red or blue? Hold on, I can be both. Look at my left side.'],
+    refactor: ['A reorg! Arm four reports to arm five now. It sulks.', "Let's untangle this. Oh, that's me. Arm two, go under."],
+    release: ['Go-live! Eight arms want the button. I ordered eight.', 'We launch at noon. Arm seven has the bottle. And the cork.'],
+    docs: ['I typed the manual with all my arms. It has eight endings.', 'Step one: pick it up. Step two: peel it off.'],
+    rush: ['Urgent? Wonderful! Sleeves up! ...Has anyone got sleeves?', 'By five? Arms one to eight are on it. Literally. Get off it.'],
+    thanks: ['Thank the team, please. Arm one first. It keeps a list.', 'Kudos! Arm six framed it. Now arm six is in the frame.'],
+    commit: ['Signed, eight times. No two signatures match.', 'All arms in favour. Arm four had its tip crossed.'],
+    push: ["It's out of my arms now. All eight feel a bit empty.", 'Who pushed? Everybody? Then who is holding the door?'],
+    install: ['New joiners! Arm three does the tour. It starts in the sink.', 'They brought plus-ones. We are out of lanyards. Use kelp.'],
+    testsFailed: ['All these red flags! Arm two is doing semaphore with them.', "Let's stay calm. ...Who inked? Right. We'll feel our way."],
+    errorStreak: ['{count} of them. After eight I have to put one down.', 'Error {count}. It has its own weekly slot now. And a mug.'],
+    sameFile: ['{file}, {count} times. Give it a desk.', '{file} again? Arm five must be stuck.'],
+    longTurn: ["{minutes} minutes! I'm late for me. And I hate waiting.", '{minutes} minutes! Arms one to three have gone to sleep.'],
+    lateNight: ["It's late. Let's move tomorrow's pillow forward to now.", 'Overtime is for arm six. It holds the moon. You go to bed.'],
   },
 }

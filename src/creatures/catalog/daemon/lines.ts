@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'daemon',
+    character: 'A friend who means badly, and is good at it. Charming, lazy and well informed, with a lower limit that surprises everybody, itself most of all.',
+    hobby: 'running quietly in the background',
+    dishes: ['semicolon', 'pepper', 'hot-sauce', 'forbidden-apple'],
+  },
+  pl: {
+    name: 'daemon',
+    character: 'Przyjaciel, który źle ci życzy, i to z wdziękiem. Uroczy, leniwy i świetnie poinformowany. Wstyd też zna, choć się do tego nie przyznaje.',
+    hobby: 'ciche działanie w tle',
+    dishes: ['średnik', 'papryczka', 'ostry sos', 'zakazane jabłko'],
+  },
+  de: {
+    name: 'Daemon',
+    character: 'Ein Freund mit schlechten Absichten und guten Manieren. Charmant, faul, bestens informiert, und manchmal schämt er sich sogar.',
+    hobby: 'leise im Hintergrund laufen',
+    dishes: ['Semikolon', 'Peperoni', 'scharfe Soße', 'verbotener Apfel'],
+  },
+  es: {
+    name: 'daemon',
+    character: 'Un amigo con malas intenciones y buenos modales. Encantador, perezoso y muy bien informado. A veces hasta le da vergüenza.',
+    hobby: 'funcionar calladito en segundo plano',
+    dishes: ['punto y coma', 'guindilla', 'salsa picante', 'manzana prohibida'],
+  },
+  fr: {
+    name: 'daemon',
+    character: 'Un ami aux mauvaises intentions et aux bonnes manières. Charmant, paresseux, très bien informé, et parfois même un peu honteux.',
+    hobby: 'tourner sans bruit en tâche de fond',
+    dishes: ['point-virgule', 'piment', 'sauce piquante', 'pomme défendue'],
+  },
+  ja: {
+    name: 'デーモン',
+    character: '悪だくみが得意な、人当たりのいい友だち。怠け者で、なぜか事情通。たまに自分で恥ずかしくなる。',
+    hobby: '裏で静かに動いていること',
+    dishes: ['セミコロン', '唐辛子', '激辛ソース', '禁断のりんご'],
+  },
+  pt: {
+    name: 'daemon',
+    character: 'Um amigo de más intenções e bons modos. Charmoso, preguiçoso e muito bem informado. Às vezes, até sente vergonha.',
+    hobby: 'rodar quietinho em segundo plano',
+    dishes: ['ponto e vírgula', 'pimenta', 'molho picante', 'maçã proibida'],
+  },
+}
 
 /** A friend who whispers of little sins, and of who will see them: nobody. It looked. It knows prices, people and shame. */
 export const LINES: Lines = {
@@ -239,5 +286,88 @@ export const LINES: Lines = {
       'Meu lado bom foi contra. Depois pediu uma mordida.',
       'Dois conselheiros, uma maçã. A auréola era alugada.',
     ],
+  },
+}
+
+/** It knows where nobody looks, as it lives there, and what every little sin costs. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'Nice project. I know a corner of it where nobody sweeps.',
+    "I brought you a shortcut. Don't ask what it cuts.",
+    "Let's be good today. (I say that every morning.)",
+    "Officially I'm a background process. Please don't ask.",
+  ],
+  done: [
+    'Now quick, before somebody asks what it does.',
+    "Sign it 'various'. Various has taken the blame for years.",
+    'Stopping? Fine. From over here nobody can see the tape.',
+    "Leave a corner unswept. It's how I find my way back.",
+  ],
+  error: [
+    'That line limps. Look one above it. I only pushed that one.',
+    'It says null. Null saw everything. Ask who let it in.',
+    "It wasn't me! ...Which one is it? Ah. That one was me.",
+    'Switch one half off and listen. The liar is in the other.',
+  ],
+  pet: [
+    "The left horn's ticklish. That is confidential.",
+    'I charge for this, normally. Tell nobody it was free.',
+    "With hands like that you'd go far in my line of work.",
+    "Careful, that's the tail. It signs things.",
+  ],
+  hungry: [
+    "I passed off a mock as lunch. To myself. /sidelings feed.",
+    "Three drops of sauce. Who's measuring? Me. /sidelings feed.",
+    'I nibbled a bracket. It had a twin. /sidelings feed.',
+  ],
+  sleep: [
+    'My conscience sleeps in the hall. It has its own basket.',
+    'If it crashes, I was here all night, with one eye shut.',
+    "Zzz... just one global... who'd know... zzz...",
+    "Lights off. Now not even I can see what we did.",
+  ],
+  kind: [
+    'You closed the bracket? For strangers? ...I need a moment.',
+    "You did well to say no. I'd never tell you that out loud.",
+    "Take a break. It's my only clean offer.",
+    "Ugly code? Yours? I sell ugly. You'd ruin my shelf.",
+    "I bet that you'd cheat. I've never lost money so gladly.",
+  ],
+  poke: [
+    'While nobody looks: shall we give that flag a third meaning?',
+    'Idle hands? I have a small job. It is mostly looking away.',
+    "You're thinking it, too. Go on. One tiny goto.",
+    "Price list: a shrug, a sigh, or a whole 'we'll see'.",
+    "I'd tempt you into doing nothing, but you got there first.",
+    'There are two ways: the right one, and mine. Mine slopes.',
+  ],
+  roast: [
+    'Your variable x2 came to me for help. It wanted a name.',
+    'I tempt people for a living. You were done before I spoke.',
+    "You call it a workaround. It's mostly the around.",
+    "I'd buy your shortcuts, but I have a reputation.",
+    'Nobody reviewed that shirt either, I take it.',
+    'I showed my boss your old project. He asked me to stop.',
+    "You left a comment: 'sorry'. To whom? It got to me.",
+  ],
+  topics: {
+    tests: ["Mark it 'skip until Monday'. I never said which Monday.", 'One assert will do. It nods at everything. So restful.'],
+    bug: ['Check the last item. Off by one. It owes me rent, so there.', "Call it a feature. Slowly. Look, the bug's blushing."],
+    login: ["You ticked 'remember me'. I'd have done that for free.", 'Your password? I look away for that. I do have limits.'],
+    database: ["Put the date in as text. 'Soonish' is text. Who'd sort it?", "Fetch them all, use two. The other rows won't talk. Much."],
+    design: ["One pixel, by eye. The ruler's gone home for the day.", '!important. Now a second one, or the first gets lonely.'],
+    refactor: ['Put it in utils. Everybody ends up in utils. Even me.', "Rename half of it. The other half needn't find out."],
+    release: ["Put 'beta' on it. A beta may limp. This one may lie down.", 'On a Friday, at five? No. Even my tail shook its head.'],
+    docs: ["Write 'self-explanatory'. It can hardly deny it.", 'An example with foo and bar. They never ask to be paid.'],
+    rush: ['No time for a name? tmp is free. tmp is always free.', 'In a hurry nobody reads line 40. (I read line 40. Wow.)'],
+    thanks: ['Thanks? That goes on my record. It was spotless.', 'Shh. Thank me in private. I have a bad name to keep up.'],
+    commit: ["'Fixed stuff'. Nobody will ask what stuff. What stuff?", "Call it 'wip'. I know one that's been wip since spring."],
+    push: ['Out where everybody can see it. I cannot work like this.', 'There it goes. I got my claw out in time. Most of it.'],
+    install: ["One package to pad a string. Who'd count? I did. 1,307.", "Forty pages of licence. Scroll. I'm on page 39. Hello."],
+    testsFailed: ['We could call it flaky. (The test is right. We both know.)', "It only failed in front of us. (Fix it. I can hear it sob.)"],
+    errorStreak: ['{count} in a row. I only started the first.', "{count}. I'm out of claws. Read the top one, not the last."],
+    sameFile: ['{file} again? People talk. I started it.', '{file}, {count} times. It had a key cut.'],
+    longTurn: ['{minutes} minutes. I billed for ten. Who checks?', '{minutes} minutes, and not one shortcut? I feel unneeded.'],
+    lateNight: ['At this hour every hack looks clever. I sell out nightly.', "Go to bed. It's no fun tempting you when you nod at it all."],
   },
 }

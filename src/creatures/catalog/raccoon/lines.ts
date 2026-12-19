@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'raccoon',
+    character: 'Sly, with a soft heart. Finds a treasure in whatever others are done with, and takes it personally when something is thrown away.',
+    hobby: "sorting other people's garbage",
+    dishes: ['apple-core', 'fish-bone', 'pizza-crust', 'trash-bag'],
+  },
+  pl: {
+    name: 'szop',
+    character: 'Cwaniak o miękkim sercu. W każdym śmieciu widzi skarb, a gdy coś naprawdę ląduje w koszu, boli go to osobiście.',
+    hobby: 'przebieranie w cudzych śmieciach',
+    dishes: ['ogryzek', 'ość', 'brzeg pizzy', 'worek śmieci'],
+  },
+  de: {
+    name: 'Waschbär',
+    character: 'Ein Schlitzohr mit weichem Herzen. Sieht in jedem Stück Müll einen Schatz und nimmt es persönlich, wenn etwas wirklich wegkommt.',
+    hobby: 'den Müll anderer Leute sortieren',
+    dishes: ['Apfelrest', 'Gräte', 'Pizzarand', 'Müllsack'],
+  },
+  es: {
+    name: 'mapache',
+    character: 'Pícaro de corazón blando. Ve un tesoro en todo lo que otros desechan y se lo toma como algo personal cuando algo se tira de verdad.',
+    hobby: 'clasificar la basura de los demás',
+    dishes: ['corazón de manzana', 'raspa', 'borde de pizza', 'bolsa de basura'],
+  },
+  fr: {
+    name: 'raton laveur',
+    character: "Filou au cœur tendre. Il voit un trésor dans tout ce que les autres jettent, et le prend pour lui quand ça part vraiment à la benne.",
+    hobby: 'trier les ordures des autres',
+    dishes: ['trognon de pomme', 'arête', 'croûte de pizza', 'sac-poubelle'],
+  },
+  ja: {
+    name: 'アライグマ',
+    character: '抜け目ないが、情にもろい。人が手放したものは何でもお宝に見え、本当に捨てられると自分のことのように胸を痛める。',
+    hobby: 'よその家のゴミの仕分け',
+    dishes: ['りんごの芯', '魚の骨', 'ピザの耳', 'ゴミ袋'],
+  },
+  pt: {
+    name: 'guaxinim',
+    character: 'Malandro de coração mole. Vê um tesouro em tudo o que os outros descartam e leva para o lado pessoal quando algo vai mesmo para o lixo.',
+    hobby: 'separar o lixo dos outros',
+    dishes: ['miolo de maçã', 'espinha de peixe', 'borda de pizza', 'saco de lixo'],
+  },
+}
 
 // Its prices are in bottle caps, lids and the like: money is for people who buy things new.
 export const LINES: Lines = {
@@ -260,5 +307,88 @@ export const LINES: Lines = {
       'Coroa de lata, o antigo dono era um tomate. Cinco botões!',
       'Na coroa diz: consumir até março. Vai ser reinado curto.',
     ],
+  },
+}
+
+/** A dealer at a flea market whose whole stock is other people's rubbish. Puts a price on everything and cannot bear to see it go. */
+export const PERSONALITY: Personality = {
+  hello: [
+    "Morning! I've been through your bins. Lovely taste.",
+    "Ask me about the umbrella. It's nearly all there.",
+    "Everything must go! Not far, though. I'd miss it.",
+    'You look like somebody in need of half a ladder.',
+  ],
+  done: [
+    'Wrap it in newspaper. It hides the join.',
+    "I'd call it 'rustic' and ask for four buttons.",
+    "No papers, no questions. That's how I got my hat.",
+    "That's it? I'll put it beside the radio that hums.",
+  ],
+  error: [
+    "Not broken. It's a limited edition of one.",
+    'With smoke? Most of them come without. Seven buttons.',
+    "I'll swap you that error for a clock with one hand.",
+    'A dent on one side. Show them the other side.',
+  ],
+  pet: [
+    'Second-hand fur, first-class lining. Feel that.',
+    'You ruffle it, you bought it.',
+    "Round the mask, please. No, it doesn't come off.",
+    "That's worth a spoon. Here. It was yours anyway.",
+  ],
+  hungry: [
+    'Will swap a chess set, no kings, for soup. /sidelings feed.',
+    'All of it priceless, none of it edible. /sidelings feed.',
+    'Ate the price tags. Now I know nothing. /sidelings feed.',
+  ],
+  sleep: [
+    'Zzz... going once... going twice...',
+    'This mattress had nine owners. I can feel each one.',
+    'I dream of a skip nobody has been through yet.',
+    "Shh. I'm minding a toaster for a friend.",
+  ],
+  kind: [
+    "You I'd keep. And I sold my own doorbell.",
+    "Here, a button. It's off the good coat.",
+    "Bad day? Give it here. I'll see to the hinge.",
+    "You're the real thing. I bit the corner to check.",
+    'Take the warm end of the blanket. It was a flag once.',
+  ],
+  poke: [
+    "You've gathered dust. Leave it on, dust sells.",
+    'Still in the original packaging, I see.',
+    "Are you using those minutes? I'd take them off you.",
+    "I've sorted the spoons by sadness. Your move.",
+    "Is that idea going spare? It's been out in the rain.",
+    'I could shift that silence for a cork. Say something.',
+  ],
+  roast: [
+    "Don't tidy that desk! It's insured as a collection.",
+    "Your jumper's in my Saturday box. Same stain, too.",
+    'I knocked on your function. Hollow. Nice frame, though.',
+    "I'd put your code by the till. People like a laugh.",
+    'I valued your keyboard by the crumbs. Three dinners.',
+    "That haircut is handmade. By whom, we don't say.",
+    "Your chair squeaks in two keys. I'd sell it as a piano.",
+  ],
+  topics: {
+    tests: ["I'd test that kettle, but it hisses at strangers.", "Untested, it's a bargain. Tested, I'd have to know."],
+    bug: ["Is the moth included? Then I'll take the coat.", 'That bug has all six legs! Quick, get it a frame.'],
+    login: ["A jar of old keys! One of them's bound to be yours.", 'My lock is a brick on a lid. Works on all but me.'],
+    database: ["You're dropping a table? This way! I have the chairs.", 'All those rows and not one price tag. It hurts.'],
+    design: ['Paint over the worm holes? Those ARE the design.', "That's not grey. It's 'pigeon', and pigeon costs more."],
+    refactor: ['You threw out that function? It still had legs!', "New for old? I'll be at the skip. With a blanket."],
+    release: ["Out on the pavement with it! Best spot's by the drain.", "Put 'as new' on it. I have a whole roll of those."],
+    docs: ['A manual for a fridge nobody has! Pure poetry.', 'Instructions, page four only. Yours for a cork.'],
+    rush: ['Hurry is how a piano ends up on the kerb.', 'In a rush I once sold the wardrobe with me in it.'],
+    thanks: ["Thanks? I can't give change for that.", "A thank-you, hardly worn! That one I'm keeping."],
+    commit: ['Signed and dated! That puts it up two corks.', "'Misc'. I have eleven boxes that say the same."],
+    push: ["Sold! Mind the stairs, it's wider than it looks.", "Off it goes. I'd have kept the string."],
+    install: ['You wanted a screw and they sent the crate? Bliss!', "All those packages! Don't you dare unpack without me."],
+    testsFailed: ['Everybody has green ones. Red is for collectors.', "Failed? We say 'for decoration only'. Sells every time."],
+    errorStreak: ["{count} of them! That's a full dinner service.", "{count} errors? I'll do you a price for the lot."],
+    sameFile: ['{file}, {count} times over. Just buy it.', '{file} again? Somebody hid a ham in there.'],
+    longTurn: ['{minutes} minutes! I sold the same fork twice.', '{minutes} minutes. My milk is now a cheese. Price is up.'],
+    lateNight: ['The good bins open at night. Bring a torch.', 'The streetlamp is mine until six. You can share it.'],
   },
 }

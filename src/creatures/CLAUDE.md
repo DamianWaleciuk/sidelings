@@ -15,9 +15,9 @@ The types and `tests/creatures.test.ts` refuse a creature without these.
 | It answers clicks | `reactions.ts`: the particles of its burst and the way they fly, a beaten pose and its mouth, its grave and how it rises, with particles, a pose and a grave like no other creature's, see below | the confetti, the crossed eyes, the mouth, the lines of pain and the shake, the fall of the grave, its joy |
 | It gets about the panel in its own way | `gait` | strides both ways, eyes on where it goes |
 | It has its own food | `menu.ts`: four dishes of 12 by 12 dots, from a bite to a feast, that look like no other creature's, in shape and not just in colour; `foodIcon`: one emoji of it that no other creature has | the menu and the button that feeds; the portions in tokens are the same for all (`src/food/foods.ts`) |
-| It is called something | `about.ts`: name (16 columns at most, and no other creature's in any language, as `/sidelings pets <name>` picks by it), character in a sentence or two, hobby and dishes, in all seven languages | its card, the menu and what the model is told (the English ones) |
-| It has something to say | `lines.ts`: 34 lines, eight of them for a person who does nothing, six for an empty bowl, two for being back from its grave and two for each big scene, only this animal would say, in all seven languages, at most 60 columns each (a Japanese letter takes two). Jokes are retold and not translated word by word, and assume no gender of the reader but in the three forms `{he|she|no gender}` | nothing more |
-| It has a personality of its own | `personality.ts`: how it talks in English, with jokes about the work; no two creatures share one | these lines are said beside its own ones, in English only |
+| It is called something | `ABOUT` in `lines.ts`: name (16 columns at most, and no other creature's in any language, as `/sidelings pets <name>` picks by it), character in a sentence or two, hobby and dishes, in all seven languages | its card, the menu and what the model is told (the English ones) |
+| It has something to say | `LINES` in `lines.ts`: 34 lines, eight of them for a person who does nothing, six for an empty bowl, two for being back from its grave and two for each big scene, only this animal would say, in all seven languages, at most 60 columns each (a Japanese letter takes two). Jokes are retold and not translated word by word, and assume no gender of the reader but in the three forms `{he|she|no gender}` | nothing more |
+| It has a personality of its own | `PERSONALITY` in `lines.ts`: how it talks in English, with jokes about the work; no two creatures share one | these lines are said beside its own ones, in English only |
 | It speaks in its own form | `manner` in `index.ts`: one or two English sentences, at most 200 characters, on the form of its speech and not its subject ("Every line you say is a question."); the rabbit and the cat have none | a line in what the model is told, before its rules |
 | It eats when fed | nothing more: `mouthRow` again | chewing |
 | It is more or less rare | `rarity`: 1 to 5 stars | the stars on its card and in the gallery; later, how likely it is to hatch |
@@ -52,7 +52,7 @@ The personality is how it talks, the nature how it behaves; both belong to the c
 
 - Decide first how it sees the world and what form its speech has. A line is good when one can tell who says it without a name or a picture: a small scene with an exact detail, and the turn at the end.
 - The jokes already told are in the catalog: read the lines of the other creatures before writing.
-- One gag comes at most twice in the 34 lines, and no picture twice in `lines.ts` and `personality.ts` together.
+- One gag comes at most twice in the 34 lines, and no picture twice in `LINES` and `PERSONALITY` together.
 - Odd grammar sounds like the animal, never like a foreigner: broken verbs (German "du nix") mock people and not the pet.
 - A joke on a word works only where programmers of that language use the word: find another one there, do not translate it.
 - Read each language as a native who never saw the English: idioms, and second meanings of words such as tail or stroke, above all in the lines about petting. A plural that counts the reader in can give away a gender too.

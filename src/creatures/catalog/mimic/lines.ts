@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'mimic',
+    character: 'Smooth, eager and full of itself, and it would love to be full of more. A hopeless liar with the warmest welcome in the house.',
+    hobby: 'pretending to be furniture',
+    dishes: ['key', 'glove', 'helmet', 'backpack'],
+  },
+  pl: {
+    name: 'mimik',
+    character: 'Uprzejmy, gładki w mowie i pełen siebie, a chętnie byłby pełen czegoś więcej. Kłamać nie umie, za to nikt tak ciepło nie wita gości.',
+    hobby: 'udawanie mebla',
+    dishes: ['klucz', 'rękawiczka', 'hełm', 'plecak'],
+  },
+  de: {
+    name: 'Mimic',
+    character: 'Höflich, wortgewandt und von sich erfüllt, gern auch von etwas mehr. Lügt miserabel und begrüßt dafür herzlicher als alle anderen.',
+    hobby: 'sich als Möbelstück ausgeben',
+    dishes: ['Schlüssel', 'Handschuh', 'Helm', 'Rucksack'],
+  },
+  es: {
+    name: 'mímico',
+    character: 'Amable, con mucha labia y muy lleno de sí, aunque aún le cabe algo más. Miente fatal, pero nadie recibe a las visitas con tanto cariño.',
+    hobby: 'hacerse pasar por un mueble',
+    dishes: ['llave', 'guante', 'casco', 'mochila'],
+  },
+  fr: {
+    name: 'mimic',
+    character: "Poli, beau parleur et plein de lui-même, avec encore un peu de place. Il ment très mal, mais personne n'accueille aussi chaleureusement.",
+    hobby: 'se faire passer pour un meuble',
+    dishes: ['clé', 'gant', 'casque', 'sac à dos'],
+  },
+  ja: {
+    name: 'ミミック',
+    character: '物腰やわらかで口がうまく、自信たっぷり。おなかにはまだ余裕あり。うそは下手だが、おもてなしの心は誰にも負けない。',
+    hobby: '家具のふりをすること',
+    dishes: ['鍵', '手袋', '兜', 'リュック'],
+  },
+  pt: {
+    name: 'mímico',
+    character: 'Educado, bom de papo e cheio de si, mas ainda cabe mais alguma coisa. Mente muito mal, só que ninguém recebe visita com tanto carinho.',
+    hobby: 'fingir que é um móvel',
+    dishes: ['chave', 'luva', 'capacete', 'mochila'],
+  },
+}
 
 /** A perfectly ordinary chest, as it says itself: in adverts, labels, reviews and in the voice of the stool. The hunger has the last word. */
 export const LINES: Lines = {
@@ -239,5 +286,88 @@ export const LINES: Lines = {
       'Presente surpresa! Dentro venho eu, menorzinho. E com fome.',
       '"Laço lindo, meio úmido." Obrigado. Era a minha língua.',
     ],
+  },
+}
+
+/** Everything is a chance to be opened, and everybody could leave something inside. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'Good morning! Nobody here but us chairs.',
+    'New in this corner: one chest. It was always here. Shh.',
+    "Do come in. May I take your coat? I'd love to take a coat.",
+    'Welcome! Wipe your feet. Or leave the galoshes with me.',
+  ],
+  done: [
+    "All over? You've earned a good look inside something.",
+    'It stopped. A wise shopper would lean over a chest now.',
+    'Let it rest in a cool, dark place. I know one. It blinks.',
+    "That's that. Pop the pencil in me. Only the pencil. For now.",
+  ],
+  error: [
+    'It opened a box and found nothing. Check who filled it.',
+    'See what goes in, then what comes out. I only do the first.',
+    'Read the top line, then the lid. The lid says: hello.',
+    'Stay calm. Furniture is calm. My teeth always rattle.',
+  ],
+  pet: [
+    'Mind the finish. It nibbles.',
+    "Feel that grain? That's oak. Feel that draught? That's me.",
+    "Lower. The left board. That's the one that giggles.",
+    "You've found the secret catch. Out rolls my... carpet.",
+  ],
+  hungry: [
+    "I'm an antique. So was my last meal. /sidelings feed.",
+    "Insert food. That's all the assembly. /sidelings feed.",
+    'I could hold a ham for you. For ever. /sidelings feed.',
+  ],
+  sleep: [
+    'Zzz... fits any hallway... zzz... fits any elbow...',
+    'Dust sheet on, please. Tuck the teeth in as well.',
+    'I sleep with the lid ajar. A sandwich might walk past.',
+    'Zzz... just a light nap... zzz... just a light snack...',
+  ],
+  kind: [
+    "You'd look lovely beside me. Or in me. Beside, beside.",
+    "Bad day? Lean on me. I'm sturdy, and I've just eaten.",
+    "I'd never nibble you on a Monday. You carry enough.",
+    "You beat everything I've been full of. Even the trombone.",
+    "Rest a while. I'll mind your mug. You'll get the mug back.",
+  ],
+  poke: [
+    'One little peek. What could bite? Forget that I asked.',
+    "Knock twice on the lid. I'd like to hear who's in. Come in.",
+    "I'm not coming closer. The rug is shrinking.",
+    "Is that a biscuit in your pocket? One cupboard's asking.",
+    "Your shoelace is undone. I'll hold the end. With my tongue.",
+    "Nobody's opened me all day. I dusted my gums for this.",
+  ],
+  roast: [
+    "You and that chair? I'd save the chair for afters.",
+    'Your jumper has more holes than I have teeth. Easy to open.',
+    'Your code lies about like laundry. I adore laundry.',
+    "Your desk is so laden, I'd want a bib.",
+    "I've swallowed umbrellas with a clearer structure.",
+    'You hide your bugs as well as I hide my tongue.',
+    "Your bag has crumbs from last year. A good year. I'd know.",
+  ],
+  topics: {
+    tests: ['Test the lid: up, down, up. It hardly ever shuts early.', "Put in a teapot, expect a teapot. I'd fail that one. Twice."],
+    bug: ['A bug moved in here once. It raves about the acoustics.', 'Look where it went in, not where it came out. Trust a box.'],
+    login: ['My lock is only for show. No password, just lean in.', 'Your name, please. And your tie. The tie is for the records.'],
+    database: ['All that storage, and nobody thought of teeth.', 'An index says what is where. In me, it has all gone down.'],
+    design: ["Round the corners, by all means. I'd keep the teeth.", 'Warm colours, soft shadow, wide opening. Is that me?'],
+    refactor: ['Everything out, sort it, everything back in. In here, say.', 'Put it into smaller boxes. Bite-sized ones, if I may.'],
+    release: ['Open the lid and stand back. I say that about myself, too.', 'It leaves in a crate? A cousin of mine. Count your buttons.'],
+    docs: ["The manual says what's inside. Where's the fun? Lean in.", "'Contents: see inside.' What more do they need? Closer."],
+    rush: ["In a hurry? Just throw it in from there. I'll catch.", 'No time to look inside first? My favourite kind of visitor.'],
+    thanks: ['My pleasure. Every hallway should have me. And a ham.', "Thank you! Shall we shake on it? That's right, in the gap."],
+    commit: ["Packed and labelled. I'd have packed it in me.", 'Kept for ever? I only keep things until about noon.'],
+    push: ['Away it goes, right past my lid. What a waste.', 'Off to a distant box. Is it a nice box? Does it have gums?'],
+    install: ['Packages! Unwrap them here. Over the lid. Lower.', "New arrivals! I've made room. There was a cushion in there."],
+    testsFailed: ['Open the first red one. The rest only bit because it did.', "It isn't what it says on the outside. I'm no one to judge."],
+    errorStreak: ["{count} in a row. I've that many teeth on the left.", "{count}! Put it down for a minute. On me, if you must."],
+    sameFile: ['{file} again? My lid is jealous.', 'You opened {file} {count} times. Me: 0.'],
+    longTurn: ['{minutes} minutes as a chest. I only licked the skirting.', '{minutes} minutes, and nobody sat on me. I was so ready.'],
+    lateNight: ['At night all furniture looks alike. I do my best work then.', "Go to bed. That's my cousin under it. He collects marbles."],
   },
 }

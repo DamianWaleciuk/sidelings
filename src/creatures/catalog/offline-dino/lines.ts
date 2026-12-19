@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'offline dino',
+    character: 'Sad, because it has been offline all its life. Never loud, never cross. It looks for a signal every morning, and is almost sure about today.',
+    hobby: 'waiting for one bar of signal',
+    dishes: ['fern', 'pebble', 'cactus', 'cookie'],
+  },
+  pl: {
+    name: 'dinozaur offline',
+    character: 'Smutny, bo przez całe życie offline. Nigdy nie krzyczy i nikomu nic nie ma za złe. Co rano szuka zasięgu i co rano prawie wierzy, że to dziś.',
+    hobby: 'czekanie na jedną kreskę zasięgu',
+    dishes: ['paproć', 'kamyk', 'kaktus', 'ciastko'],
+  },
+  de: {
+    name: 'Offline-Dino',
+    character: 'Traurig, weil schon immer offline. Wird nie laut und nimmt nichts übel. Sucht jeden Morgen Empfang und glaubt fast, heute klappt es.',
+    hobby: 'auf einen Balken Empfang warten',
+    dishes: ['Farn', 'Kiesel', 'Kaktus', 'Keks'],
+  },
+  es: {
+    name: 'dino sin red',
+    character: 'Triste, porque lleva toda la vida sin conexión. Nunca alza la voz ni se enfada. Cada mañana busca cobertura y casi se cree que será hoy.',
+    hobby: 'esperar una rayita de cobertura',
+    dishes: ['helecho', 'guijarro', 'cactus', 'galleta'],
+  },
+  fr: {
+    name: 'dino hors ligne',
+    character: "Triste, car hors ligne depuis toujours. Il ne crie pas et n'en veut à personne. Chaque matin, il cherche du réseau et y croit presque.",
+    hobby: 'attendre une barre de réseau',
+    dishes: ['fougère', 'galet', 'cactus', 'cookie'],
+  },
+  ja: {
+    name: 'オフライン恐竜',
+    character: '生まれてからずっとオフラインなので、悲しい。大きな声は出さず、だれも責めない。毎朝電波をさがし、今日こそはと少しだけ思う。',
+    hobby: '電波が一本立つのを待つこと',
+    dishes: ['シダ', '小石', 'サボテン', 'クッキー'],
+  },
+  pt: {
+    name: 'dino offline',
+    character: 'Triste, porque passou a vida toda offline. Nunca levanta a voz nem culpa ninguém. Toda manhã procura sinal e quase acredita que é hoje.',
+    hobby: 'esperar uma barrinha de sinal',
+    dishes: ['samambaia', 'pedrinha', 'cacto', 'biscoito'],
+  },
+}
 
 // A small hope, and then it drops. Never loud: there is no exclamation mark in any of them.
 export const LINES: Lines = {
@@ -239,5 +286,88 @@ export const LINES: Lines = {
       'Um meteoro. Ah, não. Era o wi-fi. Passou direto.',
       'Todas as barrinhas de uma vez. Só chegou uma pedra.',
     ],
+  },
+}
+
+/** Offline all its life. A small hope in every line, and then the line drops. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'You came in by the door. It is the only port I have open.',
+    'Good morning. I think. My clock was to be set by a server.',
+    'Hello. Oh. That one got through. I had nothing prepared.',
+    'You found me. I am on no list of networks. I looked.',
+  ],
+  done: [
+    'It stopped. I would look up if that is good. I cannot.',
+    'So that is an end. I had only read about them. In part.',
+    'Could you read it to me? I only ever get the title.',
+    'It went quiet. At first I thought it was me again.',
+  ],
+  error: [
+    'See what it was waiting for. I know a bit about waiting.',
+    'Look one line higher. That is where things drop out. I did.',
+    'It timed out. After thirty seconds. I had only sat down.',
+    'It names a line. A whole line. I would so like a line.',
+  ],
+  pet: [
+    'My back buzzed. I hoped for a message. It was you. Better.',
+    'Hand to head. A direct line. Please do not hang up.',
+    'My tail wagged. It never did that for a dial tone.',
+    'You and me. That is a network. A very small one.',
+  ],
+  hungry: [
+    'The recipe stops at "next page". /sidelings feed.',
+    'I held the bowl up high. Still nothing. /sidelings feed.',
+    'I only get local food. It is moss. /sidelings feed.',
+  ],
+  sleep: [
+    'I leave a light on for the modem. It never does.',
+    'Counting sheep. Only local ones. I am done at two.',
+    'Standing by. Sitting by. Lying by. Good night.',
+    'If it rings, wake me. It is a pine cone. But still.',
+  ],
+  kind: [
+    'You looked my way. I did not even have to wave.',
+    'I like it here. You load at once.',
+    'I kept your smile from this morning. It works offline.',
+    'No signal one day? Come to me. I know how it goes.',
+    'Rest. Whatever you miss, I have missed it too. It is fine.',
+  ],
+  poke: [
+    'You are not moving. Is that you, or my picture?',
+    'Are you there? Am I? One of us has dropped out.',
+    'Your screen went dark. Now there are two of us.',
+    'I keep my arm up until you type. It is a short arm.',
+    'Still there? I saved you the spot by the window. It drips.',
+    'You tapped a key. I felt it in the floor. Was it for me?',
+  ],
+  roast: [
+    'Your hair has found a signal. Each strand another one.',
+    'Your idea is far away. I know. I could not reach it either.',
+    'You had the whole internet. And you looked up that shirt.',
+    'Your code only works on your machine. Come. Sit with me.',
+    'Your jokes arrive late. I thought that was my connection.',
+    'All those tabs, and all of them loaded. I have to sit down.',
+    'Nine cables on your desk. I counted. One is liquorice.',
+  ],
+  topics: {
+    tests: ['Testing, one, two. Nobody has ever told me three.', 'A test without a network. At last, one I could take.'],
+    bug: ['Does it only happen offline? I can check. Only that.', 'A bug came out of the socket. I asked. Nothing in there.'],
+    login: ['They sent a code to my phone. My phone is a seashell.', '"Stay signed in?" I would love to. To anything.'],
+    database: ['A connection pool. I brought my towel. It was not that.', 'A table with everything in it. Mine has a cup.'],
+    design: ['Draw the offline page with care. Some of us live there.', 'The grey icon with a line through it. That is my portrait.'],
+    refactor: ['You took out a dead end. I think it was my cable.', 'Loosely coupled. So was I. Then I came off.'],
+    release: ['Everybody gets it today. I get it when somebody prints it.', 'Version two? I have 40% of the first. The boring 40.'],
+    docs: ['The docs are online. Of course. No, it is fine.', 'Print me a page. I will turn it over and call it browsing.'],
+    rush: ['Fast is a cable word. I only know "nearly".', 'I hurried once. I heard a ring. It was a bicycle.'],
+    thanks: ['Thank you too. I hope it arrives. It is not far.', 'For me? Directly? Say it again. There was a gap.'],
+    commit: ['A commit needs no network. I made one once. It was lovely.', 'You left a message, and it stuck. What is that like?'],
+    push: ['To push, you need a signal. I pushed anyway. The wall.', 'It is on a server now. I look in that direction. Roughly.'],
+    install: ['It fetches things from far away. I can fetch this twig.', '"Works offline", says the box. It is true. Of the box.'],
+    testsFailed: ['They fail without a network. I would not say fail. Sit.', 'All red. My modem has that light too. Only that one.'],
+    errorStreak: ['{count} now. I gave up counting retries at dusk.', '{count} times no. It is still an answer. I get none.'],
+    sameFile: ['{file}. It is here. Not far away. Here.', '{file} loads. All {count} times.'],
+    longTurn: ['{minutes} minutes. Where I live, that is a quick reply.', '{minutes} minutes of little dots. I like them. They say soon.'],
+    lateNight: ['It is late. They say the line is better at night. It is not.', 'The stars come through well tonight. Go to bed. I will look.'],
   },
 }

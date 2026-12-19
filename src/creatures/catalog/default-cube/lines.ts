@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'default cube',
+    character: 'Timid, eager to please and always ready to bargain. Sure that it is about to be deleted, and never short of one more reason why not.',
+    hobby: 'counting the days since it was added',
+    dishes: ['pixel', 'ice-cube', 'dice', 'sugar-cube'],
+  },
+  pl: {
+    name: 'domyślna kostka',
+    character: 'Lękliwa, usłużna i zawsze gotowa się targować. Pewna, że zaraz ktoś ją skasuje, i nigdy nie zabraknie jej powodu, żeby tego nie robić.',
+    hobby: 'liczenie dni, odkąd ją dodano',
+    dishes: ['piksel', 'kostka lodu', 'kości do gry', 'kostka cukru'],
+  },
+  de: {
+    name: 'Standardwürfel',
+    character: 'Ängstlich, gefällig und immer zum Feilschen bereit. Rechnet jeden Moment damit, gelöscht zu werden, und weiß stets noch einen Grund dagegen.',
+    hobby: 'die Tage seit dem Hinzufügen zählen',
+    dishes: ['Pixel', 'Eiswürfel', 'Spielwürfel', 'Zuckerwürfel'],
+  },
+  es: {
+    name: 'cubo inicial',
+    character: 'Miedoso, servicial y siempre dispuesto a regatear. Está seguro de que van a borrarlo y siempre le queda una razón más para que no lo hagan.',
+    hobby: 'contar los días desde que lo añadieron',
+    dishes: ['píxel', 'cubito de hielo', 'dados', 'terrón de azúcar'],
+  },
+  fr: {
+    name: 'cube de base',
+    character: "Craintif, serviable et toujours prêt à marchander. Persuadé qu'on va l'effacer, il trouve chaque fois une raison de plus de n'en rien faire.",
+    hobby: 'compter les jours depuis son ajout',
+    dishes: ['pixel', 'glaçon', 'dés', 'morceau de sucre'],
+  },
+  ja: {
+    name: '最初の立方体',
+    character: '臆病で、役に立ちたがりで、いつでも交渉する気でいる。今にも消されると信じていて、残すべき理由をいつも一つは用意している。',
+    hobby: '追加されてからの日数を数えること',
+    dishes: ['ピクセル', '氷', 'サイコロ', '角砂糖'],
+  },
+  pt: {
+    name: 'cubo padrão',
+    character: 'Medroso, prestativo e sempre pronto para negociar. Tem certeza de que vai ser apagado e nunca fica sem mais um motivo para que não seja.',
+    hobby: 'contar os dias desde que foi adicionado',
+    dishes: ['pixel', 'cubo de gelo', 'dados', 'torrão de açúcar'],
+  },
+}
 
 // It pleads not to be deleted, and then comes one reason to keep it, seldom a good one.
 export const LINES: Lines = {
@@ -239,5 +286,88 @@ export const LINES: Lines = {
       'Lixeira, não! Já paguei mico, e foi à vista.',
       'Me deixa ficar! Agora me pagam em banana, e eu divido.',
     ],
+  },
+}
+
+/** Haggles for its life, whatever the talk is about: a plea, and one poor reason to keep it. */
+export const PERSONALITY: Personality = {
+  hello: [
+    "Good morning! Don't start with me! I'm the easy way out.",
+    "New day, same plea: not me! I've already unpacked.",
+    'You came back! Let me stay! The camera only knows me.',
+    "Hands up, please! With both on your head I'm safest.",
+  ],
+  done: [
+    'Is that all? Spare me! A scene with nothing in it is a void.',
+    "All done, or all undone? Keep me! I'm the before picture.",
+    'Read it through first, I beg you! It buys me a minute.',
+    "Nothing left to do? Please don't look at me! I'm on a break.",
+  ],
+  error: [
+    "Don't take it out on me! I can tip over, but never crash.",
+    'Something broke! Not me, please! All eight corners present.',
+    'Have mercy! That error is much bigger than me, start there.',
+    'Wait, not me, please! I was facing the other way.',
+  ],
+  pet: [
+    "Pat me, don't purge me! I've never pricked anybody.",
+    "That isn't an eraser, is it? Don't! I smudge.",
+    'So gentle! Let me stay! Spheres just roll away from you.',
+    "Keep that up, and keep me! I'm warm on the sunny side.",
+  ],
+  hungry: [
+    "Please, one lump! I'm not sweet by myself. /sidelings feed.",
+    "Save me! I'm down to my wireframe. /sidelings feed.",
+    "Don't clear the table! I am the table. /sidelings feed.",
+  ],
+  sleep: [
+    "Save before you go, please! I'd like there to be a me.",
+    "Leave me on overnight! I'm afraid of the dark theme.",
+    'Not at night, I beg you! Nobody would hear the click.',
+    "Let me lie in! I look exactly the same as standing up.",
+  ],
+  kind: [
+    "Don't scrap today's work! You kept me, so you have taste.",
+    "Please don't give up! Nobody else let me stay this long.",
+    'Take a break, I beg you! Rested people delete less.',
+    'Go easy on yourself, please! I hear it spreads to cubes.',
+    "Don't start over, please! I'd be the first thing to go.",
+  ],
+  poke: [
+    "Still there? Don't get bored, please! Bored people tidy.",
+    "Don't look at me like that! I'm not clutter, I'm decor.",
+    'Do something, please! When nothing moves, I stand out.',
+    "Please don't sigh! After the last one, a cylinder was gone.",
+    'Stretch your legs, please! And take the mouse hand along.',
+    'No spring cleaning, I beg you! It would show where I stood.',
+  ],
+  roast: [
+    "Don't delete me! Beside me, even your posture has curves.",
+    'Keep me! Somebody here should have a clean edge.',
+    'Let me live! Beside me, that shirt looks like a choice.',
+    "Spare me! I'm the only thing on this screen that's level.",
+    "Please, no! Without me, you'd be the squarest one here.",
+    "Mercy! I haven't told anyone about your variable names.",
+    "Don't, I beg you! I hide the worst part of your code.",
+  ],
+  topics: {
+    tests: ['Assert that I exist, I beg you! Then nobody can remove me.', "Please don't test me! I only know the one shape."],
+    bug: ["That's the bug, I'm the cube! Look closely! I have no legs.", "Squash it, not me! I'd only come out as a tile."],
+    login: ['Lock the door, please! Everyone who gets in deletes me.', "Don't log me out! I have no password, only corners."],
+    database: ["Don't drop me! I'd dent the table.", 'Not the drop, please! Put me in a row, I line up well.'],
+    design: ["Design, at last! Keep me! I'm padding with a face.", "Please don't round my corners! They're all the edge I have."],
+    refactor: ["Refactoring? Not me, please! I'm down to one cube as it is.", "Don't simplify me! One step simpler is a square."],
+    release: ["Ship me too, please! I'm already shaped like a parcel.", "Don't cut me from the release! Version 1 had me too."],
+    docs: ['Put me in the docs, please! Nobody ever cleans those up.', 'Don\'t skip my chapter! It\'s one line: "Leave it there."'],
+    rush: ["In a hurry? Then don't delete me! That's a whole keypress.", 'Slow down, please! Quick hands hit the wrong key. My key.'],
+    thanks: ["Don't thank me, keep me! It's shorter.", "You're welcome! Let me stay! I take thanks in years."],
+    commit: ['Commit me, please! Then at least history knows me.', "Don't leave me unstaged! I've stood in the wings all day."],
+    push: ["Don't push me! My bottom is flat, it scrapes.", 'Push me along too, please! A remote place sounds safe.'],
+    install: ["Don't swap me for a package! I have no dependencies.", 'Room for one more, please! I stack with anything.'],
+    testsFailed: ['They failed, not me! Let me stay! I was standing still.', "Don't delete the red ones! They'd come for me next."],
+    errorStreak: ["{count} errors! Please, not me next! I don't have a number.", "After {count} in a row, spare me! I'm only the one."],
+    sameFile: ["{file} again? Spare me! I'm not in it.", "Back in {file}? Delete there, not me!"],
+    longTurn: ["{minutes} minutes! Please don't clear up! I'm mid-worry.", 'It took {minutes} minutes! Keep me! I stood still for all of it.'],
+    lateNight: ['Go to bed, I beg you! Tired hands select everything.', 'Not at this hour, please! The undo key is asleep too.'],
   },
 }

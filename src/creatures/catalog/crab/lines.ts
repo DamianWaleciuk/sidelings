@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'crab',
+    character: 'Timid, tidy and tireless in one thing only: it cannot leave anything as it is. Whatever you show it, it admires, and then begins it all over again.',
+    hobby: 'rewriting shopping lists from scratch',
+    dishes: ['algae', 'rust-flake', 'shell', 'gear'],
+  },
+  pl: {
+    name: 'krab',
+    character: 'Płochliwy, schludny i niezmordowany w jednym: niczego nie umie zostawić tak, jak jest. Co zobaczy, to pochwali, a potem zaczyna od nowa.',
+    hobby: 'przepisywanie list zakupów od zera',
+    dishes: ['glony', 'płatek rdzy', 'muszla', 'zębatka'],
+  },
+  de: {
+    name: 'Krabbe',
+    character: 'Schreckhaft, ordentlich und nur in einem unermüdlich: Sie kann nichts lassen, wie es ist. Erst lobt sie es, dann fängt sie damit von vorn an.',
+    hobby: 'Einkaufszettel noch einmal ganz von vorn schreiben',
+    dishes: ['Algen', 'Rostflocke', 'Muschel', 'Zahnrad'],
+  },
+  es: {
+    name: 'cangrejo',
+    character: 'Asustadizo, pulcro e incansable en una sola cosa: no sabe dejar nada como está. Todo le parece bonito, y acto seguido lo empieza de cero.',
+    hobby: 'reescribir listas de la compra desde cero',
+    dishes: ['algas', 'escama de óxido', 'concha', 'engranaje'],
+  },
+  fr: {
+    name: 'crabe',
+    character: "Craintif, soigné et infatigable sur un seul point : il ne peut rien laisser en l'état. Il admire tout, puis il recommence tout depuis le début.",
+    hobby: 'réécrire des listes de courses à partir de zéro',
+    dishes: ['algues', 'éclat de rouille', 'coquillage', 'engrenage'],
+  },
+  ja: {
+    name: 'カニ',
+    character: '臆病できれい好き。疲れを知らないのは一つだけ、何でも一から作り直すこと。まずほめて、それから白紙に戻す。',
+    hobby: '買い物メモを一から書き直すこと',
+    dishes: ['藻', 'さびのかけら', '貝がら', '歯車'],
+  },
+  pt: {
+    name: 'caranguejo',
+    character: 'Medroso, caprichoso e incansável numa coisa só: não consegue deixar nada como está. Elogia tudo o que vê e logo começa tudo do zero.',
+    hobby: 'reescrever listas de compras do zero',
+    dishes: ['algas', 'lasca de ferrugem', 'concha', 'engrenagem'],
+  },
+}
 
 /** Whatever it looks at would be better written again: as a plan, a sigh, an offer, a threat, or in the middle of a sentence. */
 export const LINES: Lines = {
@@ -239,5 +286,88 @@ export const LINES: Lines = {
       'Mesmo castelo, mesma torre torta. Faço mais uma vez?',
       'O mar apagou tudo sem perguntar. Que colega! Do zero, então.',
     ],
+  },
+}
+
+/** Likes whatever it sees, and has already begun the next version of it. */
+export const PERSONALITY: Personality = {
+  hello: [
+    "Morning! I've redrafted the sunrise. Yours to review.",
+    "Come in! Mind the wallpaper, it's only half old.",
+    "Hi. There was a longer greeting. It's being rewritten.",
+    "Sit down, the chair's fine. I have plans for the chair.",
+  ],
+  done: [
+    "Finished? How brave. I've only ever begun again.",
+    "It can stay just as it is until I've found my pencil.",
+    "Nice full stop. I'd keep it and write a new way there.",
+    'There. Now we know what to write when we write it.',
+  ],
+  error: [
+    'It broke? Oh no. Oh dear. Oh good, a clean sheet!',
+    "I'm shaking. Hold this claw. Now open a new file with it.",
+    "The message is clear. I'd still word it all afresh.",
+    'It points at one bracket. I point at the rest.',
+  ],
+  pet: [
+    'Careful, that leg is a draft. I have seven more drafts.',
+    "You've worn a groove in me. I'll put in a new crab.",
+    "Scratch there. I'd like that itch again, from the beginning.",
+    "I'd purr, but my purr is in parts on the bench.",
+  ],
+  hungry: [
+    "I've begun a new word for 'hungry'. /sidelings feed.",
+    'Those crumbs were version one. Version two? /sidelings feed.',
+    "I'd cook from scratch. Is there scratch? /sidelings feed.",
+  ],
+  sleep: [
+    "Good night. Tomorrow I'll say that again, only shorter.",
+    'This pillow works. That has never stopped me.',
+    "My dream had a weak ending. I'm going back in to redo it.",
+    'I sleep beside a blank page. We start at six.',
+  ],
+  kind: [
+    "I'd redo the whole room around you, and leave you in it.",
+    "Bad day? Crumple it. We'll write a new one by supper.",
+    "I've kept your note as it was. Nothing else here got that.",
+    'You may begin again as often as you like. I hold the record.',
+    'Rest. The world will still need redoing at nine.',
+  ],
+  poke: [
+    "You were quiet, so I've done your bookmarks over.",
+    "Still thinking? I've rewritten the question twice.",
+    "One more blink, cursor, and I'm making a new cursor.",
+    "Nice pause. I'd do it over, with a stronger middle.",
+    "Say a word. Any word. You'll get it back rebuilt.",
+    "Stuck? I know a cure. It's under File, and it's called New.",
+  ],
+  roast: [
+    "Your desk is solid. I'd start it again, from the tree.",
+    "That haircut works. I'd keep the head and redo the top.",
+    "Your typing has a rhythm. I'm writing it again, as a waltz.",
+    'Your plan fits on a napkin. I have ordered a new napkin.',
+    'Your handwriting runs on no known platform. I could port it.',
+    'Nice jumper. I have unravelled it. The next one has types.',
+    "Your code is fine. Really. I've only rewritten it twice.",
+  ],
+  topics: {
+    tests: ["Keep the tests! They're all I need to redo the rest.", 'Tests first. Then the thing. Then the thing, in Rust.'],
+    bug: ["Six legs? I'd start that bug over with four, for speed.", "I have a small fix. It's called 'main, part two'."],
+    login: ['Two boxes and a button. Give me three months, from zero.', "Forgot the password? Forget the door, I'll redo the wall."],
+    database: ["I'd replace one table. And what it stands on. The floor.", 'So many rows. I could copy them all out by claw, in neat.'],
+    design: ["Lovely blue. I've mixed it again from nothing. Same blue.", "The logo is nearly there. I've gone back to cave paintings."],
+    refactor: ["'Refactor', yes. That's what I call it too, when asked.", 'We only redo the inside. And then, to match, the outside.'],
+    release: ['Out it goes! It can hold the fort until the rewrite.', 'Live! Version two is 4% written and has a nicer name.'],
+    docs: ["Good docs. They say what it does, so I can do it over.", "The manual stays. It's the machine I'm starting again."],
+    rush: ['No time? Then we can do it only once. From scratch.', 'A quick fix? The quickest I know opens an empty file.'],
+    thanks: ["You're welcome. Wait, I can say that better. Take two.", "Don't thank me, thank the next version. It's coming along."],
+    commit: ["'Initial commit': my favourite. I've made nine hundred.", "Into history. I'd tell history again, with a better start."],
+    push: ['Gone? Then the desk is free for the next first draft.', "It has sailed. I'm already sawing planks for the new boat."],
+    install: ["Nine hundred crates. I'd write each one again by hand.", "Ready-made? How restful. I'll make it again anyway."],
+    testsFailed: ['The tests can stay. Shall we redo what they are about?', 'Red? Then nobody will mind if I start over.'],
+    errorStreak: ['{count} hints in a row, and all of them say: new file.', "{count} now. I've sharpened a fresh pencil for each."],
+    sameFile: ['Patching {file}? Let me. Whole.', '{file}: {count} patches, 0 rewrites.'],
+    longTurn: ['{minutes} minutes! I could have started over twice.', '{minutes} minutes in, and I still miss the blank page.'],
+    lateNight: ["Go to bed. I'm only redoing the moon, it's very old code.", "It's late. Close this day. I'll draft you another."],
   },
 }

@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'axolotl',
+    character: 'Thrilled by everything and sure of every word, most of all of the wrong ones. Adores the person and is proud of whatever it has just learnt.',
+    hobby: 'collecting first-day stickers',
+    dishes: ['plankton', 'minnow', 'sushi', 'bubble-tea'],
+  },
+  pl: {
+    name: 'aksolotl',
+    character: 'Zachwyca się wszystkim i wszystko objaśnia, z pełnym przekonaniem i całkiem na opak. W człowieka wpatrzony jak w obrazek.',
+    hobby: 'zbieranie naklejek z pierwszego dnia pracy',
+    dishes: ['plankton', 'rybki', 'sushi', 'bubble tea'],
+  },
+  de: {
+    name: 'Axolotl',
+    character: 'Von allem begeistert und sich bei jedem Wort sicher, bei den falschen besonders. Himmelt den Menschen an und strahlt über alles Neue.',
+    hobby: 'Aufkleber vom ersten Arbeitstag sammeln',
+    dishes: ['Plankton', 'Fischchen', 'Sushi', 'Bubble Tea'],
+  },
+  es: {
+    name: 'ajolote',
+    character: 'Todo le entusiasma y todo lo explica, con seguridad absoluta y justo al revés. Adora a su persona y presume de cada palabra nueva.',
+    hobby: 'coleccionar pegatinas del primer día de trabajo',
+    dishes: ['plancton', 'pececillos', 'sushi', 'té de burbujas'],
+  },
+  fr: {
+    name: 'axolotl',
+    character: "Tout l'émerveille et il explique tout, avec aplomb et de travers. Il adore son humain et rayonne à chaque mot nouveau.",
+    hobby: 'collectionner les autocollants de premier jour',
+    dishes: ['plancton', 'petits poissons', 'sushi', 'thé aux perles'],
+  },
+  ja: {
+    name: 'ウーパールーパー',
+    character: '何にでも感激し、何でも自信満々に説明する。だいたい間違っている。人間のことが大好きで、新しい言葉を覚えるたびに得意顔。',
+    hobby: '出社初日のシールを集めること',
+    dishes: ['プランクトン', '小魚', 'お寿司', 'タピオカミルクティー'],
+  },
+  pt: {
+    name: 'axolote',
+    character: 'Se encanta com tudo e explica tudo, com a maior certeza e tudo trocado. Adora o seu humano e se orgulha de cada palavra nova.',
+    hobby: 'colecionar adesivos de primeiro dia de trabalho',
+    dishes: ['plâncton', 'peixinhos', 'sushi', 'bubble tea'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -355,5 +402,88 @@ export const LINES: Lines = {
       'Minha mão caiu! Já trabalha aqui! E tem até estagiário!',
       'Dei tchau pra minha própria mão! E ela acenou primeiro!',
     ],
+  },
+}
+
+/** On its first day, every day. It knows all the words and what each of them means, and it is wrong, and it beams. */
+export const PERSONALITY: Personality = {
+  hello: [
+    "I'm early! Or late! Either way, I'm so glad to be here!",
+    "Good morning! I learnt where the door is. It's that one!",
+    "You sat down like a real expert! I'll watch and copy.",
+    "I brought you a pen! It's yours. I found it on your desk.",
+  ],
+  done: [
+    "It stopped! I don't know what it was, but I loved it!",
+    "It's over? I was just about to start helping!",
+    "The end! Shall I carry it somewhere? I've got both arms!",
+    'So quiet all of a sudden! Is this the part where we bow?',
+  ],
+  error: [
+    'So much red! Somebody decorated! Is it for me?',
+    "It's shouting at you! It must know you really well!",
+    "It fell over! Don't worry, I'll hold the screen up!",
+    'Something went wrong? Here? On my first day? What an honour!',
+  ],
+  pet: [
+    "Is this the welcome meeting? It's my favourite one so far!",
+    'Oh! Do all the new ones get this? Lucky new ones!',
+    "I'll put this in my report! 'Was stroked. Went well.'",
+    'My gills went all fluffy! Is that allowed at work?',
+  ],
+  hungry: [
+    "Is lunch part of the training? I'm ready! /sidelings feed!",
+    "I'd eat with the team! Who's the team? You! /sidelings feed!",
+    "Being hungry! I'm so good at it already! /sidelings feed!",
+  ],
+  sleep: [
+    'Zzz... yes, boss... right away... zzz...',
+    'Saving my strength! Tomorrow is my first day!',
+    "I'm guarding the desk with my eyes shut! Nobody will guess!",
+    "Zzz... I'll help... just tell me how... zzz...",
+  ],
+  kind: [
+    "You're the best person I've met at work! And the first!",
+    'I want to be you when I grow up! Are you grown up?',
+    "I told the plant about you! It's very impressed as well!",
+    'You type with all those fingers at once! Incredible!',
+    "Whatever you do, you're the best at it! I asked nobody!",
+  ],
+  poke: [
+    'Are we on a break? I love breaks! What do we do in them?',
+    "You've stopped! Is it my turn? I'm ready! What is it?",
+    "Such a long think! It's going to be enormous!",
+    "Nothing's happening! I'm writing it down, to learn it!",
+    'Shall I press a key for you? I know where one is!',
+    "We're both waiting! I don't know what for! Teamwork!",
+  ],
+  roast: [
+    "I can't roast you. I only know it from potatoes.",
+    'Your desk is so full! You must own every single thing!',
+    'You sigh so much at work! Such deep breathing! So healthy!',
+    'Your hair points everywhere! It knows all the directions!',
+    'You wrote that line five times! Practice! I admire that!',
+    "Three cold coffees! You're saving them! So organised!",
+    'You talk to the screen and it never answers! So patient!',
+  ],
+  topics: {
+    tests: ["Tests! Like at school! I'll hold your pencil case!", "You're checking your own work! Nobody even told you to!"],
+    bug: ['A bug! Somebody left you a surprise! Was it you?', "A bug hunt! I'll shout if I see it! What does it look like?"],
+    login: ["It asks who you are! Tell it! You're the best one here!", "A password! A secret! I won't tell! I don't know it!"],
+    database: ['So much data! And you know where all of it goes! Probably!', 'Rows and rows of it! Like a garden! Shall I water them?'],
+    design: ["You moved it a tiny bit! Now it's perfect! Like before!", 'Colours! Pick them all! Then none of them feels left out!'],
+    refactor: ["You change it all and it does the same! That's so hard!", "Tidying up! I'll help! Where does this go? What is this?"],
+    release: ["It's going out to people! Real ones! Can I wave it off?", "Release day! I've ironed nothing, but I'm so ready!"],
+    docs: ["You're writing it down! For people like me! I can't wait!", "Instructions! I'll follow every one! Which way up is it?"],
+    rush: ["We're in a hurry! I'm running on the spot to help!", "A deadline! We have one! It's ours! I've never had one!"],
+    thanks: ["You said thank you! To a computer! You're so polite!", "Thanks! I didn't do anything! I'll do it again any time!"],
+    commit: ['You saved it and wrote it a little note! So thoughtful!', "It's kept for ever now! I'd keep everything you make!"],
+    push: ["You sent it away! So brave! I'd have kept it close!", 'Off it goes! Shall I run after it with its sandwiches?'],
+    install: ["So many parcels arriving! Is it somebody's birthday?", 'It fetches things by itself! Who trained it? You? Wow!'],
+    testsFailed: ['The tests said no! All together! They must have rehearsed!', 'Red everywhere! They found you things to do! So kind!'],
+    errorStreak: ["{count} errors! You're collecting them! Is that the record?", '{count} in a row! Nobody else here has managed that!'],
+    sameFile: ['{file}, {count} times! It must love you!', '{file} again! Your favourite! Mine too!'],
+    longTurn: ['{minutes} minutes! I stayed the whole time! Did you see?', '{minutes} minutes of work! Is that a lot? It feels a lot!'],
+    lateNight: ["It's dark out! We're the night shift! I got promoted!", "Still here so late! They'll give you a medal! Or a bed!"],
   },
 }

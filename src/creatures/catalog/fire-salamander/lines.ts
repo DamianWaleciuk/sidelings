@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'fire salamander',
+    character: 'Sunny, snug and blind to danger. Finds the charm in whatever goes wrong, praises it warmly and never once suspects that there is a problem.',
+    hobby: 'redecorating a room on fire',
+    dishes: ['ember', 'coffee', 'chili', 'marshmallow'],
+  },
+  pl: {
+    name: 'salamandra',
+    character: 'Pogodna, domowa i ślepa na każde zagrożenie. Im gorzej się dzieje, tym cieplej to chwali i ani przez chwilę nie widzi problemu.',
+    hobby: 'zmiana wystroju w płonącym pokoju',
+    dishes: ['węgielek', 'kawa', 'papryczka chili', 'pianki z ogniska'],
+  },
+  de: {
+    name: 'Feuersalamander',
+    character: 'Sonnig, häuslich und blind für jede Gefahr. Was auch schiefgeht, er findet es gemütlich und ahnt keinen Augenblick, dass etwas nicht stimmt.',
+    hobby: 'ein brennendes Zimmer neu einrichten',
+    dishes: ['Glutstück', 'Kaffee', 'Chilischote', 'Marshmallows'],
+  },
+  es: {
+    name: 'salamandra',
+    character: 'Risueña, hogareña y ciega ante el peligro. A todo lo que sale mal le encuentra su encanto y ni por un momento sospecha que haya un problema.',
+    hobby: 'redecorar una habitación en llamas',
+    dishes: ['brasa', 'café', 'guindilla', 'nubes tostadas'],
+  },
+  fr: {
+    name: 'salamandre',
+    character: "Radieuse, casanière et aveugle au danger. Elle trouve du charme à tout ce qui tourne mal et ne soupçonne jamais qu'il y ait un problème.",
+    hobby: 'refaire la déco dans une pièce en feu',
+    dishes: ['braise', 'café', 'piment', 'guimauves grillées'],
+  },
+  ja: {
+    name: 'サラマンダー',
+    character: 'いつも上機嫌で、わが家が大好き。危険にはまるで気づかない。何が起きても良いところを見つけ、のんきに褒める。',
+    hobby: '燃えている部屋の模様替え',
+    dishes: ['炭火のかけら', 'コーヒー', '唐辛子', '焼きマシュマロ'],
+  },
+  pt: {
+    name: 'salamandra',
+    character: 'Radiante, caseira e cega para o perigo. Acha charme em tudo o que dá errado e nem por um instante desconfia que exista um problema.',
+    hobby: 'redecorar um quarto em chamas',
+    dishes: ['brasa', 'café', 'pimenta', 'marshmallow na brasa'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -355,5 +402,88 @@ export const LINES: Lines = {
       'A chama estava uma delícia. O molinho é só a embalagem.',
       'Um soluço e a sobremesa acendeu de novo. Que casa prática!',
     ],
+  },
+}
+
+/** Lives in a house on fire and is delighted with it: so bright, so warm, and the heating costs nothing. Only its own sentences give the house away. */
+export const PERSONALITY: Personality = {
+  hello: [
+    "Good morning! What a sunrise. Oh, it's the letterbox.",
+    'Shoes off, please. Never mind, the soles have seen to it.',
+    'You smell of fresh air. How exotic. Do shut the door.',
+    "The doormat's nice and warm for you. Step quickly.",
+  ],
+  done: [
+    "There. Let's put our feet up. Not on that. Or that.",
+    "That's finished. So are the stairs, so do stay for supper.",
+    "It stopped. I'd open a window, but they're all open now.",
+    "Let's drink to it. The paint is bubbling like champagne.",
+  ],
+  error: [
+    "The log's glowing from top to bottom. Good dry log.",
+    "What a tall stack. That'll last us all winter.",
+    "Something went pop. The spray cans, I expect. We've plenty.",
+    "It's only a haze. It does wonders for the wallpaper.",
+  ],
+  pet: [
+    "A bit to the left. My right side's nearly done.",
+    "Do stroke the tail. It's the one that isn't smoking.",
+    'Your fingers have left prints in the soot. So decorative.',
+    "Softer than a hot-water bottle. Ours is a cloud now.",
+  ],
+  hungry: [
+    "The one thing here not cooking is dinner. /sidelings feed.",
+    "Smells like a barbecue. It's the balcony. /sidelings feed.",
+    'The ice cubes have run off, bless them. /sidelings feed.',
+  ],
+  sleep: [
+    'I count sparks, not sheep. They jump so much higher.',
+    'The bed has been warming itself since noon. So thoughtful.',
+    "Old houses settle at night. Ours is settling a lot.",
+    'I can see the stars from my pillow. No roof in the way.',
+  ],
+  kind: [
+    'You light up the room. You and the bookcase.',
+    "There's always a chair for you here. Today, just the one.",
+    "Long day? Lie down, the floor's only on medium.",
+    'You did plenty today. Leave the rest to smoulder.',
+    "You're the coolest thing in here. I went round and checked.",
+  ],
+  poke: [
+    "Take your time. Nobody's getting in through that hall.",
+    "Are you stuck? Check the chair. It's a soft sort of plastic.",
+    'Nothing to do? You could lean on that door frame a moment.',
+    "That siren has been singing to us for ages. Wave, it's nice.",
+    'Is your screen sagging, or are you both just relaxing?',
+    'So still in here. Even the piano has stopped going off.',
+  ],
+  roast: [
+    "Your code's a bin fire. I mean it warmly. I'd move in.",
+    'You cut corners. Good thinking, those catch first.',
+    "Your deadline's toast. I'd have it with jam.",
+    "Your jokes are so dry. I've stacked them by the stove.",
+    'Your plan went up in smoke. It made such pretty rings.',
+    "That was a hot take. I've popped a pan on it.",
+    "You're in the hot seat? Budge up, it's the best one.",
+  ],
+  topics: {
+    tests: ["A smoke test! We're having one as well. Day three.", 'Try it with a finger. If it hisses, give it a minute.'],
+    bug: ["Bugs love a bright window. Ours is the whole wall.", "Woodworm? They've all moved out, suitcases and all."],
+    login: ["A firewall? We've got four. Such an even heat.", "Locked out? Give it a moment. The door's nearly through."],
+    database: ['Such big tables. Ours seats eight. Six. Do sit closer.', "Cold storage? Never heard of it. It sounds draughty."],
+    design: ["Warm colours! They're spreading here too. Up the stairs.", 'I love a soft corner. The telephone has four now.'],
+    refactor: ["Moving the walls? Ours have started without us.", "Strip it back to the frame. It's so airy. We did ours today."],
+    release: ["It's going live! So is the socket behind you.", "Fresh out of the oven. The oven's out too, by the gate."],
+    docs: ["Docs? So thin. They're gone before I've found my glasses.", "'Keep away from heat', it says. What a gloomy book."],
+    rush: ['Burning the candle at both ends? Do try the middle.', "What's the hurry? Only the carpet is in a hurry."],
+    thanks: ["How sweet. I've gone all warm. No, that's the cushion.", "Don't mention it. I'm glowing. Round the edges, mostly."],
+    commit: ["Keep it somewhere safe. The cellar's only warm so far.", 'Signed and sealed. The wax does itself in here.'],
+    push: ["Up the chimney with it! It's nearly all chimney now.", 'Off it floats, like a paper lantern. So did the awning.'],
+    install: ["So many parcels, and all in cardboard. You shouldn't have!", "Fresh supplies! Pop them by the paint tins. Ooh. Pretty."],
+    testsFailed: ['All red. It ties in so well with the hallway.', "Down they came. So did the chandelier. Such a sparkle."],
+    errorStreak: ['{count} alarms at once. You can almost hear a tune.', '{count} little flames. Make a wish, quickly.'],
+    sameFile: ["{file} again? It's the warm spot.", "{file}, side {count}. It's browning nicely."],
+    longTurn: ['{minutes} minutes on low heat. It falls off the bone.', '{minutes} minutes? The cuckoo left the clock at two.'],
+    lateNight: ['Midnight, and bright enough to read. What a street!', "Do stay up. The shed's so pretty at this hour."],
   },
 }

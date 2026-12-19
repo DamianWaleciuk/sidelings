@@ -15,9 +15,9 @@ paths:
 
 | To change | Go to |
 | --- | --- |
-| its own 34 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` and `pack.ts` |
-| who it is in words, in every language: name, character, hobby, dishes | `src/creatures/catalog/<id>/about.ts` |
-| how it talks in English, jokes about the work included | `src/creatures/catalog/<id>/personality.ts`; occasions are required, topics may be left out: `src/creatures/model/personality.ts` |
+| its own 34 lines, in every language | `LINES` in `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` and `pack.ts` |
+| who it is in words, in every language: name, character, hobby, dishes | `ABOUT` in the same `lines.ts` |
+| how it talks in English, jokes about the work included | `PERSONALITY` in the same `lines.ts`; occasions are required, topics may be left out: `src/creatures/model/personality.ts` |
 | the form of its speech, for the model | `manner` in `src/creatures/catalog/<id>/index.ts` |
 | any other word: menus, buttons, names of stats, answers to commands | `src/words/<language>.ts`, the same in all seven |
 | the languages there are | `src/language.ts`; how wide their letters are and where lines break: `src/text-width.ts` |
@@ -25,7 +25,7 @@ paths:
 
 How to draw one and write its lines is in `src/creatures/CLAUDE.md`.
 
-- One language for all, chosen in the settings and English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). The pet speaks it, through Haiku and in its own 34 lines, and menus, buttons, stats and answers are written in it. Commands themselves stay English. The lines in `personality.ts`, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
+- One language for all, chosen in the settings and English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). The pet speaks it, through Haiku and in its own 34 lines, and menus, buttons, stats and answers are written in it. Commands themselves stay English. The lines in `PERSONALITY`, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
 - Every creature has a personality of its own, which nobody can change.
 - Stats come from a pool, larger with every star (240 to 360 points), so that nobody has everything, plus a bonus of 40 in the one or two stats that are its character. Five stars have a weak side too.
 - Creatures from memes take the motif only: the name and the drawing are our own, as the mod is for others and some memes have owners.
@@ -34,7 +34,7 @@ How to draw one and write its lines is in `src/creatures/CLAUDE.md`.
 - The sigma is drawn as the owner sketched it, likeness included: it is the one filled drawing (`SOLID` in `tests/reactions.test.ts`), and its eyes share characters with the face.
 - The owner found animations with few poses boring (2026-12-18): the numbers to keep are under "Motion" in `src/creatures/CLAUDE.md`.
 - The rubber duck is the programmer's reliable helper (owner, 2026-12-18): headphones because it listens, and it still only asks, but questions that lead to the bug and never belittle.
-- The name of a creature is shown with a capital letter, in every language: `petName` in `src/words/`. In `about.ts` it stays as in a sentence, for the model.
+- The name of a creature is shown with a capital letter, in every language: `petName` in `src/words/`. In `ABOUT` it stays as in a sentence, for the model.
 - Creatures differ in size, and larger means wider, not higher: a higher one would be under its bubble. Wolfit is 28 rows high, taller than all, by the owner's decision of 2026-12-18; so a bubble over it has one line at a time. The fire fox is 24, as the rabbit, by the same decision (its PR, #1): two lines.
 - The fire fox has nine tails and growls at a "brat". Its name is ours, and its lines are as its author wrote them (owner, 2026-12-18).
 - Creatures are collected: they hatch from eggs, and the more stars (`rarity`, 1 to 5), the smaller the chance (`growth.md`). Nobody is given one otherwise. What is owned is in `pets` in the store, with the day it was met. A new creature in the catalog needs nothing more to be found in an egg, and its shadow is in the animation by itself.

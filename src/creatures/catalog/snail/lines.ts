@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'snail',
+    character: 'Unhurried, gentle and quietly wise. Has thought each thing through to the end and a little past it, and wishes everybody well.',
+    hobby: 'watching moss grow',
+    dishes: ['leaf', 'cucumber', 'strawberry', 'lettuce'],
+  },
+  pl: {
+    name: 'ślimak',
+    character: 'Powolny, łagodny filozof. Każdą sprawę przemyślał do końca i jeszcze kawałek dalej. Wszystkim dobrze życzy.',
+    hobby: 'patrzenie, jak rośnie mech',
+    dishes: ['liść', 'ogórek', 'truskawka', 'sałata'],
+  },
+  de: {
+    name: 'Schnecke',
+    character: 'Bedächtig, sanft und auf stille Art weise. Denkt jede Sache zu Ende und dann noch ein Stückchen weiter. Meint es gut mit allen.',
+    hobby: 'dem Moos beim Wachsen zusehen',
+    dishes: ['Blatt', 'Gurke', 'Erdbeere', 'Kopfsalat'],
+  },
+  es: {
+    name: 'caracol',
+    character: 'Pausado, amable y sabio sin hacer ruido. Piensa cada cosa hasta el final y un poquito más allá. A todos les desea lo mejor.',
+    hobby: 'ver crecer el musgo',
+    dishes: ['hoja', 'pepino', 'fresa', 'lechuga'],
+  },
+  fr: {
+    name: 'escargot',
+    character: "Lent, doux et sage sans en faire toute une histoire. Il pense chaque chose jusqu'au bout, et même un peu après.",
+    hobby: 'regarder pousser la mousse',
+    dishes: ['feuille', 'concombre', 'fraise', 'laitue'],
+  },
+  ja: {
+    name: 'かたつむり',
+    character: 'ゆっくりで、おだやかで、物静かな哲学者。何事も最後まで考え、さらにその少し先まで考える。',
+    hobby: '苔が育つのを眺めること',
+    dishes: ['葉っぱ', 'きゅうり', 'いちご', 'レタス'],
+  },
+  pt: {
+    name: 'caracol',
+    character: 'Vagaroso, gentil e sábio sem alarde. Pensa cada coisa até o fim e mais um pouquinho. Quer bem a todo mundo.',
+    hobby: 'ver o musgo crescer',
+    dishes: ['folha', 'pepino', 'morango', 'alface'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -238,5 +285,88 @@ export const LINES: Lines = {
       'Quem estende a roupa rega o jardim inteiro.',
       'A meia ficou na chuva. Ela tem mais coragem que eu.',
     ],
+  },
+}
+
+/** A philosopher at a metre an hour. It means every word, and has had the time to choose the wrong example. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'Good morning. I started saying that at dawn.',
+    "You're here already. I'm still arriving. Start without me.",
+    "Greet everybody. By then they've usually gone.",
+    "You're early. So is everyone, seen from down here.",
+  ],
+  done: [
+    'What is done is done. It still has to dry.',
+    "Done? I was about to offer help. I'd got as far as 'I'.",
+    'The last inch is the longest. I measured it with me.',
+    "Is it over? I'll catch up. Tell me how it ends on Friday.",
+  ],
+  error: [
+    'Under every flat stone, somebody is having a bad day.',
+    'Something broke. No need to run. It will still be broken.',
+    "Bad news runs. I walk to meet it, and it's over by then.",
+    "An error. I'd panic with you, but I'd only start tomorrow.",
+  ],
+  pet: [
+    'Kindness leaves no mark. I do. Sorry about the sleeve.',
+    "Count the rings, if you like. The middle one's the hall.",
+    "Some are soft deep inside. I'm soft at the front.",
+    "That was nice. I'll start purring around supper time.",
+  ],
+  hungry: [
+    "I set out for my bowl at noon. It's empty. /sidelings feed.",
+    'An empty stomach hums. Mine knows one song. /sidelings feed.',
+    "Hungry. I'm saying it early, for Friday. /sidelings feed.",
+  ],
+  sleep: [
+    'Zzz. This snore was begun on Sunday.',
+    "In my dreams I'm fast. I wake up tired from it.",
+    'Night is a large shell. Somebody else carries it.',
+    'Falling asleep. It takes me a while. So does falling.',
+  ],
+  kind: [
+    "Choose friends who don't salt things. I chose you.",
+    'You rush about so, and still stop for me. I noticed. Slowly.',
+    "Carry less today. I've got the house, you rest.",
+    "You're doing well. I can tell. I've had all day to look.",
+    "If you were a garden, I'd never reach the fence.",
+  ],
+  poke: [
+    "You've stopped. Good. Now I can finally overtake you.",
+    'Even a stone gets somewhere. It needs a century. And you?',
+    'Sit long enough and ivy finds you. Check your left sleeve.',
+    'I blinked one eye this morning. Your turn.',
+    'Not moving? Careful. People will take you for one of us.',
+    "The wisest in the garden is the gnome. You're close.",
+  ],
+  roast: [
+    'Every desk is a compost heap in its youth. Be patient.',
+    'A hedge is cut twice a year. I only mention it.',
+    'You ran for the bus and missed it. I never run. Same bus.',
+    'A caterpillar wore that pattern too. It got over it.',
+    'Your posture is a fine spiral. You lack only the shell.',
+    "Your coffee has grown a skin. We're practically cousins.",
+    "You named it 'tmp2'. Even I'd have found time for a name.",
+  ],
+  topics: {
+    tests: ["Send one eye out first. If it's fine, send the other.", "Run the tests. I'll wait. It's the one thing I'm quick at."],
+    bug: ['A small bug has a big aunt. She visits in spring.', 'A bug? Chase it if you like. I let them come to me.'],
+    login: ['A good password is like a shell: only you fit in.', 'I knock at my own house too. Nobody opens. Very secure.'],
+    database: ["Keep what you'd carry uphill. I kept the doormat.", "All that data. I'd read it for you. Ask me again in spring."],
+    design: ["Round is never wrong. I've lived in it for years.", 'Leave some space. The best part of a leaf is the hole.'],
+    refactor: ["You're moving it all again? I've just learnt where it was.", 'I move house every day. So far, always into this one.'],
+    release: ["Releasing today? I'm still trying out last year's.", 'Every paper boat is brave until the puddle ends.'],
+    docs: ['Write it down slowly. Somebody will read it on foot.', "I'm reading your docs. I'm on the title. Strong start."],
+    rush: ["A snail is fast exactly once. It's always a steep roof.", 'Why the hurry? It will be late anyway. Be late calmly.'],
+    thanks: ["You're welcome. I'll feel it by this evening.", "Thank you too. That's for last week. I've just got to it."],
+    commit: ['Leave a line behind you. If it shines, so much the better.', 'Small steps are easy to take back. I own no other size.'],
+    push: ["It's gone on ahead. Most things do.", "Pushed already? I was still waving it goodbye. I'll finish."],
+    install: ['One needs little. The rest came in the same box.', 'So many packages. I travel with one. I live in it.'],
+    testsFailed: ['The tomato is red as well, and nobody scolds it.', "They failed. One at a time, then. That's how I do stairs."],
+    errorStreak: ["After {count} drops it's called rain. Come under.", "{count} errors already? I'm still thinking about the first."],
+    sameFile: ["{file} again. I'd have stayed there.", '{file} has put the kettle on for you.'],
+    longTurn: ['{minutes} minutes. A bean came up. We nodded.', "{minutes} minutes? That's about half a brick."],
+    lateNight: ['The moon works with the light off. You could, too, in bed.', 'All gardens are mine at night. You can have the pillow.'],
   },
 }

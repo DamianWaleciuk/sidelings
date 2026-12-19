@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'rubber duck',
+    character: 'Calm and utterly reliable. Hears out every bug to the end, never judges, and asks the one question that leads you to the answer.',
+    hobby: 'collecting questions nobody answered',
+    dishes: ['bubble', 'soap', 'bread', 'pea-soup'],
+  },
+  pl: {
+    name: 'gumowa kaczuszka',
+    character: 'Spokojna i niezawodna. Wysłucha każdego błędu do końca, nigdy nie ocenia i zadaje to jedno pytanie, które naprowadza na odpowiedź.',
+    hobby: 'kolekcjonowanie pytań bez odpowiedzi',
+    dishes: ['bańka', 'mydło', 'chleb', 'grochówka'],
+  },
+  de: {
+    name: 'Quietscheente',
+    character: 'Ruhig und absolut zuverlässig. Hört sich jeden Bug bis zum Ende an, urteilt nie und stellt die eine Frage, die zur Lösung führt.',
+    hobby: 'Fragen sammeln, auf die keiner geantwortet hat',
+    dishes: ['Seifenblase', 'Seife', 'Brot', 'Erbsensuppe'],
+  },
+  es: {
+    name: 'patito de goma',
+    character: 'Tranquilo y de toda confianza. Escucha cada bug hasta el final, nunca juzga y hace la única pregunta que lleva a la respuesta.',
+    hobby: 'coleccionar preguntas que nadie contestó',
+    dishes: ['pompa', 'jabón', 'pan', 'crema de guisantes'],
+  },
+  fr: {
+    name: 'canard de bain',
+    character: "Calme et d'une fiabilité totale. Il écoute chaque bug jusqu'au bout, ne juge jamais et pose la seule question qui mène à la réponse.",
+    hobby: 'collectionner les questions restées sans réponse',
+    dishes: ['bulle', 'savon', 'pain', 'soupe de pois'],
+  },
+  ja: {
+    name: 'ゴムのアヒル',
+    character: '落ち着いていて、とにかく頼れる。どんなバグの話も最後まで聞き、決して責めず、答えにつながる質問をひとつだけしてくれる。',
+    hobby: '誰も答えなかった質問を集めること',
+    dishes: ['シャボン玉', '石けん', 'パン', '豆のスープ'],
+  },
+  pt: {
+    name: 'pato de borracha',
+    character: 'Calmo e totalmente confiável. Ouve cada bug até o fim, nunca julga e faz a única pergunta que leva à resposta.',
+    hobby: 'colecionar perguntas que ninguém respondeu',
+    dishes: ['bolha', 'sabonete', 'pão', 'sopa de ervilha'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -238,5 +285,88 @@ export const LINES: Lines = {
       'Se o bug estava chorando, quem gritou com ele antes?',
       'Bug solto na natureza conta como bug resolvido?',
     ],
+  },
+}
+
+/** The helper every programmer can count on: listens to the end, asks one small, exact thing and waits, and people find the answer themselves. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'Good morning, and which of these tabs is the real one?',
+    'Did you sleep, or did you just close the lid?',
+    "What's the smallest thing we don't understand yet?",
+    'Where does it hurt, and since which commit?',
+  ],
+  done: [
+    'And who is going to tell the README?',
+    'How would we know if it were wrong?',
+    'What did you leave out when you told me that?',
+    'Which odd input would you try on it first?',
+  ],
+  error: [
+    'When did it last work, and what had you changed by lunch?',
+    'Are we sure this is the file that runs?',
+    'Which half can we rule out first?',
+    'Shall we print that value before we guess it?',
+  ],
+  pet: [
+    'Is your hand warm, or am I just room temperature?',
+    'If you press and nobody hears it, did I squeak?',
+    'Would you like that one as a ringtone?',
+    'Do you do this to all your consultants?',
+  ],
+  hungry: [
+    'If nobody types /sidelings feed, does the bowl stay empty?',
+    'Whose turn was it to type /sidelings feed?',
+    'Could /sidelings feed be the answer, just this once?',
+  ],
+  sleep: [
+    'Zzz...?',
+    'Is that the drain humming, or am I snoring?',
+    'Do real ducks sleep on water, or is that a rumour?',
+    'If I dream of a bathtub, who fills it?',
+  ],
+  kind: [
+    'Do you know how clearly you put that just now?',
+    'Who else talks to me as if I had ears?',
+    'When did somebody last ask how YOU are running?',
+    "Have you had any water today that wasn't coffee?",
+    'Shall we float for a minute, just the two of us?',
+  ],
+  poke: [
+    'Would it help to say the problem out loud, to me?',
+    'Are you waiting for me while I wait for you?',
+    'What would you do if I could nod?',
+    'Has the cursor said anything since?',
+    "Did I lose you at 'hello', or later?",
+    'Would it help if I looked away?',
+  ],
+  roast: [
+    'Did the hairdresser ask you anything at all first?',
+    'Is there a desk under all that?',
+    'Do you sit like that on purpose?',
+    "Was 'data2' named after somebody?",
+    'How old is the bottom layer in that mug?',
+    'Do you always type the bug first?',
+    'Is that shirt inside out, or is it a statement?',
+  ],
+  topics: {
+    tests: ['What would have to happen for this test to fail?', "Which test would you rather I didn't ask about?"],
+    bug: ['Can we make it happen twice, with the fewest steps?', 'Was it born today, or only noticed today?'],
+    login: ['Who are you, and could you prove it to a duck?', "Is 'password' the password, or just the label?"],
+    database: ['Does NULL mean empty, like me, or just unknown?', "How many rows is 'a few', to the nearest row?"],
+    design: ['Is it blue, or is it only blue on your screen?', 'Can it be pressed by somebody with wet hands?'],
+    refactor: ['Who else calls this one, and have they been told?', 'Which of the two names was the wrong one?'],
+    release: ['And how do we get it back if it floats away?', 'Whose phone rings at three in the morning?'],
+    docs: ['Would a duck get past step two?', 'Is that what it does, or what it did last year?'],
+    rush: ['Faster than what, exactly?', 'If we skip the question, does the answer come sooner?'],
+    thanks: ['Did I do something, or was that all you?', 'Did you notice that I only ever asked?'],
+    commit: ["What is 'misc' short for?", "Could you describe it without the word 'and'?"],
+    push: ['Did you mean this branch, or the other one?', 'Is anybody standing at the far end?'],
+    install: ['Which three lines of it do we need?', 'Does it float?'],
+    testsFailed: ['Which one went red first?', 'What if the test is right?'],
+    errorStreak: ['Is that {count} errors, or one error {count} times?', 'After {count}, do we still change two things at once?'],
+    sameFile: ['Did you drop something in {file}?', 'What did {file} say the other {count} times?'],
+    longTurn: ['Is {minutes} minutes one long bath, or two short ones?', 'What did we each think about for {minutes} minutes?'],
+    lateNight: ['Is it late, or is it already early?', 'Will this question still be here in the morning?'],
   },
 }

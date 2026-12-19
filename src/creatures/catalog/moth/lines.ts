@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'moth',
+    character: 'Warm, woolly and never quite here. Begins a thought with great care and loses it at the first gleam. Being called a bug hurts its feelings.',
+    hobby: 'circling a lamp until it gets dizzy',
+    dishes: ['button', 'sock', 'sweater', 'light-bulb'],
+  },
+  pl: {
+    name: 'ćma',
+    character: 'Ciepła, puchata i zawsze trochę nieobecna. Zaczyna myśl z wielką powagą i gubi ją przy pierwszym błysku. O słowo „robal” się obraża.',
+    hobby: 'krążenie wokół lampy do zawrotu głowy',
+    dishes: ['guzik', 'skarpetka', 'sweter', 'żarówka'],
+  },
+  de: {
+    name: 'Nachtfalter',
+    character: 'Warm, wollig und nie ganz bei der Sache. Fängt jeden Gedanken sorgfältig an und verliert ihn beim ersten Schimmer. Ungeziefer? Das kränkt.',
+    hobby: 'eine Lampe umkreisen, bis ihm schwindlig wird',
+    dishes: ['Knopf', 'Socke', 'Pullover', 'Glühbirne'],
+  },
+  es: {
+    name: 'polilla',
+    character: 'Cálida, lanuda y siempre un poco ausente. Empieza cada idea con esmero y la pierde al primer destello. Si la llaman bicho, se ofende.',
+    hobby: 'dar vueltas a una lámpara hasta marearse',
+    dishes: ['botón', 'calcetín', 'jersey', 'bombilla'],
+  },
+  fr: {
+    name: 'phalène',
+    character: "Douce, laineuse et toujours un peu ailleurs. Elle commence chaque idée avec soin et la perd à la première lueur. La traiter de mite la vexe.",
+    hobby: "tourner autour d'une lampe jusqu'au vertige",
+    dishes: ['bouton', 'chaussette', 'pull', 'ampoule'],
+  },
+  ja: {
+    name: '蛾',
+    character: 'ふわふわで温かく、いつも少しうわの空。ていねいに話し始めては、何かが光ると忘れてしまう。虫と呼ばれると傷つく。',
+    hobby: '目が回るまで電灯のまわりを飛ぶこと',
+    dishes: ['ボタン', 'くつ下', 'セーター', '電球'],
+  },
+  pt: {
+    name: 'mariposa',
+    character: 'Quentinha, felpuda e sempre meio distraída. Começa cada ideia com todo o cuidado e a perde no primeiro brilho. Chamar de bicho ofende.',
+    hobby: 'dar voltas numa lâmpada até ficar tonta',
+    dishes: ['botão', 'meia', 'suéter', 'lâmpada'],
+  },
+}
 
 /** A thought, then something shines. Now and then the thought comes back. */
 export const LINES: Lines = {
@@ -239,5 +286,88 @@ export const LINES: Lines = {
       'Esta é a nova eu. Dá pra notar pelas... isso foi um flash?',
       'Antes e depois. A diferença está toda na... que moldura!',
     ],
+  },
+}
+
+/** Means to tell you something, and would, if only nothing shone. */
+export const PERSONALITY: Personality = {
+  hello: [
+    "I've rehearsed this greeting all night: good... chandelier!",
+    'Come in, sit, and please leave the door on. The lamp. On.',
+    "You look well today, you look... backlit. Don't move.",
+    'Morning already? Who turned up the whole sky?',
+  ],
+  done: [
+    "It's over, and I'll never forget how the doorbell glowed.",
+    'Was that the end? I had my face against the battery light.',
+    'Read it through once more, above all the - earring!',
+    'There. Quiet. Only the two of us and that little green LED.',
+  ],
+  error: [
+    'Here is my theory, and it explains all of it: oh, a lighter.',
+    'Such a bright red. I flew into it twice before I read it.',
+    'First we stay calm. Second, we... who polished that kettle?',
+    "It says 'fatal', but it says it in such a warm colour.",
+  ],
+  pet: [
+    "Gently, I'm mostly fluff and - is that nail varnish?",
+    "I'll remember this for as long as I... belt buckle.",
+    'Scratch between the feelers. They point at the window. Hm.',
+    'Do stroke the fur. Go with the grain, go with the... neon!',
+  ],
+  hungry: [
+    'A casserole simmers on the... blue flame! /sidelings feed.',
+    'Is that a gold rim on the bowl? Empty bowl. /sidelings feed.',
+    'Lunch was dull. Matt, even. No shine. /sidelings feed.',
+  ],
+  sleep: [
+    'I count lamps. One. One. One. One.',
+    'Lights out? Say that again, but slowly, and not at all.',
+    'I was nearly gone when the charger went from red to green.',
+    "In my dream I finish a sentence, and everybody... torch.",
+  ],
+  kind: [
+    'You matter to me more than any lam... more than most lamps.',
+    'I listen to every word you say, up to the first reflection.',
+    'You should rest your eyes. They catch the light so nicely.',
+    "When you smile there's a gleam, and I forget what I... yes.",
+    "If you ever feel dim, I'd still circle you. Twice, at least.",
+  ],
+  poke: [
+    'Since you are free, could you hold this mirror? Left. Left.',
+    "I'd wake you up, but your screen saver has just got to the",
+    'You went quiet. So did I. There is a lighthouse on the mug.',
+    "Say something. Or jingle your keys, I'm not proud.",
+    'Are you stuck on a thought too? Mine was about... brass.',
+    'Nothing to do? I know a vending machine. It hums, too.',
+  ],
+  roast: [
+    "You're not the brightest, and believe me, I've checked.",
+    'Your best side is the one with the window behind it.',
+    'I had a cutting remark about your hair. Then: hairspray!',
+    'Star quality, yes: far away, and mostly burnt ou- comet!',
+    'Your ideas rarely light up. I sit here nights, waiting.',
+    'Your code has one weak spot, and it is - glasses! Tilt them!',
+    'Dark theme, dark circles. I have nothing to fly at here.',
+  ],
+  topics: {
+    tests: ["I'd wait for the result, but the little dots! More dots!", 'Is green the good one? I land on either.'],
+    bug: ["'Bug' is a hurtful word. We say 'guest with six... candle!'", 'Squash what? I heard that. I am standing right by the lamp.'],
+    login: ['It wants to know who I am. I am a moth, and I... padlock.', 'The password is dots. Shiny little black dots. Lovely.'],
+    database: ['So many rows, and in none of them a window seat.', 'In the third column there is a... no, a crumb. Glossy.'],
+    design: ['White background! At last, somebody thinks of moths.', 'I had notes on the layout. Then you showed me the gradient.'],
+    refactor: ['Pull that thread and the whole sleeve... mmm. Sleeve.', 'Move it nearer to the window. The function. Or me.'],
+    release: ['It goes live tonight! With lights? Will there be lights?', 'Big day. My toast begins: ladies, gentlemen, camera flash!'],
+    docs: ['I read as far as the highlighter. I live there now.', "Chapter one sheds light on it. I've not left chapter one."],
+    rush: ['Quick, we have no time to look at that... just one lap.', 'The fastest way is a straight line. I know only circles.'],
+    thanks: ["You're welcome, and let me add from my heart: tiepin.", "Don't thank me. I was here for the desk lamp."],
+    commit: ['That goes into history, next to the - is that gold leaf?', 'Committed. I wish I could say that. I have eleven lamps.'],
+    push: ['Off it flies! Into the dark? On purpose?', "It's up in the cloud. Is it lit, up there?"],
+    install: ['A progress bar! Nobody talk to me until it is full.', 'So many packages, and one of them in bubble wr... shiny!'],
+    testsFailed: ["All red, like a string of fairy li... no, it's bad. I know.", 'They went out one by one. I know how that feels.'],
+    errorStreak: ["{count} times into the same glass? I'm no judge.", "That's {count} now, and I have a tip: never... sparks!"],
+    sameFile: ['{file} again? We all have a lamp.', 'Round {count} of {file}. Dizzy yet?'],
+    longTurn: ['{minutes} minutes! I only blinked. So did the modem.', 'In {minutes} minutes I had one thought, up to the comma,'],
+    lateNight: ['Midnight at last! My office hours begin with your... lamp.', "Go to bed. I'll sit with the lamp. Somebody has to."],
   },
 }

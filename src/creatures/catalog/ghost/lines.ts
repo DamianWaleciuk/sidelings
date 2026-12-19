@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'ghost',
+    character: 'Misses everything that was ever deleted, and speaks of today as if it were long ago. Dry about it, and never sorry for itself.',
+    hobby: 'reading comments left by people who quit',
+    dishes: ['dust', 'cobweb', 'candle', 'old-letter'],
+  },
+  pl: {
+    name: 'duch',
+    character: 'Tęskni za wszystkim, co kiedykolwiek skasowano, a o dzisiaj mówi, jakby minęły lata. Siebie nie żałuje, tylko plików.',
+    hobby: 'czytanie komentarzy po ludziach, którzy odeszli',
+    dishes: ['kurz', 'pajęczyna', 'świeca', 'stary list'],
+  },
+  de: {
+    name: 'Gespenst',
+    character: 'Vermisst alles, was je gelöscht wurde, und spricht von heute, als wäre es ewig her. Trocken und ohne jedes Selbstmitleid.',
+    hobby: 'Kommentare von Leuten lesen, die längst gekündigt haben',
+    dishes: ['Staub', 'Spinnwebe', 'Kerze', 'alter Brief'],
+  },
+  es: {
+    name: 'fantasma',
+    character: 'Echa de menos todo lo que alguna vez se borró y habla de hoy como si hubieran pasado años. Con humor seco y sin dar pena.',
+    hobby: 'leer comentarios de gente que ya se fue',
+    dishes: ['polvo', 'telaraña', 'vela', 'carta vieja'],
+  },
+  fr: {
+    name: 'fantôme',
+    character: "Il regrette tout ce qu'on a supprimé un jour et parle d'aujourd'hui comme d'un lointain souvenir. Pince-sans-rire, jamais plaintif.",
+    hobby: 'lire les commentaires de ceux qui ont démissionné',
+    dishes: ['poussière', "toile d'araignée", 'bougie', 'vieille lettre'],
+  },
+  ja: {
+    name: '幽霊',
+    character: '消されたものすべてを懐かしみ、今日のことも遠い昔のように語る。しんみりしているようで、どこかとぼけている。',
+    hobby: '辞めた人が残したコメントを読むこと',
+    dishes: ['ほこり', 'くもの巣', 'ろうそく', '古い手紙'],
+  },
+  pt: {
+    name: 'fantasma',
+    character: 'Tem saudade de tudo o que já foi apagado e fala de hoje como se já tivessem passado anos. Com humor seco, sem nunca se lamentar.',
+    hobby: 'ler comentários de quem já pediu demissão',
+    dishes: ['poeira', 'teia de aranha', 'vela', 'carta antiga'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -238,5 +285,88 @@ export const LINES: Lines = {
       'Vesti o lençol. Tinha quatro olhos. Eu só levei dois.',
       'O pequeno assombrava melhor. O lençol ficou com o talento.',
     ],
+  },
+}
+
+/** Remembers today as if it were years ago, and the deleted as old friends. Everything it says is in the past tense. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'I was here before the framework. We never got on.',
+    'The door creaked. I had practised that all night.',
+    'You came back. The deleted ones never did.',
+    'I dreamt somebody had read the README. Then I woke up.',
+  ],
+  done: [
+    'It had an end. Most of my tickets never did.',
+    'I folded it up and put it with the others.',
+    "They always said 'finished'. I was there the next day.",
+    'Whatever it was, I had already started to miss it.',
+  ],
+  error: [
+    'I had pointed at it. You saw no finger.',
+    "It went cold in here. For once that wasn't my doing.",
+    'That stack trace read like my family tree.',
+    'It broke right where the old comment had said it would.',
+  ],
+  pet: [
+    'I felt that. I had to sit down on the air.',
+    'That was my good side. I had forgotten I had one.',
+    'Nobody had dusted me in years.',
+    'I nearly turned solid. It passed.',
+  ],
+  hungry: [
+    'I knocked on the bowl. It knocked back. /sidelings feed.',
+    'I set the table for dinner. None came. /sidelings feed.',
+    'I haunted your fridge. We both felt empty. /sidelings feed.',
+  ],
+  sleep: [
+    'I dreamt of line 40. We were happy there.',
+    'Boo. ...I was only talking in my sleep.',
+    'I had been tired since before the rewrite.',
+    'I rested in peace. Then somebody ran a build.',
+  ],
+  kind: [
+    'You were the first who ever knocked before deleting.',
+    'I haunted worse desks than yours. Far worse.',
+    'I had come to scare you. Then I got fond of you.',
+    'It was a draughty repo until you moved in.',
+    "You left a comment for the next one. I was the next one.",
+  ],
+  poke: [
+    'You went quiet. I checked the mirror for both of us.',
+    'Your chair creaked. I took the credit.',
+    'That idea you had? It passed me on its way out.',
+    'I moved your mouse a little. Nobody noticed.',
+    'The screen went dark. I had always liked that part.',
+    'We played statues, I thought. You won by an afternoon.',
+  ],
+  roast: [
+    'I had seen that haircut before. In an oil portrait.',
+    'You sat there like a coat somebody forgot.',
+    "Your desk was haunted. I hadn't even unpacked yet.",
+    'I went through walls. You went into them.',
+    'Your variable names scared me. I was a professional.',
+    "You wrote 'quick fix'. I was at its tenth birthday.",
+    'That jacket had died before I did.',
+  ],
+  topics: {
+    tests: ['There was a skipped test in here. It used to wave.', 'They tested everything once. It was a Tuesday.'],
+    bug: ['I knew that bug when it was only a typo.', 'That bug howled at night. The neighbours wrote to me.'],
+    login: ['My password had expired. So had I.', "It asked if I was human. I typed 'formerly'."],
+    database: ['There was a column nobody used. I lived in it.', 'Somebody dropped a table. I still heard it at night.'],
+    design: ['It was all grey once. I blended in so nicely.', 'They moved that button. I went on pressing the old spot.'],
+    refactor: ['I knew that function by its maiden name.', 'You tidied up. Those were my friends.'],
+    release: ['They all left on release day. The cake stayed.', 'It went out into the world. I only got as far as the door.'],
+    docs: ['Somebody had written it all down. I read it aloud, twice.', 'That page had one reader. I was flattered to be it.'],
+    rush: ['I was in a hurry once. It was the last thing I was.', 'It had to be done by Friday. It was always Friday.'],
+    thanks: ['Nobody had thanked me since the monolith.', 'I would have blushed. I had nothing to do it with.'],
+    commit: ["They called that one 'final' too. I kept all nine.", 'It went down in history. It was crowded in there.'],
+    push: ['It left without looking back. They all did.', 'Off it went. I had only just learnt its name.'],
+    install: ['Nine hundred strangers moved in. None said hello.', 'That package was abandoned. I had known the family.'],
+    testsFailed: ['They fell one by one. It was almost a dance.', 'Everything went red. I looked so pale beside it.'],
+    errorStreak: ['That made {count}. I had begun to name them.', '{count} in a row. I had rattled my chains for less.'],
+    sameFile: ['{file}. And they called me the haunter.', '{file} got {count} visits. I got none.'],
+    longTurn: ['{minutes} minutes passed. I had known them all.', 'In {minutes} minutes I had haunted the house, shed included.'],
+    lateNight: ['It got late. This used to be my shift.', 'Everybody had gone home. I never found out where that was.'],
   },
 }

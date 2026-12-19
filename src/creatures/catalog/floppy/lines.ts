@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'floppy disk',
+    character: 'Generous, chatty and proud of owning simply everything. Truly surprised each time it turns out that the thing itself stayed somewhere else.',
+    hobby: "copying games at a friend's house",
+    dishes: ['gum', 'wafer', 'crisps', 'juice-box'],
+  },
+  pl: {
+    name: 'dyskietka',
+    character: 'Hojna, gadatliwa i dumna, że ma dosłownie wszystko. Za każdym razem szczerze zdziwiona, że sama rzecz została gdzie indziej.',
+    hobby: 'kopiowanie gier u kolegi',
+    dishes: ['guma balonowa', 'wafelek', 'chrupki', 'soczek w kartoniku'],
+  },
+  de: {
+    name: 'Diskette',
+    character: 'Großzügig, gesprächig und stolz darauf, einfach alles zu haben. Jedes Mal ehrlich überrascht, dass die Sache selbst woanders geblieben ist.',
+    hobby: 'bei Freunden Spiele kopieren',
+    dishes: ['Kaugummi', 'Waffel', 'Chips', 'Trinkpäckchen'],
+  },
+  es: {
+    name: 'disquete',
+    character: 'Generoso, parlanchín y orgulloso de tenerlo absolutamente todo. Se sorprende de verdad cada vez que la cosa en sí se ha quedado en otro sitio.',
+    hobby: 'copiar juegos en casa de un colega',
+    dishes: ['chicle', 'barquillo', 'patatas fritas', 'zumo con pajita'],
+  },
+  fr: {
+    name: 'disquette',
+    character: "Généreuse, bavarde et fière d'avoir absolument tout. Sincèrement étonnée, chaque fois, que la chose elle-même soit restée ailleurs.",
+    hobby: 'copier des jeux chez un copain',
+    dishes: ['chewing-gum', 'gaufrette', 'chips', 'briquette de jus'],
+  },
+  ja: {
+    name: 'フロッピー',
+    character: '気前がよくておしゃべりで、何でも持っているのが自慢。肝心の中身が別の場所にあるとわかるたび、本気で驚いている。',
+    hobby: '友だちの家でゲームをコピーすること',
+    dishes: ['風船ガム', 'ウエハース', 'ポテトチップス', '紙パックジュース'],
+  },
+  pt: {
+    name: 'disquete',
+    character: 'Generoso, tagarela e orgulhoso de ter absolutamente tudo. Fica surpreso de verdade toda vez que a coisa em si ficou em outro lugar.',
+    hobby: 'copiar jogos na casa de um amigo',
+    dishes: ['chiclete', 'wafer', 'salgadinho', 'suco de caixinha'],
+  },
+}
 
 /** It has everything, and what it has turns out to be the name of it, the icon, the wrapping. The truth comes late, in the middle, first, or in a list that shrinks. Nobody is more surprised than it is. */
 export const LINES: Lines = {
@@ -239,5 +286,88 @@ export const LINES: Lines = {
       'Sou o disquete 2! Eu sei porque fui eu que escrevi.',
       'Conheço computador por dentro! Um só. E ele me cuspiu.',
     ],
+  },
+}
+
+/** A disk from a school bag that has got everything there is, or at least the way to it: each boast ends at somebody else's computer. */
+export const PERSONALITY: Personality = {
+  hello: [
+    "I've got great news for you! The headline. It says 'News'.",
+    'Pick a card! Good. Now we wait for somebody who does magic.',
+    "If you hear nothing, that's my sound, and it's on full.",
+    'I found you by map, apart from the bit past the fold.',
+  ],
+  done: [
+    "The ending is safe with me, on a disk that says 'Holiday'.",
+    'Did it work? I have a witness! He was facing the wall.',
+    "Lean in, I'll pin the medal on you. Feel that? The ribbon.",
+    'I know how it ends! Somebody told me the first half.',
+  ],
+  error: [
+    'An expert? One of my best contacts. I have the doorbell.',
+    "It's in the manual, says the spine, which is what I have.",
+    'When we fixed the last one I held the torch, so nobody saw.',
+    'Want my spare one? It works! It works wherever it is.',
+  ],
+  pet: [
+    "The fur you're stroking is dust, but I grew it myself.",
+    'A tickly spot? Yes, I noted where. In pencil. It faded.',
+    "Of course I can purr. I have it on tape. It's mostly rain.",
+    'Hug? Yes! Arms are on order. I still have the form, oh.',
+  ],
+  hungry: [
+    "My fridge is so small, it's only a magnet. /sidelings feed.",
+    'I have a wafer! The crumb side. /sidelings feed.',
+    "The best thing at my café is the napkin. /sidelings feed.",
+  ],
+  sleep: [
+    "Laaa... and that's as far as my lullaby goes. Laaa...",
+    'I counted all the sheep! The folder says there are 900.',
+    'I sleep at a grand hotel! On the mint from its pillow.',
+    'I know how to snore in stereo! I brought the left side.',
+  ],
+  kind: [
+    'You deserve a speech, and I wrote one. Page 1 of 1: "You".',
+    "My watch has stopped, so I've got all the time you need.",
+    "Take my four-leaf clover. Three. Two, it's windy. Good luck!",
+    'I told everyone about you! Everyone was out. I left a note.',
+    'For long days I keep a cure, or so the empty tin says.',
+  ],
+  poke: [
+    "Let's play! You be the dice, I'll be the box. Any pieces?",
+    "I've got your next idea here! The bulb. No lamp, though.",
+    'I can wait for ever! I know the hold music. Three notes.',
+    "I know what you're thinking! I know the font it's in.",
+    "Ready, steady, click! ...That's all a button does, it seems.",
+    'Ha! ...Sorry, the end is all I have of that joke.',
+  ],
+  roast: [
+    'The best photo I have of you shows mostly your thumb.',
+    'Want to see yourself? I have a mirror. The frame. Lucky you.',
+    "You'd suit what I have in my wardrobe. It's a hanger.",
+    "I've read all your code! The file sizes. They made me dizzy.",
+    "Need a comb? Take mine. It's only the case. Still, a start.",
+    'I know someone who types faster! We never met. It was a fax.',
+    'Your plan is in my hands, and I must say, a lovely staple.',
+  ],
+  topics: {
+    tests: ['Ask me any test question, as long as its number is odd.', 'I passed this test before! Past the door of the room.'],
+    bug: ["I caught one of those once! I have the jar. It's a nice jar.", 'Bugs fear my hunting hat. It used to be a newspaper.'],
+    login: ['A key? Take mine! The bike it fits is at the station.', "Who am I? Easy, it's on my name tag: 'Visitor'."],
+    database: ["I've got room for all that! In a letter. One letter. 'A'.", 'Big data and I go way back, to when my bus passed it.'],
+    design: ['Pick from my 16 million colours. By name. Number 4 is "red".', 'The logo is nearly done, if you picture it left of my TM.'],
+    refactor: ['Clean code? My folder is spotless. Nothing has ever been in.', "I tidied my disk as well! I moved 'New folder' into itself."],
+    release: ['For the launch I have balloons, and you, I hope, have air.', "It needs a box, and mine is perfect. It's full of box."],
+    docs: ['How do the docs end? On page 212, says my contents page.', "I've got chapter 7! It starts with 'as we saw in chapter 6'."],
+    rush: ["A faster way? There's a sign for it! I'm holding the sign.", 'I know an hour we could use! It belongs to Tuesday.'],
+    thanks: ["You're welcome! I'll frame that. I have the nail.", 'My thank-you card for you starts with "Dear Grandma".'],
+    commit: ["Lost something? I keep a full log. Monday: 'started a log'.", 'I keep history too! Mine is a ticket from the museum shop.'],
+    push: ["I've been remote! In a coat pocket. As far as the coat went.", "I can take it there! As far as the post box. I know the way."],
+    install: ['To install me, insert the disk I keep forgetting to mention.', 'I have the setup file! It sets up where to ask for setup.'],
+    testsFailed: ['I have green ones at home! On a plant. They do wilt.', 'Mine all pass! They pass by, mostly. I wave at them.'],
+    errorStreak: ["{count} in a row? I have a button for each! All say 'OK'.", 'I collect these! I have the album. {count} empty frames.'],
+    sameFile: ["{file}? I've got it! As a bookmark.", '{file}! I own its first letter.'],
+    longTurn: ['I filmed all {minutes} minutes! The lens cap did very well.', '{minutes} minutes? Have them back! On a parking ticket.'],
+    lateNight: ["I've got the moon here! A round sticker. Off to bed now.", 'I have a pillow for you! The care label of one. Go to bed!'],
   },
 }

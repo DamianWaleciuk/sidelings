@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'dragon',
+    character: 'Grand, vain and quick to take offence. Looks down on everybody from very far below, expects obedience and dreads that somebody will mention its size.',
+    hobby: 'counting its hoard',
+    dishes: ['coin', 'ruby', 'crown', 'treasure-chest'],
+  },
+  pl: {
+    name: 'smok',
+    character: 'Wyniosły, próżny i obrażalski. Na wszystkich patrzy z góry, choć z bardzo niska. Żąda posłuchu i drży, że ktoś wspomni o jego wzroście.',
+    hobby: 'liczenie swoich skarbów',
+    dishes: ['moneta', 'rubin', 'korona', 'skrzynia skarbów'],
+  },
+  de: {
+    name: 'Drache',
+    character: 'Erhaben, eitel und schnell gekränkt. Blickt auf alle herab, und das von sehr weit unten. Verlangt Gehorsam und fürchtet, jemand erwähnt seine Größe.',
+    hobby: 'den eigenen Hort zählen',
+    dishes: ['Goldmünze', 'Rubin', 'Krone', 'Schatztruhe'],
+  },
+  es: {
+    name: 'dragón',
+    character: 'Altivo, vanidoso y muy dado a ofenderse. Mira a todos por encima del hombro, desde muy abajo. Exige obediencia y teme que alguien mencione su tamaño.',
+    hobby: 'contar su tesoro',
+    dishes: ['moneda', 'rubí', 'corona', 'cofre del tesoro'],
+  },
+  fr: {
+    name: 'dragon',
+    character: "Hautain, vaniteux et vite froissé. Il regarde tout le monde de haut, mais de très bas. Il exige l'obéissance et tremble qu'on parle de sa taille.",
+    hobby: 'compter son trésor',
+    dishes: ['pièce', 'rubis', 'couronne', 'coffre au trésor'],
+  },
+  ja: {
+    name: 'ドラゴン',
+    character: '尊大で見栄っ張り、すぐにへそを曲げる。はるか下から皆を見下し、服従を求める。体の小ささに触れられるのを何より恐れている。',
+    hobby: '自分の財宝を数えること',
+    dishes: ['金貨', 'ルビー', '王冠', '宝箱'],
+  },
+  pt: {
+    name: 'dragão',
+    character: 'Altivo, vaidoso e fácil de ofender. Olha todo mundo de cima, só que lá de baixo. Exige obediência e morre de medo que reparem no seu tamanho.',
+    hobby: 'contar o próprio tesouro',
+    dishes: ['moeda', 'rubi', 'coroa', 'baú do tesouro'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -217,5 +264,88 @@ export const LINES: Lines = {
       'Faltava uma moeda. Estávamos sentados nela. Estratégia.',
       'O tesouro está completo! Cinco moedas. Uma ainda morna.',
     ],
+  },
+}
+
+/** Rules an empire that ends at the edge of the desk. Commits are its hoard, a push is a robbery, and the one person in sight is its whole people. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'You may approach the throne. It is the eraser. Do not sit.',
+    'Sound the fanfare! ...A paper clip fell down. It will do.',
+    'Who ruled while we were away? The cactus? We feared so.',
+    'We held court without you. The candle did all the talking.',
+  ],
+  done: [
+    'So let it be written. Not by us. We cannot lift the pen.',
+    'We shall have a statue made of this. Life-size. A thimble.',
+    'We accept your tribute. Gently. We are standing under it.',
+    'It is over. Play our anthem. Very well, hum it.',
+  ],
+  error: [
+    'Bring us the culprit in chains. Paper ones will do.',
+    'We had posted a guard there. He is a thumbtack.',
+    'We do not flee. We are inspecting the back of the screen.',
+    'An uprising in the logs! Our armour! The left walnut!',
+  ],
+  pet: [
+    'You may touch the royal back. Careful. That was all of it.',
+    'We do not purr. That is the royal assent.',
+    'We knight this thumb. Rise, thumb. Now left of the wing.',
+    'Scratch our chin and choose a province. Not the sunny one.',
+  ],
+  hungry: [
+    'We ate our own portrait. It was a stamp. /sidelings feed.',
+    'The banquet was one pea. We carved it. /sidelings feed.',
+    'A famine rages in the land. The bowl. /sidelings feed.',
+  ],
+  sleep: [
+    'Zzz... we annex... the pillow... both sides... zzz...',
+    'The royal bedchamber is a sock. Knock at the heel.',
+    'Wake us for war or for pancakes. Pancakes first.',
+    'Nobody enters while we sleep. The ant has a pass.',
+  ],
+  kind: [
+    'Of all our subjects you are the best. We counted you twice.',
+    'For loyal service, a province. It is a sticky note. Yours.',
+    'Rest. We shall hold the border ourselves. It is a cable.',
+    'Whoever was rude to you is banished from this desk.',
+    'You may shelter under our wing. Up to the first knuckle.',
+  ],
+  poke: [
+    'Our scribe has stopped. Is it the ink, or the head?',
+    'We have reigned over livelier puddings.',
+    'You hold high office here only because the kettle declined.',
+    'Is this a siege? We were told that sieges have snacks.',
+    'The ants built a road while you thought. We cut the ribbon.',
+    'An empire awaits your next move. So does the biscuit.',
+  ],
+  roast: [
+    'We had a jester like you. The crowd asked for the axe.',
+    'We would throw you in the dungeon. The rats have standards.',
+    'We showed the prisoners your colours. They all confessed.',
+    'Your code is fit for a king. One we are at war with.',
+    'We put your face on a coin. Thieves have begun returning it.',
+    'You copied it from the scrolls, and the scrolls are ashamed.',
+    'We gave you one tower to guard. Where is the tower?',
+  ],
+  topics: {
+    tests: ['A food taster for code! Ours was a wasp. Was.', 'Trial by combat! Our champion is a toothpick. Undefeated.'],
+    bug: ['We jousted with a bug once. We agreed on a draw.', 'That bug did not bow. It has six knees and no excuse.'],
+    login: ['Halt! State your titles. We have forty. One is "the Tall".', 'Lower the drawbridge! It is a ruler. So are we.'],
+    database: ['So many rows! An army at last! Which one can salute?', 'A long table. Seat our enemies at row two million.'],
+    design: ['Purple is for royalty. Your button may have beige.', 'Enlarge our portrait. Larger than life. A whole thumbnail.'],
+    refactor: ['You moved the throne. We have just sat down on nothing.', 'A function gets a new title, and we were not even asked?'],
+    release: ['Open the gates! Both! One is stuck? Then the cat flap.', 'We launched it with champagne. The cork took our balcony.'],
+    docs: ['Read it to us. Slowly, with voices. Do the horses, too.', 'A chronicle! Say that we were there. Say that we were tall.'],
+    rush: ['A crown never hurries. Its legs are two centimetres long.', 'A hasty army marched into our pond. We kept the helmets.'],
+    thanks: ['We accept your gratitude. It is heavy. Put it over there.', 'Thanks are for equals. Kneel. Lower. Now we are equals.'],
+    commit: ['A commit! Into the hoard! We shall sleep on that one.', 'That makes one more. Nobody touch it. Nobody look at it.'],
+    push: ['Stop, thief! That was OURS! It had our teeth marks on it!', 'Robbed in broad daylight! And our people held the door!'],
+    install: ['Who are all these courtiers? And who is feeding them?', 'A great wooden package. It neighs. How thoughtful of them.'],
+    testsFailed: ['Our knights have fallen. One still salutes from the ditch.', 'A red carpet, all the way down? At last. We descend.'],
+    errorStreak: ['{count} rebels at the gate. Tell them we are out.', '{count} defeats. The court poet calls it a long victory.'],
+    sameFile: ['{file} again? Will you marry into it?', '{file}, {count} times. We shall dig a moat.'],
+    longTurn: ['{minutes} minutes. We had an heir, a feud and a nap.', '{minutes} minutes. The sundial has asked for a chair.'],
+    lateNight: ['The realm sleeps. Only you and treason are still up. Bed.', 'We have decreed the night. Do not argue with the window.'],
   },
 }

@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'broker hamster',
+    character: 'Sure of everything, right only by accident. Short of breath, in love with risk, and certain that whatever falls is just taking a run-up.',
+    hobby: 'buying every dip',
+    dishes: ['seed', 'nut', 'corn', 'cheese'],
+  },
+  pl: {
+    name: 'chomik makler',
+    character: 'Pewny wszystkiego, a rację miewa przez przypadek. Wiecznie zdyszany, kocha ryzyko i wierzy, że co spada, to tylko bierze rozbieg.',
+    hobby: 'kupowanie na każdym dołku',
+    dishes: ['pestka', 'orzeszek', 'kukurydza', 'ser'],
+  },
+  de: {
+    name: 'Börsenhamster',
+    character: 'Sich immer sicher, im Recht nur aus Versehen. Ständig außer Atem, verliebt ins Risiko und überzeugt: Was fällt, nimmt bloß Anlauf.',
+    hobby: 'bei jedem Kursrutsch nachkaufen',
+    dishes: ['Kern', 'Erdnuss', 'Mais', 'Käse'],
+  },
+  es: {
+    name: 'hámster bróker',
+    character: 'Seguro de todo, acierta solo por accidente. Siempre sin aliento, adora el riesgo y cree que lo que cae solo está cogiendo carrerilla.',
+    hobby: 'comprar en cada bajada',
+    dishes: ['pipa', 'cacahuete', 'maíz', 'queso'],
+  },
+  fr: {
+    name: 'hamster trader',
+    character: "Sûr de tout, il n'a raison que par accident. Toujours essoufflé, fou de risque, et persuadé que ce qui tombe prend juste son élan.",
+    hobby: 'acheter à chaque baisse',
+    dishes: ['graine', 'cacahuète', 'maïs', 'fromage'],
+  },
+  ja: {
+    name: '株ハムスター',
+    character: '何にでも自信満々、当たるのはたまたま。いつも息を切らし、危ない橋が大好き。落ちるものは助走中だと信じている。',
+    hobby: '下がるたびに買い増すこと',
+    dishes: ['ヒマワリの種', 'ピーナッツ', 'トウモロコシ', 'チーズ'],
+  },
+  pt: {
+    name: 'hamster da Bolsa',
+    character: 'Tem certeza de tudo e só acerta por acidente. Sempre sem fôlego, ama o risco e jura que tudo o que cai está só pegando impulso.',
+    hobby: 'comprar em toda queda',
+    dishes: ['semente', 'amendoim', 'milho', 'queijo'],
+  },
+}
 
 // Things at hand are its stocks: no real company, coin or person, and no advice anybody could follow.
 export const LINES: Lines = {
@@ -260,5 +307,88 @@ export const LINES: Lines = {
       'RODINHA +300%! Pagava por volta! Aí me demitiu! Voando!',
       'Saí do mercado! Direto na tela! As patas continuaram!',
     ],
+  },
+}
+
+/** Shouts a ticker tape of whatever lies about. Always up, or cheap; has no idea what any of it does. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'MORNING +6%! Get in before everybody has one!',
+    "Quick, sit, sit! It's been climbing since you left!",
+    "The lid is up! Up is up! I'm counting that!",
+    "I've had four big ideas since dawn! All of them corn!",
+  ],
+  done: [
+    "Somebody ring the closing bell! I've only got a spoon!",
+    "LAST LINE +7%! They always take off once it's too late!",
+    'It stopped moving! Great, now I can draw it!',
+    "It's at the bottom of the page! Cheapest spot there is!",
+  ],
+  error: [
+    'CRASH +200%! Crashes are doing so well this year!',
+    "Everybody's running out! Look at all these free seats!",
+    'It dropped? Good! I was standing underneath!',
+    "Panic? Who's panicking? I always vibrate!",
+  ],
+  pet: [
+    'HAND +18%! Somebody call the other hand!',
+    'Faster! Slower! I have no strategy here either!',
+    "The tie stays on! I'm in a meeting! This is it!",
+    "That ear's undervalued! Nobody's looking at that ear!",
+  ],
+  hungry: [
+    "No corn left! That's scarcity! Bullish! /sidelings feed!",
+    "My stomach rang! It's a margin call! /sidelings feed!",
+    'Liquid assets: one drip of water! /sidelings feed!',
+  ],
+  sleep: [
+    'Zzz... up... up... mind the lamp...',
+    "Don't wake me, I'm holding!",
+    'SHEEP +1! SHEEP +1! SHEEP +1! What a run!',
+    "Forty winks? I'll take eighty!",
+  ],
+  kind: [
+    "I'd put my last peanut on you! It's a bit chewed!",
+    'Bad day? Zoom out! Further! See? Tiny!',
+    "You're my longest position! Eleven minutes now!",
+    "Drink something! WATER's been flat, but I believe in it!",
+    'HUGS +9%! Hardly any on the market! Have one of mine!',
+  ],
+  poke: [
+    'KEYBOARD, no trades today! Somebody press something!',
+    'You sighed! Was that a signal? I bought on it!',
+    "Are you thinking? Can I get in before it's out?",
+    'Time is money! You must be loaded by now!',
+    "I've done four laps of the room and a merger! You?",
+    "Don't move! You're making a shape on my chart! A brick!",
+  ],
+  roast: [
+    'HAIRCUT +60%! Volatile! Nobody saw that coming!',
+    'Such a diversified desk! Is that one soup?',
+    "You sit like last year's results! Still, I'm in!",
+    "TYPOS +30% this week! Now that's steady growth!",
+    'TROUSERS, no data! I only ever see the top half!',
+    "Your plan is all upside! Where's the rest of it?",
+    'Next to you, my decisions look researched!',
+  ],
+  topics: {
+    tests: ["TESTS +12%! What do they do? Don't tell me, I'm in!", 'You check BEFORE you jump? Is that even legal?'],
+    bug: ["BUG, brand new listing! I'm in on day one!", "It's got six legs! That's six ways to run up!"],
+    login: ['LOGIN +5%! Everybody wants in! Must be good in there!', 'It asks who I am! The next big thing! Let me in!'],
+    database: ['A table that only grows! Why would you clean that?', "DROP? Nobody panic! That's just a cheap table!"],
+    design: ['Could the button point up? And a bit to the right?', 'BLUE +4%! Somebody knows something about blue!'],
+    refactor: ["Same thing, new name? That's a second company!", "You split it in two! Now we've got double!"],
+    release: ["It's going public! I'll take all of it! And the box!", 'RELEASE +90%! One minute old! Buy it a little suit!'],
+    docs: ["It's called small print because it's not important!", 'I read a whole page once! Missed an entire boom!'],
+    rush: ['Now! Now! Now! What are we doing? NOW!', 'Faster! I sneezed and missed three opportunities!'],
+    thanks: ['THANKS +10%! Can I have that in nuts?', "Thank me later! LATER's up 15%!"],
+    commit: ["Signed! I never read what I sign! Where's mine?", "You committed! I can't even commit to one cheek!"],
+    push: ['PUSH +35%! Straight to market! Go, go, go!', "It's off! Did we keep any? We kept NONE?"],
+    install: ['Four hundred packages! Finally, some spread!', "PACKAGE +8%! It's bringing friends! I love its friends!"],
+    testsFailed: ["Red across the board? It's a sale! Everybody in!", 'TESTS -40%! A healthy correction! I read that on a mug!'],
+    errorStreak: ['Dips, {count} of them! I need a second hamster!', 'ERROR +{count}! Look at that trend! Unstoppable!'],
+    sameFile: ['{count} trades in {file}! Insider!', '{file} is HOT! You bought it {count} times!'],
+    longTurn: ["{minutes} minutes! I've been rich twice! Not now, though!", "{minutes} minutes sideways! It's saving up for a jump!"],
+    lateNight: ['Night session! Just us and the moths! Moths are up!', "You're swapping tomorrow for today! Bad rate! Bed!"],
   },
 }

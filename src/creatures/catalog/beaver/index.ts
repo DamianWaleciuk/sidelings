@@ -1,10 +1,8 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
-import { ABOUT } from './about'
 import { EAR_FLAT, ENCORE, TAIL_GONE } from './encore'
-import { LINES } from './lines'
+import { ABOUT, LINES, PERSONALITY } from './lines'
 import { MENU } from './menu'
-import { PERSONALITY } from './personality'
 import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 

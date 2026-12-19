@@ -276,7 +276,7 @@ The layout of the code and its rules are in [CLAUDE.md](CLAUDE.md), the decision
 <summary>Add a creature</summary>
 
 1. `npm run new -- red-panda` makes `src/creatures/catalog/red-panda/` from a starter drawing.
-2. Draw its left half in `index.ts`, from which all frames are built, and say in `manner` how it speaks. Its four foods go in `menu.ts`, its two big scenes in `special.ts` and `encore.ts`, what it does when clicked in `reactions.ts` and its words in `about.ts`, `lines.ts` and `personality.ts`. What every creature must have is in [src/creatures/CLAUDE.md](src/creatures/CLAUDE.md).
+2. Draw its left half in `index.ts`, from which all frames are built, and say in `manner` how it speaks. Its four foods go in `menu.ts`, its two big scenes in `special.ts` and `encore.ts`, what it does when clicked in `reactions.ts` and its words in `lines.ts`. What every creature must have is in [src/creatures/CLAUDE.md](src/creatures/CLAUDE.md).
 3. `npm run preview -- red-panda` draws only this one: every pose, every animation and its food, in `.preview/`.
 4. `npm run check` tells whether it keeps the rules.
 

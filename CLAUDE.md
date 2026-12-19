@@ -8,7 +8,7 @@ For other people to install, so keep the code small, typed and tested. Talk to t
 - `npm run new -- <id>`: adds `src/creatures/catalog/<id>/` from a starter drawing and rebuilds the registry and the number of creatures in the README. Run it with no id after deleting a creature, and take its import and its line in `OWN` out of `tests/reactions.test.ts`, which does not load otherwise.
 - `npm run preview -- <id>`: writes `.preview/<id>.png` (every pose), `.gif` (every animation), `-burst.png` and `-burst.gif` (its burst, step by step and playing) and `-food.png` (its menu), and lists colour clashes. Without an id it does every creature and opens a page with all of them. None of it is in git.
 - `npm run media [-- <scene>]`: makes the GIFs of the README again in `media/`, with the drawing code of the mod and a Chrome or Edge of the computer. `-- <scene> --at <ms>` writes one moment of it to `.preview/`. `icon` and `social` are still: the icon of the plugin, and the picture GitHub shows with a link, which is uploaded by hand in the settings of the repository. Run it after a change to how something on them looks.
-- `npm run check`: types, that no creature draws while it loads, `claude plugin validate`, `claude plugin test`. Run it before calling anything done. `npx tsx scripts/check-load.ts --all` tells how much each creature does while it loads.
+- `npm run check`: types, that no creature draws while it loads, that git holds no more files than allowed, `claude plugin validate`, `claude plugin test`. Run it before calling anything done. `npx tsx scripts/check-load.ts --all` tells how much each creature does while it loads.
 - Try it live: `claude --plugin-dir .`, then `/sidelings feed [amount] | punish [amount] | stats | profile | pets [name | hide] | settings | pet | sleep | wake | language [name] | gender [he | she | any] | happy | special | sad | bored | eat | work | idle | petted | hurt | grave | risen`.
 
 `npm run check` needs `.claude-plugin/types/`, which Claude Code writes the first time it loads the mod with `--plugin-dir`.
@@ -51,7 +51,7 @@ Rules:
 
 - The repository is its own marketplace (`.claude-plugin/marketplace.json`), so what is pushed to `main` is what people install. It is made to pass the checks of Anthropic's directory.
 - No `package-lock.json` in git: with one beside `package.json`, Claude Code installs our development tools for everybody who installs the mod, and the directory holds the plugin for a reviewer. So the versions in `package.json` are exact.
-- Pictures in the README are in Markdown, not `<img>`, and at most 512 files and nothing but images over 256 KiB are in git: the directory asks for it.
+- Pictures in the README are in Markdown, not `<img>`, and at most 512 files and nothing but images over 256 KiB are in git: the directory asks for it, and `npm run check` refuses more files (`scripts/check-files.ts`).
 - What is sent or stored is told in `PRIVACY.md` and the README: change them together with the code.
 
 ## Versions and commits

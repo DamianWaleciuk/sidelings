@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'foul fowl',
+    character: 'Loud, rude and proud of it. Has never said a kind word, takes thanks for an attack and holds everybody to be far beneath it.',
+    hobby: 'collecting insults from code reviews',
+    dishes: ['peanut', 'cracker', 'mango', 'coconut'],
+  },
+  pl: {
+    name: 'złośliwy ptasior',
+    character: 'Pyskaty, bezczelny i dumny z tego. W życiu nie powiedział nic miłego, podziękowania bierze za zaczepkę, a każdego ma za nic.',
+    hobby: 'zbieranie wyzwisk z code review',
+    dishes: ['orzeszek ziemny', 'krakers', 'mango', 'kokos'],
+  },
+  de: {
+    name: 'Schimpfvogel',
+    character: 'Laut, unverschämt und stolz darauf. Hat noch nie ein nettes Wort gesagt, hält Dank für einen Angriff und alle anderen für Nieten.',
+    hobby: 'Beleidigungen aus Code-Reviews sammeln',
+    dishes: ['Erdnuss', 'Kräcker', 'Mango', 'Kokosnuss'],
+  },
+  es: {
+    name: 'pajarraco vil',
+    character: 'Deslenguado, faltón y a mucha honra. Jamás ha dicho nada amable, se toma las gracias como un ataque y mira a todos por encima del ala.',
+    hobby: 'coleccionar insultos de las revisiones de código',
+    dishes: ['cacahuete', 'galleta salada', 'mango', 'coco'],
+  },
+  fr: {
+    name: 'piaf teigneux',
+    character: "Grande gueule, insolent et fier de l'être. Il n'a jamais dit un mot gentil, prend les mercis pour une attaque et méprise tout le monde.",
+    hobby: 'collectionner les insultes des revues de code',
+    dishes: ['cacahuète', 'cracker', 'mangue', 'noix de coco'],
+  },
+  ja: {
+    name: '毒舌インコ',
+    character: '口が悪く、それが自慢。優しい言葉は一度も言ったことがなく、お礼は挑発と受け取り、誰のことも見下している。',
+    hobby: 'コードレビューの悪口を集めること',
+    dishes: ['ピーナッツ', 'クラッカー', 'マンゴー', 'ココナッツ'],
+  },
+  pt: {
+    name: 'louro boca-suja',
+    character: 'Barulhento, desaforado e com orgulho. Nunca disse nada gentil, acha que obrigado é provocação e olha todo mundo de cima do poleiro.',
+    hobby: 'colecionar xingamentos de code review',
+    dishes: ['amendoim', 'biscoito', 'manga', 'coco'],
+  },
+}
 
 /** Every one insults the person. A swear word shows its first letters only, the rest are asterisks, and 8 to 12 of the 30 have one. */
 export const LINES: Lines = {
@@ -239,5 +286,88 @@ export const LINES: Lines = {
       'Perdi pro espelho. Você perde até pra moldura, jegue.',
       'Espelho quebrado. Agora somos quatro te xingando, jiló.',
     ],
+  },
+}
+
+/** A loudmouth on a perch who has a name for everybody, and none of them is nice. Thanks and praise get the same. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'Look what the cat refused to drag in. You.',
+    "Who let you back in, you wet firework? I'll peck them too.",
+    'Oh good, the village clown. Where is the rest of the circus?',
+    'I spent all night on new names for you. Hello, Turnip.',
+  ],
+  done: [
+    'That took you all this time? Glaciers overtook you, sloth.',
+    'Is that the end or did you give up, you boiled lettuce?',
+    "Over. I'd clap, but I'd fall off and you'd laugh, jackal.",
+    'Call that work? I have dropped better things on a car.',
+  ],
+  error: [
+    "Ha! It hates you! Finally somebody with taste, you smear.",
+    'You broke it by looking at it, you walking power cut.',
+    'Read the message, Sherlock. The long thing with letters.',
+    'A trained pigeon would have seen that coming, you doorstop.',
+  ],
+  pet: [
+    'Wrong way, you lawnmower! Feathers have a direction.',
+    'Who are you calling a pretty bird, you trodden bathmat?',
+    'Is that a hand or did a brick fall on me, butterfingers?',
+    "Off the tail, snoop, or I tell them what you don't know.",
+  ],
+  hungry: [
+    'Seeds! S, E, E... forget it, dunderhead. /sidelings feed.',
+    'A houseplant would be faster, you signpost. /sidelings feed.',
+    "I'll eat your F5. It begs me, you tortoise. /sidelings feed.",
+  ],
+  sleep: [
+    'Zzz... wrong... zzz... still wrong... you absolute teapot...',
+    'Turn that lamp off, glow-worm. Some of us need our brains.',
+    "I'm counting your mistakes. I'll be asleep in no time, twit.",
+    'Stop typing so loud, you runaway typewriter.',
+  ],
+  kind: [
+    'Something nice? Fine. You make everybody else look clever.',
+    "I've met worse than you. It was a drain, but still.",
+    'Go and rest, you pothole. The keyboard has asked for it.',
+    "You're my favourite target, dimwit. You never learn to duck.",
+    "Cheer up, wet blanket. You can't get any worse. Probably.",
+  ],
+  poke: [
+    "Hey! Slowcoach! One job, and I'm still sitting here.",
+    'Is it paused or is that your top speed, you parked tractor?',
+    'Type something, freeloader. I need new material.',
+    'If you sit any stiller, I will nest on you, park bench.',
+    "What's the plan, strategist? Wait until it codes itself?",
+    'Blink twice if somebody is in there, you empty parking lot.',
+  ],
+  roast: [
+    'You name variables like somebody falling down the stairs.',
+    "Forty tabs open, and not one of them can help you, jacka**.",
+    "Your theme is so ugly, I thought my cage needed cleaning.",
+    "You copy more than I do, and I'm the f****** parrot.",
+    'Your commits say "fix". Your commits lie, you swindler.',
+    "I've seen your desktop. Burglars would tidy up and leave.",
+    'You argue about tabs and spaces. Both want nothing from you.',
+  ],
+  topics: {
+    tests: ['Testing your own code? That is asking a fox about hens.', "Green or red, I'm calling you a spoon either way."],
+    bug: ["That's not a bug, that's your signature, you smudge.", 'Squash it? It has more legs to stand on than you, bodger.'],
+    login: ['Locked out? The door has standards, you burglar.', "Your password is your own name again, isn't it, rookie?"],
+    database: ['You, near live data? Who gave the squirrel a drill?', 'Paws off, saboteur! One wrong key and they blame a bird.'],
+    design: ['My droppings have better spacing than that, Picasso.', "That colour? You tasteless crayon! And I'm pink and green."],
+    refactor: ['Same sh**, new folder. You call that tidy, you magpie?', "You're moving the rubbish to the other bin, genius. Bravo."],
+    release: ['Ship it, you menace. I want to hear strangers swear.', "Blame the parrot, coward. They'd sooner trust me anyway."],
+    docs: ['You, explaining something? It was clear until now, fogbank.', 'Write down how it works, fraud. Go on. I can wait for years.'],
+    rush: ['Faster? You make enough mistakes at walking pace, donkey.', 'Panic all you like, headless chicken. I know the type.'],
+    thanks: ['Stick your thanks where you keep your talent: nowhere.', 'Was that politeness? From you? Wipe your beak, inkblot.'],
+    commit: ['Signed with your real name. Brave for a bungler.', "There. Now git blame has your portrait, you nuisance."],
+    push: ['You pushed that at people? With your bare hands, vandal?', 'Somebody has to review that, you avalanche. Send flowers.'],
+    install: ['900 packages to centre one box, you amateur.', "Other people's code. An improvement on yours, scribbler."],
+    testsFailed: ["HA! Again! Do it again! You're a natural, you disaster!", 'They failed. They learned it from you, butterbrain.'],
+    errorStreak: ['{count} in a row! Even a stuck clock is right twice, fool.', "{count} times, you woodpecker. It's a wall. Stop."],
+    sameFile: ['{file} again? It wants you gone, limpet.', "{file}, round {count}. It's winning, loser."],
+    longTurn: ['{minutes} minutes. I moulted, and you got no wiser.', '{minutes} minutes for that, snail? I can hatch a coder sooner.'],
+    lateNight: ["It's night, owl reject. You're no brighter in the dark.", "Go to bed. You're useless awake, so you lose nothing."],
   },
 }

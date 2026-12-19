@@ -9,11 +9,9 @@ import { LANGUAGE_CODES } from '../src/language'
 import { CREATURES_DIR, writeRegistry } from './registry'
 
 const starter = (id: string) => `import { createCreature } from '../../model/recipe'
-import { ABOUT } from './about'
 import { ENCORE } from './encore'
-import { LINES } from './lines'
+import { ABOUT, LINES, PERSONALITY } from './lines'
 import { MENU } from './menu'
-import { PERSONALITY } from './personality'
 import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
 
@@ -172,23 +170,19 @@ export const REACTIONS: Reactions = {
 const todo = (occasion: string, count: number) =>
   `    ${occasion}: [${Array.from({ length: count }, (_, index) => `'TODO ${occasion} ${index + 1}'`).join(', ')}],`
 
-const starterLines = () => `import type { Lines } from '../../model/lines'
-
-/** What only this creature would say. "special" and "encore" are about its two big scenes, each said right after it. The check refuses every TODO. */
-export const LINES: Lines = {
-${LANGUAGE_CODES.map(code => `  ${code}: {\n${Object.entries(OWN_LINES).map(([occasion, count]) => todo(occasion, count)).join('\n')}\n  },`).join('\n')}
-}
-`
-
-const starterAbout = () => `import type { Abouts } from '../../model/about'
+const starterLines = () => `import type { Abouts } from '../../model/about'
+import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
 
 /** The dishes are in the order of the menu, and the English ones are its ids. */
 export const ABOUT: Abouts = {
 ${LANGUAGE_CODES.map(code => `  ${code}: { name: 'TODO', character: 'TODO', hobby: 'TODO', dishes: ['bite', 'snack', 'meal', 'feast'] },`).join('\n')}
 }
-`
 
-const starterPersonality = () => `import type { Personality } from '../../model/personality'
+/** What only this creature would say. "special" and "encore" are about its two big scenes, each said right after it. The check refuses every TODO. */
+export const LINES: Lines = {
+${LANGUAGE_CODES.map(code => `  ${code}: {\n${Object.entries(OWN_LINES).map(([occasion, count]) => todo(occasion, count)).join('\n')}\n  },`).join('\n')}
+}
 
 /** How it talks in English, beside its own lines. Jokes about work go under topics. */
 export const PERSONALITY: Personality = {
@@ -209,8 +203,6 @@ if (id !== undefined) {
   writeFileSync(join(folder, 'reactions.ts'), starterReactions())
   writeFileSync(join(folder, 'menu.ts'), starterMenu())
   writeFileSync(join(folder, 'lines.ts'), starterLines())
-  writeFileSync(join(folder, 'about.ts'), starterAbout())
-  writeFileSync(join(folder, 'personality.ts'), starterPersonality())
 }
 writeRegistry()
-console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts, its two big scenes in special.ts and encore.ts, what it does when clicked in reactions.ts, its food in menu.ts and its words in about.ts, lines.ts and personality.ts, then: npm run preview -- ${id}\nIts reactions go into OWN in tests/reactions.test.ts too, as a test cannot find them by itself.`)
+console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts, its two big scenes in special.ts and encore.ts, what it does when clicked in reactions.ts, its food in menu.ts and its words in lines.ts, then: npm run preview -- ${id}\nIts reactions go into OWN in tests/reactions.test.ts too, as a test cannot find them by itself.`)

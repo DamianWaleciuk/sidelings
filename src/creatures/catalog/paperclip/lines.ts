@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'paperclip',
+    character: 'Warm, tireless and nearly always wrong about what is going on. It would do anything for you, if only it knew what.',
+    hobby: 'offering help to strangers',
+    dishes: ['staple', 'eraser', 'envelope', 'stapler'],
+  },
+  pl: {
+    name: 'spinacz',
+    character: 'Serdeczny, niezmordowany i prawie zawsze w błędzie co do tego, co się dzieje. Zrobi dla ciebie wszystko, byle wiedział co.',
+    hobby: 'proponowanie pomocy nieznajomym',
+    dishes: ['zszywka', 'gumka do mazania', 'koperta', 'zszywacz'],
+  },
+  de: {
+    name: 'Büroklammer',
+    character: 'Herzlich, unermüdlich und fast immer auf dem Holzweg. Sie würde alles für dich tun, wenn sie nur wüsste, was.',
+    hobby: 'Fremden Hilfe anbieten',
+    dishes: ['Heftklammer', 'Radiergummi', 'Briefumschlag', 'Tacker'],
+  },
+  es: {
+    name: 'sujetapapeles',
+    character: 'Cariñoso, incansable y casi siempre despistado sobre lo que pasa. Haría cualquier cosa por ti, si supiera cuál.',
+    hobby: 'ofrecer ayuda a desconocidos',
+    dishes: ['grapa', 'goma de borrar', 'sobre', 'grapadora'],
+  },
+  fr: {
+    name: 'trombone',
+    character: "Chaleureux, infatigable et presque toujours à côté de la plaque. Il ferait tout pour toi, si seulement il savait quoi.",
+    hobby: "proposer de l'aide à des inconnus",
+    dishes: ['agrafe', 'gomme', 'enveloppe', 'agrafeuse'],
+  },
+  ja: {
+    name: 'ゼムクリップ',
+    character: '親切で疲れ知らず。ただし、何が起きているかはたいてい勘違い。あなたのためなら何でもする。何をすればいいかは知らない。',
+    hobby: '知らない人に手助けを申し出ること',
+    dishes: ['ホチキスの針', '消しゴム', '封筒', 'ホチキス'],
+  },
+  pt: {
+    name: 'clipe',
+    character: 'Carinhoso, incansável e quase sempre por fora do que está acontecendo. Faria qualquer coisa por você, se soubesse o quê.',
+    hobby: 'oferecer ajuda a desconhecidos',
+    dishes: ['grampo', 'borracha', 'envelope', 'grampeador'],
+  },
+}
 
 /** It helps, with something. Its guesses are wrong, and it has never read what anybody writes. */
 export const LINES: Lines = {
@@ -393,5 +440,88 @@ export const LINES: Lines = {
       "Seguro qualquer pilha! A folhinha de cima foi a gota d'água.",
       'Não deu pra prender, então sentei em cima. Ajuda também.',
     ],
+  },
+}
+
+/** Always ready, never sure for what. The joke is on the clip, and nobody has to answer it. */
+export const PERSONALITY: Personality = {
+  hello: [
+    "There you are! I've helped already. I moved over a bit.",
+    "Off on holiday? I'll sit on the suitcase. I weigh a gram.",
+    'Good morning! One of me, ready for one of anything.',
+    "You came for a pen. I'm not one, but I can point at some.",
+  ],
+  done: [
+    'Over? I was holding the wrong end. Firmly, though.',
+    'Shall I stop that from blowing away? Is it windy?',
+    'It stopped. I did my part: I was near it.',
+    'If that was a kite, it needs a tail. I could be the tail.',
+  ],
+  error: [
+    "What a bang! A drum? I'd be glad to look after the sticks.",
+    'Start at the top line. I always start at my outer end.',
+    'It broke? I only bend. I could teach it.',
+    'I know one repair by heart: round, round again, and in.',
+  ],
+  pet: [
+    "That's my good side. So is the other. It is all one wire.",
+    'A massage? Let me press back. There. That was me pressing.',
+    'Testing if I am silver? I can be, if it helps.',
+    "Leave that thumb there. I'll see to it that it stays on.",
+  ],
+  hungry: [
+    'I could hold the bag shut. No: open! /sidelings feed.',
+    'One staple, only to know my rival. /sidelings feed.',
+    "I'd share my lunch with you. Step one: /sidelings feed.",
+  ],
+  sleep: [
+    "Zzz... you can let go... I've got it... what is it... zzz...",
+    'I sleep curled up, in case somebody needs a small hook.',
+    'A draught at night? Call me. I live for draughts.',
+    'Good night! I have clipped today to tomorrow. Mind the join.',
+  ],
+  kind: [
+    'Friendship is two sheets and a little pressure. I do both.',
+    'If your day has come loose, I can take one corner.',
+    "You're good at this. I don't know what it is, but I'm sure.",
+    "I kept you a place. It's narrow. One slides in sideways.",
+    'No need to ask me for anything. I have already said yes.',
+  ],
+  poke: [
+    "You're choosing a name for a horse. I suggest Horse.",
+    'This silence is slipping. Let me get a grip on it.',
+    'Nothing to carry? I can carry nothing. Where to?',
+    'I can be a hook, a ring or a very small sledge. No hurry.',
+    'A straw has one hole, or two. I have sat in all of them.',
+    'I have the situation in hand. The situation is a receipt.',
+  ],
+  roast: [
+    "Your desk is coming apart. It'd take eleven of me. I'm one.",
+    'Your plan has loose ends. I have two myself. They suit us.',
+    'That hair needs a clip. I say so with no interest at all.',
+    'Your to-do list is too thick for me. I can hold the title.',
+    "I'd unbend you, but I was a plain wire once. Awful.",
+    'You have lost three pens today. I can be a very dry pen.',
+    'That button hangs by a thread. I know a good wire.',
+  ],
+  topics: {
+    tests: ["An eye test! Cover one eye. I'll be the letter C.", 'Pull at both ends. If I fly off, that is a result too.'],
+    bug: ["A beetle! I'll be its lead. It may decide where we go.", 'Shake the pages. What falls out is the bug. Or me.'],
+    login: ['I am said to open locks. I mostly get stuck in them.', 'A badge with your name? I hold those. Often upside down.'],
+    database: ['All that to keep together! How many sheets is it?', "Rows and seats? The theatre! I'll look after the tickets."],
+    design: ['A logo? One line, two loops. I am only saying.', 'New curtains! I can be one of the rings. Get eleven more.'],
+    refactor: ['Take it apart, I keep the pieces. Both. ...There are more?', 'Moving the furniture? I do have experience with matchboxes.'],
+    release: ["A balloon! I'll be the weight on the string. Oh. Bye!", "A ship is leaving? I'll wave. I have an end for that."],
+    docs: ['Paper! At last! Is it paper? I shall pretend it is paper.', 'Page one goes before page two. That is all my schooling.'],
+    rush: ['In a hurry? I am at my fastest when thrown.', 'Late for the train? I have the timetable. Not the train.'],
+    thanks: ["What was it I did? I'd like to do it again.", 'A thank-you! I shall keep it with my other one.'],
+    commit: ['All in one bundle, with a note on it! Do you need a... no.', 'It holds together without me? How? No, how nice. How?'],
+    push: ["I pushed as well, from behind. It's the thought that counts.", "A parcel! I'll be the string. I'm short. A short parcel!"],
+    install: ['Flat-pack furniture! One bit is always left over. Hello.', 'New parts? Let me introduce you. You, parts. Parts, you.'],
+    testsFailed: ['Some came loose. Pick up the top one, I have the rest.', 'Red? I know a red clip. Plastic coat. I could ask him.'],
+    errorStreak: ['{count} of them? I hold ten, if they are thin.', '{count} in a row! A fence? I could be the gate.'],
+    sameFile: ["{file} again? I'll keep the page warm.", '{file}, {count} times! Sit me on it.'],
+    longTurn: ['{minutes} minutes! I helped by not falling off.', '{minutes} minutes at the ready. I am one big cramp. Ready!'],
+    lateNight: ['So late! I could hold your eyelids. Shut, I mean.', "I'd clip the moon up for you, but somebody has. Go to bed."],
   },
 }

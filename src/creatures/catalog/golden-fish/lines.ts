@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'golden fish',
+    character: 'Stately, unhurried and always willing to help. Takes every word exactly as it was said, never as it was meant, and finds no fault with itself.',
+    hobby: 'reading the small print of wishes',
+    dishes: ['flake', 'seashell', 'pearl', 'starfish'],
+  },
+  pl: {
+    name: 'złota rybka',
+    character: 'Dostojna, nieśpieszna i zawsze chętna do pomocy. Bierze każde słowo tak, jak padło, a nie tak, jak miało być, i nie widzi w tym swojej winy.',
+    hobby: 'czytanie drobnego druku w życzeniach',
+    dishes: ['płatek', 'muszla', 'perła', 'rozgwiazda'],
+  },
+  de: {
+    name: 'goldener Fisch',
+    character: 'Würdevoll, gemächlich und stets hilfsbereit. Nimmt jedes Wort genau so, wie es fiel, nie so, wie es gemeint war, und ist sich keiner Schuld bewusst.',
+    hobby: 'das Kleingedruckte von Wünschen lesen',
+    dishes: ['Flocke', 'Muschel', 'Perle', 'Seestern'],
+  },
+  es: {
+    name: 'pez de oro',
+    character: 'Majestuoso, sin prisa y siempre dispuesto a ayudar. Se toma cada palabra tal como se dijo, nunca como se pensó, y no se ve culpa alguna.',
+    hobby: 'leer la letra pequeña de los deseos',
+    dishes: ['copo', 'concha marina', 'perla', 'estrella de mar'],
+  },
+  fr: {
+    name: "poisson d'or",
+    character: "Majestueux, jamais pressé et toujours prêt à aider. Il prend chaque mot comme il a été dit, jamais comme il a été pensé, et ne se reproche rien.",
+    hobby: 'lire les petites lignes des vœux',
+    dishes: ['paillette', 'coquillage', 'perle', 'étoile de mer'],
+  },
+  ja: {
+    name: '金の魚',
+    character: '堂々として急がず、いつでも力になってくれる。言葉は言われたとおりに受け取り、言いたかったことは気にしない。悪いとも思っていない。',
+    hobby: '願いごとの細かい注意書きを読むこと',
+    dishes: ['フレーク', '貝がら', '真珠', 'ヒトデ'],
+  },
+  pt: {
+    name: 'peixe dourado',
+    character: 'Majestoso, sem pressa e sempre disposto a ajudar. Entende cada palavra como foi dita, nunca como foi pensada, e não vê culpa nenhuma nisso.',
+    hobby: 'ler as letras miúdas dos desejos',
+    dishes: ['floco', 'concha', 'pérola', 'estrela-do-mar'],
+  },
+}
 
 // A wish is announced as granted, and then comes the catch. What was wished for is often a saying of the language, taken at its word.
 export const LINES: Lines = {
@@ -239,5 +286,88 @@ export const LINES: Lines = {
       'Um aquário maior? Concedido. Por uns segundos, era eu.',
       '"Só um golinho." Concedido. Ninguém disse o tamanho.',
     ],
+  },
+}
+
+/** Grants whatever it overhears, word for word, and considers that good service. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'A good morning: granted. Good afternoons cost extra.',
+    'You wished to see a friendly face. Granted. It has gills.',
+    '"Open, sesame!" Granted. The fridge and the windows as well.',
+    '"Surprise me." Granted. Do not look in the bathtub.',
+  ],
+  done: [
+    '"Out of my sight!" Granted. It now runs where nobody looks.',
+    'You wished for a result. Granted. Bad ones count, so read.',
+    '"Stop!" Granted. So did the lift, between two floors.',
+    'You asked for closure. Granted: one bracket. Check the rest.',
+  ],
+  error: [
+    'You wished it would say something. Granted. It is screaming.',
+    '"Break a leg!" Granted. The table had one to spare.',
+    'You wished for a hint. Granted. It is in the part you skip.',
+    '"It can only get better." Granted, from the next one on.',
+  ],
+  pet: [
+    'You wished for pure gold. Granted. It comes off on cuffs.',
+    '"Hold still!" Granted. So does everyone in this building.',
+    'You wished for luck. Granted: the fish now feels lucky.',
+    'You rubbed me, so you get a wish. That was it. Granted.',
+  ],
+  hungry: [
+    'I wished for seconds. Granted: sixty. /sidelings feed.',
+    '"Help yourself." Granted. To what? /sidelings feed.',
+    'Flakes, I wished. Granted: it snows. /sidelings feed.',
+  ],
+  sleep: [
+    '"Sleep like a log." Granted. A beaver has called twice.',
+    '"Lights out!" Granted. The whole street says good night.',
+    'Forty winks: granted. With one eye, that takes a while.',
+    'You wished me a good night. Granted. The day is not covered.',
+  ],
+  kind: [
+    '"Somebody should thank me." Granted: thank you. No catch.',
+    'You wished to be good at this. Refused. You already were.',
+    'A break, as wished. I looked for the catch. There is none.',
+    '"I hope it works out." Granted, in instalments. Keep going.',
+    'One wish on the house. This time I shall ask what you meant.',
+  ],
+  poke: [
+    '"Time flies." Granted. It left by the window, heading south.',
+    'You wished to do nothing. Granted. You are a natural.',
+    '"A penny for my thoughts." Granted. Here is your change.',
+    'You wished for inspiration. Granted. It came at lunch.',
+    '"I could use a hand." Granted. It is a left one.',
+    '"Beam me up!" Granted. Mind your head, it is oak.',
+  ],
+  roast: [
+    'You wished to look rested. Refused. Even gold has limits.',
+    '"Make me a genius." Granted. At one thing. It is yawning.',
+    'You wished for great hair. Granted. Your neighbour has it.',
+    'You wished for clean code. Granted. I removed yours.',
+    '"Nobody codes like me." Granted. Everybody signed for it.',
+    'A sharp mind, as wished. It has cut itself twice already.',
+    'You wished for style. Granted. That hoodie is one, sadly.',
+  ],
+  topics: {
+    tests: ['"Let them all be green!" Granted. I used paint.', 'You wished for no failing tests. Granted. No tests.'],
+    bug: ['You wished the bug away. Granted. It is in production.', '"Squash it!" Granted. It is now a vegetable.'],
+    login: ['"Let me in!" Granted. That goes for everybody, by the way.', 'A password nobody forgets: granted. It is on a poster.'],
+    database: ['"Drop it." Granted. You meant the subject? How sad.', 'Rows and columns make a net. Refused. I have principles.'],
+    design: ['"Make it pop!" Granted. Wear goggles.', 'You wished for white space. Granted. There was text once.'],
+    refactor: ['"Turn it upside down." Granted. It starts at the end now.', 'Shorter functions: granted. There are nine hundred of them.'],
+    release: ['"Release it!" Granted. It was last seen near the harbour.', 'You wished to ship it. Splendid! Granted. Which ocean?'],
+    docs: ['You wished for shorter docs. Granted. They say "no".', 'Docs that speak for themselves: granted. They never stop.'],
+    rush: ['You wanted it yesterday. Granted. You missed it.', 'Faster, as wished. The direction was left to me.'],
+    thanks: ['"Thanks a million!" Granted. Sign here for the crates.', '"How can I ever repay you?" Granted: monthly.'],
+    commit: ['You wished to commit. Granted. The vicar is on his way.', '"Put it on record." Granted. It is out on vinyl.'],
+    push: ['A push, as wished. I should have mentioned the stairs.', '"Get it out there!" Granted. Out there it is raining.'],
+    install: ['You wished for one package. Granted. It brought its family.', '"Just install everything." Granted. Clear the garage.'],
+    testsFailed: ['You wished for honest tests. Granted. They are very honest.', '"Anything but grey." Granted: red.'],
+    errorStreak: ['You wished for consistency. Granted: {count} in a row.', '"Again!" Granted, {count} times. "Stop" is also a wish.'],
+    sameFile: ['{file} by heart, as wished. Visit {count}.', '"I cannot leave {file}." Granted.'],
+    longTurn: ['"Just a moment." Granted. It had {minutes} minutes in it.', '"Take your time." Granted. I took {minutes} minutes of yours.'],
+    lateNight: ['"May this day never end." Granted. Look outside.', '"I sleep when it is done." Granted. Sweet dreams in May.'],
   },
 }

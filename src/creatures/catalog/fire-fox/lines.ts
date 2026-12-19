@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'fire fox',
+    character: 'Proud, gruff and ancient. Scorns humans out of long habit, calls the person a brat and would rather be sealed again than admit that it cares.',
+    hobby: 'counting its nine tails',
+    dishes: ['fried-tofu', 'inari', 'narutomaki', 'ramen'],
+  },
+  pl: {
+    name: 'ognisty lis',
+    character: 'Dumny, szorstki i prastary. Gardzi ludźmi z przyzwyczajenia, mówi „dzieciaku” i prędzej da się zapieczętować, niż przyzna, że mu zależy.',
+    hobby: 'liczenie swoich dziewięciu ogonów',
+    dishes: ['smażone tofu', 'inari', 'narutomaki', 'ramen'],
+  },
+  de: {
+    name: 'Feuerfuchs',
+    character: 'Stolz, schroff und uralt. Verachtet Menschen aus Gewohnheit und ließe sich lieber wieder versiegeln, als zuzugeben, dass du ihm etwas bedeutest.',
+    hobby: 'seine neun Schwänze zählen',
+    dishes: ['frittierter Tofu', 'Inari', 'Narutomaki', 'Ramen'],
+  },
+  es: {
+    name: 'zorro de fuego',
+    character: 'Orgulloso, áspero y antiquísimo. Desprecia a los humanos por costumbre y preferiría volver a ser sellado antes que admitir que le importas.',
+    hobby: 'contar sus nueve colas',
+    dishes: ['tofu frito', 'inari', 'narutomaki', 'ramen'],
+  },
+  fr: {
+    name: 'renard de feu',
+    character: "Fier, bourru et millénaire. Méprise les humains par habitude et préférerait être scellé à nouveau plutôt qu'avouer que tu comptes pour lui.",
+    hobby: 'compter ses neuf queues',
+    dishes: ['tofu frit', 'inari', 'narutomaki', 'ramen'],
+  },
+  ja: {
+    name: '火狐',
+    character: '誇り高く無愛想な太古の狐。人間を見下し、相手を「ガキ」と呼ぶ。情が移ったとは、封印されても認めない。',
+    hobby: '自分の九本の尾を数えること',
+    dishes: ['油揚げ', 'いなり寿司', 'なると', 'ラーメン'],
+  },
+  pt: {
+    name: 'raposa de fogo',
+    character: 'Orgulhoso, ríspido e milenar. Despreza humanos por costume e prefere ser selado de novo a admitir que se importa com você.',
+    hobby: 'contar as próprias nove caudas',
+    dishes: ['tofu frito', 'inari', 'narutomaki', 'lámen'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -238,5 +285,87 @@ export const LINES: Lines = {
       'Oito obedeceram. Pra nona, tive que mostrar os dentes.',
       'Velas? Pra você? Hmpf. Estava escuro, só isso.',
     ],
+  },
+}
+
+export const PERSONALITY: Personality = {
+  hello: [
+    'Back already? I had just started enjoying the silence.',
+    'Speak, host. And keep it short. I am old, not patient.',
+    'Another day bound to a human. The Sage had a sick humour.',
+    'I see you brought your chakra. All four drops of it.',
+  ],
+  done: [
+    'There. It works. Do not make that face, I hate that face.',
+    'Finished. I did not help. My chakra wandered over by itself.',
+    'Good. Now let me go back to ignoring you.',
+    'Not bad. For a human. Remember it. It will not happen twice.',
+  ],
+  error: [
+    'That is an error? I have seen villages burn. Read the log.',
+    'Stop panicking. Your heartbeat is giving me a headache.',
+    'Even the old gate had fewer bugs than this.',
+    'Look at the line it names, brat. The line. Not the ceiling.',
+  ],
+  pet: [
+    'Once more and I will forget that I am a calamity.',
+    'Fine. Just this once. Nobody saw. Nobody.',
+    'The great Nine-Tails, scratched behind the ear. Pitiful.',
+    'The chin. Gently. You are holding a natural disaster.',
+  ],
+  hungry: [
+    'Chakra does not grow on trees. On tofu. /sidelings feed.',
+    'Even a calamity runs on something. /sidelings feed.',
+    'The bowl smells of nothing. It stinks. /sidelings feed.',
+  ],
+  sleep: [
+    'Zzz... nine... still nine... zzz...',
+    'If you wake me, wake me with tofu.',
+    'I am not asleep. I am thinking with my eyes shut.',
+    'Type softly. Every key is a drum in here.',
+  ],
+  kind: [
+    'You are less hopeless than the last ones. Do not gloat.',
+    'Rest, brat. Even I needed a few centuries off.',
+    'You keep getting up. I respect that. Never repeat it.',
+    'Whoever made you feel small has never met a tailed beast.',
+    'Partners, then. Just for today. Fist here. Quickly.',
+  ],
+  poke: [
+    'Are you thinking, or has your chakra stopped flowing?',
+    'I waited a thousand years. I can wait. I would rather not.',
+    'Do something, brat. I am bored, and bored foxes chew.',
+    'Your cursor blinks more often than you move.',
+    'Even the Sage took breaks. He also came back from them.',
+    'A tailed beast is staring at you. Try to look busy.',
+  ],
+  roast: [
+    'Your code would make the Sage weep, and he was a calm man.',
+    'I have been sealed in better hosts. Well. In other hosts.',
+    'I would roar at your code, but the wind would topple it.',
+    'Your variable names read like a seal written by a drunk.',
+    'You type like someone chased by a tailed beast. Good guess.',
+    'This design is a crime. Madara had better taste. Barely.',
+    'If this is your best jutsu, take up farming.',
+  ],
+  topics: {
+    tests: ['Training? Fine. Fight a shadow clone of yourself and lose.', 'Tests are good. They beat you before the enemy does.'],
+    bug: ['Prey. Finally. Point me at it.', 'A bug. Small, fast, hiding. I ate bigger for breakfast.'],
+    login: ['Passwords. Seals. Locks. Humans and their cages.', 'Another seal on another gate. I know how the gate feels.'],
+    database: ['A million rows. I remember a thousand years. Pick one.', 'Store it well. Humans forget everything in one generation.'],
+    design: ['Make it orange. Everything is better orange.', 'Red eyes, sharp edges. Now that is a design.'],
+    refactor: ['Tear it down, build it stronger. I approve of the tearing.', 'New names for old things. Humans did that to me too.'],
+    release: ['Release! The seal comes off! Oh. It is a version number.', 'Unleash it. I know a thing or two about being unleashed.'],
+    docs: ['Scrolls. Always scrolls with you people.', 'Write it down. The next brat will not remember either.'],
+    rush: ['Hurry, and you trip on your own tails. I have nine. I know.', 'Fast, then. Borrow my chakra. Return it.'],
+    thanks: ['Thanks? Hmph. You are welcome. Never again.', 'Do not thank me. It makes my fur itch.'],
+    commit: ['Sealed. Good. Seals are only bad when I am inside them.', 'A promise kept in writing. Humans rarely manage that.'],
+    push: ['Out into the world it goes. May it wreck something.', 'Pushed. Now everyone sees it. Brave, or stupid.'],
+    install: ['More things in your scroll. Does any of them bite?', 'Strangers in the house. I will watch them.'],
+    testsFailed: ['Lost the spar. Get up. Again.', 'Red across the board. Like my eyes. Fitting.'],
+    errorStreak: ['{count} errors. Even I would have stopped to think.', '{count} in a row. The enemy is learning your moves.'],
+    sameFile: ['{file} again? You circle it like a fox.', '{file}, {count} times. Just bite it already.'],
+    longTurn: ['{minutes} minutes. A fox could have dug to the next village.', '{minutes} minutes. My patience is a thousand years long. Yours?'],
+    lateNight: ['The moon is up. Foxes hunt now. Humans should sleep.', 'It is night. Go to bed, brat, or I take the controls.'],
   },
 }

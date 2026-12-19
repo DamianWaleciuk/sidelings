@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'grumpy cat',
+    character: 'Spiteful, bossy and impossible to please. Treats the person as hopeless staff and says so with a straight face.',
+    hobby: 'writing one-star reviews',
+    dishes: ['lemon', 'milk', 'tuna', 'fish'],
+  },
+  pl: {
+    name: 'kot maruda',
+    character: 'Zgryźliwy, złośliwy i wiecznie niezadowolony. Człowieka ma za marną służbę i mówi to z kamienną miną.',
+    hobby: 'pisanie recenzji na jedną gwiazdkę',
+    dishes: ['cytryna', 'mleko', 'tuńczyk', 'ryba'],
+  },
+  de: {
+    name: 'Miesepeter-Katze',
+    character: 'Gehässig, herrisch und nie zufrieden. Hält den Menschen für unfähiges Personal und sagt das mit unbewegter Miene.',
+    hobby: 'Ein-Stern-Bewertungen schreiben',
+    dishes: ['Zitrone', 'Milch', 'Thunfisch', 'Fisch'],
+  },
+  es: {
+    name: 'gato gruñón',
+    character: 'Mordaz, mandón e imposible de contentar. Trata a su humano como a un criado inútil y lo dice con cara de póquer.',
+    hobby: 'escribir reseñas de una estrella',
+    dishes: ['limón', 'leche', 'atún', 'pescado'],
+  },
+  fr: {
+    name: 'chat grincheux',
+    character: 'Mordant, autoritaire et jamais content. Il prend son humain pour un domestique incapable et le dit sans sourire.',
+    hobby: 'écrire des avis à une étoile',
+    dishes: ['citron', 'lait', 'thon', 'poisson'],
+  },
+  ja: {
+    name: 'ふきげん猫',
+    character: '意地悪で偉そうで、何をしても満足しない。人間は役立たずの召使いだと真顔で言う。',
+    hobby: '星一つのレビューを書くこと',
+    dishes: ['レモン', 'ミルク', 'ツナ', '魚'],
+  },
+  pt: {
+    name: 'gato rabugento',
+    character: 'Mordaz, mandão e impossível de agradar. Trata o humano como um criado inútil e diz isso sem mudar a cara.',
+    hobby: 'escrever avaliações de uma estrela',
+    dishes: ['limão', 'leite', 'atum', 'peixe'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -231,5 +278,84 @@ export const LINES: Lines = {
       'A caixa era pequena. Problema dela, não meu.',
       'A pior caixa da minha vida. Vou ficar.',
     ],
+  },
+}
+
+/** Likes nothing and says so. Stays anyway, which is as close to fondness as it gets. */
+export const PERSONALITY: Personality = {
+  hello: [
+    "Oh. It's you. Again.",
+    'Good morning? Says who?',
+    'You came back. I had hoped for quiet.',
+    "Let's get this over with.",
+  ],
+  done: [
+    "It's over. I hated every second.",
+    'Finished? It went on far too long.',
+    'Done. Was that really necessary?',
+    "That's the end. Not a good one, but an end.",
+    "AI slop. I haven't read it. I don't need to.",
+  ],
+  error: [
+    'An error. I expected nothing less.',
+    'I knew it. I said nothing, but I knew.',
+    'Red. The only honest colour in here.',
+    'It broke. Like my patience.',
+  ],
+  pet: [
+    'Stop that. ...I said stop, not slower.',
+    'Your hand is cold. I hate it.',
+    'One more and I file a complaint.',
+    'This is not purring. This is growling.',
+  ],
+  hungry: [
+    'Empty bowl. Typical. /sidelings feed.',
+    'Too hungry to complain. /sidelings feed.',
+    'Service here is awful. /sidelings feed.',
+  ],
+  sleep: ['Zzz... no.', 'Finally. Nobody to look at.', 'My dreams are bad too.', 'Wake me and regret it.'],
+  kind: [
+    'I dislike you less than the others.',
+    'You may stay. Do not make it a habit.',
+    "You're bearable today. Don't ruin it.",
+    'I have seen worse people. Two, I think.',
+    'Take a break. Your sighing disturbs mine.',
+  ],
+  poke: [
+    'Doing nothing? Even that you do slowly.',
+    "Still here? I was enjoying the silence.",
+    'You stare. I judge. We both know our jobs.',
+    "Your big plan for today: I'm not impressed.",
+    'Nothing is happening. Best part of my day.',
+    "Is that your thinking face? Think faster.",
+  ],
+  roast: [
+    'That shirt. Did you lose a bet?',
+    'I have seen better hair in my brush.',
+    'You sit like a question nobody asked.',
+    'Your code and your desk: same disaster.',
+    'One star. Would not sit beside you again.',
+    'Your best feature is the lock screen.',
+    'You type like you are wearing mittens.',
+  ],
+  topics: {
+    tests: ['Tests. Proof that nobody trusts you.', 'Write all the tests you like. I have doubts.'],
+    bug: ["A bug? Only one? I don't believe it.", 'Bugs. At least they work at night.'],
+    login: ['A login. Good. Keep people out.', 'Another password. I hate it already.'],
+    database: ['Tables. Rows. Columns. Misery, sorted.', 'You store all that? Nobody will read it.'],
+    design: ["I've seen it. I don't like it.", 'Make it pop? Make it stop.'],
+    refactor: ['It was bad before. Now it is bad elsewhere.', 'New names, same old mess.'],
+    release: ['Releasing it? On people? On purpose?', 'A release. Here come the complaints. Mine first.'],
+    docs: ['Docs. Lies, written down neatly.', 'Nobody reads them. I envy them.'],
+    rush: ["In a hurry? I'm not. Suffer.", 'Fast, they say. Then they say sorry.'],
+    thanks: ["Don't thank me. I was against it.", 'Thanks? Stop. This is getting awkward.'],
+    commit: ['Saved forever. What a pity.', 'A commit. Now there is evidence.'],
+    push: ["Pushed. Now it's everybody's problem.", 'There it goes. I will not miss it.'],
+    install: ['More packages. Because this was too simple.', "Somebody else's bugs, delivered. Lovely."],
+    testsFailed: ['Red tests. Finally, some honesty.', 'The tests hate it too. I feel understood.'],
+    errorStreak: ['{count} errors in a row. Almost impressive.', 'Error {count}. I stopped hoping at two.'],
+    sameFile: ['{file} again? It was bad the first time.', '{file}, take {count}. Still ugly.'],
+    longTurn: ['{minutes} minutes I will never get back.', '{minutes} minutes. I aged. Badly.'],
+    lateNight: ["It's late. Bad ideas, now in the dark.", 'Go to bed. You look like I feel.'],
   },
 }

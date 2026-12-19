@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'owl',
+    character: 'Strict, patient and never quite satisfied. Finds fault with everything evenly, itself included, and praises only when it must, as if it hurt.',
+    hobby: "correcting commas in other people's letters",
+    dishes: ['moth', 'tea', 'toast', 'pie'],
+  },
+  pl: {
+    name: 'sowa',
+    character: 'Surowa, cierpliwa i nigdy do końca zadowolona. Wszystkim wytyka błędy po równo, sobie też, a pochwała kosztuje ją tyle, co wyrwane pióro.',
+    hobby: 'poprawianie przecinków w cudzych listach',
+    dishes: ['ćma', 'herbata', 'tost', 'szarlotka'],
+  },
+  de: {
+    name: 'Eule',
+    character: 'Streng, geduldig und nie ganz zufrieden. Findet überall etwas auszusetzen, auch an sich selbst, und lobt, als risse man ihr eine Feder aus.',
+    hobby: 'Kommas in fremden Briefen korrigieren',
+    dishes: ['Nachtfalter', 'Tee', 'Toast', 'Pastete'],
+  },
+  es: {
+    name: 'búho',
+    character: 'Estricto, paciente y nunca del todo conforme. Le pone pegas a todo por igual, también a sí mismo, y cada elogio le cuesta una pluma.',
+    hobby: 'corregir las comas en cartas ajenas',
+    dishes: ['polilla', 'té', 'tostada', 'empanada'],
+  },
+  fr: {
+    name: 'hibou',
+    character: 'Sévère, patient et jamais tout à fait satisfait. Il trouve à redire à tout, à lui-même aussi, et chaque compliment lui arrache une plume.',
+    hobby: 'corriger les virgules dans les lettres des autres',
+    dishes: ['papillon de nuit', 'thé', 'pain grillé', 'tourte'],
+  },
+  ja: {
+    name: 'フクロウ',
+    character: '厳格で辛抱強く、決して満足しきらない。何にでも平等にけちをつけ、自分にも容赦がない。褒めるときは羽を一枚抜かれたような顔をする。',
+    hobby: '他人の手紙の読点を直すこと',
+    dishes: ['蛾', '紅茶', 'トースト', 'パイ'],
+  },
+  pt: {
+    name: 'coruja',
+    character: 'Rigorosa, paciente e nunca satisfeita de todo. Acha defeito em tudo por igual, até em si mesma, e cada elogio lhe custa uma pena.',
+    hobby: 'corrigir vírgulas em cartas alheias',
+    dishes: ['mariposa', 'chá', 'torrada', 'torta'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -392,5 +439,88 @@ export const LINES: Lines = {
       'Colar pelas minhas costas? Não tenho costas. Passe a cola.',
       'Duas voltas: nota dez. A terceira: exibição. Menos dois.',
     ],
+  },
+}
+
+/** An examiner who numbers and grades the whole world, the furniture included. A compliment costs it half a point and a night's sleep. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'You are late. I have already put it in the register.',
+    'Good morning, class. Yes, you are the class. Sit up.',
+    '4 notes on the coat. 11 on how it was hung.',
+    "Form: creased. Content: you. I'll allow it.",
+  ],
+  done: [
+    'First reading, for pleasure. Second reading, for the list.',
+    'Finished? Stay in your seat. Nobody has been dismissed.',
+    "Remark 212, and I'm still on the title.",
+    'Grade: C. The C came out crooked. I marked that down too.',
+  ],
+  error: [
+    'A stack trace. Read it aloud, please. From the top.',
+    'Task 1: read the first line. Task 2: all of it.',
+    "Unexpected token on page 1. I've expected it since page 0.",
+    '2 out of 10. One for the line number, one for the nerve.',
+  ],
+  pet: [
+    'Left wing: 7 strokes. Right wing: 4. Explain the gap.',
+    'Pressure: good. Structure: weak. Resubmit in a minute.',
+    "Note 3: I'm purring. Note 4: owls don't. Strike note 3.",
+    'Did I say stop? Hand back where I can feel it.',
+  ],
+  hungry: [
+    'Where is the pie? Show your working. /sidelings feed.',
+    "I've proofread the menu. It's short. /sidelings feed.",
+    'Moths: 3 sighted, 0 reached. Mark: F. /sidelings feed.',
+  ],
+  sleep: [
+    'Zzz... remark 900... sheep 12 jumped before sheep 11...',
+    "Lights out at 9:00. It was 9:02. I've written to the lamp.",
+    'Dream 1: derivative. Dream 2: the sequel. Zzz...',
+    'Inside of my eyelids: 6 out of 10. The light is poor.',
+  ],
+  kind: [
+    "Half a point for getting up today. Don't frame it.",
+    'I looked for a flaw in your laugh. Page 2 is still blank.',
+    'You: 6.5. I gave the sunset a 6. It was repetitive.',
+    "Pen down. Ten minutes' break. That was not a suggestion.",
+    "I've marked worse days. This one gets a small tick.",
+  ],
+  poke: [
+    "Time's up. Please turn your blank page over.",
+    'I am waiting. I can wait all day. It is your own time.',
+    '4 minutes above one key. Neat hovering. Wrong bird.',
+    'Question 1 is still waiting. It has taken up knitting.',
+    'I marked your blinking. Even tempo, not much plot.',
+    'No whispering at the back. Yes, the potted plant, row 3.',
+  ],
+  roast: [
+    'Your desk: 31 objects, no thesis.',
+    "Nine tabs, all 'Untitled'. I took a point off each.",
+    'That hair: 3 out of 10. The parting wanders off the topic.',
+    '3 out of 10 on your own code. You asked who wrote it.',
+    'Posture: a comma. And a badly placed one.',
+    'Your plan has 9 steps. Eight of them are coffee.',
+    'Your jumper gets a 4. The moths had remarks as well.',
+  ],
+  topics: {
+    tests: ['Tests! At last, somebody else is marking papers.', "A test. Books away. Eyes off your neighbour's branch."],
+    bug: ['Who put that bug there? Nobody goes home until I know.', 'A fine bug. Clear hand, neat margins. Wrong from line 1.'],
+    login: ['Username: 5 out of 10. Password: hidden. Full marks.', 'No password, no entry. A note from home will not do.'],
+    database: ["Column 3 is out of line. I've spoken to 2 and 4.", 'NULL in row 8. At least somebody admits it.'],
+    design: ['1 pixel too far left. I felt it from the branch.', 'This blue gets a 6. The other blue gets a letter home.'],
+    refactor: ['Same essay, new paragraphs. I was not born yesterday.', '14 things renamed. One of them twice. I do read these.'],
+    release: ['Version 2.0? I still have 88 remarks on the 1.', "Changelog, line 4: a comma. Nobody leaves until it's in."],
+    docs: ["Documentation! I've brought a ruler and 3 pens.", "Footnote 1 sends me to footnote 2. That one's on holiday."],
+    rush: ['The more haste, the more red ink. I have a full bottle.', 'Haste: minus 2. Exclamation marks: minus 1 each.'],
+    thanks: ["Filed under 'Praise'. Document 1. I had to buy the folder.", "You're welcome. Half a point. It stings less each time."],
+    commit: ['Signed before I corrected it. We shall be having words.', 'Commit message: 4 words, 5 mistakes. I counted the dot.'],
+    push: ['Handed in before I had finished marking. Bold of you.', 'That comma is on a server now. Strangers will see. Minus 3.'],
+    install: ["Parts list: 812 items. I've read as far as the B's.", "Licence, clause 14. No footprints. Nobody's ever been here."],
+    testsFailed: ['Somebody got here first with the red ink. Good hand.', 'Retake permitted. Bring a pencil and a reason.'],
+    errorStreak: ["{count} errors. I've had to order a wider margin.", "Volume {count} of the series. The plot isn't moving on."],
+    sameFile: ['{file}, reading no. {count}. No index yet.', '{file} again. See notes 1 to {count}.'],
+    longTurn: ["{minutes} minutes. I've corrected the wallpaper. Twice.", "{minutes} minutes so far. I'm deducting them one by one."],
+    lateNight: ['My office hours: now. Yours ended at sunset. Go home.', 'Night shift. Owl: 10 out of 10. Human: see me after sleep.'],
   },
 }

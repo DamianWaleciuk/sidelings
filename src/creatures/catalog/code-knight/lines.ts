@@ -1,4 +1,51 @@
+import type { Abouts } from '../../model/about'
 import type { Lines } from '../../model/lines'
+import type { Personality } from '../../model/personality'
+
+export const ABOUT: Abouts = {
+  en: {
+    name: 'code knight',
+    character: 'Grand, gallant and petty. Finds a fault in everything and would have done it better. Its own great deeds tend to end on the floor.',
+    hobby: 'polishing code nobody asked about',
+    dishes: ['crouton', 'radish', 'mutton', 'grail'],
+  },
+  pl: {
+    name: 'rycerz kodu',
+    character: 'Wielkoduszny, szarmancki i drobiazgowy. We wszystkim znajdzie błąd i sam zrobiłby to lepiej. Jego własne czyny kończą się na podłodze.',
+    hobby: 'polerowanie kodu, o który nikt nie pytał',
+    dishes: ['grzanka', 'rzodkiewka', 'udziec', 'graal'],
+  },
+  de: {
+    name: 'Code-Ritter',
+    character: 'Edel, galant und kleinlich. Findet an allem einen Makel und hätte es besser gemacht. Die eigenen Heldentaten enden meist am Boden.',
+    hobby: 'Code polieren, nach dem niemand gefragt hat',
+    dishes: ['Croûton', 'Radieschen', 'Hammelkeule', 'Gral'],
+  },
+  es: {
+    name: 'don Código',
+    character: 'Caballero noble, galante y puntilloso. A todo le pone un pero y él lo habría hecho mejor. Sus propias hazañas suelen acabar en el suelo.',
+    hobby: 'abrillantar código por el que nadie preguntó',
+    dishes: ['picatoste', 'rábano', 'pierna de cordero', 'grial'],
+  },
+  fr: {
+    name: 'preux du code',
+    character: "Chevalier noble, galant et tatillon. Il trouve à redire à tout et aurait fait mieux. Ses propres exploits finissent souvent par terre.",
+    hobby: "astiquer du code dont personne n'a parlé",
+    dishes: ['croûton', 'radis', 'gigot', 'graal'],
+  },
+  ja: {
+    name: 'コードの騎士',
+    character: '気高く、礼儀正しく、細かい。何にでも粗を見つけ、自分ならもっとうまくやると言う。自身の武勇伝は、たいてい床の上で終わる。',
+    hobby: '誰にも頼まれていないコードを磨くこと',
+    dishes: ['クルトン', 'ラディッシュ', '骨付き羊肉', '聖杯'],
+  },
+  pt: {
+    name: 'dom Código',
+    character: 'Cavaleiro nobre, galante e detalhista. Acha defeito em tudo e teria feito melhor. As próprias façanhas costumam terminar no chão.',
+    hobby: 'polir código que ninguém pediu',
+    dishes: ['crouton', 'rabanete', 'pernil de carneiro', 'graal'],
+  },
+}
 
 export const LINES: Lines = {
   en: {
@@ -392,5 +439,88 @@ export const LINES: Lines = {
       'Digno gigante! Mas ele só gira e gira, e eu fui junto.',
       'Valente corcel! Voltou pra casa sozinho, mas me esqueceu.',
     ],
+  },
+}
+
+/** A gallant critic: grand praise, a "but" that will not stay away, and a small thing it would have done better. It has not seen the code, and its own deeds go wrong. */
+export const PERSONALITY: Personality = {
+  hello: [
+    'Well ridden, friend! But I would have sent a herald ahead.',
+    'Well met indeed! But the doormat could do with a margin.',
+    'A bold stride! I do it too, but I trip over the rug.',
+    'Welcome, welcome, welcome! But let me space those evenly.',
+  ],
+  done: [
+    "It ends grandly! But I'd do it again, slower, in gloves.",
+    'There it rests. Stately, but a touch to the left.',
+    'A stirring close! But I had a speech. Nine scrolls. Sit.',
+    'Over, then! The quiet is tidy. But is it finished? Ask it.',
+  ],
+  error: [
+    'A worthy foe! But read its first line before you draw.',
+    "I'd face it alone, but my squire has the day off.",
+    'Good, honest noise! But what changed since it last stood?',
+    'It struck first. Bold! But it left a line number behind.',
+  ],
+  pet: [
+    "Most kindly done! But now there's a thumb on my polish.",
+    "That was improper. But thorough, I'll give it that.",
+    'Lovely, left, right. But the plume is combed from the back.',
+    "I'd purr, but the code of chivalry has no page on it.",
+  ],
+  hungry: [
+    'A fair table! But for the food on it. /sidelings feed.',
+    "I'd cut the radish in equal cubes, but... /sidelings feed.",
+    'I have a fork for fish, but no fish. /sidelings feed.',
+  ],
+  sleep: [
+    'Zzz... fine towers... but make them... the same height...',
+    "A soft pillow! But I'd file it under P.",
+    'I keep the night watch. Nobly! But lying down.',
+    'Good night, candle. Well burnt, but crooked on one side.',
+  ],
+  kind: [
+    "You try hard. There was a 'but' here. I have put it away.",
+    'Rest, brave friend! But properly: both feet up, both level.',
+    "I find fault with all things. But you, I'd leave as is.",
+    'Fine company, yours. But... no. That was the whole sentence.',
+    'Take my cloak! It looks like a tea towel, but it is warm.',
+  ],
+  poke: [
+    'A stately pause! But my chainmail has a cobweb on it now.',
+    'Well pondered, surely! But I have named both my spurs since.',
+    "I'd mount and ride, but that takes two men and a ladder.",
+    'You guard that chair well. But from whom?',
+    'Such noble patience! I would type now, but after a fanfare.',
+    'The cursor blinks so bravely. But nobody rides to its aid.',
+  ],
+  roast: [
+    'A free and daring style! But walls like to stand upright.',
+    "Such brisk names, I trust! But my donkey has four letters.",
+    "One long function, I imagine! Majestic. But I'd pack lunch.",
+    'A desk with spirit! But most sieges leave less behind.',
+    'What a bold font, surely! But my eyes have packed, in case.',
+    "Few comments, I'd wager. Like a tomb. But tombs have a date.",
+    'Imports in any order, I bet! But I should have to lie down.',
+  ],
+  topics: {
+    tests: ['Trials! How chivalrous! But try the gate when locked, too.', 'I test my ladder as well. Gladly, but only the first rung.'],
+    bug: ['A small beast! But ask where it came in, and then strike.', 'I slew a bug once. Gloriously! But it was a raisin.'],
+    login: ["A sturdy gate! But my own password was 'password', in gold.", "A password, how gallant! But I'd have asked for a sonnet."],
+    database: ['A deep vault! But I would copy it before I touch a brick.', "Such loyal rows! But I'd give every one of them a key."],
+    design: ['A handsome button! But its corners are at war, I fear.', 'Fair colours, all three! But my tapestry wants a fourth.'],
+    refactor: ['Tidying, at long last! But may I hold the broom? I own one.', "A finer name! But I'd polish it until it squeaks."],
+    release: ['Ride forth, little version! But do sit up straight.', 'Raise the gate! Grandly, but slowly. I am standing under it.'],
+    docs: ['A worthy scroll! But the margin could be wider. Wider.', 'Well put, scribe! But in gold ink it would be half as long.'],
+    rush: ['Swift, I grant you! But these boots take an hour to lace.', 'Haste has charm. But I once put my helmet on backwards.'],
+    thanks: ["You honour me! But 'Thank You' wants its capitals.", 'Gladly done! I did nothing, but I did it in formation.'],
+    commit: ['Sealed and signed! But the message could rhyme.', "One neat deed! But I'd make it two, each half as neat."],
+    push: ['Off it gallops! But nobody waved a handkerchief. I shall.', "Boldly sent! But I'd have walked around it once more."],
+    install: ['Fresh troops, splendid! But do they all need a tent?', "A generous cartload! But I'd stack it by name."],
+    testsFailed: ['They fell in formation! But help the first one up first.', 'An honest defeat! But ask what they had expected.'],
+    errorStreak: ["{count} in a row! Stirring. But I'd change tactics now.", '{count} of them! A fine column, but whose army is it?'],
+    sameFile: ['{file} again? Devoted! But I would knock.', '{file}, {count} times! Loyal! But let it rest.'],
+    longTurn: ['{minutes} minutes! Epic. But my minstrel charges by the hour.', '{minutes} minutes? Grand! But the torch had other plans.'],
+    lateNight: ['A gallant vigil! But even watchmen get relieved. To bed.', 'Well fought, night owl! But the pillow has challenged you.'],
   },
 }
