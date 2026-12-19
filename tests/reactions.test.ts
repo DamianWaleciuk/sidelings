@@ -35,6 +35,7 @@ import { REACTIONS as RACCOON } from '../src/creatures/catalog/raccoon/reactions
 import { REACTIONS as ROBOT } from '../src/creatures/catalog/robot/reactions'
 import { REACTIONS as RUBBER_DUCK } from '../src/creatures/catalog/rubber-duck/reactions'
 import { REACTIONS as SHIBA } from '../src/creatures/catalog/shiba/reactions'
+import { REACTIONS as SIGMA } from '../src/creatures/catalog/sigma/reactions'
 import { REACTIONS as SKELETON } from '../src/creatures/catalog/skeleton/reactions'
 import { REACTIONS as SNAIL } from '../src/creatures/catalog/snail/reactions'
 import { REACTIONS as WEDNESDAY_FROG } from '../src/creatures/catalog/wednesday-frog/reactions'
@@ -84,6 +85,7 @@ const OWN: Readonly<Record<string, Reactions>> = {
   robot: ROBOT,
   'rubber-duck': RUBBER_DUCK,
   shiba: SHIBA,
+  sigma: SIGMA,
   skeleton: SKELETON,
   snail: SNAIL,
   'wednesday-frog': WEDNESDAY_FROG,
