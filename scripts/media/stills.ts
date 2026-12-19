@@ -20,7 +20,7 @@ export const STILLS: Readonly<Record<string, () => Still>> = {
   social: () => ({
     path: 'media/social.png',
     ...SOCIAL,
-    html: `<div class="social"><div><h1>Sidelings</h1><p>A small companion for Claude Code.<br>${Object.keys(CREATURES).length} creatures to hatch beside your prompt.</p></div><div class="speaker"><q>${escape(greeting())}</q>${drawFace()}</div></div>`,
+    html: `<div class="social"><div><h1>Sidelings</h1><p>A small companion for Claude Code.<br>${Object.keys(CREATURES).length} creatures to hatch beside your prompt.<br>They judge your code. And your prompts.</p></div><div class="speaker"><q>${escape(greeting())}</q>${drawFace()}</div></div>`,
   }),
 }
 
