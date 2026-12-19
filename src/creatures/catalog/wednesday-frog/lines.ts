@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'A state of hunger! Until further notice! /sidelings feed!',
     ],
     risen: ['Correction! The late mayor was only late!', 'The mourning is cancelled! Flies, put that cake away.'],
+    special: [
+      'A farewell to the fly! ...That burp was the eulogy.',
+      'This airspace is closed! The last flight landed in me.',
+    ],
+    encore: [
+      'Stop that wind! It has a stolen Wednesday under its arm!',
+      'The mayor drew a new Wednesday! It looks like the mayor.',
+    ],
   },
   pl: {
     hello: ['Przemawia sołtys tego liścia! Frekwencja: jedna żaba.', 'Obwieszcza się, że klawiatura jest czynna do odwołania.', 'Muchy, baczność! Mamy gościa. Zjem was później.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Ogłaszam stan głodu! Do odwołania! /sidelings feed!',
     ],
     risen: ['Sprostowanie! Sołtys żyje! Wieniec zatrzymuję.', 'Żałoba odwołana! Muchy, proszę odstawić tort.'],
+    special: [
+      'Żegnamy muchę! ...To beknięcie to była mowa pogrzebowa.',
+      'Zamykam przestrzeń powietrzną! Ostatni lot skończył we mnie.',
+    ],
+    encore: [
+      'Zatrzymać wiatr! Ucieka ze środą pod pachą!',
+      'Sołtys narysował nową środę! Wyszła podobna do sołtysa.',
+    ],
   },
   de: {
     hello: ['Es spricht der Bürgermeister vom Seerosenblatt! Ich.', 'Hiermit erkläre ich die Tastatur für eröffnet!', 'Fliegen, stillgestanden! Wir haben Besuch. Essen später.'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Hungernotstand! Gilt bis auf Weiteres! /sidelings feed!',
     ],
     risen: ['Berichtigung! Der Bürgermeister lebt! Den Kranz behält er.', 'Die Trauerfeier fällt aus! Fliegen, stellt den Sekt weg.'],
+    special: [
+      'Wir verabschieden die Fliege! ...Der Rülpser war die Rede.',
+      'Luftraum gesperrt! Der letzte Flug ist in mir gelandet.',
+    ],
+    encore: [
+      'Haltet den Wind! Er flieht mit einem geklauten Mittwoch!',
+      'Neuer Mittwoch, amtlich gezeichnet! Er sieht mir ähnlich.',
+    ],
   },
   es: {
     hello: ['¡Habla la alcaldesa de este nenúfar! Votó una rana.', '¡Queda inaugurado el teclado! Que alguien corte la cinta.', '¡Moscas, firmes! Tenemos visita. Ya comeré luego.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       '¡Estado de hambre! ¡Hasta nuevo aviso! /sidelings feed.',
     ],
     risen: ['¡Fe de erratas! ¡La alcaldesa vive! La corona me la quedo.', '¡Se suspende el luto! Moscas, guarden esa tarta.'],
+    special: [
+      '¡Despedimos a la mosca! ...El eructo era el discurso.',
+      '¡Espacio aéreo cerrado! El último vuelo aterrizó en mí.',
+    ],
+    encore: [
+      '¡Detengan al viento! ¡Huye con un miércoles robado!',
+      '¡La alcaldesa dibujó otro miércoles! Le salió su retrato.',
+    ],
   },
   fr: {
     hello: ['Oyez ! Ici la maire du nénuphar ! Une voix : la mienne.', "Je déclare ce clavier ouvert ! Qu'on coupe le ruban !", 'Mouches, garde à vous ! De la visite. Je dînerai après.'],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       "Faim décrétée ! Jusqu'à nouvel ordre ! /sidelings feed !",
     ],
     risen: ['Rectificatif ! La maire est en vie ! Je garde la couronne.', 'Le deuil est annulé ! Mouches, rangez-moi ce gâteau.'],
+    special: [
+      "Adieu à la mouche ! ... Ce rot, c'était le discours.",
+      "Espace aérien fermé ! Le dernier vol s'est posé en moi.",
+    ],
+    encore: [
+      "Arrêtez le vent ! Il s'enfuit avec un mercredi volé !",
+      'La maire a redessiné un mercredi ! On dirait la maire.',
+    ],
   },
   ja: {
     hello: ['この葉の村長より一言！なお、有権者は一匹。', 'キーボードの開場を宣言する！押さないで！', 'ハエ一同、気をつけ！客人だ。食事は後にする。'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       '腹ぺこ非常事態を宣言する！解除は未定！/sidelings feed',
     ],
     risen: ['訂正！村長は健在である！なお、花輪は返さぬ。', '喪は取りやめ！ハエ一同、その祝い酒をしまうように。'],
+    special: [
+      'ハエに別れの言葉を！…今のげっぷが、それである。',
+      '池の上空を閉鎖する！最終便は、わが腹に着いた。',
+    ],
+    encore: [
+      'その風を捕らえよ！水曜を盗んで逃げておる！',
+      '村長、新しい水曜を描いた！なぜか村長に似ておる。',
+    ],
   },
   pt: {
     hello: ['Aqui fala o prefeito desta folha! Eleito com um voto.', 'Declaro aberto este teclado! Alguém corta a fita!', 'Moscas, sentido! Temos visita. Eu almoço depois.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Decreto estado de fome! Até segunda ordem! /sidelings feed!',
     ],
     risen: ['Errata! O prefeito está vivo! A coroa de flores é minha.', 'Luto cancelado! Moscas, podem guardar esse bolo.'],
+    special: [
+      'Adeus à mosca! ...O arroto foi o discurso.',
+      'Espaço aéreo fechado! O último voo pousou em mim.',
+    ],
+    encore: [
+      'Segurem o vento! Ele fugiu com uma quarta-feira roubada!',
+      'O prefeito desenhou outra quarta! Saiu a cara do prefeito.',
+    ],
   },
 }
