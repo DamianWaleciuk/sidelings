@@ -3,7 +3,7 @@ import type { HalfRows } from '../../model/recipe'
 import type { Special } from '../../model/scene'
 
 /** Chest out, wings as high as they go. */
-const WINGS_UP: HalfRows = {
+export const WINGS_UP: HalfRows = {
   0: 'W.....H.......',
   1: 'WW....H......H',
   2: 'WWW...HH.H..HH',

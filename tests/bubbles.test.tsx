@@ -3,6 +3,7 @@ import { expect, mock } from 'claude-code/testing'
 import { BUBBLE_RANGE, FAST_MS, HURT_FROM, HURT_MS } from '../src/click-rules'
 import dragon from '../src/creatures/catalog/dragon'
 import { burstMsOf } from '../src/creatures/model/burst-scene'
+import { SCENES } from '../src/creatures/model/scene'
 import { linesFor } from '../src/pet/line'
 import { BREATH_MS, PATIENCE_MS } from '../src/pet/speech'
 import type { Act, Bubble, Mood, SpokenBubble } from '../types'
@@ -28,6 +29,8 @@ const HOUR = 60 * 60_000
 const CALM = FAST_MS + HURT_MS
 const BURST = burstMsOf(dragon.animations.petted)
 const OWN = 'My hoard is larger.'
+/** What it says of the scenes that the clock plays in between. They come by themselves and are no matter here. */
+const OF_SCENES = SCENES.flatMap(scene => linesFor(dragon, 'en', scene))
 
 /** The pet in the panel of VS Code, with its buttons. */
 const BAND = {
@@ -37,7 +40,7 @@ const BAND = {
   props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 20, bodyColumns: 80, scroll: { offset: 0, bodyRows: 20 }, view: {} },
 } as const
 
-/** A dragon that is out, with what opens over it, the store, and a model that answers `reply`, or nothing of use, once `thinking` is over. */
+/** A dragon that is out, with what opens over it but for lines about its scenes, the store, and a model that answers `reply`, or nothing of use, once `thinking` is over. */
 function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, focus = ['focused'] as Array<Focus | undefined>, reply = (): string | undefined => OWN, thinking = () => Promise.resolve() } = {}) {
   const clock = mock.clock(on, { now: 1_000_000 })
   const entries = new Map<string, { value: unknown; version: number }>(
@@ -89,7 +92,7 @@ function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, focus = ['
     if (e.key !== 'bubble') return written
     left = undefined
     const now = e.value as Bubble | null
-    if (now !== null && now.text !== bubble?.text) opened.push(now.text)
+    if (now !== null && now.text !== bubble?.text && !OF_SCENES.includes(now.text)) opened.push(now.text)
     bubble = now
     look()
     return written

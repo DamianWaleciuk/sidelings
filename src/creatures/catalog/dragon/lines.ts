@@ -23,6 +23,14 @@ export const LINES: Lines = {
       'Half our realm for soup! The damp half. /sidelings feed.', 'Our belly growls. We made it a duke. /sidelings feed.',
     ],
     risen: ['Death has surrendered to us. It said we were too loud.', 'We rose from the tomb. It was far too big. Not a word.'],
+    special: [
+      'Behold our fire! It lit the realm. And one eyebrow. Ours.',
+      'All who saw our flame shall sing of it. The curtain cannot.',
+    ],
+    encore: [
+      'One coin was missing. We were sitting on it. Strategically.',
+      'Hear ye, the thief is pardoned. It was our own behind.',
+    ],
   },
   pl: {
     hello: ['My, smok, pan ziem aż po kubek. Kubek jeszcze się broni.', 'Racz uklęknąć. Nie dla honoru. Inaczej nas nie widać.', 'Lud przybył tłumnie! Jedna osoba. W dodatku ziewa.'],
@@ -46,6 +54,14 @@ export const LINES: Lines = {
       'Pół królestwa za zupę! Tę połowę z plamą. /sidelings feed.', 'Brzuch burczy. Daliśmy mu tytuł hrabiego. /sidelings feed.',
     ],
     risen: ['Śmierć nam się poddała. Podobno za głośno chrapaliśmy.', 'Powstaliśmy z grobu! Był na nas za duży. Ani słowa.'],
+    special: [
+      'Oto nasz ogień! Oświetlił królestwo. I jedną brew. Naszą.',
+      'Kto widział nasz płomień, będzie go opiewał. Firanka nie.',
+    ],
+    encore: [
+      'Brakowało monety. Siedzieliśmy na niej. Strategicznie.',
+      'Ogłaszamy łaskę dla złodzieja. Był nim nasz własny zad.',
+    ],
   },
   de: {
     hello: ['Wir herrschen bis zur Tasse. Die Tasse leistet Widerstand.', 'Man knie nieder. Sonst sieht man Uns hinterm Locher nicht.', 'Unser Volk strömt herbei! Eine Person. In Socken.'],
@@ -69,6 +85,14 @@ export const LINES: Lines = {
       'Das halbe Reich für Suppe! Das klebrige. /sidelings feed.', 'Unser Magen knurrt. Er ist nun Baron. /sidelings feed.',
     ],
     risen: ['Der Tod hat vor Uns kapituliert. Wir schnarchten wohl.', 'Wir sind auferstanden! Das Grab war eine Nummer zu groß.'],
+    special: [
+      'Unser Feuer erhellte das Reich! Und eine Braue. Unsere.',
+      'Wer Unsere Flamme sah, wird sie besingen. Die Gardine nicht.',
+    ],
+    encore: [
+      'Es fehlte ein Taler. Wir saßen darauf. Aus Strategie.',
+      'Gnade dem Dieb! Es war Unser eigenes Hinterteil.',
+    ],
   },
   es: {
     hello: ['Reinamos hasta la taza. La taza aún resiste.', 'Hincad la rodilla. No es por honor: es que no se nos ve.', '¡Acude en masa nuestro pueblo! Una persona. En calcetines.'],
@@ -92,6 +116,14 @@ export const LINES: Lines = {
       '¡Medio reino por una sopa! El pegajoso. /sidelings feed.', 'Ruge el real vientre. Ya es marqués. /sidelings feed.',
     ],
     risen: ['La muerte se nos ha rendido. Dice que roncábamos.', '¡Hemos resucitado! La tumba nos venía grande. Ni palabra.'],
+    special: [
+      '¡Nuestro fuego alumbró el reino! Y una ceja. La nuestra.',
+      'Quien vio nuestra llama la cantará. La cortina, no.',
+    ],
+    encore: [
+      'Faltaba una moneda. Estábamos sentados encima. Estrategia.',
+      'Indultamos al ladrón. Resultó ser nuestro real trasero.',
+    ],
   },
   fr: {
     hello: ["Nous régnons jusqu'à la tasse. La tasse résiste encore.", 'Daignez vous agenouiller. Sinon, on ne Nous voit pas.', 'Notre peuple accourt en foule ! Une personne. Elle bâille.'],
@@ -115,6 +147,14 @@ export const LINES: Lines = {
       'Demi-royaume contre soupe ! Côté humide. /sidelings feed.', 'Notre ventre gronde. Le voilà duc. /sidelings feed.',
     ],
     risen: ['La mort a capitulé. Il paraît que Nous ronflions.', 'Nous voilà ressuscités ! Il manque deux pièces. Avouez.'],
+    special: [
+      'Voyez Notre feu ! Il éclaira le royaume. Et Notre sourcil.',
+      'Qui vit Notre flamme la chantera. Sauf le rideau.',
+    ],
+    encore: [
+      'Il manquait une pièce. Nous étions assis dessus. Stratégie.',
+      "Grâce est faite au voleur. C'était Notre royal derrière.",
+    ],
   },
   ja: {
     hello: ['余の領土はマグカップまでじゃ。カップはまだ抵抗しておる。', 'ひざまずくがよい。礼儀ではない。余が見えぬからじゃ。', '民が大勢押し寄せてきたな。一人か。苦しゅうない。'],
@@ -138,6 +178,14 @@ export const LINES: Lines = {
       '汁物を持て。領土を半分やる。湿った方じゃ。/sidelings feed', '腹が鳴る。雅楽ということにした。/sidelings feed',
     ],
     risen: ['死が余に降参した。いびきがうるさかったそうじゃ。', '余は墓よりよみがえった！小判が二枚足りぬ。名乗り出よ。'],
+    special: [
+      '見よ、余の炎を！国じゅうが明るくなった。余の眉もじゃ。',
+      '炎を見た者は末代まで語るがよい。カーテンはもう語れぬ。',
+    ],
+    encore: [
+      '小判が一枚足りなんだ。余の尻の下じゃ。戦略である。',
+      '盗人に恩赦を与える。犯人は余の尻であった。',
+    ],
   },
   pt: {
     hello: ['Reinamos até a caneca. A caneca ainda resiste.', 'Ajoelhai-vos. Não é pela honra. É que ninguém nos vê.', 'Eis que chega o nosso povo! Uma pessoa. De chinelo.'],
@@ -161,5 +209,13 @@ export const LINES: Lines = {
       'Meio reino por uma sopa! O lado úmido. /sidelings feed.', 'A barriga ronca. Já é baronesa. /sidelings feed.',
     ],
     risen: ['A morte se rendeu a nós. Disse que roncávamos demais.', 'Ressuscitamos! A cova ficou larga em nós. Nem um pio.'],
+    special: [
+      'Vede nosso fogo! Iluminou o reino. E uma sobrancelha. Nossa.',
+      'Quem viu nossa chama há de cantá-la. Menos a cortina.',
+    ],
+    encore: [
+      'Faltava uma moeda. Estávamos sentados nela. Estratégia.',
+      'O ladrão está perdoado. Era o nosso real traseiro.',
+    ],
   },
 }
