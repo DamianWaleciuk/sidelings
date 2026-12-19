@@ -26,6 +26,14 @@ export const LINES: Lines = {
       'The wise share the last leaf. I was alone. /sidelings feed.',
     ],
     risen: ['I was dead. By the time I noticed, it was over.', 'Risen. I set off back before the funeral, to be on time.'],
+    special: [
+      'I overtook myself. Now I have to wait for me.',
+      'Hurry once, and you may rest until the end of the year.',
+    ],
+    encore: [
+      'Hang out your washing, and the whole garden gets its rain.',
+      'The balcony was in on time. One sock was late. My kind.',
+    ],
   },
   pl: {
     hello: ['Wyszedłem cię przywitać wczoraj. Jestem punktualnie.', 'Witaj. A na twoje wczorajsze pytanie odpowiadam: chyba tak.', 'Kto nosi dom, zawsze jest u siebie. Proszę wytrzeć nogi.'],
@@ -52,6 +60,14 @@ export const LINES: Lines = {
       'Ostatni liść dzieli się równo. Byłem sam. /sidelings feed.',
     ],
     risen: ['Nie żyłem. Zanim to do mnie dotarło, było po wszystkim.', 'Zmartwychwstałem. Wyruszyłem jeszcze przed pogrzebem.'],
+    special: [
+      'Wyprzedziłem sam siebie. Teraz na siebie czekam.',
+      'Kto raz się pospieszy, ten ma wolne do końca roku.',
+    ],
+    encore: [
+      'Kto wiesza pranie, ten podlewa cały ogród.',
+      'Balkon schowałem na czas. Jedna skarpetka się spóźniła.',
+    ],
   },
   de: {
     hello: ['Gestern losgekrochen, um dich zu begrüßen. Pünktlich da.', 'Hallo. Und zu deiner Frage von gestern: ich glaube, ja.', 'Wer sein Haus trägt, ist immer daheim. Schuhe bitte aus.'],
@@ -78,6 +94,14 @@ export const LINES: Lines = {
       'Das letzte Blatt teilt man. Ich war allein. /sidelings feed.',
     ],
     risen: ['Ich war tot. Bis ich es merkte, war es schon vorbei.', 'Auferstanden. Losgekrochen bin ich vor der Beerdigung.'],
+    special: [
+      'Ich habe mich selbst überholt. Jetzt warte ich auf mich.',
+      'Wer sich einmal beeilt, hat bis Silvester frei.',
+    ],
+    encore: [
+      'Wer Wäsche aufhängt, gießt den ganzen Garten.',
+      'Der Balkon war pünktlich drin. Eine Socke kam nach mir.',
+    ],
   },
   es: {
     hello: ['Salí ayer a recibirte. Llego justo a tiempo.', 'Hola. Y a tu pregunta de ayer respondo: creo que sí.', 'Con la casa a cuestas siempre se está en casa. No cabes.'],
@@ -104,6 +128,14 @@ export const LINES: Lines = {
       'La última hoja se comparte. Estaba solo. /sidelings feed.',
     ],
     risen: ['Estuve muerto. Cuando me di cuenta, ya se me había pasado.', 'He resucitado. Salí para acá antes del entierro.'],
+    special: [
+      'Me adelanté a mí mismo. Ahora me toca esperarme.',
+      'Quien corre una vez descansa hasta fin de año.',
+    ],
+    encore: [
+      'Quien tiende la ropa riega todo el jardín.',
+      'El balcón entró a tiempo. Un calcetín, tarde. Salió a mí.',
+    ],
   },
   fr: {
     hello: ["Parti hier pour t'accueillir. J'arrive pile à l'heure.", "Bonjour. Pour ta question d'hier, la réponse : plutôt oui.", 'Qui porte son toit est partout chez soi. Essuie tes pieds.'],
@@ -130,6 +162,14 @@ export const LINES: Lines = {
       'La dernière feuille se partage. Entre moi. /sidelings feed.',
     ],
     risen: ["J'étais mort. Le temps de m'en apercevoir, c'était fini.", "Ressuscité. Je m'étais mis en route avant l'enterrement."],
+    special: [
+      "Je me suis doublé. Maintenant, il faut que je m'attende.",
+      "Qui se presse une fois se repose jusqu'au Nouvel An.",
+    ],
+    encore: [
+      'Qui étend son linge arrose tout le jardin.',
+      'Le balcon est rentré à temps. Une chaussette a traîné.',
+    ],
   },
   ja: {
     hello: ['お出迎えに、昨日出発しました。今、着きました。', 'ようこそ。先週のご質問にお答えします。「たぶん、はい」です。', '家を背負えば、どこでも自宅。足はふいてください。'],
@@ -156,6 +196,14 @@ export const LINES: Lines = {
       '最後の一葉は分け合うもの。一人でした。/sidelings feed',
     ],
     risen: ['死んでいました。気づいたころには、終わっていました。', 'よみがえりました。お葬式の前に出発しておいたのです。'],
+    special: [
+      '自分を追い越しました。今、自分を待っています。',
+      '一度急いだら、年末まで休んでよいのです。',
+    ],
+    encore: [
+      '洗濯物を干せば、庭じゅうに雨が降ります。',
+      'ベランダは間に合いました。靴下が片方、遅刻です。',
+    ],
   },
   pt: {
     hello: ['Saí ontem para te receber. Cheguei na hora.', 'Olá. E sobre a sua pergunta de ontem: acho que sim.', 'Quem carrega a casa está sempre em casa. Limpe os pés.'],
@@ -182,5 +230,13 @@ export const LINES: Lines = {
       'A última folha se divide. Dividi comigo. /sidelings feed.',
     ],
     risen: ['Morri. Quando me dei conta, já tinha passado.', 'Ressuscitei. Saí de lá antes do enterro, por garantia.'],
+    special: [
+      'Ultrapassei a mim mesmo. Agora estou me esperando.',
+      'Quem corre uma vez descansa até o fim do ano.',
+    ],
+    encore: [
+      'Quem estende a roupa rega o jardim inteiro.',
+      'A varanda entrou a tempo. Uma meia atrasou. Puxou a mim.',
+    ],
   },
 }

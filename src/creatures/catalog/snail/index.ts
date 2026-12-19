@@ -1,45 +1,12 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
 import { ABOUT } from './about'
+import { DRAWING_IN, ENCORE, INSIDE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
 import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
-
-/** Going in: the stalks are short already. */
-const DRAWING_IN: HalfRows = {
-  0: '.................SSSSSS.....',
-  1: '...............SS......SS...',
-  2: '..............S..........S..',
-  3: '.............S....SSSS....S.',
-  4: '..OO...OO....S..SS....SS..S.',
-  5: '..OO...OO...S..S........S..S',
-}
-
-/** All in: the shell comes down to the ground, with the eyes in the dark under its rim. */
-const INSIDE: HalfRows = {
-  0: '............................',
-  1: '............................',
-  2: '............................',
-  3: '............................',
-  4: '.................SSSSSS.....',
-  5: '...SSSSSSSSS...SS......SS...',
-  6: '..S...........S..........S..',
-  7: '.S...........S....SSSS....S.',
-  8: 'S............S..SS....SS..S.',
-  9: 'S...........S..S........S..S',
-  10: 'S...........S..S...SS...S..S',
-  11: 'S...........S.S...S..S...S.S',
-  12: 'S...........S.S...S..S...S.S',
-  13: 'S...........S.S...S.....S..S',
-  14: 'S...........S..S...SSSSS..SS',
-  15: 'S...........S...S........S.S',
-  16: 'S............S...SS....SS.S.',
-  17: '.S...........SS....SSSS...S.',
-  18: '..SS...........SS......SS...',
-  19: '....SSSSSSSS.....SSSSSS.....',
-}
 
 /** Stalks that hang over, and a mouth that does too. */
 const WILTED: HalfRows = {
@@ -116,6 +83,7 @@ export default createCreature({
     { ms: 500 },
   ],
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 17,
   twitch: {

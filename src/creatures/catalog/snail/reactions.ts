@@ -23,7 +23,7 @@ const CRACKED: HalfRows = {
 }
 
 /** Its shell with nobody in, on the moss, and a flower. */
-const SHELL: Grid = [
+export const SHELL: Grid = [
   '...WWWW..........SSSSSS.....',
   '.W.WWWW.W......SS......SS...',
   'WWW.WW.WWW....S..........S..',
