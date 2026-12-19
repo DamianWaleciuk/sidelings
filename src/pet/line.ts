@@ -1,5 +1,7 @@
 import type { Creature } from '../creatures/model/creature'
 import type { OwnOccasion } from '../creatures/model/lines'
+import { SCENES } from '../creatures/model/scene'
+import type { Scene } from '../creatures/model/scene'
 import { DEFAULT_LANGUAGE, speakTo } from '../language'
 import type { Gender, Language } from '../language'
 import type { Occasion, Topic } from '../creatures/model/personality'
@@ -16,15 +18,21 @@ const OWN: Record<Occasion, OwnOccasion> = {
   roast: 'idle',
 }
 
-/** An occasion to speak, or being back from the grave, for which a creature has lines of its own only. */
-export type Spoken = Occasion | 'risen'
+/** What the pet has just been through, for which a creature has lines of its own only: being back from the grave, or a big scene. */
+type OwnEvent = 'risen' | Scene
+/** An occasion to speak, or such an event. */
+export type Spoken = Occasion | OwnEvent
+
+export const isScene = (occasion: Spoken | undefined): occasion is Scene => (SCENES as readonly unknown[]).includes(occasion)
+/** Whether it is an event of its own, of which it tells however hungry it is. */
+export const isEvent = (occasion: Spoken | undefined): occasion is OwnEvent => occasion === 'risen' || isScene(occasion)
 
 /** Whether it is an occasion on which nothing happens. */
-export const isIdling = (occasion: Spoken | undefined): boolean => occasion === 'sleep' || (occasion !== undefined && occasion !== 'risen' && OWN[occasion] === 'idle')
+export const isIdling = (occasion: Spoken | undefined): boolean => occasion !== undefined && !isEvent(occasion) && (occasion === 'sleep' || OWN[occasion] === 'idle')
 
-/** What can be said on an occasion: the creature's own lines, and in English those of its personality too. */
+/** What can be said on an occasion: the creature's own lines, and in English those of its personality too. None about a scene where they are not written yet. */
 export function linesFor({ lines, personality }: Pick<Creature, 'lines' | 'personality'>, language: Language, occasion: Spoken): readonly string[] {
-  if (occasion === 'risen') return lines[language].risen
+  if (isEvent(occasion)) return lines[language][occasion] ?? []
   const own = lines[language][OWN[occasion]]
   return language === DEFAULT_LANGUAGE ? [...own, ...personality[occasion]] : own
 }

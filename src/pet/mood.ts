@@ -2,20 +2,29 @@ import type { EngineInterface, Timer } from 'claude-code'
 
 import type { Act, Mood } from '../../types'
 import { burstMsOf } from '../creatures/model/burst-scene'
+import type { Animation } from '../creatures/model/creature'
+import { SCENES } from '../creatures/model/scene'
+import type { Scene } from '../creatures/model/scene'
 import { EXP_PER_REMARK } from '../exp-rules'
 import { loadSettings, saveSettings } from '../settings'
 import { changeAct, readAct } from './act'
-import { gain } from './growth/growth'
+import { gain, isAway } from './growth/growth'
 import { currentPet } from './collection'
 import { isLeft } from './focus'
 import { isInOwnWords, isReachingOut, reachingOutOf, sadMsOf } from './nature'
 import { clamUp, forgetWords, holdTongue, say, speakAgain } from './speech'
 
 const REACTION_MS = 4_000
-/** With nothing happening it is bored first, and then takes a nap, or where the window is not known to have lost the focus begins anew. */
+/** With nothing happening it plays one big scene, this long after it began to rest. */
+export const IDLE_SCENE_MS = 25_000
+/** In a turn it plays one this long after the last, or after the turn began. */
+export const WORK_SCENE_MS = 2 * 60_000
+/** But no sooner after anything else it did. */
+const SCENE_PAUSE_MS = 10_000
+/** With nothing happening it is bored next, and then takes a nap, or where the window is not known to have lost the focus begins anew. */
 const BORED_AFTER_MS = 60_000
 const NAP_AFTER_MS = 2 * 60_000
-/** A turn at least this long ends with its special scene. */
+/** A turn at least this long ends with a big scene. */
 const LONG_TURN_MS = 60_000
 /** How long the lamp is lit, and then dark, on the way to bed. */
 const LAMP_MS = 1_800
@@ -37,6 +46,10 @@ let playing = BEFORE
 let settling: Timer | undefined
 /** Whether a turn is going on: then time tells nothing about the person. Not known until the first mood is shown or a turn is heard of. */
 let isTurnOn: boolean | undefined
+/** When a turn last began or ended; after a reload of the code, when the one that may be going on was first reckoned with. */
+let turnedAt: number | undefined
+/** The scene it last played, to its end or not, and when that began. */
+let played: { scene: Scene; at: number } | undefined
 
 /** What the pet is doing; read while drawing, it redraws on a change. What a reload left without its timer, such as a grave, is over: the pet rests. */
 export async function currentAct($: EngineInterface): Promise<Act> {
@@ -111,12 +124,58 @@ async function getBored($: EngineInterface): Promise<void> {
   await say($, reachingOutOf(nature), isInOwnWords(Math.random()) ? { seen: { moment: 'idle', work: { events: [] } }, paid: () => growByRemark($) } : {})
 }
 
-/** Back to idling, whatever it was at, and to boredom when nothing happens for a while and Claude is not at work; in bed, it stays there. */
-export async function rest($: EngineInterface): Promise<void> {
+/**
+ * Back to idling, whatever it was at; in bed, it stays there. While Claude works a scene
+ * comes now and then, otherwise one scene and then boredom, when nothing else happens.
+ * After a scene that the clock began, `since` is when the rest before it did: boredom
+ * counts from there, and no other scene comes before it.
+ */
+export async function rest($: EngineInterface, since?: number): Promise<void> {
   const mine = begin('rest')
-  if ((await orRest($, mine, loadSettings($))).isAsleep) return show($, mine, 'bed')
+  const [{ isAsleep }, now] = await orRest($, mine, Promise.all([loadSettings($), $.clock.now()]))
+  if (isAsleep) return show($, mine, 'bed')
   await show($, mine, 'idle')
-  if (!isTurnOn) playFor($, mine, BORED_AFTER_MS, () => getBored($))
+  if (isTurnOn) {
+    turnedAt ??= now
+    const dueAt = Math.max(turnedAt, played?.at ?? -Infinity) + WORK_SCENE_MS
+    return playFor($, mine, Math.max(SCENE_PAUSE_MS, dueAt - now), () => playByClock($, mine, now))
+  }
+  if (since === undefined) return playFor($, mine, IDLE_SCENE_MS, () => playByClock($, mine, now))
+  // A turn may have begun and ended during the scene.
+  const restedAt = Math.max(since, turnedAt ?? -Infinity)
+  playFor($, mine, Math.max(1, restedAt + BORED_AFTER_MS - now), () => getBored($))
+}
+
+/** Whether there is a pet to play with: in no bed, and shown. Both may come from another session. */
+export async function isAround($: EngineInterface): Promise<boolean> {
+  return !(await loadSettings($)).isAsleep && !(await isAway($))
+}
+
+/** The time for a scene has come in the rest `mine`, which began at `since`. With no pet to see, time goes on without one. */
+async function playByClock($: EngineInterface, mine: Playing, since: number): Promise<void> {
+  if (await isAround($)) return playScene($, { mine, since })
+  if (isTurnOn) playFor($, mine, WORK_SCENE_MS, () => playByClock($, mine, since))
+  else playFor($, mine, BORED_AFTER_MS - IDLE_SCENE_MS, () => getBored($))
+}
+
+/** Plays the big scene that was not the last one, and has the pet say a line about it at its end. With `during`, only while that rest goes on. */
+export async function playScene($: EngineInterface, during?: { mine: Playing; since: number }): Promise<void> {
+  const { id, animations } = await currentPet($)
+  const at = await $.clock.now()
+  if ((await loadSettings($)).isAsleep || isInGrave() || (during !== undefined && !isPlaying(during.mine))) return
+  const mine = begin('reaction')
+  // Chosen only now, so that of two asked for at once each is another.
+  const scene = SCENES.find(one => one !== played?.scene) ?? SCENES[0]
+  played = { scene, at }
+  await show($, mine, scene)
+  playFor($, mine, msOf(animations[scene]), () => endScene($, scene, id, during?.since))
+}
+
+/** A scene has been played to its end by the creature `by`. What cuts one short begins something else, so this never comes. */
+async function endScene($: EngineInterface, scene: Scene, by: string, since?: number): Promise<void> {
+  await rest($, since)
+  // It may have been clicked by now. A turn that has begun is no matter.
+  if (playing.kind === 'rest') await say($, scene, { isAsked: true, by })
 }
 
 /** Ends the grave, or the way out of it, at once. */
@@ -132,17 +191,20 @@ async function stir($: EngineInterface): Promise<void> {
 /** A turn begins or ends, however it does. */
 export async function noteTurn($: EngineInterface, isOn: boolean): Promise<void> {
   isTurnOn = isOn
+  turnedAt = await $.clock.now()
   await stir($)
 }
 
 /** Moods that are shown once, to their end. */
-const WHOLE: readonly Mood[] = ['special', 'petted', 'hurt', 'risen']
+const WHOLE: readonly Mood[] = [...SCENES, 'petted', 'hurt', 'risen']
+
+const msOf = (animation: Animation): number => animation.reduce((sum, { ms }) => sum + ms, 0)
 
 /** How long a mood is shown; with a burst, until that is over too. */
 export async function lengthOf($: EngineInterface, mood: Mood, hasBurst = false): Promise<number> {
   const { nature, animations } = await currentPet($)
   if (hasBurst) return burstMsOf(animations[mood])
-  if (WHOLE.includes(mood)) return animations[mood].reduce((sum, { ms }) => sum + ms, 0)
+  if (WHOLE.includes(mood)) return msOf(animations[mood])
   return mood === 'sad' ? sadMsOf(nature) : REACTION_MS
 }
 
@@ -173,9 +235,9 @@ export async function growByRemark($: EngineInterface): Promise<void> {
   await grow($, EXP_PER_REMARK)
 }
 
-/** The end of an answer: what it feels about the work, or joy, and its special scene where the turn was long and not disliked. */
+/** The end of an answer: what it feels about the work, or joy, and a big scene where the turn was long and not disliked. */
 export async function celebrate($: EngineInterface, durationMs: number, felt: Mood = 'happy'): Promise<void> {
-  await react($, durationMs >= LONG_TURN_MS && felt !== 'grumpy' ? 'special' : felt)
+  await (durationMs >= LONG_TURN_MS && felt !== 'grumpy' ? playScene($) : react($, felt))
 }
 
 async function lightsOut($: EngineInterface): Promise<void> {

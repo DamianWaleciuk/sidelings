@@ -16,7 +16,7 @@ import { currentPet } from './collection'
 import { isWatched } from './focus'
 import { clearNews, isAway, loadGrowth } from './growth/growth'
 import { speakTo } from '../language'
-import { fillLine, isIdling, jokesAbout, linesFor, pickFrom, voiceOf } from './line'
+import { fillLine, isEvent, isIdling, isScene, jokesAbout, linesFor, pickFrom, voiceOf } from './line'
 import type { Spoken } from './line'
 import { quietOf, tasteOf } from './nature'
 import { drawLine, putAside } from './pack'
@@ -46,7 +46,7 @@ let timed: number | undefined
 let said: readonly { text: string; isIdle: boolean }[] = []
 /** The id of the pet that said them: another one neither repeats nor remembers them. */
 let speaker: string | undefined
-/** When it last said a written line. */
+/** When it last said a written line, but for those about a scene, which hold nothing back. */
 let spokeAt: number | undefined
 /** When it last began to think of words of its own, which cost tokens and so are rarer. */
 let thoughtAt: number | undefined
@@ -190,6 +190,8 @@ export function speakAgain(): void {
 type Speech = {
   /** The person asked for it, so it is said however recent the last line was. */
   isAsked?: boolean
+  /** The id of the creature it is for: another one that is out by now does not say it. */
+  by?: string
   /** What stands out in the work; a joke about it goes before the occasion's own lines. */
   about?: Noticed
   /** What the pet may comment on in its own words; a written line is said where it finds none. */
@@ -213,6 +215,8 @@ type Opening = {
   isAsked?: boolean
   /** Whether it is still to be said, where that may change on the way. */
   isWanted?: () => boolean
+  /** Whether the pet is reminded of it later. Lines about scenes are not worth it: an idle hour has so many that all others would be forgotten. */
+  isRemembered?: boolean
   /** Its own words, paid for before the news came, maybe by bringing it: they go before it. */
   isBeforeNews?: boolean
 }
@@ -223,7 +227,7 @@ type Opening = {
  * is out, is in no grave, and nothing it says is open or is being kept back. What is
  * drawn counts beside what is remembered here, as a reload of the code forgets the grave.
  */
-async function open($: EngineInterface, { pet, text, isIdle, since, stays = false, isAsked = false, isWanted = () => true, isBeforeNews = false }: Opening): Promise<boolean> {
+async function open($: EngineInterface, { pet, text, isIdle, since, stays = false, isAsked = false, isWanted = () => true, isRemembered = true, isBeforeNews = false }: Opening): Promise<boolean> {
   const id = await $.clock.now()
   if ((await currentPet($)).id !== pet.id || (await isSpeechless($)) || (!isBeforeNews && (await hasNews($)))) return false
   let isOpen = false
@@ -234,7 +238,7 @@ async function open($: EngineInterface, { pet, text, isIdle, since, stays = fals
     return isOpen ? { text, id, stays, pet: pet.id } : shown
   })
   if (!isOpen) return false
-  said = [...said.filter(one => one.isIdle !== isIdle), ...[...said.filter(one => one.isIdle === isIdle), { text, isIdle }].slice(-MEMORY)]
+  if (isRemembered) said = [...said.filter(one => one.isIdle !== isIdle), ...[...said.filter(one => one.isIdle === isIdle), { text, isIdle }].slice(-MEMORY)]
   if (!stays) closeIn($, id, BUBBLE_MS)
   return true
 }
@@ -277,9 +281,9 @@ async function sayWritten($: EngineInterface, { pet, occasion, about, now, since
   if (pack === undefined) return false
   const line = await drawLine($, pack, Math.random())
   if (line === undefined) return false
-  if (!(await open($, { pet, text: fillLine(speakTo(gender, line), about?.details), isIdle: isIdling(occasion), since, isAsked }))) return false
+  if (!(await open($, { pet, text: fillLine(speakTo(gender, line), about?.details), isIdle: isIdling(occasion), since, isAsked, isRemembered: !isScene(occasion) }))) return false
   if (topic !== undefined) jokedAt.set(topic, now)
-  spokeAt = now
+  if (!isScene(occasion)) spokeAt = now
   await putAside($, pack, line)
   return true
 }
@@ -290,10 +294,10 @@ async function sayWritten($: EngineInterface, { pet, occasion, about, now, since
  * and between them that it is hungry. Never waits for the model. What is open is never
  * replaced: a written line is not said then, and its own words, which stay until
  * clicked, wait. Out of boredom it asks the model only while the window is known to
- * have the focus, and says a written line otherwise. In its grave it says nothing at all, and back from there only that,
- * however hungry.
+ * have the focus, and says a written line otherwise. In its grave it says nothing at all, and back from there only that.
+ * That, and a line about a scene, it says however hungry.
  */
-export async function say($: EngineInterface, occasion: Spoken | undefined, { isAsked = false, about, seen, paid }: Speech = {}): Promise<boolean> {
+export async function say($: EngineInterface, occasion: Spoken | undefined, { isAsked = false, by, about, seen, paid }: Speech = {}): Promise<boolean> {
   if (isSilent && occasion !== 'risen') return false
   const since = silences
   const before = deeds
@@ -309,7 +313,7 @@ export async function say($: EngineInterface, occasion: Spoken | undefined, { is
 
   const pet = await currentPet($)
   const now = await $.clock.now()
-  if (silences !== since || (isIdle && deeds !== before)) return false
+  if (silences !== since || (isIdle && deeds !== before) || (by !== undefined && by !== pet.id)) return false
   if (speaker !== pet.id) said = []
   speaker = pet.id
   const pace = isHungry(bowl) ? HUNGRY_MS : paceOf(bowl.tokens) * quietOf(pet.nature)
@@ -318,7 +322,7 @@ export async function say($: EngineInterface, occasion: Spoken | undefined, { is
   if (!isAsked && (now - lastAt < pace || (seenAt !== undefined && now - seenAt < REST_MS * quietOf(pet.nature)))) return false
 
   const writing: Writing = { pet, occasion, about, now, since, isAsked }
-  if (occasion !== 'risen' && isHungry(bowl)) {
+  if (!isEvent(occasion) && isHungry(bowl)) {
     if (hasBegged && (await sayWritten($, writing))) {
       hasBegged = false
       return true

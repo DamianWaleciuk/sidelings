@@ -1,11 +1,10 @@
 import type { EngineInterface } from 'claude-code'
 
 import { RISE_AFTER_MS } from '../click-rules'
-import { loadSettings } from '../settings'
 import { createClicks } from './clicks'
 import { currentPet } from './collection'
 import { gainByClick, isAway } from './growth/growth'
-import { begin, cheer, isInGrave, isPlaying, leaveGrave, lengthOf, playFor, react, rest, show, wakeUp } from './mood'
+import { begin, cheer, isAround, isInGrave, isPlaying, leaveGrave, lengthOf, playFor, react, rest, show, wakeUp } from './mood'
 import type { Playing } from './mood'
 import { currentBubble, fallSilent, notePerson, say } from './speech'
 
@@ -45,11 +44,6 @@ function waitToRise($: EngineInterface): void {
   if (!grave) return
   const { standing, dead } = grave
   playFor($, standing, RISE_AFTER_MS, () => riseFrom($, standing, dead))
-}
-
-/** Whether there is a pet to play with: in no bed, and shown. Both may come from another session. */
-async function isAround($: EngineInterface): Promise<boolean> {
-  return !(await loadSettings($)).isAsleep && !(await isAway($))
 }
 
 /** Puts the pet in its grave, from which it rises by itself. All counts start again. */

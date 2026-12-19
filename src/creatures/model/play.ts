@@ -2,9 +2,10 @@ import type { Act, Mood } from '../../../types'
 import { momentAt, stepAtTime } from './animation'
 import { BURST_STILL_MS } from './burst-scene'
 import type { Animation, Creature, Palette, Step } from './creature'
+import { SCENES } from './scene'
 
-/** Moods that clicks bring are played once and stay at their last step, as the next mood may come a little late. */
-const ONCE: readonly Mood[] = ['petted', 'hurt', 'grave', 'risen']
+/** The big scenes and the moods that clicks bring are played once and stay at their last step, as the next mood may come a little late. */
+const ONCE: readonly Mood[] = [...SCENES, 'petted', 'hurt', 'grave', 'risen']
 
 /** How an act is played, on every surface. `still` is the one picture of it for reduced motion. */
 export type Play = { animation: Animation; palette: Palette; isOnce: boolean; still: Step }

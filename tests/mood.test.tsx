@@ -125,11 +125,20 @@ test('however long Claude works, the pet is not bored and says nothing about a p
   mock.store(on)
   on('turn.start', (_, e) => ({ turnId: e.turnId }))
   on('turn.complete', (_, e) => ({ text: e.answer }))
+  const moods = moodsOn(on)
+  const opened: string[] = []
+  on('state.set', { plugin: 'sidelings', key: 'bubble' }, (_, e, next) => {
+    if (e.value !== null) opened.push((e.value as { text: string }).text)
+    return next(e)
+  })
   const ui = await $.ui.mount({ ...CELL, surface: 'terminal' })
   await $.turn.start({ text: 'build it', turnId: 'turn' })
   await clock.advance(10 * 60_000)
-  expect(await shown(ui)).toBe(frame('idle', 0))
-  expect(await ui.find({ key: 'bubble' })).toBeUndefined()
+  expect(moods).not.toContain('bored')
+  // It tells of its scenes.
+  const { lines, personality } = rabbit
+  expect(opened.length).toBeGreaterThan(0)
+  expect(opened.filter(text => [...lines.en.idle, ...personality.kind, ...personality.poke, ...personality.roast].includes(text))).toEqual([])
 
   // Stopped by the person, so nothing is celebrated, and from then on time counts again.
   await $.turn.complete({ answer: '', durationMs: 1_000, isAborted: true, turnId: 'turn', reason: 'aborted' })

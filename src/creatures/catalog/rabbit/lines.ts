@@ -28,6 +28,14 @@ export const LINES: Lines = {
       'I ate my own cross. It was a carrot. Worth getting up for.',
       'Dark, quiet, no alarm clock. I only came up for my pillow.',
     ],
+    special: [
+      'That root put in years of work. I put in five tugs.',
+      'Pulled once, fed for a week. I call that a career.',
+    ],
+    encore: [
+      'You lift them by the ears. They hate it. I would know.',
+      'That hat was for sleeping in. Somebody had moved in.',
+    ],
   },
   pl: {
     hello: ['Uszy w górę. Na dziś to cały mój wysiłek.', 'Kicnąłem tu. Raz. Muszę się położyć.', 'Już {wstałeś|wstałaś|jesteś}? Miałem wstać zaraz po tobie. Jutro.'],

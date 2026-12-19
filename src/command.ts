@@ -11,11 +11,11 @@ import { GENDERS, LANGUAGES, LANGUAGE_CODES, isGender, readLanguage } from './la
 import { bury, petIt, rise } from './pet/clicking'
 import { currentPet, loadOwned } from './pet/collection'
 import { hasNoPet } from './pet/growth/growth'
-import { goToBed, react, wakeUp } from './pet/mood'
+import { goToBed, playScene, react, wakeUp } from './pet/mood'
 import { loadSettings, loadWords, saveSettings } from './settings'
 import { petName, wordsIn } from './words'
 
-/** Moods to look at by hand; going to bed has a command of its own. */
+/** Moods to look at by hand; going to bed has a command of its own, and `special` is either big scene, in turn. */
 const MOODS: readonly Mood[] = ['idle', 'bored', 'work', 'eat', 'happy', 'sad', 'special', 'petted', 'hurt', 'grave', 'risen']
 
 export const ARGUMENTS = '[feed [amount] | punish [amount] | stats | profile | pets [name | hide] | settings | pet | sleep | wake | language [name] | gender [he | she | any] | <mood>]'
@@ -106,6 +106,7 @@ export async function runCommand($: EngineInterface, argument: string): Promise<
   if (isMood(argument)) {
     if (argument === 'grave') await bury($)
     else if (argument === 'risen') await rise($)
+    else if (argument === 'special') await playScene($)
     else await react($, argument, { hasBurst: argument === 'petted' })
     return words.playing(argument)
   }
