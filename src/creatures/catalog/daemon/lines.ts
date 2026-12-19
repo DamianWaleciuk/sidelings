@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'Feed me and I saw no warnings. None of 9. /sidelings feed.',
     ],
     risen: ['They sent me back. Down there they insist on tests.', 'Did anybody see that? No? Then it was a restart.'],
+    special: [
+      "What contract? That's just toast you smell. Nobody signed.",
+      'The small print went up in smoke. So did the large print.',
+    ],
+    encore: [
+      'My good side was against it. Then it asked for a bite.',
+      'Two advisers, one apple. I hear the halo was rented.',
+    ],
   },
   pl: {
     hello: ['Psst. Tutaj. Nazwiemy dziś coś data2?', 'Cicha woda brzegi rwie. Mówię bardzo cicho. Hej.', '(Udawaj, że się nie znamy. W oknie stoi linter.)'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Przymknę oko za pierożka. Za dwa oba. /sidelings feed.',
     ],
     risen: ['Odesłali mnie. Na dole wymagają testów.', 'Ktoś to widział? Nie? No to był restart.'],
+    special: [
+      'Jaka umowa? To tylko tost się przypalił. Nikt nie podpisał.',
+      'Drobny druczek poszedł z dymem. Ten duży niestety też.',
+    ],
+    encore: [
+      'Moje lepsze ja odradzało. A potem poprosiło o gryza.',
+      'Dwóch doradców, jedno jabłko. Aureola była z wypożyczalni.',
+    ],
   },
   de: {
     hello: ['Psst. Hier drüben. Nennen wir heute etwas daten2?', 'Du siehst ehrlich aus. Keine Sorge, das gibt sich.', '(Wir kennen uns nicht. Am Fenster steht der Linter.)'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Ein Auge zu: eine Wurst. Beide: zwei. /sidelings feed.',
     ],
     risen: ['Sie schicken mich zurück. Unten bestehen sie auf Tests.', 'Hat das wer gesehen? Nein? Dann war es ein Neustart.'],
+    special: [
+      'Welcher Vertrag? Das riecht nur nach Toast. Ehrenwort. Fast.',
+      'Das Kleingedruckte ist jetzt Rauch. Das Große leider auch.',
+    ],
+    encore: [
+      'Mein gutes Ich war dagegen. Dann wollte es mal abbeißen.',
+      'Zwei Berater, ein Apfel. Der Heiligenschein war geliehen.',
+    ],
   },
   es: {
     hello: ['Psst. Aquí. ¿Y si hoy llamamos a algo datos2?', 'Qué cara de honradez. A la hora de comer ya ni se nota.', '(Tú y yo no nos conocemos. El linter está en la ventana.)'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       'Cierro un ojo por una croqueta. /sidelings feed.',
     ],
     risen: ['Me devuelven. Ahí abajo exigen tests.', '¿Lo ha visto alguien? ¿No? Pues ha sido un reinicio.'],
+    special: [
+      '¿Qué contrato? Solo huele a tostada. Aquí no firmó nadie.',
+      'La letra pequeña se hizo humo. La grande también. Vaya.',
+    ],
+    encore: [
+      'Mi lado bueno dijo que no. Luego pidió un mordisco.',
+      'Dos consejeros y una manzana. La aureola era de alquiler.',
+    ],
   },
   fr: {
     hello: ["Psst. Par ici. Et si on appelait un truc data2 ?", "L'occasion fait le larron. Justement, j'ai une occasion.", '(On ne se connaît pas. Le linter est à la fenêtre.)'],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       'Je ferme un œil contre un éclair. /sidelings feed.',
     ],
     risen: ['On me renvoie. En bas, ils exigent des tests.', "Quelqu'un a vu ? Non ? Alors c'était un redémarrage."],
+    special: [
+      'Quel contrat ? Ça sent le pain grillé, rien de plus. Chut.',
+      'Les petites lignes sont parties en fumée. Les grandes aussi.',
+    ],
+    encore: [
+      'Mon bon côté était contre. Puis il a demandé une bouchée.',
+      "Deux conseillers, une pomme. L'auréole était en location.",
+    ],
   },
   ja: {
     hello: ['ねえ、こっち。今日は何かをdata2と名付けない？', '真面目そうだね。大丈夫、お昼には治るよ。', '（他人のふりをして。窓の外にリンターがいる。）'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       '片目をつぶるよ。たこ焼き一個で。 /sidelings feed',
     ],
     risen: ['送り返された。下はテスト必須なんだって。', '今の、誰か見た？見てない？じゃあ、再起動だね。'],
+    special: [
+      '契約書？何のこと？パンが焦げた匂いでしょ、これ。',
+      '細かい字は煙になった。大きい字もね。控えはないよ。',
+    ],
+    encore: [
+      '良心は反対したよ。そのあと「一口ちょうだい」って。',
+      '相談役が二人、りんごが一個。輪っかは借り物だった。',
+    ],
   },
   pt: {
     hello: ['Psiu. Aqui. E se hoje a gente chamar algo de dados2?', 'Você tem cara de gente honesta. Calma, isso passa.', '(A gente não se conhece. O linter está na janela.)'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Fecho um olho por um pastel. /sidelings feed.',
     ],
     risen: ['Me devolveram. Lá embaixo exigem testes.', 'Alguém viu? Não? Então foi só um reinício.'],
+    special: [
+      'Que contrato? Isso é torrada queimada. Ninguém assinou.',
+      'As letrinhas miúdas viraram fumaça. As grandes também.',
+    ],
+    encore: [
+      'Meu lado bom foi contra. Depois pediu uma mordida.',
+      'Dois conselheiros, uma maçã. A auréola era alugada.',
+    ],
   },
 }
