@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'The lion wants his dinner. I burped. /sidelings feed.',
     ],
     risen: ['Was dead. Too quiet. Came back.', 'Met Death. He limps now.'],
+    special: [
+      'The noodle bit me. Ate it. Needed salt.',
+      'That was a cobra. Was.',
+    ],
+    encore: [
+      'Wore a beehive. Warm hat. It hummed.',
+      'Grew a beard. Ate it. The tenant flew off.',
+    ],
   },
   pl: {
     hello: ['Drzwi się zacięły. Nie ma już drzwi.', 'Siadaj. Nie tu. Tu siedzi skorpion.', 'Dzień dobry. Lew się wyprowadził.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Lew szuka swojego obiadu. Odbiło mi się. /sidelings feed.',
     ],
     risen: ['Byłem martwy. Nudy. Wróciłem.', 'Spotkałem Śmierć. Teraz kuleje.'],
+    special: [
+      'Makaron mnie ugryzł. Zjadłem. Brakowało soli.',
+      'To była kobra. Była.',
+    ],
+    encore: [
+      'Założyłem ul. Ciepła czapka. Brzęczała.',
+      'Zapuściłem brodę. Zjadłem. Lokatorka odleciała.',
+    ],
   },
   de: {
     hello: ['Die Tür klemmte. Jetzt ist da keine Tür.', 'Setz dich. Nicht da. Skorpion.', 'Morgen. Der Löwe ist ausgezogen.'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Der Löwe sucht sein Essen. Ich rülpse. /sidelings feed.',
     ],
     risen: ['War tot. Zu ruhig da. Bin zurück.', 'Den Tod getroffen. Er hinkt jetzt.'],
+    special: [
+      'Die Nudel hat gebissen. Gegessen. Salz fehlte.',
+      'Das war eine Kobra. War.',
+    ],
+    encore: [
+      'Bienenstock aufgesetzt. Warme Mütze. Hat gesummt.',
+      'Bart wachsen lassen. Aufgegessen. Die Mieterin flog raus.',
+    ],
   },
   es: {
     hello: ['La puerta no abría. Ya no hay puerta.', 'Siéntate. Ahí no. Escorpión.', 'Buenas. El león se ha mudado.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       'El león busca su cena. Yo eructo. /sidelings feed.',
     ],
     risen: ['Estuve muerto. Mucho silencio. Volví.', 'Me crucé con la Muerte. Ahora cojea.'],
+    special: [
+      'El fideo me mordió. Me lo comí. Soso.',
+      'Eso era una cobra. Era.',
+    ],
+    encore: [
+      'Me puse una colmena. Gorro calentito. Zumbaba.',
+      'Me dejé barba. Me la comí. La inquilina voló.',
+    ],
   },
   fr: {
     hello: ["La porte coinçait. Il n'y a plus de porte.", 'Assieds-toi. Pas là. Scorpion.', 'Salut. Le lion a déménagé.'],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       'Le lion cherche son dîner. Je rote. /sidelings feed.',
     ],
     risen: ["J'étais mort. Trop calme. Je suis revenu.", "J'ai croisé la Mort. Elle boite."],
+    special: [
+      "La nouille m'a mordu. Mangée. Il manquait du sel.",
+      "C'était un cobra. C'était.",
+    ],
+    encore: [
+      "J'ai mis une ruche. Bonnet chaud. Il bourdonnait.",
+      "Barbe poussée. Barbe mangée. La locataire s'est envolée.",
+    ],
   },
   ja: {
     hello: ['ドアが開かなかった。もうドアはない。', '座れ。そこはだめだ。サソリがいる。', 'おう。ライオンなら引っ越した。'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       'ライオンが夕飯を探している。げっぷ。/sidelings feed',
     ],
     risen: ['死んでいた。静かすぎた。戻った。', '死神に会った。今は足を引きずっている。'],
+    special: [
+      '麺にかまれた。食べた。塩が足りない。',
+      'あれはコブラだった。もう違う。',
+    ],
+    encore: [
+      'ハチの巣をかぶった。暖かい帽子だ。うなっていた。',
+      'ひげが生えた。食べた。住人が一匹、飛んでいった。',
+    ],
   },
   pt: {
     hello: ['A porta emperrou. Não tem mais porta.', 'Senta. Aí não. Escorpião.', 'Oi. O leão se mudou.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'O leão procura a janta dele. Arrotei. /sidelings feed.',
     ],
     risen: ['Eu estava morto. Parado demais. Voltei.', 'Encontrei a Morte. Agora ela manca.'],
+    special: [
+      'O macarrão me mordeu. Comi. Faltou sal.',
+      'Aquilo era uma naja. Era.',
+    ],
+    encore: [
+      'Vesti uma colmeia. Gorro quentinho. Zumbia.',
+      'Deixei a barba crescer. Comi. A inquilina voou.',
+    ],
   },
 }

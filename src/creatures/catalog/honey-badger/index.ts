@@ -1,6 +1,7 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
 import { ABOUT } from './about'
+import { EAR_DOWN, ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -28,15 +29,6 @@ const PAW_UP: HalfRows = {
   13: '..............',
   14: '..............',
   15: '..............',
-}
-
-/** One ear folded down, as in `twitch`. */
-const EAR_DOWN: HalfRows = {
-  0: '......WWWWWWWW',
-  1: '....WWWWWWWWWW',
-  2: '.OO.WWWWWWWWWW',
-  3: 'OOOOWW........',
-  4: 'O.OOOO........',
 }
 
 /** And drawn through the ground, which flies. */
@@ -120,6 +112,7 @@ export default createCreature({
     { eyes: 'closed', ms: 900 },
   ],
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 12,
   // An ear folds down.
