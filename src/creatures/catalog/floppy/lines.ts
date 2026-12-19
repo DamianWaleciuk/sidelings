@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'Fish, chips, salt... fine, salt. /sidelings feed.',
     ],
     risen: ["All of me is back! What's in the grave is the shortcut.", "Up there they wanted disk 2. I said that's me. They checked."],
+    special: [
+      'Every game is installed! The arrow to them has just left.',
+      'I installed a hundred percent! Of the bar. A lovely bar.',
+    ],
+    encore: [
+      "I'm disk 2! I should know, I wrote it on myself.",
+      'I know computers inside out! In for a second, then out.',
+    ],
   },
   pl: {
     hello: ['Mam wszystkie gry! To znaczy ikonki. Ale jakie kolorowe!', 'Prezent dla ciebie: „Prezent - skrót”. Waży 1 KB.', 'Pączki, które przyniosłam, najlepiej widać na serwetce.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Mam gumę! Historyjkę z gumy. /sidelings feed.',
     ],
     risen: ['Wróciłam w całości! To w grobie to tylko skrót.', 'W zaświatach chcieli dyskietkę 2. Mówię: to ja. Sprawdzili.'],
+    special: [
+      'Wszystkie gry wgrane! Strzałka do nich właśnie wyszła.',
+      'Zainstalowałam sto procent! Paska. Ale jaki był zielony!',
+    ],
+    encore: [
+      'Jestem dyskietką numer dwa! Wiem, bo sama to napisałam.',
+      'Znam komputery od środka! Jeden. Głównie jego zęby.',
+    ],
   },
   de: {
     hello: ['Alle Spiele dabei! Mit Spielen meine ich die Symbole.', 'Ein Geschenk für dich: „Geschenk - Verknüpfung“, 1 KB.', 'Ich kenn hier alle! Dem Namen nach. Dem Dateinamen.'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Kaugummi? Reichlich! Vom Vorbesitzer. /sidelings feed.',
     ],
     risen: ['Ich bin komplett zurück! Im Grab liegt die Verknüpfung.', 'Drüben wollte man Diskette 2. Ich rief: hier! Man sah nach.'],
+    special: [
+      'Alle Spiele sind drauf! Der Pfeil dahin ist grad gegangen.',
+      'Hundert Prozent installiert! Vom Balken. War schön grün.',
+    ],
+    encore: [
+      "Ich bin Diskette 2! Ich weiß das, hab's ja draufgeschrieben.",
+      'Computer kenn ich von innen! Einen. Vor allem die Zähne.',
+    ],
   },
   es: {
     hello: ['¡Traigo todos los juegos! Por juegos entiendo los iconos.', 'Un regalo para ti: «Regalo - acceso directo». Pesa 1 KB.', '¡Conozco a todo el mundo! De nombre. De nombre de archivo.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       '¿Roscón? Me queda la sorpresa: el haba. /sidelings feed.',
     ],
     risen: ['¡He vuelto entero! Ahí abajo queda el acceso directo.', 'En el más allá pedían el disco 2. Dije: ¡yo! Lo miraron.'],
+    special: [
+      '¡Todos los juegos instalados! La flecha acaba de irse.',
+      '¡Instalé el cien por cien! De la barra. Qué verde era.',
+    ],
+    encore: [
+      '¡Soy el disco 2! Lo sé de buena tinta: lo escribí yo.',
+      '¡Conozco los ordenadores por dentro! Uno. Y me escupió.',
+    ],
   },
   fr: {
     hello: ["Tous les jeux sont là ! Par jeux, j'entends les icônes.", 'Un cadeau pour toi : « Cadeau - Raccourci ». Il pèse 1 Ko.', 'Je connais tout le monde ici ! De nom. De nom de fichier.'],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       'Un croissant ? Des miettes. Une miette. /sidelings feed.',
     ],
     risen: ["Me revoilà entière ! Là-dessous, c'est le raccourci.", "Au-delà, on voulait la disquette 2. J'ai dit : moi ! Raté."],
+    special: [
+      'Tous les jeux sont installés ! La flèche vient de partir.',
+      "J'ai installé cent pour cent ! De la barre. Bien verte.",
+    ],
+    encore: [
+      "Je suis la disquette 2 ! Je le sais, c'est moi qui signe.",
+      "Je connais l'ordi de l'intérieur ! Surtout ses dents.",
+    ],
   },
   ja: {
     hello: ['ゲームぜんぶあるよ！「ゲーム」っていうのはアイコンのこと。', 'おみやげだよ。「みやげ - ショートカット」1KB。', '名刺をどうぞ！人のだけど。ぼくのは、まだ白紙なんだ。'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       '当たり棒あるよ！よく見たら「はずれ」。/sidelings feed',
     ],
     risen: ['丸ごと帰ってきたよ！お墓のはショートカット。', 'あの世で「2枚目は？」って。はい、ぼく！すぐばれた。'],
+    special: [
+      'ゲーム全部入れたよ！案内の矢印は、さっき出ていった。',
+      '100%入ったよ！棒グラフがね。きれいな緑だった。',
+    ],
+    encore: [
+      'ぼくが2枚目だよ！自分でそう書いたから、間違いない。',
+      'パソコンの中は、くわしいよ！一台だけ。かまれたから。',
+    ],
   },
   pt: {
     hello: ['Todos os jogos, aqui! Por jogos, entenda os ícones.', 'Um presente pra você: “Presente - Atalho”. Pesa 1 KB.', 'Conheço todo mundo aqui! De nome. De nome de arquivo.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Pipoca pra todos! Um milho. Não estourou. /sidelings feed.',
     ],
     risen: ['Voltei inteiro! Lá embaixo ficou só o atalho.', 'No além pediram o disquete 2. Eu disse: sou eu! Conferiram.'],
+    special: [
+      'Instalei todos os jogos! A setinha é que foi embora.',
+      'Instalei cem por cento! Da barra. Mas que verde bonito.',
+    ],
+    encore: [
+      'Sou o disquete 2! Eu sei porque fui eu que escrevi.',
+      'Conheço computador por dentro! Um só. E ele me cuspiu.',
+    ],
   },
 }

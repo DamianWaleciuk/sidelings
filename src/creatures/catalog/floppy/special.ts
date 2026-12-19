@@ -33,8 +33,8 @@ const MOUTHS = {
 /** Half of what was on it is crossed out, and in its corner is the arrow that gives it away. */
 const LABEL: Grid = ['LLLLLLLLLLLL', 'L........LLL', 'LLLLLLLLLLLL', 'L.....LLLLLL', '.RRRLLLLLLLL', '..RRL......L', '.R.RLLLLLLLL', 'R...L...LLLL']
 /** Of metal, where the drive takes hold of it, with a hole for a pin. Under it is the lower edge, which is in its characters. */
-const HUB: Grid = ['..SSSS..', '.SSSSSS.', 'SSS..SSS', 'SSS..S.S', '.SSSSSS.', '..SSSS..', '........', 'SSSSSSSS']
-const HUB_TURNED: Grid = ['..SSSS..', '.SS.SSS.', 'SSS..SSS', 'SSS..SSS', '.SSSSSS.', '..SSSS..', '........', 'SSSSSSSS']
+export const HUB: Grid = ['..SSSS..', '.SSSSSS.', 'SSS..SSS', 'SSS..S.S', '.SSSSSS.', '..SSSS..', '........', 'SSSSSSSS']
+export const HUB_TURNED: Grid = ['..SSSS..', '.SS.SSS.', 'SSS..SSS', 'SSS..SSS', '.SSSSSS.', '..SSSS..', '........', 'SSSSSSSS']
 
 type Shutter = {
   /** How far it has slid to the right, and down from the upper edge. */
@@ -136,7 +136,7 @@ export function disk(pose: Pose = {}): Grid {
 
 /** Without the room around it, as the recipe has it. */
 const within = (grid: Grid): Grid => grid.slice(HOP).map(row => row.slice(SIDE, WIDTH - SIDE))
-const rowsOf = (grid: Grid, from = 0): HalfRows => Object.fromEntries(grid.slice(HOP).map(row => row.slice(from, WIDTH - SIDE)).entries())
+export const rowsOf = (grid: Grid, from = 0): HalfRows => Object.fromEntries(grid.slice(HOP).map(row => row.slice(from, WIDTH - SIDE)).entries())
 
 const blanks = (rows: readonly string[]): Grid => [...Array<string>(12).fill(''), ...rows]
 /** The characters of its eyes when it sits, and those a tear runs through. */
@@ -204,13 +204,15 @@ const bar = (full: number, key: string): Grid =>
     return key.repeat(2 * full) + line.slice(0, empty)
   })
 
+export const SPARK: Grid = ['Y..Y', '.YY.', 'YYYY', '.Y..']
+
 const props: Record<string, Grid> = {
   other: ['DDDDDD..', 'D.DDD.D.', 'D.DDD..D', 'D......D', 'D.DDDD.D', 'D.D..D.D', 'D.DDDD.D', 'DDDDDDDD'],
   arrow: ['...RRRRR', '....RRRR', '...RRRRR', '..RRR.RR', '.RRR...R', 'RRR.....', 'RR......', 'RR......'],
   walks: ['...RRRRR', '....RRRR', '..RRRRRR', '.RRRR.RR', 'RRRR...R', 'RRR.....', 'R..R....', 'RR.RR...'],
   walksOn: ['...RRRRR', '....RRRR', '..RRRRRR', '.RRRR.RR', 'RRRR...R', 'RRR.....', '.RR.....', '.RRR....'],
   shutter: ['SSSSSSSSSSSS', 'SSSSSSSS..SS', 'SSSSSSSS..SS', 'SSSSSSSS..SS', 'SSSSSSSS..SS', 'SSSSSSSSSSSS', 'SSSSSSSSSSSS'],
-  spark: ['Y..Y', '.YY.', 'YYYY', '.Y..'],
+  spark: SPARK,
   sparkTurned: ['.Y..', 'YYY.', '.YYY', 'Y..Y'],
   glint: ['.Y..', 'YYY.', '.Y..'],
   drop: ['.T', 'TT', 'TT'],
