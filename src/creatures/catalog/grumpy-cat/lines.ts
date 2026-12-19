@@ -25,6 +25,14 @@ export const LINES: Lines = {
       'I am now eyeing your sandwich. /sidelings feed.',
     ],
     risen: ["That's one life gone. Eight left. You'll get the bill.", 'I was dead. Best nap in years. Then I heard you breathing.'],
+    special: [
+      "I tested gravity. It still works. Your mug doesn't.",
+      'The mug was too close to the edge. I settled the matter.',
+    ],
+    encore: [
+      "The box was too small. That's its problem, not mine.",
+      "Worst box I've ever sat in. I'm staying.",
+    ],
   },
   pl: {
     hello: ['Znowu ty. A tak miło było tu bez nikogo.', 'O nie. A miałem nadzieję, że to tylko włamywacz.', 'Wyglądasz jak ktoś, kto zaraz coś zepsuje. No, śmiało.'],
@@ -50,6 +58,14 @@ export const LINES: Lines = {
       'Patrzę teraz na twoją kanapkę. /sidelings feed.',
     ],
     risen: ['Jedno życie mniej. Wystawię ci za nie rachunek.', 'Po tamtej stronie nikt nie klikał. Żałuję, że wróciłem.'],
+    special: [
+      'Sprawdziłem grawitację. Działa. Twój kubek już nie.',
+      'Kubek stał za blisko krawędzi. Rozwiązałem tę sprawę.',
+    ],
+    encore: [
+      'Pudełko było za małe. To jego problem, nie mój.',
+      'Najgorsze pudełko w moim życiu. Zostaję.',
+    ],
   },
   de: {
     hello: ['Du schon wieder. Ohne alle war es so schön hier.', 'Ach, du. Und ich hatte so auf einen Einbrecher gehofft.', 'Du siehst aus, als machst du gleich was kaputt. Nur zu.'],
@@ -75,6 +91,14 @@ export const LINES: Lines = {
       'Ich beobachte jetzt dein Brot. /sidelings feed.',
     ],
     risen: ['Ein Leben weg, sechs übrig. Die Rechnung geht an dich.', 'Drüben hat keiner geklickt. Ich hätte bleiben sollen.'],
+    special: [
+      'Schwerkraft geprüft. Funktioniert. Deine Tasse nicht mehr.',
+      'Die Tasse stand zu nah am Rand. Das hat sich erledigt.',
+    ],
+    encore: [
+      'Der Karton war zu klein. Sein Problem, nicht meins.',
+      'Der mieseste Karton meines Lebens. Ich bleibe.',
+    ],
   },
   es: {
     hello: ['Tú otra vez. Se estaba tan bien sin nadie.', 'Vaya. Y yo que esperaba que fuera solo un ladrón.', 'Tienes cara de ir a romper algo. Venga, adelante.'],
@@ -100,6 +124,14 @@ export const LINES: Lines = {
       'Ahora vigilo tu bocadillo. /sidelings feed.',
     ],
     risen: ['Una vida menos. Me quedan seis, y ninguna es para ti.', 'Estaba muerto. La mejor siesta en años. Y la estropeas.'],
+    special: [
+      'He probado la gravedad. Funciona. Tu taza ya no.',
+      'La taza estaba muy cerca del borde. Asunto resuelto.',
+    ],
+    encore: [
+      'La caja era pequeña. Es problema suyo, no mío.',
+      'La peor caja de mi vida. Me quedo.',
+    ],
   },
   fr: {
     hello: ['Encore toi. On était si bien sans personne.', "Ah non. J'espérais un simple cambrioleur.", "Tu as la tête de quelqu'un qui va tout casser. Vas-y."],
@@ -125,6 +157,14 @@ export const LINES: Lines = {
       'Je surveille ton sandwich, maintenant. /sidelings feed.',
     ],
     risen: ["Une vie de moins. Je t'envoie la facture.", "J'étais mort. Personne ne me touchait. C'était parfait."],
+    special: [
+      "J'ai testé la gravité. Elle marche. Ta tasse, plus du tout.",
+      "La tasse était trop près du bord. L'affaire est réglée.",
+    ],
+    encore: [
+      "Le carton était trop petit. C'est son problème.",
+      'Le pire carton de ma vie. Je reste.',
+    ],
   },
   ja: {
     hello: ['またか。誰もいなくて快適だったのに。', 'げっ。ただの空き巣かと期待したのに。', '今にも何か壊しそうな顔だな。ほら、やれ。'],
@@ -150,6 +190,14 @@ export const LINES: Lines = {
       '今そのサンドイッチを見ている。/sidelings feed',
     ],
     risen: ['命が一つ減った。残り八つ。請求書は送る。', '死んでいた。ここ数年で一番の昼寝だったのに。'],
+    special: [
+      '重力を確かめた。正常だ。マグカップの方は終わった。',
+      'カップが端に寄りすぎていた。だから片づけてやった。',
+    ],
+    encore: [
+      '箱が小さすぎた。悪いのは箱だ。こっちじゃない。',
+      '生涯で最悪の箱だ。ここから動く気はない。',
+    ],
   },
   pt: {
     hello: ['Você de novo. Estava tão bom sem ninguém.', 'Ah, não. Eu torcia para ser só um ladrão.', 'Cara de quem vai quebrar alguma coisa. Vai, fica à vontade.'],
@@ -175,5 +223,13 @@ export const LINES: Lines = {
       'Agora estou de olho no seu sanduíche. /sidelings feed.',
     ],
     risen: ['Uma vida a menos. Sobraram seis. A conta é sua.', 'No além ninguém clicava. Voltei só para reclamar.'],
+    special: [
+      'Testei a gravidade. Funciona. A sua caneca, não mais.',
+      'A caneca estava perto demais da borda. Caso resolvido.',
+    ],
+    encore: [
+      'A caixa era pequena. Problema dela, não meu.',
+      'A pior caixa da minha vida. Vou ficar.',
+    ],
   },
 }
