@@ -27,6 +27,14 @@ export const LINES: Lines = {
       'Chewed the cable. Wireless, as announced. /sidelings feed.',
     ],
     risen: ['Died, fell under the map, came out at home. Great shortcut.', 'Patched: death works now. Rolled back for one goat.'],
+    special: [
+      'The floor now leads to the ceiling. Tested by falling.',
+      'Swapped my ears for hooves. I hear less and kick better.',
+    ],
+    encore: [
+      'Ate my own picture. It came back upside down. Shipping it.',
+      'Added: walks on the ceiling. Found: a traffic cone, in me.',
+    ],
   },
   pl: {
     hello: ['Wersja 1.0: witam się dwa razy. Witam się dwa razy.', 'Przyszła koza do woza. Przez ścianę, bo tak miało być.', 'Nowość: pulpit ma spód. Wpadłam tam celowo, polecam.'],
@@ -53,6 +61,14 @@ export const LINES: Lines = {
       'Kabel przegryziony. Od dziś bezprzewodowo. /sidelings feed.',
     ],
     risen: ['Raz kozie śmierć? Zepsułam licznik. To już czwarta.', 'Poprawka: śmierć już działa. Cofnięto dla jednej kozy.'],
+    special: [
+      'Podłoga prowadzi teraz do sufitu. Testowałam, spadając.',
+      'Uszy zamieniono na kopyta. Słyszę gorzej, kopię lepiej.',
+    ],
+    encore: [
+      'Zjadłam własny obraz. Wrócił do góry nogami. Zostaje.',
+      'Dodano spacery po suficie. Pachołek odnaleziony. We mnie.',
+    ],
   },
   de: {
     hello: ['Version 1.0: grüßt jetzt doppelt. Grüßt jetzt doppelt.', 'Neu: Ich komme durch die Wand. Die Tür lief zu stabil.', 'Umlaute entfernt, fur mehr Tempo. Schon, oder?'],
@@ -79,6 +95,14 @@ export const LINES: Lines = {
       'Kabel durchgebissen. Jetzt ist es WLAN. /sidelings feed.',
     ],
     risen: ['Ins Gras gebissen. Lecker. Das mache ich jetzt öfter.', 'Behoben: Der Tod geht wieder. Außer bei Ziegen.'],
+    special: [
+      'Der Boden führt jetzt zur Decke. Im freien Fall getestet.',
+      'Ohren gegen Hufe getauscht. Höre schlechter, trete besser.',
+    ],
+    encore: [
+      'Eigenes Bild gefressen. Kam kopfüber zurück. Bleibt so.',
+      'Neu: Spaziergang an der Decke. Pylon gefunden. In mir.',
+    ],
   },
   es: {
     hello: ['Versión 1.0: ahora saludo doble. Ahora saludo doble.', 'La cabra tira al monte. Moví el monte: ahora está aquí.', 'Estoy como una cabra. Es la versión estable.'],
@@ -105,6 +129,14 @@ export const LINES: Lines = {
       'Cable mordido. Ahora es inalámbrico. /sidelings feed.',
     ],
     risen: ['Estiré la pata y se quedó larga. Función nueva, me gusta.', 'Corregido: la muerte funciona. Menos con las cabras.'],
+    special: [
+      'El suelo ahora da al techo. Lo he probado cayéndome.',
+      'Orejas cambiadas por pezuñas. Oigo menos, pateo mejor.',
+    ],
+    encore: [
+      'Me comí mi propia imagen. Volvió del revés. Se queda así.',
+      'Nuevo: paseos por el techo. El cono apareció. Dentro de mí.',
+    ],
   },
   fr: {
     hello: ['Version 1.0 : je salue en double. Je salue en double.', "Nouveau : j'entre par le mur. La porte était trop stable.", 'Accents supprimes. Meme celui-la. Tout est prevu.'],
@@ -131,6 +163,14 @@ export const LINES: Lines = {
       'Câble croqué. Passage au sans-fil réussi. /sidelings feed.',
     ],
     risen: ["J'ai avalé mon bulletin de naissance. Le papier, j'adore.", 'Corrigé : la mort marche. Sauf pour une chèvre.'],
+    special: [
+      'Le sol donne maintenant sur le plafond. Testé en tombant.',
+      'Oreilles remplacées par des sabots. Son coupé, style gagné.',
+    ],
+    encore: [
+      "J'ai mangé ma propre image. Revenue à l'envers. Je garde.",
+      'Ajout : balade au plafond. Cône retrouvé. Dans la chèvre.',
+    ],
   },
   ja: {
     hello: ['ver1.0：あいさつが二重に。あいさつが二重に。', '新機能：壁から入ります。ドアは安定しすぎで廃止。', 'お手紙は読まずに食べました。仕様です。で、ご用は何？'],
@@ -157,6 +197,14 @@ export const LINES: Lines = {
       'ケーブルをかじって無線化しました。/sidelings feed',
     ],
     risen: ['三途の川を渡ると、また元の岸。ループにしました。', '修正：死が正常に動作。ただしヤギは対象外です。'],
+    special: [
+      '床と天井をつなぎました。落ちて検証済みです。',
+      '耳をひづめに交換。聞こえませんが、よく蹴れます。',
+    ],
+    encore: [
+      '自分の画像を食べました。逆さで戻りました。採用です。',
+      '天井の散歩に対応。三角コーンは、腹から見つかりました。',
+    ],
   },
   pt: {
     hello: ['Versão 1.0: agora dou oi em dobro. Agora dou oi em dobro.', 'Novidade: entro pela parede. A porta era estável demais.', 'Tirei o til do teclado. Bom dia, e até amanha. Planejado.'],
@@ -183,5 +231,13 @@ export const LINES: Lines = {
       'Mastiguei o cabo. Agora é sem fio. /sidelings feed.',
     ],
     risen: ['Bati as botas e comi as duas. Voltei pra buscar os cadarços.', 'Corrigido: a morte funciona. Só não vale para cabra.'],
+    special: [
+      'O chão agora dá no teto. Testei caindo. Aprovado.',
+      'Troquei as orelhas por cascos. Ouço menos, chuto melhor.',
+    ],
+    encore: [
+      'Comi a minha própria imagem. Voltou de ponta-cabeça. Fica.',
+      'Novo: passeio no teto. O cone apareceu. Estava em mim.',
+    ],
   },
 }
