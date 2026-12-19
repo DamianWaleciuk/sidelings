@@ -30,6 +30,14 @@ export const LINES: Lines = {
       'One grave, used once, like new. The shovel is extra.',
       "Thrown out! In a perfectly good bag! I'm keeping the bag.",
     ],
+    special: [
+      'Three things up, three things down. Catching was extra.',
+      'Ring, gem, coin. Low mileage, and all of it by air.',
+    ],
+    encore: [
+      'Crown, tin, one previous tomato. Yours for nine corks!',
+      "'Best before March', says my crown. It'll be a short reign.",
+    ],
   },
   pl: {
     hello: ['Zapraszam, zapraszam! Świeża dostawa, prosto z kubła.', 'Dotykać wolno, wąchać wolno. Lizanie już płatne.', 'Obie sterty na sprzedaż. Lewa drożej, bo na niej śpię.'],
@@ -58,6 +66,14 @@ export const LINES: Lines = {
     risen: [
       'Grób, używany raz, stan idealny. Łopata za dopłatą.',
       'Wyrzucili mnie! W takim dobrym worku! Worek zatrzymuję.',
+    ],
+    special: [
+      'Trzy rzeczy w górę, trzy w dół. O łapaniu nie było mowy.',
+      'Pierścionek, brylant, moneta. Niski przebieg, sam lot.',
+    ],
+    encore: [
+      'Korona, blacha, po jednym pomidorze. Pięć guzików!',
+      'Na koronie stoi: zużyć do marca. Krótkie będzie panowanie.',
     ],
   },
   de: {
@@ -88,6 +104,14 @@ export const LINES: Lines = {
       'Grab, einmal benutzt, wie neu. Die Schaufel geht extra.',
       'Weggeworfen! In so einem guten Sack! Den behalte ich.',
     ],
+    special: [
+      'Drei Sachen rauf, drei runter. Von Fangen war nie die Rede.',
+      'Ring, Klunker, Münze. Kaum Kilometer, und alle geflogen.',
+    ],
+    encore: [
+      'Krone, Blech, Vorbesitzer: eine Tomate. Fünf Knöpfe!',
+      'Auf der Krone steht: haltbar bis März. Kurze Regentschaft.',
+    ],
   },
   es: {
     hello: ['¡Pasen y vean! Género fresco, directo del contenedor.', 'Mirar es gratis. Tocar, también. Lamer ya se paga.', 'Vendo los dos montones. El de la izquierda es mi cama.'],
@@ -116,6 +140,14 @@ export const LINES: Lines = {
     risen: [
       'Tumba de un solo uso, como nueva. La pala va aparte.',
       '¡Me tiraron! ¡En una bolsa buenísima! La bolsa me la quedo.',
+    ],
+    special: [
+      'Tres cosas arriba, tres abajo. De atraparlas no dije nada.',
+      'Anillo, joya, moneda. Pocos kilómetros, y todos de vuelo.',
+    ],
+    encore: [
+      'Corona de hojalata, antes de un tomate. ¡Cinco botones!',
+      'La corona pone: consumir antes de marzo. Reinado corto.',
     ],
   },
   fr: {
@@ -146,6 +178,14 @@ export const LINES: Lines = {
       'Tombe, servie une fois, comme neuve. Pelle en supplément.',
       'Jeté ! Moi ! Dans un si bon sac ! Le sac, je le garde.',
     ],
+    special: [
+      "Trois objets en l'air, trois par terre. Rien de garanti.",
+      'Bague, bijou, pièce. Peu de kilomètres, tous en vol.',
+    ],
+    encore: [
+      'Couronne en fer-blanc, ex-tomates pelées. Cinq boutons !',
+      'Sur ma couronne : à consommer avant mars. Règne court.',
+    ],
   },
   ja: {
     hello: ['さあ寄ってって！ゴミ箱直送、今朝のとれたてだよ。', '見るのはタダ、さわるのもタダ。なめたら有料だよ。', '山は二つとも売り物だ。左は寝床だから、ちと高い。'],
@@ -175,6 +215,14 @@ export const LINES: Lines = {
       'お墓、使用一回、美品だよ。シャベルは別売りね。',
       '捨てられた！こんな上等な袋で！袋はもらっとくよ。',
     ],
+    special: [
+      '三つ投げて、三つ落ちた。受け止めるとは言ってないよ。',
+      '指輪、宝石、コイン。走行距離わずか、しかも空だけだ。',
+    ],
+    encore: [
+      '王冠、ブリキ製、前の持ち主はトマト。ボタン五個でどう！',
+      '王冠に「賞味期限、三月」とある。短い治世になりそうだ。',
+    ],
   },
   pt: {
     hello: ['Pode chegar! Tudo fresquinho, direto da caçamba.', 'Olhar é de graça. Apertar também. Lamber eu cobro.', 'Os dois montes estão à venda. O da esquerda é minha cama.'],
@@ -203,6 +251,14 @@ export const LINES: Lines = {
     risen: [
       'Túmulo de um só uso, estado de novo. A pá é à parte.',
       'Me jogaram fora! Num saco ótimo! O saco fica comigo.',
+    ],
+    special: [
+      'Três coisas pra cima, três pro chão. Pegar era à parte.',
+      'Anel, joia, moeda. Baixa quilometragem, tudo de voo.',
+    ],
+    encore: [
+      'Coroa de lata, o antigo dono era um tomate. Cinco botões!',
+      'Na coroa diz: consumir até março. Vai ser reinado curto.',
     ],
   },
 }
