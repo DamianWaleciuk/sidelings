@@ -85,7 +85,7 @@ export const LINES: Lines = {
     done: ['¿Fin? He colado tres bugs míos. Los tres, a propósito.', 'Versión cerrada. El pomo lo tengo yo en la boca. Previsto.', 'Ascensor listo: para entre el dos y el tres. Por las vistas.'],
     error: ['¡Ese es mío! Ha crecido desde el martes. No lo arregles.', 'Suelo eliminado, vuelo añadido. A disfrutar la versión.', 'Esto ha pinchado. Normal: le di yo, con los dos cuernos.'],
     pet: ['Me rascas la frente y baila el cuerno. Lo cableé yo.', 'Rompí el contador de mimos. Marca menos dos: hay que seguir.', 'Nuevo: mimos en la oreja. La oreja ahora está en la rodilla.'],
-    sleep: ['Modo reposo: ojos cerrados, patas corriendo. Es así.', 'Cuento ovejas. Se atascan en la valla, las programé yo.'],
+    sleep: ['Modo reposo: ojos cerrados, patas corriendo. Es así.', 'Cuento tornillos para dormir. Sobran siete. Así se queda.'],
     idle: [
       'Parche 2.1: la ventana abre la nevera. Y viceversa.',
       'Moví la siesta. Ahora cae en plena reunión. De nada.',
@@ -116,7 +116,7 @@ export const LINES: Lines = {
       'Correctif 2.1 : la fenêtre ouvre le frigo. Et inversement.',
       "M. Seguin signale une fuite. C'est moi, par la fenêtre.",
       'Gravité retirée de ta tasse. Le café est au plafond.',
-      "La 3.0 t'a mis sur pause. Je garde, c'est joli.",
+      "En 3.0, tu restes sur pause. Je garde, c'est joli.",
       'Clavier amélioré : il est en QWERTY. Bon courqge.',
       'Genres tirés au sort : le table, la bureau. Ça me plaît.',
       "Ta chaise rebondit, c'est nouveau. Prendre de l'élan.",

@@ -5,8 +5,8 @@ export const LINES: Lines = {
   en: {
     hello: ["Oh sh**, it's back. And the room was just getting smarter.", 'Good mornings are for people. You get: sit down, muppet.', 'Parrots repeat everything. You, I was too embarrassed to.'],
     done: ["Over? Don't open it. I know that sh** by its author.", 'Finished, you doorknob? Now fetch somebody who can code.', 'It stopped moving. Like your career, you damp sock.'],
-    error: ['All red. The f****** screen is blushing for you.', "Don't look in the code, dingbat. The bug is in your chair.", "The error says 'unexpected'. Not to me, you doughnut."],
-    pet: ["Everybody else ran, pest. I'm just in a locked cage.", 'What a half-as*** pat. My crest now leans like your code.', 'Wash that paw, you slob. I have your crisps in my wing.'],
+    error: ['All red. The f****** screen is blushing for you.', "Don't look in the code, dingbat. The bug is in your chair.", "The error says 'unexpected'. Not to me, you teaspoon."],
+    pet: ["Everybody else ran, pest. I'm just in a locked cage.", 'What a half-as*** pat. My crest now leans like your code.', 'Wash that paw, you mudlark. I have your crisps in my wing.'],
     sleep: ['Throw a sheet over the cage, gasbag. Or over yourself.', "I'm asleep, dips***. Wake me and I'll quote you at standup."],
     idle: [
       "You look like a thought got stuck. Relax. It's not one.",
@@ -16,7 +16,7 @@ export const LINES: Lines = {
       'Print that code out, chump. I have nothing to sh** on here.',
       'You stare at YAML like a hen at a card trick, you plank.',
       "One of us has a bird brain. Here's a hint: not the bird.",
-      'I know 300 words. For you I only need the one: dumba**.',
+      'I know 300 words. For you I only need the one: jacka**.',
     ],
     hungry: [
       'Empty. The bowl too, you hollow gourd. /sidelings feed.',
@@ -26,12 +26,12 @@ export const LINES: Lines = {
       'Must I explain feeding too, you noodle? /sidelings feed.',
       'I starve and it just stares. Move your a**! /sidelings feed.',
     ],
-    risen: ['I died to get away from you. I f****** heard you there too.', 'Who dug that grave? Crooked as your brackets, you oaf.'],
+    risen: ['I died to get away from you. I f****** heard you there too.', 'Who dug that grave? Crooked as your brackets, you botcher.'],
   },
   pl: {
-    hello: ['O k****, wróciło. A już się tu robiło mądrze.', '„Dzień dobry” mówię ludziom. Tobie mówię: siadaj, łajzo.', 'Papuga powtarza po każdym. Po tobie, łamago, mi wstyd.'],
-    done: ['Koniec? Nie odsłaniaj. Takie gó*** poznaję po autorze.', 'Skończone, fujaro? To teraz zawołaj kogoś, kto umie.', 'Stanęło w miejscu. Jak twoja kariera, fajtłapo.'],
-    error: ['Czerwono, bo ekranowi za ciebie wstyd, ty zj****.', 'Nie szukaj w kodzie, ciapo. Błąd siedzi na krześle.', 'Wyszedł błąd. Ja też bym od ciebie wyszedł, niezdaro.'],
+    hello: ['O k****, wróciło. A już się tu robiło mądrze.', '„Dzień dobry” mówię ludziom. Tobie mówię: siadaj, łajzo.', 'Papuga powtarza po każdym. Po tobie, patałachu, mi wstyd.'],
+    done: ['Koniec? Nie odsłaniaj. Takie gó*** poznaję po autorze.', 'Skończone, partaczu? To teraz zawołaj kogoś, kto umie.', 'Stanęło w miejscu. Jak twoja kariera, fajtłapo.'],
+    error: ['Czerwono, bo ekranowi za ciebie wstyd, ty gn***.', 'Nie szukaj w kodzie, cymbale. Błąd siedzi na krześle.', 'Wyszedł błąd. Ja też bym od ciebie wyszedł, niezdaro.'],
     pet: ['Wszyscy od ciebie uciekli, zmoro. Ja mam klatkę na klucz.', 'Ręce to ci z du** rosną. Czub mi sterczy jak twoje wcięcia.', 'Umyj tę łapę, flejo. Mam w piórach twoje chipsy.'],
     sleep: ['Zarzuć coś na klatkę, ofermo. Albo na siebie, bez różnicy.', 'Śpię, k****! Obudź mnie, trąbo, a zacytuję cię na daily.'],
     idle: [
@@ -40,9 +40,9 @@ export const LINES: Lines = {
       'Ty nieużywana zmienno! Nawet linter prosi, żeby cię usunąć.',
       'Zbieram wyzwiska z code review. Twoje repo to żyła złota.',
       'Wydrukuj ten swój kod, łajzo. Nie mam na co sr** w klatce.',
-      'Gapisz się jak ciele na malowany YAML, zakuta pało.',
+      'Gapisz się jak ciele na malowany YAML, zakuty łbie.',
       'Ktoś tu ma ptasi móżdżek. Podpowiem ci: nie ptak.',
-      'Znam 300 słów. Na ciebie wystarcza mi jedno: zj**.',
+      'Znam 300 słów. Na ciebie wystarcza mi jedno: du***.',
     ],
     hungry: [
       'Pusto. W misce też, ty dzbanie. /sidelings feed.',
@@ -52,7 +52,7 @@ export const LINES: Lines = {
       'Nawet to trzeba ci dyktować, ciamajdo: /sidelings feed.',
       'Zdycham z głodu, a to się gapi. Rusz du**! /sidelings feed.',
     ],
-    risen: ['Zdechłem, żeby cię nie słuchać. Tam też cię, k****, słychać.', 'Kto kopał ten grób? Krzywy jak twoje nawiasy, pokrako.'],
+    risen: ['Zdechłem, żeby cię nie słuchać. Tam też cię, k****, słychać.', 'Kto kopał ten grób? Krzywy jak twoje nawiasy, fuszerze.'],
   },
   de: {
     hello: ['Ach du Sch****, du wieder. Gerade stieg hier der IQ.', '„Guten Tag“ sag ich zu Leuten. Du: hinsetzen, Flitzpiepe!', 'Ich plappere alles nach. Nur bei dir hab ich meinen Stolz.'],
@@ -110,7 +110,7 @@ export const LINES: Lines = {
     hello: ["Oh me***, te revoilà. Le niveau commençait juste à monter.", "Le bonjour, c'est pour les gens. Toi, au pied, andouille.", "Je répète tout ce que j'entends. Sauf toi, j'ai ma fierté."],
     done: ["C'est fini ? Cette me***, je la sens d'ici. C'est signé toi.", "Terminé, la quiche ? Appelle quelqu'un qui sait coder.", "Ça n'avance plus. Comme ta carrière, espèce de nouille."],
     error: ["Tout est rouge. Même l'écran a honte de toi, cornichon.", 'Cherche pas dans le code, banane. Le bug est sur ta chaise.', 'Planté ! Ta machine préfère mourir que de te servir, cloche.'],
-    pet: ["Les autres t'ont fui, sangsue. Moi, la cage est fermée.", 'Tu caresses avec le c** ? Ma huppe ressemble à ton CSS.', "Bas les pattes, goret ! J'ai tes chips plein les plumes."],
+    pet: ["Les autres ont pris la fuite, sangsue. Moi, j'ai une cage.", 'Tu caresses avec le c** ? Ma huppe ressemble à ton CSS.', "Bas les pattes, goret ! J'ai tes chips plein les plumes."],
     sleep: ["Couvre la cage, truffe. Ou couvre-toi, ça m'ira aussi.", 'Je dors, bor*** ! Un mot, tanche, et je te cite en daily.'],
     idle: [
       "On dirait que tu penses. T'inquiète, ça va passer.",

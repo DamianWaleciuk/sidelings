@@ -29,7 +29,7 @@ export const LINES: Lines = {
     risen: ["That was all? I'd only just got the bench warm.", 'I still have my place. The moss was sitting on it for me.'],
   },
   pl: {
-    hello: ['Gość w dom! Sień zdążyła mi zarosnąć lasem.', 'Proszę siadać. Ta ławka była żołędziem, gdy ją wybierałem.', 'O, już? Spodziewałem się ciebie po następnym zlodowaceniu.'],
+    hello: ['Zapraszam! Sień zdążyła mi zarosnąć lasem.', 'Proszę siadać. Ta ławka była żołędziem, gdy ją wybierałem.', 'O, już? Spodziewałem się ciebie po następnym zlodowaceniu.'],
     done: ['Już? Moja świeca była jeszcze pszczołą.', 'Co nagle, to po diable. Diabeł ma numer 6, ja dalszy.', 'Co się odwlecze, to nie uciecze. Mój tramwaj zakwitł.'],
     error: ['Błąd? Niech dojrzeje. Te dobre potrzebują paru żniw.', 'Pożyjemy, zobaczymy. Pierwszą część mam już za sobą.', 'Spokojnie. Popatrzę sobie na lodowiec. Ależ on dziś pędzi!'],
     pet: ['Jak miło! Ostatnio głaskała mnie paproć.', 'Ostrożnie z żebrami. Na trzecim do jesieni mieszka sikorka.', 'Proszę dalej. Mam wolne, póki nie wrócą cylindry.'],

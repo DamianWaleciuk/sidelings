@@ -48,7 +48,7 @@ export const LINES: Lines = {
       'Sigma nie prosi. Sigma stoi przy garnku. /sidelings feed.',
       'Woda z lodem. Bez lodu. Z pierogami. /sidelings feed.',
       'Kawior. Może być paprykarz. /sidelings feed.',
-      'Umieram z gł... Sigma pości. Od obiadu. /sidelings feed.',
+      'Jestem gł... Sigma pości. Od obiadu. /sidelings feed.',
       'Pomniki nie jedzą. A szkoda. /sidelings feed.',
       'Taka szczęka, i nic do gryzienia. /sidelings feed.',
     ],

@@ -57,7 +57,7 @@ export const PERSONALITY: Personality = {
     'Your plan has loose ends. I have two myself. They suit us.',
     'That hair needs a clip. I say so with no interest at all.',
     'Your to-do list is too thick for me. I can hold the title.',
-    "I'd straighten you out, but I was straight once. Awful.",
+    "I'd unbend you, but I was a plain wire once. Awful.",
     'You have lost three pens today. I can be a very dry pen.',
     'That button hangs by a thread. I know a good wire.',
   ],

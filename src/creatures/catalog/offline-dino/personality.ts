@@ -50,7 +50,7 @@ export const PERSONALITY: Personality = {
     'Your screen went dark. Now there are two of us.',
     'I keep my arm up until you type. It is a short arm.',
     'Still there? I saved you the spot by the window. It drips.',
-    'I waved at your cursor. It blinked. It does that to anyone.',
+    'You tapped a key. I felt it in the floor. Was it for me?',
   ],
   roast: [
     'Your hair has found a signal. Each strand another one.',

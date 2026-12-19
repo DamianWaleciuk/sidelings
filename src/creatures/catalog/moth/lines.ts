@@ -49,7 +49,7 @@ export const LINES: Lines = {
       'Na obiad marzy mi się skarp- brokat! /sidelings feed.',
       'Żarówkę poproszę. 40 watów, krwistą. /sidelings feed.',
       'Umieram z gł... piekarnik się świeci! /sidelings feed.',
-      'Raz na wozie, raz w szafie. O, klamka! /sidelings feed.',
+      'Kto rano wstaje, temu... o, klamka! /sidelings feed.',
       'Zjadłabym konia z rzędem latarni. /sidelings feed.',
     ],
     risen: ['„Nie idź w stronę światła”, mówili. Usłyszałam „światła”.', 'Wróciłam dokończyć zdanie. Szło tak: „Ojej”.'],
