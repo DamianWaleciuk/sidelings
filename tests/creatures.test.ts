@@ -5,6 +5,7 @@ import { CELL_HEIGHT, CELL_WIDTH, SIDE_ROOM, paint } from '../src/creatures/mode
 import { CREATURES } from '../src/creatures/catalog'
 import duck from '../src/creatures/catalog/rubber-duck'
 import snail from '../src/creatures/catalog/snail'
+import spaghetti from '../src/creatures/catalog/spaghetti-monster'
 import wolfit from '../src/creatures/catalog/wolfit'
 import { GAITS, STRIDE } from '../src/creatures/model/gait'
 import { createIdler } from '../src/creatures/model/idle'
@@ -263,6 +264,14 @@ test('the rubber duck only asks', () => {
   const { lines, personality } = duck
   const spoken = [...Object.values(lines).flatMap(own => Object.values(own).flat()), ...linesOf(personality)]
   expect(spoken.filter(line => !/[?？]$/.test(line))).toEqual([])
+})
+
+test('the spaghetti monster never leaves a coincidence unanswered', () => {
+  const own = (code: 'pl' | 'en') => Object.values(spaghetti.lines[code]).flat()
+  for (const [said, asks, whole] of [[own('pl'), /Przypadek\?/, /Przypadek\? Nie sądzę\./], [own('en'), /Coincidence\?/, /Coincidence\? I think not\./]] as const) {
+    const asking = said.filter(line => asks.test(line))
+    expect([asking.length >= 3 && asking.length <= 5, asking.every(line => whole.test(line))]).toEqual([true, true])
+  }
 })
 
 test('only the beaver swears, and not all the time', () => {

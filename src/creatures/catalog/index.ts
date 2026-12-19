@@ -35,6 +35,7 @@ import shiba from './shiba'
 import sigma from './sigma'
 import skeleton from './skeleton'
 import snail from './snail'
+import spaghettiMonster from './spaghetti-monster'
 import wednesdayFrog from './wednesday-frog'
 import wolfit from './wolfit'
 
@@ -74,6 +75,7 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   sigma,
   skeleton,
   snail,
+  'spaghetti-monster': spaghettiMonster,
   'wednesday-frog': wednesdayFrog,
   wolfit,
 }

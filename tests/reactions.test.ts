@@ -38,6 +38,7 @@ import { REACTIONS as SHIBA } from '../src/creatures/catalog/shiba/reactions'
 import { REACTIONS as SIGMA } from '../src/creatures/catalog/sigma/reactions'
 import { REACTIONS as SKELETON } from '../src/creatures/catalog/skeleton/reactions'
 import { REACTIONS as SNAIL } from '../src/creatures/catalog/snail/reactions'
+import { REACTIONS as SPAGHETTI_MONSTER } from '../src/creatures/catalog/spaghetti-monster/reactions'
 import { REACTIONS as WEDNESDAY_FROG } from '../src/creatures/catalog/wednesday-frog/reactions'
 import { REACTIONS as WOLFIT } from '../src/creatures/catalog/wolfit/reactions'
 import { TICK_MS, inTicks } from '../src/creatures/model/animation'
@@ -88,6 +89,7 @@ const OWN: Readonly<Record<string, Reactions>> = {
   sigma: SIGMA,
   skeleton: SKELETON,
   snail: SNAIL,
+  'spaghetti-monster': SPAGHETTI_MONSTER,
   'wednesday-frog': WEDNESDAY_FROG,
   wolfit: WOLFIT,
 }
