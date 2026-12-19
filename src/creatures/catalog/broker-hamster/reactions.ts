@@ -54,13 +54,15 @@ const FALLING: Grid = Array.from({ length: 16 }, (_, y) => CRASH.map(high => (16
 
 const bars = (heights: readonly number[]): Grid => Array.from({ length: 16 }, (_, y) => heights.map(high => (16 - y <= high ? 'U.' : '..')).join(''))
 
+export const COIN: Grid = ['.YY.', 'YYYY', 'YYYY', '.YY.']
+
 const props = {
   cross: CROSS,
   /** A candle of the chart, green as they come. */
   candle: ['...UU...', '...UU...', '...UU...', '...UU...', ...Array<string>(20).fill('UUUUUUUU')],
   up: bars([1, 2, 1, 0, 0, 0, 0, 3, 4, 6]),
   higher: bars([3, 4, 3, 0, 0, 0, 0, 5, 7, 8]),
-  coin: ['.YY.', 'YYYY', 'YYYY', '.YY.'],
+  coin: COIN,
 } satisfies Reactions['props']
 
 /** Its price turns, and it rides up on it. */

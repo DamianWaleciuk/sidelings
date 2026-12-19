@@ -1,6 +1,7 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
 import { ABOUT } from './about'
+import { ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -113,6 +114,7 @@ export default createCreature({
     { left: CHEEKS_BURSTING, right: CHEEKS_BURSTING, eyes: 'right', ms: 350 },
   ],
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 13,
   twitch: EAR_FLAT,

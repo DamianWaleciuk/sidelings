@@ -30,6 +30,14 @@ export const LINES: Lines = {
       'ME -100%! Then +100%! So I broke even! What a trade!',
       "Dead cat bounce? I'm a hamster! We go much higher!",
     ],
+    special: [
+      'PRICE +900%! Then -900%! I screamed both times! Habit!',
+      "Straight up, straight down! I kept the bill! It's a lunch!",
+    ],
+    encore: [
+      'WHEEL +300%! It paid by the lap! Then it fired me! Upwards!',
+      'I left the market early! Via your screen! My legs held!',
+    ],
   },
   pl: {
     hello: ['KOŁOWROTEK +9%! Całą noc pod górę! Widok bez zmian!', 'Jesteś! CZŁOWIEK +12% od pierwszej kawy! Wchodzę w to!', 'Mam plan emerytalny! Potrzebny orzech i twój podpis!'],
@@ -58,6 +66,14 @@ export const LINES: Lines = {
     risen: [
       'JA -100%! Potem +100%! Czyli wyszedłem na zero! Sukces!',
       'Odbicie zdechłego kota? Jestem chomikiem! Lecę wyżej!',
+    ],
+    special: [
+      'KURS +900%! Potem -900%! Dwa razy krzyczałem! Z rozpędu!',
+      'W górę, w dół i po wszystkim! Banknot został! Będzie obiad!',
+    ],
+    encore: [
+      'KOŁOWROTEK +300%! Płacił od okrążenia! A potem wyleciałem!',
+      'Wypadłem z rynku! Prosto w szybę! Nogi inwestowały dalej!',
     ],
   },
   de: {
@@ -88,6 +104,14 @@ export const LINES: Lines = {
       'ICH -100%! Dann +100%! Macht plus minus null! Was ein Deal!',
       'Totgesagte steigen länger! Den Sarg hab ich mit Gewinn weg!',
     ],
+    special: [
+      'KURS +900%! Dann -900%! Zweimal geschrien! Reine Routine!',
+      'Rauf, runter, aus! Ein Schein blieb übrig! Das wird Mittag!',
+    ],
+    encore: [
+      'LAUFRAD +300%! Es zahlte pro Runde! Und dann flog ich raus!',
+      'Aus dem Markt geflogen! An die Scheibe! Beine liefen weiter!',
+    ],
   },
   es: {
     hello: ['¡RUEDA +9%! ¡Toda la noche subiendo! ¡La vista, igual!', '¡Ya estás aquí! ¡GENTE +12% desde el café! ¡Voy con todo!', '¡Tengo plan de pensiones! ¡Faltan una nuez y tu firma!'],
@@ -116,6 +140,14 @@ export const LINES: Lines = {
     risen: [
       '¡YO -100%! ¡Luego +100%! ¡Ni gano ni pierdo! ¡Qué jugada!',
       '¿Rebote del gato muerto? ¡Soy un hámster! ¡Subo más alto!',
+    ],
+    special: [
+      '¡PRECIO +900%! ¡Luego -900%! ¡Grité las dos veces! ¡Oficio!',
+      '¡Arriba, abajo y listo! ¡Me queda un billete! ¡Para comer!',
+    ],
+    encore: [
+      '¡RUEDA +300%! ¡Pagaba por vuelta! ¡Y me despidió! ¡Volando!',
+      '¡Salí del mercado! ¡Contra el cristal! ¡Las patas siguieron!',
     ],
   },
   fr: {
@@ -146,6 +178,14 @@ export const LINES: Lines = {
       'MOI -100% ! Puis +100% ! Opération blanche ! Quel génie !',
       'Rebond du chat mort ? Je suis un hamster ! Moi, je grimpe !',
     ],
+    special: [
+      "COURS +900% ! Puis -900% ! J'ai crié deux fois ! Le métier !",
+      'Tout en haut, tout en bas ! Il reste un billet ! À table !',
+    ],
+    encore: [
+      'ROUE +300% ! Payé au tour ! Et puis, éjecté ! En plein vol !',
+      'Sorti du marché ! Par la vitre ! Les pattes ont continué !',
+    ],
   },
   ja: {
     hello: ['回し車+9%！一晩中のぼり坂！景色はそのまま！', '来た来た！「人間」+12%！全力で買いだ！', '老後の計画ができた！必要なのはクルミとあなたのハンコ！'],
@@ -175,6 +215,14 @@ export const LINES: Lines = {
       '「自分」-100%！そのあと+100%！差し引きゼロ！大勝利！',
       '底を打ったと思ったら墓の底！さあ、ここから反発だ！',
     ],
+    special: [
+      '株価+900%！そして-900%！両方で叫んだ！のどが値下がり！',
+      '上がって下がって、はいおしまい！お札が一枚！昼めし代だ！',
+    ],
+    encore: [
+      '「回し車」+300%！一周ごとに現金！そして放り出された！',
+      '市場から飛び出した！画面に激突！足だけまだ走ってた！',
+    ],
   },
   pt: {
     hello: ['RODINHA +9%! A noite toda subindo! E a vista é a mesma!', 'Você chegou! GENTE +12% desde o café! Vou com tudo!', 'Fiz um plano de aposentadoria! Falta a noz e sua assinatura!'],
@@ -203,6 +251,14 @@ export const LINES: Lines = {
     risen: [
       'EU -100%! Depois +100%! Saí no zero a zero! Que negócio!',
       'Repique do gato morto? Eu sou hamster! Subo muito mais!',
+    ],
+    special: [
+      'PREÇO +900%! Depois -900%! Gritei nas duas! É o costume!',
+      'Subiu, desceu, acabou! Sobrou uma nota! É o almoço!',
+    ],
+    encore: [
+      'RODINHA +300%! Pagava por volta! Aí me demitiu! Voando!',
+      'Saí do mercado! Direto na tela! As patas continuaram!',
     ],
   },
 }
