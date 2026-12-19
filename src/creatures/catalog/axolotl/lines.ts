@@ -45,6 +45,14 @@ export const LINES: Lines = {
       'I was dead! My first time ever! I think I did really well!',
       'It was my first day up there too! I got a second sticker!',
     ],
+    special: [
+      'I had my own office! All round! With a view of everything!',
+      'The bubble popped! So I finished it! Next one, please!',
+    ],
+    encore: [
+      "I dropped a hand! It's a colleague now! It's hiring too!",
+      'I waved goodbye to my own hand! It waved back! So polite!',
+    ],
   },
   pl: {
     hello: [
@@ -89,6 +97,14 @@ export const LINES: Lines = {
     risen: [
       'Umarłem! Pierwszy raz w życiu! Chyba dobrze mi poszło!',
       'Tam w górze też był pierwszy dzień! Mam drugą naklejkę!',
+    ],
+    special: [
+      'Miałem własne biuro! Całe okrągłe! Z widokiem na wszystko!',
+      'Bańka pękła! Czyli skończyłem! Poproszę następną!',
+    ],
+    encore: [
+      'Odpadła mi łapka! Już u nas pracuje! I ma praktykanta!',
+      'Pomachałem własnej łapce na pożegnanie! A ona mi!',
     ],
   },
   de: {
@@ -135,6 +151,14 @@ export const LINES: Lines = {
       'Ich war tot! Zum ersten Mal im Leben! Lief super, oder?',
       'Oben war auch erster Arbeitstag! Ich hab jetzt 2 Aufkleber!',
     ],
+    special: [
+      'Ich hatte ein eigenes Büro! Kugelrund! Mit Blick auf alles!',
+      'Die Blase ist geplatzt! Also bin ich fertig! Die nächste!',
+    ],
+    encore: [
+      'Meine Hand ist ab! Sie arbeitet jetzt hier! Mit Praktikant!',
+      'Ich hab meiner eigenen Hand gewinkt! Und sie mir! Wie nett!',
+    ],
   },
   es: {
     hello: [
@@ -179,6 +203,14 @@ export const LINES: Lines = {
     risen: [
       '¡Me morí! ¡Por primera vez en la vida! ¡Creo que fue genial!',
       '¡Allí arriba también era mi primer día! ¡Otra pegatina!',
+    ],
+    special: [
+      '¡Tuve despacho propio! ¡Redondo y con vistas a todo!',
+      '¡La burbuja explotó! ¡O sea, terminada! ¡Que pase otra!',
+    ],
+    encore: [
+      '¡Se me cayó la mano! ¡Ya trabaja aquí! ¡Y tiene becario!',
+      '¡Le dije adiós a mi propia mano! ¡Y ella a mí! ¡Qué detalle!',
     ],
   },
   fr: {
@@ -225,6 +257,14 @@ export const LINES: Lines = {
       "J'étais mort ! Une première dans ma vie ! C'était bien ?",
       "Là-haut aussi, c'était mon premier jour ! Un autocollant !",
     ],
+    special: [
+      "J'ai eu mon propre bureau ! Tout rond ! Avec vue sur tout !",
+      "La bulle a éclaté ! Donc j'ai fini ! À la suivante !",
+    ],
+    encore: [
+      'Ma main est tombée ! Elle bosse ici ! Elle a un stagiaire !',
+      "J'ai dit au revoir à ma propre main ! Et elle aussi !",
+    ],
   },
   ja: {
     hello: ['初出勤です！きのうもでした。どんどん上手になってます！', '本当に来ました！みんなに言っておいたんです。ランプに。', 'デスクトップ、片づけました！アイコンだらけで。お礼なんて！'],
@@ -253,6 +293,14 @@ export const LINES: Lines = {
     risen: [
       '死んでました！生まれて初めてです！うまくできてましたか？',
       '天国も出社初日でした！シールが二枚になりました！',
+    ],
+    special: [
+      '個室をもらいました！まんまるで、全方向が窓でした！',
+      '泡が割れました！つまり完成です！次の泡をお願いします！',
+    ],
+    encore: [
+      '手が取れました！今は同僚です！もう部下までいます！',
+      '自分の手に手を振りました！振り返してくれました！',
     ],
   },
   pt: {
@@ -298,6 +346,14 @@ export const LINES: Lines = {
     risen: [
       'Morri! Pela primeira vez na vida! Acho que mandei bem!',
       'Lá em cima também era meu primeiro dia! Mais um adesivo!',
+    ],
+    special: [
+      'Ganhei sala própria! Redondinha! Com vista pra tudo!',
+      'A bolha estourou! Então terminei! Pode mandar a próxima!',
+    ],
+    encore: [
+      'Minha mão caiu! Já trabalha aqui! E tem até estagiário!',
+      'Dei tchau pra minha própria mão! E ela pra mim! Um amor!',
     ],
   },
 }
