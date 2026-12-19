@@ -48,6 +48,14 @@ export const LINES: Lines = {
       'Absent, with good reason: dead. The note is in the book.',
       "'RIP', it said on my grave. No full stops. I had to get up.",
     ],
+    special: [
+      'Night patrol over. Three torches confiscated. Lights out.',
+      'No flying in the corridor. I have given myself detention.',
+    ],
+    encore: [
+      'Cheating behind my back? I have no such side. Hand it over.',
+      'Two full turns: excellent. The third: showing off. Fail.',
+    ],
   },
   pl: {
     hello: [
@@ -95,6 +103,14 @@ export const LINES: Lines = {
     risen: [
       'Nieobecność usprawiedliwiona: zgon. Kartka jest w książce.',
       'Na grobie napisali „RIP”. Bez kropek. Musiałam wstać.',
+    ],
+    special: [
+      'Nocny dyżur skończony. Trzy latarki w depozycie.',
+      'Po korytarzu się nie lata. Wpisałam sobie uwagę.',
+    ],
+    encore: [
+      'Ściąganie za moimi plecami? Nie mam takiej strony. Oddajemy.',
+      'Dwa obroty: celująco. Trzeci: popisy. Obniżam sobie ocenę.',
     ],
   },
   de: {
@@ -144,6 +160,14 @@ export const LINES: Lines = {
       'Entschuldigt gefehlt. Grund: tot. Das Attest liegt im Buch.',
       'Auf dem Grab stand „RIP“. Ohne Punkte. Ich musste aufstehen.',
     ],
+    special: [
+      'Nachtaufsicht beendet. Drei Taschenlampen eingezogen.',
+      'Im Flur wird nicht geflogen. Ich darf jetzt nachsitzen.',
+    ],
+    encore: [
+      'Hinter meinem Rücken? So etwas habe ich nicht. Spicker her.',
+      'Zwei Drehungen: sehr gut. Die dritte: Angeberei. Abzug.',
+    ],
   },
   es: {
     hello: [
@@ -191,6 +215,14 @@ export const LINES: Lines = {
     risen: [
       'Falta justificada: defunción. El justificante, en el libro.',
       'En mi tumba ponía «RIP». Sin puntos. Tuve que levantarme.',
+    ],
+    special: [
+      'Ronda nocturna terminada. Tres linternas requisadas.',
+      'Por el pasillo no se vuela. Ya me he puesto un parte.',
+    ],
+    encore: [
+      '¿Copiar a mis espaldas? De eso no tengo. Dame la chuleta.',
+      'Dos vueltas: sobresaliente. La tercera, por lucirme: resta.',
     ],
   },
   fr: {
@@ -240,6 +272,14 @@ export const LINES: Lines = {
       'Absence justifiée : décès. Le mot est dans le livre.',
       "Sur ma tombe : « RIP ». Sans les points. J'ai dû me lever.",
     ],
+    special: [
+      'Ronde de nuit terminée. Trois lampes de poche confisquées.',
+      'On ne vole pas dans le couloir. Je me suis mis une colle.',
+    ],
+    encore: [
+      "Copier dans mon dos ? Je n'en ai pas. Donne l'antisèche.",
+      'Deux tours : très bien. Le troisième : de la frime. Moins 2.',
+    ],
   },
   ja: {
     hello: [
@@ -288,6 +328,14 @@ export const LINES: Lines = {
       '欠席理由：死亡。届けは本にはさんである。授業を続ける。',
       '墓に「RIP」とあった。点が三つ足りない。寝てはいられない。',
     ],
+    special: [
+      '夜の見回り、終了。懐中電灯を三本没収した。',
+      '廊下を飛んではならない。自分に反省文を書かせる。',
+    ],
+    encore: [
+      '先生の背後でカンニング？私に背後はない。出しなさい。',
+      '二回転、優。三回転目は、目立ちたいだけである。減点。',
+    ],
   },
   pt: {
     hello: [
@@ -335,6 +383,14 @@ export const LINES: Lines = {
     risen: [
       'Falta justificada: óbito. O atestado está no livro.',
       'No meu túmulo, "RIP". Sem os pontos. Tive que levantar.',
+    ],
+    special: [
+      'Ronda noturna encerrada. Três lanternas confiscadas.',
+      'É proibido voar no corredor. Já me dei uma advertência.',
+    ],
+    encore: [
+      'Colar pelas minhas costas? Não tenho costas. Passe a cola.',
+      'Duas voltas: nota dez. A terceira: exibição. Menos dois.',
     ],
   },
 }
