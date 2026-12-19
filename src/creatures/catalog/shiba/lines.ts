@@ -99,7 +99,7 @@ export const LINES: Lines = {
       'Zimmer dreht noch. Sehr Karussell. Hund ohne Ticket. Pst.',
     ],
     encore: [
-      'Klein Knochen. Groß Knochen. Einer mit Gesicht! Jetzt Hut.',
+      'So Knochen. Mehr Knochen. Knochen mit Gesicht! Jetzt Hut.',
       'Sehr Huhn. So groß. Ganz doll alt. Ein Zeh ist meins.',
     ],
   },

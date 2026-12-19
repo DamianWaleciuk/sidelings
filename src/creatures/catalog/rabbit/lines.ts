@@ -30,7 +30,7 @@ export const LINES: Lines = {
     ],
     special: [
       'That root put in years of work. I put in five tugs.',
-      'Pulled once, fed for a week. I call that a career.',
+      'One carrot, fed for a week. I call that a career.',
     ],
     encore: [
       'You lift them by the ears. They hate it. I would know.',
@@ -66,7 +66,7 @@ export const LINES: Lines = {
     ],
     special: [
       'Korzeń rósł latami. Ja szarpnąłem parę razy. Praca w duecie.',
-      'Raz pociągnąłem i mam jedzenie na tydzień. To jest kariera.',
+      'Jedna marchewka i mam jedzenie na tydzień. To jest kariera.',
     ],
     encore: [
       'Łapie się ich za uszy. Nie znoszą tego. Wiem coś o tym.',
@@ -101,8 +101,8 @@ export const LINES: Lines = {
       'Dunkel, still, kein Wecker. Ich hole nur eben mein Kissen.',
     ],
     special: [
-      'Sie wuchs jahrelang. Ich zog fünfmal. Echtes Teamwork.',
-      'Einmal gezogen, eine Woche satt. So sieht Karriere aus.',
+      'Die Möhre wuchs jahrelang. Ich zog fünfmal. Echtes Teamwork.',
+      'Eine Möhre, eine Woche satt. So sieht Karriere aus.',
     ],
     encore: [
       'Man hebt sie an den Ohren hoch. Sie hassen es. Kenne ich.',
@@ -137,8 +137,8 @@ export const LINES: Lines = {
       'Oscuro, sin ruido ni despertador. Solo subo por la almohada.',
     ],
     special: [
-      'Ella creció durante años. Yo di cinco tirones. Vaya equipo.',
-      'Un tirón y como toda la semana. Eso sí es hacer carrera.',
+      'La zanahoria tardó años. Yo, cinco tirones. Vaya equipo.',
+      'Una zanahoria me dura una semana. Eso sí es hacer carrera.',
     ],
     encore: [
       'Se les levanta por las orejas. Lo odian. Sé lo que es.',
@@ -173,8 +173,8 @@ export const LINES: Lines = {
       "Noir, calme, sans réveil. Je viens juste prendre l'oreiller.",
     ],
     special: [
-      "Elle a poussé des années. J'ai tiré cinq fois. Sacré duo.",
-      'Je tire une fois, je mange huit jours. Belle carrière.',
+      "La carotte a poussé des années. Moi, j'ai tiré. Sacré duo.",
+      'Une carotte, et je mange huit jours. Belle carrière.',
     ],
     encore: [
       'Ça se soulève par les oreilles. Ils détestent. Je connais.',
@@ -210,7 +210,7 @@ export const LINES: Lines = {
     ],
     special: [
       'にんじんは何年も育った。ぼくは五回引いた。共同作業だね。',
-      '一回引いたら一週間ごはん。これが出世ってやつだよ。',
+      'にんじん一本で一週間ごはん。これが出世ってやつだよ。',
     ],
     encore: [
       '人間は耳をつかんで持ち上げるんだ。いやがるよ。わかる。',
@@ -245,8 +245,8 @@ export const LINES: Lines = {
       'Escuro, quieto, sem despertador. Só vim pegar o travesseiro.',
     ],
     special: [
-      'Ela cresceu por anos. Eu dei cinco puxões. Bela equipe.',
-      'Puxei uma vez, como a semana toda. Isso é que é carreira.',
+      'A cenoura levou anos. Eu dei cinco puxões. Bela equipe.',
+      'Uma cenoura, comida para a semana. Isso é que é carreira.',
     ],
     encore: [
       'A gente levanta pelas orelhas. Eles odeiam. Sei como é.',

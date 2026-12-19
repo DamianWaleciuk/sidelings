@@ -32,7 +32,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'He started it. He wanted a hug. I was never here.',
-      'Bang? What bang? The string on my head is an aerial.',
+      'The blue one saw too much. He left no name.',
     ],
   },
   pl: {
@@ -66,7 +66,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'On zaczął. Chciał się przytulić. Mnie tu nie było.',
-      'Huk? Jaki huk? Ten sznurek na głowie to antena.',
+      'Niebieski widział za dużo. Nazwiska nie podał.',
     ],
   },
   de: {
@@ -100,7 +100,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Er hat angefangen. Er wollte kuscheln. Ich war nie hier.',
-      'Welcher Knall? Die Schnur auf meinem Kopf ist die Antenne.',
+      'Der Blaue hat zu viel gesehen. Name unbekannt.',
     ],
   },
   es: {
@@ -134,7 +134,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Empezó él. Quería un abrazo. Yo nunca estuve aquí.',
-      '¿Qué estallido? El cordel de mi cabeza es la antena.',
+      'El azul vio demasiado. Se fue sin dar su nombre.',
     ],
   },
   fr: {
@@ -168,7 +168,7 @@ export const LINES: Lines = {
     ],
     encore: [
       "C'est lui qui a commencé. Il voulait un câlin. Silence.",
-      "Quel bang ? La ficelle sur ma tête, c'est l'antenne.",
+      'Le bleu en a trop vu. Il est parti sans dire son nom.',
     ],
   },
   ja: {
@@ -201,8 +201,8 @@ export const LINES: Lines = {
       '君は何も見ていない。丸裸のハリネズミなど、特にな。',
     ],
     encore: [
-      '先に始めたのは向こうだ。抱きつこうとした。私は留守だ。',
-      '破裂音？知らないな。頭のひもはアンテナだ。',
+      '先に始めたのは向こうだ。抱きつこうとした。私はいなかった。',
+      '青いのは見すぎた。名も告げずに消えた。',
     ],
   },
   pt: {
@@ -236,7 +236,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Foi ele que começou. Queria um abraço. Eu nem estava aqui.',
-      'Que estouro? O barbante na minha cabeça é a antena.',
+      'O azul viu demais. Foi embora sem deixar nome.',
     ],
   },
 }
