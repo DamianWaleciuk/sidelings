@@ -21,6 +21,6 @@ export type Clearable = 'use' | 'together' | 'all'
 
 declare module 'claude-code' {
   interface PluginState {
-    sidelings: { act: Act; bubble: SpokenBubble | null; isInPane: boolean; hasSurvey: boolean; statusRows: number; agentRows: number; beat: number; cuts: Cut[]; clearing: Clearable | null; hatching: Hatching | null; onCard: string | null }
+    sidelings: { act: Act; bubble: SpokenBubble | null; isInPane: boolean; hasSurvey: boolean; footer: number; beat: number; cuts: Cut[]; clearing: Clearable | null; hatching: Hatching | null; onCard: string | null }
   }
 }

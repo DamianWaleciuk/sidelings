@@ -2,7 +2,6 @@
 paths:
   - "src/ui/terminal/**"
   - "src/pet/place.ts"
-  - "src/pet/agent-rows.ts"
   - "src/pet/queue.ts"
   - "tests/place*"
   - "tests/speech*"
@@ -20,7 +19,7 @@ paths:
 - `Pet.tsx` and `Bubble.tsx` run on the drawing surface, so no hook runs per frame. Clicks come back as `ui.message`.
 - The terminal gives a click on a plain blank, or on text in no `Client`, to what is under it, and the third in a row marks that whole line (measured in 2.1.351). So blanks of a drawing are hard spaces (`HARD_SPACE`), and from the prompt's upper line down the cell of the pet is all `Shield.tsx`, the floor and the bowl included: it takes clicks and does nothing with them. Above that line only the pet itself takes them, as the conversation is beside it.
 - A cell taller than the prompt is cut, so the pet floats up from a one-row cell.
-- In the terminal the pet stands on a floor, one line with the lower line of the prompt, and what is in the bowl is under it, short (`3.2k`). The line is as many rows up as the footer has: one, those of the person's own status line, and those of the list of agents Claude Code draws while any is pending, running or waiting (one for each of these, a blank row and `main`; finished ones are not drawn: `src/pet/agent-rows.ts`), which the mod only looks at (`footerRows` in `src/pet/place.ts`). The pet's floor is always level with the prompt's lower line, and the bubble rises with it.
+- In the terminal the pet stands on a floor, one line with the lower line of the prompt, and what is in the bowl is under it, short (`3.2k`). How far up that line is, the drawing sees for itself: `Level.tsx` stands over the end of the prompt's lines and reads `surface.beneath`, where they are the only shapes under the prompt that may be floated over (`conversation`; seen in 2.1.353). So it holds whatever is under the prompt: status lines of other mods, the list of agents, what is yet to come. Until 2026-12-19 the rows were counted, which other mods broke: they add rows to the status line unseen, and while they still draw, nothing may be written. The pet's floor is always level with the prompt's lower line, and the bubble rises with it.
 - In the terminal the pet keeps one free column from the edge of the window and five from the prompt's upper line (`PET_MARGIN`), none where the window is too narrow for them. The floor goes on to the edge, and bubbles use these columns: they need them for their words.
 - The bubble beside the pet, in a low window, is anchored above all that is stacked on the prompt, such as the notice of an update, which would cut it.
 - Some lines the terminal draws over all that floats, and no mod can be over them: prompts that wait in the queue, at full width, the moving line of a turn and its tip, warnings, cells of other mods. Prompts that wait are therefore drawn by us, ending left of the 40 columns of the bubble (`queued.tsx`; one is told from a sent one by having no row in the conversation, `src/pet/queue.ts`). The rest an empty drawing over the whole room, `Lookout.tsx`, sees in `surface.beneath`, and the bubble goes where nothing cuts it (`cuts.ts`). The pet cannot move, so a moving line or a tip as long as the window still covers a row of it.

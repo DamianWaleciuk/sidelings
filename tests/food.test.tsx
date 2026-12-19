@@ -115,12 +115,8 @@ test('a short number is never rounded up, nor wider than its place', () => {
 })
 
 test('the terminal tells what is in the bowl under the floor, which goes on from the lower line of the prompt', async ($, on) => {
-  const clock = mock.clock(on)
+  mock.clock(on)
   mock.store(on)
-  on('ui.render', { component: 'StatusLine' }, ($, e) => {
-    const { Text } = $.ui.resolve(e)
-    return <Text>{e.props.text ?? ''}</Text>
-  })
   const props = { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} } as const
   const ui = await $.ui.mount({ plugin: 'sidelings', component: 'BesidePrompt', surface: 'terminal', props })
   const heights = async () => [(await ui.find({ key: 'bowl' }))?.props.bottom, (await ui.find({ key: 'floor' }))?.props.bottom]
@@ -128,11 +124,5 @@ test('the terminal tells what is in the bowl under the floor, which goes on from
   await $.command.run(command('feed 50k'))
   expect(await ui.find({ type: 'Text', in: 'bowl-line', text: `${rabbit.foodIcon}${HARD_SPACE}50k` })).toBeDefined()
   expect(await heights()).toEqual([0, 1])
-
-  // A status line of the person's own puts the prompt higher, and so the floor.
-  const status = await $.ui.mount({ plugin: 'sidelings', component: 'StatusLine', surface: 'terminal', props: { text: 'one\ntwo', isManaged: false, isWorking: false, maxRows: 5, columns: 100 } })
-  await clock.advance(1)
-  expect(await heights()).toEqual([2, 3])
-  await status.unmount()
   await ui.unmount()
 })

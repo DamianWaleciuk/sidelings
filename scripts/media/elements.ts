@@ -175,7 +175,7 @@ export class Stage {
   private client({ key, module, props, width, height }: Props): string {
     const modules: Record<string, unknown> = { './Pet.tsx': Pet, './Bubble.tsx': Bubble, './Shield.tsx': Shield }
     const draw = modules[String(module)] as ((props: unknown, surface: unknown) => unknown) | undefined
-    // The lookout only looks, and has nothing to show.
+    // The lookout and the level only look, and have nothing to show.
     if (draw === undefined) return ''
     const instance = this.instances.get(String(key)) ?? { state: undefined, timers: [] }
     this.instances.set(String(key), instance)

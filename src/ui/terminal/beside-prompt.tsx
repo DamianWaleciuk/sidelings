@@ -136,6 +136,9 @@ export function drawOnFloor(elements: Elements['terminal'], props: OnFloorProps)
       <Box {...standingStyles.lookout}>
         <Client key="lookout" module="./Lookout.tsx" props={{}} width={floatColumns} height={floatRows} />
       </Box>
+      <Box {...standingStyles.level}>
+        <Client key="level" module="./Level.tsx" props={{}} width={1} height={ROWS.level} />
+      </Box>
       <Box {...standingStyles.ground}>
         <Client key="ground" module="./Shield.tsx" props={ground} width={cellColumns} height={groundRows} />
       </Box>

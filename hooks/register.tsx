@@ -10,7 +10,7 @@ import { beginGrowth, hasNoPet, isAway } from '../src/pet/growth/growth'
 import { expOfTurn } from '../src/pet/growth/level'
 import { celebrate, grow, growByRemark, noteTurn, react, rest } from '../src/pet/mood'
 import { moodAbout } from '../src/pet/nature'
-import { countAgents, movePet, noteAgentRow, noteCuts, noteStatusLine } from '../src/pet/place'
+import { movePet, noteCuts, noteFooter } from '../src/pet/place'
 import { hush, notePerson, say } from '../src/pet/speech'
 import { logMessage, logTurn } from '../src/profile/log'
 import { renderBand } from '../src/screens/band'
@@ -57,7 +57,6 @@ export const register: Register = on => {
     await movePet($, false)
     // Without it everything goes on, but for EXP.
     await beginGrowth($).catch(() => undefined)
-    await countAgents($)
     await rest($)
     await say($, 'hello')
     if ((await hasNoPet($)) && !(await loadSettings($)).isHidden) $.ui.toast((await loadWords($)).eggFirst, { timeoutMs: EGG_TOLD_MS })
@@ -115,21 +114,19 @@ export const register: Register = on => {
     // After that joy, so that it does not take the place of the one over a new level.
     if (pet !== undefined) await grow($, expOfTurn(e.durationMs))
     if (isMain && e.reason === 'answer') await say($, 'done', { about, seen: { moment: 'done', work: watcher.work() }, paid: () => growByRemark($) })
-    const done = await next(e)
-    // After the others, as the status of the agent may not be final before.
-    if (!isMain) await countAgents($)
-    return done
+    return next(e)
   })
 
   on('ui.message', async ($, e, next) => {
     const message = parseMessage(e.data)
-    if (message !== undefined && message.type !== 'cuts') notePerson()
+    if (message !== undefined && message.type !== 'cuts' && message.type !== 'footer') notePerson()
     if (message?.type === 'close') await hush($, message.id)
     if (message?.type === 'pet') await petIt($)
     if (message?.type === 'egg') await clickEgg($)
     if (message?.type === 'hatched') await endEgg($)
     if (message?.type === 'back') await react($, 'happy')
     if (message?.type === 'cuts') await noteCuts($, message.cuts)
+    if (message?.type === 'footer') await noteFooter($, message.rows)
     return next(e)
   })
 
@@ -154,18 +151,6 @@ export const register: Register = on => {
   // The app gave up on the pet that moves; it draws again after this.
   on('ui.fault', { component: 'BesidePrompt', surface: 'desktop' }, async ($, e, next) => {
     notePetFault($, e.element)
-    return next(e)
-  })
-
-  // Only looked at, to know where the prompt's lower line is.
-  on('ui.render', { component: 'StatusLine' }, async ($, e, next) => {
-    await noteStatusLine($, e.props.text)
-    return next(e)
-  })
-
-  // Likewise: the rows the list of agents takes under the prompt.
-  on('ui.render', { component: 'AgentRow', surface: 'terminal' }, async ($, e, next) => {
-    noteAgentRow($)
     return next(e)
   })
 

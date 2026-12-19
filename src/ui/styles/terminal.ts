@@ -17,6 +17,8 @@ export const ROWS = {
   bowl: 1,
   /** The rows of the prompt from its lower line up, with one line of text. */
   box: 3,
+  /** How high the prompt's lower line is looked for: over any status line, list of agents and other mods. */
+  level: 24,
   /** The row at the top of every pet that is kept empty for a hop, and is not the pet. */
   hop: 1,
   /** What a burst goes up over the pet. */
@@ -63,6 +65,8 @@ export const FLOOR_REACH = 1
 export const FLOOR_LINE = '─'
 
 export const standingStyles = {
+  /** Over the last column of the prompt's lines, past the blank one. */
+  level: { ...FLOATING, bottom: 0, left: -FLOOR_REACH - 1 },
   bowl: { ...FLOATING, justifyContent: 'center' },
   floor: { ...FLOATING, left: -FLOOR_REACH },
   onFloor: FLOATING,

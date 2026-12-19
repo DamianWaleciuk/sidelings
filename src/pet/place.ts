@@ -1,8 +1,7 @@
 import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Timer } from 'claude-code'
+import type { EngineInterface } from 'claude-code'
 
 import type { Cut } from '../../types'
-import { AGENT_RECHECK_MS, agentRowsOf } from './agent-rows'
 
 const isInPane = atom({ plugin: 'sidelings', key: 'isInPane' } as const, false as boolean)
 
@@ -32,10 +31,6 @@ export async function noteSurvey($: EngineInterface, isOpen: boolean): Promise<v
   if ((await read($, hasSurvey)) !== isOpen) $.clock.after(0, () => void update($, hasSurvey, () => isOpen))
 }
 
-const statusRows = atom({ plugin: 'sidelings', key: 'statusRows' } as const, 0 as number)
-
-const agentRows = atom({ plugin: 'sidelings', key: 'agentRows' } as const, 0 as number)
-
 /** What the terminal draws over the room for bubbles, as the drawing last told. */
 const cuts = atom({ plugin: 'sidelings', key: 'cuts' } as const, [] as Cut[])
 
@@ -47,33 +42,13 @@ export async function noteCuts($: EngineInterface, now: Cut[]): Promise<void> {
   await update($, cuts, () => now)
 }
 
-let recheck: Timer | undefined
+const footer = atom({ plugin: 'sidelings', key: 'footer' } as const, 1 as number)
 
-/** How many rows there are under the prompt's lower line: the person's own status line, if any, the hints, and the list of agents. */
+/** How many rows there are under the prompt's lower line, as the drawing last saw: the hints, and whatever Claude Code, the person or another mod puts there. */
 export async function footerRows($: EngineInterface): Promise<number> {
-  return (await read($, statusRows)) + 1 + (await read($, agentRows))
+  return read($, footer)
 }
 
-/** Notes how tall the status line is as it is drawn; written right after, as nothing may be while drawing. */
-export async function noteStatusLine($: EngineInterface, text: string | null): Promise<void> {
-  const rows = text === null ? 0 : text.trimEnd().split('\n').length
-  if ((await read($, statusRows)) !== rows) $.clock.after(0, () => void update($, statusRows, () => rows))
-}
-
-/**
- * Counts the rows of the agent list from `$.agent.list()` and notes them where they changed. While there are
- * any it looks again every `AGENT_RECHECK_MS`, one timer at a time, as an agent may end, be held or vanish with no event.
- * The timer is kept here, not in `$.state`: after a reload the state says one is pending, and none is.
- */
-export async function countAgents($: EngineInterface): Promise<void> {
-  const rows = agentRowsOf(await $.agent.list())
-  if ((await read($, agentRows)) !== rows) await update($, agentRows, () => rows)
-  // Cancelled and armed again with no await between, so that only one timer is ever pending.
-  recheck?.cancel()
-  recheck = rows === 0 ? undefined : $.clock.after(AGENT_RECHECK_MS, () => void countAgents($))
-}
-
-/** An agent's row is drawn: nothing is read or written while drawing, so the list is counted right after. */
-export function noteAgentRow($: EngineInterface): void {
-  $.clock.after(0, () => void countAgents($))
+export async function noteFooter($: EngineInterface, rows: number): Promise<void> {
+  await update($, footer, () => rows)
 }
