@@ -45,9 +45,9 @@ const props = () => ({
   ...Object.fromEntries([0, 1, 2, 3].flatMap(turn => [[`wheel${turn}`, wheel(turn)], [`rungs${turn}`, rungs(turn * 2)]])),
   /** Too fast to see a spoke. */
   blur: round((away, x, y) => away > 6 && away < 7 && (x + y) % 3 > 0),
-  stands: [' .OO..... ', ' .OOOOO.. ', ' OOOO OO. ', ' OOOCCOON ', ' OOOOCC.. ', ' .OOOOOGG ', ' .OO..OO. ', ' .OO..OO. '].map(row => row.replaceAll('.', ' ')),
-  runs: [' .OO..... ', ' OOOOOO.. ', ' OOOO OO. ', 'GGOOCCOON ', 'GGOOOCC.. ', ' OOOOOOO. ', 'OO...  OO ', 'O.......O '].map(row => row.replaceAll('.', ' ')),
-  runsOn: [' OO...... ', ' OOOOOO.. ', ' OOOO OO. ', ' GOOCCOON ', 'GGOOOCC.. ', ' .OOOOOO. ', ' ...OOO.. ', ' ..OO.OO. '].map(row => row.replaceAll('.', ' ')),
+  stands: ['  OO      ', '  OOOOO   ', ' OOOO OO  ', ' OOOCCOON ', ' OOOOCC   ', '  OOOOOGG ', '  OO  OO  ', '  OO  OO  '],
+  runs: ['  OO      ', ' OOOOOO   ', ' OOOO OO  ', 'GGOOCCOON ', 'GGOOOCC   ', ' OOOOOOO  ', 'OO     OO ', 'O       O '],
+  runsOn: [' OO       ', ' OOOOOO   ', ' OOOO OO  ', ' GOOCCOON ', 'GGOOOCC   ', '  OOOOOO  ', '    OOO   ', '   OO OO  '],
   flies: ['OO....OO..', '.OO.OOOO..', '..OOOO OO.', 'GGGOOCCOON', '..OOOOCC..', '.OO.OOOO..', 'OO....OO..'],
   streak: ['Y..Y', '....', '.KK.', 'K...'],
   cracks: ['S...........S', '.SS.......SS.', '...S.....S...'],
@@ -55,8 +55,8 @@ const props = () => ({
   heap: ['......YY........YY......', '.YY..YYYY..YY..YYYY..YY.', 'YYYY.YYYY.YYYY.YYYY.YYYY', 'YYYYYY.YYYYY.YYYY.YYYYYY', 'Y.YYYYYY.YYYYYY.YYYY.YYY', 'YYYY.YYYYYY.YYYYYYY.YYYY', 'YYYYYYY.YYYYYYY.YYYYYY.Y', 'YYYYYYYYYYYYYYYYYYYYYYYY'],
 } satisfies Special['props'])
 
-const far = (wheelName: string, hamster: Placed | undefined, coins: readonly Placed[], ms: number): SceneStep =>
-  ({ isGone: true, behind: [[wheelName, -2, 0]], over: [...(hamster ? [hamster] : []), ...coins], ms })
+/** The wheel and all of it, from further away. */
+const far = (turned: string, hamster: Placed, coins: readonly Placed[], ms: number): SceneStep => ({ isGone: true, behind: [[turned, -2, 0]], over: [hamster, ...coins], ms })
 /** One leg and the other, so fast, and with the coins at these places. */
 const runs = (at: number, look: Omit<SceneStep, 'ms'>, coins: readonly (readonly [number, number])[] = []): SceneStep => {
   const isLeft = at % 2 === 0
