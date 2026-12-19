@@ -69,7 +69,7 @@ export const LINES: Lines = {
     ],
     special: [
       'Trzy rzeczy w górę, trzy w dół. O łapaniu nie było mowy.',
-      'Pierścionek, brylant, moneta. Niski przebieg, sam lot.',
+      'Pierścionek, brylant, moneta. Przebieg mały, tylko lotniczy.',
     ],
     encore: [
       'Korona, blacha, po jednym pomidorze. Pięć guzików!',
@@ -143,7 +143,7 @@ export const LINES: Lines = {
     ],
     special: [
       'Tres cosas arriba, tres abajo. De atraparlas no dije nada.',
-      'Anillo, joya, moneda. Pocos kilómetros, y todos de vuelo.',
+      'Anillo, joya, moneda. Pocos kilómetros, y todos volando.',
     ],
     encore: [
       'Corona de hojalata, antes de un tomate. ¡Cinco botones!',
@@ -254,7 +254,7 @@ export const LINES: Lines = {
     ],
     special: [
       'Três coisas pra cima, três pro chão. Pegar era à parte.',
-      'Anel, joia, moeda. Baixa quilometragem, tudo de voo.',
+      'Anel, joia, moeda. Baixa quilometragem, e toda pelo ar.',
     ],
     encore: [
       'Coroa de lata, o antigo dono era um tomate. Cinco botões!',

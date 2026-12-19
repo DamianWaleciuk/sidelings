@@ -53,7 +53,7 @@ export const LINES: Lines = {
       'No flying in the corridor. I have given myself detention.',
     ],
     encore: [
-      'Cheating behind my back? I have no such side. Hand it over.',
+      "Cheating behind my back? I haven't got one. Hand it over.",
       'Two full turns: excellent. The third: showing off. Fail.',
     ],
   },
@@ -109,7 +109,7 @@ export const LINES: Lines = {
       'Po korytarzu się nie lata. Wpisałam sobie uwagę.',
     ],
     encore: [
-      'Ściąganie za moimi plecami? Nie mam takiej strony. Oddajemy.',
+      'Ściąganie za moimi plecami? U mnie to też przód. Oddajemy.',
       'Dwa obroty: celująco. Trzeci: popisy. Obniżam sobie ocenę.',
     ],
   },

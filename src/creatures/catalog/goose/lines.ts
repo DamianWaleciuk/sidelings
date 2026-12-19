@@ -32,7 +32,7 @@ export const LINES: Lines = {
     ],
     encore: [
       "Go back to sleep. Nobody rang. Don't look under my wing.",
-      'Throw the other boot as well. I need the pair.',
+      'Throw again. I have two boots, and both of them are left.',
     ],
   },
   pl: {
@@ -66,7 +66,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Wracaj spać. Nikt nie dzwonił. Pod skrzydło nie zaglądaj.',
-      'Rzuć też drugi but. Jeden jest mi na nic.',
+      'Rzucaj dalej. Mam już dwa buty, i oba lewe.',
     ],
   },
   de: {
@@ -100,7 +100,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Schlaf weiter. Es hat nicht geläutet. Finger vom Flügel.',
-      'Wirf den zweiten Stiefel auch. Ich brauche das Paar.',
+      'Wirf noch mal. Zwei Stiefel hab ich schon, beide links.',
     ],
   },
   es: {
@@ -129,12 +129,12 @@ export const LINES: Lines = {
     ],
     risen: ['Deja ahí esas flores. Las robé yo. Para mí.', 'Devuelve la pala. Vale, es tu pala. Devuélvela igual.'],
     special: [
-      'Cuenta los cuchillos. ¿Falta uno? Cuenta otra vez. Lento.',
+      'Cuenta los cuchillos. ¿Falta uno? Cuenta otra vez. Despacio.',
       'Manos arriba. Muy bien. Ahora úntame el pan.',
     ],
     encore: [
-      'Vuelve a dormir. Nadie ha llamado. No mires bajo el ala.',
-      'Tira también la otra bota. Necesito el par.',
+      'Vuelve a dormir. No ha sonado nada. No mires bajo el ala.',
+      'Tira otra. Ya tengo dos botas, y las dos son izquierdas.',
     ],
   },
   fr: {
@@ -168,7 +168,7 @@ export const LINES: Lines = {
     ],
     encore: [
       "Rendors-toi. Personne n'a sonné. Laisse mon aile tranquille.",
-      "Lance aussi l'autre botte. Il me faut la paire.",
+      "Lance encore. J'ai déjà deux bottes, et deux gauches.",
     ],
   },
   ja: {
@@ -202,7 +202,7 @@ export const LINES: Lines = {
     ],
     encore: [
       '寝直せ。鐘など鳴っていない。羽の下は見るな。',
-      'ブーツをもう片方も投げろ。片方では使えん。',
+      'もっと投げろ。ブーツは二つ取ったが、両方とも左だ。',
     ],
   },
   pt: {
@@ -236,7 +236,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Volta a dormir. Ninguém tocou nada. Não olha debaixo da asa.',
-      'Joga a outra bota também. Uma só não me serve.',
+      'Joga outra. Já tenho duas botas, as duas do pé esquerdo.',
     ],
   },
 }

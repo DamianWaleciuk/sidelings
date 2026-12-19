@@ -46,7 +46,7 @@ export const LINES: Lines = {
       'Down there, somebody asked what I run. I nearly stayed.',
     ],
     special: [
-      "Not 'sliding'. 'Migrating'. The landing needs a patch.",
+      'Sliding works perfectly. Stopping is a known issue.',
       "That snowdrift wasn't in the manual. I shall add a page.",
     ],
     encore: [
@@ -99,7 +99,7 @@ export const LINES: Lines = {
       'Tam na dole ktoś spytał o mój system. O mało nie zostałem.',
     ],
     special: [
-      'Nie „ślizgałem się”, tylko „migrowałem”. Z twardym końcem.',
+      'Ślizganie działa bez zarzutu. Hamowanie to znany błąd.',
       'Tej zaspy nie było w dokumentacji. Dopiszę rozdział.',
     ],
     encore: [
@@ -152,7 +152,7 @@ export const LINES: Lines = {
       'Drüben fragte jemand nach meinem System. Fast blieb ich da.',
     ],
     special: [
-      'Nicht „gerutscht“, sondern „migriert“. Mit harter Landung.',
+      'Rutschen läuft tadellos. Bremsen ist ein bekannter Fehler.',
       'Die Schneewehe fehlt in der Doku. Ich ergänze ein Kapitel.',
     ],
     encore: [
@@ -205,7 +205,7 @@ export const LINES: Lines = {
       'Allí abajo preguntaron por mi sistema. Casi me quedo.',
     ],
     special: [
-      'No «resbalé», «migré». Con un aterrizaje algo brusco.',
+      'Deslizarme funciona de maravilla. Frenar: error conocido.',
       'Ese montón de nieve no sale en la documentación. Lo añadiré.',
     ],
     encore: [
@@ -258,7 +258,7 @@ export const LINES: Lines = {
       "En bas, on m'a demandé mon système. J'ai failli rester.",
     ],
     special: [
-      "Je n'ai pas « glissé », j'ai « migré ». Arrivée brutale.",
+      'La glisse marche à merveille. Le freinage : bug connu.',
       "Cette congère manque à la documentation. Je l'y ajoute.",
     ],
     encore: [
@@ -311,7 +311,7 @@ export const LINES: Lines = {
       'あの世でOSのことを聞かれました。危うく残るところでした。',
     ],
     special: [
-      '「滑った」のではなく「移行」です。着地は少々手荒でした。',
+      '滑走は正常に動作します。停止は、既知の不具合です。',
       'あの雪だまりはドキュメントにありません。追記しておきます。',
     ],
     encore: [
@@ -364,7 +364,7 @@ export const LINES: Lines = {
       'Do outro lado perguntaram do meu sistema. Quase fiquei.',
     ],
     special: [
-      'Não "escorreguei", "migrei". Com um pouso meio brusco.',
+      'Deslizar funciona muito bem. Frear é um bug conhecido.',
       'Esse monte de neve não está na documentação. Vou incluir.',
     ],
     encore: [

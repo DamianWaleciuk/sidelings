@@ -62,7 +62,7 @@ export const LINES: Lines = {
     risen: ['Czy to jeszcze utonięcie, skoro za każdym razem wypływam?', 'A co właściwie miało się stać po tym ostatnim kliknięciu?'],
     special: [
       'Kto zmergował całe morze do mojej wanny?',
-      'Ten wstrzymany oddech to przeze mnie czy to było ziewanie?',
+      'To był oddech wstrzymany z mojego powodu czy ziewnięcie?',
     ],
     encore: [
       'Skoro bug płakał, to kto wcześniej na niego krzyczał?',
@@ -163,7 +163,7 @@ export const LINES: Lines = {
     ],
     risen: ['Ça reste une noyade, si je remonte à chaque fois ?', 'Et il devait se passer quoi, au juste, au dernier clic ?'],
     special: [
-      'Qui a fusionné la mer entière avec ma baignoire ?',
+      'Qui a mergé toute la mer dans ma baignoire ?',
       'Tu retenais ton souffle pour moi, ou tu bâillais ?',
     ],
     encore: [
