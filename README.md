@@ -7,7 +7,7 @@ It lives beside your prompt, follows your work and has opinions about it.
 
 ![Mod for Claude Code](https://img.shields.io/badge/mod_for-Claude_Code-d97757)
 ![Terminal, desktop app and VS Code](https://img.shields.io/badge/runs_in-terminal_·_desktop_·_VS_Code-5b8def)
-![33 creatures](https://img.shields.io/badge/to_hatch-33_creatures-b07cff)
+![34 creatures](https://img.shields.io/badge/to_hatch-34_creatures-b07cff)
 ![7 languages](https://img.shields.io/badge/speaks-7_languages-7fc98b)
 ![Everything stays on your computer](https://img.shields.io/badge/storage-local_only-8e8e99)
 
@@ -17,7 +17,7 @@ It lives beside your prompt, follows your work and has opinions about it.
 
 </div>
 
-Sidelings adds a pet, drawn in braille dots, to the place where you already work. There are **33 creatures** to hatch, each with a personality of its own. They react to prompts, errors, commits and breaks, stay out of the way, and use no tokens unless you give them some.
+Sidelings adds a pet, drawn in braille dots, to the place where you already work. There are **34 creatures** to hatch, each with a personality of its own. They react to prompts, errors, commits and breaks, stay out of the way, and use no tokens unless you give them some.
 
 <div align="center">
 
@@ -99,7 +99,7 @@ Three things to try next:
 | **Reacts to your work** | It works while Claude works, takes errors to heart, gets bored when nothing happens and naps after a while. |
 | **Notices what happens** | Prompts, failing tests, commits, late nights, and the file you have edited for the fifth time. |
 | **Has a character** | Every creature has its own stats, tastes, hobby, food, way of speaking and one big scene. Some adore you, some roast you. |
-| **Hatches from eggs** | 33 creatures, one to an egg. You begin with two eggs, and every level brings another. Who is in it is a surprise, from one star to five. |
+| **Hatches from eggs** | 34 creatures, one to an egg. You begin with two eggs, and every level brings another. Who is in it is a surprise, from one star to five. |
 | **Runs where you do** | Beside the prompt in the terminal and the desktop app, strolling above it in VS Code. |
 | **Speaks seven languages** | English, Polish, German, Spanish, French, Japanese and Brazilian Portuguese. |
 | **Keeps to its budget** | It spends only the tokens you put in its bowl. When the bowl is empty, it uses none. |
@@ -182,7 +182,7 @@ Your level and EXP are on `/sidelings profile`. None of this costs tokens, and t
 
 ## 🐾 Creatures
 
-There are **33 creatures**, some common and some epic. Here are a few; the others you will have to meet yourself.
+There are **34 creatures**, some common and some epic. Here are a few; the others you will have to meet yourself.
 
 <div align="center">
 
