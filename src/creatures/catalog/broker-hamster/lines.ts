@@ -36,7 +36,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'WHEEL +300%! It paid by the lap! Then it fired me! Upwards!',
-      'I left the market early! Via your screen! My legs stayed in!',
+      'I left the market early! Via your screen! My legs ran on!',
     ],
   },
   pl: {
@@ -184,7 +184,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'ROUE +300% ! Payé au tour ! Et puis, éjecté ! En plein vol !',
-      'Sorti du marché ! En pleine vitre ! Mes pattes y restent !',
+      'Sorti du marché ! Dans la vitre ! Les pattes ont continué !',
     ],
   },
   ja: {

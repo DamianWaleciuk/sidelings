@@ -92,14 +92,14 @@ export const ENCORE: Special = {
     shown(7, 80, at('flatter', 2, 12), at('fire', 0, 0)),
     shown(7, 80, at('flatter', 0, 12), at('fireOver', 0, 0)),
     // The fire goes out.
-    shown(7, 120, at('flatter', 0, 12), at('sparks'), at('wifi', 4, 0)),
-    shown(7, 320, at('flat', 0, 12), at('wifi', 4, 0)),
-    shown(7, 160, at('perks', 0, 8), at('wifi', 2, -4)),
+    shown(7, 120, at('flatter', 0, 12), at('sparks'), at('wifi', 8, 0)),
+    shown(7, 320, at('flat', 0, 12), at('wifi', 8, 0)),
+    shown(7, 160, at('perks', 0, 8), at('wifi', 8, -4)),
     shown(7, 160, at('reaches'), at('wifiFar', 16, 0)),
     shown(7, 120, at('cheers', 0, 0), at('wifiFar', 16, 0)),
     shown(7, 120, at('reaches'), at('wifiFar', 16, 0)),
     // It does not stop.
-    shown(7, 120, at('far', 14, 12), at('wifi', -2, 0)),
+    shown(7, 120, at('far', 14, 12), at('wifiFar', 8, 0)),
     shown(8, 100, at('farRuns', 12, 12), at('wifiFar', 2, 0)),
     shown(9, 100, at('far', 12, 12), at('wifiFarther', 2, 0)),
     shown(10, 100, at('farRuns', 10, 12), at('wifiFarther', -2, 0)),

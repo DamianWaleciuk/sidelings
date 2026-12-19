@@ -33,7 +33,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Same castle, same crooked tower. Shall I build it again?',
-      'The sea wiped my castle. It understands me. From the top!',
+      'The sea wiped out my castle. It understands me. Once more!',
     ],
   },
   pl: {

@@ -28,7 +28,7 @@ export const LINES: Lines = {
     ],
     risen: ['Was dead. Too quiet. Came back.', 'Met Death. He limps now.'],
     special: [
-      'The noodle bit me. Then again, from inside.',
+      'The noodle bit first. I bit last.',
       'The cobra hissed. I swallowed. Now I hiss.',
     ],
     encore: [
@@ -62,7 +62,7 @@ export const LINES: Lines = {
     ],
     risen: ['Byłem martwy. Nudy. Wróciłem.', 'Spotkałem Śmierć. Teraz kuleje.'],
     special: [
-      'Makaron mnie ugryzł. Potem znowu, od środka.',
+      'Makaron ugryzł pierwszy. Ja ostatni.',
       'Kobra syczała. Połknąłem. Teraz ja syczę.',
     ],
     encore: [
@@ -96,7 +96,7 @@ export const LINES: Lines = {
     ],
     risen: ['War tot. Zu ruhig da. Bin zurück.', 'Den Tod getroffen. Er hinkt jetzt.'],
     special: [
-      'Die Nudel hat gebissen. Dann noch mal. Von innen.',
+      'Die Nudel biss zuerst. Ich zuletzt.',
       'Die Kobra zischte. Geschluckt. Jetzt zische ich.',
     ],
     encore: [
@@ -130,7 +130,7 @@ export const LINES: Lines = {
     ],
     risen: ['Estuve muerto. Mucho silencio. Volví.', 'Me crucé con la Muerte. Ahora cojea.'],
     special: [
-      'El fideo me mordió. Luego otra vez. Por dentro.',
+      'El fideo mordió primero. Yo, el último.',
       'La cobra siseaba. Me la tragué. Ahora siseo yo.',
     ],
     encore: [
@@ -164,7 +164,7 @@ export const LINES: Lines = {
     ],
     risen: ["J'étais mort. Trop calme. Je suis revenu.", "J'ai croisé la Mort. Elle boite."],
     special: [
-      "La nouille m'a mordu. Puis encore. De l'intérieur.",
+      'La nouille a mordu en premier. Moi, en dernier.',
       'Le cobra sifflait. Avalé. Maintenant, je siffle.',
     ],
     encore: [
@@ -198,7 +198,7 @@ export const LINES: Lines = {
     ],
     risen: ['死んでいた。静かすぎた。戻った。', '死神に会った。今は足を引きずっている。'],
     special: [
-      '麺にかまれた。もう一度かまれた。腹の中から。',
+      '麺が先にかんだ。最後にかんだのは、こっちだ。',
       'コブラがシューと言った。飲みこんだ。今は腹が言う。',
     ],
     encore: [
@@ -232,7 +232,7 @@ export const LINES: Lines = {
     ],
     risen: ['Eu estava morto. Parado demais. Voltei.', 'Encontrei a Morte. Agora ela manca.'],
     special: [
-      'O macarrão me mordeu. Depois de novo. Por dentro.',
+      'O macarrão mordeu primeiro. Eu mordi por último.',
       'A naja chiava. Engoli. Agora quem chia sou eu.',
     ],
     encore: [

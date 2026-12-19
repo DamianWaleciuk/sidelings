@@ -4,7 +4,6 @@ import { boxed, pose, turned } from './special'
 import type { Grid } from '../../model/creature'
 import type { Placed, SceneStep, Special } from '../../model/scene'
 
-
 /** A steed: a head, and a broomstick for the rest of it. */
 const HORSE: Grid = ['....HH......', '....HHHH....', 'NN.HHHHHH...', 'NN.HHHHHHH..', 'NNHH..HHHHH.', 'NNHH..HHHHHH', 'NNHHHHHHHHHH', 'NNHHHHHHH.HH', 'NNHHHH.HHHHH', 'NNHHHH.HHHH.', 'NNHHHH......', '..HHHH......']
 /** On it, from the side: 28 dots wide, with the lance over the mane. */

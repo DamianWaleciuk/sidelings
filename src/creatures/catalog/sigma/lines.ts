@@ -97,7 +97,7 @@ export const LINES: Lines = {
     risen: ['Sigma ist zurück. Drüben war das Licht unvorteilhaft.', 'Es war dunkel. Ich hab... Sigma hat nur laut gesungen.'],
     special: [
       'Zwei Sigmas, ein Spiegel. Der Spiegel hielt es nicht aus.',
-      'Licht aus. Sigma verschwand nicht. Sigma posierte tiefer.',
+      'Licht aus. Sigma versteckt sich nicht. Sigma posiert tiefer.',
     ],
     encore: [
       'Erst hob Sigma die Hantel. Dann hob die Hantel Sigma.',
@@ -164,7 +164,7 @@ export const LINES: Lines = {
     ],
     risen: ["Sigma est de retour. Là-bas, l'éclairage était cruel.", "Il faisait noir. J'ai eu p... Sigma a été patient."],
     special: [
-      "Deux Sigma dans un seul miroir. Le miroir n'a pas supporté.",
+      "Deux Sigma, un seul miroir. Il ne l'a pas supporté.",
       'Lumière éteinte. Sigma, se cacher ? Non. Il posait plus bas.',
     ],
     encore: [

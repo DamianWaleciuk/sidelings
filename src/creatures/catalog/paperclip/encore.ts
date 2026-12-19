@@ -58,8 +58,8 @@ export const ENCORE: Special = {
     bites(160, { shape: 'strains', eyes: 'open', look: -1, mouth: 'flat' }, at('pile8', 0, 6), at('scrap', 4, 0)),
     bites(240, { shape: 'strains', eyes: 'startled', mouth: 'flat' }, at('pile8', 0, 6), at('scrap', 2, 2)),
     // Drawn back as far as it goes, and off.
-    bites(120, { shape: 'strains', lean: 3, high: 0.95, eyes: 'closed', mouth: 'flat' }, at('pile8', 2, 6)),
-    acts(100, { shape: 'nips', eyes: 'startled', mouth: 'gasp' }, [at('ping', 0, 9), at('pile8', -4, 6)], 4),
+    bites(120, { shape: 'strains', x: -2, lean: 3, high: 0.95, eyes: 'closed', mouth: 'flat' }, at('pile8', 0, 6)),
+    acts(100, { shape: 'nips', eyes: 'startled', mouth: 'gasp' }, [at('pile8', -6, 6), at('ping', -1, 9)], 2),
     acts(80, { shape: 'straight', x: 1, lean: 4, eyes: 'startled', mouth: 'none' }, [at('sheetUp', 0, 0), at('sheetFlat', -2, 10), at('sheet', 0, 17)]),
     // Off the ceiling, off the walls.
     flies(80, at('wireFlat', 2, 0), at('sheetUp', 3, 4), at('sheet', 12, 8), at('sheetFlat', 0, 17)),

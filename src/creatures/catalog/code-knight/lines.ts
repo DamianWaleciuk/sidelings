@@ -166,7 +166,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Ein würdiger Riese! Aber er dreht sich im Kreis. Ich auch.',
-      'Tapferes Ross! Es fand allein heim, aber ohne Reiter.',
+      'Tapferes Ross! Es fand allein heim, aber es vergaß mich.',
     ],
   },
   es: {
@@ -222,7 +222,7 @@ export const LINES: Lines = {
     ],
     encore: [
       '¡Digno gigante! Pero solo sabe dar vueltas, y yo con él.',
-      '¡Bravo corcel! Volvió solo a casa, pero sin jinete.',
+      '¡Bravo corcel! Volvió solo a casa, pero se olvidó de mí.',
     ],
   },
   fr: {
@@ -278,7 +278,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Noble géant ! Mais il tourne en rond, et moi avec.',
-      'Vaillant destrier ! Il est rentré seul, mais sans cavalier.',
+      "Vaillant destrier ! Il est rentré seul, mais il m'a oublié.",
     ],
   },
   ja: {
@@ -390,7 +390,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Digno gigante! Mas ele só gira e gira, e eu fui junto.',
-      'Valente corcel! Voltou pra casa sozinho, mas sem cavaleiro.',
+      'Valente corcel! Voltou pra casa sozinho, mas me esqueceu.',
     ],
   },
 }
