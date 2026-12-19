@@ -6,17 +6,17 @@ export const LINES: Lines = {
     hello: [
       "You're building a boat! Say no more. I'll hold the sail.",
       "Hello! Whatever it is, I'm in. What is it? Don't tell me.",
-      'Happy birthday! No? Then happy whatever. I brought myself.',
+      "You're moving the piano! I'll take the middle C.",
     ],
     done: [
       "That was the tax on ducks, wasn't it? I'd have held a duck.",
       'Whatever just stopped there, I can clip it to something.',
-      'Is it over? I had only just bent down to help.',
+      "Was that the washing-up? I'll dry. I've room for one fork.",
     ],
     error: [
       "Something came apart! Quick, two edges! I'll do the rest.",
       'Count on me! Unless it is a magnet. Is it a magnet?',
-      'So much red. Tomatoes? I can keep one slice in the bread.',
+      "A red light! I'll hold your sleeve until it's green.",
     ],
     pet: [
       'Mind the bend. I made it myself. I could do you one, too.',
@@ -24,7 +24,7 @@ export const LINES: Lines = {
       "Ironing day! I'll take the collar. Not too hot, please.",
     ],
     sleep: [
-      'Good night. If your dream has loose pages, wake me.',
+      "A nightmare? Hand it over. I'll clip a nicer one on top.",
       'I sleep by the rubber band. It snapped. I hold both ends.',
     ],
     idle: [
@@ -54,7 +54,7 @@ export const LINES: Lines = {
     hello: [
       'Budujesz łódkę! Nic nie mów. Potrzymam żagiel.',
       'Imieniny! Nie? To pomogę przy czymś innym. Przy czym? Cii.',
-      'Przeprowadzka! Biorę karton. No dobrze, metkę z kartonu.',
+      'Grill u szwagra! Ja trzymam parasolkę. Tę od drinka.',
     ],
     done: [
       'To był podatek od kaczek, prawda? Potrzymałbym kaczkę.',
@@ -63,17 +63,17 @@ export const LINES: Lines = {
     ],
     error: [
       'Coś się rozleciało! Szybko, dwa brzegi! Reszta to ja.',
-      'Pomogę w każdej sprawie! Byle nie z magnesem. To magnes?',
+      'Cieknie kran! Już zakręcam. Siebie też, przy okazji.',
       'Coś się nie klei? I dobrze! Klej to konkurencja. Ja spinam.',
     ],
     pet: [
       'Ostrożnie, to moje zagięcie. Własne. Tobie też mogę zrobić.',
       'Szukasz mojego końca? Jest w środku. Polecam się.',
-      'To na szczęście? Kominiarz ma guzik, ja mam drut. Śmiało.',
+      'Na widok kominiarza łapie się za guzik. Spinacz też działa.',
     ],
     sleep: [
       'Śpię przy gumce recepturce. Pękła. Czytam jej na dobranoc.',
-      'Dobranoc. Gdyby sen ci się rozsypał, jestem w szufladzie.',
+      'Dobranoc. Zepnę ci firanki, żeby świt nie wlazł.',
     ],
     idle: [
       'W czym pomagam, pełna lista: 1. Kartki.',
@@ -107,7 +107,7 @@ export const LINES: Lines = {
     done: [
       'War das die Entensteuer? Ich hätte die Ente gehalten.',
       'Vorbei? Ich kann etwas festhalten. Den Moment vielleicht.',
-      'Egal, was da steht: Ich kann es irgendwo dranheften.',
+      'Feierabend? Ich halte dir die Tür auf. Einen Spalt.',
     ],
     error: [
       'Da ist was lose! Schnell, zwei Ränder! Den Rest mache ich.',
@@ -121,7 +121,7 @@ export const LINES: Lines = {
     ],
     sleep: [
       'Ich schlafe beim Gummiband. Es ist gerissen. Ich tröste.',
-      'Gute Nacht. Lose Träume bitte oben links an mich heften.',
+      'Gute Nacht. Klammer auf, Augen zu, Klammer zu.',
     ],
     idle: [
       'Wobei ich helfe, von A bis Z: Papier.',
@@ -129,13 +129,13 @@ export const LINES: Lines = {
       'Der Tacker hilft auch. Mit Zähnen. Ich umarme bloß.',
       'Tipp: Zwei Socken, eine Klammer, nie wieder Streit.',
       'Mein Cousin ist Kleiderbügel. Bei Mänteln rufe ich ihn an.',
-      'Ich!',
+      'Ich helfe!',
       'Hilfe! Nein, nein, keine Sorge. Ich biete sie nur an.',
       'Halt! ...Das war ein Angebot. Ich gebe gern welchen.',
     ],
     hungry: [
       'Ein Butterbrot? Ich halte es zu. /sidelings feed.',
-      'Ich half dem Radiergummi. Nun ist er weg. /sidelings feed.',
+      'Dem Radiergummi half ich gern. Er ist weg. /sidelings feed.',
       'Durchhalten kann ich, rein beruflich. /sidelings feed.',
       'Du grillst! Ich wäre ein feiner Spieß. /sidelings feed.',
       'Den Umschlag mache ich zu. Von innen. /sidelings feed.',
@@ -153,14 +153,14 @@ export const LINES: Lines = {
       '¡Hoy toca bailar sevillanas! Yo te sujeto el abanico.',
     ],
     done: [
-      'Era el impuesto de los patos, ¿no? Yo sujetaba un pato.',
-      '¿Listo? Yo no mucho. Pero dispuesto, siempre. ¿A qué?',
+      'Era el impuesto de los patos, ¿no? Habría sujetado al pato.',
+      '¿Todo listo? Yo, listo, no mucho. Dispuesto, siempre.',
       '¿Ya? Con lo que me estaba desdoblando yo por ayudar.',
     ],
     error: [
       '¡Algo se ha soltado! ¡Rápido, dos bordes! El resto, yo.',
       '¡Ayudo con todo! Menos con imanes. ¿Es un imán? Ay.',
-      '¿Iba prendido con pinzas? Haberme llamado.',
+      '¿Estaba sujeto con pinzas? Haberme llamado a mí.',
     ],
     pet: [
       'Ojo con mi curva. La hice yo. Puedo hacerte una igual.',
@@ -198,7 +198,7 @@ export const LINES: Lines = {
     hello: [
       'Tu construis un bateau ! Ne dis rien. Je tiens la voile.',
       "Trombone, enchanté. Pas celui qui joue. Si ça aide : pouet.",
-      'Un déménagement ? Je prends le carton. Enfin, son étiquette.',
+      'Tu plies des cocottes en papier ! Je fais le bec.',
     ],
     done: [
       "C'était l'impôt sur les canards ? J'aurais tenu le canard.",
@@ -221,7 +221,7 @@ export const LINES: Lines = {
     ],
     idle: [
       "Mes domaines, par ordre d'importance : 1. Le papier.",
-      'Je répare tout. Ou la moitié. Ou je reste là. Je reste bien.',
+      'Je répare tout. Ou la moitié. Ou je reste là. Ça, je sais.',
       "L'agrafeuse aide aussi. Avec les dents. Moi, j'enlace.",
       'Conseil : deux chaussettes, un trombone, zéro dispute.',
       'Mon cousin est cintre. Pour les manteaux, je lui téléphone.',
@@ -230,7 +230,7 @@ export const LINES: Lines = {
       'Des mots croisés ! Je peux faire le U. Ou un autre U.',
     ],
     hungry: [
-      'Un sandwich ? Je veille à sa fermeture. /sidelings feed.',
+      'Des crêpes ! Je tiens la poêle. Mal. /sidelings feed.',
       "J'ai aidé la gomme. À disparaître. /sidelings feed.",
       "Un creux ? J'en ai deux, de naissance. /sidelings feed.",
       "Une raclette ! J'ai la garde du cornichon. /sidelings feed.",
@@ -246,12 +246,12 @@ export const LINES: Lines = {
     hello: [
       '舟づくりですね！言わなくて結構。帆は私が押さえます。',
       'お誕生日！違う？では、違う日のお祝いを手伝います。',
-      'お引っ越しですね。箱を持ちます。箱の、名札のほうを。',
+      '年賀状ですね！束ねます。輪ゴムさんには内緒で。',
     ],
     done: [
       '今のはアヒルの税金ですね。アヒル、押さえたかったです。',
       '今の音、火の用心ですか。拍子木の片方、持ちます。',
-      'もう終わり？お役に立とうと、今伸びたところでした。',
+      'お開きですか。では一本締めを。針金一本、ここに。',
     ],
     error: [
       '何か外れましたね！端を二つください。あとは私が。',
@@ -281,7 +281,7 @@ export const LINES: Lines = {
       'おにぎりの海苔は私が押さえます。/sidelings feed',
       '消しゴムを手伝いました。消えました。/sidelings feed',
       'お茶漬けですね。箸の一本を務めます。/sidelings feed',
-      '遠足！お弁当のふたの係をします。/sidelings feed',
+      '流しそうめん！最後の一本は私です。/sidelings feed',
       'その封筒、中から閉じておきます。/sidelings feed',
       '空腹でも手伝います。握力は半分で。/sidelings feed',
     ],
@@ -298,11 +298,11 @@ export const LINES: Lines = {
     ],
     done: [
       'Era o imposto dos patos, né? Eu teria segurado um pato.',
-      'Seja lá o que for, dá pra prender em alguma coisa.',
+      'Já fechou? Eu também fecho. Saco de pão, de preferência.',
       'Já? E eu aqui, me desdobrando pra ajudar.',
     ],
     error: [
-      'Alguma coisa soltou! Rápido, duas beiradas! O resto sou eu.',
+      'Soltou alguma coisa! Duas beiradas, já! O resto é comigo.',
       'Ajudo em tudo! Menos com ímã. É ímã? Ai, é ímã.',
       'Deu nó? Deixa comigo. Eu já fui um.',
     ],
@@ -313,7 +313,7 @@ export const LINES: Lines = {
     ],
     sleep: [
       'O elástico do lado arrebentou. Durmo perto, caso precise.',
-      'Boa noite. Se algum sonho voar, eu prendo pelo cantinho.',
+      'Boa noite. Durmo feito rede: preso nas duas pontas.',
     ],
     idle: [
       'No que eu ajudo, lista completa: 1. Papel.',
@@ -326,7 +326,7 @@ export const LINES: Lines = {
       'É forró, né? Então eu viro o triângulo. Ting. Ting.',
     ],
     hungry: [
-      'Um sanduíche? Eu cuido pra não abrir. /sidelings feed.',
+      'Canjica! Eu sou a colher. Meio furada. /sidelings feed.',
       'Ajudei a borracha. A sumir. /sidelings feed.',
       'Brigadeiro? Eu sei enrolar. Olha só. /sidelings feed.',
       'Churrasco! Viro espeto num instante. /sidelings feed.',

@@ -5,20 +5,20 @@ import type { Grid } from '../../model/creature'
 import type { Reactions } from '../../model/reactions'
 import type { Placed, SceneStep } from '../../model/scene'
 
-/** A binder on its shelf, with whom it holds on its label, and the ring to pull it out by. Nothing shows through it. */
+/** A binder on its shelf, with a clip on its back for whom it holds, and the ring to pull it out by. Nothing shows through it. */
 const BINDER: Grid = [
   'GGGGGGGGGGGGGGGG',
   'GGGGGGGGGGGGGGGG',
   'GG            GG',
   'GG            GG',
-  'GG  WWWWWWWW  GG',
-  'GG  W      W  GG',
-  'GG  W OOOO W  GG',
-  'GG  W O  O W  GG',
-  'GG  W OO O W  GG',
-  'GG  W OO O W  GG',
-  'GG  W  OOO W  GG',
-  'GG  WWWWWWWW  GG',
+  'GG   OOOOOO   GG',
+  'GG  O      O  GG',
+  'GG  O OOOO O  GG',
+  'GG  O O  O O  GG',
+  'GG  O O  O O  GG',
+  'GG  O O    O  GG',
+  'GG    O    O  GG',
+  'GG    OOOOO   GG',
   'GG            GG',
   'GG   OOOOOO   GG',
   'GG  OO    OO  GG',
@@ -75,7 +75,7 @@ export const REACTIONS: Reactions = {
     behind('peeps', 160, sunk(12)),
     behind('peepsOn', 120, sunk(12)),
     behind('ducks', 80, sunk(12)),
-    { lift: 4, over: [sunk(20), ['sheet', -2, 12], ['sheet', 16, 14, 'flip']], ms: 160 },
+    { lift: 4, over: [sunk(20), ['sheet', -2, 12], ['sheet', 18, 16, 'flip']], ms: 160 },
     behind('lands', 120, ['sheet', -2, 20], ['sheet', 18, 20, 'flip']),
     behind('leans', 120),
     { eyes: 'smiling', ms: 200 },

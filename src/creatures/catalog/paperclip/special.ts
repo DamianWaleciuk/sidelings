@@ -45,15 +45,11 @@ const SHAPES = {
   // Not how it goes.
   hook: { line: [[3, 14], [3, 6], [5, 4], [9, 4], [11, 6], [11, 22]] },
   zigzag: { line: [[18, 4], [11, 6], [11, 12], [4, 14], [4, 18], [16, 18], [16, 22], [8, 22]] },
-  knot: { line: [[8, 12], [12, 17], [17, 22], [20, 20], [20, 15], [17, 13], [11, 17], [5, 22], [2, 20], [2, 15], [5, 13], [10, 17], [14, 12]] },
+  knot: { line: [[0, 22], [8, 22], [15, 18], [16, 14], [13, 12], [9, 12], [6, 14], [7, 18], [14, 22], [22, 22]] },
   // What somebody might need.
   key: { line: [[18, 22], [12, 22], [12, 18], [16, 18], [12, 18], [12, 14], ...circle(11, 7, 8, 0.25, 6)], face: [12, 5] },
   duck: { line: [[0, 9], [4, 7], [4, 5], [7, 2], [11, 2], [14, 5], [14, 9], [13, 12], [19, 12], [22, 9], [22, 17], [21, 20], [18, 22], [7, 22], [4, 20], [3, 17], [5, 12], [0, 10]], face: [10, 5], apart: 4 },
-  bicycle: {
-    line: [[1, 6], [3, 3], [7, 3], [4.5, 14], ...circle(4.5, 18, 4, 0.75), [4.5, 14], [6, 7], [15, 7], [14, 3], [12, 3], [18, 3], [14, 3], [15, 7], [17.5, 14], ...circle(17.5, 18, 4, 0.75)],
-    face: [12, 17],
-    apart: 8,
-  },
+  umbrella: { line: [[6, 19], [6, 21], [7, 22], [10, 22], [11, 21], [11, 11], [14, 13], [17, 11], [20, 13], [22, 12], [21, 8], [18, 4], [14, 2], [8, 2], [4, 4], [1, 8], [0, 12], [2, 13], [5, 11], [8, 13], [11, 11]], face: [12, 6], apart: 4 },
 } satisfies Record<string, Shape>
 type ShapeName = keyof typeof SHAPES
 const shapeOf = (name: ShapeName): Required<Shape> => ({ face: [12, 8], apart: 6, ...SHAPES[name] })
@@ -222,21 +218,21 @@ export const SIGNATURE = once(() => [
   act({ shape: ['clip', 'straight', 0.2], mouth: 'flat' }, 'right', 100),
   act({ shape: ['clip', 'straight', 0.4], mouth: 'flat' }, 'closed', 120),
   act({ shape: ['clip', 'straight', 0.25], mouth: 'gasp' }, 'open', 100),
-  act({ shape: ['clip', 'straight', 0.6], mouth: 'flat' }, 'closed', 100),
+  act({ shape: ['clip', 'straight', 0.6], x: 4, mouth: 'flat' }, 'closed', 100),
   act({ shape: 'bowsLeft', mouth: 'none' }, 'open', 80),
   act({ shape: 'bowsRight', mouth: 'none' }, 'open', 80),
   act({ shape: 'straight', mouth: 'none' }, 'open', 360),
-  act({ shape: 'straight', mouth: 'none' }, 'left', 160),
+  act({ shape: ['straight', 'bowsLeft', 0.5], mouth: 'none' }, 'left', 160),
   act({ shape: ['straight', 'hook', 0.5], x: -4, mouth: 'none' }, 'left', 80),
   act({ shape: 'hook', mouth: 'none' }, 'left', 240),
   act({ shape: ['hook', 'zigzag', 0.5], mouth: 'none' }, 'closed', 80),
   act({ shape: 'zigzag', mouth: 'none' }, 'right', 240),
-  act({ shape: ['zigzag', 'knot', 0.4], mouth: 'none' }, 'closed', 80),
+  act({ shape: ['zigzag', 'knot', 0.5], mouth: 'none' }, 'closed', 80),
   act({ shape: 'knot', mouth: 'flat' }, 'open', 320),
   act({ shape: 'knot', high: 0.8, lean: -4, mouth: 'flat' }, 'closed', 80),
   act({ shape: 'knot', wide: 0.9, lean: 4, mouth: 'flat' }, 'closed', 80),
   act({ shape: 'knot', high: 0.8, lean: -6, mouth: 'flat' }, 'closed', 80),
-  act({ shape: ['knot', 'clip', 0.8], x: -2, mouth: 'gasp' }, 'open', 80),
+  act({ shape: ['knot', 'clip', 0.6], x: -2, mouth: 'gasp' }, 'open', 80),
   act({ shape: 'gapes', mouth: 'gasp' }, 'open', 80),
   act({ high: 0.9, wide: 1.1, mouth: 'grin' }, 'closed', 100),
   act({ lean: 2, mouth: 'grin' }, 'smiling', 120),
@@ -270,16 +266,16 @@ const SHOTS = once((): readonly Shot[] => [
   [80, { shape: 'duck', high: 0.85, eyes: 'startled' }],
   [200, { shape: 'duck', eyes: 'smiling' }],
   [100, { shape: 'duck', wide: 0.9, lean: -2, eyes: 'open', look: -1 }],
-  [160, { shape: 'duck', high: 0.75, eyes: 'pleading' }],
-  // A bicycle.
-  [80, { shape: ['duck', 'bicycle', 0.3], eyes: 'closed' }],
-  [80, { shape: ['duck', 'bicycle', 0.75], eyes: 'closed' }],
-  [180, { shape: 'bicycle', eyes: 'smiling' }],
-  [80, { shape: 'bicycle', x: -2, eyes: 'open', look: -1 }],
-  [80, { shape: 'bicycle', x: 2, lean: 2, eyes: 'open', look: 1 }],
-  [100, { shape: ['bicycle', 'droops', 0.15], eyes: 'startled' }],
-  [80, { shape: ['bicycle', 'droops', 0.6], eyes: 'closed' }],
-  [240, { shape: 'droops', high: 0.95, eyes: 'pleading', mouth: 'frown' }],
+  [160, { shape: 'duck', high: 0.8, eyes: 'pleading' }],
+  // An umbrella.
+  [80, { shape: ['duck', 'umbrella', 0.3], eyes: 'closed' }],
+  [80, { shape: ['duck', 'umbrella', 0.7], eyes: 'closed' }],
+  [80, { shape: 'umbrella', high: 0.85, eyes: 'startled' }],
+  [200, { shape: 'umbrella', eyes: 'smiling' }],
+  [100, { shape: 'umbrella', lean: 2, eyes: 'open', look: 1 }],
+  [160, { shape: 'umbrella', high: 0.85, eyes: 'pleading' }],
+  [80, { shape: ['umbrella', 'droops', 0.5], eyes: 'closed' }],
+  [200, { shape: 'droops', eyes: 'pleading', mouth: 'frown' }],
   // Then there is a wind.
   [100, { x: -2, lean: -2, eyes: 'open', look: 1, mouth: 'flat', things: [['wind', 18, 1]] }],
   [80, { x: -2, lean: -2, high: 0.9, eyes: 'startled', mouth: 'gasp', sheets: [{ x: 18, y: 1, wide: 14, high: 12, lean: 3 }], things: [['windOn', 20, 9]] }],
@@ -310,7 +306,7 @@ const SHOTS = once((): readonly Shot[] => [
   [80, held({ up: 0, eyes: 'closed' })],
 ])
 
-/** It would be anything for you: a key, a duck, a bicycle. What it is good at comes by on the wind. */
+/** It would be anything for you: a key, a duck, an umbrella. What it is good at comes by on the wind. */
 export const SPECIAL: Special = {
   palette: { W: '#f4f7ff', L: '#6fa8f0', V: '#7486a6', Y: '#ffe680' },
   props: () => propsOf(SHOTS()),
