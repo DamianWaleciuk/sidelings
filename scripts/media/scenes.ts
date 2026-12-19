@@ -14,7 +14,7 @@ import { createClicks } from '../../src/pet/clicks'
 import { starsOf } from '../../src/pet/nature'
 import { restingEggAt, sceneAt } from '../../src/ui/hatch/scene'
 import { drawPetBand } from '../../src/ui/panel/band'
-import { createStroll } from '../../src/ui/panel/stroll'
+import { REDRAW_MS, createStroll } from '../../src/ui/panel/stroll'
 import { drawCard, spacingIn } from '../../src/ui/panes/card'
 import { drawFeedPane } from '../../src/ui/panes/feed'
 import { PANE_ROWS } from '../../src/ui/styles/panes'
@@ -315,7 +315,9 @@ const panel = (): Scene => {
     draw(ms) {
       const { act, bubble, tokens, talk, since } = at(ms)
       stage.pictureMs = ms - since
-      const band = drawPetBand(elements, { pet, act, bubble, bowl: { tokens, days: {} }, words, columns: PANEL.columns, stroll, now: WALKED_MS + ms, actions })
+      const now = WALKED_MS + ms
+      const band = drawPetBand(elements, { pet, act, bubble, bowl: { tokens, days: {} }, words, columns: PANEL.columns, stroll, now, actions })
+      stage.strollMs = REDRAW_MS - (stroll.redrawIn(now) ?? REDRAW_MS)
       return `<div class="panel" style="height:${PANEL.height}px"><div class="tab">Claude Code</div><div class="talk">${talk.join('')}</div><div class="band">${stage.draw(band)}</div><div class="ask faint">Ask Claude…</div></div>`
     },
   }

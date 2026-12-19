@@ -101,6 +101,8 @@ export class Stage {
   private readonly instances = new Map<string, Instance>()
   /** How long the mood shown has been on, for pictures that play by themselves. */
   pictureMs = 0
+  /** How long the picture of a stroll has been on. */
+  strollMs = 0
 
   constructor(private readonly surface: 'terminal' | 'panel', /** Where floats that keep `above` the prompt count from, in rows. */ private readonly above = 0) {}
 
@@ -196,9 +198,9 @@ export class Stage {
     return isOverHead ? drawn.replace('class="box"', 'class="box over-head"') : drawn
   }
 
-  /** A picture stopped at its moment, in the colour of the editor's text. A stroll is drawn anew each time from where the pet is, so it is at its start; an act played once has a number and goes on. */
+  /** A picture stopped at its moment, in the colour of the editor's text. A stroll has a time of its own; an act played once has a number, which a stroll has not. */
   private picture({ source, width, height }: Props): string {
-    const ms = String(source).includes('forwards') && !String(source).includes('data-play') ? 0 : this.pictureMs
+    const ms = String(source).includes('forwards') && !String(source).includes('data-play') ? this.strollMs : this.pictureMs
     const still = `<style>svg{color:#ccc}g{animation-delay:-${ms}ms!important;animation-play-state:paused!important}</style></svg>`
     const data = Buffer.from(String(source).replace(/<\/svg>$/, still)).toString('base64')
     const size = width === undefined ? 'width:100%' : `width:${Number(width)}px;height:${Number(height)}px`

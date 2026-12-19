@@ -17,7 +17,7 @@ import { drawClickArea } from './click-area'
 import { label } from './label'
 import type { Stroll } from './stroll'
 import { playing, toSvg } from './svg'
-import { createWalk } from './walk'
+import { walkOf } from './walk'
 
 export type BandActions = Record<'feed' | 'stats' | 'pets' | 'profile' | 'pet' | 'sleep' | 'wake' | 'settings' | 'hush', () => Promise<unknown>>
 export type BandProps = {
@@ -80,7 +80,7 @@ export function drawPetBand(elements: Elements['vscode'], band: BandProps): Rend
   const { pet, act: { mood, id, hasBurst = false }, bubble, bowl, words, columns, stroll, now, actions } = band
   const track = trackOf(pet, columns)
   const trackWidth = track * BAND.dot
-  const walk = createWalk(pet, track)
+  const walk = walkOf(pet, track)
 
   const isStrolling = bubble === null && (mood === 'idle' || mood === 'work')
   const x = isStrolling ? 0 : stroll.stop(walk, now)

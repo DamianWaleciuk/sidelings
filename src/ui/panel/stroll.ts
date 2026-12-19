@@ -1,17 +1,21 @@
 import { stepAtTime } from '../../creatures/model/animation'
 import type { Animation, Step } from '../../creatures/model/creature'
 
-/** How often a strolling pet is to be drawn again, see `createStroll`. */
-export const REDRAW_MS = 3_000
+/**
+ * How often a strolling pet is to be drawn again, see `createStroll`. Not more often: each time the editor
+ * asks anew for all it shows of the conversation, and a long one stutters.
+ */
+export const REDRAW_MS = 9_000
 /** How much of the walk one picture holds: more than is needed, for a redraw that comes late. */
-const AHEAD_MS = 10_000
+const AHEAD_MS = 15_000
 
 export type Stroll = {
-  /** Lets the pet walk, and answers the piece of the walk that comes next. */
+  /** Lets the pet walk, and answers the piece of the walk that comes next: the same one until it is time for another. */
   go: (walk: Animation, now: number) => Animation
   /** Stops the pet where it is, and answers that place in dots. */
   stop: (walk: Animation, now: number) => number
-  isGoing: () => boolean
+  /** In how many ms the next piece is due, where the pet walks. */
+  redrawIn: (now: number) => number | undefined
 }
 
 const lengthOf = (walk: Animation) => walk.reduce((sum, { ms }) => sum + ms, 0)
@@ -56,10 +60,12 @@ function placeOn(walk: Animation, fromHome: number, share: number): number {
  * sight, or the size or the theme changed, and tells nobody. So each picture
  * starts where the pet is now and is soon replaced by the next: whatever the
  * editor did, the pet is seen at most that little from where it is thought to be.
+ * What else has the band drawn again meanwhile gets the same picture, as a new one
+ * would begin anew in the middle of a step.
  */
 export function createStroll(): Stroll {
   let walked = 0
-  let on: { walk: Animation; since: number } | undefined
+  let on: { walk: Animation; since: number; piece: Animation } | undefined
   let last: Animation | undefined
 
   const halt = (now: number) => {
@@ -77,16 +83,17 @@ export function createStroll(): Stroll {
 
   return {
     go(walk, now) {
+      if (on?.walk === walk && now - on.since < REDRAW_MS) return on.piece
       halt(now)
       moveTo(walk)
-      on = { walk, since: now }
-      return pieceAt(walk, walked)
+      on = { walk, since: now, piece: pieceAt(walk, walked) }
+      return on.piece
     },
     stop(walk, now) {
       halt(now)
       moveTo(walk)
       return stepAtTime(walk, walked).x ?? 0
     },
-    isGoing: () => on !== undefined,
+    redrawIn: now => (on ? Math.max(0, on.since + REDRAW_MS - now) : undefined),
   }
 }

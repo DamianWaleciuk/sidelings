@@ -11,7 +11,6 @@ import { noteSurvey } from '../pet/place'
 import { currentBubble, hush, notePerson } from '../pet/speech'
 import { loadSettings, loadWords } from '../settings'
 import { drawEmptyBand, drawPetBand } from '../ui/panel/band'
-import { REDRAW_MS } from '../ui/panel/stroll'
 import type { Stroll } from '../ui/panel/stroll'
 
 /** What a button does, as something the person has done. */
@@ -35,6 +34,7 @@ export async function renderBand($: EngineInterface, e: RenderInput<'AbovePrompt
   const act = await currentAct($)
   const bubble = await currentBubble($)
   await followBeat($)
+  const now = await $.clock.now()
   const band = drawPetBand($.ui.resolve(e), {
     pet: await currentPet($),
     act: { ...act, mood: moodToShow(act.mood, e.props.isWorking) },
@@ -43,7 +43,7 @@ export async function renderBand($: EngineInterface, e: RenderInput<'AbovePrompt
     words: await loadWords($),
     columns: e.props.bodyColumns,
     stroll,
-    now: await $.clock.now(),
+    now,
     actions: {
       ...pages,
       feed: byPerson(() => openMenu($)),
@@ -54,6 +54,6 @@ export async function renderBand($: EngineInterface, e: RenderInput<'AbovePrompt
       hush: byPerson(() => hush($, bubble?.id)),
     },
   })
-  beatIn($, stroll.isGoing() ? REDRAW_MS : undefined)
+  beatIn($, stroll.redrawIn(now))
   return band
 }

@@ -9,6 +9,7 @@ import { BURST_STILL_MS } from '../src/creatures/model/burst-scene'
 import { CELL_HEIGHT, CELL_WIDTH, paint } from '../src/creatures/model/paint'
 import type { Animation, Grid, Palette } from '../src/creatures/model/creature'
 import { LAMPS, LAMP_PALETTE } from '../src/pet/lamp'
+import { REDRAW_MS } from '../src/ui/panel/stroll'
 import { toSvg } from '../src/ui/panel/svg'
 import type { Mood } from '../types'
 import { brailleOf } from './boxes'
@@ -337,7 +338,7 @@ test('in VS Code each same click gives other pictures, and nothing else does', a
   const { clock, run } = setUp($, on)
   const ui = await $.ui.mount(BAND)
   // Just before the strolling pet is to be drawn again.
-  await clock.advance(2_900)
+  await clock.advance(REDRAW_MS - 100)
   for (const mood of ['petted', 'hurt', 'petted'] as const) {
     await run(mood)
     const first = await pictures(ui)

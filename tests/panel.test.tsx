@@ -32,13 +32,24 @@ const standing = (mood: Mood, x: number) => {
 test('a stroll is stopped where it got to, and goes on from there', () => {
   const stroll = createStroll()
   expect(stroll.go(walk, 1_000)).toEqual(pieceAt(walk, 0))
-  expect(stroll.go(walk, 9_000)).toEqual(pieceAt(walk, 8_000))
+  expect(stroll.go(walk, 1_000 + REDRAW_MS)).toEqual(pieceAt(walk, REDRAW_MS))
   const place = stroll.stop(walk, 11_000)
   expect(place).toBe(stepAtTime(walk, 10_000).x)
   expect(place).toBeLessThan(HOME)
   // Time spent standing does not count.
   expect(stroll.stop(walk, 60_000)).toBe(place)
   expect(stroll.go(walk, 90_000)).toEqual(pieceAt(walk, 10_000))
+})
+
+test('a stroll drawn again too early keeps its picture, which would begin anew, and the time of the next', () => {
+  const stroll = createStroll()
+  const piece = stroll.go(walk, 0)
+  expect(stroll.go(walk, REDRAW_MS - 1)).toBe(piece)
+  expect(stroll.redrawIn(REDRAW_MS - 1)).toBe(1)
+  expect(stroll.go(walk, REDRAW_MS)).toEqual(pieceAt(walk, REDRAW_MS))
+  expect(stroll.redrawIn(REDRAW_MS)).toBe(REDRAW_MS)
+  stroll.stop(walk, REDRAW_MS)
+  expect(stroll.redrawIn(REDRAW_MS)).toBeUndefined()
 })
 
 test('a piece of a walk shows what the whole would, over its end too', () => {
@@ -163,8 +174,13 @@ test('in VS Code the pet strolls above the prompt, with buttons beside it', asyn
   await ui.press({ key: 'profile' })
   expect(opened).toEqual(['feed', 'settings', 'profile'])
 
+  // Something else has the band drawn again: the picture goes on, and the next one comes when it would have.
+  await clock.advance(1_000)
+  await ui.redraw()
+  expect(await source()).toBe(strolling())
+
   // Drawn again and again from where it is, as the editor may have played the picture from its start.
-  await clock.advance(REDRAW_MS)
+  await clock.advance(REDRAW_MS - 1_000)
   expect(await source()).toBe(strolling(REDRAW_MS))
 
   // Hungry as it is, it tells how to feed it, and stands where it got to until the bubble is gone.

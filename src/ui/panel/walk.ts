@@ -23,6 +23,17 @@ function glided(steps: readonly Step[]): Step[] {
   })
 }
 
+const walks = new WeakMap<Creature, { track: number; walk: Animation }>()
+
+/** The walk of `createWalk`, made once for as long as the track is as wide: so it is also told by itself whether it is still the same. */
+export function walkOf(creature: Creature, track: number): Animation {
+  const last = walks.get(creature)
+  if (last?.track === track) return last.walk
+  const walk = createWalk(creature, track)
+  walks.set(creature, { track, walk })
+  return walk
+}
+
 /**
  * A stroll over a track `track` dots wide: from its right end to the left and
  * back, in strides of the creature's own, with a rest at both ends and now and
