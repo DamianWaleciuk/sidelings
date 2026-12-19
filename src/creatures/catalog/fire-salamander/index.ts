@@ -1,25 +1,13 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
 import { ABOUT } from './about'
+import { ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
+import { TAIL_UP } from './poses'
 import { REACTIONS } from './reactions'
 import { SPECIAL } from './special'
-
-/** The end of its tail swings out from under it and up. */
-const TAIL_UP: HalfRows = {
-  10: 'OO..O.......',
-  11: 'OO.O........',
-  12: 'PP.O....PP..',
-  13: 'PP.O...PPPP.',
-  14: 'PP.O....PP..',
-  15: 'PP.O........',
-  16: 'OOOO..OOOOPP',
-  17: 'OOOOOOOOOOPP',
-  18: '.OOOOOOOOOPP',
-  19: '..OOOOOOOOPP',
-}
 
 /** So far only the carpet has caught. A mug steams at its chest; the handle is on one side only, which has rows of its own. */
 const SMOULDER: HalfRows = {
@@ -170,6 +158,7 @@ export default createCreature({
     { left: BLAZE, right: BLAZE_RIGHT, eyes: 'smiling', ms: 900 },
   ],
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 10,
   twitch: TAIL_UP,

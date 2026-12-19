@@ -45,6 +45,14 @@ export const LINES: Lines = {
       'I was ashes for a while. So light! Better than a spa.',
       'Somebody put me out. No harm done, there was a spark left.',
     ],
+    special: [
+      'I was the fire for a while. The house was never so snug.',
+      'I was all flame, to the tips. It does wonders for the skin.',
+    ],
+    encore: [
+      'The flame was lovely. The squidgy bit is only wrapping.',
+      'One hiccup, and pudding is lit again. Such a handy house.',
+    ],
   },
   pl: {
     hello: [
@@ -89,6 +97,14 @@ export const LINES: Lines = {
     risen: [
       'Byłam przez chwilę popiołem. Tak lekko mi dawno nie było.',
       'Ktoś mnie zgasił. Nic nie szkodzi, jedna iskra została.',
+    ],
+    special: [
+      'Przez chwilę to ja byłam ogniem. Ale się domek rozgrzał!',
+      'Spłonęłam cała, po czubek ogona. Cera od razu jak nowa.',
+    ],
+    encore: [
+      'Płomyk pyszny, chrupiący. Pianka? A, to opakowanie.',
+      'Czknęło mi się i deser znowu gotowy. Praktyczny ten dom.',
     ],
   },
   de: {
@@ -135,6 +151,14 @@ export const LINES: Lines = {
       'Ich war kurz Asche. Herrlich, so leicht war mir noch nie.',
       'Jemand hat mich gelöscht. Nicht schlimm, ein Funke blieb.',
     ],
+    special: [
+      'Eine Weile war ich selbst das Feuer. Das spart den Ofen.',
+      'Ich stand ganz in Flammen. Die Haut ist danach wie neu.',
+    ],
+    encore: [
+      'Die Flamme war köstlich. Das Klebrige ist nur Verpackung.',
+      'Kurz aufgestoßen, und der Nachtisch brennt. Wie praktisch!',
+    ],
   },
   es: {
     hello: [
@@ -179,6 +203,14 @@ export const LINES: Lines = {
     risen: [
       'Fui ceniza un ratito. Nunca me había sentido tan ligera.',
       'Alguien me apagó. No pasa nada, quedaba una chispa.',
+    ],
+    special: [
+      'Un ratito fui yo la hoguera. Así no hay que salir por leña.',
+      'Ardí enterita, hasta la cola. Deja un cutis estupendo.',
+    ],
+    encore: [
+      'La llama, deliciosa. Lo blandito lo dejo, es el envoltorio.',
+      'Un hipo y ya hay postre otra vez. Qué casa tan práctica.',
     ],
   },
   fr: {
@@ -225,6 +257,14 @@ export const LINES: Lines = {
       "J'ai été un petit tas de cendres. On se sent si léger !",
       "On m'a soufflée comme une bougie. Il restait une braise.",
     ],
+    special: [
+      "J'ai été le feu, un petit moment. La maison a adoré.",
+      "J'ai flambé tout entière. Rien de tel pour le teint.",
+    ],
+    encore: [
+      "La flamme, un délice. Le reste colle, c'est l'emballage.",
+      'Un petit hoquet et le dessert repart. Maison bien équipée !',
+    ],
   },
   ja: {
     hello: ['サーバーのそばはぽかぽかです。カーテンは新品。でした。', 'どうぞ。ドアノブが光るので、夜でもすぐ分かります。', 'ソファへどうぞ。左側はまだソファです。'],
@@ -253,6 +293,14 @@ export const LINES: Lines = {
     risen: [
       'しばらく灰でした。あんなに身軽だったのは初めてです。',
       'どなたかに消されました。大丈夫、火種が残ってましたから。',
+    ],
+    special: [
+      'しばらく私が火でした。薪を取りに行かずに済みました。',
+      'しっぽの先まで燃えました。お肌にいいんですよ、これ。',
+    ],
+    encore: [
+      '炎はおいしくいただきました。白いのは包み紙ですよね。',
+      'しゃっくり一つで、デザートに火が。便利な家ですね。',
     ],
   },
   pt: {
@@ -298,6 +346,14 @@ export const LINES: Lines = {
     risen: [
       'Virei cinza por um tempinho. Nunca me senti tão leve.',
       'Alguém me apagou. Não faz mal, sobrou uma faísca.',
+    ],
+    special: [
+      'Por um tempinho o fogo fui eu. Nem precisou de lenha.',
+      'Peguei fogo inteirinha. Faz um bem danado pra pele.',
+    ],
+    encore: [
+      'A chama estava uma delícia. O molinho é só a embalagem.',
+      'Um soluço e a sobremesa acendeu de novo. Que casa prática!',
     ],
   },
 }
