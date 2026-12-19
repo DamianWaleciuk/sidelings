@@ -3,13 +3,14 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { DISH_SIZE, EMPTY } from '../src/creatures/model/creature'
-import { OWN_LINES } from '../src/creatures/model/lines'
+import { OWN_LINES, SCENE_LINES } from '../src/creatures/model/lines'
 import { OCCASIONS } from '../src/creatures/model/personality'
 import { LANGUAGE_CODES } from '../src/language'
 import { CREATURES_DIR, writeRegistry } from './registry'
 
 const starter = (id: string) => `import { createCreature } from '../../model/recipe'
 import { ABOUT } from './about'
+import { ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -66,6 +67,7 @@ export default createCreature({
     { eyes: 'closed', left: { 8: '..O.PP.P.N' }, ms: 600 },
   ],
   special: SPECIAL,
+  encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 12,
 })
@@ -113,6 +115,25 @@ export const SPECIAL: Special = {
 }
 `
 
+const starterEncore = () => `import type { Special } from '../../model/scene'
+
+const props = {
+  heart: ['.H.H.', 'HHHHH', 'HHHHH', '.HHH.', '..H..'],
+} satisfies Special['props']
+
+/** TODO: its second big scene, a gag of its own that is not in its special, signature or risen. 28 to 45 steps of 80 to 400 ms (only the last may be longer), 22 or more different frames, 4.4 to 5 seconds in all. It winds up, gets worse, has its twist, a small gag after it seems over, and it sits as ever. */
+export const ENCORE: Special = {
+  palette: { H: '#ff6b7e' },
+  props,
+  steps: () => [
+    { eyes: 'left', ms: 500 },
+    { eyes: 'closed', lift: -4, ms: 300 },
+    { eyes: 'smiling', lift: 4, over: [['heart', 0, 0], ['heart', 15, 0]], ms: 900 },
+    { eyes: 'smiling', mouth: 'open', ms: 1300 },
+  ],
+}
+`
+
 const starterReactions = () => `import type { Reactions } from '../../model/reactions'
 
 /** What it does when clicked. TODO: particles, a beaten pose and a grave that only this creature could have, and how it comes back. */
@@ -153,9 +174,9 @@ const todo = (occasion: string, count: number) =>
 
 const starterLines = () => `import type { Lines } from '../../model/lines'
 
-/** What only this creature would say. The check refuses every TODO. */
+/** What only this creature would say. "special" and "encore" are about its two big scenes, each said right after it. The check refuses every TODO. */
 export const LINES: Lines = {
-${LANGUAGE_CODES.map(code => `  ${code}: {\n${Object.entries(OWN_LINES).map(([occasion, count]) => todo(occasion, count)).join('\n')}\n  },`).join('\n')}
+${LANGUAGE_CODES.map(code => `  ${code}: {\n${Object.entries({ ...OWN_LINES, ...SCENE_LINES }).map(([occasion, count]) => todo(occasion, count)).join('\n')}\n  },`).join('\n')}
 }
 `
 
@@ -184,6 +205,7 @@ if (id !== undefined) {
   mkdirSync(folder)
   writeFileSync(join(folder, 'index.ts'), starter(id))
   writeFileSync(join(folder, 'special.ts'), starterSpecial())
+  writeFileSync(join(folder, 'encore.ts'), starterEncore())
   writeFileSync(join(folder, 'reactions.ts'), starterReactions())
   writeFileSync(join(folder, 'menu.ts'), starterMenu())
   writeFileSync(join(folder, 'lines.ts'), starterLines())
@@ -191,4 +213,4 @@ if (id !== undefined) {
   writeFileSync(join(folder, 'personality.ts'), starterPersonality())
 }
 writeRegistry()
-console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts, its special scene in special.ts, what it does when clicked in reactions.ts, its food in menu.ts and its words in about.ts, lines.ts and personality.ts, then: npm run preview -- ${id}\nIts reactions go into OWN in tests/reactions.test.ts too, as a test cannot find them by itself.`)
+console.log(id === undefined ? 'Registry rebuilt.' : `Draw it in src/creatures/catalog/${id}/index.ts, its two big scenes in special.ts and encore.ts, what it does when clicked in reactions.ts, its food in menu.ts and its words in about.ts, lines.ts and personality.ts, then: npm run preview -- ${id}\nIts reactions go into OWN in tests/reactions.test.ts too, as a test cannot find them by itself.`)

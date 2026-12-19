@@ -3,6 +3,7 @@ import { expect, mock } from 'claude-code/testing'
 import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
 import wolfit from '../src/creatures/catalog/wolfit'
+import { LANGUAGE_CODES } from '../src/language'
 import { paint } from '../src/creatures/model/paint'
 import { SCENES, lay, layProps, light, mirrored } from '../src/creatures/model/scene'
 import { IDLE_SCENE_MS } from '../src/pet/mood'
@@ -59,6 +60,25 @@ for (const [id, { animations, idles, acts }] of Object.entries(CREATURES)) {
     expect(Math.max(...changed)).toBeGreaterThan(0.25)
     // A scene is played by the clock and is in no loop.
     for (const round of [...idles, work]) expect(same(round, special[0].grid)).toBe(false)
+  })
+}
+
+// Recipes are not readable from a creature: one has a second scene where it is not the very same object as its special.
+for (const [id, { animations, lines, acts, idles }] of Object.entries(CREATURES)) {
+  const { encore, special, work } = animations
+  if (encore === special) continue
+  test(`${id} has a second scene that is an event of its own`, () => {
+    expect([encore.length >= 28, encore.length <= 45]).toEqual([true, true])
+    expect([lengthOf(encore) >= 4_400, lengthOf(encore) <= 5_000]).toEqual([true, true])
+    expect(new Set(encore.map(({ grid }) => grid.join('\n'))).size).toBeGreaterThanOrEqual(22)
+    expect(encore.slice(0, -1).filter(({ ms }) => ms < 80 || ms > 400)).toEqual([])
+    // At its height over a quarter of the frame is another than when it just sits.
+    const sitting = acts.breathe[0].grid.join('')
+    const changed = encore.map(({ grid }) => [...grid.join('')].filter((key, at) => key !== sitting[at]).length / sitting.length)
+    expect(Math.max(...changed)).toBeGreaterThan(0.25)
+    // It is an event: in no loop.
+    for (const round of [...idles, work]) expect(same(round, encore[0].grid)).toBe(false)
+    for (const code of LANGUAGE_CODES) expect([code, lines[code].special?.length, lines[code].encore?.length]).toEqual([code, 2, 2])
   })
 }
 
