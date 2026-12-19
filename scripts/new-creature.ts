@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { DISH_SIZE, EMPTY } from '../src/creatures/model/creature'
-import { OWN_LINES, SCENE_LINES } from '../src/creatures/model/lines'
+import { OWN_LINES } from '../src/creatures/model/lines'
 import { OCCASIONS } from '../src/creatures/model/personality'
 import { LANGUAGE_CODES } from '../src/language'
 import { CREATURES_DIR, writeRegistry } from './registry'
@@ -102,7 +102,7 @@ const props = {
   star: ['..S..', '.SSS.', 'SSSSS', '.SSS.', '..S..'],
 } satisfies Special['props']
 
-/** TODO: the one big thing only this creature does. It winds up, does it and settles, in 3 to 5 seconds. Poses that functions make wait in a function too: see "Computed drawings" in src/creatures/CLAUDE.md. */
+/** TODO: the first big thing only this creature does. It winds up, does it and settles, in 3 to 5 seconds. Poses that functions make wait in a function too: see "Computed drawings" in src/creatures/CLAUDE.md. */
 export const SPECIAL: Special = {
   palette: { S: '#ffd24a' },
   props,
@@ -176,7 +176,7 @@ const starterLines = () => `import type { Lines } from '../../model/lines'
 
 /** What only this creature would say. "special" and "encore" are about its two big scenes, each said right after it. The check refuses every TODO. */
 export const LINES: Lines = {
-${LANGUAGE_CODES.map(code => `  ${code}: {\n${Object.entries({ ...OWN_LINES, ...SCENE_LINES }).map(([occasion, count]) => todo(occasion, count)).join('\n')}\n  },`).join('\n')}
+${LANGUAGE_CODES.map(code => `  ${code}: {\n${Object.entries(OWN_LINES).map(([occasion, count]) => todo(occasion, count)).join('\n')}\n  },`).join('\n')}
 }
 `
 

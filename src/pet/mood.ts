@@ -174,8 +174,8 @@ export async function playScene($: EngineInterface, during?: { mine: Playing; si
 /** A scene has been played to its end by the creature `by`. What cuts one short begins something else, so this never comes. */
 async function endScene($: EngineInterface, scene: Scene, by: string, since?: number): Promise<void> {
   await rest($, since)
-  // It may have been clicked by now. A turn that has begun is no matter.
-  if (playing.kind === 'rest') await say($, scene, { isAsked: true, by })
+  // It may be clicked until the line opens. A turn that has begun is no matter.
+  await say($, scene, { isAsked: true, by, isWanted: () => playing.kind === 'rest' })
 }
 
 /** Ends the grave, or the way out of it, at once. */
@@ -195,8 +195,8 @@ export async function noteTurn($: EngineInterface, isOn: boolean): Promise<void>
   await stir($)
 }
 
-/** Moods that are shown once, to their end. */
-const WHOLE: readonly Mood[] = [...SCENES, 'petted', 'hurt', 'risen']
+/** Moods that are shown once, to their end; the scenes are too, see `playScene`. */
+const WHOLE: readonly Mood[] = ['petted', 'hurt', 'risen']
 
 const msOf = (animation: Animation): number => animation.reduce((sum, { ms }) => sum + ms, 0)
 

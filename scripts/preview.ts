@@ -136,10 +136,8 @@ const PREVIEW_DIR = join(import.meta.dirname, '..', '.preview')
 /** Writes the pictures of a creature and answers what its GIF shows, in order. */
 function preview(id: string, creature: Creature): string[] {
   // The acts of idling are shown one by one, not in the order they happen to come; the pet is in bed the same with the lamp just out.
-  const { idle: _, lightsOut: __, encore, ...moods } = creature.animations
-  // A creature with no second scene plays its first in its place: it is shown once.
-  const second: Record<string, Animation> = encore === creature.animations.special ? {} : { encore }
-  const shown: Record<string, Animation> = { ...creature.acts, ...moods, ...second, strideLeft: creature.stride.left, strideRight: creature.stride.right }
+  const { idle: _, lightsOut: __, ...moods } = creature.animations
+  const shown: Record<string, Animation> = { ...creature.acts, ...moods, strideLeft: creature.stride.left, strideRight: creature.stride.right }
   const animations = Object.values(shown)
   const poses = [...new Map(animations.flat().map(({ grid }) => [grid.join(), grid])).values()]
 

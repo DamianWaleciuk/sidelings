@@ -31,7 +31,7 @@ export const MAX_BIT = 6
 
 /** What an artist draws for clicks; the motion is made here, in `burst.ts` and in `burst-scene.ts`. A part that takes work to make is given as a function, see `Late`. */
 export type Reactions = {
-  /** Colours for the grave and the rising that are not there yet: those of the creature and of its special scene are. */
+  /** Colours for the grave and the rising that are not there yet: those of the creature and of its two scenes are. */
   palette?: Palette
   burst: Burst
   /** The beaten pose, as left halves like `signature`; from the side, `left` holds it all. The crossed eyes are added, and the mouth: `open` is a ring under the nose. Leave it out where the rows or the sitting pose draw the right one. */

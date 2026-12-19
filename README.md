@@ -90,7 +90,7 @@ Three things to try next:
 
 1. **Work as always.** Ask Claude to fix a failing test, and watch what your pet makes of it.
 2. **Let it speak for itself.** `/sidelings feed 50k` fills the bowl, and from then on it comments on your work in its own words.
-3. **Get to know it.** `/sidelings stats` shows its character, `/sidelings special` its big scene.
+3. **Get to know it.** `/sidelings stats` shows its character, `/sidelings special` its two big scenes, one at a time.
 
 ## ✨ Features
 
@@ -98,7 +98,7 @@ Three things to try next:
 | --- | --- |
 | **Reacts to your work** | It works while Claude works, takes errors to heart, gets bored when nothing happens and naps after a while. |
 | **Notices what happens** | Prompts, failing tests, commits, late nights, and the file you have edited for the fifth time. |
-| **Has a character** | Every creature has its own stats, tastes, hobby, food, way of speaking and one big scene. Some adore you, some roast you. |
+| **Has a character** | Every creature has its own stats, tastes, hobby, food, way of speaking and two big scenes. Some adore you, some roast you. |
 | **Hatches from eggs** | 41 creatures, one to an egg. You begin with two eggs, and every level brings another. Who is in it is a surprise, from one star to five. |
 | **Runs where you do** | Beside the prompt in the terminal and the desktop app, strolling above it in VS Code. |
 | **Speaks seven languages** | English, Polish, German, Spanish, French, Japanese and Brazilian Portuguese. |
@@ -113,7 +113,7 @@ There is nothing to set up and nothing to look after. You work as always, and th
 | 💬 **You send a prompt** | The pet may comment on what you are up to. |
 | 🔨 **Claude works** | The pet works too. |
 | 💥 **A command fails** | The pet is sad, panics or enjoys it, depending on who it is. |
-| 🎉 **A turn ends** | The pet is glad, and after a minute or more of work plays its big scene. |
+| 🎉 **A turn ends** | The pet is glad, and after a minute or more of work plays one of its big scenes. |
 | 💤 **Nothing happens** | The pet idles, is bored after a minute and naps two minutes later. |
 | 💛 **You click it** | The pet is glad, in a burst of confetti, and now and then says something. |
 | 🪦 **You click it far too fast** | The pet gets hurt, then lies in a grave of its own, from which it rises by itself. |
@@ -219,7 +219,7 @@ Each one has a character card, with what it likes, what it cannot stand and how 
 | `/sidelings punish [amount]` | Takes tokens back, all of them without an amount. |
 | `/sidelings pet` | Pets it; a click does the same. |
 | `/sidelings sleep`, `wake` | No remarks and no tokens used until you wake it. |
-| `/sidelings special` | Plays its big scene. |
+| `/sidelings special` | Plays its two big scenes in turn. |
 | `/sidelings settings` | The language, how it speaks to you, clearing your profile, and starting over with new eggs. |
 
 <details>
@@ -276,7 +276,7 @@ The layout of the code and its rules are in [CLAUDE.md](CLAUDE.md), the decision
 <summary>Add a creature</summary>
 
 1. `npm run new -- red-panda` makes `src/creatures/catalog/red-panda/` from a starter drawing.
-2. Draw its left half in `index.ts`, from which all frames are built, and say in `manner` how it speaks. Its four foods go in `menu.ts`, its big scene in `special.ts`, what it does when clicked in `reactions.ts` and its words in `about.ts`, `lines.ts` and `personality.ts`. What every creature must have is in [src/creatures/CLAUDE.md](src/creatures/CLAUDE.md).
+2. Draw its left half in `index.ts`, from which all frames are built, and say in `manner` how it speaks. Its four foods go in `menu.ts`, its two big scenes in `special.ts` and `encore.ts`, what it does when clicked in `reactions.ts` and its words in `about.ts`, `lines.ts` and `personality.ts`. What every creature must have is in [src/creatures/CLAUDE.md](src/creatures/CLAUDE.md).
 3. `npm run preview -- red-panda` draws only this one: every pose, every animation and its food, in `.preview/`.
 4. `npm run check` tells whether it keeps the rules.
 

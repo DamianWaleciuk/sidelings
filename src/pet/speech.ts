@@ -192,6 +192,8 @@ type Speech = {
   isAsked?: boolean
   /** The id of the creature it is for: another one that is out by now does not say it. */
   by?: string
+  /** Whether a written line is still to be said, as it is about to open: what it is about may be over by then. */
+  isWanted?: () => boolean
   /** What stands out in the work; a joke about it goes before the occasion's own lines. */
   about?: Noticed
   /** What the pet may comment on in its own words; a written line is said where it finds none. */
@@ -268,10 +270,10 @@ async function sayWaiting($: EngineInterface): Promise<void> {
   musing = undefined
 }
 
-type Writing = { pet: Creature; occasion: Spoken | undefined; about?: Noticed; now: number; since: number; isAsked: boolean }
+type Writing = { pet: Creature; occasion: Spoken | undefined; about?: Noticed; now: number; since: number; isAsked: boolean; isWanted?: () => boolean }
 
 /** Says a line written for the topic, if not joked about lately, or else for the occasion. Answers whether it did: only then it counts as said. */
-async function sayWritten($: EngineInterface, { pet, occasion, about, now, since, isAsked }: Writing): Promise<boolean> {
+async function sayWritten($: EngineInterface, { pet, occasion, about, now, since, isAsked, isWanted }: Writing): Promise<boolean> {
   const { language, gender } = await loadSettings($)
   const isFresh = about !== undefined && now - (jokedAt.get(about.topic) ?? -Infinity) >= STALE_MS
   const jokes = isFresh ? jokesAbout(pet, language, about.topic) : []
@@ -281,7 +283,7 @@ async function sayWritten($: EngineInterface, { pet, occasion, about, now, since
   if (pack === undefined) return false
   const line = await drawLine($, pack, Math.random())
   if (line === undefined) return false
-  if (!(await open($, { pet, text: fillLine(speakTo(gender, line), about?.details), isIdle: isIdling(occasion), since, isAsked, isRemembered: !isScene(occasion) }))) return false
+  if (!(await open($, { pet, text: fillLine(speakTo(gender, line), about?.details), isIdle: isIdling(occasion), since, isAsked, isWanted, isRemembered: !isScene(occasion) }))) return false
   if (topic !== undefined) jokedAt.set(topic, now)
   if (!isScene(occasion)) spokeAt = now
   await putAside($, pack, line)
@@ -297,7 +299,7 @@ async function sayWritten($: EngineInterface, { pet, occasion, about, now, since
  * have the focus, and says a written line otherwise. In its grave it says nothing at all, and back from there only that.
  * That, and a line about a scene, it says however hungry.
  */
-export async function say($: EngineInterface, occasion: Spoken | undefined, { isAsked = false, by, about, seen, paid }: Speech = {}): Promise<boolean> {
+export async function say($: EngineInterface, occasion: Spoken | undefined, { isAsked = false, by, isWanted, about, seen, paid }: Speech = {}): Promise<boolean> {
   if (isSilent && occasion !== 'risen') return false
   const since = silences
   const before = deeds
@@ -321,7 +323,7 @@ export async function say($: EngineInterface, occasion: Spoken | undefined, { is
   const lastAt = Math.max(thoughtAt ?? -Infinity, isThinking ? -Infinity : (spokeAt ?? -Infinity))
   if (!isAsked && (now - lastAt < pace || (seenAt !== undefined && now - seenAt < REST_MS * quietOf(pet.nature)))) return false
 
-  const writing: Writing = { pet, occasion, about, now, since, isAsked }
+  const writing: Writing = { pet, occasion, about, now, since, isAsked, isWanted }
   if (!isEvent(occasion) && isHungry(bowl)) {
     if (hasBegged && (await sayWritten($, writing))) {
       hasBegged = false

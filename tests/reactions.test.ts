@@ -466,6 +466,7 @@ const PLAIN = {
   reactions: PLAIN_REACTIONS,
   signature: [{ ms: 100 }, { ms: 100 }],
   special: { palette: { S: '#444444' }, props: {}, steps: [{ ms: 100 }] },
+  encore: { palette: { H: '#555555' }, props: {}, steps: [{ ms: 100 }] },
 } as const
 
 test('a grave stands at the foot in the middle, and rising finds it at 0, 0', () => {
@@ -495,9 +496,9 @@ test('hurt it makes the face its artist chose, or the one its rows have', () => 
   expect(mouthOf().high).toEqual([])
 })
 
-test('colours of the grave may not be taken by the creature, its face or its special scene', () => {
+test('colours of the grave may not be taken by the creature, its face or its scenes', () => {
   const withKey = (key: string) => () => createCreature({ ...PLAIN, reactions: { ...PLAIN_REACTIONS, palette: { ...PLAIN_REACTIONS.palette, [key]: '#333333' } } }).animations
-  for (const key of ['O', 'E', PAIN, 'S']) expect(withKey(key)).toThrow()
+  for (const key of ['O', 'E', PAIN, 'S', 'H']) expect(withKey(key)).toThrow()
   expect(withKey('Z')).not.toThrow()
   // Its own palette would win over the pain, so its lines would come in another colour.
   expect(() => createCreature({ ...PLAIN, palette: { ...PLAIN.palette, [PAIN]: '#333333' } }).animations).toThrow(/dragon/)
@@ -543,11 +544,6 @@ test('a scene may not name a prop that is not there', () => {
   expect(() => createCreature({ ...PLAIN, reactions: { ...PLAIN_REACTIONS, risen: steps } }).animations).toThrow()
 })
 
-test('a creature without a second scene plays its first in place of it', () => {
-  const { animations } = createCreature(PLAIN)
-  expect(animations.encore).toBe(animations.special)
-})
-
 test('the colours and props of a second scene are checked as those of the first', () => {
   const encore = (more: object) => () => createCreature({ ...PLAIN, encore: { props: {}, steps: [{ ms: 100 }], ...more } }).animations
   expect(encore({ palette: { S: '#111111' } })).toThrow(/second scene/) // S is of the special scene
@@ -587,18 +583,19 @@ test('what is late in a recipe is made when its frames are first drawn, once, an
     made += 1
     return part
   }
-  const { signature, special } = PLAIN
+  const { signature, special, encore } = PLAIN
   const { hurt, grave, risen } = ready(PLAIN_REACTIONS)
   const pet = createCreature({
     ...PLAIN,
     signature: late(signature),
     sad: late({ 2: 'OO........' }),
     special: { ...special, props: late(special.props), steps: late(special.steps) },
+    encore: { ...encore, props: late(encore.props), steps: late(encore.steps) },
     reactions: { ...PLAIN_REACTIONS, hurt: late(hurt), grave: late(grave), props: late({}), risen: late(risen) },
   })
   expect([pet.palette.O, pet.accent, pet.still.length, made]).toEqual(['#111111', dragon.accent, 20, 0])
   expect(pet.animations).toEqual(createCreature({ ...PLAIN, sad: { 2: 'OO........' } }).animations)
-  expect(made).toBe(8)
+  expect(made).toBe(10)
 })
 
 test('only the frames of the creature asked for last are kept', () => {

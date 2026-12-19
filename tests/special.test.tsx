@@ -4,6 +4,7 @@ import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
 import wolfit from '../src/creatures/catalog/wolfit'
 import { paint } from '../src/creatures/model/paint'
+import { playOf } from '../src/creatures/model/play'
 import { SCENES, both, halved, lay, layProps, light, mirrored, solid } from '../src/creatures/model/scene'
 import { LANGUAGE_CODES } from '../src/language'
 import { IDLE_SCENE_MS } from '../src/pet/mood'
@@ -19,7 +20,7 @@ const CELL = {
   props: { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} },
 } as const
 
-const same = (one: Animation, grid: Grid) => one.some(step => step.grid === grid)
+const posesOf = (grids: readonly Grid[]) => new Set(grids.map(grid => grid.join('\n')))
 const lengthOf = (animation: Animation) => animation.reduce((sum, { ms }) => sum + ms, 0)
 const frame = (mood: Mood) => paint(rabbit.animations[mood][0].grid, rabbit.palette).flatMap(runs => runs.map(run => run.text)).join('')
 
@@ -55,42 +56,40 @@ test('Wolfit is electrified from the ears down before it turns golden, with no l
   for (const { grid } of special) expect(grid.slice(-5).map(row => row.slice(middle - 2, middle + 2)).join('')).not.toMatch(/[ZGYA]/)
 })
 
-for (const [id, { animations, idles, acts }] of Object.entries(CREATURES)) {
-  test(`${id} has a special scene that is an event`, () => {
-    const { special, work } = animations
+for (const [id, { animations, lines, acts, idles }] of Object.entries(CREATURES)) {
+  const { special, encore, work } = animations
+  for (const [name, scene] of [['first', special], ['second', encore]] as const) {
+    test(`the ${name} scene of ${id} is an event`, () => {
+      // At its height over a quarter of the frame is another than when it just sits.
+      const sitting = acts.breathe[0].grid.join('')
+      const changed = scene.map(({ grid }) => [...grid.join('')].filter((key, at) => key !== sitting[at]).length / sitting.length)
+      expect(Math.max(...changed)).toBeGreaterThan(0.25)
+      // It is played by the clock and is in no loop. A few poses it may share, as it begins or ends as the creature sits.
+      const loops = [...idles, work].flat().map(({ grid }) => grid)
+      expect(scene.filter(({ grid }) => loops.includes(grid))).toEqual([])
+      const [looped, poses] = [posesOf(loops), [...posesOf(scene.map(({ grid }) => grid))]]
+      expect(poses.filter(pose => looped.has(pose)).length).toBeLessThan(poses.length / 2)
+    })
+  }
+
+  test(`the scenes of ${id} are long and rich enough, with lines about both`, () => {
     expect([lengthOf(special) >= 3_000, lengthOf(special) <= 5_000]).toEqual([true, true])
-    expect(new Set(special.map(({ grid }) => grid.join('\n'))).size).toBeGreaterThan(6)
-    // At its height most of the frame is another than when it just sits.
-    const sitting = acts.breathe[0].grid.join('')
-    const changed = special.map(({ grid }) => [...grid.join('')].filter((key, at) => key !== sitting[at]).length / sitting.length)
-    expect(Math.max(...changed)).toBeGreaterThan(0.25)
-    // A scene is played by the clock and is in no loop.
-    for (const round of [...idles, work]) expect(same(round, special[0].grid)).toBe(false)
+    expect(posesOf(special.map(({ grid }) => grid)).size).toBeGreaterThan(6)
+    expect([encore.length >= 28, encore.length <= 45]).toEqual([true, true])
+    expect([lengthOf(encore) >= 4_400, lengthOf(encore) <= 5_000]).toEqual([true, true])
+    expect(posesOf(encore.map(({ grid }) => grid)).size).toBeGreaterThanOrEqual(22)
+    expect(encore.slice(0, -1).filter(({ ms }) => ms < 80 || ms > 400)).toEqual([])
+    for (const code of LANGUAGE_CODES) expect([code, lines[code].special.length, lines[code].encore.length]).toEqual([code, 2, 2])
   })
 }
 
-// Recipes are not readable from a creature: one has a second scene where it is not the very same object as its special.
-for (const [id, { animations, lines, acts, idles }] of Object.entries(CREATURES)) {
-  const { encore, special, work } = animations
-  if (encore === special) continue
-  test(`${id} has a second scene that is an event of its own`, () => {
-    expect([encore.length >= 28, encore.length <= 45]).toEqual([true, true])
-    expect([lengthOf(encore) >= 4_400, lengthOf(encore) <= 5_000]).toEqual([true, true])
-    expect(new Set(encore.map(({ grid }) => grid.join('\n'))).size).toBeGreaterThanOrEqual(22)
-    expect(encore.slice(0, -1).filter(({ ms }) => ms < 80 || ms > 400)).toEqual([])
-    // At its height over a quarter of the frame is another than when it just sits.
-    const sitting = acts.breathe[0].grid.join('')
-    const changed = encore.map(({ grid }) => [...grid.join('')].filter((key, at) => key !== sitting[at]).length / sitting.length)
-    expect(Math.max(...changed)).toBeGreaterThan(0.25)
-    // It is an event: in no loop.
-    for (const round of [...idles, work]) expect(same(round, encore[0].grid)).toBe(false)
-    for (const code of LANGUAGE_CODES) expect([code, lines[code].special?.length, lines[code].encore?.length]).toEqual([code, 2, 2])
-  })
-}
+test('both scenes are played once, and idling over and over', () => {
+  expect([...SCENES, 'idle' as const].map(mood => playOf(rabbit, { mood, id: 1 }).isOnce)).toEqual([true, true, false])
+})
 
 test('the stroll in VS Code has no scene in it', () => {
   const frames = new Set(createWalk(rabbit, 144).map(({ grid }) => grid))
-  expect(rabbit.animations.special.filter(({ grid }) => frames.has(grid))).toEqual([])
+  for (const scene of SCENES) expect(rabbit.animations[scene].filter(({ grid }) => frames.has(grid))).toEqual([])
 })
 
 test('the command plays the scene once, to its end', async ($, on) => {
@@ -121,7 +120,7 @@ type Test = Parameters<Extract<Parameters<typeof test>[1], (...args: never[]) =>
 const PLAYED = lengthOf(rabbit.animations.special)
 const MINUTE = 60_000
 const OWN = 'My nap has more tests.'
-const { special: OF_SPECIAL = [], encore: OF_ENCORE = [] } = rabbit.lines.en
+const { special: OF_SPECIAL, encore: OF_ENCORE } = rabbit.lines.en
 const isScene = ({ mood }: { mood: Mood }) => (SCENES as readonly Mood[]).includes(mood)
 
 /** A rabbit that is out, unless `saved` says otherwise, with all it does and says, and when. */

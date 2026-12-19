@@ -541,13 +541,13 @@ for (const pet of Object.values(CREATURES)) {
   })
 }
 
-test('a bubble goes back over the head as soon as all of it fits there', () => {
+test('a bubble is over the head where all of it fits there, and beside the pet where not', () => {
   const word = 'x'.repeat(30)
-  const tipOf = (count: number) => placeBubble({ pet: rabbit, bubble: { id: 1, text: Array<string>(count).fill(word).join(' ') }, floatColumns: 40, floatRows: 8, windowRows: 50 })
-  expect(typeof tipOf(1)?.speech.tip).toBe('number')
-  for (const count of [3]) {
-    const placed = tipOf(count)
-    expect([count, placed?.speech.tip, placed?.speech.pages.length]).toEqual([count, 'beside', 1])
+  const placedWith = (count: number) => placeBubble({ pet: rabbit, bubble: { id: 1, text: Array<string>(count).fill(word).join(' ') }, floatColumns: 40, floatRows: 8, windowRows: 50 })
+  // Over the head the tip is the column of the arrow.
+  for (const [count, isBeside] of [[1, false], [2, false], [3, true]] as const) {
+    const speech = placedWith(count)?.speech
+    expect([count, speech !== undefined, speech?.tip === 'beside', speech?.pages.length]).toEqual([count, true, isBeside, 1])
   }
 })
 

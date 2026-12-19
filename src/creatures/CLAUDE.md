@@ -11,12 +11,12 @@ The types and `tests/creatures.test.ts` refuse a creature without these.
 | --- | --- | --- |
 | It gets bored (`-_-`) | `mouthRow` | flat and sideways eyes, a flat mouth, a yawn |
 | It has four idle acts | `signature`: an act no other creature has | `breathe`, `look` and `stretch`, and the order and pauses, which change |
-| It has one big scene | `special.ts`: a wind-up, the one big thing only it does, such as breathing fire, and a settling down, in 3 to 5 seconds | its frames; it plays now and then while idling and working, after a long turn and for `/sidelings special` |
+| It has two big scenes | `special.ts` and `encore.ts`: each a wind-up, a big thing only it does, such as breathing fire, and a settling down, in at most 5 seconds. The second repeats no gag of the first, of `signature` or of `risen` | their frames; they take turns, now and then while idling and working, after a long turn and for `/sidelings special` |
 | It answers clicks | `reactions.ts`: the particles of its burst and the way they fly, a beaten pose and its mouth, its grave and how it rises, with particles, a pose and a grave like no other creature's, see below | the confetti, the crossed eyes, the mouth, the lines of pain and the shake, the fall of the grave, its joy |
 | It gets about the panel in its own way | `gait` | strides both ways, eyes on where it goes |
 | It has its own food | `menu.ts`: four dishes of 12 by 12 dots, from a bite to a feast, that look like no other creature's, in shape and not just in colour; `foodIcon`: one emoji of it that no other creature has | the menu and the button that feeds; the portions in tokens are the same for all (`src/food/foods.ts`) |
 | It is called something | `about.ts`: name (16 columns at most, and no other creature's in any language, as `/sidelings pets <name>` picks by it), character in a sentence or two, hobby and dishes, in all seven languages | its card, the menu and what the model is told (the English ones) |
-| It has something to say | `lines.ts`: 30 lines, eight of them for a person who does nothing, six for an empty bowl and two for being back from its grave, only this animal would say, in all seven languages, at most 60 columns each (a Japanese letter takes two). Jokes are retold and not translated word by word, and assume no gender of the reader but in the three forms `{he|she|no gender}` | nothing more |
+| It has something to say | `lines.ts`: 34 lines, eight of them for a person who does nothing, six for an empty bowl, two for being back from its grave and two for each big scene, only this animal would say, in all seven languages, at most 60 columns each (a Japanese letter takes two). Jokes are retold and not translated word by word, and assume no gender of the reader but in the three forms `{he|she|no gender}` | nothing more |
 | It has a personality of its own | `personality.ts`: how it talks in English, with jokes about the work; no two creatures share one | these lines are said beside its own ones, in English only |
 | It speaks in its own form | `manner` in `index.ts`: one or two English sentences, at most 200 characters, on the form of its speech and not its subject ("Every line you say is a question."); the rabbit and the cat have none | a line in what the model is told, before its rules |
 | It eats when fed | nothing more: `mouthRow` again | chewing |
@@ -52,11 +52,12 @@ The personality is how it talks, the nature how it behaves; both belong to the c
 
 - Decide first how it sees the world and what form its speech has. A line is good when one can tell who says it without a name or a picture: a small scene with an exact detail, and the turn at the end.
 - The jokes already told are in the catalog: read the lines of the other creatures before writing.
-- One gag comes at most twice in the 30 lines, and no picture twice in `lines.ts` and `personality.ts` together.
+- One gag comes at most twice in the 34 lines, and no picture twice in `lines.ts` and `personality.ts` together.
 - Odd grammar sounds like the animal, never like a foreigner: broken verbs (German "du nix") mock people and not the pet.
 - A joke on a word works only where programmers of that language use the word: find another one there, do not translate it.
 - Read each language as a native who never saw the English: idioms, and second meanings of words such as tail or stroke, above all in the lines about petting. A plural that counts the reader in can give away a gender too.
-- End no line with the character `…`: it reads as text that was cut. Write three dots. The lines for `risen` have none at all.
+- End no line with the character `…`: it reads as text that was cut. Write three dots. The lines for `risen`, `special` and `encore` have none at all.
+- A line about a scene comes after its last frame, so it speaks of nothing as there that is gone by then. It is of the scene it stands for, `special` or `encore`, and not of the other.
 
 ## Drawing
 
@@ -71,7 +72,9 @@ A recipe is the LEFT HALF of the sitting pose, where the eyes and the mouth are,
 - The rows of `signature` are left halves on both sides, `right` ones too. A row may be up to 2 dots longer, there and in the steps of a scene: those first dots go into the blank room on its side, for a paw held out (Wolfit's bicep). The gaze `wink` shuts the left eye only, and `none` draws no eyes, as behind the visor of the code knight.
 - A creature seen from the side, such as the snail, has a `faceWidth`: its drawings are whole then, 20, 24 or 28 dots wide, and it faces left, towards the prompt. Only its eyes and mouth are mirrored, within the first `faceWidth` columns, and to go right it is turned round. `right` rows and `step` are not for it. With `hasOneEye` only the near eye is drawn, as the capybara's; the mouth is still mirrored. With `hasEyeLine` the open eye is a dash, round only while it looks about.
 - A `lift` higher than the 4 rows of the hop cuts the top of the creature off.
-- A scene (`special.ts`) is made of steps: the creature in a pose, moved by `x` dots (even) and `lift` (best by 4), with props from `props` behind or over it, at dots of the whole frame, the four rows of the hop included. It must not need more room than that frame, so the creature moves aside, sinks or is gone (`isGone`). In a prop `.` lets through and a blank wipes out. Those under `lit` only colour what is drawn there, such as the currents that run over Wolfit. Keep light from between the legs: it reads as a puddle. Its `palette` holds only keys the creature does not use. Place props on whole characters (even `x`, `y` by 4) where their colour matters.
+- A scene (`special.ts`, `encore.ts`) is made of steps: the creature in a pose, moved by `x` dots (even) and `lift` (best by 4), with props from `props` behind or over it, at dots of the whole frame, the four rows of the hop included. It must not need more room than that frame, so the creature moves aside, sinks or is gone (`isGone`). In a prop `.` lets through and a blank wipes out. Those under `lit` only colour what is drawn there, such as the currents that run over Wolfit. Keep light from between the legs: it reads as a puddle. Its `palette` holds only keys the creature does not use, nor, in the second scene, the first. Place props on whole characters (even `x`, `y` by 4) where their colour matters.
+- For scenes there are helpers in `model/scene.ts`, so write none of your own: `halved` makes the `left` and `right` of a step from a whole drawing of the creature, `both` gives both sides the same rows, `mirrored` makes a whole prop of its left half, and `solid` has nothing show through a prop between the ends of its rows.
+- Red that runs or drips reads as blood: give paint, juice and the like another colour.
 - `squashRow` is left out to breathe and repeated to stretch, so pick a row of plain sides. What is above it moves down a row then, into other characters: see that no teeth or bib swallow the mouth.
 - Outlines read better than filled shapes; one solid spot of a second colour, such as teeth, a bill or a tail, tells the animal at once. Join every part to the next: loose pieces do not read.
 - The first drawing mostly looks like something else. Say what a stranger would see, beside the other creatures, and change the one thing that misleads.
@@ -84,15 +87,15 @@ The owner finds still or sparse animations boring, and wants each scene to be a 
 | | Steps | Different frames | Length |
 | --- | --- | --- | --- |
 | `signature` | 14 to 24 | 10 or more | 3 to 4.5 s |
-| `special` | 28 to 45 | 22 or more, with 8 drawings of the body itself | 4.4 to 5 s |
+| `special`, `encore` | 28 to 45 | 22 or more, with 8 drawings of the body itself | 4.4 to 5 s |
 | `risen` | 12 or more | | 1.2 to 2.5 s |
 
 - A step takes 80 to 400 ms, only the last one may take longer. Quick, a short stop, quick again.
 - The body acts, and props answer to it. It winds up before a large move and goes past it, then settles; crest, ears and tail follow a step late.
 - A limb goes through the poses in between, up and down.
-- A scene has a set-up, gets worse and ends in what nobody expects, best with a small gag after it seems over. Two steps in a row with the same body read as a freeze.
+- A scene has a set-up, gets worse and ends in what nobody expects, best with a small gag after it seems over. Something that lands on its head at the end is an ending used up: look for another. Two steps in a row with the same body read as a freeze.
 - A pose moved by `x` is cut off at the edge of the frame: count what is left of it. A prop that meets the creature must not wipe out its face.
-- The picture of the panel holds every frame, so a rich one grows: `idle`, which has the scene in it, stays under 115,000 characters, as 131,072 are the most.
+- The picture of the panel holds every frame, so a rich one grows: keep each scene under 115,000 characters, as 131,072 are the most.
 
 ### Computed drawings
 
@@ -115,11 +118,11 @@ Ask as a stranger: is it beaten, whose grave is this, is it an explosion? `tests
 - **Grave.** One large thing that tells at once whose it is; a cross or grass only so that it reads as a grave. A plain tombstone or mound with a small sign is anybody's. It stands upright and is best symmetric: a long thing lying down reads as an animal. It is no larger than the sitting pose. A blank in it hides what is behind, so that a creature can look out over its edge.
 - **Rising.** It begins with `['grave', 0, 0]`, the grave where it stood and without the creature, and ends as the creature sits with its eyes open, after 1.2 to 2.5 seconds. The builder ends each step at a tick of the terminal, of 40 ms, so give multiples of 40 where the pace matters, and no step less. Put the parts of the grave in `props` too, so that they can fly off, sink or be eaten.
 - There is a jump of 4 dots or more in it, with the eyes open: shut ones sit a dot lower, so the jump is short of one.
-- `palette` is for new colours of the grave and the rising only: those of the creature and of its special scene are there. Props of `special.ts` can be used again.
+- `palette` is for new colours of the grave and the rising only: those of the creature and of its two scenes are there. Props of `special.ts` and `encore.ts` can be used again.
 
 ## Where in `model/`
 
-`recipe.ts` builds the frames, `scene.ts` lays the props of the special scene and of the rising, `reactions.ts` moves what clicks bring, `burst.ts` has the confetti fly and `burst-scene.ts` puts the creature before it, `play.ts` tells what is played for a mood, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (`hop`; `walk`, which needs the rows of a raised paw in `step`; `float`, slowly up and down without a squat; `slither`, in and out along the ground, which it never leaves; `glitch`, a jump ahead, a snap back and a jump on, which still arrives), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
+`recipe.ts` builds the frames, `scene.ts` lays the props of the two scenes and of the rising, `reactions.ts` moves what clicks bring, `burst.ts` has the confetti fly and `burst-scene.ts` puts the creature before it, `play.ts` tells what is played for a mood, `idle.ts` picks what an idle creature does next, `gait.ts` has the ways to move (`hop`; `walk`, which needs the rows of a raised paw in `step`; `float`, slowly up and down without a squat; `slither`, in and out along the ground, which it never leaves; `glitch`, a jump ahead, a snap back and a jump on, which still arrives), `animation.ts` finds the step to show, `paint.ts` turns dots into characters.
 
 ## Committing
 

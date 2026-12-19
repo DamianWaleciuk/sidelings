@@ -28,7 +28,7 @@ export type SceneStep = {
 export type Props = Readonly<Record<string, Grid>>
 export type Steps = readonly [SceneStep, ...SceneStep[]]
 
-/** The one big thing a creature does, drawn in its own frame. A part that takes work to make is given as a function, see `Late`. */
+/** One of the two big things a creature does, drawn in its own frame. A part that takes work to make is given as a function, see `Late`. */
 export type Special = {
   /** Colours of the props, with keys the creature does not use itself. */
   palette?: Palette

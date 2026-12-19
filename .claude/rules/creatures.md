@@ -15,21 +15,21 @@ paths:
 
 | To change | Go to |
 | --- | --- |
-| its own 30 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` and `pack.ts` |
+| its own 34 lines, in every language | `src/creatures/catalog/<id>/lines.ts`; how many for what: `src/creatures/model/lines.ts`; which are said: `src/pet/line.ts` and `pack.ts` |
 | who it is in words, in every language: name, character, hobby, dishes | `src/creatures/catalog/<id>/about.ts` |
 | how it talks in English, jokes about the work included | `src/creatures/catalog/<id>/personality.ts`; occasions are required, topics may be left out: `src/creatures/model/personality.ts` |
 | the form of its speech, for the model | `manner` in `src/creatures/catalog/<id>/index.ts` |
 | any other word: menus, buttons, names of stats, answers to commands | `src/words/<language>.ts`, the same in all seven |
 | the languages there are | `src/language.ts`; how wide their letters are and where lines break: `src/text-width.ts` |
-| the one big scene of a creature, such as breathing fire | `src/creatures/catalog/<id>/special.ts`; how it is put together: `src/creatures/model/scene.ts` |
+| the two big scenes of a creature, such as breathing fire | `src/creatures/catalog/<id>/special.ts` and `encore.ts`; how they are put together: `src/creatures/model/scene.ts` |
 
 How to draw one and write its lines is in `src/creatures/CLAUDE.md`.
 
-- One language for all, chosen in the settings and English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). The pet speaks it, through Haiku and in its own 30 lines, and menus, buttons, stats and answers are written in it. Commands themselves stay English. The lines in `personality.ts`, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
+- One language for all, chosen in the settings and English unless changed: the seven of Wolfit (English, Polish, German, Spanish, French, Japanese, Brazilian Portuguese). The pet speaks it, through Haiku and in its own 34 lines, and menus, buttons, stats and answers are written in it. Commands themselves stay English. The lines in `personality.ts`, jokes about topics included, are in English only and left out in any other language, so that the two never mix. Prompts are read in English and Polish (`src/pet/awareness/prompt.ts`).
 - Every creature has a personality of its own, which nobody can change.
 - Stats come from a pool, larger with every star (240 to 360 points), so that nobody has everything, plus a bonus of 40 in the one or two stats that are its character. Five stars have a weak side too.
 - Creatures from memes take the motif only: the name and the drawing are our own, as the mod is for others and some memes have owners.
-- Only the beaver swears, in Polish in every language, as that is its meme: from delight, in 3 or 4 of its 30 lines, and never at the person. The one exception is the foul fowl (owner, 2026-12-18): it swears at the person, always with asterisks after the first letters, in 8 to 12 of its 30 lines, and insults them in all the others too, thanks and petting included. What a roast leaves out (origin, faith, gender, orientation, weight, health) is not under the asterisks either.
+- Only the beaver swears, in Polish in every language, as that is its meme: from delight, in 3 or 4 of its 34 lines, and never at the person. The one exception is the foul fowl (owner, 2026-12-18): it swears at the person, always with asterisks after the first letters, in 8 to 12 of its 34 lines, and insults them in all the others too, thanks and petting included. What a roast leaves out (origin, faith, gender, orientation, weight, health) is not under the asterisks either.
 - Each creature of 2026-12-18 has one thing it always does, so that one line tells who speaks (owner): the daemon tempts to small sins in the code, the offline dino is sad because it is offline, the paperclip wants to help and knows not with what, the floppy has "all the games", which are shortcuts, the code knight praises and has a "but", the spaghetti monster joins the dots to a conspiracy and answers its own "Coincidence?", and the glitchy goat lives on bugs, so its animations are broken too, but never the frame, the bubble or the prompt.
 - The sigma is drawn as the owner sketched it, likeness included: it is the one filled drawing (`SOLID` in `tests/reactions.test.ts`), and its eyes share characters with the face.
 - The owner found animations with few poses boring (2026-12-18): the numbers to keep are under "Motion" in `src/creatures/CLAUDE.md`.

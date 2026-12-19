@@ -9,7 +9,7 @@ import spaghetti from '../src/creatures/catalog/spaghetti-monster'
 import wolfit from '../src/creatures/catalog/wolfit'
 import { GAITS, STRIDE } from '../src/creatures/model/gait'
 import { createIdler } from '../src/creatures/model/idle'
-import { OWN_LINES, SCENE_LINES } from '../src/creatures/model/lines'
+import { OWN_LINES } from '../src/creatures/model/lines'
 import { GENDERS, LANGUAGE_CODES, speakTo } from '../src/language'
 import { columnsOf } from '../src/text-width'
 import { petName } from '../src/words'
@@ -120,16 +120,14 @@ test('no two creatures share a name or an icon', () => {
   expect(new Set(all.map(({ foodIcon }) => foodIcon)).size).toBe(all.length)
 })
 
-test('every creature has 30 lines of its own in every language, short enough for its bubble', () => {
-  expect(Object.values(OWN_LINES).reduce((sum: number, count) => sum + count, 0)).toBe(30)
+test('every creature has 34 lines of its own in every language, short enough for its bubble', () => {
+  expect(Object.values(OWN_LINES).reduce((sum: number, count) => sum + count, 0)).toBe(34)
   const all = Object.values(CREATURES).flatMap(({ id, height, lines }) =>
     LANGUAGE_CODES.flatMap(code => {
       const counts = Object.fromEntries(Object.entries(lines[code]).map(([occasion, { length }]) => [occasion, length]))
-      // Those about its scenes are not written for all yet.
-      const ofScenes = Object.fromEntries(Object.entries(SCENE_LINES).filter(([scene]) => scene in lines[code]))
-      expect([id, code, counts]).toEqual([id, code, { ...OWN_LINES, ...ofScenes }])
+      expect([id, code, counts]).toEqual([id, code, OWN_LINES])
       expect(lines[code].hungry.every(line => line.includes('/sidelings feed'))).toBe(true)
-      expect([id, code, [...lines[code].risen, ...(lines[code].special ?? []), ...(lines[code].encore ?? [])].filter(line => line.includes('…'))]).toEqual([id, code, []])
+      expect([id, code, [...lines[code].risen, ...lines[code].special, ...lines[code].encore].filter(line => line.includes('…'))]).toEqual([id, code, []])
       // The rows the terminal gives, see tests/speech.test.tsx.
       const rows = 8 + 4 - height / CELL_HEIGHT
       // Each way of speaking to the person is a line of its own here.

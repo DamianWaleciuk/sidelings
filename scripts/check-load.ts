@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url'
 import { CREATURES_DIR, creatureIds } from './registry'
 
 /**
- * Far over what creatures need, 7 to 1,282, as on newer versions of Node the loader of tsx runs in this thread and its calls
+ * Far over what creatures need, 7 to 1,365, as on newer versions of Node the loader of tsx runs in this thread and its calls
  * are counted too. Far under the 9,948 and more of those that worked out their poses while they loaded.
  */
 const MOST_CALLS = 5_000

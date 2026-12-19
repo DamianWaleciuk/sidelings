@@ -28,9 +28,11 @@ const HOUR = 60 * 60_000
 /** A gap after which a click is the first of its row, hurt or not. */
 const CALM = FAST_MS + HURT_MS
 const BURST = burstMsOf(dragon.animations.petted)
+const SCENE_MS = dragon.animations.special.reduce((sum, { ms }) => sum + ms, 0)
 const OWN = 'My hoard is larger.'
-/** What it says of the scenes that the clock plays in between. They come by themselves and are no matter here. */
 const OF_SCENES = SCENES.flatMap(scene => linesFor(dragon, 'en', scene))
+/** Without what it says of the scenes that the clock plays while a test lets time pass. */
+const butOfScenes = (texts: readonly string[]) => texts.filter(text => !OF_SCENES.includes(text))
 
 /** The pet in the panel of VS Code, with its buttons. */
 const BAND = {
@@ -40,7 +42,7 @@ const BAND = {
   props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 20, bodyColumns: 80, scroll: { offset: 0, bodyRows: 20 }, view: {} },
 } as const
 
-/** A dragon that is out, with what opens over it but for lines about its scenes, the store, and a model that answers `reply`, or nothing of use, once `thinking` is over. */
+/** A dragon that is out, with what opens over it, the store, and a model that answers `reply`, or nothing of use, once `thinking` is over. */
 function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, focus = ['focused'] as Array<Focus | undefined>, reply = (): string | undefined => OWN, thinking = () => Promise.resolve() } = {}) {
   const clock = mock.clock(on, { now: 1_000_000 })
   const entries = new Map<string, { value: unknown; version: number }>(
@@ -92,7 +94,7 @@ function start([$, on]: Test, { tokens = 1_000_000, isAsleep = false, focus = ['
     if (e.key !== 'bubble') return written
     left = undefined
     const now = e.value as Bubble | null
-    if (now !== null && now.text !== bubble?.text && !OF_SCENES.includes(now.text)) opened.push(now.text)
+    if (now !== null && now.text !== bubble?.text) opened.push(now.text)
     bubble = now
     look()
     return written
@@ -289,7 +291,7 @@ test('a written line that finds a bubble open is neither said nor counted', asyn
   await clock.advance(59_000)
   await fail()
   await clock.settle()
-  expect([opened.length, countOf('error')]).toEqual([2, 1])
+  expect([butOfScenes(opened).length, countOf('error')]).toEqual([2, 1])
 })
 
 test('a click drawn for a bubble while one is open is joy, and the bubble comes at the next one after it', async (...args) => {
@@ -477,12 +479,12 @@ test('out of boredom the model is told only of lines said while nothing happened
   reply = `${aboutWork}\nOur cave echoes.\nWe are never alone.\n1`
   await muse(1)
   // Not again, as far back as it remembers.
-  expect([opened.slice(-6, -1).includes(said()!), musings()[0]?.includes('login.ts')]).toEqual([false, false])
+  expect([butOfScenes(opened).slice(-6, -1).includes(said()!), musings()[0]?.includes('login.ts')]).toEqual([false, false])
   await close()
   await clock.advance(HOUR)
   await muse(2)
   // By chance it has said some written lines since.
-  expect([musings()[1]?.includes(`- ${opened.at(-2)}`), musings()[1]?.includes('login.ts')]).toEqual([true, false])
+  expect([musings()[1]?.includes(`- ${butOfScenes(opened).at(-2)}`), musings()[1]?.includes('login.ts')]).toEqual([true, false])
 })
 
 test('what it says in its own words out of boredom stays, and nothing more is paid for', async (...args) => {
@@ -575,7 +577,7 @@ for (const [name, tokens, args] of [['hungry', 0, undefined], ['in bed', 1_000_0
       if (args !== undefined) await run(args)
       await clock.advance(BORED)
     }
-    expect([asked(), opened.length > 0]).toEqual([0, args === undefined])
+    expect([asked(), butOfScenes(opened).length > 0]).toEqual([0, args === undefined])
   })
 }
 
@@ -664,6 +666,19 @@ test('after a reload Claude may be at work, so the pet is not bored until a turn
   await stopTurn()
   await clock.advance(BORED)
   expect(act().mood).toBe('bored')
+})
+
+test('a click while the line about a scene is on its way keeps it from opening over the confetti', async (...args) => {
+  const { clock, run, click, act, opened, holdStore, countOf } = start(args)
+  await run('special')
+  const letGo = holdStore('said/dragon')
+  await clock.advance(SCENE_MS)
+  expect([act().mood, opened]).toEqual(['idle', []])
+  await click(1)
+  expect(act()).toMatchObject({ mood: 'petted', hasBurst: true })
+  letGo()
+  await clock.settle()
+  expect([opened, countOf('special')]).toEqual([[], 0])
 })
 
 test('what has just begun is not taken for what a reload left', async (...args) => {
