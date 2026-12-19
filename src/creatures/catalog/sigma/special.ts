@@ -1,6 +1,6 @@
 import { EMPTY } from '../../model/creature'
 import { once } from '../../model/late'
-import { layProps } from '../../model/scene'
+import { layProps, solid } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
 import type { Placed, Props, SceneStep, Special } from '../../model/scene'
@@ -8,8 +8,6 @@ import type { Placed, Props, SceneStep, Special } from '../../model/scene'
 // A pose is put together from parts, on a canvas as large as the frame: the head with the room on both its sides, and the rows over it.
 const [WIDTH, HEIGHT, SIDE, TOP] = [28, 24, 2, 4]
 
-/** Nothing shows through it: what is between its first and its last dot is wiped out. */
-const solid = (grid: Grid): Grid => grid.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll(EMPTY, ' ')))
 const reversed = (grid: Grid): Grid => grid.map(row => [...row].reverse().join(''))
 
 const FOREHEAD: Grid = ['..OOOOO.O.OOOOOOOOHHOOO.', '..OOOOO.O.OOOOOOOOHHOOOO']

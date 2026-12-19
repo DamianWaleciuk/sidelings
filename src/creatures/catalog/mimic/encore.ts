@@ -1,10 +1,9 @@
 import { once } from '../../model/late'
-import { CLEAR, lay, mirrored, solid } from '../../model/scene'
+import { boxed, CLEAR, lay, mirrored, solid } from '../../model/scene'
 import { at as framed, chest, claim, halvesOf, SITTING, thick, whole } from './special'
 import type { Grid } from '../../model/creature'
 import type { Placed, SceneStep, Special, Steps } from '../../model/scene'
 
-const boxed = (rows: Grid): Grid => rows.map(row => row.replaceAll('.', CLEAR))
 const EMPTY_FRAME: Grid = Array<string>(24).fill('.'.repeat(32))
 
 const PRINTS = ['..KKKKKKKKKKKK', '..KK..KKKK..KK', '..KK..KKKK..KK', '..KKKKKKKKKKKK']
@@ -86,25 +85,25 @@ const THINGS = once(() => ({
 } satisfies Special['props']))
 
 const at = (name: keyof ReturnType<typeof THINGS>, x: number, y: number, flip?: 'flip'): Placed => framed(name, x, y, flip)
-/** What of a pose is over the rows of the recipe, as a prop for each step. */
-const tops: Record<string, Grid> = {}
-function step(grid: Grid, ms: number, over: readonly Placed[] = [], x = 0): SceneStep {
-  const top = grid.slice(0, 4)
-  const name = `top ${top.join()}`
-  tops[name] = top
-  return { ...halvesOf(grid), eyes: 'none', over: [framed(name, x), ...over], ms, x }
-}
 /** From closer by: the lid of the large one is out of sight. */
 const inside = (ms: number, ...over: Placed[]): SceneStep => ({ isGone: true, over: [...over, at('brim', 0, 16)], ms })
 const hands = (x: number, y: number, name: 'hand' | 'grips' = 'hand'): Placed[] => [at(name, x, y), at(name, 22 - x, y, 'flip')]
 
-const steps = once((): Steps => {
+const scene = once(() => {
+  /** What of a pose is over the rows of the recipe, as a prop for each step. */
+  const tops: Record<string, Grid> = {}
+  const step = (grid: Grid, ms: number, over: readonly Placed[] = [], x = 0): SceneStep => {
+    const top = grid.slice(0, 4)
+    const name = `top ${top.join()}`
+    tops[name] = top
+    return { ...halvesOf(grid), eyes: 'none', over: [framed(name, x), ...over], ms, x }
+  }
   const wrapped = (rows: number, eyes: 'left' | 'closed' | 'right') => claim(chest({ gap: 4, teeth: 'short', eyes }), PAPER().slice(-rows), 0, 24 - rows)
   const tongue = (...path: Parameters<typeof thick>[0]) => claim(gift('left'), thick(path))
   const pulled = (look: Look, y: number) => lay(gift(look), solid(lay(thick([[0, y], [14, 4]]), thick([[28, y], [14, 4]]), 0, 0)), 0, 0)
   const torn = (from: number, lock: number) => lay(claim(chest({ lock }), PAPER().slice(from - 8), 0, from), RAGGED, 0, from - 4)
   const hatch = (gap: 4 | 8, rows: number, look: 'open' | 'right', eyes?: 'wide' | 'left') => cut(chest({ gap, eyes }), small(look).slice(0, rows), 8, 16 - rows)
-  return [
+  const steps: Steps = [
     { eyes: 'left', ms: 120 },
     step(wrapped(4, 'left'), 120),
     step(wrapped(8, 'closed'), 80),
@@ -147,15 +146,12 @@ const steps = once((): Steps => {
     { eyes: 'smiling', ms: 200 },
     { ms: 160 },
   ]
+  return { steps, props: { ...THINGS(), ...tops } }
 })
 
 /** Wraps itself up as a present, and its own tongue is the ribbon. Somebody unwraps it, and a smaller one is in it. That one takes the glove. */
 export const ENCORE: Special = {
   palette: { K: '#3fb8b0' },
-  props: once(() => {
-    // The steps first: they ask for the tops.
-    steps()
-    return { ...THINGS(), ...tops }
-  }),
-  steps,
+  props: () => scene().props,
+  steps: () => scene().steps,
 }

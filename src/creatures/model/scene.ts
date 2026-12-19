@@ -64,6 +64,12 @@ export function solid(rows: Grid): Grid {
   return rows.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll(EMPTY, CLEAR)))
 }
 
+/** A prop in a box that nothing shows through: all that is empty in it wipes out. */
+export function boxed(rows: Grid): Grid {
+  const width = Math.max(...rows.map(row => row.length))
+  return rows.map(row => row.padEnd(width, EMPTY).replaceAll(EMPTY, CLEAR))
+}
+
 /** Lays a drawing over another, with its top left dot at `x`, `y`; what is outside is cut. */
 export function lay(under: Grid, over: Grid, x: number, y: number): Grid {
   return under.map((row, at) => {

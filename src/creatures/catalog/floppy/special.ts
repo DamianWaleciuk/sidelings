@@ -1,7 +1,7 @@
 import { EMPTY } from '../../model/creature'
 import { once } from '../../model/late'
 import { CELL_HEIGHT, CELL_WIDTH } from '../../model/paint'
-import { CLEAR } from '../../model/scene'
+import { CLEAR, solid } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
 import type { Placed, SceneStep, Special } from '../../model/scene'
@@ -192,9 +192,6 @@ export const SIGNATURE = once(() => [
   act({ shutter: { high: 5 }, mouth: 'bump' }, 'left', 280),
   act({}, 'smiling', 240),
 ] as const)
-
-/** Nothing shows through it: what is between its first and its last dot is wiped out. */
-export const solid = (grid: Grid): Grid => grid.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll(EMPTY, CLEAR)))
 
 /** So many of its twelve characters are full, and around the others is a line. */
 const bar = (full: number, key: string): Grid =>

@@ -1,15 +1,13 @@
 import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
-import { layProps, mirrored } from '../../model/scene'
+import { boxed, layProps, mirrored } from '../../model/scene'
 import type { Placed, SceneStep, Special } from '../../model/scene'
 
 /** A pose is put together from parts, on a canvas as wide as the pet with the room on its sides. */
 const [WIDTH, HEIGHT, SIDE] = [28, 20, 2]
 
 const turned = (row: string) => [...row].reverse().join('')
-/** Blanks round it, so that it can be read over other things. */
-const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.map(({ length }) => length)), '.').replaceAll('.', ' '))
 
 /** From the horns to the chin, with nothing in the face. */
 const FACE_ROWS: Grid = [

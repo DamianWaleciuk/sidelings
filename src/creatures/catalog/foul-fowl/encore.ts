@@ -1,6 +1,6 @@
 import { once } from '../../model/late'
-import { halved, lay } from '../../model/scene'
-import { boxed, pose, props as curses } from './special'
+import { boxed, halved, lay } from '../../model/scene'
+import { pose, props as curses } from './special'
 import type { Grid } from '../../model/creature'
 import type { Placed, SceneStep, Special } from '../../model/scene'
 

@@ -102,7 +102,7 @@ const props = {
   star: ['..S..', '.SSS.', 'SSSSS', '.SSS.', '..S..'],
 } satisfies Special['props']
 
-/** TODO: the first big thing only this creature does. It winds up, does it and settles, in 3 to 5 seconds. Poses that functions make wait in a function too: see "Computed drawings" in src/creatures/CLAUDE.md. */
+/** TODO: the first big thing only this creature does. 28 to 45 steps of 80 to 400 ms (only the last may be longer), 22 or more different frames, 4.4 to 5 seconds in all. It winds up, does it and settles. Poses that functions make wait in a function too: see "Computed drawings" in src/creatures/CLAUDE.md. */
 export const SPECIAL: Special = {
   palette: { S: '#ffd24a' },
   props,

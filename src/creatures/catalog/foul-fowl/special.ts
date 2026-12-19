@@ -1,7 +1,7 @@
 import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
-import { layProps, mirrored } from '../../model/scene'
+import { boxed, layProps, mirrored } from '../../model/scene'
 import type { Placed, SceneStep, Special } from '../../model/scene'
 
 /** A pose is put together from parts, on a canvas as wide as the pet with the room on its sides. */
@@ -124,9 +124,6 @@ export const BEATS = once(() => [
   { ...pose({ body: 'sits', beak: 'wide', turn: 2, crest: 'half', wings: 'down' }), eyes: 'right', lift: 0 },
   { ...pose({ body: 'sits', beak: 'wide', turn: 2, crest: 'up', wings: 'half' }), eyes: 'right', lift: 0 },
 ] as const)
-
-/** Blanks round it, so that it can be read over the feathers. */
-export const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.map(({ length }) => length)), '.').replaceAll('.', ' '))
 
 /** So many rows of the whole frame from below in red; the bill and the eyes keep their colours. */
 const red = (rows: number): Grid =>

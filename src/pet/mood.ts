@@ -15,10 +15,10 @@ import { isInOwnWords, isReachingOut, reachingOutOf, sadMsOf } from './nature'
 import { clamUp, forgetWords, holdTongue, say, speakAgain } from './speech'
 
 const REACTION_MS = 4_000
-/** With nothing happening it plays one big scene, this long after it began to rest. */
+/** With nothing happening it plays one of its big scenes, this long after it began to rest. */
 export const IDLE_SCENE_MS = 25_000
 /** In a turn it plays one this long after the last, or after the turn began. */
-export const WORK_SCENE_MS = 2 * 60_000
+const WORK_SCENE_MS = 2 * 60_000
 /** But no sooner after anything else it did. */
 const SCENE_PAUSE_MS = 10_000
 /** With nothing happening it is bored next, and then takes a nap, or where the window is not known to have lost the focus begins anew. */
@@ -48,8 +48,8 @@ let settling: Timer | undefined
 let isTurnOn: boolean | undefined
 /** When a turn last began or ended; after a reload of the code, when the one that may be going on was first reckoned with. */
 let turnedAt: number | undefined
-/** The scene it last played, to its end or not, and when that began. */
-let played: { scene: Scene; at: number } | undefined
+/** The scene it last played, to its end or not, when that began, and what the pet is at while it plays. */
+let played: { scene: Scene; at: number; mine: Playing } | undefined
 
 /** What the pet is doing; read while drawing, it redraws on a change. What a reload left without its timer, such as a grave, is over: the pet rests. */
 export async function currentAct($: EngineInterface): Promise<Act> {
@@ -166,7 +166,7 @@ export async function playScene($: EngineInterface, during?: { mine: Playing; si
   const mine = begin('reaction')
   // Chosen only now, so that of two asked for at once each is another.
   const scene = SCENES.find(one => one !== played?.scene) ?? SCENES[0]
-  played = { scene, at }
+  played = { scene, at, mine }
   await show($, mine, scene)
   playFor($, mine, msOf(animations[scene]), () => endScene($, scene, id, during?.since))
 }
@@ -235,9 +235,10 @@ export async function growByRemark($: EngineInterface): Promise<void> {
   await grow($, EXP_PER_REMARK)
 }
 
-/** The end of an answer: what it feels about the work, or joy, and a big scene where the turn was long and not disliked. */
+/** The end of an answer: what it feels about the work, or joy, and a big scene where the turn was long and not disliked. One that plays already is that scene, and goes on. */
 export async function celebrate($: EngineInterface, durationMs: number, felt: Mood = 'happy'): Promise<void> {
-  await (durationMs >= LONG_TURN_MS && felt !== 'grumpy' ? playScene($) : react($, felt))
+  if (durationMs < LONG_TURN_MS || felt === 'grumpy') return react($, felt)
+  if (played === undefined || !isPlaying(played.mine)) await playScene($)
 }
 
 async function lightsOut($: EngineInterface): Promise<void> {

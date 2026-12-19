@@ -16,7 +16,7 @@ export type CreaturePalette = Palette & Readonly<Record<'O' | 'P', string>>
 /** One step of an animation: the grid shown, for how long, and how many dots to the right where there is room to walk. */
 export type Step = { grid: Grid; ms: number; x?: number }
 
-/** Steps played in a loop; the first one is also the still picture for reduced motion. */
+/** Steps played in a loop; the first one is also the still picture for reduced motion, but for those `playOf` has another of. */
 export type Animation = readonly [Step, ...Step[]]
 
 /** Stars: 1 is common, 5 the rarest. */

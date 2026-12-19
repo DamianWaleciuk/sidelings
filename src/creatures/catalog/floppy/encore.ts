@@ -1,4 +1,5 @@
-import { HUB, HUB_TURNED, SPARK, disk, rowsOf, solid } from './special'
+import { solid } from '../../model/scene'
+import { HUB, HUB_TURNED, SPARK, disk, rowsOf } from './special'
 import type { Pose } from './special'
 import type { Grid } from '../../model/creature'
 import type { Placed, SceneStep, Special } from '../../model/scene'

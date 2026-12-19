@@ -5,7 +5,7 @@ import type { HalfRows } from '../../model/recipe'
 import type { Placed, SceneStep, Special } from '../../model/scene'
 
 // From further away, so that there is room for a body under that head: 28 dots wide, from the fifth row of the frame.
-const [WIDTH, HEIGHT, TOP] = [28, 20, 4]
+const [WIDTH, HEIGHT] = [28, 20]
 
 const EYES = {
   open: ['..EE....EE..', '..EE....EE..'],

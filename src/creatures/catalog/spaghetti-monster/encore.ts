@@ -1,10 +1,8 @@
-import { CLEAR, lay, mirrored, solid } from '../../model/scene'
+import { boxed, lay, mirrored, solid } from '../../model/scene'
 import { at as framed, halvesOf, pose, props as scenery } from './special'
 import type { Parts } from './special'
 import type { Grid } from '../../model/creature'
 import type { Placed, SceneStep, Special } from '../../model/scene'
-
-const boxed = (rows: Grid): Grid => rows.map(row => row.replaceAll('.', CLEAR))
 
 /** Somebody sits in the dome and looks out. */
 const SAUCER: Grid = mirrored(['.....UUU', '....UUUU', '....U..U', '....U..U', '..VVVVVV', 'VVVVVVVV', 'VVYYVVYY', '..VVVVVV'])

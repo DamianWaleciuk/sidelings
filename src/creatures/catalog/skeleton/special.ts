@@ -1,7 +1,7 @@
 import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
-import { layProps, mirrored } from '../../model/scene'
+import { boxed, layProps, mirrored } from '../../model/scene'
 import type { Placed, SceneStep, Special } from '../../model/scene'
 
 /** A pose is put together from bones, on a canvas as wide as the pet with the room on its sides. */
@@ -10,8 +10,6 @@ const [WIDTH, HEIGHT, SIDE] = [28, 20, 2]
 const [SKULL_X, NECK] = [6, 12]
 
 const turned = (row: string) => [...row].reverse().join('')
-/** Blanks round it, so that it can be read over other bones. */
-const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.map(({ length }) => length)), '.').replaceAll('.', ' '))
 const upsideDown = (rows: Grid): Grid => [...rows].reverse()
 
 const JAW: Grid = ['OO......OO', 'OO.OOOO.OO', 'OOOOOOOOOO', '.OOOOOOOO.']

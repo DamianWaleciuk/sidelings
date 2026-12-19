@@ -1,5 +1,6 @@
 import { once } from '../../model/late'
-import { BEATEN, disk, solid } from './special'
+import { solid } from '../../model/scene'
+import { BEATEN, disk } from './special'
 import type { Pose } from './special'
 import type { Grid } from '../../model/creature'
 import type { Reactions } from '../../model/reactions'

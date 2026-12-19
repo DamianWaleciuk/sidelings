@@ -1,6 +1,6 @@
 import { EMPTY } from '../../model/creature'
 import { once } from '../../model/late'
-import { lay } from '../../model/scene'
+import { lay, solid } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
 import type { Placed, SceneStep, Special } from '../../model/scene'
@@ -242,9 +242,6 @@ export const SIGNATURE = once(() => [
   act({ marks: NOSE, high: 4.5, wide: 8 }, 'closed', 120),
   act({ marks: NOSE }, 'right', 280),
 ] as const)
-
-/** Nothing shows through it: what is between its first and its last dot is wiped out. */
-const solid = (grid: Grid): Grid => grid.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll(EMPTY, ' ')))
 
 type Round = { x?: number; up?: number; wide?: number; high?: number; marks?: readonly Mark[] }
 const around = (draw: (angle: number) => void, from = 0, to = 360) => {

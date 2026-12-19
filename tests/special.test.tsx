@@ -5,7 +5,7 @@ import rabbit from '../src/creatures/catalog/rabbit'
 import wolfit from '../src/creatures/catalog/wolfit'
 import { paint } from '../src/creatures/model/paint'
 import { playOf } from '../src/creatures/model/play'
-import { SCENES, both, halved, lay, layProps, light, mirrored, solid } from '../src/creatures/model/scene'
+import { SCENES, both, boxed, halved, lay, layProps, light, mirrored, solid } from '../src/creatures/model/scene'
 import { LANGUAGE_CODES } from '../src/language'
 import { IDLE_SCENE_MS } from '../src/pet/mood'
 import { createWalk } from '../src/ui/panel/walk'
@@ -39,6 +39,7 @@ test('a whole drawing is cut into halves, each from its outer edge, and a solid 
   expect(halved(['ABCD', '..E.'])).toEqual({ left: { 0: 'AB', 1: '..' }, right: { 0: 'DC', 1: '.E' } })
   expect(both({ 2: 'AB' })).toEqual({ left: { 2: 'AB' }, right: { 2: 'AB' } })
   expect(lay(['AAAAAA', 'AAAAAA'], solid(['.B..B.', '..B...']), 0, 0)).toEqual(['AB..BA', 'AABAAA'])
+  expect(lay(['AAAAAA', 'AAAAAA'], boxed(['.B..B.', '..B']), 0, 0)).toEqual(['.B..B.', '..B...'])
 })
 
 test('a light colours what is drawn and nothing else', () => {
@@ -56,14 +57,19 @@ test('Wolfit is electrified from the ears down before it turns golden, with no l
   for (const { grid } of special) expect(grid.slice(-5).map(row => row.slice(middle - 2, middle + 2)).join('')).not.toMatch(/[ZGYA]/)
 })
 
-for (const [id, { animations, lines, acts, idles }] of Object.entries(CREATURES)) {
+for (const [id, pet] of Object.entries(CREATURES)) {
+  const { animations, lines, acts, idles } = pet
   const { special, encore, work } = animations
-  for (const [name, scene] of [['first', special], ['second', encore]] as const) {
+  for (const [name, mood] of [['first', 'special'], ['second', 'encore']] as const) {
     test(`the ${name} scene of ${id} is an event`, () => {
+      const scene = animations[mood]
       // At its height over a quarter of the frame is another than when it just sits.
       const sitting = acts.breathe[0].grid.join('')
-      const changed = scene.map(({ grid }) => [...grid.join('')].filter((key, at) => key !== sitting[at]).length / sitting.length)
-      expect(Math.max(...changed)).toBeGreaterThan(0.25)
+      const changeIn = (grid: Grid) => [...grid.join('')].filter((key, at) => key !== sitting[at]).length / sitting.length
+      const height = Math.max(...scene.map(({ grid }) => changeIn(grid)))
+      expect(height).toBeGreaterThan(0.25)
+      // With reduced motion that step is all there is of it, so that the line after it is about something seen.
+      expect(changeIn(playOf(pet, { mood, id: 1 }).still.grid)).toBe(height)
       // It is played by the clock and is in no loop. A few poses it may share, as it begins or ends as the creature sits.
       const loops = [...idles, work].flat().map(({ grid }) => grid)
       expect(scene.filter(({ grid }) => loops.includes(grid))).toEqual([])
@@ -176,6 +182,7 @@ function start([$, on]: Test, saved: Record<string, unknown> = {}) {
     fail: () => $.tool.call({ tool: 'Bash', command: 'false' }),
     startTurn: () => $.turn.start({ text: 'build it', turnId: 'turn' }),
     stopTurn: () => $.turn.complete({ answer: '', durationMs: 1_000, isAborted: true, turnId: 'turn', reason: 'aborted' }),
+    endTurn: (durationMs: number) => $.turn.complete({ answer: 'Here it is.', durationMs, isAborted: false, turnId: 'turn', reason: 'answer' }),
   }
 }
 
@@ -205,20 +212,30 @@ test('a scene ends with a line about it, also said by a hungry pet', async (...a
 for (const [what, act] of [
   ['a click', 'pet'],
   ['bed', 'sleep'],
-  ['hiding it', 'pets hide'],
   ['another creature', 'pets dragon'],
   ['the same creature again', 'pets rabbit'],
   ['the grave', 'grave'],
 ] as const) {
   test(`a scene that is cut short by ${what} has no line`, async (...args) => {
-    const { clock, run, told } = start(args)
+    const { clock, run, told, moods } = start(args)
     await run('special')
     await clock.advance(1_000)
     await run(act)
     await clock.advance(PLAYED)
     expect(told()).toEqual([])
+    // Other things keep some of these silent too. So what tells that the scene was cut is that nothing came as it would have ended.
+    expect(moods.filter(({ at }) => at === PLAYED)).toEqual([])
   })
 }
+
+test('a pet that is hidden during a scene says no line about it', async (...args) => {
+  const { clock, run, told } = start(args)
+  await run('special')
+  await clock.advance(1_000)
+  await run('pets hide')
+  await clock.advance(PLAYED)
+  expect(told()).toEqual([])
+})
 
 test('a creature chosen in another session tells nothing of a scene it did not play', async (...args) => {
   const { clock, run, entries, opened } = start(args, { settings: { pet: 'dragon' } })
@@ -271,6 +288,22 @@ test('something that happens in a turn puts a scene off only for a moment', asyn
   expect(rested).toBeGreaterThan(110_000)
   expect(rested).toBeLessThan(2 * MINUTE)
   expect(scenes().map(({ at }) => at)).toEqual([rested + 10_000])
+})
+
+test('a long turn that ends during a scene lets it go on, as the joy over the turn', async (...args) => {
+  const { clock, begin, startTurn, fail, endTurn, scenes, told, opened } = start(args)
+  await begin()
+  await startTurn()
+  await clock.advance(105_000)
+  // What it says now keeps it from speaking at the end of the turn, where that bubble would be in the way of the line.
+  await fail()
+  await clock.advance(16_000)
+  expect(scenes()).toEqual([{ mood: 'special', at: 2 * MINUTE }])
+  await endTurn(121_000)
+  await clock.advance(PLAYED)
+  expect(scenes().length).toBe(1)
+  expect(told().length).toBe(1)
+  expect(opened.at(-1)?.at).toBe(2 * MINUTE + PLAYED)
 })
 
 test('after a turn that came and went during a scene, boredom counts from its end', async (...args) => {

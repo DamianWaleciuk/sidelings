@@ -1,15 +1,12 @@
 import { EMPTY } from '../../model/creature'
 import { once } from '../../model/late'
-import { layProps } from '../../model/scene'
+import { layProps, solid } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
 import type { Placed, SceneStep, Special } from '../../model/scene'
 
 // A pose is put together from parts, on a canvas as wide as the frame: the dino with the room on both its sides.
 const [WIDTH, HEIGHT, SIDE] = [28, 20, 2]
-
-/** Nothing shows through it: what is between its first and its last dot is wiped out. */
-const solid = (grid: Grid): Grid => grid.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll(EMPTY, ' ')))
 
 /** All have the eye at the same dot, and a skull that sinks over it like a sad brow. */
 const HEADS = {

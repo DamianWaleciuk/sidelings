@@ -1,5 +1,5 @@
 import { once } from '../../model/late'
-import { lay, mirrored } from '../../model/scene'
+import { lay, mirrored, solid } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Placed, SceneStep, Special } from '../../model/scene'
@@ -196,9 +196,6 @@ const WRONG_BENT = once(() => over(
   whole(['.........HHH', 'HHHHHHHHHHH', 'HHHHHHHHH'], 16),
 ))
 const looking = (y: number): Grid => over(WRONG(), moved(EYES, 0, y))
-
-/** Nothing shows through it: what is between its first and its last dot is wiped out. */
-const solid = (grid: Grid): Grid => grid.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll('.', ' ')))
 
 const props = once(() => ({
   goat: solid(GOAT()),

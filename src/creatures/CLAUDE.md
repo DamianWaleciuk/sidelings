@@ -73,7 +73,7 @@ A recipe is the LEFT HALF of the sitting pose, where the eyes and the mouth are,
 - A creature seen from the side, such as the snail, has a `faceWidth`: its drawings are whole then, 20, 24 or 28 dots wide, and it faces left, towards the prompt. Only its eyes and mouth are mirrored, within the first `faceWidth` columns, and to go right it is turned round. `right` rows and `step` are not for it. With `hasOneEye` only the near eye is drawn, as the capybara's; the mouth is still mirrored. With `hasEyeLine` the open eye is a dash, round only while it looks about.
 - A `lift` higher than the 4 rows of the hop cuts the top of the creature off.
 - A scene (`special.ts`, `encore.ts`) is made of steps: the creature in a pose, moved by `x` dots (even) and `lift` (best by 4), with props from `props` behind or over it, at dots of the whole frame, the four rows of the hop included. It must not need more room than that frame, so the creature moves aside, sinks or is gone (`isGone`). In a prop `.` lets through and a blank wipes out. Those under `lit` only colour what is drawn there, such as the currents that run over Wolfit. Keep light from between the legs: it reads as a puddle. Its `palette` holds only keys the creature does not use, nor, in the second scene, the first. Place props on whole characters (even `x`, `y` by 4) where their colour matters.
-- For scenes there are helpers in `model/scene.ts`, so write none of your own: `halved` makes the `left` and `right` of a step from a whole drawing of the creature, `both` gives both sides the same rows, `mirrored` makes a whole prop of its left half, and `solid` has nothing show through a prop between the ends of its rows.
+- For scenes there are helpers in `model/scene.ts`, so write none of your own: `halved` makes the `left` and `right` of a step from a whole drawing of the creature, `both` gives both sides the same rows, `mirrored` makes a whole prop of its left half, `solid` has nothing show through a prop between the ends of its rows, and `boxed` nowhere in its box.
 - Red that runs or drips reads as blood: give paint, juice and the like another colour.
 - `squashRow` is left out to breathe and repeated to stretch, so pick a row of plain sides. What is above it moves down a row then, into other characters: see that no teeth or bib swallow the mouth.
 - Outlines read better than filled shapes; one solid spot of a second colour, such as teeth, a bill or a tail, tells the animal at once. Join every part to the next: loose pieces do not read.
@@ -90,6 +90,7 @@ The owner finds still or sparse animations boring, and wants each scene to be a 
 | `special`, `encore` | 28 to 45 | 22 or more, with 8 drawings of the body itself | 4.4 to 5 s |
 | `risen` | 12 or more | | 1.2 to 2.5 s |
 
+- The tests hold `encore` to its steps, frames and length, not to the 8 drawings. Of `special` they ask only 3 to 5 s and 7 different frames, as some older ones have less than the table says.
 - A step takes 80 to 400 ms, only the last one may take longer. Quick, a short stop, quick again.
 - The body acts, and props answer to it. It winds up before a large move and goes past it, then settles; crest, ears and tail follow a step late.
 - A limb goes through the poses in between, up and down.

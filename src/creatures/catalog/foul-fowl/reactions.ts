@@ -1,9 +1,9 @@
 import { once } from '../../model/late'
-import { layProps } from '../../model/scene'
+import { boxed, layProps } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Reactions } from '../../model/reactions'
-import { BEATS, boxed, CROUCHING, FLAT, LOW, pose } from './special'
+import { BEATS, CROUCHING, FLAT, LOW, pose } from './special'
 
 /** Plucked on this side: the crest and half of the wing are gone. */
 const PLUCKED: HalfRows = {

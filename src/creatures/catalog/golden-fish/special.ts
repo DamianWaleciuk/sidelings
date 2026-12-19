@@ -1,6 +1,6 @@
 import { EMPTY } from '../../model/creature'
 import { once } from '../../model/late'
-import { layProps } from '../../model/scene'
+import { layProps, solid } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
 import type { Placed, SceneStep, Special } from '../../model/scene'
@@ -184,8 +184,6 @@ export const SIGNATURE = once(() => [
   act({ tail: 'halfUp' }, 'smiling', 280),
 ] as const)
 
-/** Nothing shows through it: what is between its first and its last dot is wiped out. */
-export const solid = (grid: Grid): Grid => grid.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll(EMPTY, ' ')))
 const keyed = (grid: Grid, key: string): Grid => grid.map(row => row.replace(/[^. ]/g, key))
 /** Only the eye keeps its colour. */
 const charred = (grid: Grid): Grid => grid.map(row => row.replace(/[^. E]/g, 'D'))
