@@ -16,21 +16,23 @@ export default createCreature({
     O: '#eceff4', // bones
     M: '#eceff4',
     P: '#ffdf6b', // its ticket
-    E: '#7cc0ff', // a light deep in the sockets
+    E: '#b4d88a', // a mossy light in the sockets
+    V: '#5f9f58', // moss that grew on it while it waited
+    F: '#ff9fc0', // the flower in the moss
   },
   half: [
-    '........OOOO',
-    '......OOOOOO',
-    '.....OOOOOOO',
-    '....OO....OO',
-    '....OO....OO',
-    '....OO....OO',
-    '....OO....O.',
-    '....OO....O.',
-    '.....OOOOOOO',
-    '......OO.O..',
-    '......O.....',
+    '........V.F.',
+    '......OOVVFF',
+    '.....OOOVVFF',
+    '.....O....OO',
+    '.....O....OO',
+    '.....O....OO',
+    '.....O....O.',
+    '.....O....O.',
+    '......O.OOOO',
+    '.......O....',
     '.......OOOOO',
+    '........OOOO',
     '...........O',
     '...OOOOOOOOO',
     '..O........O',
@@ -68,17 +70,17 @@ export default createCreature({
   signature: SIGNATURE,
   special: SPECIAL,
   reactions: REACTIONS,
-  squashRow: 2, // in the forehead, so that the eyes keep to their characters
-  // The top of its skull comes loose.
-  twitch: { 0: '......OOOO.O' },
+  squashRow: 4, // over the eyes, so that they keep to their characters
+  // The flower turns to the side.
+  twitch: { 0: '.......V..FF', 1: '......OOVFFF' },
   // The jaw hangs, with room for a tear, the ribs lie upon each other and the arms on the ground.
   sad: {
-    8: '....OO....OO',
-    9: '....OO....O.',
+    8: '.....O....OO',
+    9: '.....O....O.',
     10: '.....O......',
     11: '.....O......',
-    12: '.....OO...O.',
-    13: '......OOOOOO',
+    12: '......O...O.',
+    13: '.......OOOOO',
     14: '...........O',
     15: '...OOOOOOOOO',
     16: '..O.OOOOOOOO',

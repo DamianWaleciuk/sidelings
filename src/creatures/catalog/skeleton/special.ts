@@ -13,19 +13,20 @@ const turned = (row: string) => [...row].reverse().join('')
 const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.map(({ length }) => length)), '.').replaceAll('.', ' '))
 const upsideDown = (rows: Grid): Grid => [...rows].reverse()
 
-const JAW: Grid = ['OO........OO', 'OO.O.OO.O.OO', 'OOOOOOOOOOOO', '.OOOOOOOOOO.']
+const JAW: Grid = ['OO......OO', 'OO.OOOO.OO', 'OOOOOOOOOO', '.OOOOOOOO.']
 
 const BONES = {
-  skull: mirrored(['....OOOO', '..OOOOOO', '.OOOOOOO', 'OO    OO', 'OO    OO', 'OO    OO', 'OO    O ', 'OO    O ', '.OOOOOOO', '..OO.O..']),
+  // Tall and narrow, with moss on the crown and a flower in it. They are in the upper row of characters alone, so that they keep their colours.
+  skull: mirrored(['....V.F.', '..OOVVFF', '.OOOVVFF', '.O    OO', '.O    OO', '.O    OO', '.O    O ', '.O    O ', '..O OOOO']),
   // On its hinges: shut, ajar, and as wide as it goes.
-  shut: ['..O..........O..', '...OOOOOOOOOO...'],
-  ajar: ['..O          O..', '..O          O..', '..OO.O....O.OO..', '...OOOOOOOOOO...'],
-  wide: ['..O          O..', '..O          O..', '..O          O..', '..O          O..', '..OO O OO O OO..', '...OOOOOOOOOO...'],
-  aside: ['O..........O....', '.OOOOOOOOOO.....'],
-  // Off them, and put back the wrong way up.
+  shut: ['...O        O...', '...OOOOOOOOOO...', '....OOOOOOOO....'],
+  ajar: ['...O        O...', '...O        O...', '...O        O...', '...OOOOOOOOOO...', '....OOOOOOOO....'],
+  wide: ['...O        O...', '...O        O...', '...O        O...', '...O        O...', '...O        O...', '...OOOOOOOOOO...', '....OOOOOOOO....'],
+  aside: ['.O          O...', '.OOOOOOOOOO.....', '..OOOOOOOO......'],
+  // Off them, and put back the wrong way up, with room round it.
   jaw: boxed(JAW),
-  jawOver: boxed(upsideDown(JAW)),
-  // The same in its lap, with room round it.
+  jawOver: boxed(['', ...upsideDown(JAW).map(row => `..${row}..`), '', '']),
+  // The same in its lap.
   lap: boxed(['', ...JAW.map(row => `..${row}..`), '']),
   lapOver: boxed(['', ...upsideDown(JAW).map(row => `..${row}..`), '']),
 
@@ -65,8 +66,8 @@ const BONES = {
   femurTilted: ['....OO.', '...OOOO', '....OOO', '...OO..', '..OO...', 'OOO....', 'OOOO...', '.OO....'],
   shin: ['OO.OO', 'OOOOO', '.OOO.', '..O..', '..O..', '..O..', '.OOO.', 'OOOOO', 'OO.OO'],
   hand: ['O.O.O', 'O.O.O', 'OOOOO', '.OOO.'],
-  // From the top of the skull down to the eye.
-  crack: ['  ...', '.  ..', '..  .', '   ..'],
+  // Down the forehead.
+  crack: ['   .', '.  .', '  ..', '.  .'],
 
   // Its eyes, when the skull is not where it belongs.
   open: ['.EE......EE.', '.EE......EE.'],
@@ -123,7 +124,7 @@ export function pose({ body = 'sits', sway = 0, skull: [x, y] = [0, 0], jaw = 's
     ...loose,
     [left, 0, ARMS[left]],
     [right, WIDTH - widthOf(right), ARMS[right], 'flip'],
-    ...(jaw === 'none' ? [] : jaw === 'over' ? [['jawOver', SKULL_X + 2 + x, 10 + y] as const] : [[jaw, SKULL_X + x, 10 + y] as const]),
+    ...(jaw === 'none' ? [] : jaw === 'over' ? [['jawOver', SKULL_X + 1 + x, 9 + y] as const] : [[jaw, SKULL_X + x, 9 + y] as const]),
     ...skullAt(SKULL_X + x, y, look),
     // A fist under the chin is in front of it.
     ...(left === 'chin' ? [['chin', 0, ARMS.chin] as const] : []),
@@ -145,16 +146,16 @@ export const SIGNATURE = [
   act({ arms: ['half', 'hit'], sway: 1, jaw: 'ajar' }, 'smiling', 100),
   act({ arms: 'half', jaw: 'ajar', skull: [0, 1] }, 'closed', 80),
   act({ arms: 'up', jaw: 'wide', body: 'slumps' }, 'closed', 320),
-  act({ arms: 'half', jaw: 'none', loose: [['lap', 6, 11]] }, 'open', 80),
-  act({ arms: 'holds', jaw: 'none', skull: [0, 1], loose: [['lap', 6, 14]] }, 'open', 280),
-  act({ arms: 'holds', jaw: 'none', loose: [['lap', 6, 14]] }, 'left', 160),
-  act({ arms: 'holds', jaw: 'none', skull: [0, 1], loose: [['lap', 6, 14]] }, 'right', 160),
+  act({ arms: 'half', jaw: 'none', loose: [['lap', 7, 11]] }, 'open', 80),
+  act({ arms: 'holds', jaw: 'none', skull: [0, 1], loose: [['lap', 7, 14]] }, 'open', 280),
+  act({ arms: 'holds', jaw: 'none', loose: [['lap', 7, 14]] }, 'left', 160),
+  act({ arms: 'holds', jaw: 'none', skull: [0, 1], loose: [['lap', 7, 14]] }, 'right', 160),
   act({ arms: 'lifts', jaw: 'over', skull: [0, 1] }, 'closed', 100),
   act({ arms: 'rest', jaw: 'over' }, 'smiling', 320),
   act({ arms: 'lifts', jaw: 'over' }, 'crossed', 160),
-  act({ arms: 'holds', jaw: 'none', loose: [['lapOver', 6, 13]] }, 'left', 120),
+  act({ arms: 'holds', jaw: 'none', loose: [['lapOver', 7, 13]] }, 'left', 120),
   act({ arms: 'lifts', skull: [0, 1] }, 'closed', 100),
-  act({ arms: ['half', 'rest'] }, 'wink', 260),
+  act({ arms: 'low' }, 'smiling', 260),
 ] as const
 
 /** Filled, with the number left out of it. The wrong way up it is another number. */
@@ -227,11 +228,11 @@ const CALLED: Placed = ['called', -2, 0]
 
 /** It waits for its turn while the years go by, and a spider knits it a scarf. The bell! It falls to pieces for joy, and its ticket was upside down. */
 export const SPECIAL: Special = {
-  palette: { C: '#c9a6ff', U: '#ffc94a', L: '#fff1b0', N: '#5f78d8', W: '#8e9cb8', V: '#63c872', F: '#ff8fb8', H: '#a8804e', S: '#9a6be0', K: '#f0605a', A: '#ffb52e', D: '#6fe08a' },
+  palette: { C: '#c9a6ff', U: '#ffc94a', L: '#fff1b0', N: '#5f78d8', W: '#8e9cb8', H: '#a8804e', S: '#9a6be0', K: '#5aa78c', A: '#ffb52e', D: '#6fe08a' },
   props,
   steps: [
-    scene({ arms: ['rest', 'half'], look: 'right' }, 180, [['clockOne', -2, 0], ['ticket', 18, 4]]),
-    scene({ arms: ['rest', 'half'], look: 'left', skull: [0, 1] }, 180, [['clockOne', -2, 0], ['ticket', 18, 4]]),
+    scene({ arms: ['rest', 'half'], skull: [-2, 0], look: 'right' }, 180, [['clockOne', -2, 0], ['ticket', 18, 0]]),
+    scene({ arms: ['rest', 'half'], look: 'left', skull: [-2, 1] }, 180, [['clockOne', -2, 0], ['ticket', 18, 0]]),
     ...YEARS,
     scene(ASLEEP, 80, [...OLD, ['spider', 8, 0]]),
     ...KNITTING,
@@ -244,10 +245,10 @@ export const SPECIAL: Special = {
     scene({ body: 'hangs', arms: 'half', jaw: 'ajar', look: 'smiling' }, 80, [['ticket', 18, 4]]),
     scene({ body: 'hangs', arms: 'up', jaw: 'shut', look: 'large' }, 100, [['ticket', 18, 0]], { lift: 4 }),
     // Too much joy for so few joints.
-    heap('large', [['ribs', 6, 8], ['hand', 0, 2], ['hand', 23, 0], ['femurTilted', 0, 10], ['femurTilted', 21, 10, 'flip'], ['skull', 6, -1]], 80),
-    heap('crossed', [['ribs', 6, 12], ['femurTilted', 0, 2, 'flip'], ['femurTilted', 21, 4], ['hand', 1, 14], ['jaw', 8, 0], ['skull', 6, 4]], 100),
-    heap('crossed', [['femur', 0, 16], ['femur', 16, 16], ['shin', 1, 8], ['hand', 22, 12], ['jaw', 8, 16], ['skull', 6, 4]], 80),
-    heap('crossed', [['femur', 0, 16], ['femur', 16, 16], ['hand', 1, 12], ['hand', 22, 12], ['jawOver', 8, 16], ['skull', 6, 8]], 180),
+    heap('large', [['ribs', 6, 8], ['hand', 0, 2], ['hand', 23, 0], ['femurTilted', 0, 10], ['femurTilted', 21, 10, 'flip'], ['skull', 6, 0]], 80),
+    heap('crossed', [['ribs', 6, 12], ['femurTilted', 0, 2, 'flip'], ['femurTilted', 21, 4], ['hand', 1, 14], ['jaw', 9, 0], ['skull', 6, 4]], 100),
+    heap('crossed', [['femur', 0, 16], ['femur', 16, 16], ['shin', 1, 8], ['hand', 22, 12], ['jaw', 9, 16], ['skull', 6, 4]], 80),
+    heap('crossed', [['femur', 0, 16], ['femur', 16, 16], ['hand', 1, 12], ['hand', 22, 12], ['jaw', 9, 16, 'flip'], ['skull', 6, 8]], 180),
     // Like this?
     heap('left', [['ribs', 6, 0], ['hand', 1, 0], ['hand', 22, 0], ['femurTilted', 1, 4, 'flip'], ['femurTilted', 20, 4], ['shin', 0, 11], ['shin', 23, 11], ['skull', 6, 8]], 200),
     heap('right', [['ribs', 6, 0], ['hand', 0, 4], ['hand', 23, 4], ['femurTilted', 1, 4], ['femurTilted', 20, 4, 'flip'], ['shin', 0, 11], ['shin', 23, 11], ['skull', 6, 8]], 160),

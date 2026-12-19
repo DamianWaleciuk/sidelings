@@ -40,7 +40,7 @@ export const PERSONALITY: Personality = {
   kind: [
     "You're quicker than you think. Ask any piece of amber.",
     "Rest as long as you like. I'll let the seasons know.",
-    "I've met everybody since the wheel. You're my favourite.",
+    "I've met everybody since fire. You're my favourite.",
     "Your idea isn't late. Fire took us a while as well.",
     'Sit here by me. This end of the century gets the sun.',
   ],
@@ -65,7 +65,7 @@ export const PERSONALITY: Personality = {
     tests: ['A slow test suite! At last, somebody my own speed.', "Run them all, please. I'll hold your coat until it felts."],
     bug: ['That bug? I knew it as an egg. Such good manners.', "It's been there since version one. We send each other cards."],
     login: ["'Session expired.' After an hour! Poor little thing.", "Forgot the password? It'll come. My name took me a reign."],
-    database: ["A long query? Good. I'll plant something meanwhile.", "Sorted by date! I'm further down. Further. Mind the ferns."],
+    database: ["A long query? Good. I'll plant something meanwhile.", "Sorted by date! I'm lower. Lower. Mind the trilobites."],
     design: ['Is beige back? I left mine on. One never knows.', 'Such a modern button. The stone ones were, too.'],
     refactor: ['You moved the walls. Continents do that. Just as neat.', "'Old code', you call it. It still has its milk teeth."],
     release: ["It's out? I'll try the next one. I told the wheel so, too.", "Release day! I've saved a firework. I think it hatched."],

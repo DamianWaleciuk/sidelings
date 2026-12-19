@@ -16,7 +16,7 @@ export const ABOUT: Abouts = {
   de: {
     name: 'Skelett',
     character: 'Es wartet schon so lange, dass nur die Knochen geblieben sind, und das macht ihm gar nichts aus. Höflich, heiter und niemals in Eile.',
-    hobby: 'in Wartezimmern sitzen',
+    hobby: 'in Wartesälen sitzen',
     dishes: ['alter Donut', 'kalter Kaffee', 'Knochenbrühe', 'Kürbis'],
   },
   es: {

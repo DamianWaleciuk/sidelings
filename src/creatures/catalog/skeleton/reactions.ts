@@ -5,7 +5,7 @@ import type { Reactions } from '../../model/reactions'
 import { built, pose, skullAt, within } from './special'
 
 /** A crack in the skull, one arm off and half of the ribs broken. */
-const BEATEN = built([['broken', 0, 12], ['low', 0, 13], ['femurTilted', 19, 12, 'flip'], ['aside', 6, 10], ...skullAt(6, 0), ['crack', 10, 0]])
+const BEATEN = built([['broken', 0, 12], ['low', 0, 13], ['femurTilted', 19, 12, 'flip'], ['aside', 6, 9], ...skullAt(6, 0), ['crack', 17, 0]])
 
 /** Of the waiting room: a back of two boards, a seat and two legs. */
 const BENCH: Grid = mirrored([
@@ -35,14 +35,14 @@ const props = {
   plankOver: [...PLANK].reverse(),
   plankTilted: ['HHH.........', 'HHHHHH......', '..HHHHHHH...', '.....HHHHHHH', '........HHHH'],
   /** Its skull, small, on the seat. */
-  head: mirrored([' .OOOO', ' OOOOO', 'OOOOOO', 'OO  OO', 'OO  OO', 'OO  O ', 'OOOOOO', ' OOOOO', '  O O ', '  OOOO']),
+  head: mirrored(['   V F', ' OVVFF', 'OOVVFF', 'OOOOOO', 'OO  OO', 'OO  OO', 'OO  O ', 'OO  OO', ' OOOOO', '  O   ', '  OOOO', '   OOO']),
   eyes: ['EE....EE', 'EE....EE'],
   eyesShut: ['', 'EE....EE'],
   splinters: ['H..H', '.H..', '..H.', 'H..H'],
 } satisfies Reactions['props']
 
 /** The grave, moved aside by so many dots, with the eyes of the skull. */
-const waiting = (ms: number, x = 0, eyes?: 'eyes' | 'eyesShut') => ({ isGone: true, over: [['grave', x, 0], ...(eyes === undefined ? [] : [[eyes, 8 + x, 12] as const])] as Placed[], ms })
+const waiting = (ms: number, x = 0, eyes?: 'eyes' | 'eyesShut') => ({ isGone: true, over: [['grave', x, 0], ...(eyes === undefined ? [] : [[eyes, 8 + x, 13] as const])] as Placed[], ms })
 
 /** The bench it waited on. It stands up right through the seat, and brushes the splinters off its shoulders. */
 export const REACTIONS: Reactions = {
@@ -54,7 +54,7 @@ export const REACTIONS: Reactions = {
     count: 5,
   },
   hurt: { left: within(BEATEN.left), right: within(BEATEN.right), mouth: 'flat' },
-  grave: layProps(Array<string>(20).fill('.'.repeat(24)), props, [['bench', 0, 5], ['head', 6, 5]]),
+  grave: layProps(Array<string>(20).fill('.'.repeat(24)), props, [['bench', 0, 5], ['head', 6, 4]]),
   props,
   risen: [
     waiting(240),
@@ -63,7 +63,7 @@ export const REACTIONS: Reactions = {
     waiting(160, 0, 'eyes'),
     waiting(80, 2, 'eyes'),
     waiting(80, -2, 'eyes'),
-    { ...pose({ arms: 'low', body: 'sinks', skull: [0, 4] }), eyes: 'none', lift: -8, over: [['bench', 0, 9]], ms: 80 },
+    { ...pose({ arms: 'low', body: 'sinks', skull: [0, 4] }), eyes: 'none', lift: -8, over: [['bench', 0, 9], ['head', 6, 4], ['eyes', 8, 9]], ms: 80 },
     { ...pose({ arms: 'half', look: 'closed' }), eyes: 'none', lift: -4, over: [['seat', 0, 16]], ms: 80 },
     // Straight through the middle of it.
     { ...pose({ body: 'hangs', arms: 'up', jaw: 'ajar' }), lift: 4, over: [['plankTilted', -2, 8], ['plankTilted', 14, 8, 'flip'], ['splinters', 0, 16], ['splinters', 20, 16, 'flip']], ms: 160 },
