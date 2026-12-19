@@ -1,7 +1,7 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
 import { ABOUT } from './about'
-import { ENCORE } from './encore'
+import { EAR_FLAT, ENCORE, TAIL_GONE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -43,14 +43,6 @@ const TAIL_DOWN: HalfRows = {
   17: 'D.D.D.DDO.OOO.',
   18: 'DD.D.D.DOO...O',
   19: '.DDDDDD..OOOOO',
-}
-
-/** What is left in front once the tail is behind. */
-const TAIL_GONE: HalfRows = {
-  16: '....O.........',
-  17: '....O.OOO.....',
-  18: '....OO...O....',
-  19: '.....OOOOOOOOO',
 }
 
 const EARS_DOWN: HalfRows = {
@@ -135,11 +127,6 @@ export default createCreature({
   encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 15,
-  twitch: {
-    1: '.......OO.....',
-    2: '.OOOOOO.......',
-    3: 'O.............',
-    4: '.OOO..........',
-  },
+  twitch: EAR_FLAT,
   sad: EARS_DOWN,
 })

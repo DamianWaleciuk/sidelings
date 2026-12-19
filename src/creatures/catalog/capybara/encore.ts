@@ -3,8 +3,8 @@ import type { HalfRows } from '../../model/recipe'
 import type { Placed, SceneStep, Special } from '../../model/scene'
 
 const BLANK = '........................'
-const EAR_BACK: HalfRows = { 0: BLANK, 1: '..........OOOO..........', 2: '..OOOOOOOO....OOOO......' }
-const EAR_UP: HalfRows = { 0: '...........OO...........', 1: '..........O..O..........', 2: '..OOOOOOOOO...OOOO......' }
+export const EAR_BACK: HalfRows = { 0: BLANK, 1: '..........OOOO..........', 2: '..OOOOOOOO....OOOO......' }
+export const EAR_UP: HalfRows = { 0: '...........OO...........', 1: '..........O..O..........', 2: '..OOOOOOOOO...OOOO......' }
 
 /** Under the weight its head sinks, and the eye with it. */
 const SUNK: HalfRows = {
@@ -18,16 +18,16 @@ const HEAVY: HalfRows = {
   15: '..OOOOOOOOOOOOOOOOOOOOOO',
 }
 const HEAVY_EAR: HalfRows = { ...HEAVY, 2: BLANK, 3: '..........OOOO..........', 4: '..OOOOOOOO....OOOO......' }
-/** As flat as a loaf. */
+/** As flat as a loaf. The line of its head is higher over the eye, to leave it a character of its own. */
 const FLAT: HalfRows = {
-  ...Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(row => [row, BLANK])), 7: '..........OOOO..........', 8: '..OOOOOOOO....OOOOOO....', 9: '.O..................OO..', 10: 'O.....................O.', 11: 'D.DD..........D.D......O',
-  12: 'DDDD.EEE.....D.D.......O', 13: 'DDD...............OOO..O', 14: '.OO.............OO...OOO', 15: '...OOOOOOOOOOOOOOOOOOOOO',
+  0: BLANK, 1: BLANK, 2: BLANK, 3: BLANK, 4: BLANK, 5: BLANK, 6: BLANK, 7: '....OOOOOOOOOO..........', 8: '..OO..........OOOOOO....', 9: '.O..................OO..', 10: 'O.....................O.', 11: 'D.DD.EEE......D.D......O',
+  12: 'DDDD.........D.D.......O', 13: 'DDD...............OOO..O', 14: '.OO.............OO...OOO', 15: '...OOOOOOOOOOOOOOOOOOOOO',
 }
-const FLAT_EAR: HalfRows = { ...FLAT, 6: '...........OO...........', 7: '..........O..O..........', 8: '..OOOOOOOOO...OOOOOO....' }
+const FLAT_EAR: HalfRows = { ...FLAT, 6: '...........OO...........', 7: '....OOOOOOO..O..........' }
 /** It has noticed, and that is all. */
 const looks = (body: HalfRows): HalfRows => ({ ...body, 8: 'DDDD..EE......D.D.....O.', 9: 'DDD...EE.....D.D.......O' })
 /** The same under the tower: an eye for the large one, and no more. */
-const peeks = (body: HalfRows): HalfRows => ({ ...body, 10: 'O.....EE..............O.', 11: 'D.DD..EE......D.D......O', 12: 'DDDD.........D.D.......O' })
+const peeks = (body: HalfRows): HalfRows => ({ ...body, 10: 'O.....EE..............O.', 11: 'D.DD..EE......D.D......O' })
 
 /** A bird that sits, one with its wings up and one with its wings down, all in one colour. */
 const SITS: Grid = ['...RRR..', 'AAR RRR.', '..RRRRRR', '..RRRRR.']

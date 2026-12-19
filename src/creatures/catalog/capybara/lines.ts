@@ -262,7 +262,7 @@ export const LINES: Lines = {
       "Le sol est monté, puis redescendu. C'est gentil de sa part.",
     ],
     encore: [
-      "C'étaient des oiseaux ? J'ai cru à une pensée profonde.",
+      "C'étaient des oiseaux ? J'ai cru à de lourdes pensées.",
       "On m'a laissé un œuf. Il a déjà quitté le nid. Ça file.",
     ],
   },

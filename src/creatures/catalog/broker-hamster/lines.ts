@@ -32,11 +32,11 @@ export const LINES: Lines = {
     ],
     special: [
       'PRICE +900%! Then -900%! I screamed both times! Habit!',
-      "Straight up, straight down! I kept the bill! It's a lunch!",
+      "Straight up, straight down! I kept one note! That's lunch!",
     ],
     encore: [
       'WHEEL +300%! It paid by the lap! Then it fired me! Upwards!',
-      'I left the market early! Via your screen! My legs held!',
+      'I left the market early! Via your screen! My legs stayed in!',
     ],
   },
   pl: {
@@ -106,7 +106,7 @@ export const LINES: Lines = {
     ],
     special: [
       'KURS +900%! Dann -900%! Zweimal geschrien! Reine Routine!',
-      'Rauf, runter, aus! Ein Schein blieb übrig! Das wird Mittag!',
+      'Rauf, runter, aus! Ein Schein blieb! Mein Mittagessen!',
     ],
     encore: [
       'LAUFRAD +300%! Es zahlte pro Runde! Und dann flog ich raus!',
@@ -184,7 +184,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'ROUE +300% ! Payé au tour ! Et puis, éjecté ! En plein vol !',
-      'Sorti du marché ! Par la vitre ! Les pattes ont continué !',
+      'Sorti du marché ! En pleine vitre ! Mes pattes y restent !',
     ],
   },
   ja: {

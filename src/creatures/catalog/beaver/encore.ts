@@ -3,7 +3,7 @@ import type { Placed, SceneStep, Special } from '../../model/scene'
 
 /** A paw off the ground, on its way. */
 const PAW_UP: HalfRows = { 12: '...O.......WW.', 13: '.OO........WW.', 14: 'O..........WW.', 15: 'O...OO........', 16: '.OOO..O..DDDDD', 17: '.......OD.D.D.', 18: '........DD.D.D', 19: '.........DDDDD' }
-const EAR_FLAT: HalfRows = { 1: '.......OO.....', 2: '.OOOOOO.......', 3: 'O.............', 4: '.OOO..........' }
+export const EAR_FLAT: HalfRows = { 1: '.......OO.....', 2: '.OOOOOO.......', 3: 'O.............', 4: '.OOO..........' }
 /** The water blows an ear back. */
 const EAR_BLOWN: HalfRows = { 0: 'OO.......OOOOO', 1: 'O.OO...OO.....', 2: '.O..OOO.......', 3: '.OO...........', 4: '...O..........' }
 /** A paw against the dam. */
@@ -17,14 +17,20 @@ const NAPE: HalfRows = { 7: '..O...........', 8: '.O............', 10: '.O......
 const BACK: HalfRows = { ...NAPE, 12: '...OO.......DD', 13: '.....O.....DDD', 14: '....O.....DDDD', 15: '....O....D.D.D', 16: '....O....DD.D.', 17: '....OOO..D.D.D', 18: '....O..O.DD.D.', 19: '.....OOO.DDDDD' }
 
 /** What is left in front once the tail is elsewhere. */
-const TAIL_GONE: HalfRows = { 16: '....O.........', 17: '....O.OOO.....', 18: '....OO...O....', 19: '.....OOOOOOOOO' }
+export const TAIL_GONE: HalfRows = { 16: '....O.........', 17: '....O.OOO.....', 18: '....OO...O....', 19: '.....OOOOOOOOO' }
 const BACK_GONE: HalfRows = { ...NAPE, ...TAIL_GONE, 12: '...OO.........', 13: '.....O........', 14: '....O.........' }
 const BACK_PLUGS: HalfRows = { ...BACK_GONE, 12: 'DDDDDOO.........', 13: 'D.D.DDDO........', 14: 'DD.D.DO.........', 15: 'DDDDDDO.........' }
 const PLUGS: HalfRows = { ...TAIL_GONE, 12: 'DDDDDOO......WW.', 13: 'D.D.DDDO.....WW.', 14: 'DD.D.DO......WW.', 15: 'DDDDDDO.........' }
-/** The water has found another way. */
-const FILLS: HalfRows = { 12: '..O........WW.', 13: '..O........WW.', 14: '.O.........WW.', 15: '.O............', 16: '.O............', 17: '.O............', 18: '..OO..........', 19: '....OOOOOOOOOO' }
-const FULL: HalfRows = { 9: 'O.............', 10: 'O.........M...', 11: 'O..........MM.', 12: 'O..........WW.', 13: 'O..........WW.', 14: 'O..........WW.', 15: 'O.............', 16: 'O.............', 17: 'O.............', 18: '.OO...........', 19: '...OOOOOOOOOOO' }
-const plugged = (body: HalfRows): HalfRows => ({ ...body, 12: 'DDO..........WW.', 13: 'D.O..........WW.', 14: 'DDO..........WW.', 15: 'DDO.............' })
+/** The water has found another way: it is pressed flat against the dam, and all of it swells to the other side. */
+const PRESSED: HalfRows = {
+  1: '.....OOOO.....', 2: '.....O........', 3: '.....O........', 4: '.....O........', 5: '.....O........', 6: '.....O........', 7: '.....O......NN', 8: '.....O.....NNN', 9: '.....O........', 10: '.....O....M...',
+  11: '.....O.....MM.', 12: '...DDO.....WW.', 13: '...DDO.....WW.', 14: '...DDO.....WW.', 15: '...DDO........', 16: '.....O........', 17: '.....O........', 18: '.....O........', 19: '......OOOOOOOO',
+}
+const FILLS: HalfRows = { 11: '.O.........MM.', 12: '.O.........WW.', 13: '.O.........WW.', 14: '.O.........WW.', 15: '.O............', 16: '.O............', 17: '.O............', 18: '..OO..........', 19: '....OOOOOOOOOO' }
+const FULL: HalfRows = {
+  5: '.OO...........', 6: 'O.............', 7: 'O...........NN', 8: 'O..........NNN', 9: 'O.............', 10: 'O.........M...', 11: 'O..........MM.', 12: 'O..........WW.', 13: 'O..........WW.', 14: 'O..........WW.',
+  15: 'O.............', 16: 'O.............', 17: 'O.............', 18: '.OO...........', 19: '...OOOOOOOOOOO',
+}
 
 const props = {
   dark: ['.KKKKK', 'KKKKKK', 'KKKKK.', '      '],
@@ -91,12 +97,12 @@ export const ENCORE: Special = {
     { left: PLUGS, right: TAIL_GONE, eyes: 'left', x: 6, behind: WHOLE(), ms: 200 },
     { left: { ...PLUGS, ...EAR_FLAT }, right: TAIL_GONE, eyes: 'smiling', x: 6, behind: WHOLE(), ms: 240 },
     // It gurgles.
-    { left: plugged(FILLS), right: FILLS, x: 6, behind: WHOLE(), ms: 160 },
-    { left: plugged(FULL), right: FULL, eyes: 'left', x: 6, behind: WHOLE(), ms: 160 },
-    { left: { ...plugged(FULL), ...EAR_BLOWN }, right: { ...FULL, ...EAR_BLOWN }, x: 6, behind: WHOLE(), ms: 160 },
-    { left: { ...plugged(FULL), ...EAR_FLAT }, right: { ...FULL, ...EAR_FLAT }, eyes: 'closed', mouth: 'open', x: 6, behind: WHOLE(), over: [['spout', 18, 14]], ms: 120 },
-    { left: plugged(FILLS), right: FILLS, eyes: 'closed', mouth: 'open', x: 6, behind: WHOLE(), over: [['spoutWild', 18, 14]], ms: 120 },
-    { left: plugged(FILLS), right: { ...FILLS, ...EAR_FLAT }, eyes: 'left', mouth: 'open', x: 6, behind: WHOLE(), over: [['spout', 18, 14]], ms: 160 },
+    { left: PRESSED, right: FILLS, x: 2, behind: WHOLE(), ms: 160 },
+    { left: PRESSED, right: FULL, eyes: 'right', x: 2, behind: WHOLE(), ms: 160 },
+    { left: PRESSED, right: { ...FULL, ...EAR_BLOWN }, x: 2, behind: WHOLE(), ms: 160 },
+    { left: PRESSED, right: { ...FULL, ...EAR_FLAT }, eyes: 'closed', mouth: 'open', x: 2, behind: WHOLE(), over: [['spout', 14, 14]], ms: 120 },
+    { left: PRESSED, right: FULL, eyes: 'closed', mouth: 'open', x: 2, behind: WHOLE(), over: [['spoutWild', 14, 14]], ms: 120 },
+    { left: PRESSED, right: { ...FILLS, ...EAR_FLAT }, mouth: 'open', x: 2, behind: WHOLE(), over: [['spout', 14, 14]], ms: 160 },
     { left: PLUGS, right: TAIL_GONE, eyes: 'smiling', mouth: 'open', x: 6, behind: WHOLE(), over: [['spoutWild', 18, 14]], ms: 160 },
     { left: { ...PLUGS, ...EAR_FLAT }, right: TAIL_GONE, eyes: 'smiling', mouth: 'open', x: 6, behind: WHOLE(), over: [['spout', 18, 14]], ms: 160 },
     { left: EAR_FLAT, eyes: 'smiling', over: [['dribble', 14, 14]], ms: 160 },

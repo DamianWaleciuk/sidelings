@@ -1,7 +1,7 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
 import { ABOUT } from './about'
-import { ENCORE } from './encore'
+import { EAR_FLAT, ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -50,12 +50,6 @@ const CHEEKS_EMPTY: HalfRows = {
   9: '.O........',
   10: '.O........',
   11: '.O........',
-}
-
-const EAR_FLAT: HalfRows = {
-  1: '.....OO...',
-  2: 'OOOOO.....',
-  3: '.OOO......',
 }
 
 export default createCreature({

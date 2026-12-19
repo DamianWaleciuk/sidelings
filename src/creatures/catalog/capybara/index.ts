@@ -1,7 +1,7 @@
 import { createCreature } from '../../model/recipe'
 import type { HalfRows } from '../../model/recipe'
 import { ABOUT } from './about'
-import { ENCORE } from './encore'
+import { EAR_BACK, EAR_UP, ENCORE } from './encore'
 import { LINES } from './lines'
 import { MENU } from './menu'
 import { PERSONALITY } from './personality'
@@ -36,13 +36,6 @@ const BATH_LATER: HalfRows = {
   3: '.O................OO.S.S',
   9: 'WW..WWW..WWW..WWW..WWW..',
   10: '..WW...WW...WW...WW...WW',
-}
-
-/** The ear laid flat along its head. */
-const EAR_BACK: HalfRows = {
-  0: '........................',
-  1: '..........OOOO..........',
-  2: '..OOOOOOOO....OOOO......',
 }
 
 export default createCreature({
@@ -108,10 +101,6 @@ export default createCreature({
   encore: ENCORE,
   reactions: REACTIONS,
   squashRow: 8,
-  twitch: {
-    0: '...........OO...........',
-    1: '..........O..O..........',
-    2: '..OOOOOOOOO...OOOO......',
-  },
+  twitch: EAR_UP,
   sad: EAR_BACK,
 })

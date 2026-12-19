@@ -72,7 +72,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Wreszcie wiem, kto nosił te wąsy... Ja. Łaskotały.',
-      'Jeden guzik na pilocie i wybuch... A chciałem tylko ciszej.',
+      'Jeden guzik na pilocie i wybuch... A chciałem tylko ściszyć.',
     ],
   },
   de: {

@@ -14,9 +14,9 @@ const SPREAD: HalfRows = { 8: 'OOO.CC.....N', 9: 'O..OCCC.....', 10: 'OOOOCCC...
 /** Flat against the glass of the screen. */
 const SPLAT: HalfRows = {
   0: '......OOOO', 1: '.OOOOO....', 2: 'O...O.....', 3: 'O..O......', 4: '.OO.......', 5: '.O........', 6: 'O.........', 7: 'O.CCC.....',
-  8: 'O.O.OCCCC..N', 9: 'OOOOOCCCC...', 10: '.OOO.CCCC...', 11: '..O..CCC....', 12: '..O.......GG', 13: 'O.O.O....GGG', 14: 'OOOOO...GGGG', 15: '.OOOOOOOO.GG',
+  8: 'O.O.OCCCC..N', 9: 'OOOOOCCCC...', 10: '.OOO.CCCC...', 11: '..O..CCC....', 12: '..O.......GG', 13: 'O.O.O......G', 14: 'OOOOO.....GG', 15: '.OOOOOOOOOOO',
 }
-const EAR_FLAT: HalfRows = { 1: '.....OO...', 2: 'OOOOO.....', 3: '.OOO......' }
+export const EAR_FLAT: HalfRows = { 1: '.....OO...', 2: 'OOOOO.....', 3: '.OOO......' }
 
 /** A ring as high as the frame, and what is in it by how far from the middle it is. */
 const round = (isInside: (away: number, x: number, y: number) => boolean): Grid =>
@@ -40,6 +40,10 @@ const rungs = (shift: number): Grid =>
     return y >= 16 && isRung ? 'K'.repeat(24) : isRung ? `KKKK${'.'.repeat(16)}KKKK` : `KK${'.'.repeat(20)}KK`
   })
 
+const WEB: Grid = [
+  'S......S........S......S', '.S.....S.......S.....SS.', '..SS....S......S...SS...', '....S...S.....S..SS.....', '.....SS..S....S.S.......', '.......S.S...S.S........', '........SS..SSS.........', 'SS.......SSSS......SSSSS',
+  '..SSSSSSSSSSSSSSSSS.....', '.........SSS............', '.......SS...S...........', '.....SS......SS.........',
+]
 const props = () => ({
   coin: COIN,
   ...Object.fromEntries([0, 1, 2, 3].flatMap(turn => [[`wheel${turn}`, wheel(turn)], [`rungs${turn}`, rungs(turn * 2)]])),
@@ -48,9 +52,12 @@ const props = () => ({
   stands: ['  OO      ', '  OOOOO   ', ' OOOO OO  ', ' OOOCCOON ', ' OOOOCC   ', '  OOOOOGG ', '  OO  OO  ', '  OO  OO  '],
   runs: ['  OO      ', ' OOOOOO   ', ' OOOO OO  ', 'GGOOCCOON ', 'GGOOOCC   ', ' OOOOOOO  ', 'OO     OO ', 'O       O '],
   runsOn: [' OO       ', ' OOOOOO   ', ' OOOO OO  ', ' GOOCCOON ', 'GGOOOCC   ', '  OOOOOO  ', '    OOO   ', '   OO OO  '],
-  flies: ['OO....OO..', '.OO.OOOO..', '..OOOO OO.', 'GGGOOCCOON', '..OOOOCC..', '.OO.OOOO..', 'OO....OO..'],
+  flies: ['OO....OOOO', '.OO..OCCOO', '..OOOOCCOO', '..OOOOCCOO', 'GGGGOOOONN', 'GGOOOOOONN', 'GG.OOOOO..', 'OO...OO...'],
   streak: ['Y..Y', '....', '.KK.', 'K...'],
-  cracks: ['S...........S', '.SS.......SS.', '...S.....S...'],
+  /** The glass, from the edges to where it was hit. */
+  cracks: WEB.slice(0, 4),
+  cracksWide: WEB.slice(0, 7),
+  web: WEB,
   few: ['......YY....YY..........', '.YY..YYYY..YYYY...YY....', 'YYYY.YYYY.YY.YYY.YYYY.YY', 'YYYYYY.YYYYYYY.YYYYYYYYY'],
   heap: ['......YY........YY......', '.YY..YYYY..YY..YYYY..YY.', 'YYYY.YYYY.YYYY.YYYY.YYYY', 'YYYYYY.YYYYY.YYYY.YYYYYY', 'Y.YYYYYY.YYYYYY.YYYY.YYY', 'YYYY.YYYYYY.YYYYYYY.YYYY', 'YYYYYYY.YYYYYYY.YYYYYY.Y', 'YYYYYYYYYYYYYYYYYYYYYYYY'],
 } satisfies Special['props'])
@@ -87,12 +94,12 @@ export const ENCORE: Special = {
     far('blur', ['runs', 4, 9], [['coin', 18, 0], ['coin', 14, 12], ['few', -2, 16]], 80),
     far('blur', ['runsOn', 4, 9], [['coin', 16, 4], ['coin', -2, 0], ['few', -2, 16, 'flip']], 80),
     far('blur', ['runs', 4, 7], [['coin', 18, 8], ['coin', 12, 0], ['few', -2, 16]], 80),
-    far('wheel1', ['flies', 8, 2], [['few', -2, 16]], 120),
-    far('wheel2', ['flies', 14, 0], [['streak', 8, 4], ['few', -2, 16]], 80),
+    far('wheel1', ['flies', 8, 4], [['few', -2, 16]], 120),
+    far('wheel2', ['flies', 12, 0], [['streak', 8, 8], ['few', -2, 16]], 80),
     { left: { ...SPREAD, ...EAR_FLAT }, right: SPREAD, eyes: 'open', mouth: 'open', lift: 4, over: [['coin', -2, 0]], ms: 120 },
-    { ...both(SPLAT), eyes: 'crossed', over: [['cracks', 4, 0]], ms: 280 },
-    { ...both({ ...SPLAT, ...EAR_FLAT }), eyes: 'crossed', lift: -4, over: [['cracks', 4, 0]], ms: 200 },
-    { ...both({ ...SPLAT, ...EAR_FLAT }), eyes: 'crossed', lift: -8, over: [['cracks', 4, 0], ['coin', 8, 6]], ms: 160 },
+    { ...both(SPLAT), eyes: 'crossed', behind: [['cracks', -2, 0]], ms: 280 },
+    { ...both({ ...SPLAT, ...EAR_FLAT }), eyes: 'crossed', lift: -4, behind: [['cracksWide', -2, 0]], ms: 200 },
+    { ...both({ ...SPLAT, ...EAR_FLAT }), eyes: 'crossed', lift: -8, behind: [['web', -2, 0]], ms: 160 },
     { isGone: true, over: [['heap', -2, 12], ['coin', 2, 4], ['coin', 14, 2]], ms: 160 },
     { left: EAR_FLAT, eyes: 'left', lift: -4, over: [['coin', 8, 4], ['heap', -2, 12]], ms: 200 },
     // They go on running.

@@ -35,7 +35,7 @@ const ARM_OUT: HalfRows = { 8: 'PPP.KKO.....', 9: 'PPPKKKKO....', 10: '.PKKKK..O
 const EAR_FLAT: HalfRows = { 0: '............', 1: '..........KK', 2: '......OOOOKK', 3: '.KKKKO......', 4: 'KKKKO.......', 5: 'KKK.O.......' }
 
 const HEAP = ['.......GG......HH...........', '...GG.GGGG.HH.HHHH..GG......', '..GGGGGGGGHHHHHHHHGGGGGG....', '.GGGGGG.GGHHHH.HHHGGG.GGHH..', 'HHHGGGGGGGGHHHHGGGGGGGHHHHH.', 'HHHHH.GGGGGGHHGGGG.GGHHHHHHG', 'GGHHHHHGGG.GGGGHHHHGGGG.HHGG', 'GGGGHHHHGGGGGGHHHHHHGGGGGGGG']
-const props = {
+const props = () => ({
   branch: ['..GG..................GG....', 'HHHHHHHHHHHHHHHHHHHHHHHHHHHH', 'HHHHHHHHHHHHHHHHHHHHHHHHHHHH', '......GG............GG......'],
   /** It gives way at the tail. */
   bent: ['HHHH..GG............GG..HHHH', 'HHHHHHHHHHHH.HHHHHHHHHHHHHHH', '.....HHHHHHHH.HHHHHHHHH.....', '.......GG..HHH.HHH..........'],
@@ -55,12 +55,14 @@ const props = {
   spark: ['Y.Y', '.Y.', 'Y.Y'],
   /** What it gives itself for the jump. */
   ten: [' WW   WWWW  ', 'WWW  WW  WW ', ' WW  WW  WW ', ' WW  WW  WW ', ' WW  WW  WW ', ' WW  WW  WW ', ' WW   WWWW  ', '            ', 'HHHHHHHHHHHH', '.....HH.....', '.....HH.....', '.....HH.....'],
-  log: ['....GG..............', 'HHHHHHHHHHHHHHHHHHHH', 'HHHHHHHHHHHHHHHHHHHH', '...........GG.......'],
-} satisfies Special['props']
+  one: ['.WW.........', 'WWW.........', '.WW.........', '.WW.........', '.WW.........', '.WW.........', '.WW.........', '            ', 'HHHHHHHHHHHH', '.....HH.....', '.....HH.....', '.....HH.....'],
+  nought: [' WWWW  ', 'WW  WW ', 'WW  WW ', 'WW  WW ', 'WW  WW ', 'WW  WW ', ' WWWW  '],
+} satisfies Special['props'])
 
 const BRANCH: readonly Placed[] = [['branch', -2, 0], ['tail', 9, 0]]
 const BROKEN: readonly Placed[] = [['half', -2, 0], ['half', 14, 0, 'flip']]
-const ta = (arm: 'both' | 'left', more: Omit<SceneStep, 'left' | 'right'>): SceneStep => ({ left: ARM_UP, right: arm === 'both' ? ARM_UP : {}, ...more })
+/** Both arms up: there, done. */
+const ta = (more: Omit<SceneStep, 'left' | 'right'>): SceneStep => ({ ...both(ARM_UP), ...more })
 
 /** Hangs by its tail till the branch breaks. A leap, of course. It was meant to be one, and it has brought the marks. */
 export const ENCORE: Special = {
@@ -88,17 +90,18 @@ export const ENCORE: Special = {
     // Has anybody seen that?
     { left: EAR_FLAT, eyes: 'left', lift: -4, over: [['low', -2, 16], ['leaf', 4, 4]], ms: 200 },
     { right: EAR_FLAT, eyes: 'right', lift: -4, over: [['low', -2, 16, 'flip'], ['leaf', 4, 4]], ms: 200 },
-    ta('both', { eyes: 'smiling', mouth: 'open', lift: 4, over: [['leaves', -2, 14]], ms: 120 }),
-    ta('both', { eyes: 'smiling', mouth: 'open', over: [['star', -2, 0], ['star', 21, 0], ['leaves', -2, 17, 'flip']], ms: 200 }),
+    ta({ eyes: 'smiling', mouth: 'open', lift: 4, over: [['leaves', -2, 14]], ms: 120 }),
+    ta({ eyes: 'smiling', mouth: 'open', over: [['star', -2, 0], ['star', 21, 0], ['leaves', -2, 17, 'flip']], ms: 200 }),
     { ...both(ARM_OUT), eyes: 'closed', lift: -4, over: [['spark', 0, 2], ['spark', 20, 4]], ms: 160 },
-    ta('both', { eyes: 'smiling', over: [['spark', -2, 1], ['star', 10, 0], ['spark', 23, 1]], ms: 120 }),
+    ta({ eyes: 'smiling', over: [['spark', -2, 1], ['star', 10, 0], ['spark', 23, 1]], ms: 120 }),
     { left: { ...ARM_OUT, ...EAR_FLAT }, right: ARM_OUT, eyes: 'closed', lift: -4, over: [['star', 4, 1], ['spark', 21, 2]], ms: 160 },
     // Ten. And who holds it up?
     { right: ARM_UP, eyes: 'right', lift: -4, over: [['ten', 14, 2]], ms: 280 },
     { left: ARM_UP, right: ARM_UP, eyes: 'smiling', mouth: 'open', lift: -4, over: [['ten', 14, 0], ['star', -2, 0]], ms: 240 },
-    { right: ARM_UP, eyes: 'smiling', lift: -4, over: [['log', 0, 0], ['ten', 14, 2]], ms: 80 },
-    { left: EAR_FLAT, right: { ...ARM_UP, ...EAR_FLAT }, eyes: 'crossed', lift: -4, over: [['log', 2, 6], ['crack', 8, 2]], ms: 200 },
-    { ...both(EAR_FLAT), eyes: 'smiling', over: [['log', 2, 16]], ms: 160 },
+    { right: ARM_UP, eyes: 'smiling', lift: -4, over: [['ten', 14, 2], ['half', 0, 0]], ms: 80 },
+    // What is left of the branch comes down as well, and takes the nought with it.
+    { left: EAR_FLAT, right: ARM_UP, lift: -4, over: [['one', 14, 2], ['nought', 4, 0], ['half', 20, 2, 'flip'], ['crack', 19, 6]], ms: 200 },
+    ta({ eyes: 'smiling', mouth: 'open', lift: -4, over: [['one', 14, 2], ['nought', -2, 13]], ms: 240 }),
     { left: EAR_FLAT, eyes: 'smiling', ms: 120 },
     { ms: 160 },
   ],

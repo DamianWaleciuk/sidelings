@@ -65,7 +65,7 @@ export const LINES: Lines = {
       'Połknął mnie POTWÓR! ...Śmietnik. Bardzo gościnny. Dziękuję.',
     ],
     encore: [
-      'SPADŁEM! ...To znaczy: wystąpiłem. Jury dało dziesięć.',
+      'SPADŁEM! ...To znaczy: wystąpiłem. Jury dało dziesiątkę.',
       'Gałąź PĘKŁA! ...Tak było w programie. Przepraszam drzewo.',
     ],
   },
@@ -231,7 +231,7 @@ export const LINES: Lines = {
     ],
     risen: ['Dessa vez foi DE VERDADE! ...Ninguém conferiu? Ah, tudo bem.', 'TÔ VIVO! ...Desculpa. A coroa não deve ter sido barata.'],
     special: [
-      'O CÉU caiu em mim! ...Com tampa. E com peixe. Mil desculpas.',
+      'O CÉU caiu na minha cabeça! ...Com tampa. E peixe. Desculpa.',
       'Um MONSTRO me engoliu! ...Era a lixeira. Muito acolhedora.',
     ],
     encore: [

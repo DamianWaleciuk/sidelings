@@ -108,8 +108,8 @@ export const LINES: Lines = {
       'Sechs Bissen, dann legte er sich hin. Ein höflicher Baum.',
     ],
     encore: [
-      'Leck mit der Kelle gestopft. Kam zum Maul wieder raus.',
-      'Ein Ast hat getropft. Jetzt weiß ich, was ein Hahn fühlt.',
+      'Hab das Leck mit der Kelle gestopft. Kam vorn wieder raus.',
+      'Ein Ast tropfte. Nun weiß ich, was ein Wasserhahn fühlt.',
     ],
   },
   es: {
