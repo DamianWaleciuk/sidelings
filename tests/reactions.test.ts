@@ -23,6 +23,7 @@ import { REACTIONS as HEDGEHOG } from '../src/creatures/catalog/hedgehog/reactio
 import { REACTIONS as HONEY_BADGER } from '../src/creatures/catalog/honey-badger/reactions'
 import { REACTIONS as MOTH } from '../src/creatures/catalog/moth/reactions'
 import { REACTIONS as OCTOPUS } from '../src/creatures/catalog/octopus/reactions'
+import { REACTIONS as OFFLINE_DINO } from '../src/creatures/catalog/offline-dino/reactions'
 import { REACTIONS as OPOSSUM } from '../src/creatures/catalog/opossum/reactions'
 import { REACTIONS as OWL } from '../src/creatures/catalog/owl/reactions'
 import { REACTIONS as PENGUIN } from '../src/creatures/catalog/penguin/reactions'
@@ -70,6 +71,7 @@ const OWN: Readonly<Record<string, Reactions>> = {
   'honey-badger': HONEY_BADGER,
   moth: MOTH,
   octopus: OCTOPUS,
+  'offline-dino': OFFLINE_DINO,
   opossum: OPOSSUM,
   owl: OWL,
   penguin: PENGUIN,
@@ -223,7 +225,7 @@ function insideOf(grid: Grid): { x: number; y: number }[] {
 }
 
 /** Seen from the side, with the far eye hidden. */
-const ONE_EYED = new Set(['capybara', 'golden-fish'])
+const ONE_EYED = new Set(['capybara', 'golden-fish', 'offline-dino'])
 
 for (const [id, { animations, palette, width, height, burst }] of Object.entries(CREATURES)) {
   test(`${id} answers clicks in frames of its size and its colours`, () => {

@@ -20,6 +20,7 @@ import hedgehog from './hedgehog'
 import honeyBadger from './honey-badger'
 import moth from './moth'
 import octopus from './octopus'
+import offlineDino from './offline-dino'
 import opossum from './opossum'
 import owl from './owl'
 import penguin from './penguin'
@@ -56,6 +57,7 @@ export const CREATURES: Readonly<Record<string, Creature>> = {
   'honey-badger': honeyBadger,
   moth,
   octopus,
+  'offline-dino': offlineDino,
   opossum,
   owl,
   penguin,
