@@ -30,6 +30,14 @@ export const LINES: Lines = {
       'Banana, then sets. /sidelings feed',
     ],
     risen: ['Back up! Bar overhead. Catch!', 'Graves are for rest days. Up!'],
+    special: [
+      'Power set done! Now flex. Both arms!',
+      'Went gold! Real gold: water. Drink!',
+    ],
+    encore: [
+      'The bag won that round. Shake hands!',
+      'Never flex too early. Guard up, now!',
+    ],
   },
   pl: {
     hello: ['Cześć! Krążenia barków, trzy razy!', '{Wróciłeś|Wróciłaś|Jesteś}! Przybij piątkę!', 'Trener gotów! Seria 1: uśmiech.'],
@@ -56,6 +64,14 @@ export const LINES: Lines = {
       'Banan i do serii! /sidelings feed',
     ],
     risen: ['Wstałem! Sztanga w górę. Łap!', 'Grób to dzień wolny. Koniec wolnego!'],
+    special: [
+      'Moc naładowana! Teraz ty: biceps!',
+      'Świeciłem? To pot. Łyk wody, już!',
+    ],
+    encore: [
+      'Rundę wziął worek. Podaj mu rękę!',
+      'Worek ma lewy prosty! Garda w górę!',
+    ],
   },
   de: {
     hello: ['Hallo! Schultern kreisen, dreimal!', 'Da bist du! Gib mir fünf! Noch zehn.', 'Coach ist da! Satz eins: lächeln.'],
@@ -82,6 +98,14 @@ export const LINES: Lines = {
       'Banane, dann Satz! /sidelings feed',
     ],
     risen: ['Wieder da! Hantel hoch. Fang!', 'Gräber sind für Ruhetage. Weiter!'],
+    special: [
+      'Voll geladen! Jetzt du: Arme hoch!',
+      'Gold? Nur Schweiß. Trink was, los!',
+    ],
+    encore: [
+      'Runde an den Sack. Gib ihm die Hand!',
+      'Der Sack boxt zurück! Deckung hoch!',
+    ],
   },
   es: {
     hello: ['¡Hola! Gira los hombros, tres veces.', '¡Ya estás aquí! Choca esos cinco.', '¡Entrenador listo! Serie 1: sonreír.'],
@@ -108,6 +132,14 @@ export const LINES: Lines = {
       '¡Plátano y a darle! /sidelings feed',
     ],
     risen: ['¡De vuelta! Barra arriba. ¡Atrapa!', 'Tumba = día de descanso. ¡Arriba!'],
+    special: [
+      '¡Cargado! Ahora tú: ¡saca bíceps!',
+      '¿Brillaba? Es sudor. ¡Bebe agua!',
+    ],
+    encore: [
+      'Ganó el saco. ¡Dale la mano, venga!',
+      '¡El saco pega! ¡Sube esa guardia!',
+    ],
   },
   fr: {
     hello: ["Salut ! Trois rotations d'épaules !", 'Te voilà ! Tope là ! Encore dix.', 'Coach en place ! Série 1 : sourire.'],
@@ -134,6 +166,14 @@ export const LINES: Lines = {
       'Banane, et go ! /sidelings feed',
     ],
     risen: ["Revenu ! Barre en l'air. Attrape !", 'Fin du jour de repos. Debout !'],
+    special: [
+      'Chargé à bloc ! À toi : les biceps !',
+      'Je brillais ? La sueur. Bois, hop !',
+    ],
+    encore: [
+      'Le sac gagne ! Serre-lui la main.',
+      'Le sac riposte ! Monte ta garde !',
+    ],
   },
   ja: {
     hello: ['よっ！肩を回そう、三回！', '来たね！ハイタッチ！あと十回！', 'コーチ参上！一セット目は笑顔！'],
@@ -160,6 +200,14 @@ export const LINES: Lines = {
       'バナナで一セット！/sidelings feed',
     ],
     risen: ['復活！バーベルを頭上へ。キャッチ！', 'お墓は休養日。さあ、次のセット！'],
+    special: [
+      'パワー満タン！次は君、力こぶ！',
+      '金色？汗だよ。さあ、水を飲もう！',
+    ],
+    encore: [
+      'サンドバッグの勝ち！握手しよう！',
+      'バッグが打ち返した！ガード上げて！',
+    ],
   },
   pt: {
     hello: ['Oi! Gira os ombros, três vezes!', 'Chegou! Bate aqui! Mais dez.', 'Treinador a postos! Série 1: sorrir.'],
@@ -186,5 +234,13 @@ export const LINES: Lines = {
       'Banana e bora! /sidelings feed',
     ],
     risen: ['Voltei! Barra pro alto. Pega!', 'Cova é dia de descanso. Acabou!'],
+    special: [
+      'Carga total! Agora você: muque!',
+      'Dourado? É suor. Bebe água, vai!',
+    ],
+    encore: [
+      'O saco venceu. Aperta a mão dele!',
+      'O saco revidou! Guarda alta, vai!',
+    ],
   },
 }
