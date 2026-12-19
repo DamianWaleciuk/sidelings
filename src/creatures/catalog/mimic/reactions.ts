@@ -48,7 +48,7 @@ const CHAINED: Grid = mirrored([
   '....GGGOOOOOOO', '..GGGG        ', '.OGG     SSSSS', '.O      SSSSSS', 'O       SS    ', 'O       SS    ', 'O       SS    ', 'O       SS    ', ' SS  SS SSSSSS', 'S  SS  SSSSSSS',
   'S  SS  SSSSS  ', ' SS  SS SSSS  ', 'O       SSSSSS', 'O       SSSSSS', 'O       SSSSSS', 'OOOOOOO  SSSSS', 'O             ', 'GG            ', 'GGG           ', 'GGGGOOOOOOOOOO',
 ])
-const PADLOCK: Grid = mirrored(['.SSSSS', 'SSSSSS', 'SS....', 'SS....', 'SSSSSS', 'SSSSSS', 'SSSS..', 'SSSS..', 'SSSSSS', 'SSSSSS', 'SSSSSS', '.SSSSS'].map(row => row.padEnd(6, '.')))
+const PADLOCK: Grid = mirrored(['.SSSSS', 'SSSSSS', 'SS....', 'SS....', 'SSSSSS', 'SSSSSS', 'SSSS..', 'SSSS..', 'SSSSSS', 'SSSSSS', 'SSSSSS', '.SSSSS'])
 const LINKS: Grid = ['.SS..SS.', 'S..SS..S', 'S..SS..S', '.SS..SS.']
 const KEY: Grid = ['.SS.', 'S..S', 'S..S', '.SS.', '.SS.', '.SSS', '.SS.', '.SSS']
 

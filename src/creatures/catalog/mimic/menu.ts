@@ -60,23 +60,23 @@ const HELMET: Dish = {
   ],
 }
 
-/** Full, with straps and a pocket: a whole dinner in its own box. */
+/** Full, with a flap, a pocket in front and one on each side: a whole dinner in its own box. */
 const BACKPACK: Dish = {
   id: 'backpack',
   palette: { G: '#6fcf7a', Y: '#ffc04d' },
   grid: [
     '....GGGG....',
-    '...G....G...',
+    '....G..G....',
     '..GGGGGGGG..',
-    '.GG......GG.',
-    '.G........G.',
     '.GGGGGGGGGG.',
-    'GG..YYYY..GG',
-    'GG..Y..Y..GG',
-    'GG..YYYY..GG',
+    '.GGGGGGGGGG.',
+    '.GGGGGGGGGG.',
+    '.GGGGGGGGGG.',
     'GG........GG',
-    '.G........G.',
-    '.GGGGGGGGGG.',
+    'GG.YYYYYY.GG',
+    'GG........GG',
+    'GG.YYYYYY.GG',
+    '.G.YYYYYY.G.',
   ],
 }
 

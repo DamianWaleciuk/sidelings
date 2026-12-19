@@ -179,10 +179,10 @@ export const SIGNATURE = [
   act('ajar', 'left', 120, 'knocks'),
   act('ajar', 'left', 120, 'far'),
   act('ajar', 'open', 80, 'tip'),
-  act('ajar', 'right', 100, 'half', 'flip'),
   act('ajar', 'right', 120, 'far', 'flip'),
   act('ajar', 'right', 120, 'knocks', 'flip'),
-  act('ajar', 'open', 80, 'half', 'flip'),
+  act('ajar', 'right', 80, 'half', 'flip'),
+  act('ajar', 'open', 80, 'tip', 'flip'),
   // Nothing. Clack, clack.
   act('bares', 'open', 120),
   act('bites', 'closed', 100),
@@ -192,6 +192,7 @@ export const SIGNATURE = [
   act('ajar', 'crossed', 240, 'caught'),
   act('ajar', 'closed', 80, 'pulled'),
   act('shut', 'closed', 400),
+  act('bares', 'open', 120),
 ] as const satisfies readonly OwnPose[]
 
 /** Fuller with every gulp, until the boards bend. Left halves, from the ground up. */
@@ -214,7 +215,7 @@ const swollen = (size: keyof typeof SWOLLEN, eyes: Look): Grid => {
 const FURNITURE = {
   lamp: [
     '.........GGOOOOO', '........GG......', '........O.......', '.......O........', '.......O........', '......O.........', '......O.........', '.....O..........', '.....O..........', '....GG..........', '....GGG.........', '....GGGOOOOOOOOO',
-    '.....WWW..WWW...', '.....WWW..WWW...', '......W....W....', '................', '..............OO', '..............OO', '..............OO', '..............OO', '..............OO', '..............OO', '..........GGGGGG', '........GGGGGGGG',
+    '.....WWW..WWW...', '.....WWW..WWW...', '......W....W....', '................', '...............O', '...............O', '...............O', '...............O', '...............O', '...............O', '..........GGGGGG', '........GGGGGGGG',
   ],
   chair: [
     '....GGOOOOOOOOOO', '....GGGOOOOOOOOO', '....GG..........', '....OO..........', '....OO..........', '....OO..........', '....OO..........', '....OOOOOOOOOOOO', '....OO...OO.....', '....OO...OO.....', '....OO...OO.....', '....OO...OO.....',
@@ -272,7 +273,7 @@ export const poses = {
   bursting: swollen('bursting', 'wide'),
   burstingToo: swollen('bursting', 'closed'),
   burps: claim(chest({ ...YAWNING, eyes: 'closed' }), BOOT, 12, 8),
-  burped: claim(chest({ ...YAWNING, eyes: 'wide', tongue: 'half' }), FALLING, 12, -2),
+  burped: claim(chest({ ...YAWNING, eyes: 'open', tongue: 'half' }), FALLING, 12, -2),
   slumps: chest({ gap: 0, eyes: 'crossed', tongue: 'lies' }),
   lamp: DRESSED.lamp('left'),
   lampPulled: DRESSED.lamp('closed', true),
@@ -288,6 +289,7 @@ export const poses = {
 
 const props = {
   ...poses,
+  light: ['...EE.', '..EE..', '.EE...', '......', '.EE...', 'EE....'],
   puff: ['.VV..VV.', 'VVVVVVVV', 'VV.VV.VV', '.VV..VV.'],
   glint: ['..Y..', 'Y.Y.Y', '.YYY.', 'Y.Y.Y', '..Y..'],
 } satisfies Special['props']
@@ -331,9 +333,10 @@ export const SPECIAL: Special = {
     shown(80, at('burps')),
     shown(100, at('burped'), at('puff', 22, 12), at('puff', 2, 12)),
     shown(160, at('slumps'), at('puff', 22, 4), at('puff', 4, 0)),
-    shown(240, at('lamp')),
+    shown(120, at('lamp')),
     shown(80, at('lampPulled')),
-    shown(120, at('lampSees')),
+    // It is on, and proud of it.
+    shown(240, at('lampSees'), at('light', 0, 16), at('light', 26, 16, 'flip')),
     shown(240, at('chair')),
     shown(120, at('chairSees', 0, 4)),
     shown(160, at('grins')),
