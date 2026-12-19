@@ -45,6 +45,14 @@ export const LINES: Lines = {
       "I was dead for a bit. Never mind. The water's still warm.",
       'They sent me back. I said, after my nap. So, here I am.',
     ],
+    special: [
+      'Did something happen? My belly is lovely and warm.',
+      'The floor went up for a while. Nice of it to come back.',
+    ],
+    encore: [
+      'Those were birds? I took it for a heavy thought.',
+      "Somebody left an egg on me. It's grown up and gone already.",
+    ],
   },
   pl: {
     hello: [
@@ -89,6 +97,14 @@ export const LINES: Lines = {
     risen: [
       'Nie żyłam przez chwilę. Nic nie szkodzi, woda nie wystygła.',
       'Kazali mi wracać. Mówię: po drzemce. No i jestem.',
+    ],
+    special: [
+      'Coś się działo? Bo brzuch mam taki cieplutki.',
+      'Podłoga poszła w górę i wróciła. Miło, że pamiętała.',
+    ],
+    encore: [
+      'To były ptaki? Myślałam, że to jakaś ciężka myśl.',
+      'Ktoś zostawił mi jajko. Już wyfrunęło. Jak ten czas leci.',
     ],
   },
   de: {
@@ -135,6 +151,14 @@ export const LINES: Lines = {
       'Ich war kurz tot. Macht nichts, das Wasser ist noch warm.',
       'Man schickte mich zurück. Nach dem Nickerchen, sagte ich.',
     ],
+    special: [
+      'War was? Mein Bauch ist so schön warm.',
+      'Der Boden ging hoch und kam wieder. Nett von ihm.',
+    ],
+    encore: [
+      'Vögel waren das? Ich hielt es für schwere Gedanken.',
+      'Auf mir lag ein Ei. Schon ausgeflogen. Kinder, Kinder.',
+    ],
   },
   es: {
     hello: [
@@ -179,6 +203,14 @@ export const LINES: Lines = {
     risen: [
       'Estuve muerta un ratito. No pasa nada, el agua sigue tibia.',
       'Me mandaron volver. Tras la siesta, dije. Pues aquí estoy.',
+    ],
+    special: [
+      '¿Ha pasado algo? Tengo la barriga calentita.',
+      'El suelo subió un rato y luego volvió. Se le agradece.',
+    ],
+    encore: [
+      '¿Eran pájaros? Yo creía que era una idea de peso.',
+      'Me dejaron un huevo encima. Ya voló. Qué rápido crecen.',
     ],
   },
   fr: {
@@ -225,6 +257,14 @@ export const LINES: Lines = {
       "J'ai été mort un moment. Pas grave, l'eau est encore tiède.",
       "On m'a dit de rentrer. J'ai d'abord fini ma sieste. Voilà.",
     ],
+    special: [
+      "Il s'est passé quelque chose ? J'ai le ventre tout tiède.",
+      "Le sol est monté, puis redescendu. C'est gentil de sa part.",
+    ],
+    encore: [
+      "C'étaient des oiseaux ? J'ai cru à une pensée profonde.",
+      "On m'a laissé un œuf. Il a déjà quitté le nid. Ça file.",
+    ],
   },
   ja: {
     hello: ['いらっしゃい。税務署の方はもう浮いてますよ。', 'あ、来ましたね。大事な連絡はなかったですよ。寝てただけかも。', '石を温めておきました。月曜から座ってます。'],
@@ -253,6 +293,14 @@ export const LINES: Lines = {
     risen: [
       '少しのあいだ死んでました。お湯が冷めてなくて何よりです。',
       '「お帰りください」と言われて、ひと眠りしてから来ました。',
+    ],
+    special: [
+      '何かありました？おなかがぽかぽかします。',
+      '床が上がって、戻ってきました。律儀な床ですね。',
+    ],
+    encore: [
+      '鳥でしたか。重い考えごとかと思いました。',
+      '頭に卵のお忘れ物が。もう巣立ちました。早いですね。',
     ],
   },
   pt: {
@@ -298,6 +346,14 @@ export const LINES: Lines = {
     risen: [
       'Fiquei morta um pouquinho. Tudo bem, a água não esfriou.',
       'Me mandaram voltar. Falei: depois do cochilo. Pronto, vim.',
+    ],
+    special: [
+      'Aconteceu alguma coisa? Minha barriga está quentinha.',
+      'O chão subiu e depois voltou. Gentil da parte dele.',
+    ],
+    encore: [
+      'Eram pássaros? Achei que fosse um pensamento pesado.',
+      'Deixaram um ovo em mim. Já voou. Como crescem rápido.',
     ],
   },
 }
