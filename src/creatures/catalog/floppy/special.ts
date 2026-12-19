@@ -1,4 +1,5 @@
 import { EMPTY } from '../../model/creature'
+import { once } from '../../model/late'
 import { CELL_HEIGHT, CELL_WIDTH } from '../../model/paint'
 import { CLEAR } from '../../model/scene'
 import type { Grid } from '../../model/creature'
@@ -144,10 +145,10 @@ const TEARS = [...SOCKETS, ...Array<string>(4).fill('......    ')]
 
 export const DISK = within(disk({ reserved: SOCKETS }))
 /** Asleep, or startled for a moment: the shutter slips. */
-export const SLIPPED = rowsOf(disk({ shutter: { x: -4 }, reserved: SOCKETS }), SIDE)
-export const DROOP = rowsOf(disk({ high: 18, shutter: { x: 2, high: 4 }, mouth: 'frown', reserved: TEARS }), SIDE)
+export const SLIPPED = once(() => rowsOf(disk({ shutter: { x: -4 }, reserved: SOCKETS }), SIDE))
+export const DROOP = once(() => rowsOf(disk({ high: 18, shutter: { x: 2, high: 4 }, mouth: 'frown', reserved: TEARS }), SIDE))
 /** Stepped on: bent in at the waist, and the shutter hangs by one side. */
-export const BEATEN = rowsOf(disk({ high: 18, bulge: -2, lean: 4, shutter: { x: -5, y: 2, high: 4 }, reserved: SOCKETS }), SIDE)
+export const BEATEN = once(() => rowsOf(disk({ high: 18, bulge: -2, lean: 4, shutter: { x: -5, y: 2, high: 4 }, reserved: SOCKETS }), SIDE))
 
 const act = (pose: Pose, eyes: Gaze, ms: number) => {
   // An own act has no room on the right, so what leans is narrower and further left.
@@ -165,7 +166,7 @@ const COVERED: Pose = { shutter: { wide: 16, high: 16, hole: [10, 2, 2, 4] }, re
 const behind = (back: Grid, pose: Pose = {}): Pose => ({ back, high: 16, shutter: { wide: 12, high: 8, hole: [2, 1, 2, 4] }, reserved: [], ...pose })
 
 /** Fidgets with its shutter, hides behind it, spins round to show what it has on its back, and shuts it on its own nose. */
-export const SIGNATURE = [
+export const SIGNATURE = once(() => [
   act({ shutter: { x: -4 } }, 'left', 160),
   act({ shutter: { x: 4 }, lean: 2 }, 'right', 120),
   act({ shutter: { x: -4 }, lean: -2 }, 'left', 80),
@@ -190,7 +191,7 @@ export const SIGNATURE = [
   act({ high: 18, lean: -4, shutter: { x: -2, high: 5 }, mouth: 'bump' }, 'crossed', 160),
   act({ shutter: { high: 5 }, mouth: 'bump' }, 'left', 280),
   act({}, 'smiling', 240),
-] as const
+] as const)
 
 /** Nothing shows through it: what is between its first and its last dot is wiped out. */
 export const solid = (grid: Grid): Grid => grid.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll(EMPTY, CLEAR)))
@@ -246,7 +247,8 @@ const falling = (beat: number): Placed[] => [['confetti', -SIDE, beat * 4 - 4], 
 export const SPECIAL: Special = {
   palette: { K: '#8f96a3', G: '#5fd37a', Y: '#ffe14d', D: '#ff9d3c' },
   props,
-  steps: [
+  // Once only, as each disk shown is added to the props.
+  steps: once(() => [
     shown(120, { high: 18, eyes: 'wide' }, [loaded(0)]),
     shown(80, { lean: -4, eyes: 'open', mouth: 'grin' }, [loaded(1)]),
     shown(80, { wide: 18, eyes: 'smiling', mouth: 'grin' }, [loaded(3)]),
@@ -289,5 +291,5 @@ export const SPECIAL: Special = {
     shown(120, { high: 12, wide: 24, shutter: { y: -2, x: 2, high: 4 }, eyes: 'crossed', mouth: 'flat' }, [['spark', -2, 8], ['sparkTurned', 18, 8]]),
     { left: rowsOf(disk({ wide: 18, shutter: { x: 2 }, reserved: SOCKETS })), eyes: 'left', ms: 120 },
     { eyes: 'smiling', ms: 200 },
-  ],
+  ]),
 }

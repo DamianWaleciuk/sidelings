@@ -100,11 +100,11 @@ const props = {
   star: ['..S..', '.SSS.', 'SSSSS', '.SSS.', '..S..'],
 } satisfies Special['props']
 
-/** TODO: the one big thing only this creature does. It winds up, does it and settles, in 3 to 5 seconds. */
+/** TODO: the one big thing only this creature does. It winds up, does it and settles, in 3 to 5 seconds. Poses that functions make wait in a function too: see "Computed drawings" in src/creatures/CLAUDE.md. */
 export const SPECIAL: Special = {
   palette: { S: '#ffd24a' },
   props,
-  steps: [
+  steps: () => [
     { eyes: 'left', ms: 500 },
     { eyes: 'closed', lift: -4, ms: 300 },
     { eyes: 'smiling', lift: 4, over: [['star', 0, 0], ['star', 15, 0]], ms: 900 },
@@ -137,7 +137,7 @@ export const REACTIONS: Reactions = {
     'GGGGGGGGGGGG',
   ],
   // From its grave, with a jump, to itself with its eyes open, in 1.2 to 2.5 seconds.
-  risen: [
+  risen: () => [
     { isGone: true, over: [['grave', 0, 0]], ms: 400 },
     { isGone: true, over: [['grave', 2, 0]], ms: 100 },
     { isGone: true, over: [['grave', -2, 0]], ms: 100 },

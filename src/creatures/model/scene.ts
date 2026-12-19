@@ -1,5 +1,6 @@
 import { EMPTY } from './creature'
 import type { Grid, Palette } from './creature'
+import type { Late } from './late'
 import type { Gaze, HalfRows } from './recipe'
 
 /** A prop by name, with the dots from the left and from the top to put it at; they may be outside of the frame. `flip` mirrors it. */
@@ -23,13 +24,16 @@ export type SceneStep = {
   ms: number
 }
 
-/** The one big thing a creature does, drawn in its own frame. */
+/** Drawings to lay in a scene, by name. Rows may be of any length. `.` lets through what is under it, a blank wipes it out. */
+export type Props = Readonly<Record<string, Grid>>
+export type Steps = readonly [SceneStep, ...SceneStep[]]
+
+/** The one big thing a creature does, drawn in its own frame. What functions make is a function itself, see `Late`. */
 export type Special = {
   /** Colours of the props, with keys the creature does not use itself. */
   palette?: Palette
-  /** Rows may be of any length. `.` lets through what is under it, a blank wipes it out. */
-  props: Readonly<Record<string, Grid>>
-  steps: readonly [SceneStep, ...SceneStep[]]
+  props: Late<Props>
+  steps: Late<Steps>
 }
 
 /** In a prop: wipes out what is under it. */
@@ -66,7 +70,7 @@ export function light(under: Grid, over: Grid): Grid {
 }
 
 /** Lays the props of a step, one over the other. */
-export function layProps(under: Grid, props: Special['props'], placed: readonly Placed[] = []): Grid {
+export function layProps(under: Grid, props: Props, placed: readonly Placed[] = []): Grid {
   return placed.reduce((grid, [name, x, y, flip]) => {
     const prop = props[name]
     if (prop === undefined) throw new Error(`There is no prop "${name}"`)

@@ -38,6 +38,6 @@ export default createCreature({
   special: SPECIAL,
   reactions: REACTIONS,
   squashRow: 3, // in the crown, so that only what is over the eyes moves
-  twitch: within(pose({ feelers: 'half' }).left),
-  sad: within(pose({ feelers: 'droop', wings: 'down' }).left),
+  twitch: () => within(pose({ feelers: 'half' }).left),
+  sad: () => within(pose({ feelers: 'droop', wings: 'down' }).left),
 })

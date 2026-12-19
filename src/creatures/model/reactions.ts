@@ -4,8 +4,9 @@ import { EMPTY } from './creature'
 import { CELL_HEIGHT, CELL_WIDTH, SIDE_ROOM } from './paint'
 import { CLEAR } from './scene'
 import type { Animation, Creature, Grid, Palette } from './creature'
+import type { Late, Ready } from './late'
 import type { HalfRows } from './recipe'
-import type { SceneStep, Special } from './scene'
+import type { Props, Steps } from './scene'
 
 /**
  * The shape of the explosion: a high jet that falls to both sides, an even ring, up at once and down as rain,
@@ -28,19 +29,19 @@ export type Burst = {
 export const MIN_COLOURS = 4
 export const MAX_BIT = 6
 
-/** What an artist draws for clicks; the motion is made here, in `burst.ts` and in `burst-scene.ts`. */
+/** What an artist draws for clicks; the motion is made here, in `burst.ts` and in `burst-scene.ts`. What functions make is a function itself, see `Late`. */
 export type Reactions = {
   /** Colours for the grave and the rising that are not there yet: those of the creature and of its special scene are. */
   palette?: Palette
   burst: Burst
   /** The beaten pose, as left halves like `signature`; from the side, `left` holds it all. The crossed eyes are added, and the mouth: `open` is a ring under the nose. Leave it out where the rows or the sitting pose draw the right one. */
-  hurt: { left?: HalfRows; right?: HalfRows; mouth?: 'smile' | 'sad' | 'flat' | 'open' }
+  hurt: Late<{ left?: HalfRows; right?: HalfRows; mouth?: 'smile' | 'sad' | 'flat' | 'open' }>
   /** At most as wide as the creature and 4 rows lower than its frame. It stands at the foot, in the middle. A blank in it hides what is behind it. */
-  grave: Grid
+  grave: Late<Grid>
   /** Props of the rising by name. `grave` is there by itself: laid at 0, 0 it is where it stood. */
-  props?: Special['props']
+  props?: Late<Props>
   /** How it comes back, in 1.2 to 2.5 seconds: from its grave, with a jump of 4 dots or more, to itself with its eyes open. */
-  risen: readonly [SceneStep, ...SceneStep[]]
+  risen: Late<Steps>
 }
 
 /** The lines around a hurt pet. No creature may use the key. */
@@ -52,7 +53,7 @@ type Poses = {
   laugh: Grid
   squat: Grid
   beaten: Grid
-  play: (steps: Reactions['risen'], props: Special['props']) => Animation
+  play: (steps: Steps, props: Props) => Animation
 }
 
 const blankOf = (frame: Grid): Grid => frame.map(row => EMPTY.repeat(row.length))
@@ -147,7 +148,7 @@ function standIn(frame: Grid, grave: Grid): Grid {
 }
 
 /** All that a creature does when clicked, but for the burst. */
-export function createReactions({ grave, props, risen }: Reactions, poses: Poses): Pick<Creature['animations'], 'petted' | 'hurt' | 'grave' | 'risen'> {
+export function createReactions({ grave, props, risen }: Ready<Reactions>, poses: Poses): Pick<Creature['animations'], 'petted' | 'hurt' | 'grave' | 'risen'> {
   const standing = standIn(poses.smile, grave)
   return {
     petted: createPetted(createJoy(poses)),

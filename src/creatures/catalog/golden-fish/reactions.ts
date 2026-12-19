@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import { lay } from '../../model/scene'
 import { at, BEATEN, FISHES } from './special'
 import type { Grid } from '../../model/creature'
@@ -29,8 +30,8 @@ const LOST_CROWN: Grid = ['C....CC....C', 'CC..CCCC..CC', 'CCCCCCCCCCCC', 'CCCCC
 /** From the rim down, a piece longer each time. */
 const CRACK: Grid = ['....GG', '...GG.', '..GG..', '...GG.', '....GG', '..GGG.', '.GG...', '..GG..', '...GG.', '..GG..', '.GG...', 'GG....']
 
-const props = {
-  ...FISHES,
+const props = once(() => ({
+  ...FISHES(),
   bowl: BOWL,
   lost: LOST_CROWN,
   crack: CRACK.slice(0, 5),
@@ -46,7 +47,7 @@ const props = {
   flood: ['WW  WW  WW  WW  WW  WW  WW  WW  ', '  WW  WW  WW  WW  WW  WW  WW  WW', ' '.repeat(32), 'WW  WW  WW  WW  WW  WW  WW  WW  '],
   ebb: [' '.repeat(32), ' '.repeat(32), '  WW      WW    WW      WW      ', 'WW  WW  WW  WW  WW  WW  WW  WW  '],
   wall: ['WW....WW........WW....WW', '..WW....WW....WW....WW..', '.WWWW..WWWW..WWWW..WWWW.', 'WWWWWWWWWWWWWWWWWWWWWWWW', 'WWWWWWWWWWWWWWWWWWWWWWWW', '.WW..WWWW..WWWW..WWWW.WW', 'WW..WW..WW..WW..WW..WW..', '..WW..WW..WW..WW..WW..WW'],
-} satisfies Reactions['props']
+} satisfies Reactions['props']))
 
 /** Its own last wish: the bowl turns out too small, and takes it home on the wave. */
 export const REACTIONS: Reactions = {
@@ -57,10 +58,10 @@ export const REACTIONS: Reactions = {
     bits: [['..Y..', 'YYYYY', '.YYY.', 'YY.YY', 'Y...Y'], ['.BBB.', 'BB..B', 'B...B', 'B...B', '.BBB.']],
     way: 'float',
   },
-  hurt: { left: BEATEN, mouth: 'sad' },
-  grave: lay(BOWL, LOST_CROWN, 6, 12),
+  hurt: () => ({ left: BEATEN(), mouth: 'sad' }),
+  grave: () => lay(BOWL, LOST_CROWN, 6, 12),
   props,
-  risen: [
+  risen: () => [
     { isGone: true, over: [['grave', 0, 0]], ms: 240 },
     { isGone: true, over: [['bowl', 4, 4], ['lost', 10, 12], ['bubbles', 12, 14]], ms: 80 },
     { isGone: true, over: [['bowl', 0, 4], ['lost', 6, 8], ['bubbles', 8, 14], ['crack', 16, 4]], ms: 80 },

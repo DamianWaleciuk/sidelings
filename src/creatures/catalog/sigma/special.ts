@@ -1,8 +1,9 @@
 import { EMPTY } from '../../model/creature'
+import { once } from '../../model/late'
 import { layProps } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
-import type { Placed, SceneStep, Special } from '../../model/scene'
+import type { Placed, Props, SceneStep, Special } from '../../model/scene'
 
 // A pose is put together from parts, on a canvas as large as the frame: the head with the room on both its sides, and the rows over it.
 const [WIDTH, HEIGHT, SIDE, TOP] = [28, 24, 2, 4]
@@ -179,9 +180,9 @@ const EYES = {
 type Eye = keyof typeof EYES
 
 const block = (key: string, width: number, rows = 1): Grid => Array<string>(rows).fill(key.repeat(width))
-const onCanvas = (parts: Special['props'], placed: readonly Placed[]): Grid =>
+const onCanvas = (parts: Props, placed: readonly Placed[]): Grid =>
   layProps(block(EMPTY, WIDTH, HEIGHT), parts, placed.map(([name, x, y]): Placed => [name, x, y + TOP]))
-const hairOf = (hair: Hair): readonly [Special['props'], readonly Placed[]] => {
+const hairOf = (hair: Hair): readonly [Props, readonly Placed[]] => {
   const [top, y, nape, strands] = HAIRS[hair] as readonly [keyof typeof TOPS, number, keyof typeof NAPES, number?]
   return [{ top: TOPS[top], nape: NAPES[nape], strands: STRANDS }, [['nape', SIDE, 6], ['top', SIDE, y], ...(strands === undefined ? [] : [['strands', SIDE + 20, strands] as const])]]
 }
@@ -261,10 +262,10 @@ export const within = (grid: Grid): Grid => grid.slice(TOP).map(row => row.slice
 const ownRows = (grid: Grid): HalfRows => Object.fromEntries(within(grid).entries())
 
 export const HEAD = within(front())
-export const RAISED = ownRows(front({ brows: [5, 4] }))
-export const DROOP = ownRows(front({ hair: 'limp', jaw: 'slack', isWorried: true, brows: [5, 5] }))
+export const RAISED = once(() => ownRows(front({ brows: [5, 4] })))
+export const DROOP = once(() => ownRows(front({ hair: 'limp', jaw: 'slack', isWorried: true, brows: [5, 5] })))
 /** With eyes swollen to twice their size, for the crosses in them. */
-export const BEATEN = ownRows(onCanvas({ head: front({ hair: 'shocked', jaw: 'crooked' }), eyes: block(' ', 4, 4).map(gap => `OO${gap}OOOO${gap}OO`) }, [['head', 0, -TOP], ['eyes', SIDE, 8]]))
+export const BEATEN = once(() => ownRows(onCanvas({ head: front({ hair: 'shocked', jaw: 'crooked' }), eyes: block(' ', 4, 4).map(gap => `OO${gap}OOOO${gap}OO`) }, [['head', 0, -TOP], ['eyes', SIDE, 8]])))
 
 /** Half of the frame, but for the eyes. */
 const FLARE: Grid = [
@@ -291,7 +292,7 @@ const act = ({ glint, ...parts }: Act, eyes: Gaze, ms: number) => ({
 const POSE = { hair: 'pressed', brows: [6, 0] } as const
 
 /** One eyebrow goes up until it leaves the head, the jaw shines, and the shine is too much for it. The eyebrow comes down somewhere else. */
-export const SIGNATURE = [
+export const SIGNATURE = once(() => [
   act({}, 'open', 160),
   act({ brows: [7, 4] }, 'open', 100),
   act({ brows: [7, 2] }, 'open', 100),
@@ -315,7 +316,7 @@ export const SIGNATURE = [
   act({ hair: 'swept', jaw: 'smirk' }, 'left', 360),
   act({}, 'closed', 120),
   act({}, 'open', 200),
-] as const
+] as const)
 
 export const keyed = (grid: Grid, keys: Readonly<Record<string, string>>): Grid => grid.map(row => [...row].map(key => keys[key] ?? key).join(''))
 const IN_GLASS = { O: 'R', H: 'W' }
@@ -329,20 +330,20 @@ function mirror(side?: Side): Grid {
 const drawn = (rows: number, keyAt: (x: number, y: number) => string): Grid =>
   Array.from({ length: rows }, (_, y) => Array.from({ length: WIDTH }, (__, x) => keyAt(x, y)).join(''))
 /** From the jaw up and through the bar, a character at a time. */
-const SLASH = drawn(HEIGHT, (x, y) => {
+const SLASH = once(() => drawn(HEIGHT, (x, y) => {
   const isOnIt = Math.floor(y / 4) === 5 - Math.floor((x / WIDTH) * 6)
   const isEdge = y % 4 === 0 || y % 4 === 3
   return isOnIt ? (isEdge ? ' ' : 'W') : EMPTY
-})
+}))
 const BAR: Grid = [...block('DD  ', WIDTH / 4, 2), ...block('D', WIDTH), ...block(' ', WIDTH)]
-const BEAM = drawn(HEIGHT - 4, (x, y) => {
+const BEAM = once(() => drawn(HEIGHT - 4, (x, y) => {
   const isInCone = Math.abs(x - 13.5) < 4 + y * 0.6
   return isInCone && (x + y * 2) % 4 === 0 ? 'Y' : EMPTY
-})
+}))
 
 const DUCKED: Front = { hair: 'limp', jaw: 'slack', eyes: 'left', isWorried: true, brows: [5, 5] }
 const LIGHTS_OUT = { O: 'K', H: 'K', M: 'K' }
-export const POSES = {
+export const POSES = once(() => ({
   looksUp: solid(front({ eyes: 'open', brows: [4, 4] })),
   flinches: solid(front({ hair: 'pressed', jaw: 'gapes', eyes: 'closed', brows: [7, 7] })),
   faces: solid(front({ jaw: 'sharp', eyes: 'closed' })),
@@ -362,22 +363,22 @@ export const POSES = {
   shocked: solid(front({ hair: 'shocked', jaw: 'gapes', eyes: 'open', brows: [3, 3] })),
   swept: solid(front({ hair: 'swept', jaw: 'smirk', eyes: 'left' })),
   anvil: solid(front({ jaw: 'anvil', eyes: 'smiling' })),
-} satisfies Special['props']
+} satisfies Special['props']))
 
-const props = {
-  ...POSES,
+const props = once(() => ({
+  ...POSES(),
   ...GLINTS,
   stares: stare(block('E', 6, 4)),
   squints: stare(['......', ...block('E', 6, 2), '......']),
   lamp: ['..DDDDDD', '.DDDDDDDD', 'DDDDDDDDDD', '.        '],
-  beam: BEAM,
+  beam: BEAM(),
   /** Keeps the beam off the lips. */
   shade: block(' ', 7, 4),
   bar: BAR,
   barUnder: [...BAR].reverse(),
   barLeft: BAR.map(row => row.slice(0, 14)),
   barRight: BAR.map(row => row.slice(14)),
-  slash: SLASH,
+  slash: SLASH(),
   glass: mirror({}),
   glassRaises: mirror({ brow: 3 }),
   glassWinks: mirror({ eye: 'closed', chin: 'juts' }),
@@ -403,9 +404,9 @@ const props = {
   dark: keyed(solid(front(DUCKED)), LIGHTS_OUT),
   darkLooks: keyed(solid(front({ ...DUCKED, eyes: 'right' })), LIGHTS_OUT),
   darkBlinks: keyed(solid(front({ ...DUCKED, eyes: 'closed' })), LIGHTS_OUT),
-} satisfies Special['props']
+} satisfies Special['props']))
 
-type Name = keyof typeof props
+type Name = keyof ReturnType<typeof props>
 /** Counted over the whole frame, with the room on both its sides. */
 export const at = (name: Name, x = 0, y = 0, flip?: 'flip'): Placed => [name, x - SIDE, y, flip]
 const shown = (ms: number, ...over: Placed[]): SceneStep => ({ isGone: true, over, ms })
@@ -419,8 +420,8 @@ const duel = (ms: number, glass: Name, pose: Name, ...over: Placed[]): SceneStep
 export const SPECIAL: Special = {
   palette: { W: '#ffffff', Y: '#fff07a', D: '#8a94a3', G: '#d9a441', R: '#8fb4ff', K: '#3d6b5c' },
   props,
-  steps: [
-    { left: RAISED, ms: 100 },
+  steps: () => [
+    { left: RAISED(), ms: 100 },
     shown(100, at('looksUp'), at('lamp', 9)),
     onStage(120, at('flinches')),
     onStage(120, at('faces')),

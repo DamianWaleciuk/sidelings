@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Reactions } from '../../model/reactions'
@@ -38,11 +39,11 @@ const TURNED: HalfRows = {
 }
 
 /** And the horns, the beard and a hoof have slid off, to either side. The other hoof is at the side already, so it stays. */
-const BEATEN = (() => {
+const BEATEN = once(() => {
   const [left, right] = [BROKEN, TURNED].map(rows => roomy(HALF.map((row, y) => rows[y] ?? row))) as [Grid, Grid]
   const torn = tear(left.map((row, y) => row + turned(right[y]!)), [4, 0, 0, 0, -2])
   return pose(lay(torn, LEG.map(row => row.replaceAll('.', ' ')), SIDE, LEG_TOP), SIDE)
-})()
+})
 
 /** Its horns on a stone that has sunk to its waist, in ground that nobody has finished. */
 const STONE: Grid = [
@@ -73,7 +74,7 @@ const MESH: Grid = [
 /** The sign on the stone, for a moment: found after all. Upside down it says 500. */
 const FOUND = lay(STONE, ['SSS SSS SSS', '  S S S S S', 'SSS S S S S', 'S   S S S S', 'SSS SSS SSS'], 7, 8)
 
-const props = {
+const props = once(() => ({
   stone: STONE,
   found: FOUND,
   torn: tear(STONE, [2, -2, 4, 0]),
@@ -82,9 +83,9 @@ const props = {
   foundOver: [...FOUND].reverse(),
   mesh: MESH,
   meshBent: ['CC..CC..........CC..CC..', '..CC..CC......CC..CC....', '...C....CC..CC....C.....', '.........CCCC...........'],
-} satisfies Reactions['props']
+} satisfies Reactions['props']))
 
-const FLIPPED = over(LEGS, UPSIDE_DOWN, EYES)
+const FLIPPED = once(() => over(LEGS, UPSIDE_DOWN, EYES))
 
 /** The stone cannot load, then finds it after all and falls through the ground. The goat comes up, snaps back, and is the right way up only at the second try, with one wrong picture more before it lands. */
 export const REACTIONS: Reactions = {
@@ -98,7 +99,7 @@ export const REACTIONS: Reactions = {
   hurt: BEATEN,
   grave: [...STONE, ...MESH],
   props,
-  risen: [
+  risen: () => [
     { isGone: true, over: [['grave', 0, 0]], ms: 200 },
     { isGone: true, over: [['torn', 0, 4], ['mesh', 0, 20]], ms: 80 },
     { isGone: true, over: [['tornOver', 0, 4], ['mesh', 0, 20]], ms: 80 },
@@ -110,7 +111,7 @@ export const REACTIONS: Reactions = {
     { lift: -12, eyes: 'none', over: [['mesh', 0, 20]], ms: 120 },
     { lift: -4, eyes: 'left', over: [['mesh', 0, 20]], ms: 160 },
     { lift: -12, eyes: 'none', over: [['mesh', 0, 20]], ms: 80 },
-    shown(FLIPPED, 160, { lift: 4, over: [['meshBent', 0, 20]] }),
+    shown(FLIPPED(), 160, { lift: 4, over: [['meshBent', 0, 20]] }),
     { lift: -4, eyes: 'closed', over: [['meshBent', 0, 20]], ms: 80 },
     { lift: 4, eyes: 'smiling', over: [['mesh', 0, 20]], ms: 120 },
     { ...pose(tear(over(LEGS, UPSIDE_DOWN), [2, -2, 0, 0, 0])), eyes: 'none', ms: 80 },

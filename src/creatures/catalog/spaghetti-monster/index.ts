@@ -40,6 +40,6 @@ export default createCreature({
   special: SPECIAL,
   reactions: REACTIONS,
   squashRow: 1, // in the hat, whose peak grows, so that the face keeps to its characters
-  twitch: rowsOf(halfOf({ body: 'sways' })),
-  sad: rowsOf(halfOf({ body: 'droops' })),
+  twitch: () => rowsOf(halfOf({ body: 'sways' })),
+  sad: () => rowsOf(halfOf({ body: 'droops' })),
 })

@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import { lay } from '../../model/scene'
 import { BEATEN, cube, face, within } from './special'
 import type { Grid } from '../../model/creature'
@@ -12,7 +13,7 @@ const UNDONE: Grid = [...UNDO[0]!].map((_, x) => UNDO.map(row => row[row.length 
 /** What is left of it: a place where something was, turned and pulled in by so much. */
 const trace = (dashes: number, yaw = 0, up = 0, size = 1) => cube({ dashes, yaw, up, wide: 7.5 * size, high: 5.5 * size, deep: 2 * size, tall: 2 * size })
 
-const props = {
+const props = once(() => ({
   marching: lay(trace(2), CROSS, 7, 10),
   cross: CROSS,
   undo: UNDO,
@@ -29,9 +30,9 @@ const props = {
   checks: cube({ yaw: -35, marks: face('open') }),
   checksMore: cube({ yaw: 28, marks: face('open', 'nose', 1) }),
   flash: ['U....UU....U', '.U...UU...U.', '............', '............', 'UU........UU', 'UU........UU', '............', '............', '.U...UU...U.', 'U....UU....U'],
-} satisfies Reactions['props']
+} satisfies Reactions['props']))
 
-const at = (name: keyof typeof props | 'grave', x = -2, y = 0): Placed => [name, x, y]
+const at = (name: keyof ReturnType<typeof props> | 'grave', x = -2, y = 0): Placed => [name, x, y]
 const shown = (ms: number, ...over: Placed[]): SceneStep => ({ isGone: true, over, ms })
 
 /** Deleted by mistake: somebody takes it back, and it is built again from its outline. */
@@ -43,10 +44,10 @@ export const REACTIONS: Reactions = {
     bits: [['YYYY', 'Y..Y', 'Y..Y', 'YYYY'], ['..BBBB', '.B..BB', 'BBBB.B', 'B..B.B', 'B..BB.', 'BBBB..']],
     way: 'ring',
   },
-  hurt: { left: BEATEN, mouth: 'open' },
-  grave: lay(within(trace(0)), CROSS, 5, 6),
+  hurt: () => ({ left: BEATEN(), mouth: 'open' }),
+  grave: () => lay(within(trace(0)), CROSS, 5, 6),
   props,
-  risen: [
+  risen: () => [
     shown(200, at('grave', 0)),
     shown(80, at('marching')),
     shown(80, at('grave', 0)),

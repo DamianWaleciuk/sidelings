@@ -21,7 +21,7 @@ const WINGS_UP: HalfRows = {
 }
 const ANGRY = { left: WINGS_UP, right: WINGS_UP }
 
-const props = {
+export const props = {
   knife: ['....SSSSSSSS......', '.SSSSSSSSSSSKKKKKK', 'SSSSSSSSSSSSKKKKKK', '..SSSSSSSSSS......'],
   up: ['.SS.', 'SSS.', 'SSSS', 'SSSS', 'SSSS', 'SSSS', 'SSSS', 'SSSS', '.KK.', '.KK.', '.KK.', '.KK.'],
   glint: ['..W..', '..W..', 'WW.WW', '..W..', '..W..'],

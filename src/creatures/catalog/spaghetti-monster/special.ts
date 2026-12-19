@@ -1,4 +1,5 @@
 import { EMPTY } from '../../model/creature'
+import { once } from '../../model/late'
 import { layProps, mirrored } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
@@ -175,7 +176,7 @@ const act = (parts: Parts, eyes: Gaze, ms: number) => ({ ...halvesOf(pose(parts)
 const HIDDEN = { body: 'slumps', hat: 'down' } as const
 
 /** Is it safe? It pulls the hat over its eyes and sends a noodle out to look round. The noodle sees somebody: you. */
-export const SIGNATURE = [
+export const SIGNATURE = once(() => [
   act({ body: 'sways' }, 'left', 280),
   act({ body: 'bristles' }, 'right', 200),
   act({ body: 'sways', arms: ['out', 'none'] }, 'left', 100),
@@ -198,7 +199,7 @@ export const SIGNATURE = [
   act({ arms: 'holds' }, 'closed', 160),
   act({ body: 'bristles' }, 'closed', 320),
   act({}, 'open', 200),
-] as const
+] as const)
 
 /** As if by string: a line from each of these dots to the next. */
 function strung(dots: readonly (readonly [x: number, y: number])[]): Grid {
@@ -220,12 +221,12 @@ const wound = (widths: readonly number[], turn: number): Grid =>
 /** Where the dots are, in the order the string takes. They light up in another. */
 const DOTS = [[4, 0], [18, 8], [8, 8], [24, 0], [14, 0], [26, 8]] as const
 const LIT = [3, 2, 4, 0, 1, 5]
-const ENDS = [...DOTS, DOTS[0]].map(([x, y]) => [x + 1, y + 1] as const)
+const ENDS = once(() => [...DOTS, DOTS[0]].map(([x, y]) => [x + 1, y + 1] as const))
 
-export const props = {
+export const props = once(() => ({
   dot: ['.YY.', 'YYYY', 'YYYY', '.YY.'],
   spark: ['', '.YY.', '.YY.', ''],
-  ...Object.fromEntries(ENDS.map((_, to) => [`string${to}`, strung(ENDS.slice(0, to + 1))])),
+  ...Object.fromEntries(ENDS().map((_, to) => [`string${to}`, strung(ENDS().slice(0, to + 1))])),
   knot: ['', '...CCCCCC...', '..C.CC.CCC..', '.CCC.CC..CC.', '.CC.CC.CCC..', '..CCC.CC.CC.', '...CCCCCCC..', '....CC.CC...'],
   question: ['...CCCCCC...', '..CCCCCCCC..', '.CCC....CCC.', '.CC......CC.', '........CCC.', '......CCCC..', '.....CCC....', '.....CC.....', '', '....YYYY....', '....YYYY....'],
   bang: ['Y....CC....Y', '.Y..CCCC..Y.', '..CCCCCCCC..', '.CCC....CCC.', '.CC......CC.', '........CCC.', '......CCCC..', '.....CCC....', '.....CC.....', '', 'YY..YYYY..YY', 'Y...YYYY...Y'],
@@ -246,7 +247,7 @@ export const props = {
   woundHigher: wound([3, 5, 6, 7, 8, 8, 9, 9, 9, 9, 10, 10, 9, 9, 8, 7], 3),
   hat: HATS.rests,
   hatTilts: HATS.tilts,
-} satisfies Special['props']
+} satisfies Special['props']))
 
 /** Counted over the whole frame, with the room on both its sides. */
 export const at = (name: string, x = 0, y = 0, flip?: 'flip'): Placed => [name, x - SIDE, y, flip]
@@ -265,7 +266,7 @@ const lit = (count: number): Placed[] => LIT.slice(0, count).map(dot => at('dot'
 const LOW = { body: 'lies' } as const
 const LOW_TOO = { body: 'squirms' } as const
 
-const steps = [
+const steps = once(() => [
   shown(100, at('spark', 24, 0), as({ eyes: 'left' })),
   shown(160, ...lit(1), as({ body: 'bristles', eyes: 'right' })),
   shown(80, ...lit(2), as({ body: 'slumps', eyes: 'left' })),
@@ -306,7 +307,15 @@ const steps = [
   // There is another one.
   shown(80, at('spark', 24, 0), as({ body: 'sways', eyes: 'right' })),
   { over: [at('dot', 24, 0)], eyes: 'right', ms: 160 },
-] as const satisfies Special['steps']
+] as const satisfies Special['steps'])
 
 /** One dot after the other lights up, its noodles pull string between them, and it all leads to its own back. It pulls there, and comes apart. */
-export const SPECIAL: Special = { palette: { C: '#ff3b4e', Y: '#ffe95c' }, props: { ...props, ...poses }, steps }
+export const SPECIAL: Special = {
+  palette: { C: '#ff3b4e', Y: '#ffe95c' },
+  props: once(() => {
+    // The steps first: they ask for the poses.
+    steps()
+    return { ...props(), ...poses }
+  }),
+  steps,
+}

@@ -1,20 +1,21 @@
+import { once } from '../../model/late'
 import { at, BEATEN, keyed, POSES, profile, within } from './special'
 import type { Grid } from '../../model/creature'
 import type { Reactions } from '../../model/reactions'
 
 /** Itself in marble, from its better side. It had ordered this long before. */
-const MARBLE = keyed(within(profile({ chin: 'juts' })).filter((_, y) => ![1, 5, 10, 18].includes(y)), { O: 'L', H: 'L', M: 'L', E: 'L' })
+const MARBLE = once(() => keyed(within(profile({ chin: 'juts' })).filter((_, y) => ![1, 5, 10, 18].includes(y)), { O: 'L', H: 'L', M: 'L', E: 'L' }))
 const PLINTH: Grid = ['....CCCCCCCCCCCCCCCC....', '......C          C......', '......C          C......', '....CCCCCCCCCCCCCCCC....']
 
-const props = {
-  ...POSES,
-  marble: MARBLE,
+const props = once(() => ({
+  ...POSES(),
+  marble: MARBLE(),
   plinth: PLINTH,
   chips: ['LLL.....................LL..', 'LL.....................LLLL.', '.........................LL.', '............................', 'LL........................LL', 'LLLL....................LLLL', '.LL......................LL.'],
   chipsLow: ['LL........................LL', '.LLL....................LLL.', '............................', '.LL......................LL.', 'LLLL..LL............LL..LLLL'],
   /** The last of it. */
   eyebrow: ['LLLLLL', 'LLLLLL'],
-} satisfies Reactions['props']
+} satisfies Reactions['props']))
 
 export const REACTIONS: Reactions = {
   palette: { L: '#e9ecf2', C: '#9aa3b5' },
@@ -24,10 +25,10 @@ export const REACTIONS: Reactions = {
     bits: [['..W...', '..W...', 'WW.WWW', '..W...', '..W..W'], ['.GGG.', 'G...G', 'G...G', '.GGG.', '..G..', '..G..']],
     way: 'ring',
   },
-  hurt: { left: BEATEN, mouth: 'sad' },
-  grave: [...MARBLE, ...PLINTH],
+  hurt: () => ({ left: BEATEN(), mouth: 'sad' }),
+  grave: () => [...MARBLE(), ...PLINTH],
   props,
-  risen: [
+  risen: () => [
     { isGone: true, over: [['grave', 0, 0]], ms: 240 },
     // The bust looks to both sides.
     { isGone: true, over: [['plinth', 0, 20], ['marble', 0, 4, 'flip']], ms: 160 },

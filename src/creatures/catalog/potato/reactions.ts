@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { Reactions } from '../../model/reactions'
 import { lay, mirrored } from '../../model/scene'
@@ -5,15 +6,15 @@ import type { Placed, SceneStep } from '../../model/scene'
 import { pose, rowsOf } from './special'
 
 /** A bump on its head, one end cut straight off, and from the other hangs a strip of its peel. */
-const BEATEN: Grid = lay(
+const BEATEN = once((): Grid => lay(
   lay(lay(Object.values(rowsOf({ skin: 'stretches' })), ['..OOO..', '.O   O.', 'O     O', 'O     O', 'O     O', '      O'], 6, 3), ['CC', 'CC', 'CC', 'CC', 'CC', 'CC', 'CC', 'CC', 'CC'], 18, 8),
-  ['....CC', '..CC', 'OOCC', '.OCC', 'OOCC', 'O.CC', 'OO', '.O'], 0, 10)
+  ['....CC', '..CC', 'OOCC', '.OCC', 'OOCC', 'O.CC', 'OO', '.O'], 0, 10))
 
 /** Where a potato lies: a ridge of earth, with a sprout on it and two that somebody forgot. */
 const SHOOT: Grid = mirrored(['..LLLL....', '.LLLLLLL..', '.LL..LLLL.', '..LLL..LLL', '....LLLLLL', '........LL', '.........L', '.........L'])
 const RIDGE: Grid = mirrored(['      KKKK', '    KKK   ', '  KKK   KK', '  K   KK  ', ' KK KK   K', ' K OO KK K', 'KKOOOO  KK', 'KKOOOOKKKK'])
 
-const props = {
+const props = once(() => ({
   shoot: SHOOT,
   ridge: RIDGE,
   ridgeOpen: mirrored(['..........', '..KK......', '.KKKK.....', 'KK  KK....', 'K    KK...', 'K KK  KK..', 'K      KKK', 'KKKKKKKKKK']),
@@ -21,7 +22,7 @@ const props = {
   clods1: mirrored(['.KK.........', 'KKK.........', 'KK..........', '............', '..KK........', '..KK........', '............', 'KK..........']),
   clods2: mirrored(['KK..........', 'KK..........', '............', '.KKK........', '.KK...KK....', '......KKK...']),
   clods3: mirrored(['K..KK.......', '............', '.KK...K.....', 'KKK..KKK....']),
-} satisfies Reactions['props']
+} satisfies Reactions['props']))
 
 /** Only its back looks out. Behind the ridge it goes up and back again, as that picture came twice. */
 const looking = (lift: number, top: 'none' | 'dots1' | 'dots2' | 'dots3', ms: number): SceneStep => ({ ...pose({ top }), eyes: 'none', lift, over: [['ridge', 0, 16]], ms })
@@ -36,10 +37,10 @@ export const REACTIONS: Reactions = {
     way: 'fountain',
   },
   // Half peeled, and its upper end is cut off. It smiles as it always does.
-  hurt: { left: BEATEN },
+  hurt: () => ({ left: BEATEN() }),
   grave: [...SHOOT, ...RIDGE],
   props,
-  risen: [
+  risen: () => [
     { isGone: true, over: [['grave', 0, 0]], ms: 240 },
     { isGone: true, over: [['shoot', 0, 4], ['ridge', 0, 16]], ms: 80 },
     // Up, back, up, back: it hangs.

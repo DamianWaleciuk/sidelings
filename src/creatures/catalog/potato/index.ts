@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import { createCreature } from '../../model/recipe'
 import { ABOUT } from './about'
 import { LINES } from './lines'
@@ -7,8 +8,8 @@ import { REACTIONS } from './reactions'
 import { pose, rowsOf, SITTING, SPECIAL } from './special'
 
 /** It sinks and lies in its own tear, which has the colour of the characters under the eye. No fleck is where the tear runs. */
-const SULKING = rowsOf({ skin: 'sulks', mouth: 'frown' })
-const SAD = { ...SULKING, 17: SULKING[17]!.slice(0, 6) + '....' + SULKING[17]!.slice(10), 19: SULKING[19]!.slice(0, 6) + 'TTTT' + SULKING[19]!.slice(10) }
+const SULKING = once(() => rowsOf({ skin: 'sulks', mouth: 'frown' }))
+const SAD = once(() => ({ ...SULKING(), 17: SULKING()[17]!.slice(0, 6) + '....' + SULKING()[17]!.slice(10), 19: SULKING()[19]!.slice(0, 6) + 'TTTT' + SULKING()[19]!.slice(10) }))
 
 export default createCreature({
   id: 'potato',
@@ -40,7 +41,7 @@ export default createCreature({
     favourite: 'butter',
   },
   // A dashing dance, of which some pictures are missing: it hangs, goes back, catches up in one leap and bows for how smooth that was.
-  signature: [
+  signature: () => [
     { ...pose({ skin: 'crouches' }), eyes: 'left', ms: 240 },
     { ...pose({ skin: 'stands', arms: ['flexed', 'flexed'] }), eyes: 'smiling', ms: 200 },
     { ...pose({ skin: 'crouches' }), eyes: 'closed', ms: 120 },
@@ -68,6 +69,6 @@ export default createCreature({
   special: SPECIAL,
   reactions: REACTIONS,
   squashRow: 11, // over the eyes, where its sides are plain
-  twitch: rowsOf({ skin: 'dozes' }),
+  twitch: () => rowsOf({ skin: 'dozes' }),
   sad: SAD,
 })

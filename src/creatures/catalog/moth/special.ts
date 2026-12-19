@@ -1,4 +1,5 @@
 import { EMPTY } from '../../model/creature'
+import { once } from '../../model/late'
 import { layProps, mirrored } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
@@ -125,7 +126,7 @@ const GLASS_OFF: Grid = [
   '...SSSSSS...',
 ]
 
-const props = {
+const props = once(() => ({
   bulb: BULB,
   glass: BULB.slice(SOCKET),
   glassOff: GLASS_OFF,
@@ -185,7 +186,7 @@ const props = {
   /** The lower end of a wing, round the glass. */
   arm: ['WWWW..', 'WWWWW.', '.WWWWW', '..WWWW', '...WWW', '...WW.'],
   heart: ['PP.PP', 'PPPPP', '.PPP.', '..P..'],
-} satisfies Special['props']
+} satisfies Special['props']))
 
 /** The lamp on its cord, with its top at that row and its left at that column. */
 const lamp = (y: number, x = 8): Placed[] => [['cord', 13 + (x - 8) / 2, y - 24], ['bulb', x, y]]
@@ -204,12 +205,12 @@ const circling = (from: number, to?: number): SceneStep[] =>
   })
 
 /** From one side, then from the other; the lamp swings away from it. */
-const clinks: SceneStep[] = [
+const clinks = once((): SceneStep[] => [
   { isGone: true, behind: lamp(4, 14), over: [['bumps', -2, 4], ['clink', 12, 0]], ms: 100 },
   { isGone: true, behind: lamp(4, 10), over: [['flaps', -4, 12]], ms: 80 },
   { isGone: true, behind: lamp(4, 2), over: [['bumps', 14, 4, 'flip'], ['clink', 10, 0]], ms: 100 },
   { isGone: true, behind: lamp(4, 6), over: [['flaps', 8, 12]], ms: 80 },
-]
+])
 
 /** On top of the bulb, with the wings round it. */
 const hug = (parts: Pose, eyes: Gaze, glass: 'glass' | 'glassOff', ms: number, ...extra: Placed[]): SceneStep => ({
@@ -217,35 +218,35 @@ const hug = (parts: Pose, eyes: Gaze, glass: 'glass' | 'glassOff', ms: number, .
 })
 
 const LOW = -8
-const PERKED = pose({ feelers: 'up' })
-const STARTLED = pose({ feelers: 'out', wings: 'half' })
-const HUG = pose({ feelers: 'spread', wings: 'down' })
-const HUGS = pose({ feelers: ['half', 'spread'], wings: ['half', 'down'] })
-const DIZZY = pose({ feelers: ['droop', 'up'], wings: ['up', 'down'], turn: -2, body: 'hangs' })
-const DIZZIER = pose({ feelers: ['up', 'droop'], wings: ['down', 'up'], turn: 2, body: 'hangs' })
+const PERKED = once(() => pose({ feelers: 'up' }))
+const STARTLED = once(() => pose({ feelers: 'out', wings: 'half' }))
+const HUG = once(() => pose({ feelers: 'spread', wings: 'down' }))
+const HUGS = once(() => pose({ feelers: ['half', 'spread'], wings: ['half', 'down'] }))
+const DIZZY = once(() => pose({ feelers: ['droop', 'up'], wings: ['up', 'down'], turn: -2, body: 'hangs' }))
+const DIZZIER = once(() => pose({ feelers: ['up', 'droop'], wings: ['down', 'up'], turn: 2, body: 'hangs' }))
 
 /** A lamp comes down, and nothing else counts any more: round it, against it, round its neck. Then the light goes out. */
 export const SPECIAL: Special = {
   palette: { G: '#fff07a', S: '#8d93a6', F: '#ffffff' },
   props,
-  steps: [
-    { ...PERKED, eyes: 'open', behind: lamp(-8), ms: 160 },
-    { ...STARTLED, eyes: 'open', lift: -4, behind: lamp(-4), ms: 100 },
+  steps: () => [
+    { ...PERKED(), eyes: 'open', behind: lamp(-8), ms: 160 },
+    { ...STARTLED(), eyes: 'open', lift: -4, behind: lamp(-4), ms: 100 },
     { ...pose({ feelers: 'droop' }), eyes: 'closed', lift: LOW, over: lamp(4), ms: 100 },
     { ...pose({ feelers: 'out', wings: 'down' }), eyes: 'open', lift: LOW, behind: [...lamp(0), ['rays', 1, 0]], ms: 220 },
-    { ...PERKED, eyes: 'open', lift: LOW, behind: [...lamp(0), ['raysMore', 1, 0]], ms: 160 },
+    { ...PERKED(), eyes: 'open', lift: LOW, behind: [...lamp(0), ['raysMore', 1, 0]], ms: 160 },
     { ...pose({ feelers: 'out', wings: 'up' }), eyes: 'open', lift: -12, behind: lamp(0), ms: 80 },
     ...circling(0),
-    ...clinks,
-    { ...DIZZY, eyes: 'crossed', lift: -4, behind: lamp(-8, 10), over: [['stars', 0, 0], ['starsOver', 20, 4]], ms: 120 },
-    { ...DIZZIER, eyes: 'crossed', lift: -4, behind: lamp(-8, 6), over: [['starsOver', 0, 4], ['stars', 18, 0]], ms: 120 },
-    { ...DIZZY, eyes: 'crossed', lift: -4, behind: lamp(-4, 10), over: [['stars', 0, 0], ['starsOver', 20, 4]], ms: 120 },
-    hug(HUG, 'smiling', 'glass', 140),
-    hug(HUGS, 'closed', 'glass', 140, ['heart', 22, 0]),
-    hug(HUG, 'smiling', 'glass', 140, ['heart', 26, 0]),
-    hug(HUG, 'open', 'glassOff', 80),
-    hug(HUG, 'open', 'glass', 80),
-    hug(HUGS, 'open', 'glassOff', 160),
+    ...clinks(),
+    { ...DIZZY(), eyes: 'crossed', lift: -4, behind: lamp(-8, 10), over: [['stars', 0, 0], ['starsOver', 20, 4]], ms: 120 },
+    { ...DIZZIER(), eyes: 'crossed', lift: -4, behind: lamp(-8, 6), over: [['starsOver', 0, 4], ['stars', 18, 0]], ms: 120 },
+    { ...DIZZY(), eyes: 'crossed', lift: -4, behind: lamp(-4, 10), over: [['stars', 0, 0], ['starsOver', 20, 4]], ms: 120 },
+    hug(HUG(), 'smiling', 'glass', 140),
+    hug(HUGS(), 'closed', 'glass', 140, ['heart', 22, 0]),
+    hug(HUG(), 'smiling', 'glass', 140, ['heart', 26, 0]),
+    hug(HUG(), 'open', 'glassOff', 80),
+    hug(HUG(), 'open', 'glass', 80),
+    hug(HUGS(), 'open', 'glassOff', 160),
     { isGone: true, over: [['eyes', 12, 10]], ms: 200 },
     { isGone: true, over: [['eyes', 8, 10]], ms: 120 },
     { isGone: true, over: [['eyesShut', 10, 10]], ms: 80 },
@@ -256,7 +257,7 @@ export const SPECIAL: Special = {
     { ...pose({ feelers: 'up', wings: 'up' }), eyes: 'open', lift: LOW, behind: [...lamp(0), ['rays', 1, 0]], ms: 120 },
     { ...pose({ feelers: 'out', wings: 'half' }), eyes: 'open', lift: LOW, behind: [...lamp(0), ['raysMore', 1, 0]], ms: 200 },
     ...circling(0, 3),
-    clinks[0]!,
+    clinks()[0]!,
     { isGone: true, behind: lamp(-4, 10), over: [['flies', 2, 8]], ms: 80 },
     { ...pose({ feelers: 'half', wings: 'half' }), eyes: 'smiling', ms: 100 },
     { eyes: 'smiling', ms: 220 },
@@ -273,7 +274,7 @@ const glint = (look: keyof typeof GLINTS, x = 28, y = 4) => ({ with: { rows: GLI
 const act = (parts: Parts, eyes: Gaze, ms: number) => ({ ...pose(parts), eyes, ms })
 
 /** It flutters about its own business. Then something shines, and its head is off: it fetches it back by the feelers, twice, and goes all the same. */
-export const SIGNATURE = [
+export const SIGNATURE = once(() => [
   act({ wings: 'half', feelers: 'half' }, 'open', 80),
   act({ wings: 'up', feelers: 'up' }, 'open', 100),
   act({ wings: 'half', feelers: 'out', body: 'hangs' }, 'closed', 80),
@@ -299,4 +300,4 @@ export const SIGNATURE = [
   act({ feelers: 'half', wings: 'half' }, 'open', 240),
   act({ feelers: ['out', 'rest'], wings: 'down', turn: -2, ...glint('star', 0) }, 'left', 240),
   act({ feelers: ['half', 'rest'], ...glint('small', 0) }, 'left', 200),
-] as const
+] as const)

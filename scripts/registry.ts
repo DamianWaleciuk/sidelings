@@ -9,12 +9,16 @@ const camel = (id: string) => id.replace(/-(\w)/g, (_, letter: string) => letter
 /** Writes how many creatures there are wherever the README tells it: `24 creatures`, or `24_creatures` in its badge. */
 const tellCount = (count: number) => writeFileSync(README, readFileSync(README, 'utf8').replace(/\d+(?=[ _]creatures\b)/g, String(count)))
 
-/** Writes src/creatures/catalog/index.ts from the folders beside it, as a mod cannot discover files at run time, and their number into the README. */
-export function writeRegistry(): void {
-  const ids = readdirSync(CREATURES_DIR, { withFileTypes: true })
+/** The folders of the catalog, one for each creature. */
+export const creatureIds = () =>
+  readdirSync(CREATURES_DIR, { withFileTypes: true })
     .filter(entry => entry.isDirectory())
     .map(entry => entry.name)
     .sort()
+
+/** Writes src/creatures/catalog/index.ts from the folders beside it, as a mod cannot discover files at run time, and their number into the README. */
+export function writeRegistry(): void {
+  const ids = creatureIds()
   writeFileSync(
     join(CREATURES_DIR, 'index.ts'),
     [

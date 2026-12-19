@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import { layProps, mirrored } from '../../model/scene'
@@ -114,15 +115,15 @@ export function pose({ body = 'sits', beak = 'shut', turn = 0, crest = 'rest', w
 export const LOW = -4
 export const FLAT = -8
 
-export const CROUCHING = pose({ body: 'crouches', crest: 'flat', wings: 'none' })
+export const CROUCHING = once(() => pose({ body: 'crouches', crest: 'flat', wings: 'none' }))
 
 /** Screaming to both sides, in the air and on the ground, its wings on their way up, down and between. They take all the room there is, so it stays at its place. */
-export const BEATS = [
+export const BEATS = once(() => [
   { ...pose({ body: 'jumps', beak: 'wide', turn: -2, crest: 'wide', wings: 'up' }), eyes: 'left', lift: 4 },
   { ...pose({ body: 'jumps', beak: 'wide', turn: -2, crest: 'up', wings: 'out' }), eyes: 'left', lift: 4 },
   { ...pose({ body: 'sits', beak: 'wide', turn: 2, crest: 'half', wings: 'down' }), eyes: 'right', lift: 0 },
   { ...pose({ body: 'sits', beak: 'wide', turn: 2, crest: 'up', wings: 'half' }), eyes: 'right', lift: 0 },
-] as const
+] as const)
 
 /** Blanks round it, so that it can be read over the feathers. */
 export const boxed = (rows: Grid): Grid => rows.map(row => row.padEnd(Math.max(...rows.map(({ length }) => length)), '.').replaceAll('.', ' '))
@@ -135,7 +136,7 @@ const red = (rows: number): Grid =>
     return mirrored(['A'.repeat(beside).padEnd(WIDTH / 2, '.')])[0]!
   })
 
-const props = {
+const props = once(() => ({
   hashSmall: boxed(['.H..H.', 'HHHHHH', '.H..H.', 'HHHHHH']),
   hash: boxed(['..H..H..', '..H..H..', 'HHHHHHHH', '..H..H..', '..H..H..', 'HHHHHHHH', '..H..H..', '..H..H..']),
   hashSpun: boxed(['...H..H.', '...H..H.', 'HHHHHHHH', '..H..H..', '..H..H..', 'HHHHHHHH', '.H..H...', '.H..H...']),
@@ -154,7 +155,7 @@ const props = {
   featherGreen: ['O...', 'OOO.', '.OOO', '..O.'],
   stars: ['S......S', '', '...S....', '', 'S......S'],
   ...Object.fromEntries([1, 2, 3, 4, 5].map(level => [`red${level}`, red(level * 4)])),
-} satisfies Special['props']
+} satisfies Special['props']))
 
 /** Up from the beak, over the shoulder and down, larger and turning. On the right; the left is the same turned round. */
 const ARC = [
@@ -171,8 +172,8 @@ function flying(beat: number, last: number): Placed[] {
   return ARC.flatMap(({ x, y, look }, age): Placed[] => {
     const start = beat - age
     if (start < 0 || start > last) return []
-    const name = `${WORDS[start % WORDS.length]!}${look}` as keyof typeof props
-    return start % 2 === 0 ? [[name, x, y]] : [[name, WIDTH - 2 * SIDE - x - props[name]![0]!.length, y, 'flip']]
+    const name = `${WORDS[start % WORDS.length]!}${look}` as keyof ReturnType<typeof props>
+    return start % 2 === 0 ? [[name, x, y]] : [[name, WIDTH - 2 * SIDE - x - props()[name]![0]!.length, y, 'flip']]
   })
 }
 
@@ -184,11 +185,11 @@ function shed(beat: number): Placed[] {
 }
 
 const breath = (parts: Parts, level: number, ms: number): SceneStep => ({ ...pose(parts), eyes: 'closed', ...(level > 0 ? { lit: [[`red${level}`, -SIDE, 0]] } : {}), ms })
-const SHAKING = pose({ body: 'fuller', crest: 'up', wings: 'none' })
-const BURSTING = pose({ body: 'bursting', crest: 'wide', wings: 'tiny' })
-const ROUND = pose({ body: 'round', crest: 'wide', wings: 'tiny' })
-const LYING = pose({ body: 'lies', beak: 'panting', crest: 'hangs', wings: 'flat' })
-const GASPING = pose({ body: 'lies', beak: 'gasping', crest: 'hangs', wings: 'flat' })
+const SHAKING = once(() => pose({ body: 'fuller', crest: 'up', wings: 'none' }))
+const BURSTING = once(() => pose({ body: 'bursting', crest: 'wide', wings: 'tiny' }))
+const ROUND = once(() => pose({ body: 'round', crest: 'wide', wings: 'tiny' }))
+const LYING = once(() => pose({ body: 'lies', beak: 'panting', crest: 'hangs', wings: 'flat' }))
+const GASPING = once(() => pose({ body: 'lies', beak: 'gasping', crest: 'hangs', wings: 'flat' }))
 
 const BEATING = 13
 
@@ -196,7 +197,7 @@ const BEATING = 13
 export const SPECIAL: Special = {
   palette: { H: '#ff5a5a', S: '#ffffff', V: '#c08bff', A: '#ff4530' },
   props,
-  steps: [
+  steps: () => [
     { ...pose({ crest: 'flat' }), eyes: 'left', ms: 200 },
     // Three breaths, each past what it can hold and a little back.
     breath({ body: 'full', crest: 'half', wings: 'tiny' }, 0, 100),
@@ -207,32 +208,32 @@ export const SPECIAL: Special = {
     breath({ body: 'fuller', crest: 'up', wings: 'tiny' }, 2, 100),
     breath({ body: 'round', crest: 'wide', wings: 'tiny' }, 3, 100),
     // It trembles. Only the narrow one has room to move.
-    ...([[SHAKING, 2, 3], [BURSTING, 0, 4], [SHAKING, -2, 4], [ROUND, 0, 4], [SHAKING, 2, 5]] as const).map(
+    ...([[SHAKING(), 2, 3], [BURSTING(), 0, 4], [SHAKING(), -2, 4], [ROUND(), 0, 4], [SHAKING(), 2, 5]] as const).map(
       ([body, x, level], at): SceneStep => ({ ...body, x, eyes: at % 2 === 0 ? 'right' : 'left', lit: [[`red${level}`, x - SIDE, 0]], ms: 80 }),
     ),
-    { ...BURSTING, eyes: 'crossed', lit: [['red5', -SIDE, 0]], ms: 320 },
-    { ...CROUCHING, lift: LOW, eyes: 'closed', ms: 80 },
+    { ...BURSTING(), eyes: 'crossed', lit: [['red5', -SIDE, 0]], ms: 320 },
+    { ...CROUCHING(), lift: LOW, eyes: 'closed', ms: 80 },
     ...Array.from({ length: BEATING }, (_, beat): SceneStep => ({
-      ...BEATS[beat % BEATS.length]!,
+      ...BEATS()[beat % BEATS().length]!,
       over: [...flying(beat, BEATING - 4), ...shed(beat)],
       ms: 100,
     })),
     // The last one hits the edge, comes back and lands on its head.
     { ...pose({ body: 'jumps', beak: 'wide', turn: 2, crest: 'up', wings: 'out' }), lift: 4, eyes: 'right', over: [['curseTilted', 12, 8]], ms: 100 },
-    { ...BEATS[2], over: [['curseSquashed', 20, 4]], ms: 100 },
+    { ...BEATS()[2], over: [['curseSquashed', 20, 4]], ms: 100 },
     { ...pose({ beak: 'ajar', crest: 'up', wings: 'half' }), eyes: 'right', over: [['curseTilted', 10, -4, 'flip']], ms: 120 },
-    { ...CROUCHING, lift: LOW, eyes: 'closed', over: [['curse', 8, -4]], ms: 80 },
-    { ...LYING, lift: FLAT, eyes: 'crossed', over: [['curse', 8, 0], ['stars', 0, 4], ['stars', 16, 4]], ms: 160 },
-    { ...GASPING, lift: FLAT, eyes: 'crossed', over: [['curseTilted', 16, 0], ['featherPink', 2, 0]], ms: 100 },
+    { ...CROUCHING(), lift: LOW, eyes: 'closed', over: [['curse', 8, -4]], ms: 80 },
+    { ...LYING(), lift: FLAT, eyes: 'crossed', over: [['curse', 8, 0], ['stars', 0, 4], ['stars', 16, 4]], ms: 160 },
+    { ...GASPING(), lift: FLAT, eyes: 'crossed', over: [['curseTilted', 16, 0], ['featherPink', 2, 0]], ms: 100 },
     // Out of breath, while a feather comes down.
     ...[4, 0, 4, 0].map((x, at): SceneStep => ({
-      ...(at % 2 === 0 ? LYING : GASPING),
+      ...(at % 2 === 0 ? LYING() : GASPING()),
       lift: FLAT,
       eyes: 'closed',
       over: [at % 2 === 0 ? ['featherPink', x, at * 4 + 4] : ['featherPink', x, at * 4 + 4, 'flip']],
       ms: 160,
     })),
-    { ...CROUCHING, lift: LOW, eyes: 'open', ms: 120 },
+    { ...CROUCHING(), lift: LOW, eyes: 'open', ms: 120 },
     { ...pose({ crest: 'flat' }), eyes: 'open', ms: 280 },
     { ...pose({ beak: 'ajar', crest: 'half' }), eyes: 'open', over: [['starSmall', 16, 16]], ms: 120 },
     { eyes: 'open', over: [['starSmall', 22, 4]], ms: 160 },

@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
 import { layProps, mirrored } from '../../model/scene'
@@ -141,7 +142,7 @@ const click = (side: 'left' | 'right', turn: number, eyes: Gaze, ms: number) =>
   act({ claws: side === 'left' ? ['shut', 'wide'] : ['wide', 'shut'], body: side === 'left' ? 'steps' : 'sits', turn: side === 'left' ? -turn : turn }, eyes, ms)
 
 /** Castanets, faster and faster, until one claw cuts a finger off the other. Nobody has seen that, and it sits on the proof. */
-export const SIGNATURE = [
+export const SIGNATURE = once(() => [
   act({ claws: 'wide' }, 'closed', 200),
   click('left', 0, 'left', 180),
   act({ claws: 'open' }, 'open', 120),
@@ -166,9 +167,9 @@ export const SIGNATURE = [
   act({ claws: ['halfStump', 'halfOpen'], mouth: 'oh', finger: [14, 8], body: 'steps' }, 'left', 160),
   act({ claws: ['lowStump', 'across'], body: ['dips', 'sits'] }, 'closed', 100),
   act({ claws: ['lowStump', 'across'], mouth: 'grin' }, 'wink', 280),
-] as const
+] as const)
 
-const props = {
+const props = once(() => ({
   /** Plain, twelve dots square, and what is left of it. */
   square: Array<string>(12).fill('S'.repeat(12)),
   cutOnce: [...Array<string>(4).fill('....SSSSSSSS'), ...Array<string>(8).fill('S'.repeat(12))],
@@ -189,9 +190,9 @@ const props = {
   bitsOver: ['...S', '..SS', '....', '.S..', 'SS..', '....', '..SS', '..S.'],
   /** What is under row 20 of the frame where the crab is lifted to reach up. */
   belly: mirrored(BODIES.sits.slice(2, 6).map(row => row.padEnd(WIDTH / 2, '.'))),
-} satisfies Special['props']
+} satisfies Special['props']))
 
-type Shape = keyof typeof props
+type Shape = keyof ReturnType<typeof props>
 /** It stands low, with something over its head. */
 const under = (shape: Shape | undefined, parts: Parts, ms: number, ...over: Placed[]): SceneStep => ({
   ...pose({ drop: 4, look: 'open', ...parts }), eyes: 'none', ...(shape === undefined ? {} : { behind: [[shape, 8, 0]] }), over, ms,
@@ -207,19 +208,19 @@ const SPRAYS: readonly Placed[][] = [
   [['bitsOver', 26, 8], ['bits', -2, 0]],
   [['bitsOver', -2, 12], ['bits', 26, 12]],
 ]
-const FRENZY = (['cross', 'cross', 'ragged', 'ragged', 'ragged', 'stub', 'stub'] as const).map((shape, at) =>
+const FRENZY = once(() => (['cross', 'cross', 'ragged', 'ragged', 'ragged', 'stub', 'stub'] as const).map((shape, at) =>
   cutting(shape, {
     claws: ([['overShut', 'reachOpen'], ['reachOpen', 'overShut'], ['reachShut', 'overOpen'], ['overOpen', 'reachShut']] as const)[at % 4]!,
     look: at % 2 === 0 ? 'left' : 'right',
     turn: at % 2 === 0 ? -2 : 2,
   }, 80, ...SPRAYS[at % SPRAYS.length]!),
-)
+))
 
 /** A plain square comes by, and it could be so much better. Now it is a gear, and the gear is too small, and here comes the next square. */
 export const SPECIAL: Special = {
   palette: { S: '#8fb3d9' },
   props,
-  steps: [
+  steps: () => [
     { ...pose({ look: 'inward', mouth: 'oh' }), eyes: 'none', behind: [['square', 8, -8]], ms: 140 },
     { ...pose({ look: 'inward', mouth: 'oh', claws: 'wide', drop: 4 }), eyes: 'none', behind: [['square', 8, -4]], ms: 80 },
     cutting('square', { claws: 'reachShut', look: 'shut' }, 100),
@@ -235,7 +236,7 @@ export const SPECIAL: Special = {
     under('cutTwice', { body: 'steps', claws: ['halfOpen', 'halfShut'], look: 'right', turn: -2 }, 180),
     under('cutTwice', { claws: ['halfShut', 'halfOpen'], look: 'left', turn: 2 }, 160),
     under('cutTwice', { claws: 'halfShut', mouth: 'frown', look: 'inward' }, 160),
-    ...FRENZY,
+    ...FRENZY(),
     cutting('folded', { claws: 'reachShut', look: 'shut' }, 100),
     cutting('pressed', { claws: 'reachShut', look: 'shut', turn: 2 }, 80),
     cutting('pressed', { claws: 'reachShut', look: 'crossed', turn: -2 }, 100),

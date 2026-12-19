@@ -1,4 +1,5 @@
 import { EMPTY } from '../../model/creature'
+import { once } from '../../model/late'
 import { lay } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
@@ -166,11 +167,11 @@ const rowsOf = (grid: Grid, from = 0): HalfRows => Object.fromEntries(grid.slice
 const NOSE: Mark[] = [[MOUTHS.nose, 0, -1.5]]
 export const CUBE = within(cube({ marks: NOSE }))
 /** Asleep, or startled for a moment: it draws its back in. */
-export const STARTLED = rowsOf(cube({ x: 10.5, deep: 1, tall: 1, marks: NOSE }), SIDE)
+export const STARTLED = once(() => rowsOf(cube({ x: 10.5, deep: 1, tall: 1, marks: NOSE }), SIDE))
 /** Its back sags, and where the tears land there is a puddle. */
-export const DROOP = rowsOf(lay(cube({ bent: { 4: [-2, 3], 5: [0, 3], 7: [0, 2] }, marks: NOSE }), ['TTTT'], SIDE + 2, HEIGHT - 1), SIDE)
+export const DROOP = once(() => rowsOf(lay(cube({ bent: { 4: [-2, 3], 5: [0, 3], 7: [0, 2] }, marks: NOSE }), ['TTTT'], SIDE + 2, HEIGHT - 1), SIDE))
 /** Corners pushed in and pulled out, like those of a net somebody leant on. */
-export const BEATEN = rowsOf(cube({ bent: { 0: [2, -2], 4: [1, 3], 5: [-5, 2], 7: [1, 4], 1: [-1, 2] }, marks: NOSE }), SIDE)
+export const BEATEN = once(() => rowsOf(cube({ bent: { 0: [2, -2], 4: [1, 3], 5: [-5, 2], 7: [1, 4], 1: [-1, 2] }, marks: NOSE }), SIDE))
 
 /** Two strips, crossed, over one eye: in one row of characters, between its upper edge and its eyes. */
 const PLASTER: Grid = [
@@ -215,7 +216,7 @@ const showing = (thing: Grid, left: number, shape: Shape, eyes: Gaze, ms: number
 }
 
 /** Turns over its edges to show what else it has to offer: nothing, a plaster, and all its heart. Its eyes never leave the one who might delete it. */
-export const SIGNATURE = [
+export const SIGNATURE = once(() => [
   act({ marks: NOSE, high: 5 }, 'left', 200),
   act({ yaw: -14, high: 4.5 }, 'closed', 120),
   act({ ...round, yaw: 28 }, 'left', 80),
@@ -240,7 +241,7 @@ export const SIGNATURE = [
   act({ yaw: 12, high: 5 }, 'open', 100),
   act({ marks: NOSE, high: 4.5, wide: 8 }, 'closed', 120),
   act({ marks: NOSE }, 'right', 280),
-] as const
+] as const)
 
 /** Nothing shows through it: what is between its first and its last dot is wiped out. */
 const solid = (grid: Grid): Grid => grid.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll(EMPTY, ' ')))
@@ -295,9 +296,9 @@ const small = { x: ASIDE, wide: 5.5, high: 4.5, deep: 1.5, tall: 1.5 }
 const tiny = { x: ASIDE, wide: 4, high: 4, deep: 1, tall: 1 }
 /** Its eyes are closer together then. */
 const near = (eyes: keyof typeof EYES, y = 0, apart = 4): Mark[] => [[EYES[eyes], -apart, y], [EYES[eyes], apart, y]]
-const DEAD: Mark[] = [...near('dead', -0.5, 5), [MOUTHS.tongue, 0, 0]]
+const DEAD = once((): Mark[] => [...near('dead', -0.5, 5), [MOUTHS.tongue, 0, 0]])
 
-const props = {
+const props = once(() => ({
   ducks: cube({ high: 4.5, wide: 8, marks: face('open', 'nose', 1, -1) }),
   ducksLower: cube({ high: 4, wide: 8.5, tall: 1, marks: face('closed', 'nose', 0, -1) }),
   leansAway: cube({ x: 13.5, yaw: -18, roll: 8, high: 5, wide: 7, marks: face('open', 'nose', 0, 0) }),
@@ -312,8 +313,8 @@ const props = {
   peeks: cube({ ...small, yaw: -48, marks: [[EYES.open, 0, -2]] }),
   topples: cube({ ...small, roll: 40, marks: near('open') }),
   topplesMore: cube({ ...small, wide: 5, roll: 110, marks: near('closed') }),
-  dead: cube({ ...small, high: 5, marks: DEAD }),
-  deadPoked: cube({ ...small, x: 17, high: 5, wide: 5, marks: DEAD }),
+  dead: cube({ ...small, high: 5, marks: DEAD() }),
+  deadPoked: cube({ ...small, x: 17, high: 5, wide: 5, marks: DEAD() }),
   ball: ball({ x: ASIDE, wide: 7.5, high: 7, marks: [...near('open', -1, 3), [MOUTHS.smile, 0, 1.5]] }),
   ballUp: ball({ x: ASIDE, up: 5, wide: 6, high: 7, marks: near('open', -2, 3) }),
   ballFlat: ball({ x: ASIDE, wide: 7.5, high: 5, marks: near('closed', -1, 3) }),
@@ -339,8 +340,8 @@ const props = {
   puff: ['.CC..CC.', 'C..CC..C', 'C......C', '.CC..CC.', 'C..CC..C', '.CC..CC.'],
   puffGone: ['C......C', '..C..C..', '........', '..C..C..', 'C......C'],
   drop: ['.D', 'DD', 'DD'],
-} satisfies Special['props']
-type Prop = keyof typeof props
+} satisfies Special['props']))
+type Prop = keyof ReturnType<typeof props>
 
 /** A pose of the whole frame, and things at dots of it. */
 const pose = (name: Prop, x = 0): Placed => [name, x - SIDE, 0]
@@ -353,8 +354,8 @@ const OVER = at('pointer', 2, 0)
 /** A pointer looks for something to delete, and the cube does all it can not to be it. */
 export const SPECIAL: Special = {
   palette: { K: '#eef3ff', C: '#5fd3bc', D: '#5cc8ff', R: '#ffe14d' },
-  props: Object.fromEntries(Object.entries(props).map(([name, grid]) => [name, name === 'click' ? grid : solid(grid)])),
-  steps: [
+  props: () => Object.fromEntries(Object.entries(props()).map(([name, grid]) => [name, name === 'click' ? grid : solid(grid)])),
+  steps: () => [
     // Once around it.
     { eyes: 'right', over: [['pointer', 16, 0]], ms: 120 },
     shown(80, pose('ducks'), at('pointer', 12, 0)),

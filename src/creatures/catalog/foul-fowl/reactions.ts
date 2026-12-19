@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import { layProps } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
@@ -60,7 +61,7 @@ const PERCH: Grid = [
   '................DDD.....',
 ]
 
-const props = {
+const props = once(() => ({
   perch: PERCH,
   perchOver: [...PERCH].reverse(),
   /** Upside down, as it fell. */
@@ -70,7 +71,7 @@ const props = {
   heap: ['.......G..G.........G...', '...GG.GGG.GGGG.GGGG.GG..', '.GGGGGGGGGGGGGGGGGGGGGG.', 'GGGGGGGGGGGGGGGGGGGGGGGG'],
   seeds: ['G.........G..........G..', '....G..........G........', '.G.....G..........G...G.'],
   plume: ['.C..', 'CC.C', '.CCC', 'CC..', '.CCC', '.C..', '.C..', '.C..'],
-} satisfies Reactions['props']
+} satisfies Reactions['props']))
 
 /** It throws its perch out, the bowl falls back on its head, and it has something to say about that. */
 export const REACTIONS: Reactions = {
@@ -82,9 +83,9 @@ export const REACTIONS: Reactions = {
     way: 'swirl',
   },
   hurt: { left: PLUCKED, right: BENT, mouth: 'open' },
-  grave: layProps(Array<string>(20).fill('.'.repeat(24)), props, [['perch', 0, 0], ['plume', 20, 9], ['bowl', 2, 13], ['heap', 0, 16]]),
+  grave: () => layProps(Array<string>(20).fill('.'.repeat(24)), props(), [['perch', 0, 0], ['plume', 20, 9], ['bowl', 2, 13], ['heap', 0, 16]]),
   props,
-  risen: [
+  risen: () => [
     { isGone: true, over: [['grave', 0, 0]], ms: 200 },
     { isGone: true, over: [['grave', 2, 0]], ms: 80 },
     { isGone: true, over: [['grave', -2, 0]], ms: 80 },
@@ -93,16 +94,16 @@ export const REACTIONS: Reactions = {
     { lift: -16, eyes: 'closed', over: [['perchOver', 2, -8], ['plume', 22, 0], ['bowl', 8, 8], ['heap', 0, 20]], ms: 80 },
     { lift: -12, eyes: 'closed', over: [['perchOver', 6, -14, 'flip'], ['bowl', 8, 0], ['heap', 0, 20]], ms: 80 },
     // Where is the bowl?
-    { ...CROUCHING, lift: FLAT, over: [['heap', 0, 20]], ms: 120 },
-    { ...CROUCHING, lift: -12, eyes: 'closed', over: [['bowl', 8, 12], ['heap', 0, 20]], ms: 100 },
+    { ...CROUCHING(), lift: FLAT, over: [['heap', 0, 20]], ms: 120 },
+    { ...CROUCHING(), lift: -12, eyes: 'closed', over: [['bowl', 8, 12], ['heap', 0, 20]], ms: 100 },
     { lift: FLAT, eyes: 'left', over: [['bowl', 8, 8], ['heap', 0, 20]], ms: 240 },
     { lift: FLAT, eyes: 'right', over: [['bowl', 8, 8], ['heap', 0, 20]], ms: 200 },
-    { ...CROUCHING, lift: -12, eyes: 'closed', over: [['bowl', 8, 12], ['heap', 0, 20]], ms: 80 },
-    { ...BEATS[0], over: [['bowl', 10, 0], ['seeds', 0, 12]], ms: 100 },
-    { ...BEATS[1], over: [['bowlOver', 16, 0], ['seeds', 0, 8, 'flip']], ms: 100 },
-    { ...BEATS[2], over: [['bowlOver', 20, 12], ['seeds', 0, 12]], ms: 100 },
-    { ...BEATS[3], over: [['bowl', 22, 20], ['seeds', 0, 16, 'flip']], ms: 100 },
-    { ...CROUCHING, lift: LOW, over: [['seeds', 0, 20]], ms: 100 },
+    { ...CROUCHING(), lift: -12, eyes: 'closed', over: [['bowl', 8, 12], ['heap', 0, 20]], ms: 80 },
+    { ...BEATS()[0], over: [['bowl', 10, 0], ['seeds', 0, 12]], ms: 100 },
+    { ...BEATS()[1], over: [['bowlOver', 16, 0], ['seeds', 0, 8, 'flip']], ms: 100 },
+    { ...BEATS()[2], over: [['bowlOver', 20, 12], ['seeds', 0, 12]], ms: 100 },
+    { ...BEATS()[3], over: [['bowl', 22, 20], ['seeds', 0, 16, 'flip']], ms: 100 },
+    { ...CROUCHING(), lift: LOW, over: [['seeds', 0, 20]], ms: 100 },
     { ...pose({ crest: 'up' }), eyes: 'left', ms: 160 },
     { ms: 240 },
   ],

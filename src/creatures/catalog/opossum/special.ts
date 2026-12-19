@@ -1,7 +1,7 @@
 import { mirrored } from '../../model/scene'
 import type { Special } from '../../model/scene'
 
-const props = {
+export const props = {
   can: mirrored([
     '..SSSSSSSSSS',
     '..S  S  S  S',

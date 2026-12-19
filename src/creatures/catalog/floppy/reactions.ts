@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import { BEATEN, disk, solid } from './special'
 import type { Pose } from './special'
 import type { Grid } from '../../model/creature'
@@ -23,20 +24,20 @@ const BOX: Grid = [
 const FILED: Grid = ['.OOOSSSSSSSSOO..', 'O   SSSSS  S  O.', 'O   SSSSS  S   O', 'O   SSSSS  S   O', 'O   SSSSSSSS   O', 'O              O', 'O              O', 'O              O']
 const keyed = (grid: Grid, key: string): Grid => grid.map(row => row.replaceAll('O', key))
 /** Cards between the disks stick out at both sides. */
-const CARDED = FILED.map((row, y) => (y < 4 ? `..${row}..` : `YY${row}GG`))
+const CARDED = once(() => FILED.map((row, y) => (y < 4 ? `..${row}..` : `YY${row}GG`)))
 
-const props: Record<string, Grid> = {
+const props = once((): Record<string, Grid> => ({
   box: BOX,
   filed: FILED,
   filedOrange: keyed(FILED, 'D'),
   filedGreen: keyed(FILED, 'G'),
   dust: ['KK.K............K.KK', '.KKKK..........KKKK.'],
-}
+}))
 let drawn = 0
 /** The disk in a pose, behind the box or before what is left of it. */
 function shown(ms: number, pose: Pose, ...over: Placed[]): SceneStep {
   const name = `disk ${(drawn += 1)}`
-  props[name] = solid(disk(pose))
+  props()[name] = solid(disk(pose))
   return { isGone: true, behind: [[name, -2, 0]], over, ms }
 }
 const leafing = (ms: number, ...over: Placed[]): SceneStep => ({ isGone: true, over: [...over, ['box', 0, 12]], ms })
@@ -50,10 +51,11 @@ export const REACTIONS: Reactions = {
     way: 'fan',
   },
   // Its smile is in the drawing.
-  hurt: { left: BEATEN },
-  grave: [...CARDED, ...BOX],
+  hurt: () => ({ left: BEATEN() }),
+  grave: () => [...CARDED(), ...BOX],
   props,
-  risen: [
+  // Once only, as each disk shown is added to the props.
+  risen: once(() => [
     { isGone: true, over: [['grave', 0, 0]], ms: 200 },
     leafing(80, ['filed', 2, 8]),
     leafing(80, ['filedOrange', 2, 8]),
@@ -72,5 +74,5 @@ export const REACTIONS: Reactions = {
     shown(80, { lean: 4, shutter: { x: 4 }, eyes: 'closed' }),
     { eyes: 'smiling', ms: 200 },
     { ms: 200 },
-  ],
+  ]),
 }

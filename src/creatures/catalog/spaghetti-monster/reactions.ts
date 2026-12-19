@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import { layProps } from '../../model/scene'
 import { as, at, BODIES, poses, props as scenery, whole } from './special'
 import type { Grid } from '../../model/creature'
@@ -40,23 +41,23 @@ const FORKED: HalfRows = {
   19: '...OOO..O.OO.O',
 }
 
-const props = {
-  ...scenery,
+const props = once(() => ({
+  ...scenery(),
   plate: ['DDDDDDDDDDDDDDDDDDDDDDDDDDDD', '.DD......................DD.', '..DDDDDDDDDDDDDDDDDDDDDDDD..', '.......DDDDDDDDDDDDDD.......'],
   /** On its edge, as it rolls away. */
   plateRolls: ['..DDDD', '.DD..DD', 'DD.DD.DD', 'DD.DD.DD', 'DD.DD.DD', 'DD.DD.DD', '.DD..DD', '..DDDD'],
   portion: layProps(whole(BODIES.heap), { ball: ['.RR.', 'RRRR', 'RRRR', '.RR.'] }, [['ball', 6, 4], ['ball', 22, 4]]),
-} satisfies Reactions['props']
+} satisfies Reactions['props']))
 
 /** What was left on the plate. The fork still stands in it, and the hat hangs on the fork. */
-const GRAVE: Grid = layProps(Array<string>(20).fill('.'.repeat(28)), props, [at('portion', 0, 8), at('fork', 12, -6), at('hatTilts', 0, 2), ['plate', 0, 16]])
+const GRAVE = once((): Grid => layProps(Array<string>(20).fill('.'.repeat(28)), props(), [at('portion', 0, 8), at('fork', 12, -6), at('hatTilts', 0, 2), ['plate', 0, 16]]))
 
 const shown = (ms: number, ...over: Placed[]): SceneStep => ({ isGone: true, over, ms })
 /** On its plate, so a row of characters higher. */
 const ON_PLATE = -4
 const served = (ms: number, ...over: Placed[]): SceneStep => shown(ms, ...over, ['plate', 0, 20])
 
-const risen = [
+const risen = once(() => [
   shown(240, ['grave', 0, 0]),
   shown(80, ['grave', 2, 0]),
   shown(80, ['grave', -2, 0]),
@@ -74,7 +75,7 @@ const risen = [
   shown(120, as({ body: 'sways', hat: 'tiltsBack', eyes: 'right', arms: ['none', 'holds'] })),
   { eyes: 'closed', ms: 120 },
   { ms: 240 },
-] as const satisfies Reactions['risen']
+] as const satisfies Reactions['risen'])
 
 export const REACTIONS: Reactions = {
   palette: { D: '#6fb7e8' },
@@ -86,6 +87,10 @@ export const REACTIONS: Reactions = {
   },
   hurt: { left: CRUSHED, right: FORKED, mouth: 'open' },
   grave: GRAVE,
-  props: { ...props, ...poses },
+  props: once(() => {
+    // The steps first: they ask for the poses.
+    risen()
+    return { ...props(), ...poses }
+  }),
   risen,
 }

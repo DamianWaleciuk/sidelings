@@ -1,9 +1,10 @@
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import { mirrored } from '../../model/scene'
 import type { Reactions } from '../../model/reactions'
 import { pose, within } from './special'
 
-const BEATEN = pose({ body: ['dips', 'sits'], claws: ['snapped', 'stump'] })
+const BEATEN = once(() => pose({ body: ['dips', 'sits'], claws: ['snapped', 'stump'] }))
 
 /** Of sand, with battlements and a gate; the flag flies from the tower in the middle. */
 const CASTLE: Grid = mirrored([
@@ -43,10 +44,10 @@ export const REACTIONS: Reactions = {
     bits: [['.G.G.', 'GGGGG', '.G.G.', 'GGGGG', '.G.G.'], ['.TTT.', 'T...T', 'T.T.T', 'T...T', '.TTT.'], ['.WW.', 'W..W', 'W..W', '.WW.']],
     way: 'ring',
   },
-  hurt: { left: within(BEATEN.left), right: within(BEATEN.right), mouth: 'flat' },
-  grave: [...FLAG.map(row => `...........${row}`), ...CASTLE],
+  hurt: () => ({ left: within(BEATEN().left), right: within(BEATEN().right), mouth: 'flat' }),
+  grave: () => [...FLAG.map(row => `...........${row}`), ...CASTLE],
   props,
-  risen: [
+  risen: () => [
     { isGone: true, over: [['grave', 0, 0]], ms: 240 },
     { isGone: true, over: [['grave', 2, 0]], ms: 80 },
     { isGone: true, over: [['grave', -2, 0]], ms: 80 },

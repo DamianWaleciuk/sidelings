@@ -2,11 +2,13 @@ import { createBurstScene } from './burst-scene'
 import { EMPTY } from './creature'
 import { GAITS } from './gait'
 import { createIdler } from './idle'
+import { ready } from './late'
 import { slownessOf } from './nature'
 import { CELL_HEIGHT, SIDE_ROOM } from './paint'
 import { createJoy, createReactions, MAX_BIT, MIN_COLOURS, PAIN } from './reactions'
 import type { Animation, Creature, CreaturePalette, Grid, Menu, Palette, Rarity, Step } from './creature'
 import type { GaitName } from './gait'
+import type { Late, Ready } from './late'
 import type { Reactions } from './reactions'
 import type { Lines } from './lines'
 import type { Nature } from './nature'
@@ -14,7 +16,7 @@ import type { Mood } from '../../../types'
 import type { Abouts } from './about'
 import type { Personality } from './personality'
 import { lay, layProps, light } from './scene'
-import type { Placed, Special } from './scene'
+import type { Placed, Props, Special, Steps } from './scene'
 
 /** Rows to replace in a drawing, by row number. */
 export type HalfRows = Readonly<Record<number, string>>
@@ -32,6 +34,7 @@ export type OwnPose = { left?: HalfRows; right?: HalfRows; eyes?: Gaze; ms: numb
  * All an artist supplies. Drawings are LEFT HALVES, mirrored by the builder,
  * and leave out the eyes: every expression is drawn from where the eyes are.
  * A creature seen from the side has a `faceWidth`, and its drawings are whole.
+ * What functions make is a function itself, see `Late`: all creatures are loaded at once, and only one is drawn.
  */
 export type Recipe = {
   id: string
@@ -72,7 +75,7 @@ export type Recipe = {
   /** Who it is: its stats and tastes. */
   nature: Nature
   /** What only this creature does when idle, such as washing an ear. */
-  signature: readonly [OwnPose, OwnPose, ...OwnPose[]]
+  signature: Late<readonly [OwnPose, OwnPose, ...OwnPose[]]>
   /** Its one big scene, such as breathing fire, which it plays now and then. */
   special: Special
   /** What it does when clicked: its burst of joy, its beaten pose, its grave and how it rises. */
@@ -80,10 +83,13 @@ export type Recipe = {
   /** The row left out to breathe out, and repeated to stretch, best in the belly. */
   squashRow: number
   /** Rows that change when sad, on both sides. */
-  sad?: HalfRows
+  sad?: Late<HalfRows>
   /** Rows that change when an ear, a horn or a leaf twitches, on the left side only. */
-  twitch?: HalfRows
+  twitch?: Late<HalfRows>
 }
+
+/** A recipe with all its parts made. */
+type Drawing = Ready<Omit<Recipe, 'special' | 'reactions'>> & { special: Ready<Special>; reactions: Ready<Reactions> }
 
 const FACE: Palette = { E: 'text', T: '#5cc8ff', M: '#f08fa9', B: '#6f8fdc', ...PAIN }
 /** Dots the pet rises when it hops: one whole character row, so colours stay in their cells. */
@@ -132,7 +138,7 @@ const sizeOf = (recipe: Recipe) => ({ width: innerOf(recipe) + 2 * SIDE_ROOM, he
 const coloursOf = ({ palette, special, reactions }: Recipe): CreaturePalette => ({ ...FACE, ...palette, ...special.palette, ...reactions.palette })
 
 /** Refuses what no drawing shows at once: a colour that is taken, a prop that is not there, a burst that is no confetti, or a grave that does not fit. */
-function refuseMistakes(recipe: Recipe): void {
+function refuseMistakes(recipe: Drawing): void {
   const { id, half, palette, special, reactions } = recipe
   const refuseTaken = (added: Palette = {}, what: string, used: Palette) => {
     const taken = Object.keys(added).find(key => key in FACE || key in used)
@@ -144,7 +150,7 @@ function refuseMistakes(recipe: Recipe): void {
   refuseTaken(special.palette, 'special scene', palette)
   refuseTaken(reactions.palette, 'reactions', { ...palette, ...special.palette })
 
-  const refuseMissing = (steps: Special['steps'], names: readonly string[]) => {
+  const refuseMissing = (steps: Steps, names: readonly string[]) => {
     const missing = steps.flatMap(({ behind = [], lit = [], over = [] }) => [...behind, ...lit, ...over]).find(([name]) => !names.includes(name))
     if (missing !== undefined) throw new Error(`${id}: there is no prop "${missing[0]}"`)
   }
@@ -179,13 +185,12 @@ function framesOf(recipe: Recipe): Frames {
 }
 
 /**
- * A creature from its recipe. Its frames are built when the first of them is asked for, so only the creature
- * that is out is drawn in full: the host gives `Pet.tsx` 1000 ms to load, with the whole catalog, and on a busy
- * computer drawing all of it takes longer. They are kept until those of another are asked for, so code that
- * shows several creatures in turn must hold on to what it read. Spreading a creature asks for its frames too.
+ * A creature from its recipe. Its frames are built, and what is late in the recipe is made and checked, when the
+ * first of them is asked for, so only the creature that is out is drawn in full: the host gives `Pet.tsx` 1000 ms
+ * to load, with the whole catalog. They are kept until those of another are asked for, so code that shows several
+ * creatures in turn must hold on to what it read. Spreading a creature asks for its frames too.
  */
 export function createCreature(recipe: Recipe): Creature {
-  refuseMistakes(recipe)
   const { id, about, personality, manner, menu, lines, foodIcon, rarity, nature, palette } = recipe
   let still: Grid | undefined
   return {
@@ -257,7 +262,9 @@ function createPoser(recipe: Recipe) {
 }
 
 /** Builds every frame and animation of a creature. */
-function drawFrames(recipe: Recipe): Frames {
+function drawFrames(late: Recipe): Frames {
+  const recipe: Drawing = { ...ready(late), special: ready(late.special), reactions: ready(late.reactions) }
+  refuseMistakes(recipe)
   const { half, eye: { x, y }, gait, step, nature, signature, special, reactions, squashRow, sad, twitch } = recipe
   const { isFromSide, inner, height, blank, widen, mouths, compose, sitting, look, place, sit } = createPoser(recipe)
 
@@ -331,7 +338,7 @@ function drawFrames(recipe: Recipe): Frames {
   }
 
   const ground = Array<string>(height).fill(blank)
-  const play = (steps: Special['steps'], props: Special['props']) => steps.map(({ left = {}, right = {}, eyes: gaze = 'open', mouth, isGone, x: aside = 0, lift = 0, behind, lit, over, ms }): Step => {
+  const play = (steps: Steps, props: Props) => steps.map(({ left = {}, right = {}, eyes: gaze = 'open', mouth, isGone, x: aside = 0, lift = 0, behind, lit, over, ms }): Step => {
     const body = compose(edit(half, within(left)), edit(half, within(right)))
     const eyed = gaze === 'none' ? body : look(body, gaze)
     const stamped = mouth === undefined ? eyed : stamp(eyed, mouths[mouth], 'M')

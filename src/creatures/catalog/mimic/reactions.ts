@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import { mirrored } from '../../model/scene'
 import { at, chest, claim, CREEPS, poses, shown } from './special'
 import type { Grid } from '../../model/creature'
@@ -52,19 +53,19 @@ const PADLOCK: Grid = mirrored(['.SSSSS', 'SSSSSS', 'SS....', 'SS....', 'SSSSSS'
 const LINKS: Grid = ['.SS..SS.', 'S..SS..S', 'S..SS..S', '.SS..SS.']
 const KEY: Grid = ['.SS.', 'S..S', 'S..S', '.SS.', '.SS.', '.SSS', '.SS.', '.SSS']
 
-const props = {
+const props = once(() => ({
   links: LINKS,
   padlock: PADLOCK,
   /** The same as its grave, with the padlock not hanging there any more. */
-  licks: claim(claim(chest({ gap: 4, eyes: 'right' }), CREEPS.licks), PADLOCK, 10, 12),
+  licks: claim(claim(chest({ gap: 4, eyes: 'right' }), CREEPS().licks), PADLOCK, 10, 12),
   takes: claim(chest({ gap: 8, box: 'toothed', teeth: 'long', eyes: 'wide', tongue: 'half' }), PADLOCK, 10, 8),
-  bites: poses.bites,
-  chews: poses.chews,
-  full: poses.full,
-  fullToo: poses.fullToo,
+  bites: poses().bites,
+  chews: poses().chews,
+  full: poses().full,
+  fullToo: poses().fullToo,
   coughs: claim(chest({ gap: 8, box: 'toothed', teeth: 'long', eyes: 'closed' }), KEY, 14, 12),
-  keyed: claim(poses.shut, KEY, 14, 0),
-} satisfies Reactions['props']
+  keyed: claim(poses().shut, KEY, 14, 0),
+} satisfies Reactions['props']))
 
 /** It is under lock and chain, so it eats the lock. The key it gives back. */
 export const REACTIONS: Reactions = {
@@ -78,7 +79,7 @@ export const REACTIONS: Reactions = {
   hurt: { left: DENTED, right: TORN, mouth: 'open' },
   grave: CHAINED,
   props,
-  risen: [
+  risen: () => [
     shown(200, ['grave', 0, 0]),
     shown(80, ['grave', 2, 0]),
     shown(80, ['grave', -2, 0]),

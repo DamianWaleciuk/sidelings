@@ -1,4 +1,5 @@
 import { EMPTY } from '../../model/creature'
+import { once } from '../../model/late'
 import { CELL_HEIGHT, CELL_WIDTH } from '../../model/paint'
 import { lay, mirrored } from '../../model/scene'
 import type { Grid } from '../../model/creature'
@@ -166,7 +167,7 @@ function act(front: keyof typeof FRONTS, eyes: Gaze, ms: number, feel?: keyof ty
 }
 
 /** A plain chest, if nobody looks. It peeps out, feels about for something to eat, finds nothing, and shuts the lid on its own tongue. */
-export const SIGNATURE = [
+export const SIGNATURE = once(() => [
   { eyes: 'left', ms: 200 },
   act('bites', 'closed', 80),
   act('shut', 'closed', 360),
@@ -193,7 +194,7 @@ export const SIGNATURE = [
   act('ajar', 'closed', 80, 'pulled'),
   act('shut', 'closed', 400),
   act('bares', 'open', 120),
-] as const satisfies readonly OwnPose[]
+] as const satisfies readonly OwnPose[])
 
 /** Fuller with every gulp, until the boards bend. Left halves, from the ground up. */
 const SWOLLEN = {
@@ -233,7 +234,7 @@ const COIN_EDGE = ['...GG...', '...GG...', '...GG...', '...GG...', '...GG...', '
 const BOOT = ['LLLLLL....', 'LLLLLL....', '.LLLL.....', '.LLLL.....', '.LLLLLLL..', '.LLLLLLLL.', 'LLLLLLLLLL', 'LLL..LLLLL']
 const FALLING = [...BOOT].reverse()
 /** It creeps up behind the lid of the shut chest, to what stands on that. */
-export const CREEPS = {
+export const CREEPS = once(() => ({
   peeps: thick([[27, 14], [28, 12]]),
   climbs: thick([[27, 14], [28, 10], [28, 5]]),
   reaches: thick([[27, 14], [28, 9], [27, 4], [22, 1], [21, 2]]),
@@ -241,19 +242,19 @@ export const CREEPS = {
   /** Down the front, to the lock. */
   licks: thick([[26, 12], [27, 16], [22, 20]]),
   carries: thick([[27, 14], [28, 8], [26, 4], [18, 4]]),
-} satisfies Record<string, Grid>
+} satisfies Record<string, Grid>))
 
-const SHUT = chest({ lock: 0 })
+const SHUT = once(() => chest({ lock: 0 }))
 /** With something on its lid, and the tongue behind that. */
-const topped = (thing: Grid, x: number, creep?: keyof typeof CREEPS): Grid => claim(creep === undefined ? SHUT : claim(SHUT, CREEPS[creep]), thing, x, 0)
+const topped = (thing: Grid, x: number, creep?: keyof ReturnType<typeof CREEPS>): Grid => claim(creep === undefined ? SHUT() : claim(SHUT(), CREEPS()[creep]), thing, x, 0)
 const BITTEN = { gap: 4, teeth: 'shut' } as const satisfies Parts
 const GRINNING = { gap: 4, teeth: 'grin' } as const satisfies Parts
 const YAWNING = { gap: 8, box: 'toothed', teeth: 'long' } as const satisfies Parts
 
-export const poses = {
+export const poses = once(() => ({
   swallows: chest({ ...SITTING, tongue: 'half', eyes: 'closed' }),
   hidesTongue: chest({ gap: 4, teeth: 'short', eyes: 'left' }),
-  shut: SHUT,
+  shut: SHUT(),
   lockLeft: chest({ lock: -2 }),
   lockRight: chest({ lock: 2 }),
   peeks: chest({ gap: 4, eyes: 'left', isPeeking: true }),
@@ -285,14 +286,14 @@ export const poses = {
   grinsMore: claim(chest({ ...GRINNING, eyes: 'right' }), whole(['WW', 'WW', 'WW', 'WW']), 0, 8),
   boot: topped(BOOT, 12),
   bootGoes: topped(BOOT, 16, 'carries'),
-} satisfies Record<string, Grid>
+} satisfies Record<string, Grid>))
 
-const props = {
-  ...poses,
+const props = once(() => ({
+  ...poses(),
   light: ['...EE.', '..EE..', '.EE...', '......', '.EE...', 'EE....'],
   puff: ['.VV..VV.', 'VVVVVVVV', 'VV.VV.VV', '.VV..VV.'],
   glint: ['..Y..', 'Y.Y.Y', '.YYY.', 'Y.Y.Y', '..Y..'],
-} satisfies Special['props']
+} satisfies Special['props']))
 
 /** Counted over the whole frame, with the room on both its sides. */
 export const at = (name: string, x = 0, y = 0, flip?: 'flip'): Placed => [name, x - SIDE, y, flip]
@@ -302,7 +303,7 @@ export const shown = (ms: number, ...over: Placed[]): SceneStep => ({ isGone: tr
 export const SPECIAL: Special = {
   palette: { L: '#4f9df0', V: '#9be07a', Y: '#ffffff' },
   props,
-  steps: [
+  steps: () => [
     shown(80, at('swallows')),
     shown(80, at('hidesTongue')),
     shown(80, at('bites')),

@@ -1,7 +1,7 @@
 import { layProps } from '../../model/scene'
 import type { HalfRows } from '../../model/recipe'
 import type { Reactions } from '../../model/reactions'
-import { SPECIAL } from './special'
+import { props as scenery } from './special'
 
 /** One ear hangs by its root and the bare tail is broken in three places. */
 const EAR_DOWN: HalfRows = {
@@ -38,7 +38,7 @@ const TONGUE_OUT: HalfRows = {
 }
 
 const props = {
-  ...SPECIAL.props,
+  ...scenery,
   wreath: [
     '   GGGGGG   ', ' GGG GG GGG ', ' GG      GG ', 'GGG      GGG', 'GG        GG', 'GGG      GGG', ' GG      GG ', ' GGG    GGG ', '   GRRRRG   ', '   RR  RR   ',
   ],

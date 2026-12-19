@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import { at, BEATEN, DROOP, POSES } from './special'
 import type { Grid } from '../../model/creature'
 import type { Reactions } from '../../model/reactions'
@@ -27,13 +28,13 @@ const MOURNER: Grid = [
 ]
 const BAND: Grid = ['RRRRRRRRRR..', 'RRRRRRRRRR..', 'RRRRRRRRRR..', 'RRRRRRRRRR..', '........RR..', '........RRR.', '........RRRR', '.........RRR']
 
-const props = {
-  ...POSES,
+const props = once(() => ({
+  ...POSES(),
   bar: ['WW', 'WW', 'WW', 'WW'],
   band: BAND,
   bare: MOURNER.map(row => row.replace(/R+/, run => ' '.repeat(run.length))),
   crumbs: ['', '..G...G.', 'G..GG..G', '.GG..GG.'],
-} satisfies Reactions['props']
+} satisfies Reactions['props']))
 
 export const REACTIONS: Reactions = {
   palette: { R: '#e0607e' },
@@ -43,10 +44,10 @@ export const REACTIONS: Reactions = {
     bits: [['.GG..', '.GG.G', 'GGGGG', 'G.GG.', '..GG.'], ['..WW..', '.W..W.', 'W....W', 'WWWWWW']],
     way: 'rain',
   },
-  hurt: { left: BEATEN, mouth: 'sad' },
+  hurt: () => ({ left: BEATEN(), mouth: 'sad' }),
   grave: MOURNER,
   props,
-  risen: [
+  risen: () => [
     { isGone: true, over: [['grave', 0, 0]], ms: 240 },
     // The cactus has a signal, of all things.
     { isGone: true, over: [['grave', 0, 0], ['bar', 20, 0]], ms: 160 },
@@ -61,7 +62,7 @@ export const REACTIONS: Reactions = {
     { isGone: true, over: [at('holds'), ['bar', 20, 0]], ms: 240 },
     { isGone: true, over: [at('holds', 2)], ms: 80 },
     { isGone: true, over: [at('gasps')], ms: 160 },
-    { left: DROOP, eyes: 'closed', ms: 200 },
+    { left: DROOP(), eyes: 'closed', ms: 200 },
     { eyes: 'left', ms: 120 },
     { ms: 120 },
   ],

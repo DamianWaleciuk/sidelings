@@ -2,7 +2,7 @@ import { layProps, mirrored } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Reactions } from '../../model/reactions'
-import { SPECIAL } from './special'
+import { props as scenery } from './special'
 
 /** Its long neck has a sharp bend to the left, its head feathers are on end. */
 const BENT_LEFT: HalfRows = {
@@ -65,7 +65,7 @@ const MOUND: Grid = mirrored([
 ])
 
 const props = {
-  ...SPECIAL.props,
+  ...scenery,
   mound: MOUND,
   /** The knife, point down: its guard makes a cross of it. */
   stuck: ['...KK...', '..KKKK..', '..KKKK..', '..KKKK..', 'SSSSSSSS', 'SSSSSSSS', '..SSSS..', '..SSSS..', '..SSSS..', '..SSSS..', '..SSSS..', '..SSSS..'],

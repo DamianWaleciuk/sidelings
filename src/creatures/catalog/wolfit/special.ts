@@ -1,4 +1,5 @@
 import { EMPTY } from '../../model/creature'
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import { CELL_HEIGHT, CELL_WIDTH } from '../../model/paint'
 import { mirrored } from '../../model/scene'
@@ -50,13 +51,13 @@ function current(...ways: readonly (readonly Point[])[]): { bolt: Grid; shine: G
 }
 
 /** Over the ears, the chest, the legs and along the sides; turned round they seem to jump. */
-const CURRENTS = {
+const CURRENTS = once(() => ({
   head: current([[2, 2], [6, 7], [9, 5], [13, 10], [16, 6], [20, 9]]),
   chest: current([[1, 18], [6, 17], [7, 21], [13, 23], [15, 21], [16, 18], [19, 17], [20, 22], [23, 21]]),
   legs: current([[4, 24], [7, 26], [3, 29], [7, 31]], [[19, 24], [16, 26], [21, 28], [17, 31]]),
   sides: current([[2, 8], [0, 11], [3, 15], [0, 19], [3, 24]], [[21, 10], [23, 14], [20, 18], [23, 23], [21, 27]]),
-} as const
-type Current = keyof typeof CURRENTS
+} as const))
+type Current = keyof ReturnType<typeof CURRENTS>
 
 /** Those currents in a step, on Wolfit and beside it. */
 const electric = (names: readonly Current[], isTurned = false): { lit: Placed[]; over: Placed[] } => {
@@ -69,10 +70,10 @@ const rising = (aura: Grid, rows: number): Grid => aura.map((row, at) => (at < a
 const AURA = mirrored(glow(0))
 const AURA_HIGH = mirrored(glow(2))
 
-const props = {
+const props = once(() => ({
   aura: AURA,
   auraHigh: AURA_HIGH,
-  ...Object.fromEntries(Object.entries(CURRENTS).flatMap(([name, { bolt, shine }]) => [[`${name}-bolt`, bolt], [`${name}-shine`, shine]])),
+  ...Object.fromEntries(Object.entries(CURRENTS()).flatMap(([name, { bolt, shine }]) => [[`${name}-bolt`, bolt], [`${name}-shine`, shine]])),
   aura24: rising(AURA, 24),
   aura24High: rising(AURA_HIGH, 24),
   /** What is left of the glow, leaving upwards. */
@@ -82,7 +83,7 @@ const props = {
   spark: ['.G.', 'GAG', '.G.'],
   /** A flare on both sides as it shouts. */
   flash: mirrored(Array<string>(HEIGHT).fill('GG'.padEnd(HALF_WIDTH, '.'))),
-} satisfies Special['props']
+} satisfies Special['props']))
 
 /** The currents there are by then, jumping to the other side from step to step. */
 const ELECTRIFIED = [
@@ -97,7 +98,7 @@ const GROWING = [['aura24', 'aura24High'], ['aura', 'auraHigh']] as const
 export const SPECIAL: Special = {
   palette: { Y: '#ffd84a', G: '#fff3a8', A: '#ffab2e', Z: '#a6f1ff' },
   props,
-  steps: [
+  steps: () => [
     { left: CROUCH, right: CROUCH, eyes: 'closed', ms: 240 },
     ...ELECTRIFIED.flatMap(({ pose, currents, times }) =>
       Array.from({ length: times }, () => [

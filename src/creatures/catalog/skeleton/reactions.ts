@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import { layProps, mirrored } from '../../model/scene'
 import type { Placed } from '../../model/scene'
@@ -5,7 +6,7 @@ import type { Reactions } from '../../model/reactions'
 import { built, pose, skullAt, within } from './special'
 
 /** A crack in the skull, one arm off and half of the ribs broken. */
-const BEATEN = built([['broken', 0, 12], ['low', 0, 13], ['femurTilted', 19, 12, 'flip'], ['aside', 6, 9], ...skullAt(6, 0), ['crack', 17, 0]])
+const BEATEN = once(() => built([['broken', 0, 12], ['low', 0, 13], ['femurTilted', 19, 12, 'flip'], ['aside', 6, 9], ...skullAt(6, 0), ['crack', 17, 0]]))
 
 /** Of the waiting room: a back of two boards, a seat and two legs. */
 const BENCH: Grid = mirrored([
@@ -27,7 +28,7 @@ const BENCH: Grid = mirrored([
 ])
 const PLANK: Grid = ['HHHHHHHHHHHH', 'HHHHHHHHHHHH', '..HH........', '..HH........']
 
-const props = {
+const props = once(() => ({
   bench: BENCH,
   /** The same with nobody in front of it but what stands up through it. */
   seat: BENCH.slice(8),
@@ -39,7 +40,7 @@ const props = {
   eyes: ['EE....EE', 'EE....EE'],
   eyesShut: ['', 'EE....EE'],
   splinters: ['H..H', '.H..', '..H.', 'H..H'],
-} satisfies Reactions['props']
+} satisfies Reactions['props']))
 
 /** The grave, moved aside by so many dots, with the eyes of the skull. */
 const waiting = (ms: number, x = 0, eyes?: 'eyes' | 'eyesShut') => ({ isGone: true, over: [['grave', x, 0], ...(eyes === undefined ? [] : [[eyes, 8 + x, 13] as const])] as Placed[], ms })
@@ -53,10 +54,10 @@ export const REACTIONS: Reactions = {
     way: 'float',
     count: 5,
   },
-  hurt: { left: within(BEATEN.left), right: within(BEATEN.right), mouth: 'flat' },
-  grave: layProps(Array<string>(20).fill('.'.repeat(24)), props, [['bench', 0, 5], ['head', 6, 4]]),
+  hurt: () => ({ left: within(BEATEN().left), right: within(BEATEN().right), mouth: 'flat' }),
+  grave: () => layProps(Array<string>(20).fill('.'.repeat(24)), props(), [['bench', 0, 5], ['head', 6, 4]]),
   props,
-  risen: [
+  risen: () => [
     waiting(240),
     waiting(160, 0, 'eyes'),
     waiting(80, 0, 'eyesShut'),

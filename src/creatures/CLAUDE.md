@@ -77,6 +77,14 @@ A recipe is the LEFT HALF of the sitting pose, where the eyes and the mouth are,
 - The first drawing mostly looks like something else. Say what a stranger would see, beside the other creatures, and change the one thing that misleads.
 - Draw everything ourselves. No art from asciiart.eu (personal use only) and none that copies `/buddy`.
 
+### Computed drawings
+
+All creatures are loaded at once, in at most 1000 ms, and only one is drawn. So nothing is worked out while a file loads: `npm run check` counts the calls (`scripts/check-load.ts`). A plain drawing is written as it is, and so is one `mirrored`. What functions such as a `pose()` of your own make, waits (`model/late.ts`):
+
+- In a recipe put `() =>` before it: `steps: () => [...]`, and the same for `props`, `signature`, `sad`, `twitch`, `hurt`, `grave` and `risen`. `half` and palettes are read for all creatures and cannot wait.
+- What more than one place needs is a `once`: `const HUG = once(() => pose({ wings: 'down' }))`, used as `HUG()`. The type of its names is `keyof ReturnType<typeof props>`.
+- A mistake in a recipe, such as a prop that is not there, is told when the creature is drawn: by the tests and `preview`.
+
 ## Reactions to clicks
 
 Ask as a stranger: is it beaten, whose grave is this, is it an explosion? `tests/reactions.test.ts` refuses a shape that another creature has, in other colours too. Add the creature to `OWN` there.

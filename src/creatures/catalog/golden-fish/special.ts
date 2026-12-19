@@ -1,4 +1,5 @@
 import { EMPTY } from '../../model/creature'
+import { once } from '../../model/late'
 import { layProps } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
@@ -141,9 +142,9 @@ const within = (grid: Grid): Grid => grid.map(row => row.slice(SIDE))
 
 export const FISH = within(fish())
 /** Asleep, or startled for a moment: the crown slips. */
-export const SLIPPED = rowsOf(within(fish({ fin: 'flat', tail: 'folded', crown: 'askew' })))
-export const DROOP = rowsOf(within(fish({ fin: 'none', tail: 'limp' })))
-export const BEATEN = rowsOf(within(fish({ fin: 'torn', tail: 'limp', crown: 'askew' })))
+export const SLIPPED = once(() => rowsOf(within(fish({ fin: 'flat', tail: 'folded', crown: 'askew' }))))
+export const DROOP = once(() => rowsOf(within(fish({ fin: 'none', tail: 'limp' }))))
+export const BEATEN = once(() => rowsOf(within(fish({ fin: 'torn', tail: 'limp', crown: 'askew' }))))
 
 const BUBBLES = {
   tiny: ['.WW.', 'W..W', 'W..W', '.WW.'],
@@ -156,7 +157,7 @@ const act = (parts: Parts, eyes: Gaze, ms: number) => ({ left: rowsOf(fish(parts
 const blown = (size: keyof typeof BUBBLES, x: number, y: number) => ({ bubble: { rows: BUBBLES[size], x, y } })
 
 /** Waves its tail, blows bubbles, and one of them takes the crown away. Nobody saw that. */
-export const SIGNATURE = [
+export const SIGNATURE = once(() => [
   act({ tail: 'halfUp', fin: 'up' }, 'left', 100),
   act({ tail: 'up', fin: 'leans' }, 'left', 140),
   act({ tail: 'halfUp', fin: 'leans' }, 'left', 80),
@@ -181,7 +182,7 @@ export const SIGNATURE = [
   act({ tail: 'wide', fin: 'flat' }, 'right', 320),
   act({ body: 'gapes', tail: 'up', crown: 'hops', ...blown('tiny', 0, 8) }, 'open', 160),
   act({ tail: 'halfUp' }, 'smiling', 280),
-] as const
+] as const)
 
 /** Nothing shows through it: what is between its first and its last dot is wiped out. */
 export const solid = (grid: Grid): Grid => grid.map(row => row.replace(/[^.].*[^.]/, inside => inside.replaceAll(EMPTY, ' ')))
@@ -228,7 +229,7 @@ const rays = (from: number, to: number, keys: string): Grid =>
   )
 
 const wave = (row: string) => row.repeat(FRAME_WIDTH / row.length)
-export const FISHES = {
+export const FISHES = once(() => ({
   ready: solid(leaning(fish({ fin: 'flat', tail: 'halfDown', eye: 'left' }), 4)),
   leaps: solid(leaning(fish({ fin: 'leans', tail: 'halfUp', eye: 'left' }), -10)),
   dives: solid(noseDown(within(fish({ fin: 'flat', eye: 'closed' })))),
@@ -236,10 +237,10 @@ export const FISHES = {
   soars: solid(leaning(fish({ tail: 'halfDown', fin: 'leans', eye: 'smiling' }), 8)),
   dips: solid(leaning(fish({ fin: 'leans', eye: 'left' }), -6)),
   lands: solid(squashed(fish({ tail: 'wide', fin: 'flat', eye: 'closed' }))),
-} satisfies Special['props']
+} satisfies Special['props']))
 
-const props = {
-  ...FISHES,
+const props = once(() => ({
+  ...FISHES(),
   // With the fin laid down, which leaves the air over it to the stars.
   proud: solid(fish({ tail: 'folded', fin: 'none', eye: 'smiling' })),
   flicks: solid(fish({ tail: 'up', fin: 'none', eye: 'right' })),
@@ -295,15 +296,15 @@ const props = {
   dust: ['..DD..............DD..', 'DD..DD..........DD..DD', '.DDDD............DDDD.', 'DDDDDD..........DDDDDD'],
   // Beside the fish only.
   ash: ['D...D...............D....D...', '..D...................D....D.', '', '.D...D..............D...D...D'],
-} satisfies Special['props']
+} satisfies Special['props']))
 
 /** One of the fishes, at its place unless moved; those that lean begin higher. */
-export const at = (name: keyof typeof props, x = 0, y = 0): Placed => [name, x - SIDE, y + 4 - (props[name].length > HEIGHT ? LEAN_ROOM : 0)]
+export const at = (name: keyof ReturnType<typeof props>, x = 0, y = 0): Placed => [name, x - SIDE, y + 4 - (props()[name].length > HEIGHT ? LEAN_ROOM : 0)]
 const shown = (ms: number, ...over: Placed[]): SceneStep => ({ isGone: true, over, ms })
 
 const STARS: Placed[] = [['star', 0, 0], ['star', 10, 0], ['star', 20, 0]]
 /** Coins behind the fish, each from its column and the beat it begins at, and before it what lies there already. */
-const raining = (beat: number, on: keyof typeof props): Placed[] => [
+const raining = (beat: number, on: keyof ReturnType<typeof props>): Placed[] => [
   ...[[20, 0], [26, 0], [12, 0], [-2, 1], [16, 1], [24, 1], [6, 2], [20, 2], [10, 3], [26, 3]].flatMap(([x = 0, late = 0]): Placed[] =>
     beat < late ? [] : [[(beat + x / 2) % 2 === 0 ? 'coin' : 'coinTurned', x, (beat - late) * 8 + (x < 20 ? 8 : 0)]],
   ),
@@ -318,7 +319,7 @@ const spun = (beat: number, x: number, y: number): Placed => [SPIN[beat % SPIN.l
 export const SPECIAL: Special = {
   palette: { Y: '#fff07a', D: '#6f7590', R: '#ff5a4a', W: '#5cb8ff' },
   props,
-  steps: [
+  steps: () => [
     // Over, down, and out of the water again.
     shown(120, at('ready')),
     shown(100, at('leaps', 0, -4)),

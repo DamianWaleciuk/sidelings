@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
 import { layProps, mirrored } from '../../model/scene'
@@ -139,7 +140,7 @@ const near = (parts: readonly Placed[], ms: number, eyes: Gaze = 'open') => ({ .
 const SLY: readonly Placed[] = [['near', 0, 0], ['slits', 0, 4]]
 
 /** Is anybody there? It leans in, whispers behind its claw and grins wider than its face. Its tail has come along to wave. */
-export const SIGNATURE = [
+export const SIGNATURE = once(() => [
   act({ head: 'meek', arms: 'holds', front: HOLDING, body: 'crouches' }, 'left', 200),
   act({ arms: 'holds', front: HOLDING }, 'closed', 80),
   act({ head: 'alert', arms: ['holds', 'down'], body: 'tiptoe', front: HOLDING }, 'right', 220),
@@ -163,7 +164,7 @@ export const SIGNATURE = [
   act({ head: 'meek', arms: 'holds', mouth: 'flat', body: 'crouches', front: HOLDING }, 'closed', 100),
   act({ head: 'alert', arms: 'holds', front: HOLDING }, 'left', 160),
   act({ arms: 'holds', front: HOLDING }, 'smiling', 280),
-] as const
+] as const)
 
 const scene = (parts: Parts, ms: number, over: readonly Placed[] = [], more: Partial<SceneStep> = {}): SceneStep => ({ ...pose({ look: 'open', ...parts }), eyes: 'none', over, ms, ...more })
 
@@ -173,7 +174,7 @@ const PRINT: Grid = ['QQQQQQQQQQQQQQQQQQQQQQQQ', 'QQ   QQ Q  QQ    Q  Q QQ', 'QQ
 const BLANK_ROWS: Grid = ['QQ        QQ', 'QQ        QQ', 'QQ        QQ', 'QQ QQQQQQ QQ']
 const FLAME: Grid = ['...F....', '..FF....', '..FFF.F.', '.FFFF.FF', '.FF.FFFF', 'FFF..FFF', 'FF....FF', '.FF..FF.']
 
-const props = {
+export const props = once(() => ({
   shadowSmall: boxed(['', 'SSSSSSSS', 'SSSSSSSS', '']),
   shadow: ['  SSSSSSSSSSSSSSSS  ', 'SSSSSSSSSSSSSSSSSSSS', 'SSSSSSSSSSSSSSSSSSSS', '  SSSSSSSSSSSSSSSS  '].map(row => `    ${row}    `),
   raised: PARTS.raised,
@@ -209,7 +210,7 @@ const props = {
   smoke: boxed(['..AA', '.AA.', '.AA.', '..AA', '.AA.', 'AA..', 'AA..', '.AA.']),
   smokeOver: boxed(['AA..', '.AA.', '.AA.', 'AA..', '.AA.', '..AA', '..AA', '.AA.']),
   puffOfSmoke: boxed(['.AA.', 'A..A', 'A..A', '.AA.']),
-} satisfies Special['props']
+} satisfies Special['props']))
 
 const SUNK: readonly Placed[] = [['shadow', -4, 20]]
 const sinks = (lift: number, ms: number, parts: Parts = {}): SceneStep => scene({ head: 'alert', look: 'narrow', ...parts }, ms, SUNK, { lift })
@@ -229,7 +230,7 @@ const beats = (x: -2 | 2, fire: readonly Placed[]): SceneStep => scene({ head: '
 export const SPECIAL: Special = {
   palette: { S: '#7a5cf0', Q: '#d9b26a', X: '#4aa8ff', V: '#6fcf8a', F: '#ff9d2e', A: '#8d93a6' },
   props,
-  steps: [
+  steps: () => [
     scene({ head: 'alert', arms: 'holds', front: HOLDING, look: 'left' }, 160),
     scene({ arms: 'hip', look: 'right' }, 120, [['shadowSmall', 8, 20]]),
     sinks(0, 80, { arms: 'up', look: 'large', mouth: 'flat' }),

@@ -1,17 +1,18 @@
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import { layProps, mirrored } from '../../model/scene'
 import type { Placed } from '../../model/scene'
 import type { Reactions } from '../../model/reactions'
-import { built, HOLDING, pose, SPECIAL, within } from './special'
+import { built, HOLDING, pose, props as scenery, within } from './special'
 
 /** One horn has come off and lies at its feet, an ear hangs and there is a kink in its tail. */
-const BEATEN = built([
+const BEATEN = once(() => built([
   ['sits', 0, 13],
   ['headBeaten', 2, 0],
   ['down', 0, 13],
   ['kinked', 10, 13],
   ['hornOff', 20, 16],
-])
+]))
 
 /** The circle it came by, upright, with a star in it. */
 const CIRCLE: Grid = mirrored([
@@ -36,7 +37,7 @@ const CIRCLE: Grid = mirrored([
 const CANDLE: Grid = ['WWWW', 'W.WW', 'WWWW', 'WWWW', 'WWWW', 'WWWW', 'WWWW', 'WWWW']
 const LIT: Grid = ['.F..', '.FF.', 'FFF.', '.F..']
 
-const props = {
+const props = once(() => ({
   circle: CIRCLE,
   /** On its way down into the floor. */
   low: mirrored(['.......LLLLL', '...LLLL.....', '...LLLL.....', '.......LLLLL']),
@@ -45,9 +46,9 @@ const props = {
   lit: LIT,
   litHigh: ['..F.', '.FF.', '.FFF', '..F.'],
   eyes: ['EE......EE', 'EE......EE'],
-  smokeOver: SPECIAL.props.smokeOver!,
+  smokeOver: scenery().smokeOver,
   horns: ['H..........H', 'HH........HH', 'HHH......HHH', '.HH......HH.'],
-} satisfies Reactions['props']
+} satisfies Reactions['props']))
 
 const candles = (left?: 'lit' | 'litHigh' | 'smokeOver', right: typeof left = left): Placed[] => [
   ['candle', -2, 16],
@@ -68,10 +69,10 @@ export const REACTIONS: Reactions = {
     way: 'fan',
     count: 6,
   },
-  hurt: { left: within(BEATEN.left), right: within(BEATEN.right), mouth: 'flat' },
-  grave: layProps(Array<string>(20).fill('.'.repeat(24)), props, [['circle', 0, 3], ['candle', 0, 12], ['candle', 20, 12, 'flip'], ['lit', 0, 8], ['lit', 20, 8, 'flip']]),
+  hurt: () => ({ left: within(BEATEN().left), right: within(BEATEN().right), mouth: 'flat' }),
+  grave: () => layProps(Array<string>(20).fill('.'.repeat(24)), props(), [['circle', 0, 3], ['candle', 0, 12], ['candle', 20, 12, 'flip'], ['lit', 0, 8], ['lit', 20, 8, 'flip']]),
   props,
-  risen: [
+  risen: () => [
     called(240, 0),
     called(80, 0, [['litHigh', 0, 12], ['litHigh', 20, 12, 'flip']]),
     called(80, 2),

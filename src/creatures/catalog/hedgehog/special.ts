@@ -23,7 +23,7 @@ const BALD: HalfRows = {
 }
 const BARE = { left: BALD, right: BALD }
 
-const props = {
+export const props = {
   ball: mirrored([
     '.....O....O.',
     '..O..OO...OO',

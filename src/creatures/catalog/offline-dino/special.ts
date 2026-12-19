@@ -1,4 +1,5 @@
 import { EMPTY } from '../../model/creature'
+import { once } from '../../model/late'
 import { layProps } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
@@ -178,9 +179,9 @@ const rowsOf = (grid: Grid): HalfRows => Object.fromEntries(grid.map((row, y) =>
 const within = (grid: Grid): Grid => grid.map(row => row.slice(SIDE, WIDTH - SIDE))
 
 export const DINO = within(dino())
-export const FLICKED = rowsOf(within(dino({ tail: 'high' })))
-export const BEATEN = rowsOf(within(dino({ head: 'dented', body: 'buckles', tail: 'kinked', arm: 'hangs' })))
-export const DROOP = rowsOf(within(dino({ tail: 'limp', arm: 'hangs' })))
+export const FLICKED = once(() => rowsOf(within(dino({ tail: 'high' }))))
+export const BEATEN = once(() => rowsOf(within(dino({ head: 'dented', body: 'buckles', tail: 'kinked', arm: 'hangs' }))))
+export const DROOP = once(() => rowsOf(within(dino({ tail: 'limp', arm: 'hangs' }))))
 
 /** Held up in the room before its nose, and pulled out longer. */
 const AERIALS = {
@@ -206,7 +207,7 @@ const UP = { head: 'up', arm: 'out', aerial: 'long' } as const
 const HOLDS = { head: 'puffed', arm: 'out', aerial: 'long' } as const
 
 /** Puts up its aerial and hops for a signal. One bar comes, and not even holding its breath can keep it. */
-export const SIGNATURE = [
+export const SIGNATURE = once(() => [
   act({ tail: 'level' }, 'left', 160),
   act({ head: 'half', arm: 'half', tail: 'up' }, 'left', 100),
   act({ head: 'up', arm: 'half', tail: 'high' }, 'left', 240),
@@ -231,7 +232,7 @@ export const SIGNATURE = [
   act({ head: 'sunk', arm: 'hangs', tail: 'limp', meter: 'bar' }, 'closed', 200),
   act({ tail: 'limp', arm: 'hangs', meter: 'empty' }, 'right', 260),
   act({ head: 'sunk', arm: 'hangs', tail: 'level' }, 'left', 280),
-] as const
+] as const)
 
 /** Flat on the ground, twelve rows high. */
 const DUCKS = {
@@ -326,7 +327,7 @@ const GROUNDS = { ground0: ground(0), ground1: ground(1), ground2: ground(2), gr
 const CACTI = { pear: PEAR, pearLeft: rolled(rolled(rolled(PEAR))), pearOver: [...PEAR].reverse(), pearRight: rolled(PEAR), column: COLUMN } satisfies Special['props']
 
 const SIGNAL: Grid = ['.........WW', '.........WW', '......WW.WW', '......WW.WW', '...WW.WW.WW', '...WW.WW.WW', 'WW.WW.WW.WW', 'WW.WW.WW.WW']
-export const POSES = {
+export const POSES = once(() => ({
   looks: dino({ eye: 'left', tail: 'level' }),
   gasps: dino({ head: 'gapes', eye: 'left', tail: 'high', body: 'tiptoe' }),
   runs: dino({ eye: 'left', body: 'apart', tail: 'level' }),
@@ -352,18 +353,18 @@ export const POSES = {
   sits: dino({ head: 'sunk', eye: 'closed', arm: 'hangs', tail: 'limp', nod: 4 }),
   rises: dino({ head: 'half', eye: 'right', arm: 'hangs', tail: 'limp' }),
   holds: dino({ head: 'puffed', eye: 'left', arm: 'out', body: 'tiptoe' }),
-} satisfies Special['props']
+} satisfies Special['props']))
 
-const props = {
+const props = once(() => ({
   ...GROUNDS,
   ...CACTI,
-  ...POSES,
+  ...POSES(),
   cloud: ['......WWWW........', '....WW....WWWW....', '..WW..........W...', '.W.............WW.', 'W................W', '.W....WW.....WWWW.', '..WWWW..WWWWW.....'],
   signal: SIGNAL,
   dust: ['', '..D...D.', 'D..DD..D', '.DD..DD.'],
-} satisfies Special['props']
+} satisfies Special['props']))
 
-type Name = keyof typeof props
+type Name = keyof ReturnType<typeof props>
 /** Counted over the whole frame, with the room on both its sides. */
 export const at = (name: Name, x = 0, y = 4): Placed => [name, x - SIDE, y]
 const shown = (ms: number, ...over: Placed[]) => ({ isGone: true, over, ms }) satisfies SceneStep
@@ -420,7 +421,7 @@ const LIES = [
 export const SPECIAL: Special = {
   palette: { D: '#6f7a86', G: '#58c45c', W: '#f4f7ff' },
   props,
-  steps: [
+  steps: () => [
     ...(RUN as [SceneStep, ...SceneStep[]]),
     ...LIES,
     shown(240, at('sits'), at('pear', 6, 0)),

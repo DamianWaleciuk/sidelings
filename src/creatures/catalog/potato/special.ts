@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import { lay, layProps } from '../../model/scene'
@@ -146,11 +147,11 @@ const glow = (rows: number, step: number): Grid =>
   })
 /** How many rows, and the step: first it climbs, then it stays and runs. */
 const GLOWS = [[1, 0], [1, 1], [2, 2], [3, 3], [4, 0], [4, 1], [4, 2], [4, 3]] as const
-const glows = Object.fromEntries(GLOWS.map(([rows, step]) => [`glow${rows}${step}`, glow(rows, step)]))
+const glows = once(() => Object.fromEntries(GLOWS.map(([rows, step]) => [`glow${rows}${step}`, glow(rows, step)])))
 const hot = (rows: number): Grid => glow(rows, 0).map(row => row.replace(/[^.]/g, 'R'))
 
-const props = {
-  ...glows,
+const props = once(() => ({
+  ...glows(),
   hot2: hot(2),
   hot4: hot(4),
   spark: ['..S.', '.SSS', '..S.', '....'],
@@ -171,11 +172,11 @@ const props = {
   butterFlat: ['........', '.YYYYYY.', 'YYYYYYYY', 'YY.YY.YY'],
   butterTall: ['.YYYYYY.', '.YYYYYY.', '.YYYYYY.', '.YYYYYY.'],
   butterOff: ['YYYYYY', 'YYYYYY', 'YYYYYY', 'YYYYYY'],
-} satisfies Special['props']
+} satisfies Special['props']))
 
 const on = (parts: Parts, rest: Omit<SceneStep, 'left' | 'right'>): SceneStep => ({ ...pose(parts), ...rest })
 /** The same prop on both sides of it, at that row of the frame. */
-const sides = (name: keyof typeof props, y: number): Placed[] => [[name, -2, y], [name, 18, y, 'flip']]
+const sides = (name: keyof ReturnType<typeof props>, y: number): Placed[] => [[name, -2, y], [name, 18, y, 'flip']]
 const lights = (rows: number, step: number, lift = 0): Pick<SceneStep, 'lit' | 'lift'> => ({ lit: [[`glow${rows}${step % LIGHTS.length}`, -2, 4 - lift]], lift })
 
 const FANS = ['fan1', 'fan2', 'fan3', 'fan2'] as const
@@ -184,7 +185,7 @@ const FANS = ['fan1', 'fan2', 'fan3', 'fan2'] as const
 export const SPECIAL: Special = {
   palette: { R: '#ff5a5a', V: '#c08bff', A: '#4aa8ff', J: '#3fe0c5', S: '#e8eef5', F: '#9fb4c8', C: '#fff0c2', Y: '#ffd21f' },
   props,
-  steps: [
+  steps: () => [
     // It strains, a little more each time.
     on({ skin: 'crouches' }, { eyes: 'closed', ms: 160 }),
     on({ skin: 'swells' }, { eyes: 'closed', ...lights(1, 0), ms: 100 }),

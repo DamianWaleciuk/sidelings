@@ -83,7 +83,7 @@ export default createCreature({
     favourite: 'cracker',
   },
   // It looks somebody over, mocks them to both sides, waves them off, blows a raspberry and turns its beak up, with one eye on what they say to that.
-  signature: [
+  signature: () => [
     { ...pose({ crest: 'flat' }), eyes: 'left', ms: 300 },
     { ...pose({ crest: ['half', 'flat'] }), eyes: 'left', ms: 80 },
     { ...pose({ crest: ['up', 'half'] }), eyes: 'open', ms: 80 },

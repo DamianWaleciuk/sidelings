@@ -1,8 +1,9 @@
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { Reactions } from '../../model/reactions'
 import { pose, within } from './special'
 
-const BEATEN = pose({ feelers: ['snapped', 'droop'], wings: ['torn', 'down'] })
+const BEATEN = once(() => pose({ feelers: ['snapped', 'droop'], wings: ['torn', 'down'] }))
 
 /** Of a lamp that is out, with the cross cut into it, through which the light comes. */
 const SHADE: Grid = [
@@ -30,17 +31,17 @@ const STAND: Grid = [
   '.......SSSSSSSSSS.......',
 ]
 const lit = (rows: Grid): Grid => rows.map(row => row.replaceAll('L', 'G'))
-const HAT: Grid = lit(SHADE).map(row => row.replaceAll(' ', 'G'))
+const HAT = once((): Grid => lit(SHADE).map(row => row.replaceAll(' ', 'G')))
 
-const props = {
+const props = once(() => ({
   shade: SHADE,
   shadeLit: lit(SHADE),
-  hat: HAT,
+  hat: HAT(),
   /** Thrown off, upside down, and smaller the further it is. */
   hatFar: ['GGGGGGGGGG', '.GGGGGGGG.', '.GGGGGGGG.', '..GGGGGG..', '..GGGGGG..', '...GGGG...'],
   hatFarther: ['..GG..', '.GGGG.', '.GGGG.', 'GGGGGG'],
   stand: STAND,
-} satisfies Reactions['props']
+} satisfies Reactions['props']))
 
 /** The lamp goes on by itself, and the moth comes out of it with the shade on its head. */
 export const REACTIONS: Reactions = {
@@ -51,10 +52,10 @@ export const REACTIONS: Reactions = {
     bits: [['.AAA.', 'AAAAA', 'AA.AA', '.AAA.', '.....', '.AAA.'], ['D.D.D', 'DDDDD', 'DDDDD', '.DDD.'], ['.KKK.', 'KK.KK', 'K...K', 'KK.KK', '.KKK.']],
     way: 'swirl',
   },
-  hurt: { left: within(BEATEN.left), right: within(BEATEN.right), mouth: 'sad' },
+  hurt: () => ({ left: within(BEATEN().left), right: within(BEATEN().right), mouth: 'sad' }),
   grave: [...SHADE, ...STAND],
   props,
-  risen: [
+  risen: () => [
     { isGone: true, over: [['grave', 0, 0]], ms: 240 },
     // On, off, and on again.
     { isGone: true, over: [['shadeLit', 2, 4], ['stand', 2, 16]], ms: 80 },

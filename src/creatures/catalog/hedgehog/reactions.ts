@@ -2,7 +2,7 @@ import { layProps } from '../../model/scene'
 import type { Grid } from '../../model/creature'
 import type { HalfRows } from '../../model/recipe'
 import type { Reactions } from '../../model/reactions'
-import { SPECIAL } from './special'
+import { props as scenery } from './special'
 
 /** Spines bent every way: some lie flat, some hang, some are gone. */
 const BENT_LEFT: HalfRows = {
@@ -69,7 +69,7 @@ const HEAP: Grid = [
 ]
 
 const props = {
-  ...SPECIAL.props,
+  ...scenery,
   heap: HEAP,
   lock: [
     '   YYYYYY   ', '  YY    YY  ', '  YY    YY  ', '  YY    YY  ',

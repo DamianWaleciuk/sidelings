@@ -1,3 +1,4 @@
+import { once } from '../../model/late'
 import type { Grid } from '../../model/creature'
 import type { Gaze, HalfRows } from '../../model/recipe'
 import { layProps, mirrored } from '../../model/scene'
@@ -134,7 +135,7 @@ export function pose({ body = 'sits', sway = 0, skull: [x, y] = [0, 0], jaw = 's
 const act = (parts: Parts, eyes: Gaze, ms: number) => ({ ...pose(parts), eyes, ms })
 
 /** It drums its fingers, then its ribs, and yawns until its jaw falls off. It goes back on, the wrong way up at first. */
-export const SIGNATURE = [
+export const SIGNATURE = once(() => [
   act({ arms: ['half', 'low'] }, 'left', 100),
   act({ arms: ['chin', 'drumOne'], skull: [0, 1], jaw: 'aside' }, 'boredLeft', 240),
   ...(['drumTwo', 'drumThree', 'drumOne', 'drumTwo', 'drumThree'] as const).map(finger => act({ arms: ['chin', finger], skull: [0, 1], jaw: 'aside' }, 'boredRight', 80)),
@@ -156,15 +157,15 @@ export const SIGNATURE = [
   act({ arms: 'holds', jaw: 'none', loose: [['lapOver', 7, 13]] }, 'left', 120),
   act({ arms: 'lifts', skull: [0, 1] }, 'closed', 100),
   act({ arms: 'low' }, 'smiling', 260),
-] as const
+] as const)
 
 /** Filled, with the number left out of it. The wrong way up it is another number. */
 const SIX = ['########', '##    ##', '#  #####', '#  #####', '#     ##', '#  ##  #', '#  ##  #', '#  ##  #', '##    ##', '########']
-const NINE = upsideDown(SIX).map(turned)
+const NINE = once(() => upsideDown(SIX).map(turned))
 const card = (key: string, rows: Grid): Grid => ['        ', ...rows.map(row => row.replaceAll('#', key)), '        ']
 const CLOCK = (hands: Grid): Grid => [' CCCCCC ', ...hands.map(row => `C${row}C`), ' CCCCCC ']
 
-const props = {
+const props = once(() => ({
   ...BONES,
   clockOne: CLOCK(['  CC  ', '  CC  ', '  CCC ', '      ', '      ', '      ']),
   clockTwo: CLOCK(['      ', '    CC', '  CC  ', '  CC  ', '  CC  ', '      ']),
@@ -190,8 +191,8 @@ const props = {
   called: card('D', SIX),
   ticket: card('P', SIX),
   ticketSide: boxed(['', '', 'PPPPPPPP', 'PP   PPP', 'P     PP', 'P PPP PP', 'P PPP PP', 'PP P   P', 'PPPPPPPP', 'PPPPPPPP', '', '']),
-  ticketRight: card('P', NINE),
-} satisfies Special['props']
+  ticketRight: card('P', NINE()),
+} satisfies Special['props']))
 
 const scene = (parts: Parts, ms: number, over: readonly Placed[] = [], more: Partial<SceneStep> = {}): SceneStep => ({ ...pose({ look: 'open', ...parts }), eyes: 'none', over, ms, ...more })
 
@@ -207,19 +208,19 @@ const WAITS: readonly Parts[] = [
 const CLOCKS = ['clockOne', 'clockTwo', 'clockThree', 'clockFour'] as const
 const PLANTS: readonly Placed[] = [['sprout', -2, 20], ['stalk', -2, 16], ['flower', -2, 12], ['flower', -2, 12], ['wilted', -2, 12], ['withered', -2, 20]]
 /** Days and nights pass over it, quicker and quicker. */
-const YEARS = Array.from({ length: 12 }, (_, at): SceneStep => {
+const YEARS = once(() => Array.from({ length: 12 }, (_, at): SceneStep => {
   const isNight = at % 2 === 1
   const sky: Placed = [isNight ? 'moon' : 'sun', 18, at % 4 < 2 ? 0 : -2]
   const web: readonly Placed[] = at < 3 ? [] : at < 7 ? [['webSmall', -2, 0]] : [['web', -2, 0]]
   return scene(WAITS[Math.min(Math.floor(at / 2) + (at % 2), WAITS.length - 1)]!, at < 4 ? 120 : 80, [[CLOCKS[at % 4]!, -2, 0], ...web, sky, PLANTS[Math.floor(at / 2)]!], isNight ? { lit: [['night', -SIDE, 0]] } : {})
-})
+}))
 
 const ASLEEP: Parts = { body: 'sinks', arms: 'low', skull: [0, 4], look: 'closed' }
 const OLD: readonly Placed[] = [['web', -2, 0], ['withered', -2, 20]]
 const knitted = (rows: number): Placed[] => Array.from({ length: rows }, (_, row): Placed => [row % 2 === 0 ? 'scarf' : 'scarfPale', 18, 8 + row * 4])
-const KNITTING = Array.from({ length: 6 }, (_, at): SceneStep =>
+const KNITTING = once(() => Array.from({ length: 6 }, (_, at): SceneStep =>
   scene({ ...ASLEEP, skull: [at % 4 < 2 ? 0 : 2, 4], jaw: at % 2 === 0 ? 'shut' : 'ajar' }, 100, [...OLD, ...knitted(Math.min(4, at)), [at % 2 === 0 ? 'spider' : 'spiderKnits', at % 4 < 2 ? 8 : 10, 4]]),
-)
+))
 
 /** Bones all over the place, in the air and on the ground. */
 const heap = (look: Look, bones: readonly Placed[], ms: number, over: readonly Placed[] = []): SceneStep => ({ ...built(bones.flatMap(bone => (bone[0] === 'skull' ? skullAt(bone[1], bone[2], look) : [bone]))), eyes: 'none', over, ms })
@@ -230,12 +231,12 @@ const CALLED: Placed = ['called', -2, 0]
 export const SPECIAL: Special = {
   palette: { C: '#c9a6ff', U: '#ffc94a', L: '#fff1b0', N: '#5f78d8', W: '#8e9cb8', H: '#a8804e', S: '#9a6be0', K: '#5aa78c', A: '#ffb52e', D: '#6fe08a' },
   props,
-  steps: [
+  steps: () => [
     scene({ arms: ['rest', 'half'], skull: [-2, 0], look: 'right' }, 180, [['clockOne', -2, 0], ['ticket', 18, 0]]),
     scene({ arms: ['rest', 'half'], look: 'left', skull: [-2, 1] }, 180, [['clockOne', -2, 0], ['ticket', 18, 0]]),
-    ...YEARS,
+    ...YEARS(),
     scene(ASLEEP, 80, [...OLD, ['spider', 8, 0]]),
-    ...KNITTING,
+    ...KNITTING(),
     scene({ ...ASLEEP, look: 'large' }, 100, [...OLD, ...knitted(4), ['spider', 8, 4], ['bellSwings', 18, 0]]),
     scene({ ...ASLEEP, look: 'right', jaw: 'ajar' }, 80, [...OLD, ...knitted(4), ['spiderKnits', 8, 4], ['bellSwings', 18, 0, 'flip']]),
     scene({ ...ASLEEP, look: 'left', skull: [0, 1] }, 100, [CALLED, ...knitted(3), ['spider', 8, 0], ['bell', 18, 0]]),
