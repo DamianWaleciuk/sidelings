@@ -129,7 +129,7 @@ test('every creature has 30 lines of its own in every language, short enough for
       const ofScenes = Object.fromEntries(Object.entries(SCENE_LINES).filter(([scene]) => scene in lines[code]))
       expect([id, code, counts]).toEqual([id, code, { ...OWN_LINES, ...ofScenes }])
       expect(lines[code].hungry.every(line => line.includes('/sidelings feed'))).toBe(true)
-      expect([id, code, lines[code].risen.filter(line => line.includes('…'))]).toEqual([id, code, []])
+      expect([id, code, [...lines[code].risen, ...(lines[code].special ?? []), ...(lines[code].encore ?? [])].filter(line => line.includes('…'))]).toEqual([id, code, []])
       // The rows the terminal gives, see tests/speech.test.tsx.
       const rows = 8 + 4 - height / CELL_HEIGHT
       // Each way of speaking to the person is a line of its own here.
