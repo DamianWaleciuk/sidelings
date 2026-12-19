@@ -30,7 +30,7 @@ export const LINES: Lines = {
     ],
     special: [
       'That root put in years of work. I put in five tugs.',
-      'One carrot, fed for a week. I call that a career.',
+      'One bite. The rest can stand there. It makes nice shade.',
     ],
     encore: [
       'You lift them by the ears. They hate it. I would know.',
@@ -66,7 +66,7 @@ export const LINES: Lines = {
     ],
     special: [
       'Korzeń rósł latami. Ja szarpnąłem parę razy. Praca w duecie.',
-      'Jedna marchewka i mam jedzenie na tydzień. To jest kariera.',
+      'Jeden gryz. Reszta niech sobie stoi. Daje ładny cień.',
     ],
     encore: [
       'Łapie się ich za uszy. Nie znoszą tego. Wiem coś o tym.',
@@ -102,7 +102,7 @@ export const LINES: Lines = {
     ],
     special: [
       'Die Möhre wuchs jahrelang. Ich zog fünfmal. Echtes Teamwork.',
-      'Eine Möhre, eine Woche satt. So sieht Karriere aus.',
+      'Einmal abgebissen. Der Rest bleibt stehen. Schöner Schatten.',
     ],
     encore: [
       'Man hebt sie an den Ohren hoch. Sie hassen es. Kenne ich.',
@@ -138,7 +138,7 @@ export const LINES: Lines = {
     ],
     special: [
       'La zanahoria tardó años. Yo, cinco tirones. Vaya equipo.',
-      'Una zanahoria me dura una semana. Eso sí es hacer carrera.',
+      'Un mordisco. El resto que se quede ahí. Da buena sombra.',
     ],
     encore: [
       'Se les levanta por las orejas. Lo odian. Sé lo que es.',
@@ -174,7 +174,7 @@ export const LINES: Lines = {
     ],
     special: [
       "La carotte a poussé des années. Moi, j'ai tiré. Sacré duo.",
-      'Une carotte, et je mange huit jours. Belle carrière.',
+      "Une bouchée. Le reste peut rester là. Ça fait de l'ombre.",
     ],
     encore: [
       'Ça se soulève par les oreilles. Ils détestent. Je connais.',
@@ -210,7 +210,7 @@ export const LINES: Lines = {
     ],
     special: [
       'にんじんは何年も育った。ぼくは五回引いた。共同作業だね。',
-      'にんじん一本で一週間ごはん。これが出世ってやつだよ。',
+      'ひとかじりした。残りは立てておく。いい日かげになるんだ。',
     ],
     encore: [
       '人間は耳をつかんで持ち上げるんだ。いやがるよ。わかる。',
@@ -246,7 +246,7 @@ export const LINES: Lines = {
     ],
     special: [
       'A cenoura levou anos. Eu dei cinco puxões. Bela equipe.',
-      'Uma cenoura, comida para a semana. Isso é que é carreira.',
+      'Uma mordida. O resto fica aí de pé. Dá uma sombra boa.',
     ],
     encore: [
       'A gente levanta pelas orelhas. Eles odeiam. Sei como é.',

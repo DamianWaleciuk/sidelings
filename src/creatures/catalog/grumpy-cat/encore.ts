@@ -43,8 +43,9 @@ const props = () => ({
   bursting: ['.CC..............CC.', 'CCCC............CCCC', 'CCCCCCCCCCCCCCCCCCCC', 'CCCCCCCCCCCCCCCCCCCC', 'CCCCCCCCKKKKCCCCCCCC', 'CCCCCCCCKKKKCCCCCCCC', 'CCCCCCCCKKKKCCCCCCCC', '.CCCCCCCCCCCCCCCCCC.'],
   crack: ['.. .', '.  .', '. ..', '  ..', '. ..', '.  .', '.. .', '. ..'],
   paw: solid(['.OO.', 'OOOO', 'OOOO', 'OOOO']),
-  tail: ['.OO.', 'OOOO', 'O.OO', '..OO', '.OO.', '.OO.', '.OO.', '..OO'],
-  tailBent: ['....', '.OOO', 'OOOO', 'OO..', 'OO..', '.OO.', '.OO.', '..OO'],
+  /** Over the edge of the box, and down its side. */
+  tail: ['OOO.', 'OOOO', '..OO', '..OO', '..OO', '..OO', '.OO.'],
+  tailBent: ['OO..', 'OOO.', '.OO.', '.OOO', '..OO'],
   bang: mirrored([...BANG, ...[...BANG].reverse()]),
   /** Its sides go their own ways. */
   sides: ['CCC..............CCC', 'CCCC............CCCC', '.CCCC..........CCCC.', '..CC............CC..'],
@@ -54,7 +55,6 @@ const props = () => ({
   /** What is left of it, round the cat: two sides stand, and the front is torn. */
   ruin: ['CC....................CC', 'CCC..................CCC', '.CCC................CCC.', '.CCC................CCC.', '..CCCC..CC......CC.CCC..', '..CCCCCCCCC...CCCCCCCC..', '..CCCCCCCCCC.CCCCCCCCC..', '..CCCCCCCCCCCCCCCCCCCC..'],
   ruinLeft: ['CC......................', 'CCC.....................', '.CCC....................', '.CCC....................', '..CCCC..CC......CC......', '..CCCCCCCCC...CCCCCCC...', '..CCCCCCCCCC.CCCCCCCCCCC', '..CCCCCCCCCCCCCCCCCCCCCC'],
-  flat: ['CC......................', 'CCCCCC.CC......CC.CCCCCC', 'CCCCCCCCCCC..CCCCCCCCCCC'],
 } satisfies Special['props'])
 
 const at = (name: 'box' | 'bulging' | 'bursting', x = 0): Placed => [name, name === 'bursting' ? x : x + 2, 16]
@@ -79,8 +79,8 @@ export const ENCORE: Special = {
     { ...both({ ...EARS_BACK, ...HIDDEN }), eyes: 'closed', x: 2, over: [at('bulging')], ms: 80 },
     { ...both(HIDDEN), eyes: 'boredLeft', over: [at('bulging')], ms: 200 },
     // What goes in on one side comes out on the other.
-    { left: HIDDEN, right: { ...EAR_OUT, ...HIDDEN }, eyes: 'right', over: [['tail', 18, 12], at('bulging')], ms: 120 },
-    { left: HIDDEN, right: { ...EAR_OUT, ...HIDDEN }, eyes: 'right', over: [['tailBent', 18, 12], at('bulging')], ms: 120 },
+    { left: HIDDEN, right: { ...EAR_OUT, ...HIDDEN }, eyes: 'right', over: [['tail', 18, 16], at('bulging')], ms: 120 },
+    { left: HIDDEN, right: { ...EAR_OUT, ...HIDDEN }, eyes: 'right', over: [['tailBent', 18, 16], at('bulging')], ms: 120 },
     { left: { ...EAR_OUT, ...HIDDEN }, right: { ...EARS_BACK, ...HIDDEN }, eyes: 'left', over: [at('bulging'), ['paw', -2, 16]], ms: 120 },
     { ...both(PUFFED), eyes: 'closed', over: [at('bulging')], ms: 80 },
     { ...both({ ...PUFFED, ...EARS_BACK }), eyes: 'closed', x: 2, over: [at('bursting')], ms: 80 },
@@ -100,9 +100,9 @@ export const ENCORE: Special = {
     { ...both(EARS_BACK), eyes: 'open', over: [['lidTilted', 4, 0], LEFT], ms: 80 },
     { ...both(EARS_BACK), eyes: 'closed', over: [['lid', 4, 4], LEFT], ms: 120 },
     { ...both(EARS_BACK), eyes: 'boredLeft', over: [['lid', 4, 4], LEFT], ms: 280 },
-    { ...both({ ...EARS_BACK, ...LOAF }), eyes: 'smiling', over: [['lid', 4, 4], ['flat', -2, 21]], ms: 360 },
-    { ...both(LOAF), eyes: 'smiling', over: [['flat', -2, 21]], ms: 160 },
-    { eyes: 'closed', over: [['flat', -2, 21]], ms: 120 },
-    { ms: 160 },
+    { ...both({ ...EARS_BACK, ...LOAF }), eyes: 'smiling', over: [['lid', 4, 4], LEFT], ms: 360 },
+    { ...both(LOAF), eyes: 'smiling', over: [LEFT], ms: 160 },
+    { eyes: 'closed', over: [LEFT], ms: 120 },
+    { over: [LEFT], ms: 160 },
   ],
 }

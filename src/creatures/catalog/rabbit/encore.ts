@@ -31,7 +31,7 @@ const parts = once(() => ({
   left: ['..EE....EE......', '..EE....EE......'],
   right: ['......EE....EE..', '......EE....EE..'],
   wide: mirrored(['..EEEE..', '..E..E..', '..E..E..', '..EEEE..']),
-  stare: ['.EEEE....EEEE...', '.EE.E....EE.E...', '.EE.E....EE.E...', '.EEEE....EEEE...'],
+  stare: ['..EEEE....EEEE..', '..EE.E....EE.E..', '..EE.E....EE.E..', '..EEEE....EEEE..'],
   shut: mirrored(['', '...EEE..'].map(row => row.padEnd(8, '.'))),
   smile: mirrored(['....EE..', '...E..E.']),
   shout: mirrored(['......M.', '......M.', '.......M']),
@@ -48,9 +48,10 @@ function pose({ ears = 'up', eyes = 'open', x = 0, isShouting = false }: Parts, 
   return halved(layProps(Array<string>(HEIGHT).fill('.'.repeat(WIDTH)), parts(), [...face, [ears, x, sunk]]))
 }
 
-const PAW = ['.OOOOOOOOO', 'OOOOOOOOOO', 'OOOOOOOOOO', 'OO......OO']
+/** A fist round both of his ears, and the bend of the arm it is on. */
+const PAW = ['...OOOO.....', '..OOOOOOOO..', '..OOOOOOOOOO', '..FF..FF..OO']
 /** His ears are pulled long, up to the paw. */
-const HAIR = ['FF......FF', 'FF......FF', 'FF.AAAA.FF', 'FFAAAAAAFF']
+const HAIR = ['.FF....FF.', 'FF......FF', 'FF.AAAA.FF', 'FFAAAAAAFF']
 const ARMS_DOWN = ['.SSSSSSSS.', 'SSSSSSSSSS', 'SS.SSSS.SS', 'FF.SSSS.FF']
 const ARMS_OUT = ['FFSSSSSSFF', 'FFSSSSSSFF', '..SSSSSS..', '..SSSSSS..']
 const STARES = ['F.EE..EE.F', 'F.EE..EE.F', 'F........F', '.F......F.']
@@ -68,8 +69,8 @@ const props = once(() => ({
   kicks: solid([...PAW, ...HAIR, 'F.EE..EE.F', 'F...EE...F', 'F...EE...F', '.F..EE..F.', ...ARMS_DOWN]),
   /** Let go of, his ears are up by themselves. */
   falls: solid(['.FF....FF.', '.FF....FF.', '.FF....FF.', '.FFAAAAFF.', '.FAAAAAAF.', '.F.AAAA.F.', 'FFAAAAAAFF', 'F........F', 'F.EE..EE.F', 'F...EE...F', 'F...EE...F', '.F......F.', ...ARMS_OUT]),
-  ears: [...PAW, ...Array<string>(4).fill('FF......FF')],
-  arm: Array<string>(15).fill(' OOO '),
+  ears: solid([...PAW, '.FF....FF.', ...Array<string>(3).fill('FF......FF')]),
+  arm: Array<string>(13).fill('OO'),
   open: ['O.OO.O', 'OOOOOO', '.OOOO.', '..OOO.'],
   wandUp: ['..YY..', 'YYYYYY', '.YYYY.', '.Y..Y.', '..WW..', '..WW..', '..WW..', '..WW..', '..WW..', '.OOOO.', 'OOOOOO', 'OOOOOO'],
   wandDown: ['...........OOO..', '...........OOOO.', '..YY..WWWWWOOOO.', 'YYYYYYWWWWWOOO..', '.YYYY...........', '.Y..Y...........'],
@@ -83,7 +84,7 @@ const hat = (x = 0, y = 0): Placed => ['stands', x - 2, GROUND + y]
 /** A step with its head over the brim. */
 const at = (ms: number, look: Parts & { sunk?: number }, over: readonly Placed[] = [hat()]): SceneStep => ({ ...pose(look, look.sunk), eyes: 'none', lift: 4, over, ms })
 /** The little man out of the hat so far that it hides this many rows of him. */
-const held = (man: Placed[0], hidden = 0, x = 0): Placed[] => [['arm', 7, hidden + 2], [man, x - 2, hidden], hat(x)]
+const held = (man: Placed[0], hidden = 0, x = 0): Placed[] => [['arm', x + 8, hidden + 4], [man, x - 2, hidden], hat()]
 /** The hat on two legs. */
 const walking = (legs: 'strides' | 'passes', x: number): Placed[] => [[legs, x, 24], ['hat', x - 2, 12]]
 /** The same ears as it sits. */
@@ -111,18 +112,18 @@ export const ENCORE: Special = {
     at(120, { x: -2, sunk: 7 }, [hat(2)]),
     at(80, { ears: 'swept', x: -2, sunk: 5 }),
     // Ears. It knew there would be.
-    at(240, { eyes: 'smile', x: 2 }, [['arm', 7, 10], ['ears', -2, 8], hat()]),
-    at(100, { eyes: 'shut', ears: 'swept', x: 2 }, held('blinks', 4, -2)),
-    at(240, { eyes: 'left', x: 2 }, held('hangs', 4)),
-    at(80, { eyes: 'shut', ears: 'aside', x: 4 }, held('blinks', 0, 2)),
-    at(280, { eyes: 'stare', ears: 'stiff', x: 4 }, held('hangs')),
-    at(200, { eyes: 'stare', ears: 'aside', x: 4 }, held('looks')),
-    at(80, { eyes: 'shut', ears: 'aside', x: 4 }, held('blinks')),
-    at(160, { eyes: 'stare', ears: 'bent', x: 4 }, held('looks')),
-    at(80, { eyes: 'stare', ears: 'stiff', x: 4, isShouting: true }, held('yells')),
-    at(80, { eyes: 'stare', ears: 'aside', x: 4, isShouting: true }, held('kicks', 0, 2)),
-    at(80, { eyes: 'stare', ears: 'stiff', x: 4, isShouting: true }, held('yells')),
-    at(80, { eyes: 'shut', ears: 'aside', x: 4, isShouting: true }, held('kicks', 0, 2)),
+    at(240, { eyes: 'smile', x: 6 }, [['arm', 8, 12], ['ears', -2, 8], hat()]),
+    at(100, { eyes: 'shut', ears: 'swept', x: 4 }, held('blinks', 4, -2)),
+    at(240, { eyes: 'left', x: 6 }, held('hangs', 4)),
+    at(80, { eyes: 'shut', ears: 'aside', x: 6 }, held('blinks')),
+    at(280, { eyes: 'stare', ears: 'stiff', x: 6 }, held('hangs')),
+    at(200, { eyes: 'stare', ears: 'aside', x: 6 }, held('looks')),
+    at(80, { eyes: 'shut', ears: 'aside', x: 6 }, held('blinks')),
+    at(160, { eyes: 'stare', ears: 'bent', x: 6 }, held('looks')),
+    at(80, { eyes: 'stare', ears: 'stiff', x: 6, isShouting: true }, held('yells')),
+    at(80, { eyes: 'stare', ears: 'aside', x: 6, isShouting: true }, held('kicks')),
+    at(80, { eyes: 'stare', ears: 'stiff', x: 6, isShouting: true }, held('yells')),
+    at(80, { eyes: 'shut', ears: 'aside', x: 6, isShouting: true }, held('kicks')),
     // Back with him.
     at(80, { eyes: 'wide', ears: 'stiff', x: 4 }, [['open', 2, 0], ['falls', -2, 4], hat()]),
     at(80, { eyes: 'wide', ears: 'bent', x: 2 }, [['falls', -2, 12], hat(0, 1)]),

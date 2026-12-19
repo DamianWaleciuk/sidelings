@@ -99,9 +99,9 @@ export const ENCORE: Special = {
     digs('right', [['clodsHigh', -2, 0], HEAPS]),
     deep(-2, [HEAPS, GROUND], EAR_DOWN),
     // As wide as the hole, and heavier than the dog.
-    { left: EAR_DOWN, right: EAR_DOWN, eyes: 'open', lift: 4, over: [['huge', -2, 12], HEAPS], ms: 120 },
-    { left: EAR_OUT, right: EAR_DOWN, eyes: 'left', x: -2, over: [['huge', -4, 16], HEAPS], ms: 120 },
-    { left: EAR_DOWN, right: EAR_OUT, eyes: 'right', x: 2, over: [['huge', 0, 16], HEAPS], ms: 120 },
+    { left: EAR_DOWN, right: EAR_DOWN, eyes: 'open', lift: 4, over: [HEAPS, ['huge', -2, 12]], ms: 120 },
+    { left: EAR_OUT, right: EAR_DOWN, eyes: 'left', x: -2, over: [HEAPS, ['huge', -2, 16]], ms: 120 },
+    { left: EAR_DOWN, right: EAR_OUT, eyes: 'right', x: 2, over: [HEAPS, ['huge', -2, 15]], ms: 120 },
     digs('left', [['huge', -2, -2], HEAPS]),
     digs('right', [['clodsHigh', -2, 0], ['clods', 16, 4], HEAPS]),
     // This one will not come out.

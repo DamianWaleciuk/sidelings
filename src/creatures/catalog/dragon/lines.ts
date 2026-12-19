@@ -29,7 +29,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'One coin was missing. We were sitting on it. Strategically.',
-      'Hear ye, the thief is pardoned. It was our own behind.',
+      'The hoard is complete! Five coins. One of them is warm.',
     ],
   },
   pl: {
@@ -60,7 +60,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Brakowało monety. Siedzieliśmy na niej. Strategicznie.',
-      'Ogłaszamy łaskę dla złodzieja. Był nim nasz własny zad.',
+      'Skarbiec w komplecie! Pięć monet. Jedna jeszcze ciepła.',
     ],
   },
   de: {
@@ -91,7 +91,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Es fehlte ein Taler. Wir saßen darauf. Aus Strategie.',
-      'Gnade dem Dieb! Es war Unser eigenes Hinterteil.',
+      'Der Hort ist vollzählig! Fünf Taler. Einer ist noch warm.',
     ],
   },
   es: {
@@ -122,7 +122,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Faltaba una moneda. Estábamos sentados encima. Estrategia.',
-      'Indultamos al ladrón. Resultó ser nuestro real trasero.',
+      '¡Tesoro completo! Cinco monedas. Una sigue calentita.',
     ],
   },
   fr: {
@@ -153,7 +153,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Il manquait une pièce. Nous étions assis dessus. Stratégie.',
-      "Grâce est faite au voleur. C'était Notre royal derrière.",
+      'Le trésor est au complet ! Cinq pièces. Dont une tiède.',
     ],
   },
   ja: {
@@ -184,7 +184,7 @@ export const LINES: Lines = {
     ],
     encore: [
       '小判が一枚足りなんだ。余の尻の下じゃ。戦略である。',
-      '盗人に恩赦を与える。犯人は余の尻であった。',
+      '宝は全部そろった！小判五枚。一枚はまだ温かいのう。',
     ],
   },
   pt: {
@@ -215,7 +215,7 @@ export const LINES: Lines = {
     ],
     encore: [
       'Faltava uma moeda. Estávamos sentados nela. Estratégia.',
-      'O ladrão está perdoado. Era o nosso real traseiro.',
+      'O tesouro está completo! Cinco moedas. Uma ainda morna.',
     ],
   },
 }

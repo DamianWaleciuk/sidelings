@@ -50,8 +50,8 @@ const props = () => ({
   /** Cheek to cheek, with its eyes shut. */
   hugs: ['...RRRRRRR..', '..RRRRRRRRR.', '.RRRRRRRRRRR', 'RRRRRRRRRRRR', 'RR   RR   RR', 'R RRR  RRR R', 'RRRRRRRRRRRR', 'RR RRRRRR RR', 'RRR      RRR', 'RRRRRRRRRRRR', '.RRRRRRRRRR.', '....RRRR....', '.....RR.....', ...SWINGS],
   aghast: balloon(AGHAST, TRAILS),
-  /** It sticks out of the balloon's cheek. */
-  spine: ['SS....', 'SSSS..', '.SSSSS', '...SSS'],
+  /** Stuck in the side of the balloon's head, clear round it so that it stays thin. */
+  spine: ['S ..', ' S..', ' S..', '..S ', '..S ', '.. S', '.. S', '...S'],
   bang: mirrored([...BANG, ...[...BANG].reverse()]),
   shreds: ['RR.......................RR.', '.RRR......RR........RR..RR..', '..R........RR......RR.......', '............................', 'R.....R..............R.....R', 'RRR..RR.....RR.......RR..RRR', '.R..........R...........R...'],
   scraps: ['..RR....................RR..', '.RRR.....................RR.', '........RR........R.........', '.........R.......RR.........'],
@@ -85,8 +85,8 @@ export const ENCORE: Special = {
     { left: REACHING, right: SMOOTH, eyes: 'smiling', x: 8, over: [['gladSwings', -2, 1]], ms: 120 },
     { left: REACHING, right: SMOOTH, eyes: 'closed', x: 8, over: [['glad', 0, 0]], ms: 80 },
     { ...both(SMOOTH), eyes: 'smiling', x: 8, over: [['hugs', 0, 1]], ms: 320 },
-    { left: ONE_UP, right: SMOOTH, eyes: 'open', x: 8, over: [['hugs', 0, 1], ['spine', 6, 8]], ms: 120 },
-    { left: ONE_UP, right: SMOOTH, eyes: 'left', x: 8, over: [['aghast', -2, 0], ['spine', 4, 8]], ms: 160 },
+    { left: ONE_UP, right: SMOOTH, eyes: 'open', x: 8, over: [['hugs', 0, 1], ['spine', 8, 1]], ms: 120 },
+    { left: ONE_UP, right: SMOOTH, eyes: 'left', x: 8, over: [['aghast', -2, 0], ['spine', 6, 0]], ms: 160 },
     { isGone: true, over: [['bang', -2, 0]], ms: 80 },
     { ...BLOWN, eyes: 'closed', x: 6, over: [['shreds', -2, 0]], ms: 80 },
     { ...BLOWN, eyes: 'closed', x: 2, lift: -4, over: [['scraps', -2, 0]], ms: 80 },
