@@ -45,7 +45,8 @@ const parts = once(() => ({
   hanging: [...['', 'PP..', 'PPPP', '.PPP', 'PPPP', 'PP.P', 'PPPP', '.PPP', 'PPPP', '.PPP', 'PPP.', 'PP..'].map(row => row.padEnd(24, '.'))],
 
   // From the neck down, without the arms.
-  collar: mirrored(['.......OOOOOOO', '..........GGGG', '........GGGGGG', '..........GGGG']),
+  /** The neck, with a clasp under the guard. */
+  collar: mirrored(['.......OOOOOGG', '........OOOOGG', '..........OOGG', '............GG']),
   // The left arms, from the shoulder; the right ones are these turned round.
   down: ['...OOO..', '..OOOOO.', '..OO.OO.', '..OOOOO.'],
   hip: ['...OOO..', '.OOOOOSS', 'OO..OSSS', '.OOO.SSS'],

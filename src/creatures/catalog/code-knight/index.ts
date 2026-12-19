@@ -16,7 +16,7 @@ export default createCreature({
     O: '#a9b4c6', // armour
     S: '#eef3fc', // polished steel: the visor over it, the gauntlets and the sword
     P: '#4aa8ff', // plume
-    G: '#ffd257', // the collar and the hilt
+    G: '#ffd257', // the clasp at the neck and the hilt
     M: '#a9b4c6', // the guard, as there is no mouth to be seen
     E: '#ffe066',
   },
@@ -38,10 +38,10 @@ export default createCreature({
     '...OOOOOO.OO',
     '...OO.O.O.OO',
     '....O.O.O.OO',
-    '.OOO.OOOOOOO',
-    'OOOOO...GGGG',
-    'OO.OO.GGGGGG',
-    'OOOOO...GGGG',
+    '.OOO.OOOOOGG',
+    'OOOOO.OOOOGG',
+    'OO.OO...OOGG',
+    'OOOOO.....GG',
   ],
   // A dot away from the guard, so that no look and no smile runs into it.
   eye: { x: 7, y: 9 },
@@ -52,10 +52,10 @@ export default createCreature({
     13: '.O.OOOOOO.OO',
     14: 'OOOOO.O.O.OO',
     15: 'OOO.O.O.O.OO',
-    16: 'OOOOOOOOOOOO',
-    17: '.OOOO...GGGG',
-    18: 'SSSS..GGGGGG',
-    19: 'SSS.....GGGG',
+    16: 'OOOOOOOOOOGG',
+    17: '.OOOO.OOOOGG',
+    18: 'SSSS....OOGG',
+    19: 'SSS.......GG',
   },
   menu: MENU,
   lines: LINES,
@@ -87,9 +87,9 @@ export default createCreature({
     13: '...OOO....OO',
     14: '....OO....OO',
     15: '....OO....OO',
-    16: '.....OOOOOOO',
-    17: '.OOO....GGGG',
-    18: 'OOOOO.GGGGGG',
-    19: 'OO.OO...GGGG',
+    16: '.....OOOOOGG',
+    17: '.OOO..OOOOGG',
+    18: 'OOOOO...OOGG',
+    19: 'OO.OO.....GG',
   },
 })

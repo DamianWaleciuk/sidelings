@@ -10,7 +10,7 @@ export type Placed = readonly [prop: string, x: number, y: number, flip?: 'flip'
 export type SceneStep = {
   left?: HalfRows
   right?: HalfRows
-  eyes?: Gaze | 'none'
+  eyes?: Gaze
   mouth?: 'open' | 'flat'
   isGone?: boolean
   /** Even, so that its colours stay in their characters. */
