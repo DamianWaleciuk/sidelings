@@ -29,6 +29,14 @@ export const LINES: Lines = {
       'Good coffin, that. Dry, tight joints. I ate the lid.',
       "Who buries a beaver in wood? That's a packed lunch!",
     ],
+    special: [
+      "Timber! Oh, it's down already. Next time I shout first.",
+      'Six bites and it lay down by itself. A very polite tree.',
+    ],
+    encore: [
+      'Plugged the leak with my tail. It came out of my mouth.',
+      'One stick dripped. Now I know how a tap feels.',
+    ],
   },
   pl: {
     hello: ['O kurwa, jaka klawiatura! Sto równiutkich klocków!', 'Człowiek w swoim żeremiu! Cicho, bo się spłoszy.', 'Na nogach od czwartej. W przedpokoju mamy już jezioro.'],
@@ -57,6 +65,14 @@ export const LINES: Lines = {
     risen: [
       'Porządna trumna, sucha, żadnych szpar. Wieko zjadłem.',
       'Kto chowa bobra w drewnie? Przecież to prowiant na drogę!',
+    ],
+    special: [
+      'Uwaga, leci! A nie, już leży. Następnym razem uprzedzę.',
+      'Sześć gryzów i samo się położyło. Dobrze wychowane drzewo.',
+    ],
+    encore: [
+      'Zatkałem przeciek ogonem. Wyszło mi bokiem. Znaczy pyskiem.',
+      'Kapało z jednego patyka. Już wiem, jak się czuje kran.',
     ],
   },
   de: {
@@ -87,6 +103,14 @@ export const LINES: Lines = {
       'Solider Sarg, sauber gezimmert. Der Deckel war köstlich.',
       'Wer begräbt einen Biber in Holz? Das ist doch Proviant!',
     ],
+    special: [
+      'Baum fällt! Ach, liegt schon. Nächstes Mal ruf ich vorher.',
+      'Sechs Bissen, dann legte er sich hin. Ein höflicher Baum.',
+    ],
+    encore: [
+      'Leck mit der Kelle gestopft. Kam zum Maul wieder raus.',
+      'Ein Ast hat getropft. Jetzt weiß ich, was ein Hahn fühlt.',
+    ],
   },
   es: {
     hello: ['¡O kurwa, qué teclado! ¡Cien tronquitos en fila!', '¡Un humano en su hábitat! Chis, que se asusta.', 'En pie desde las cuatro. Tu pasillo ya es un lago.'],
@@ -115,6 +139,14 @@ export const LINES: Lines = {
     risen: [
       'Buen ataúd: seco y sin rendijas. La tapa me la comí.',
       '¿Quién entierra a un castor entre tablas? ¡Eso es un bufé!',
+    ],
+    special: [
+      '¡Árbol va! Ah, que ya está en el suelo. Otro día aviso.',
+      'Seis mordiscos y se tumbó solo. Un árbol muy educado.',
+    ],
+    encore: [
+      'Tapé la fuga con la cola. El río me salió por la boca.',
+      'Goteaba un palo. Ahora ya sé lo que siente un grifo.',
     ],
   },
   fr: {
@@ -145,6 +177,14 @@ export const LINES: Lines = {
       "Beau cercueil, sec, bien ajusté. J'ai mangé le couvercle.",
       "Enterrer un castor dans du bois ? C'est un panier-repas !",
     ],
+    special: [
+      'Attention, il tombe ! Ah, il est déjà par terre. Pardon.',
+      'Six coups de dents et il se couche. Un arbre bien élevé.',
+    ],
+    encore: [
+      "Fuite bouchée par l'arrière. C'est ressorti par l'avant.",
+      'Une branche gouttait. Je sais enfin ce que vit un robinet.',
+    ],
   },
   ja: {
     hello: ['O kurwa、すげえキーボード！小さい丸太だらけだ！', '巣の中に人間がいるぞ！静かに、逃げちまう。', '朝四時から働いてる。廊下はもう池だ。'],
@@ -174,6 +214,14 @@ export const LINES: Lines = {
       'いい棺桶だった。乾いてて、すき間もない。ふたは食った。',
       'ビーバーを木の墓に埋めるやつがあるか！弁当じゃねえか！',
     ],
+    special: [
+      '倒れるぞ！って、もう倒れてるな。次は先に言う。',
+      '六かじりで横になった。礼儀正しい木だ。',
+    ],
+    encore: [
+      '水漏れはしっぽでふさいだ。続きは口から出た。',
+      '枝が一本漏れてた。おかげで蛇口の気持ちがわかった。',
+    ],
   },
   pt: {
     hello: ['O kurwa, que teclado! Cem toquinhos enfileirados!', 'Um humano na toca dele! Psiu, senão ele foge.', 'De pé desde as quatro. Seu corredor já virou lago.'],
@@ -202,6 +250,14 @@ export const LINES: Lines = {
     risen: [
       'Caixão de primeira, sequinho, sem fresta. Comi a tampa.',
       'Quem enterra castor em madeira? Isso aí é marmita!',
+    ],
+    special: [
+      'Madeira! Ih, já caiu. Da próxima vez eu aviso antes.',
+      'Seis mordidas e ela se deitou. Árvore muito educada.',
+    ],
+    encore: [
+      'Tapei o vazamento com a cauda. A água saiu pela boca.',
+      'Um galho pingava. Agora eu sei como a torneira se sente.',
     ],
   },
 }
