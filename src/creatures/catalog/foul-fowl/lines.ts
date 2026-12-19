@@ -31,7 +31,7 @@ export const LINES: Lines = {
   pl: {
     hello: ['O k****, wróciło. A już się tu robiło mądrze.', '„Dzień dobry” mówię ludziom. Tobie mówię: siadaj, łajzo.', 'Papuga powtarza po każdym. Po tobie, patałachu, mi wstyd.'],
     done: ['Koniec? Nie odsłaniaj. Takie gó*** poznaję po autorze.', 'Skończone, partaczu? To teraz zawołaj kogoś, kto umie.', 'Stanęło w miejscu. Jak twoja kariera, fajtłapo.'],
-    error: ['Czerwono, bo ekranowi za ciebie wstyd, ty gn***.', 'Nie szukaj w kodzie, cymbale. Błąd siedzi na krześle.', 'Wyszedł błąd. Ja też bym od ciebie wyszedł, niezdaro.'],
+    error: ['Czerwono, bo ekranowi za ciebie wstyd, ty zj****.', 'Nie szukaj w kodzie, cymbale. Błąd siedzi na krześle.', 'Wyszedł błąd. Ja też bym od ciebie wyszedł, niezdaro.'],
     pet: ['Wszyscy od ciebie uciekli, zmoro. Ja mam klatkę na klucz.', 'Ręce to ci z du** rosną. Czub mi sterczy jak twoje wcięcia.', 'Umyj tę łapę, flejo. Mam w piórach twoje chipsy.'],
     sleep: ['Zarzuć coś na klatkę, ofermo. Albo na siebie, bez różnicy.', 'Śpię, k****! Obudź mnie, trąbo, a zacytuję cię na daily.'],
     idle: [
