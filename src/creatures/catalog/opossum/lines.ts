@@ -26,6 +26,14 @@ export const LINES: Lines = {
       "It's bottomless! ...No, it's all bottom. /sidelings feed.",
     ],
     risen: ["It was REAL this time! ...Nobody checked? No, no, it's fine.", "I'M ALIVE! ...So sorry. The wreath can't have been cheap."],
+    special: [
+      'The SKY fell on me! ...With a lid and a fish. My mistake.',
+      'A MONSTER swallowed me! ...A dustbin. Very roomy. Thank you.',
+    ],
+    encore: [
+      'I FELL! ...Performed, I mean. The judge gave me a ten.',
+      'The branch BROKE! ...As rehearsed. My apologies to the tree.',
+    ],
   },
   pl: {
     hello: ['Żegnaj, świecie! ...To znaczy: dzień dobry. To z tremy.', 'RATUNKU, obca twarz! ...A, to twoja. Przepraszam. Ładna.', 'Drzwi ŻYJĄ! ...A, to ty je pchasz. To proszę, pchaj dalej.'],
@@ -52,6 +60,14 @@ export const LINES: Lines = {
       'Miska bez dna! ...Z dnem. Jest samo dno. /sidelings feed.',
     ],
     risen: ['Tym razem NAPRAWDĘ! ...Nikt nie sprawdził? Nie, nic, nic.', 'ŻYJĘ! ...Najmocniej przepraszam. Wieniec pewnie był drogi.'],
+    special: [
+      'NIEBO na mnie spadło! ...Z pokrywą. I z rybą. Przepraszam.',
+      'Połknął mnie POTWÓR! ...Śmietnik. Bardzo gościnny. Dziękuję.',
+    ],
+    encore: [
+      'SPADŁEM! ...To znaczy: wystąpiłem. Jury dało dziesięć.',
+      'Gałąź PĘKŁA! ...Tak było w programie. Przepraszam drzewo.',
+    ],
   },
   de: {
     hello: ['Leb wohl, Welt! ...Ich meine: hallo. Das ist die Aufregung.', 'HILFE, ein Gesicht! ...Ach, deins. Entschuldige. Sehr schön.', 'Die Tür LEBT! ...Ach, du schiebst sie. Das ist mir peinlich.'],
@@ -78,6 +94,14 @@ export const LINES: Lines = {
       'Napf ohne Boden! ...Nein. Er ist nur Boden. /sidelings feed.',
     ],
     risen: ['Diesmal war es ECHT! ...Keiner hat nachgesehen? Schon gut.', 'ICH LEBE! ...Verzeihung. Der Kranz war bestimmt teuer.'],
+    special: [
+      'Der HIMMEL fiel auf mich! ...Mit Deckel. Und Fisch. Pardon.',
+      'Ein UNTIER hat mich verschluckt! ...Die Tonne. Gemütlich.',
+    ],
+    encore: [
+      'ABGESTÜRZT! ...Aufgetreten, meine ich. Die Jury gab zehn.',
+      'Der Ast ist GEBROCHEN! ...Stand im Programm. Pardon, Baum.',
+    ],
   },
   es: {
     hello: ['¡Adiós, mundo cruel! ...Buenos días, quería decir. Perdón.', '¡SOCORRO, una cara! ...Ah, la tuya. Disculpa. Muy bonita.', '¡La puerta está VIVA! ...Ah, que empujas tú. Mil perdones.'],
@@ -104,6 +128,14 @@ export const LINES: Lines = {
       '¡Un cuenco sin fondo! ...No, solo fondo. /sidelings feed.',
     ],
     risen: ['¡Esta vez iba EN SERIO! ...¿Nadie lo comprobó? No, nada.', '¡ESTOY VIVA! ...Lo siento. La corona no sería barata.'],
+    special: [
+      '¡Se me cayó el CIELO! ...Con tapa. Y pescado. Mil perdones.',
+      '¡Me tragó un MONSTRUO! ...Un cubo de basura. Muy acogedor.',
+    ],
+    encore: [
+      '¡ME CAÍ! ...Actué, quería decir. El jurado me puso un diez.',
+      '¡Se ROMPIÓ la rama! ...Como en el ensayo. Perdona, árbol.',
+    ],
   },
   fr: {
     hello: ['Adieu, monde cruel ! ...Enfin, bonjour. Le trac, pardon.', "À L'AIDE, un visage ! ...Ah, le tien. Navré. Très joli.", "La porte est VIVANTE ! ...Ah, c'est toi qui pousses. Désolé."],
@@ -130,6 +162,14 @@ export const LINES: Lines = {
       'Un bol sans fond ! ...Non, que du fond. /sidelings feed.',
     ],
     risen: ["Cette fois, c'était VRAI ! ...Personne n'a vérifié ? Ah.", 'JE SUIS VIVANT ! ...Navré. La couronne a dû coûter cher.'],
+    special: [
+      "Le CIEL m'est tombé dessus ! ...Avec un couvercle. Pardon.",
+      "Un MONSTRE m'a avalé ! ...Une poubelle. Très accueillante.",
+    ],
+    encore: [
+      'Je suis TOMBÉ ! ...Exprès, voyons. Le jury a mis dix.',
+      "La branche a CASSÉ ! ...C'était répété. Pardon à l'arbre.",
+    ],
   },
   ja: {
     hello: ['さらば、この世！…あ、「こんにちは」でした。緊張してて。', 'ひいっ、顔が！…あ、あなたのですか。失礼、いいお顔で。', 'ドアが生きてる！…押してたんですね。すみません。'],
@@ -156,6 +196,14 @@ export const LINES: Lines = {
       '底なしの皿だ！…底しかない皿でした。/sidelings feed',
     ],
     risen: ['今度は本当でした！...誰も確かめてない？いえ、いいんです。', '生きてます！...すみません、花輪、高かったでしょうに。'],
+    special: [
+      '空が落ちてきた！...ふた付きでした。魚入りで。失礼しました。',
+      '怪物にのまれた！...ゴミ箱でした。お邪魔しました。',
+    ],
+    encore: [
+      '落ちた！...いえ、演技です。審査員から十点いただきました。',
+      '枝が折れた！...台本どおりです。木には謝っておきました。',
+    ],
   },
   pt: {
     hello: ['Adeus, mundo cruel! ...Quer dizer, bom dia. Foi o susto.', 'SOCORRO, uma cara! ...Ah, é a sua. Desculpa. Bem bonita.', 'A porta tá VIVA! ...Ah, é você empurrando. Mil perdões.'],
@@ -182,5 +230,13 @@ export const LINES: Lines = {
       'Tigela sem fundo! ...Não, só tem fundo. /sidelings feed.',
     ],
     risen: ['Dessa vez foi DE VERDADE! ...Ninguém conferiu? Ah, tudo bem.', 'TÔ VIVO! ...Desculpa. A coroa não deve ter sido barata.'],
+    special: [
+      'O CÉU caiu em mim! ...Com tampa. E com peixe. Mil desculpas.',
+      'Um MONSTRO me engoliu! ...Era a lixeira. Muito acolhedora.',
+    ],
+    encore: [
+      'EU CAÍ! ...Quer dizer, me apresentei. O jurado deu dez.',
+      'O galho QUEBROU! ...Foi ensaiado. Desculpa, árvore.',
+    ],
   },
 }
