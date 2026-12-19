@@ -49,6 +49,14 @@ export const LINES: Lines = {
       'They filed me under R, for rest. Help is under H. Coming!',
       "The binder has rings, it can manage. You've got me!",
     ],
+    special: [
+      "A key, a duck, an umbrella! One of them was right, I'm sure.",
+      'A trip round the world! I brought you back a page of it.',
+    ],
+    encore: [
+      'I hold eight sheets with ease. It was the small ninth one.',
+      'Too thick to clip, so I sat on it. That is help as well.',
+    ],
   },
   pl: {
     hello: [
@@ -96,6 +104,14 @@ export const LINES: Lines = {
     risen: [
       'Leżałem w segregatorze pod S jak spokój. Pomoc jest pod P!',
       'Wypisałem się z segregatora. To komu teraz coś podać?',
+    ],
+    special: [
+      'Klucz, kaczka, parasol! Na pewno chodziło o coś z tego.',
+      'Podróż dookoła świata! Przywiozłem ci z niej kartkę.',
+    ],
+    encore: [
+      'Osiem kartek trzymam bez trudu. To ta mała, dziewiąta.',
+      'Nie dało się spiąć, więc na tym siadłem. Też pomoc.',
     ],
   },
   de: {
@@ -145,6 +161,14 @@ export const LINES: Lines = {
       'Ich lag im Ordner unter R wie Ruhe. Hilfe steht unter H!',
       'Abgeheftet, ich? Sonst hefte ich! So, wo klemmt es denn?',
     ],
+    special: [
+      'Schlüssel, Ente, Schirm! Eins davon war bestimmt richtig.',
+      'Einmal um die Welt! Ich hab dir ein Blatt mitgebracht.',
+    ],
+    encore: [
+      'Acht Blatt halte ich locker. Es war das kleine neunte.',
+      'Zu dick zum Klammern, also saß ich drauf. Hilft genauso.',
+    ],
   },
   es: {
     hello: [
@@ -192,6 +216,14 @@ export const LINES: Lines = {
     risen: [
       'Me archivaron en la D, de descanso. Ayuda va en la A. ¡Voy!',
       'El archivador ya tiene anillas. Tú me tienes a mí.',
+    ],
+    special: [
+      '¡Llave, pato, paraguas! Seguro que era uno de los tres.',
+      '¡La vuelta al mundo! Te he traído una hoja de recuerdo.',
+    ],
+    encore: [
+      'Ocho hojas, sin problema. Fue la novena, la pequeñita.',
+      'No cabía tanto, así que me senté encima. También ayuda.',
     ],
   },
   fr: {
@@ -241,6 +273,14 @@ export const LINES: Lines = {
       "On m'a classé à R, comme repos. L'aide est à A. J'arrive !",
       "Le classeur a ses anneaux. Toi, tu m'as, moi.",
     ],
+    special: [
+      'Clé, canard, parapluie ! Il y avait forcément le bon.',
+      "Le tour du monde ! Je t'en ai rapporté une feuille.",
+    ],
+    encore: [
+      "Huit feuilles, ça va. C'est la neuvième qui m'a détendu.",
+      "Trop épais à pincer, alors j'ai fait presse-papiers.",
+    ],
   },
   ja: {
     hello: [
@@ -289,6 +329,14 @@ export const LINES: Lines = {
       '「や」の棚にいました。休みの「や」。手伝いは「て」です！',
       'ファイルには金具がありました。あなたには私がいます。',
     ],
+    special: [
+      '鍵、アヒル、傘。きっと、どれかは正解でしたね。',
+      '世界一周でしたね。お土産に、紙を一枚どうぞ。',
+    ],
+    encore: [
+      '八枚までは余裕です。小さな九枚目に、油断しました。',
+      '挟めない厚さなので、上に座りました。これも手伝いです。',
+    ],
   },
   pt: {
     hello: [
@@ -336,6 +384,14 @@ export const LINES: Lines = {
     risen: [
       'Me arquivaram no D, de descanso. Ajuda fica no A. Cheguei!',
       'O fichário já tem argolas. Você tem a mim.',
+    ],
+    special: [
+      'Chave, pato, guarda-chuva! Um dos três tinha que servir.',
+      'Volta ao mundo! Trouxe uma folha de lembrança pra você.',
+    ],
+    encore: [
+      'Oito folhas eu seguro fácil. A nona é que foi a gota.',
+      'Não deu pra prender, então sentei em cima. Ajuda também.',
     ],
   },
 }

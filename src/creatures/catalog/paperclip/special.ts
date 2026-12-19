@@ -50,6 +50,10 @@ const SHAPES = {
   key: { line: [[18, 22], [12, 22], [12, 18], [16, 18], [12, 18], [12, 14], ...circle(11, 7, 8, 0.25, 6)], face: [12, 5] },
   duck: { line: [[0, 9], [4, 7], [4, 5], [7, 2], [11, 2], [14, 5], [14, 9], [13, 12], [19, 12], [22, 9], [22, 17], [21, 20], [18, 22], [7, 22], [4, 20], [3, 17], [5, 12], [0, 10]], face: [10, 5], apart: 4 },
   umbrella: { line: [[6, 19], [6, 21], [7, 22], [10, 22], [11, 21], [11, 11], [14, 13], [17, 11], [20, 13], [22, 12], [21, 8], [18, 4], [14, 2], [8, 2], [4, 4], [1, 8], [0, 12], [2, 13], [5, 11], [8, 13], [11, 11]], face: [12, 6], apart: 4 },
+  // Seen from the side, with more and more between its jaws.
+  nips: { line: [[0, 12], [5, 12], [7, 6], [10, 4], [17, 4], [20, 7], [20, 19], [17, 22], [10, 22], [7, 20], [5, 15], [0, 15]], face: [14, 8] },
+  grips: { line: [[0, 8], [6, 8], [10, 4], [17, 4], [20, 7], [20, 19], [17, 22], [10, 22], [6, 18], [0, 18]], face: [14, 8] },
+  strains: { line: [[0, 2], [17, 4], [20, 7], [20, 19], [17, 22], [0, 22]], face: [14, 8] },
 } satisfies Record<string, Shape>
 type ShapeName = keyof typeof SHAPES
 const shapeOf = (name: ShapeName): Required<Shape> => ({ face: [12, 8], apart: 6, ...SHAPES[name] })
@@ -119,10 +123,11 @@ type Sheet = {
   /** Before the clip, which does not show through it. */
   isOver?: boolean
 }
+export const GLINT: Grid = ['.Y..', 'YYY.', '.Y..']
 const THINGS = {
   wind: ['..VVVVVVVV', '', '', '', '', '', '', '', 'VVVVVV', '', '', '', '', '', '', '', '....VVVVVVVVVV'],
   windOn: ['', '', '', '', 'VVVVVVVVVV', '', '', '', '', '', '', '', '......VVVVVV', '', '', '', '', '', '', '', 'VVVVVV'],
-  glint: ['.Y..', 'YYY.', '.Y..'],
+  glint: GLINT,
   shine: ['...YY...', '...YY...', '........', 'YY....YY', 'YY....YY', '........', '...YY...', '...YY...'],
 } satisfies Record<string, Grid>
 
@@ -203,7 +208,7 @@ export function draw(pose: Pose): Grid {
 const SOCKETS: Grid = ['', '', '', '', '', '', '', '', '......XXXX....XXXX', '......XXXX....XXXX', '......XXXX....XXXX', '......XXXX....XXXX']
 const TEARS: Grid = [...SOCKETS, '......XXXX', '......XXXX', '......XXXX', '......XXXX']
 
-const rowsOf = (grid: Grid, from = 0): HalfRows => Object.fromEntries(grid.slice(HOP).map(row => row.slice(from, WIDTH - SIDE)).entries())
+export const rowsOf = (grid: Grid, from = 0): HalfRows => Object.fromEntries(grid.slice(HOP).map(row => row.slice(from, WIDTH - SIDE)).entries())
 /** Asleep, or startled for a moment: an end of it slips. */
 export const SLIPPED = once(() => rowsOf(draw({ shape: 'flicks', reserved: SOCKETS }), SIDE))
 export const DROOP = once(() => rowsOf(draw({ shape: 'droops', mouth: 'frown', reserved: TEARS }), SIDE))
