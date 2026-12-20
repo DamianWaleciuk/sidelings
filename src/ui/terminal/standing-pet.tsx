@@ -25,7 +25,7 @@ export type StandingPet = {
   act: Act
   bubble: Bubble | null
   /** What there is for the bubble, the lamp or the burst, above the pet. */
-  room: { columns: number; rows: number }
+  room: { columns: number; rows: number; /** Over its head, where that is less: the desktop app covers the rest. */ overColumns?: number }
   /** What there is for a bubble beside the pet, where it would stand, and whether its arrow would point at the pet there. */
   beside: { rows: number; place: BoxProps; isLevel: boolean }
   /** Whether the font has no braille, as in the desktop app: then all is drawn in small boxes. */
@@ -80,9 +80,11 @@ export function placeAround({ pet, bubble, room: given, beside, hasNoBraille = f
   if (bubble === null) return undefined
   const { columns, rows } = sizeOf(pet)
   const look = { id: bubble.id, outline: pet.accent, ...(hasNoBraille && { isBoxed: true }) }
-  const room = hasNoBraille ? { ...given, columns: given.columns - BOXED_SPARE } : given
+  const spare = hasNoBraille ? BOXED_SPARE : 0
+  const room = { rows: given.rows, columns: given.columns - spare }
+  const overColumns = Math.min(given.columns, given.overColumns ?? given.columns) - spare
 
-  const over = pageBubble(bubble.text, { columns: room.columns, rows: room.rows + ROWS.hop - TIP_ROWS })
+  const over = pageBubble(bubble.text, { columns: overColumns, rows: room.rows + ROWS.hop - TIP_ROWS })
   const next = beside.isLevel || over === undefined ? pageBubble(bubble.text, { columns: room.columns - columns - ARROW_COLUMNS, rows: beside.rows }) : undefined
   if (isBetterBeside(over, next)) return { speech: { ...next, ...look, tip: 'beside' }, place: { ...beside.place, bottom: 0, right: columns } }
 

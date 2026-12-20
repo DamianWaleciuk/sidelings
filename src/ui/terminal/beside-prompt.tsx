@@ -7,12 +7,12 @@ import type { Bowl } from '../../food/bowl'
 import type { Wording } from '../../words'
 import { isBetterBeside } from '../bubble-layout'
 import { TIP_ROWS } from '../styles/bubble'
-import { ARROW_COLUMNS, ARROW_REACH, CELL, FLOOR_LINE, FLOOR_REACH, PET_MARGIN, ROWS, standingStyles } from '../styles/terminal'
+import { ARROW_COLUMNS, ARROW_REACH, BOXED_SPARE, CELL, FLOOR_LINE, FLOOR_REACH, PET_MARGIN, ROWS, standingStyles } from '../styles/terminal'
 import { COLOURS } from '../styles/theme'
 import type { BubbleProps } from './Bubble'
 import type { ShieldProps } from './Shield'
 import { fitBetween } from './cuts'
-import { drawLamp, drawPet, drawStandingPet, eyeRowOf, sizeOf, widthOf } from './standing-pet'
+import { drawLamp, drawPet, drawStandingPet, eyeRowOf, placeAround, sizeOf, widthOf } from './standing-pet'
 import type { StandingPet } from './standing-pet'
 
 export type BesideProps = {
@@ -27,12 +27,44 @@ export type BesideProps = {
  * The pet beside the message box of the desktop app. A cell taller than the box
  * is cut, so the pet floats up from a one-row cell. It stands beside the rows of
  * the box, so they count as room. The app lets no picture stand there, and its font
- * has no braille, so the pet is made of small boxes.
+ * has no braille, so the pet is made of small boxes. What is over the box, such as
+ * a row of another mod, covers what floats, so a bubble over the head keeps to the
+ * `maxColumns` beside it; where they are too few it goes beside the pet, above all that.
  */
-export function drawBesideBox(elements: Elements['desktop'], { pet, act, bubble, floatColumns, floatRows, isStill, petKey }: BesideProps & Pick<StandingPet, 'isStill' | 'petKey'>): RenderElement {
+export function drawBesideBox(elements: Elements['desktop'], { pet, act, bubble, floatColumns, floatRows, maxColumns, isStill, petKey }: BesideProps & { maxColumns: number } & Pick<StandingPet, 'isStill' | 'petKey'>): RenderElement {
   const { rows } = sizeOf(pet)
   const beside = { rows: floatRows, place: standingStyles.bubbleBeside, isLevel: rows - ROWS.prompt - ROWS.hop >= ARROW_REACH }
-  return drawStandingPet(elements, { pet, act, bubble, room: { columns: floatColumns, rows: floatRows + ROWS.prompt - rows }, beside, hasNoBraille: true, isStill, petKey }, CELL)
+  return drawStandingPet(elements, { pet, act, bubble, room: { columns: floatColumns, rows: floatRows + ROWS.prompt - rows, overColumns: maxColumns }, beside, hasNoBraille: true, isStill, petKey }, CELL)
+}
+
+/**
+ * The pet in a window of the desktop app too narrow for it beside the message box: over
+ * the right end of the box and of all that is stacked on it, its bubble beside it. The
+ * cell has no width, so there is always room for it. Nothing where the rows are too few.
+ */
+export function drawOverBox(elements: Elements['desktop'], { pet, act, bubble, floatColumns, floatRows, isStill, petKey }: BesideProps & Pick<StandingPet, 'isStill' | 'petKey'>): RenderElement | undefined {
+  const { Box, Client } = elements
+  const { columns, rows } = sizeOf(pet)
+  if (floatRows < rows) return undefined
+  const placed = placeAround({
+    pet,
+    bubble,
+    room: { columns: floatColumns, rows: 0, overColumns: 0 },
+    beside: { rows: floatRows, place: standingStyles.bubbleBeside, isLevel: true },
+    hasNoBraille: true,
+  })
+  return (
+    <Box {...CELL} width={0}>
+      <Box key="over-box" {...standingStyles.bubbleBeside} bottom={0} right={0}>
+        {drawPet(elements, { pet, act, bubble, hasNoBraille: true, isStill, petKey }, floatRows - rows)}
+      </Box>
+      {placed && (
+        <Box {...placed.place}>
+          <Client key="bubble" module="./Bubble.tsx" props={placed.speech} width={widthOf(placed.speech) + BOXED_SPARE} />
+        </Box>
+      )}
+    </Box>
+  )
 }
 
 export type Margin = { left: number; right: number }

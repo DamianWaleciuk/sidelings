@@ -33,3 +33,39 @@ test('the floor is level with the lower line of the prompt, whatever is under it
   expect(await heights()).toEqual([2, 3])
   await ui.unmount()
 })
+
+type Test = Parameters<Extract<Parameters<typeof test>[1], (...args: never[]) => unknown>>
+const desktop = (props: Partial<typeof BESIDE> | { maxColumns: number; floatRows: number; floatColumns: number }) =>
+  ({ plugin: 'sidelings', component: 'BesidePrompt', surface: 'desktop', props: { ...BESIDE, ...props } }) as const
+const say = async ($: Test[0]) => {
+  for (const name of ['rabbit', 'dragon']) await $.command.run({ command: 'sidelings', args: `pets ${name}` } as never)
+}
+
+test('in the desktop app a bubble over the head is no wider than the room beside the message box', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { pets: { rabbit: 1, dragon: 1 } })
+  const ui = await $.ui.mount(desktop({ maxColumns: 26, floatRows: 20, floatColumns: 120 }))
+  await say($)
+  const bubble = await ui.find({ type: 'Client', key: 'bubble' })
+  expect(bubble).toBeDefined()
+  expect(Number(bubble?.props.width)).toBeLessThanOrEqual(26)
+  await ui.unmount()
+})
+
+test('in a window of the desktop app with no room beside the message box the pet is over it', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { pets: { rabbit: 1, dragon: 1 } })
+  for (const maxColumns of [0, 5]) {
+    const ui = await $.ui.mount(desktop({ maxColumns, floatRows: 20, floatColumns: 60 }))
+    await say($)
+    const place = (await ui.find({ key: 'over-box' }))?.props
+    expect([place?.position, place?.anchor, place?.bottom, place?.right]).toEqual(['absolute', 'above', 0, 0])
+    expect(await ui.find({ type: 'Client', key: 'pet' })).toBeDefined()
+    expect(await ui.find({ type: 'Client', key: 'bubble' })).toBeDefined()
+    await ui.unmount()
+  }
+  // With too few rows it would be cut.
+  const low = await $.ui.mount(desktop({ maxColumns: 0, floatRows: 3, floatColumns: 60 }))
+  expect(await low.find({ key: 'over-box' })).toBeUndefined()
+  await low.unmount()
+})
