@@ -29,7 +29,11 @@ Sidelings adds a pet, drawn in braille dots, to the place where you already work
 
 ## 📦 Install
 
-It needs Claude Code 2.1.287 or later, in VS Code 2.1.299. Choose one of the two ways:
+It needs Claude Code 2.1.287 or later, in VS Code 2.1.299. Choose one of the three ways:
+
+### From VS Code
+
+Search for **Sidelings** in the Extensions view, or get it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=NYNCORE.sidelings). It brings Claude Code along and asks to add the mod to it; then start a new Claude Code conversation. The Command Palette has **Sidelings: Update in Claude Code** and **Sidelings: Remove from Claude Code** too.
 
 ### From the marketplace
 
