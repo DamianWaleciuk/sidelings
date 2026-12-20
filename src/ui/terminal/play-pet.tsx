@@ -20,12 +20,13 @@ export type Playing = Act & { creature: string; hasBurst: boolean; ms: number }
 /** How each drawing on the screen plays an act now: the clock below is set only once, and asks this. */
 const plays = new WeakMap<object, (act: Act & { creature: string }) => Play | undefined>()
 
-/** Plays the pet's animation on the drawing surface itself, so no hook runs per frame. `find` tells how an act is played, and `draw` draws a step. */
+/** Plays the pet's animation on the drawing surface itself, so no hook runs per frame. `find` tells how an act is played, and `draw` draws a step. With `isHollow` the blanks of a drawing would let clicks through, so something unseen takes them. */
 export function playPet(
   { creature, mood: asked, id, hasBurst = false, burstRows = ROWS.burst }: Omit<PetProps, 'scale'>,
   surface: ClientSurface<Playing>,
   find: (act: Act & { creature: string }) => Play | undefined,
   draw: (grid: Grid, palette: Palette) => RenderElement,
+  isHollow = false,
 ): RenderElement {
   const { Box } = surface.elements
   plays.set(surface, find)
@@ -80,6 +81,7 @@ export function playPet(
   return (
     <Box {...petStyles.region}>
       <Box {...petStyles.drawing}>{draw(grid.slice(cutDots), palette)}</Box>
+      {isHollow && <Box {...petStyles.hearing} height={(grid.length - cutDots) / CELL_HEIGHT - petFrom} />}
     </Box>
   )
 }

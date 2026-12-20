@@ -93,6 +93,12 @@ export const standingStyles = {
 export const petStyles = {
   region: { flexDirection: 'column', justifyContent: 'flex-end', height: '100%' },
   drawing: { flexShrink: 0 },
+  /**
+   * Over all of the pet in the desktop app, which beside the message box gives a click only
+   * to what has a ground or words, and the pet is mostly outline. Nobody sees this colour, but
+   * the app takes it for a ground, as it does not one that is fully clear.
+   */
+  hearing: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: '#00000001' },
 } as const satisfies Record<string, BoxProps>
 
 /** Lines in the middle of their region. */

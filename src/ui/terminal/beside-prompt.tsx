@@ -29,7 +29,8 @@ export type BesideProps = {
  * the box, so they count as room. The app lets no picture stand there, and its font
  * has no braille, so the pet is made of small boxes. What is over the box, such as
  * a row of another mod, covers what floats, so a bubble over the head keeps to the
- * `maxColumns` beside it; where they are too few it goes beside the pet, above all that.
+ * `maxColumns` beside it. The pet stands at their left end, next to the box, so the bubble
+ * reaches out to its right; where they are too few it goes beside the pet, above all that.
  */
 export function drawBesideBox(elements: Elements['desktop'], { pet, act, bubble, floatColumns, floatRows, maxColumns, isStill, petKey }: BesideProps & { maxColumns: number } & Pick<StandingPet, 'isStill' | 'petKey'>): RenderElement {
   const { rows } = sizeOf(pet)

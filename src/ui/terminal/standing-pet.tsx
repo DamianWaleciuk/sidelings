@@ -25,7 +25,7 @@ export type StandingPet = {
   act: Act
   bubble: Bubble | null
   /** What there is for the bubble, the lamp or the burst, above the pet. */
-  room: { columns: number; rows: number; /** Over its head, where that is less: the desktop app covers the rest. */ overColumns?: number }
+  room: { columns: number; rows: number; /** Over its head, where that is less: from the left edge of the pet to the right, as the desktop app covers what is left of it. */ overColumns?: number }
   /** What there is for a bubble beside the pet, where it would stand, and whether its arrow would point at the pet there. */
   beside: { rows: number; place: BoxProps; isLevel: boolean }
   /** Whether the font has no braille, as in the desktop app: then all is drawn in small boxes. */
@@ -74,7 +74,8 @@ export const widthOf = ({ width, tip }: BubbleProps): number => width + (tip ===
 
 /**
  * The bubble over the pet, coming down over the empty row kept for a hop where the rows
- * are few, or beside it where that shows more of the text at once.
+ * are few, or beside it where that shows more of the text at once. With `overColumns`, one
+ * wider than the pet reaches out to its right.
  */
 export function placeAround({ pet, bubble, room: given, beside, hasNoBraille = false }: Omit<StandingPet, 'act'>): { speech: BubbleProps; place: BoxProps } | undefined {
   if (bubble === null) return undefined
@@ -90,7 +91,8 @@ export function placeAround({ pet, bubble, room: given, beside, hasNoBraille = f
 
   if (over === undefined) return undefined
   const lowered = Math.max(0, (over.pages[0]?.length ?? 0) + BORDERS + TIP_ROWS - room.rows)
-  return { speech: { ...over, ...look, tip: columns / 2 }, place: { ...standingStyles.bubbleAbove, bottom: rows - lowered } }
+  const onRight = given.overColumns === undefined ? 0 : Math.max(0, over.width - columns)
+  return { speech: { ...over, ...look, tip: onRight + columns / 2 }, place: { ...standingStyles.bubbleAbove, bottom: rows - lowered, right: 0 - onRight } }
 }
 
 /** The pet at the foot of a box, with its lamp or bubble above it, all floating up from there. */

@@ -1,5 +1,8 @@
 import { expect, mock } from 'claude-code/testing'
 
+import fireFox from '../src/creatures/catalog/fire-fox'
+import { placeAround, sizeOf } from '../src/ui/terminal/standing-pet'
+import { standingStyles } from '../src/ui/styles/terminal'
 import { test } from './kit'
 
 const BESIDE = { maxColumns: 40, floatRows: 8, floatColumns: 40, isWorking: false, view: {} } as const
@@ -52,6 +55,23 @@ test('in the desktop app a bubble over the head is no wider than the room beside
   await ui.unmount()
 })
 
+test('in the desktop app a bubble wider than the pet reaches into the free room on its right, not over the message box', () => {
+  const { columns } = sizeOf(fireFox)
+  const beside = { rows: 20, place: standingStyles.bubbleBeside, isLevel: false }
+  const placeIn = (overColumns: number | undefined, text: string) =>
+    placeAround({ pet: fireFox, bubble: { id: 1, text }, room: { columns: 120, rows: 20, overColumns }, beside, hasNoBraille: true })
+  for (const overColumns of [26, 32, 60]) {
+    const placed = placeIn(overColumns, 'A, to ty. Liczyłem na Mędrca. Trudno, niech będzie.')
+    const { width = 0, tip } = placed?.speech ?? {}
+    const right = Number(placed?.place.right)
+    // Its left edge is no further left than the pet, its right one within the room, and its arrow still over the middle of the pet.
+    expect([width > columns, width + right <= columns, columns - right <= overColumns, Number(tip) + right]).toEqual([true, true, true, columns / 2])
+  }
+  expect(Number(placeIn(60, 'Hej.')?.place.right)).toBe(0)
+  // Where nothing tells of room on the right, it stays level with the pet.
+  expect(placeIn(undefined, 'A, to ty. Liczyłem na Mędrca. Trudno, niech będzie.')?.place.right).toBe(0)
+})
+
 test('in a window of the desktop app with no room beside the message box the pet is over it', async ($, on) => {
   mock.clock(on)
   mock.store(on, { pets: { rabbit: 1, dragon: 1 } })
@@ -68,4 +88,24 @@ test('in a window of the desktop app with no room beside the message box the pet
   const low = await $.ui.mount(desktop({ maxColumns: 0, floatRows: 3, floatColumns: 60 }))
   expect(await low.find({ key: 'over-box' })).toBeUndefined()
   await low.unmount()
+})
+
+test('in the desktop app all of the pet has a ground that takes clicks, and the rows of its burst have none', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { pets: { 'fire-fox': 1 }, settings: { pet: 'fire-fox' } })
+  const { rows } = sizeOf(fireFox)
+  const heard = async (ui: { findAll: (what: { type: 'Box'; in: string }) => Promise<readonly { props: object }[]> }) =>
+    (await ui.findAll({ type: 'Box', in: 'pet' })).map(({ props }) => props as Record<string, unknown>).filter(({ position }) => position === 'absolute')
+  const ui = await $.ui.mount(desktop({ maxColumns: 60, floatRows: 20, floatColumns: 120 }))
+  const ground = { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: '#00000001', height: rows }
+  expect(await heard(ui)).toEqual([expect.objectContaining(ground)])
+  await ui.pointer({ type: 'down', x: 4, y: 4, button: 'left', in: 'pet' })
+  expect(Number((await ui.find({ type: 'Client', key: 'pet' }))?.props.height)).toBeGreaterThan(rows)
+  expect(await heard(ui)).toEqual([expect.objectContaining(ground)])
+  await ui.unmount()
+
+  // The terminal gives clicks to all of it as it is.
+  const terminal = await $.ui.mount({ plugin: 'sidelings', component: 'BesidePrompt', surface: 'terminal', props: BESIDE })
+  expect(await heard(terminal)).toEqual([])
+  await terminal.unmount()
 })
