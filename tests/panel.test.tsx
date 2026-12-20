@@ -2,14 +2,14 @@ import { expect, mock } from 'claude-code/testing'
 
 import { CREATURES } from '../src/creatures/catalog'
 import rabbit from '../src/creatures/catalog/rabbit'
-import { stepAtTime } from '../src/creatures/model/animation'
+import { TICK_MS, stepAtTime } from '../src/creatures/model/animation'
 import { foodsOf } from '../src/food/foods'
 import { GENDERS, speakTo } from '../src/language'
 import { drawBubble, roomForBubble } from '../src/ui/panel/bubble'
-import { toSvg } from '../src/ui/panel/svg'
+import { playing, toSvg } from '../src/ui/panel/svg'
 import { createWalk } from '../src/ui/panel/walk'
 import { REDRAW_MS, createStroll, pieceAt } from '../src/ui/panel/stroll'
-import type { Creature } from '../src/creatures/model/creature'
+import type { Animation, Creature } from '../src/creatures/model/creature'
 import type { Mood } from '../types'
 import { test } from './kit'
 
@@ -69,6 +69,15 @@ test('a picture played once ends on its last step', () => {
   expect(svg).toContain('@keyframes m{0%{transform:translate(0px)}50%{transform:translate(2px)}100%{transform:translate(2px)}}')
   expect(svg).toContain('#m{animation-name:m;transform:translate(5px)}')
   expect(svg).toContain('<g class="p" id="p0"><path fill="#111111" d="M0 0h2v1h-2z"/></g>')
+})
+
+test('what is played once for an act begins a tick in, as the editor would paint its first step twice before the pet is seen to answer', () => {
+  const animation: Animation = [{ grid: ['A.'], ms: TICK_MS }, { grid: ['.A'], ms: 160 }]
+  const play = { animation, palette: { A: '#111111' }, isOnce: true, still: animation[0] }
+  expect(toSvg(animation, play.palette, playing(play, 3))).toContain(`animation:200ms step-end -${TICK_MS}ms forwards`)
+  // What goes round has no beginning to wait for, and a stroll is at its place from its first step.
+  expect(toSvg(animation, play.palette, playing({ ...play, isOnce: false }, 3))).toContain('animation:200ms step-end infinite')
+  expect(strolling()).toContain(' step-end forwards')
 })
 
 test('a drawing becomes a picture with each pose once, shown and moved in its turns', () => {

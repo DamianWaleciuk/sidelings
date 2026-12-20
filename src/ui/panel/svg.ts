@@ -1,3 +1,4 @@
+import { TICK_MS } from '../../creatures/model/animation'
 import { EMPTY } from '../../creatures/model/creature'
 import type { Animation, Grid, Palette, Step } from '../../creatures/model/creature'
 import type { Play } from '../../creatures/model/play'
@@ -29,7 +30,9 @@ export const playing = ({ isOnce, still }: Play, id: number): PictureOptions => 
  * editor leaves a picture as it is while its source is the same, so each `play`
  * has a number in it: another one begins from the start. The editor paints what has
  * any animation in it 30 times a second, out of the little time it gives a mod, so
- * a drawing of one step has none.
+ * a drawing of one step has none. It paints a picture as it loads and then every
+ * 33 ms, so a first step of one tick would be seen for two of its frames: a `play`
+ * begins a tick in, and the pet is seen to answer in the first.
  */
 export function toSvg(animation: Animation, palette: Palette, options: PictureOptions = {}): string {
   const { width = animation[0].grid[0]?.length ?? 0, isOnce = false, still = animation[0], play } = options
@@ -47,6 +50,7 @@ export function toSvg(animation: Animation, palette: Palette, options: PictureOp
     ms += step.ms
     return { at, pose: step.grid.join('\n'), grid: step.grid, x: step.x ?? 0 }
   })
+  const begun = play === undefined || length <= TICK_MS ? '' : ` -${TICK_MS}ms`
   // Without an end of its own a picture played once would go back to how it is without its animation.
   const played = isOnce ? [...steps, ...steps.slice(-1).map(step => ({ ...step, at: '100%' }))] : steps
   const frames = (value: (step: (typeof steps)[number]) => string) =>
@@ -57,7 +61,7 @@ export function toSvg(animation: Animation, palette: Palette, options: PictureOp
 
   const poses = [...new Map([still, ...animation].map(({ grid }) => [grid.join('\n'), grid]))]
   const css = [
-    `g{animation:${length}ms step-end ${isOnce ? 'forwards' : 'infinite'}}`,
+    `g{animation:${length}ms step-end${begun} ${isOnce ? 'forwards' : 'infinite'}}`,
     `.p{visibility:hidden}`,
     `#m{animation-name:m;transform:translate(${still.x ?? 0}px)}@keyframes m{${frames(step => `transform:translate(${step.x}px)`)}}`,
     ...poses.map(([pose], index) => `#p${index}{animation-name:p${index}}@keyframes p${index}{${frames(step => `visibility:${step.pose === pose ? 'visible' : 'hidden'}`)}}`),
