@@ -130,7 +130,7 @@ It never holds you up: there is one bubble at a time, a click closes it, and no 
 
 ### In VS Code
 
-The panel has no room beside the prompt, so the pet strolls above it, with buttons for everything you would otherwise type. Here a rubber duck does what rubber ducks do best: it listens, and asks the question that leads to the bug.
+The panel has no room beside the prompt, so the pet strolls above it, with buttons for everything you would otherwise type. Here a rubber duck does what rubber ducks do best: it listens, and asks the question that leads to the bug. The arrow in the corner folds it all to one line when you need the room.
 
 <div align="center">
 

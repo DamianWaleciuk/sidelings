@@ -10,6 +10,8 @@ export type Settings = {
   isAsleep: boolean
   /** Nobody is shown, and so nobody speaks or eats, until a pet is chosen again. */
   isHidden: boolean
+  /** The band of the VS Code panel is folded to one line, in any session. Elsewhere nothing changes. */
+  isFolded: boolean
   /** The id of the creature that is out; absent, the starter. */
   pet?: string
   /** What the pet speaks, and what the menus and answers are written in. */
@@ -26,6 +28,7 @@ export async function loadSettings($: EngineInterface): Promise<Settings> {
   return {
     isAsleep: saved.isAsleep === true,
     isHidden: saved.isHidden === true,
+    isFolded: saved.isFolded === true,
     pet: typeof saved.pet === 'string' ? saved.pet : undefined,
     language: (typeof saved.language === 'string' ? readLanguage(saved.language) : undefined) ?? DEFAULT_LANGUAGE,
     gender: isGender(saved.gender) ? saved.gender : 'any',

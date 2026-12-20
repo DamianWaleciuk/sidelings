@@ -305,7 +305,7 @@ const panel = (): Scene => {
     [12_600, { add: '<div>Renamed, and the tests pass again.</div>', isWorking: false, mood: 'special' }],
     [17_100, { mood: 'happy', say: 'What would break first, and shall we look there together?' }],
   ], 48_200)
-  const actions = { feed: nothing, stats: nothing, pets: nothing, profile: nothing, pet: nothing, sleep: nothing, wake: nothing, settings: nothing, hush: nothing }
+  const actions = { feed: nothing, stats: nothing, pets: nothing, profile: nothing, pet: nothing, sleep: nothing, wake: nothing, settings: nothing, fold: nothing, hush: nothing }
   // It has walked already when the scene begins.
   drawPetBand(elements, { pet, act: { mood: 'idle', id: 0 }, bubble: null, bowl: { tokens: 0, days: {} }, words, columns: PANEL.columns, stroll, now: 0, actions })
   return {

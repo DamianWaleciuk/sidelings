@@ -8,7 +8,7 @@ import { playOf } from '../../creatures/model/play'
 import { isHungry } from '../../food/bowl'
 import type { Bowl } from '../../food/bowl'
 import { LAMPS, LAMP_PALETTE } from '../../pet/lamp'
-import { capital } from '../../words'
+import { capital, petName } from '../../words'
 import type { Wording } from '../../words'
 import { BAND, BUBBLE, COLUMN, ICONS, STILL_MS, bandStyles, feedButton } from '../styles/panel'
 import { LOOKS } from '../styles/theme'
@@ -19,7 +19,8 @@ import type { Stroll } from './stroll'
 import { playing, toSvg } from './svg'
 import { walkOf } from './walk'
 
-export type BandActions = Record<'feed' | 'stats' | 'pets' | 'profile' | 'pet' | 'sleep' | 'wake' | 'settings' | 'hush', () => Promise<unknown>>
+export type BandActions = Record<'feed' | 'stats' | 'pets' | 'profile' | 'pet' | 'sleep' | 'wake' | 'settings' | 'fold' | 'hush', () => Promise<unknown>>
+type CornerActions = Pick<BandActions, 'fold' | 'settings'>
 export type BandProps = {
   pet: Creature
   act: Act
@@ -35,19 +36,57 @@ export type BandProps = {
 /** How wide the track is, in dots: wide enough for a whole bubble where the buttons leave the room. */
 export function trackOf(pet: Creature, columns: number): number {
   const share = columns * COLUMN * BAND.trackShare
-  const left = (columns - BAND.buttonColumns - BAND.iconColumns - BAND.gaps) * COLUMN
+  const left = (columns - BAND.buttonColumns - BAND.icons * BAND.iconColumns - BAND.gaps) * COLUMN
   return Math.max(pet.width, Math.min(BAND.maxTrack, Math.floor(Math.max(share, Math.min(BUBBLE.fullWidth, left)) / BAND.dot)))
 }
 
-/** What opens the settings. A button of one sign gets a frame or an underline; a link with a press of its own gets neither, but takes all the width it is given. */
-const drawCog = ({ Box, Markdown }: Pick<Elements['vscode'], 'Box' | 'Markdown'>, open: () => Promise<unknown>): RenderElement => (
+/** The arrow that folds the band or opens it again, and the cog of the settings. A button of one sign gets a frame or an underline; a link with a press of its own gets neither, but takes all the width it is given. */
+const drawCorner = ({ Box, Markdown }: Pick<Elements['vscode'], 'Box' | 'Markdown'>, { fold, settings }: CornerActions, isFolded = false): RenderElement => (
   <Box {...bandStyles.corner}>
-    <Markdown key="settings" text={`[${ICONS.settings}](https://settings.invalid)`} onLinkPress={open} />
+    <Box {...bandStyles.icon}>
+      <Markdown key="fold" text={`[${isFolded ? ICONS.unfold : ICONS.fold}](https://fold.invalid)`} onLinkPress={fold} />
+    </Box>
+    <Box {...bandStyles.icon}>
+      <Markdown key="settings" text={`[${ICONS.settings}](https://settings.invalid)`} onLinkPress={settings} />
+    </Box>
   </Box>
 )
 
+export type FoldedProps = {
+  /** Who is out with its bowl and what it says, or none where there is only an egg. */
+  out?: Pick<BandProps, 'pet' | 'bubble' | 'bowl'>
+  words: Wording
+  actions: CornerActions & Pick<BandActions, 'hush'>
+}
+
+/** The band folded by the person: one line, with what the pet says cut to it, or else its name, and its bowl as in the terminal. */
+export function drawFoldedBand(elements: Elements['vscode'], { out, words, actions }: FoldedProps): RenderElement {
+  const { Box, Text, Markdown } = elements
+  const drawWords = () => {
+    if (out === undefined) return <Text {...LOOKS.faint} wrap="truncate-end">{words.eggFirst}</Text>
+    if (out.bubble === null) return <Text {...LOOKS.title} color={out.pet.accent} wrap="truncate-end">{petName(out.pet, words.language)}</Text>
+    return <Text wrap="truncate-end">{out.bubble.text}</Text>
+  }
+  return (
+    <Box {...bandStyles.folded}>
+      <Box {...bandStyles.foldedWords}>{drawWords()}</Box>
+      {out && out.bubble !== null && (
+        <Box {...bandStyles.icon}>
+          <Markdown key="close" text={`[${ICONS.close}](https://close.invalid)`} onLinkPress={actions.hush} />
+        </Box>
+      )}
+      {out && (
+        <Box {...bandStyles.foldedBowl}>
+          <Text {...(isHungry(out.bowl) ? {} : LOOKS.faint)}>{`${out.pet.foodIcon} ${words.shortCount(out.bowl.tokens)}`}</Text>
+        </Box>
+      )}
+      {drawCorner(elements, actions, true)}
+    </Box>
+  )
+}
+
 /** The band of somebody with no pet yet: where the egg is, and the buttons that need no pet. */
-export function drawEmptyBand(elements: Elements['vscode'], words: Wording, actions: Pick<BandActions, 'pets' | 'profile' | 'settings'>): RenderElement {
+export function drawEmptyBand(elements: Elements['vscode'], words: Wording, actions: Pick<BandActions, 'pets' | 'profile' | keyof CornerActions>): RenderElement {
   const { Box, Text, Button } = elements
   return (
     <Box {...bandStyles.band}>
@@ -58,7 +97,7 @@ export function drawEmptyBand(elements: Elements['vscode'], words: Wording, acti
         </Box>
         <Text {...LOOKS.faint}>{words.eggFirst}</Text>
       </Box>
-      {drawCog(elements, actions.settings)}
+      {drawCorner(elements, actions)}
     </Box>
   )
 }
@@ -70,7 +109,7 @@ const atFoot = (grid: Grid, rows: number): Grid => [...Array.from({ length: rows
  * The pet for the VS Code panel, which has no room beside the prompt and runs
  * no drawing code: pictures in the band above it. The buttons are in rows at the
  * top, what is in the bowl at the foot, the pet strolls on the right, and the
- * settings are in the corner. The room
+ * settings are in the corner, with the arrow that folds it all. The room
  * for its bubble, lamp and burst is always kept, so that nothing moves when they show.
  * While it speaks, or does anything but stroll, it stays where it is. The frame
  * and the plugin's name around the band are the editor's own.
@@ -142,7 +181,7 @@ export function drawPetBand(elements: Elements['vscode'], band: BandProps): Rend
         {/* All of the track, as a picture that plays by itself does not tell where the pet is. */}
         {drawClickArea(elements, { key: 'pet', width: trackWidth, height: pet.height * BAND.dot, onPress: actions.pet })}
       </Box>
-      {drawCog(elements, actions.settings)}
+      {drawCorner(elements, actions)}
     </Box>
   )
 }

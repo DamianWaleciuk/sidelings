@@ -13,7 +13,7 @@ export const LINE = 18
 /** How long a picture that does not move shows its only step. Any time does. */
 export const STILL_MS = 1_000
 
-export const ICONS = { wake: '☀️', sleep: '🌙', stats: '📊', pets: '🐾', profile: '👤', settings: '⚙️', takeHalf: '🥄', takeAll: '🥣', close: '✕' } as const
+export const ICONS = { wake: '☀️', sleep: '🌙', stats: '📊', pets: '🐾', profile: '👤', settings: '⚙️', fold: '▼', unfold: '▲', takeHalf: '🥄', takeAll: '🥣', close: '✕' } as const
 
 /** The band above the prompt. */
 export const BAND = {
@@ -25,7 +25,9 @@ export const BAND = {
   maxTrack: 240,
   /** What the widest button takes, in columns, so that a narrow panel does not break its words. */
   buttonColumns: 18,
+  /** What an icon in the corner takes, and how many there are. */
   iconColumns: 3,
+  icons: 2,
   /** The free columns between its three parts. */
   gaps: 2,
 } as const
@@ -40,7 +42,12 @@ export const bandStyles = {
   /** On a line of their own, under those before. */
   moreButtons: { ...BUTTON_ROW, width: '100%' },
   track: { flexDirection: 'column', justifyContent: 'flex-end', flexShrink: 0 },
-  corner: { flexShrink: 0, width: BAND.iconColumns },
+  corner: { flexDirection: 'row', flexWrap: 'nowrap', flexShrink: 0 },
+  icon: { flexShrink: 0, width: BAND.iconColumns },
+  /** What is left of the band while it is folded. */
+  folded: { flexDirection: 'row', flexWrap: 'nowrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 1 },
+  foldedWords: { flexShrink: 1, flexGrow: 1, minWidth: 0 },
+  foldedBowl: { flexShrink: 0 },
 } as const satisfies Record<string, BoxProps>
 
 /** Solid only when it is the thing to do; else a light outline, like the rest. */

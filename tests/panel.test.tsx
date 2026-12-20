@@ -213,6 +213,53 @@ test('in VS Code the pet strolls above the prompt, with buttons beside it', asyn
   await ui.unmount()
 })
 
+test('in VS Code the arrow folds the band to one line, in every session, and opens it again', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on, { pets: { rabbit: 1 } })
+  const fold = { key: 'fold', link: { href: 'https://fold.invalid' } }
+  const ui = await $.ui.mount({ ...BAND, surface: 'vscode' })
+  const arrow = async () => (await ui.find({ key: 'fold' }))?.props.text
+  expect(await arrow()).toContain('▼')
+
+  await ui.press(fold)
+  expect(await arrow()).toContain('▲')
+  expect(await ui.find({ type: 'Svg' })).toBeUndefined()
+  expect(await ui.find({ type: 'Button' })).toBeUndefined()
+  expect(await ui.find({ key: 'settings' })).toBeDefined()
+  // Its name and its bowl, as short as in the terminal.
+  const name = { type: 'Text', text: 'Rabbit' } as const
+  expect(await ui.find(name)).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: `${rabbit.foodIcon} 0` })).toBeDefined()
+  expect(await ui.find({ key: 'close' })).toBeUndefined()
+
+  // What it says takes the place of the name, until it is closed.
+  await clock.advance(11_000)
+  for (let turn = 0; turn < 2; turn++) await $.command.run({ command: 'sidelings', args: 'pets rabbit', origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 120 } })
+  expect(await ui.find({ type: 'Text', text: /sidelings feed/ })).toBeDefined()
+  expect(await ui.find(name)).toBeUndefined()
+  await ui.press({ key: 'close', link: { href: 'https://close.invalid' } })
+  expect(await ui.find(name)).toBeDefined()
+  await ui.unmount()
+
+  const other = await $.ui.mount({ ...BAND, surface: 'vscode' })
+  expect(await other.find({ type: 'Svg' })).toBeUndefined()
+  await other.press(fold)
+  expect(await other.find({ type: 'Svg' })).toBeDefined()
+  expect(await other.find({ key: 'feed' })).toBeDefined()
+  await other.unmount()
+})
+
+test('in VS Code the band of somebody with only an egg folds too', async ($, on) => {
+  mock.clock(on)
+  mock.store(on, { growth: { level: 1, exp: 0 }, settings: { isFolded: true } })
+  const ui = await $.ui.mount({ ...BAND, surface: 'vscode' })
+  expect(await ui.find({ type: 'Button' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: 'Open your first egg: use /sidelings pets.' })).toBeDefined()
+  await ui.press({ key: 'fold', link: { href: 'https://fold.invalid' } })
+  expect(await ui.find({ key: 'pets' })).toBeDefined()
+  await ui.unmount()
+})
+
 test('in VS Code the menu shows a picture of every food, as a button there has only words', async ($, on) => {
   mock.clock(on)
   mock.store(on)
